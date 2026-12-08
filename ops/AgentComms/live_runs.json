@@ -641,6 +641,18 @@
    "eta": "4-8 h",
    "title": "Dead turns round 2: the four-way turn split, each arm alone v LIVE 1.6 (his designer's method)",
    "brief": "ops/research/TASK_DEADTURN2.md"
+  },
+  "RULECHECK1": {
+   "id": "RULECHECK1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Sonnet 5.5 console worker (PC, tab c3 of S609, main checkout, adds own files only)",
+   "worktree": "E:/FightCamp/Lean",
+   "branch": "main",
+   "started": "2026-12-08T21:20",
+   "eta": "2-4 h",
+   "title": "His designer's checks on Rules 1.6: graph, hidden info, second answer once, every refusal says why",
+   "brief": "ops/research/TASK_RULECHECK1.md"
   }
  },
  "codex_budget": {

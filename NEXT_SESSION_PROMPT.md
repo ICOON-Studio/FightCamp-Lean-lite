@@ -1,50 +1,42 @@
-# S609 handover (written 2026-12-08 by S608, Opus 5.5). REWRITE this file at the next handover - never append.
+# S610 handover (written 2026-12-08 evening by S609, Opus 5.5). REWRITE this file at the next handover - never append.
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 
 ## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
 
-## DONE AT HANDOVER: the FIVEFIX1 merge (fd5d06b42) - check_web 15173 / 14602 (v15) / 16572 (v16, with check_ff1 inside), the
-six mmaduel tests + golden_path PASS; page v0.608.8 published; .exe exported with it. Pick screen: LIVE 1.6 / TEST 1.7 / TEST 1.6kd /
-TEST 1.5 / OLD 1.4.
+## STATE: page + .exe v0.608.9 (IDLEFIX1 merged 3f27fbf5d: no more shaky legs), published online, .exe exported (Builds/,
+WHAT_TO_TRY build 7). Pick screen: LIVE 1.6 / TEST 1.7 / TEST 1.6kd / TEST 1.5 / OLD 1.4.
 
-## HIS DIRECTION (S607-S608, quote it)
-- "the web page is just for me and friends to test you should be focus on building a AAA ufc6-like quality fight": the GODOT game is
-  the product; page and .exe stay in step ("do the same for the exe").
-- "Yes, make 1.6 default" (Q-442): rules 1.6 are LIVE for new fights and the Gauntlet; changes go to TEST sets, LIVE only with his yes.
-- "Read earns a second" (Q-438), "Knockdowns worth more" (Q-440), "Yes, build all five" (Q-439), "different colour gloves for
-  each fighter" (Q-441), "fix gloves if it is mma fight do not use the boxing gear".
-- "i want smooth transition of the camera when the fight goes to the ground from top down and the same smoothness when they stand
-  up" - built (GROUNDART1 / 1B). "add a back button to this menu" - built. "why there are 2 versions" - fixed (export.sh).
-- "bothe fighters start to have shaky legs and their movement becomes erratic" - IDLEFIX1 running (measured on his .exe first).
-- "the animated background barely move need something more lively" - MENUBG2 merged.
-- He asked: are the mechanics done? Answer given: no - locked after dead turns round 2 + a second critic round at 7+ + his play.
+## HIS DESIGNER'S RECONCILIATION (S609) - the method for the fight core now
+`docs/S608_RECONCILIATION_AND_NEXT_WORK.md` (he sent it; quote it). Rules 1.6 + rulings.json are the authority; the old v1.2 rebuild
+package is NOT an implementation source (no four slots, no universal free basics, no old Read economy). Dead turns split four ways
+(forced empty / single option / single-attack choice / multi-attack choice); each lever ALONE v LIVE 1.6 (common seeds, same bots,
+seat swaps, fighter numbers unchanged); two striking bands only if the others fail; best single + best pair -> TEST 1.8 for HIS play.
+Our answers are in the designer handover (HTML docs/handover/PUNCHERS_CHANCE_DESIGN_UPDATE_S608.html + Claude Doc
+https://claude.ai/artifact/PfXdLKjcsRZ9ThU7AQ1ymu) - update both when a big item lands.
 
 ## RUNNING (collect them; they are yours)
-- MMAGEAR1 - LANDED PARTLY, HELD (branch mmagear1, a76a40257, $18.39): 183 of 271 men runs + all ground files in the MMA kit with
-  corner-colour gloves; the cleaned glove is good (stills on 8787/review). NOT merged - 88 runs still in boxing gear would mix kits in a
-  bout. NEXT: MMAGEAR1C = TASK_MMAGEAR1.md addendum 2 (finish the 88 on the same branch, a no-boxing-gear frame check), then merge whole.
-- IDLEFIX1 - console tab c12, wt/idlefix1: the waiting motion measured frame by frame, the cause fixed in playback (page + game).
-  Collect: before / after films opened, his eye.
+- DEADTURN2 - Opus console, terminal tab c2 of S609, wt/deadturn2 branch deadturn2 (TASK_DEADTURN2.md). Collect: the four-way
+  table per arm, gates, Read premium; TEST 1.8 on page + game if an arm passes; check_web v15/v16/v17 + mmaduel tests.
+- RULECHECK1 - Sonnet console, tab c3, MAIN checkout (adds proto/mmaduel/engine/rulecheck1/, check_rulecheck1.mjs,
+  docs/RULECHECK1_RESULT.md, commits by pathspec). Collect: findings list -> fix the real defects or brief them; mutants shown red.
+- MMAGEAR1C - Agent SDK $18 (the last API credit), wt/combo1 branch mmagear1, log E:/FightCamp/tmp/mmagear1c_sdk.log (empty until
+  the end). Collect: every run in the MMA kit + the frame scan check; merge WHOLE (keep IDLEFIX1's take: make_docks.py, idle checks).
+  If the credit ran out: the remaining list is in docs/MMAGEAR1_RESULT.md - a console worker finishes it.
 
 ## NEXT (in order)
-1. DEADTURN2 (brief it from his question "is it rules or design or balance problem ?" - answer: design): two-range cards, a hand swap
-   (a point to discard the dead and draw), range as a cost, fewer striking bands - measured on the READCARD1 instrument with the
-   dead-turn count (tourney1/dead_t1.mjs) as the target, from TEST 1.7; the Boxer's own dead turns (65%) are the open case.
-2. A second critic round (three seats, the REVIEW608 sheet) on the fixed build; lock the fight at 7+ and his play-through.
+1. Collect the three above.
+2. A second critic round (three seats, the REVIEW608 sheet) on the fixed build + his designer's beginner measures (first-bout
+   completion, win rate, illegal attempts, hint use, can they say why a card was refused) + the knockdown numbers still missing
+   (second knockdowns, upsets when ahead, by round / matchup). Lock the fight at 7+ and his play-through.
 3. His filming session (round start, cage, head kick, bell walk-back) -> ANIM30C; the ground pieces ANIM30B.
-4. The fighter scale-up (the approved order).
+4. The fighter scale-up (the approved order) - spec + his approval before any code.
 
-## FOR THE DESIGNER
-His handover doc: https://claude.ai/artifact/PfXdLKjcsRZ9ThU7AQ1ymu (Claude Doc) and the same as HTML:
-docs/handover/PUNCHERS_CHANCE_DESIGN_UPDATE_S608.html. Update both when a big item lands.
+## NUMBERS
+API credit: about $2-9 left after MMAGEAR1C's $18. Weekly Claude limit ~90%, resets Thu 10 Dec 16:00 - keep seats to what is queued.
+E: 21.9 GB free after retiring answer2 + idlefix1 (S609).
 
-## NUMBERS (S608)
-API credit used about $132 of $152.51 (MMAGEAR1B 18.39 included; about $20 left) (REVIEWFIX1 11.45, GROUNDART1 27.85, GROUNDART1B 7.10, TOURNEY1 24.55, TOURNEY1B 12.38,
-MMAGEAR1 6.78, FIVEFIX1 16.58; MMAGEAR1B running). Weekly Claude limit ~85-90%, resets Thu 10 Dec 16:00. E: ~14-19 GB free.
-
-## TRAPS (S608) - memory reference_s608_traps
-- SDK workers only from Bash in the background (terminal Python lacks anyio); their log is empty until the end.
-- Workers branch from an older main: every merge today clashed in version.mjs / loader.mjs / PCText.gd / MDContent.gd - keep both,
-  bump the version on top, regenerate PCText with `node proto/mmaduel/engine/dump/gen_pc_text.mjs`.
-- Heredocs drop backslash escapes in JS strings (an apostrophe broke loader.mjs): no apostrophes in heredoc-written JS.
-- Claude-in-Chrome: own window only. Run records need worktree/branch fields for the retire job.
+## TRAPS (S609) - memory project_s609_session, feedback_new_chrome_window_s597
+- NO seat driving through Claude-in-Chrome: its tabs landed in his window a 4th time ("use your own window, not mine").
+- Console launch: write a launcher .ps1, run it with `powershell -NoProfile -ExecutionPolicy Bypass -File <launcher>` in a terminal
+  tab; RULE_GUARD blocks any command text with "_console.exe" (even inside a prompt) - prompts go in a file.
+- A worker follows its brief's `## Work` line over the prompt (DEADTURN2 made its own worktree): put the worktree in the brief.

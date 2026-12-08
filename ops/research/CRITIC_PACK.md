@@ -515,3 +515,20 @@ duel (a deckbuilder fight). The gym career is SHELVED (dimmed on the title) - do
   farm the game, strikers v grapplers, thinking v greedy). AGREED, NOT BUILT: a comeback rule (being measured), a Read earning a
   second answer (owner yes, needs a Boxer fix), the 3D fight at UFC 6 quality (animation library started), a career after the
   fighter scale-up.
+
+## Added S609: PUNCHER'S CHANCE, what changed since the S608 section (facts, page + .exe v0.608.9)
+- RULES on the pick screen: LIVE 1.6 (default for new fights and the Gauntlet: a Strike From Guard for everyone, a Basic Jab for the
+  Wrestler and the BJJ man, each of his ? says STRIKE or GRAPPLE, a Read earns a second answer that turn); TEST 1.7 (1.6 + the
+  Kickboxer holds a Short Knee at close range, the Boxer a weaker Long Jab at long range); TEST 1.6kd (knockdowns cost: the downed
+  man rises with 2 less breath, 2 strip places next turn, +1 on head hits for the round, loses a Read; the scorer gains 2 Momentum
+  and a Read); OLD 1.4; TEST 1.5. A TEST 1.8 may appear (dead turns round 2).
+- TURN: your hand is on screen; one click on a card puts it on the strip; cards you cannot play now sit under NOT NOW with the
+  reason; an 8th card drops itself; his turns with no attack play themselves; a line on top of the left panel says your range,
+  which of your cards reach him and what reaches nothing; a BACK button on the card panel; refused / fizzled / stopped results
+  name their reason.
+- START: a new player's first bout is against the simpler computer (LEARNER) with a 3-step coach on turn 1; SETTINGS >
+  DIFFICULTY (LEARNER / FIGHTER); HOW TO PLAY > SHOW ME AGAIN.
+- END CARD: one line on why you won or lost from the fight log, each judge's rounds, damage by round, the whole log one click away.
+- LOOK: the ground on our own rendered fighters with one smooth camera move to top-down and back; the waiting fighters play one
+  continuous take (no stance jumps); a livelier menu background. MMA kit (open-finger gloves in each fighter's colour, bare feet,
+  trunks) is being rendered - some frames may still show boxing gear.

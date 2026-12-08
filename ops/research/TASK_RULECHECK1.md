@@ -1,7 +1,8 @@
 # TASK RULECHECK1 - machine checks on Rules 1.6: reachability, producer / consumer, hidden information, the second answer, every refusal says why (S609)
 
 Kind: checks only (node engine), no rule or content change. Model: any strong coder. Discipline: test engineering, card-game rules.
-Seat: Arena (cloud, the public code mirror ICOON-Studio/FightCamp-lite; everything there is public - code only).
+Seat: console worker on the PC, in the main checkout E:/FightCamp/Lean (it only ADDS its own files; commit them by pathspec:
+`git commit -- <your files>`, other sessions work in the same checkout). (Was Arena; moved S609 - no browser seats.)
 
 ## Why
 The owner's designer sent a reconciliation of the fight rules (docs/S608_RECONCILIATION_AND_NEXT_WORK.md, section 4 "What to keep",
@@ -38,7 +39,7 @@ None: checks only, nothing they report feeds back into the rules in this task.
 
 ## Not allowed
 No change to rules_v*.json, content_v*.json, rulings.json, the engine or the page - read only, except the OWNS files. Never delete
-or weaken an existing check or test. Do not press any "Merge PR" button; open a PR on branch arena/rulecheck1.
+or weaken an existing check or test. Commit on main by pathspec and push; never git add -A, never a bare stash / reset --hard / checkout . / clean.
 
 ## Contract
 - OWNS: proto/mmaduel/engine/check_rulecheck1.mjs, proto/mmaduel/engine/rulecheck1/, docs/RULECHECK1_RESULT.md

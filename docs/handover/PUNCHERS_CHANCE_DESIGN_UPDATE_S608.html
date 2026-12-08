@@ -33,22 +33,25 @@
 <main>
 
 <h1>Puncher's Chance - progress and open design issues</h1>
-<div class="byline">8 Dec 2026 &middot; for the designer, from the dev team (Claude) &middot; page v0.608.6, the .exe matched to it</div>
+<div class="byline">8 Dec 2026, updated in the evening &middot; for the designer, from the dev team (Claude) &middot; page v0.608.9, the .exe matched to it</div>
 
 <h2>Where the game stands</h2>
 <p class="lead">The fight core is playable and balanced by the numbers, but not yet good enough to lock: critics score it 5 to 6.5 out of 10 against a bar of 7, and too many turns still leave the player with nothing to do.</p>
 <ul>
   <li><b>The game:</b> Puncher's Chance, a one-on-one MMA card duel (a deckbuilder fight). Four fighters: Pressure Boxer, Range Kickboxer, Chain Wrestler, BJJ Technician. The Godot .exe is the product; the web page is the test bench and the spec the .exe copies.</li>
-  <li><b>Today's state:</b> page v0.608.6, the .exe matched to it. Rules 1.6 became the default today (owner's call).</li>
+  <li><b>Today's state:</b> page v0.608.9, the .exe matched to it. Rules 1.6 became the default today (owner's call); TEST 1.7 (a deck fix for the strikers' dead turns) and TEST 1.6kd (knockdowns worth more) can be picked to try.</li>
   <li><b>What works:</b> the Read (see a hidden card, answer it right, hit back 3) is the strongest mechanic, measured at +12.2 points of win rate on Rules 1.6 (the +14 figure was the ANSWER2/3 trial arm A2R on 1.5 without the Boxer fix, 14.4, which failed 3 gates and was not shipped). All 10 balance gates pass on 1.6; every fighter wins 47 to 53%.</li>
   <li><b>What does not yet:</b> dead turns (turns with zero or one attack you can play), clarity of why things happen, and the feel of the motion.</li>
   <li><b>Approved order after the fight is locked:</b> the fighter scale-up (trained moves become cards, upgrades, belts, schools by origin), then a 2-hour .exe, then strangers playing it.</li>
 </ul>
 
 <h2>What changed in the build on 8 Dec</h2>
-<p>Ten changes landed on the page and in the .exe, newest first.</p>
+<p>Thirteen changes landed on the page and in the .exe, newest first.</p>
 <table>
   <tr><th>Version</th><th>Change</th><th>Why</th></tr>
+  <tr><td class="num">0.608.9</td><td>Shaky legs fixed: each fighter plays his waiting take in one piece (0 jumps in 4.3 min, was 3-5 every 10 s); a 0.4 s step home before the exchange</td><td>Owner: both fighters' legs shook, movement erratic</td></tr>
+  <tr><td class="num">0.608.8</td><td>The critics' five: hand on screen and one click a card (6.5 -> 3.3 clicks a turn), his empty turns play themselves, why-you-lost end card, first bout v the simpler bot with a 3-step coach, DIFFICULTY setting, the range sentence; TEST 1.7 (Kickboxer Short Knee, Boxer weaker Long Jab: Kickboxer dead turns 71% -> 59%, all gates kept)</td><td>Owner's yes to all five</td></tr>
+  <tr><td class="num">0.608.7</td><td>TEST 1.6kd, knockdowns worth more: the downed man rises with 2 less breath, 2 strip places next turn, +1 on head hits for the round, loses a Read; the scorer gains 2 Momentum and a Read. A trailer who scores a knockdown wins 71% (52% before), gates unchanged</td><td>Owner: knockdowns worth more</td></tr>
   <tr><td class="num">0.608.6</td><td>Livelier menu background: camera push, fighters lunging in turns, light beams, crowd flashes, matchup cycling</td><td>Owner: the background barely moved</td></tr>
   <tr><td class="num">0.608.5</td><td>Rules 1.6 are LIVE for new fights and the Gauntlet; 1.4 kept as OLD 1.4</td><td>Owner's yes after his BJJ had no attack on turn 1</td></tr>
   <tr><td class="num">0.608.4</td><td>BACK button on the card panel; his-turn header explains the counter; one version number in the .exe</td><td>Owner asks</td></tr>
@@ -125,19 +128,31 @@
   <tr><td>The approved order</td><td>Lock the fight, then the fighter scale-up, then a 2-hour .exe, then strangers</td></tr>
 </table>
 
+<h2>Your reconciliation (S608): our answers</h2>
+<p>Received and agreed. The old v1.2 rebuild package is not an implementation source; Rules 1.6 + rulings.json are. What we did with each point:</p>
+<table>
+  <tr><th>Your point</th><th>Done</th></tr>
+  <tr><td>Split dead turns into four kinds; test the four levers one at a time v LIVE 1.6, two bands last</td><td>The DEADTURN2 brief follows it word for word (running)</td></tr>
+  <tr><td>Reusable checks from v1.2 (graph, producer / consumer, hidden information, refusal reasons, determinism)</td><td>RULECHECK1 (running), on 1.6 data, checks only</td></tr>
+  <tr><td>+14 v +12.2 Read premium</td><td>Resolved: 14.4 was the trial arm A2R (second answer without the Boxer fix, on 1.5), which failed 3 gates and was not shipped. Rules 1.6 measure 12.2. The summary line above is corrected.</td></tr>
+  <tr><td>Knockdowns stay TEST until measured and approved</td><td>Yes: TEST 1.6kd is pickable, LIVE unchanged. Measured already: knockdowns a bout, first-knockdown wins, trailer-knockdown wins, the chance's turns and robberies, finishes. Still to measure: second knockdowns, upsets when ahead, by round and matchup, and whether the downed man's choices after he rises matter</td></tr>
+  <tr><td>Beginner access as a measured issue</td><td>Into the second critic round (see Next)</td></tr>
+  <tr><td>Scale-up tables not invented</td><td>Agreed: specified and approved before any code, after the fight is locked</td></tr>
+  <tr><td>Dead-turn figure</td><td>57% is Rules 1.6; TEST 1.7 measures 54% (Boxer 65%, Kickboxer 59%)</td></tr>
+</table>
+
 <h2>Work running now and next</h2>
-<p>Four pieces of work are running; each comes back measured, with before / after films or stills for the owner.</p>
+<p>Three pieces of work are running; each comes back measured, with before / after films or stills for the owner. The critics' five, knockdowns and shaky legs have landed (table above).</p>
 <table>
   <tr><th>Work</th><th>What it delivers</th><th>Status</th></tr>
-  <tr><td>The critics' five fixes</td><td>Hand on screen and one click a card, why-you-lost end card, gentler first bout, a measured deck fix for the strikers' dead turns, the range sentence</td><td>Running, first page parts pushed</td></tr>
-  <tr><td>MMA kit, stage 2</td><td>Gloves in each fighter's colour, cleaned glove edges, every fighter frame re-rendered</td><td>Running</td></tr>
-  <tr><td>Knockdowns worth more</td><td>Four knockdown variants measured with and without the puncher's chance; a winner becomes a TEST set</td><td>Running</td></tr>
-  <tr><td>Shaky legs</td><td>The fighters' waiting motion measured frame by frame and fixed on page and .exe</td><td>Running</td></tr>
+  <tr><td>Dead turns, round 2 (DEADTURN2)</td><td>Your method: turns split four ways (forced empty / one option / one attack plus real choices / several attacks); two-range cards, a limited hand swap, range as a cost, each alone v LIVE 1.6 on common seeds, same bots, seat swaps, fighter numbers unchanged; two striking bands only if all three fail; the winner becomes TEST 1.8 for the owner</td><td>Running</td></tr>
+  <tr><td>Rules checks (RULECHECK1)</td><td>Your section 4 checks on Rules 1.6: reachability graph, producer / consumer, hidden information (mutation test), the second answer at most once, every refusal says why, determinism; each shown failing on a planted bug</td><td>Running</td></tr>
+  <tr><td>MMA kit, last 88 runs (MMAGEAR1C)</td><td>Every fighter frame in the MMA kit with corner-colour gloves; merged whole so no bout mixes kits</td><td>Running</td></tr>
 </table>
 <p>Next, in order:</p>
 <ol>
-  <li>Dead turns, round 2: measure the three design levers (two-range cards, a hand swap, range as a cost) on the instrument, with the dead-turn count as the target; what keeps every gate becomes TEST 1.7.</li>
-  <li>A second critic round on the fixed build: the fight is locked at 7 or more and the owner's own play-through.</li>
+  <li>Dead turns, round 2 (running, see above); the winner becomes TEST 1.8 for the owner's play.</li>
+  <li>A second critic round on the fixed build, also measuring what you asked for a new player (first-bout completion, win rate, illegal attempts, hint use, can they say why a card was refused) and the knockdown numbers still missing (second-knockdown rate, upset rate when ahead, by round); the fight is locked at 7 or more and the owner's own play-through.</li>
   <li>The owner's filming session for the animation lifts: round start, back on the cage, head kick, bell walk-back; then the ground animation pieces.</li>
   <li>The fighter scale-up (the approved next step): trained moves become cards, upgrades, real belts, six fighting schools by origin.</li>
 </ol>
