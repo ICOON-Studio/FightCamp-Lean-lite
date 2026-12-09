@@ -73,15 +73,51 @@ const MAP := {
 	"fp_dummy_cover": [[KEY_F3], [], []],
 }
 ## the practice room's card (FreeHud shows it when a dummy stands in the ring)
-const CARD_PRACTICE := [["W A S D", "move round him (two keys: diagonal)"], ["SHIFT", "quick step"], ["J K", "jab, cross"],
+const CARD_PRACTICE := [["W A S D", "move: W away from the camera, S toward it, A / D left, right"], ["SHIFT", "quick step"], ["J K", "jab, cross"],
 	["U I O", "lead hook, rear hook, uppercut"], ["P", "overhand"], ["L / S + punch", "to the body"], ["Q E", "slip left, right"],
-	["C  R", "duck, pull back"], ["SPACE", "guard"], ["F1 F2 F3", "he jabs / moves / covers"], ["RIGHT MOUSE", "turn the camera"],
+	["C  R", "duck, pull back"], ["SPACE", "guard"], ["F1 F2 F3", "he jabs / moves / covers"], ["RIGHT MOUSE", "turn the camera (drag)"], ["WHEEL", "zoom"],
 	["V", "ring camera"], ["T", "takes panel"], ["H", "this card"], ["ESC", "back"]]
 const PRESS_KEYS := ["fp_slip_l", "fp_slip_r", "fp_duck", "fp_pull"]
 ## the key card, in the order it is shown: [keys, what]
-const CARD := [["W A S D", "move  (A / D circle the bag)"], ["SHIFT", "quick step"], ["J", "jab"], ["K", "cross"],
+const CARD := [["W A S D", "move: W away from the camera, S toward it, A / D left, right"], ["SHIFT", "quick step"], ["J", "jab"], ["K", "cross"],
 	["U", "lead hook"], ["I", "rear hook"], ["O", "uppercut"], ["L", "body shot"], ["S + punch", "to the body"],
-	["SPACE", "guard"], ["H", "this card"], ["ESC", "back"]]
+	["SPACE", "guard"], ["RIGHT MOUSE", "turn the camera (drag)"], ["WHEEL", "zoom"], ["H", "this card"], ["ESC", "back"]]
+
+const STEP_KEYS := ["fp_forward", "fp_back", "fp_left", "fp_right"]
+const CAM_SPLIT := 0.38   # a screen direction within ~67 deg of a step's own way takes that step (two keys -> a diagonal)
+
+
+## CAMPAD1 (S609 owner: "in the practice room when i press w it goes left and to move forward i need to press d"):
+## the move keys as the PLAYER sees them - W away from the camera, S toward it, A / D screen left / right - turned into
+## the steps the boxer has, which go round the man he faces (in = toward him, left = the boxer's circle the A step takes).
+## raw: the four keys held; cam: the camera's basis; to: from the boxer to the man (or the bag); left_way: the world
+## direction the boxer's fp_left step moves him (the ring reads it from the step itself).
+static func camera_keys(raw: Dictionary, cam: Basis, to: Vector3, left_way: Vector3) -> Dictionary:
+	var out := {}
+	for a in STEP_KEYS:
+		out[a] = false
+	var fwd := Vector3(-cam.z.x, 0.0, -cam.z.z)
+	var right := Vector3(cam.x.x, 0.0, cam.x.z)
+	if fwd.length() < 0.01 or right.length() < 0.01:
+		return raw.duplicate()
+	var f := (1.0 if bool(raw.get("fp_forward", false)) else 0.0) - (1.0 if bool(raw.get("fp_back", false)) else 0.0)
+	var r := (1.0 if bool(raw.get("fp_right", false)) else 0.0) - (1.0 if bool(raw.get("fp_left", false)) else 0.0)
+	var want := fwd.normalized() * f + right.normalized() * r
+	if want.length() < 0.1:
+		return out
+	want = want.normalized()
+	var t := Vector3(to.x, 0.0, to.z).normalized()
+	var l := Vector3(left_way.x, 0.0, left_way.z)
+	l = (l - t * l.dot(t)).normalized()
+	if l.length() < 0.5:
+		l = Vector3(t.z, 0.0, -t.x)
+	var a_in := want.dot(t)
+	var a_left := want.dot(l)
+	out["fp_forward"] = a_in > CAM_SPLIT
+	out["fp_back"] = a_in < -CAM_SPLIT
+	out["fp_left"] = a_left > CAM_SPLIT
+	out["fp_right"] = a_left < -CAM_SPLIT
+	return out
 
 
 static func ensure() -> void:

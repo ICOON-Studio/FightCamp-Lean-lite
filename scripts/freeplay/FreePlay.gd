@@ -75,10 +75,23 @@ func _process(delta: float) -> void:
 	ring.lens.stick(Input.get_joy_axis(0, JOY_AXIS_RIGHT_X), Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y), delta)
 	if panel.visible:
 		return
+	var raw := {}
+	for a in K.STEP_KEYS:
+		raw[a] = Input.is_action_pressed(a)
+	var want := steps_for(raw)   # CAMPAD1: W away from the camera, A / D screen left / right
 	for a in ["fp_forward", "fp_back", "fp_left", "fp_right", "fp_quick", "fp_guard"]:
-		var on := Input.is_action_pressed(a)
+		var on := bool(want[a]) if want.has(a) else Input.is_action_pressed(a)
 		if on != bool(ring.boxer.held.get(a, false)):
 			ring.boxer.hold(a, on)
+
+
+## CAMPAD1 (S609): the four move keys as the player sees the screen -> the steps round the man (FreeKeys.camera_keys).
+func steps_for(raw: Dictionary) -> Dictionary:
+	var b = ring.boxer
+	if ring.camera == null or b == null or b.node == null or b.bag == null:
+		return raw
+	var to: Vector3 = b.bag.global_position - b.node.global_position
+	return K.camera_keys(raw, ring.camera.global_transform.basis, to, Vector3(to.z, 0.0, -to.x))
 
 
 func _input(e: InputEvent) -> void:
