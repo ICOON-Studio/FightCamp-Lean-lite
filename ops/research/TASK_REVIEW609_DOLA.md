@@ -15,7 +15,7 @@ Measured on 4,800 computer bouts (two thinking bots): every fighter wins 49-53%,
 reading beats not reading by 14.6 points, 10% of turns have no attack, finishes 52% (KO 37, submission 12, decision 48).
 
 The pictures attached: the fight screen (page and game), the tale of the tape, the knockdown banner, the rules pick screen.
-If your browser can open http://127.0.0.1:8797/mmaduel/web/mmaduel.html (this PC, no login), play at least 2 bouts there.
+Judge from this brief and the pictures only - do not open any link (S610: opening the page replaced this chat).
 
 Return (plain text, no code):
 1. SCORES out of 10 with one line of why: LOOK / CLARITY + FIRST FIVE MINUTES / DEPTH / BALANCE. PLAY (fun) ONLY if you played

@@ -1,53 +1,52 @@
-# S610 handover (written 2026-12-09 ~04:30 by S609, Opus 5.5). REWRITE this file at the next handover - never append.
+# S611 handover (written 2026-12-09 ~12:00 by S610, Opus 5.5). REWRITE this file at the next handover - never append.
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 
 ## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
 
-## STATE: page + .exe v0.609.7, RULES 1.9 LIVE (his Q-447 "Yes, make 1.9 LIVE"). Pick list: LIVE 1.9 / TEST 1.6kd / OLD 1.6 /
-OLD 1.5 / OLD 1.4. The ops board has a PLAY bar at the very top (PAGE / ONLINE / .EXE + "TRY TEST x.y" named after the newest
-TEST row of proto/mmaduel/web/loader.mjs RULESETS - his "make a biutton with the test version as name").
-S609 landed (all merged, tested, published): IDLEFIX1 shaky legs; RULECHECK1 + RULEFIX1 (hidden card no longer leaks, every grey
-answer / fizzle / no-effect says why); DEADTURN2 (off-range strike +1 breath -2 hit; no-attack 13.6 -> 9.4%); CAGE1 (a clean close
-shot walks him onto the cage, each point his strikes 7% less likely; cage x2.7); HUDTOP1 (top panels readable, no black plate);
-HUDTOP2 (attributes off the fight screen into a profile card - click a fighter's portrait or name); MMAGEAR1C (MMA kit on all 269
-runs + ground); CAMPAD1 (practice room: W away from the camera); a miss says "HAD 90% TO HIT / the 10% came up".
+## STATE: page + .exe v0.609.10, RULES 1.9 LIVE, TEST 2.0 (= 1.9 + knockdowns worth more) on the pick list and the board's
+TRY TEST 2.0 button. Online test page published at v0.609.10; Builds/FightCamp.exe exported 11:10 at v0.609.10.
+S610 landed (all merged, tested, published): KD20 (TEST 2.0: first knockdown wins 86 -> 93%, 10/10 gates); BANDFIX (his hidden
+Cage Cut says ATTACK · PUSH, not GRAPPLE - his "why is it shown that it is grapple attack ?"; re-measured, nothing moved;
+docs/BANDFIX_RESULT.md); GAUNTLETBIO (Q-S294-448 "Yes, show them": each Gauntlet opponent's nickname, country and ring intro on
+the tale of the tape - style-neutral because his style changes per run; drafted by Strata, edited by Claude).
 
-## RUNNING (yours - collect it)
-- KD20 - Opus console, terminal tab c14 of S609, wt/kd20 branch kd20 (ops/research/TASK_KD20.md): TEST 2.0 = LIVE 1.9 + knockdowns
-  worth more (his "Yes, make TEST 2.0"), re-measured on the instrument; page + game; the board's TRY button named TEST 2.0. Merge by
-  diff after its checks; open its stills; publish + export.
+## THE TOURNAMENT = THE CRITIC ROUND (Q-S294-449 "Yes, run it"; brief ops/research/TASK_REVIEW609.md + its Addendum S610)
+Judges: Fable, Dola, Ziva. Players: Gemma, Strata (beginner measures, done: docs/review609/LLMPLAY_RESULT.md - the points budget
+and range legality are the top confusions; Gemma has 4 of 8 bouts, run the rest ALONE: its 12 GB model put the PC on RED).
+- FABLE: Fable 5.2 console, terminal tab c2 of S610, main checkout, writes docs/review609/fable/ ONLY, no git. Collect: read
+  REVIEW609_FABLE.md + its 10/10 page, commit the folder.
+- DOLA: Cici app (restarted with the debug port 9333, his yes), a NEW chat with the brief ops/research/TASK_REVIEW609_DOLA.md + 5
+  stills; it opened the local page 127.0.0.1:8797 and plays. Collect: `python ops/Tools/cici/cici.py read --out <file>`, look for
+  "REVIEW609 DOLA DONE", write docs/review609/REVIEW609_DOLA.md (a curated copy; the read is a raw capture).
+- ZIVA: not started. Its editor (`ops/Tools/godot_hidden.ps1 -e --path E:/FightCamp/wt/ZIVA_LEAN`, chat 127.0.0.1:7012 in the
+  built-in pane) waits for MMAGEAR1D's windowed renders to end (never two windowed Godots). Prompt ready:
+  E:/FightCamp/tmp/ziva_review609_prompt.txt (the .exe v0.609.10).
+Then: docs/review609/SUMMARY.md (scores side by side, the ranked top-5 fixes, every synergy proposal) -> 7+ = lock the fight
+after his play-through -> the fighter scale-up with the synergies (his "when we will start adding more synergies/mechanics":
+told him after the lock, earliest Fri 11 Dec). Each judge's improvement goes to the instrument (KD20's: proto/mmaduel/engine/
+kd20/measure_k20.sh) before it becomes a TEST set.
 
-## FIRST, IN ORDER
-1. THE WAITING TAKE IS STILL IN BOXING GEAR (seen on docs/hudtop2/P_you_card_web.png: blue boxing gloves + boots while they wait).
-   MMAGEAR1C left life_lg* (IDLEFIX1's take) on purpose. Brief MMAGEAR1D: re-render the waiting take (page wait_lg / wait_lg_r2 and
-   the game's life_lg .. life_lg6, life_* moves) in the MMA kit, keeping the six pieces' boundaries and 242 pictures a man, then
-   `python docs/idlefix1/make_docks.py`, the IDLEFIX1 checks, the frame scan (tools/mmagear1_scan.py) over the waiting set too.
-   TRAP: import first in a fresh worktree (memory reference_mmagear1c_import_trap_s609) or the gloves are skipped silently.
-2. His New World idea - DESIGN DECIDED, built only after the fight is locked: docs/NWBUILD1_COMPARE.md (five blind designs:
-   Fable, Opus, Antigravity, Arena, Gemini 4 Neon) + his picks: Q-444 "Carry over (career)", Q-445 weigh-in "No, cut it", Q-446
-   "Power Speed Grappling RingIQ Cardio". Claude's forks: no Reads bought with points, bars 1-10, thresholds 4/7/10, art pips,
-   3x3 trees + capstone, 2 signature slots, 4 venues / 8 bouts. Memory project_nwbuild_picks_s609.
-3. The second critic round (ops/research/TASK_REVIEW609.md, three FRESH seats) on v0.609.7 / LIVE 1.9 + his designer's beginner
-   measures + knockdown numbers -> lock the fight at 7+ and his play-through.
-4. Open for him: the striker mirror's breath problem
-   (DEADTURN2: a balance change). For the designer: HIGH_KICK / PUSH have no specialist answer card (RULECHECK1 G).
-5. His filming session (ANIM30C), the ground pieces (ANIM30B), then the fighter scale-up.
+## RUNNING (yours - collect)
+- MMAGEAR1D - Opus console, terminal tab c1 of S610, worktree E:/FightCamp/wt/kd20 branch mmagear1d (ops/research/
+  TASK_MMAGEAR1D.md): the waiting take in the MMA kit. Merge by diff after its checks; open its stills + films; publish + export.
+- REVIEW609 Fable (c2), Dola (Cici chat) - above.
 
-## HIS DESIGNER (S609)
-docs/S608_RECONCILIATION_AND_NEXT_WORK.md is the method for the fight core. Our answers: docs/handover/PUNCHERS_CHANCE_DESIGN_UPDATE_S608.html
-+ Claude Doc https://claude.ai/artifact/PfXdLKjcsRZ9ThU7AQ1ymu (both at v0.609.2 - add 1.9 LIVE, cage, profile card, NW picks).
+## STRATA (his "can you install this", "how can we use strata ?", "can you assign strata tasks ?")
+Installed: %LOCALAPPDATA%\Programs\Strata, model Inkling-2-Mini GSQ-RCO IQ3_S in E:\Strata\models (Qwen4 Compact was 34.5 GB in
+the app - too big). API http://127.0.0.1:47831/v1 (its Settings port), `ops/Tools/strata_seat.py` (needs reasoning_effort none;
+the tool and llmplay send it). Tasks: ops/AgentComms/strata/ (prompt -> out.json + README review). Drafts only, Claude reviews.
+Its window is on his SHARP LCD. Memory: reference_strata_install_s610.
 
-## SEATS
-- Grok bots (Kalli, John, Maria) OUT: gbot 401 "requires an Ultra subscription or a Premium self-serve team seat" (roster out_why).
-- Arena works in the BUILT-IN browser pane (tab "seed", signed in, repo FightCamp-Lean-lite). Never his Chrome.
-- Antigravity: CLI agy (file tools only, folder E:/FightCamp/wt/...) or the DESKTOP app (computer use; Gemini 4 Neon High;
-  "/brainstorming" action; quota 99% weekly / 96% 5-hour on 9 Dec). It is on his second monitor (SHARP LCD).
-- Console workers: launcher .ps1 run as `powershell -NoProfile -ExecutionPolicy Bypass -File <launcher>` in a terminal tab.
+## HIS VIDEO (C:/Users/user/Downloads/IMG_4443.MOV, "will this work?")
+Answered: partly - steady 60 fps phone is right; reshoot in fitted clothes, barefoot/trainers, side-on 45-90 deg, phone at
+waist height and closer (body 3/4 of the frame), landscape, start/stop in stance; the ANIM30C list (bell walk side-on ~3 s,
+round start, back on the cage = his plain wall, head kick), 3 takes each. The clip can still test the tool chain.
 
-## PC
-Froze 8 Dec 21:21 (no dump; 17:10 was a power cut). WinDbg installed (cdb path in memory reference_pc_crash_debug_s609), kernel
-dumps + Ctrl+ScrollLock on. Last AMD driver TDR 7 Dec 02:07 (flip queue). E: ~21 GB free; retire done worktrees (cage1, agy_nwbuild1).
-Nightly 9 Dec: pass 513 / fail 37, palette_guard the known red (NIGHTRED609).
+## OPEN FOR HIM / HIS DESIGNER
+Striker mirror no-attack 23% (breath vs decks). PUSH and HIGH_KICK have no specialist answer card (RULECHECK1 G). Designer page
+docs/handover/PUNCHERS_CHANCE_DESIGN_UPDATE_S608.html at v0.609.9 + 1.9 numbers; the Claude Doc PfXdLKjcsRZ9ThU7AQ1ymu has an "Update 9 Dec (v0.609.10)" section on top.
 
-## NUMBERS
-Weekly Claude limit high (~90%+), resets Thu 10 Dec 16:00. API credit ~$0-9 left.
+## SEATS / PC
+Grok bots OUT (gbot 401). Claude weekly limit 92% at 11:40, resets Thu 10 Dec 16:00. E: ~20 GB free (AMBER line). Gemma's model
+needs the PC to itself. He plays ArcheAge beside our jobs (fine); NBA 2K26 only after the GPU is freed (renders paused, Strata
+model unloaded) - he was told.
