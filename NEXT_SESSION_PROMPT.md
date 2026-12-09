@@ -26,6 +26,8 @@ LIVE only on his yes.
 Breath on 1.9: FLR 8/10 (W v K 63.3, strikers 45.3), FLR+BRE 7/10 (finishes 60.8, BJJ v W 65.5, BJJ beats all) but stuck turns
 11.0 -> 4.2% and no-attack 10 -> 4.5% - grapplers stop gassing. Tuning measuring (chain br1wldl96): FLS (floor only standing) +
 BRE1 (Breathe +1), alone and with SND. Pick the first arm with all gates (or 9/10 on first-activator only) -> TEST 2.1.
+STRONG CANDIDATE ALREADY: BRM+SND+FLR+BRE (TEST 2.0 + his 5-turn rule + floor + Breathe +2) = 9/10, fighters 50.9 / 47.0 / 49.8 /
+52.4, nobody beats all three, worst pairing W v K 58.2, finishes 60.0 (the likely miss - bar 45-60). Compare with BRM+SND+FLS+BRE1.
 
 ## RUNNING (yours - collect; merge by diff after check_workflow; open stills; publish + export)
 - FEETFIX1 - terminal c4, wt/kd20 branch feetfix1 (TASK_FEETFIX1.md): bare feet point down like a dancer's; fix the take, re-render.
