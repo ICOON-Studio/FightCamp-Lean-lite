@@ -1112,3 +1112,150 @@ usage at equal budget or if players cannot predict their band without counting b
   decision share <= 50% gate.
 
 ---
+
+## 6. The Gauntlet map: a branching fight circuit
+
+Today's Gauntlet is one straight line of 8 bouts (`run_rules.json`). The owner's ask - *"make map with different locations
+for the player to select and go to make the gauntlet more interesting"* - should add **route judgment** without turning the
+duel into a travel sim or breaking the measured 8-bout economy.
+
+### 6.1 Shape: four venues, three columns each, eight bouts and four camp stops [proposal]
+
+- A run is a **forward-only circuit of 12 stops across 4 venues (Acts)**. Each venue has **3 columns**:
+  - **Column A - Undercard / League bout:** **2 Bout nodes** to pick between (different opposing art, school or rules chip).
+  - **Column B - Around the venue:** **2–3 non-bout stops** drawn from **Gym / Training**, **Coach / Shop**, **Sparring
+    event**, **Rest / Physio** (always at least two distinct kinds; Act IV Column B always includes Rest or Coach).
+  - **Column C - Main card:** **1 standard Bout + 1 Tough Fighter (Rival)** to choose between in Acts I–III; in Act IV,
+    Column C is the **Champion**.
+  - Choosing one node in a column opens the linked nodes (usually both, sometimes a cross-link) in the **next** column. No
+    backtracking, no repeating a cleared node.
+- **Every run therefore has exactly 8 scored bouts** (4x A + 3x C + Champion) and **4 camp stops** - today's W/L-out-of-8
+  tally, purses, pity timer (`pityEvery 3` counts scored-bout offers) and loss-answer rule keep their shape.
+- **Losses do not end the run early** (as built today). At the end:
+  - **Circuit clear:** all 8 bouts fought; end screen shows `YOU WON X OF 8`, deck `start -> end`, cuts, cash banked and why
+    the key bouts turned.
+  - **Belt won:** **beat the Champion AND finish with >= 5 wins of 8**. Pays the title bonus and credits the **real grade /
+    belt gate** (ARTS_SCOPE: a major tournament/title can skip minimum belt time when eligible).
+  - **Contender clear:** beat the Champion with **<= 4 total wins** - full final purse and Art XP, **no belt skip**, next
+    circuit opens a direct title eliminator.
+
+### 6.2 Locations, their fighters and their rules twists [proposal]
+
+Every twist is **data on the venue / node's RULESET card + shown boosters**, never a bespoke code branch (ARTS_SCOPE 3:
+legal lines, judge mode, tie-up length, edge meaning, referee SET triggers, `sta0` / `fat` start, boosters). Both men see the
+badge before the route is chosen; symmetric twists hit **both** fighters.
+
+| Venue (Act) | Look & place | Opponent builds | Rules twist on its nodes (picked per node, shown on chip) |
+|---|---|---|---|
+| **I. Local Club - Interclub Hall** | folding chairs, club crest, coach at ropes; your home gym hosts | **Club band:** **6–9 AttrP**, art ranks **1–5**, no ultimate, **<= 2 actives**, school starter or plain novice; boosters **0** (C Rival may show +1 health) | **Club smoker:** both men start with **+1 breath** (`sta0 + 1`, cap 10) and `once_fight` cards are greyed under novice interclub rules. A brand-new fighter's first-ever bout uses **LEARNER** + 3-step coach (S609); later bouts use FIGHTER bot. Alt lane: **Open mat interclub** (standard LIVE 1.6 / locked TEST rules, no twist) |
+| **II. Regional Show - Small Hall or Sports Cage** | lights, walkout banner, regional belt on a table; neighbouring cities | **Regional band:** **10–13 AttrP**, ranks **5–10** (Grade 1), up to **3 actives**, no ultimate; boosters **0 to +1 health / +1 breath** | **Small-cage night:** cage edge; first successful `cage_cut` each round adds **+1 extra CAGE_PRESSURE** (still cap 3). Alt: **Kick commission night:** ring edge + kick rules with **kick quota** (< 2 kicks in a round = -1 judge point, scaled from WAKO Art. 6 per ARTS_SCOPE); grapplers warned before choosing |
+| **III. National Tournament - Eliminator Bracket** | bracket board, two mats / one spotlight cage, press row | **National band:** **14–17 AttrP**, ranks **10–15** (Grade 2), **one ultimate allowed**, 3 actives; boosters **+1 health / +1 breath** (Rival: +2 health or +1 Read, shown) | **Same-night bracket:** both men start at **fatigue 1** (symmetric two-bouts-in-one-night rule; Rest's Ice & flush clears your starting 1); purse **+$25**. Alt: **Open scoring & strict breaks:** each judge's round card is shown at the bell; referee SET trigger breaks a **2nd consecutive clinch** immediately under striking rulesets, `standAfter = 2` strictly. Grappling lane: **Submission qualifier:** `standAfter = 3` replaces base 2 (Control's +1 still caps at 4), judge WEIGHT mode scores advances & sub attempts higher |
+| **IV. Overseas Card - Title Night** | host arena, flags of the **schools represented**, main-event poster | **Title band:** **18–20 AttrP**, ranks **15–20** (Grades 3–4), **one ultimate + 3 actives**, one of ARTS_SCOPE's six pilot school kits; boosters **+2 health / +1 breath** (Champion: +2 health / +1 breath / **+1 Read**, as today's bout 8) | **Host tradition card:** venue ruleset follows the host school - e.g. **Bangkok stadium** (Thai held tie-up, inside position & knees legal), **Rio no-gi pavilion** (`standAfter 3`, submission judge weight), **Tokyo hall** (2-Grip jacket rules or clean-point amateur invitational), **Caucasus cage card** (cage wall + ABC aggression/cage order), **Philadelphia arena** (boxing-ring ropes + counter window emphasis), **Havana invitational** (amateur points judge mode, open scoring). **Championship corner** at title bout: round-3 break gives both corners **+1 extra breath** (`breakSta +1` on the last bell only) |
+
+**Fighters on the map:** all opponents are **fictional generated characters** with a name, art(s), attribute spread, tree
+picks, 3 actives, Fight Load and a **school shown by country and flag** (training tradition, never a people's nature -
+ARTS_SCOPE 5). The eight stock names in `run_rules.json` (Danny Roe, Marco Vidal, Tomas Kerr, Ivo Brandt, Sami Okoro, Lev
+Marsh, Rui Castell, Owen Hale) seed Acts I–II; overseas fictional regulars carry the six pilot schools in Acts III–IV.
+
+**Fair opponent generation (seeded):** `makeRng(hashSeed(run.seed, 'map'))` lays out venues, stop kinds, opponent builds and
+offers reproducibly. Rules: each act offers **>= 2 different opposing arts**; never **3 bouts in a row** against the same
+art; at most **2 opponents per run** drawn from your build's weakest matrix cell unless you voluntarily pick a Rival node
+whose art & school are shown up front; every generated build passes `reach(...)` playability (no dead ground cards without an
+entry) and its band's AttrP / rank / slot caps.
+
+### 6.3 The seven stop kinds and exactly what each gives [proposal]
+
+| Stop kind | Scene & choice | Run-local gain | Persistent gain | Cost / cap |
+|---|---|---|---|---|
+| **1. Bout** | Versus -> full 3-round duel -> existing reward scene: **pick 1 of 3** real card faces or **SKIP +$35**; after a loss/draw **1 of 2** with **ANSWERS HIS `<family>`** when available; every 3rd bout offer shows a rare if pool has one | Purse **$100 W / $40 L or D**; card add or +$35; optional **1 cut** at **$50 + $25 x prior cuts** (`deckMin 15`, `deckMax 26`, `copiesMax 2`) | Fighter XP **100 W / 125 finish / 70 draw / 60 close loss / 40 loss**; Art XP **+10 main** (+4 finish/title) or +6 if <3 main-art plays; second art **half** (+5 / +3) if >=2 plays; levels -> **AttrP**, ranks -> **MP** | Half Fighter XP if opponent is >= 2 bands below you (min 20); `second_wind` stays out of offers until its v14 planner bug is fixed |
+| **2. Tough fighter (Rival / Elite)** | Named rival poster: full build, ultimate or rare active, one habit teased; win or lose -> rare-leaning 1-of-3 (win) or 1-of-2 answer (loss) | Purse **$150 W / $50 L**; on a **win**, also pick **(a) Drill one card -1 breath (floor 1)** for this run **or (b) +$40 sponsor bonus**; normal cut allowed | Fighter XP **x1.25** (**125 W / 156 finish / 88 draw / 75 close loss / 50 loss**); Art XP **+4 over a normal Bout**; opens **Learn it the hard way** drill if he beats you; rival added to your file | Counts as that column's scored bout; drill shares the -1 breath bucket (replaces SP/tree discount); bonus upgrade only on a win |
+| **3. Gym / Training** | Three pad-session cards: **Drill a move**, **Work with the art coach**, **Rebuild camp** | **Drill:** one run card gets **-1 breath** (floor 1; max 1 drill per card id, replaces other build discounts). **Rebuild:** pay normal attribute / tree respec fee or Attribute Token here | **Art coach:** **+6 Art XP** to one art and **half a school gap** (4 pad weeks' credit; all after 8) or opens one unlocked drill; **Rebuild:** re-spend refunded AttrP / MP | No purse, no Fighter XP; takes this venue's single camp stop |
+| **4. Coach / Shop** | Corner table with 4 plain actions: **Cut**, **Corner plan**, **Scout tape**, **Camp services** | **Cut:** up to **2 cuts** here at rising `$50 + $25/step` price. **Corner plan** (**$40**): buy/swap Corner card (Legs / Cut / Footwork Load 1; Body / Stand-up Load 2; Mat ride / Inside clinch Load 3). **Scout** (**$30**): pins 1 habit + 3 most-used cards of **both** next-column fighters | **Camp services:** **Attribute Token $250** (once per run, held cap 1) or paid tree/attribute respec; scouted habits stay in that rival's persistent file | Cash only; `deckMin 15`; re-slotting actives & Versus 11-cut stay free everywhere |
+| **5. Sparring event** | Pick 1 of 3 pad/spar goals matched to your deck (e.g. *land 2 kicks*, *stop a shot after a Read*, *get up from bottom once*, *win a round spending <= 2 breath on turn plans*); **one 4-activation round** vs a sparring bot (GREEDY / LEARNER), fresh bars, no damage carried out | Goal met: **+$25 gym stipend** or **+1 run drill reroll** (swap one run drill to another legal card). Missed: no cash | Goal met: **20 Fighter XP + 6 Art XP** (chosen art). Missed: **10 Fighter XP + 3 Art XP** | Paid **once per stop**; goals offered only where reachable by your deck (`reach`); no infinite farming |
+| **6. Rest / Physio** | Three quiet recovery cards: **Ice & flush**, **Corner reset**, **Video & breathing** | **Ice & flush:** clears Same-night bracket starting fatigue for your next bout and pads your **lowest-health-ratio zone +2** for that bout only. **Corner reset:** free active re-slot **plus swap 1 run-deck card** for 1 legal pool/Known card (respecting `copiesMax` & pre-grade second-art cap) | **Video & breathing:** **+4 Art XP** and reveals **1 habit** of your next opponent (kept in his file) | No Fighter XP; +2 zone pad is once for the very next bout (never stacks with itself) |
+| **7. Champion** | Title walkout vs the venue champion (public Title-20 build, one ultimate, 3 actives, school kit, shown boosters); standard post-bout scene, then run end | Purse **$250 W / $60 L**; end-of-run banking: **50% of unspent Run Cash** (rounded down) moves to **Fighter Savings** | Fighter XP **100 W / 125 finish / 60 close loss / 40 loss** (+**50 title bonus** on beating him); Art XP **+12 on belt win / +8 on contender win / +6 on loss**; **Belt won** (Champion W + >= 5 of 8) credits real grade/title-skip gate & opens next circuit tier + host venue pool | One per run, bout 8; belt never awarded below 5 wins |
+
+### 6.4 Run-local vs persistent (no hidden carry-over) [proposal]
+
+| Layer | Resets when you start a new Gauntlet? | Contents |
+|---|---|---|
+| **Run state** | **Yes** (fresh 16-card starter shaped by your equipped build) | Run deck adds & cuts, run-only `-1 breath` drills, temporary next-bout pads, Run Cash (starts **$0**), W/L record, `offers` / pity counter, scouted chips for this bracket |
+| **Fighter build (persistent)** | **No** | Fighter XP & level (**<= 20 AttrP**), five attributes, main + second art, Art XP & ranks (**<= 19 MP/art**), tree spends, Known moves unlocked by **`[CARD]` tree nodes & drills** (Gauntlet reward picks feed the **run deck**, not permanent Known moves, so careers never bloat), earned belts/grades, school & gap progress, 2 saved loadouts, **Fighter Savings** (pays between-run respecs / camps), rival files & unlocked circuits |
+
+Entering a run:
+- **Campaign Gauntlet:** bring your fighter's real level/belts; venue bands above your level are genuinely hard (XP anti-farm
+  only punishes farming far *below* you, never punching up), and cleared circuits unlock higher-tier circuits whose Club column
+  starts one band higher.
+- **Circuit (normalized) Gauntlet:** one toggle on the start card picks **Club / Regional / National / Title** normalization
+  for you and the whole map (like New World's PvP bracket) for a fair leaderboard / bot-instrument run; pays **half Fighter
+  XP**, full Art XP, no belt skip.
+
+### 6.5 One map, sketched (seed `PC-6103`, playing Build 1 "Fence & Collar") [proposal]
+
+Codes: `B` Bout, `R` Rival (tough), `G` Gym, `S` Coach/Shop, `P` Sparring, `T` Rest, `C` Champion. Boosters are
+`(HP+/breath+/Read+)`. School flags name training traditions; every named fighter is fictional.
+
+```
+ACT I: LOCAL CLUB            ACT II: REGIONAL SHOW          ACT III: NATIONAL ELIMINATOR         ACT IV: OVERSEAS TITLE NIGHT
+(Club 6-9 pts)               (Regional 10-13 pts)           (National 14-17 pts)                 (Title 18-20 pts)
+
+[1A B] Danny Roe        ┌──>[4A B] Ivo Brandt          ┌──>[7A B] Tomas Kerr             ┌──>[10A B] Caio Nunes
+ Boxer · smoker +1 br   │    KB · SMALL CAGE (0/0/0)   │    Wrestler · OPEN SCORING (1/1/0)  BJJ · Rio academy BR (2/1/0)
+ (0/0/0)             *==*    [4B B] Sami Okoro         │    [7B B] Lev Marsh                 [10B B] Kiet Srisai
+[1B B] Marco Vidal     *    Wrestler · KICK QUOTA      │    Boxer · SAME-NIGHT fat1 (1/1/0)   MT · Bangkok camp TH (2/1/0)
+ KB · open mat (0/0/0)  │    (0/0/0)                   │                                     Thai tie-up rules
+                        │                             │
+[2A G] Home pads        │  [5A S] Cutman & promoter    │  [8A P] Wrestler spar:              [11A T] Ice & flush /
+ drill / +6 AXP / respec*=   2 cuts · corner · scout*==*   Read+Sprawl goal (+20 FXP)      *==   corner reset / video
+[2B P] Novice spar      │  [5B G] Regional dojo pads   │  [8B T] Tournament physio           [11B S] Intl corner table
+ (+20 FXP / +6 AXP)     │    drill / gap work          │    clear bracket fat1               cuts · token $250 · respec
+                        │                             │                                  *
+[3A B] Niko Ferro    *==*  [6A B] Owen Hale          *==*  [9A B] Rui Castell                 [12 C] CHAMPION: Artyom Valev
+ BJJ · smoker (0/0/0)   │    Boxer · SMALL CAGE (1/0/0)│    KB · OPEN SCORING (1/1/0)     *==   Wrestler+Boxer · Caucasus RU
+[3B R] RIVAL: Kian Ward*   [6B R] RIVAL: Petr Sorin    │    [9B R] RIVAL: Ren Takahashi        U: Heavy Hips · 3 actives
+ Boxer+WR · +1 HP (1/0/0)    KB · KICK QUOTA (1/1/0)   │    KAR+KB · Tokyo dojo JP             · ABC cage · R3 bell +1 br
+                                                         · SAME-NIGHT fat1 (2/1/0)             · boosters (2/1/1) · purse $250
+
+* == one legal path: 1A -> 2A -> 3B -> 4A -> 5A -> 6B? (example ledger below takes 1A -> 2A -> 3B -> 4A -> 5A -> 6A/6B
+    -> 7A -> 8A -> 9B -> 10A -> 11A -> 12C; edges always join each column to both same-row & adjacent-row next nodes,
+    with one cross-link per act; full link list lives in map data, checked by a reachability test: every node reaches 12C.)
+```
+
+**Worked route ledger (entering at Level 6, Run Cash $0, starter 16 cards, Build 1 base Load 7):**
+
+| Stop | Result / choice | Run Cash | Deck (Load bulk) | Fighter XP | Art XP (Box / WR) | What changed on screen |
+|---|---|---|---:|---:|---:|---|
+| **1A Bout** Danny Roe (smoker) | **W decision**; take `left_body_hook` | $0 + $100 = **$100** | 16 -> **17** (+1) | +100 | +10 / +5 | `NEW Left Body Hook`; `100 -> 200` toward L7 |
+| **2A Gym** Home pads | Drill `hook` **-1 breath** (run) | **$100** | 17 (+1) | 0 | +0 | `hook 2 -> 1 br` (replaces SP Step +2 discount, never -2) |
+| **3B Rival** Kian Ward | **W**; take `pressure_burst` (18 cards); Rival bonus: take **+$40 sponsor** | $100 + $150 + $40 = **$290** | 17 -> **18** (+2) | +125 | +14 / +5 | `NEW Pressure Burst`; rival file updated |
+| **4A Bout** Ivo Brandt (small cage) | **Close L**; take `sprawl` (answers his kick/shot family as tagged) | $290 + $40 = **$330** | 18 -> **19** (+3 -> **Load 10 PLANTED**) | +60 | +6 / +3 | Versus warns `PLANTED: first MOVE +1 br`; why line names cage loss |
+| **5A Coach** Cutman & promoter | **Cut `reset_distance`** ($50, next cut $75); **Scout** both col-6 fighters ($30) | $330 - $80 = **$250** | 19 -> **18** (+2 -> **Load 9 BALANCED**) | 0 | 0 | `CUT Reset Distance 19 -> 18`; habits pinned on 6A / 6B |
+| **6A Bout** Owen Hale (small cage) | **W TKO (body/legs)**; **SKIP +$35** | $250 + $100 + $35 = **$385** | 18 (+2) | +125 | +14 / +5 | Purse & TKO tag; Load stays Balanced |
+| **7A Bout** Tomas Kerr (open scoring) | **W decision**; take 2nd `body_jab` | $385 + $100 = **$485** | 18 -> **19** (+3 -> **PLANTED**) | +100 | +10 / +5 | Round cards shown at bell; `NEW Body Jab (2)` |
+| **8A Sparring** Read + Sprawl goal | Goal met in 1-round spar; take **+$25** | $485 + $25 = **$510** | 19 (+3) | +20 | +6 / 0 | Goal tick; +20 FXP |
+| **9B Rival** Ren Takahashi (same-night) | **L**; **SKIP +$35** (already holds `sprawl` / `step_out`) | $510 + $50 + $35 = **$595** | 19 (+3) | +50 | +6 / 0 | Opens `Learn it the hard way: angle_reset` drill; running tally after 9B: **4 wins (1A, 3B, 6A, 7A), 2 losses (4A, 9B)** |
+| **10A Bout** Caio Nunes (Rio mat) | **W decision**; **SKIP +$35** and **cut `shoulder_feint`** ($75) to drop back to 18 cards | $595 + $100 + $35 - $75 = **$655** | 19 -> **18** (+2 -> **BALANCED**) | +100 | +10 / +5 | `CUT Shoulder Feint`; Guard back to 3, MOVE untaxed |
+| **11A Rest** Corner reset | Re-slot `Level Change` -> `Corner Avalanche` for the champion's shot-heavy file | **$655** | 18 (+2) | 0 | 0 | `SLOT 3: Level Change -> Corner Avalanche (NEW)` |
+| **12C Champion** Artyom Valev | **W decision** -> **6 wins of 8 -> BELT WON** | $655 + $250 = **$905** -> banks `floor(905/2) =` **$452** to Savings | 18 final | +100 + 50 title | +12 / +5 (half if >=2 WR plays) | Belt card, grade-skip credit if eligible, `16 -> 18` deck summary |
+
+Totals on that path: **6–2**, **830 Fighter XP**, **103 Boxing / 29–39 Wrestling Art XP** (before grade gates), **$452**
+banked toward a paid respec or camp. Notice the decision the map created twice: taking cards pushed **deck bulk** over the
+Balanced/Planted line (Load 9 -> 10), so skipping/cutting at 5A and 10A was a real build choice, not busywork.
+
+### 6.6 Map loops, caps and probe [proposal]
+
+- **Deeper venue -> tougher budgeted builds -> bigger XP / rivals / belts -> stronger fighter -> higher circuit.** Caps:
+  forward-only 12 stops, 8 bouts, region AttrP / rank / ultimate caps, half XP vs far-weaker bands, 20-AttrP & 19-MP ceilings,
+  belt needs Champion W + >= 5 wins, normalized circuits pay half Fighter XP and no belt skip.
+- **Take more cards -> bigger deck -> more options but +Fight Load bulk & more dead draws.** Caps: `deckMax 26`,
+  `copiesMax 2`, `max(0, deck - 16)` Load, `deckMin 15` on cuts, rising cut cost, skip +$35 alternative; no free redraw.
+- **Rival greed -> faster Art XP / cash / drills -> harder fight & bracket fatigue risk.** Caps: Rival upgrade only on a win,
+  bracket `fat 1` is symmetric & clearable only by spending a Rest stop, at most one Rival per act column C.
+- **Smallest map probe:** harness plays seeded maps with three route policies (**greedy-Rival**, **balanced Gym/Coach**,
+  **survival Rest**) x the 6 build families x 200 seeds each at National normalization: target clear (**>= 5 wins**) in
+  **35–55%** of runs and belts in **15–35%**; best vs naive route policy gap **+3 to +8** win points (map matters, duel still
+  decides); no camp-stop kind chosen **> 70%** in its column across matchups (Rest **15–45%** when fatigued / PLANTED);
+  cuts **1–3**/run, wallet never < $0, no offer without a playable pick; all 12 nodes reachable to Champion in 100% of seeds
+  (graph check), average camp-stop decision <= 3 clicks with zero pop-up stacks.
+
+---
