@@ -31,28 +31,28 @@
   "role": "S299 LEAN: Godot 2D screens from docs/menu_prototype.html, one scene per screen, <500 lines. Cannot see images - Claude checks every still. 104 runs, 74 collected."
  },
  "kalli": {
-  "in_rotation": true,
+  "in_rotation": false,
   "note": "S181: K88 local sponsors SENT via gbot (envelope fd0e0397) - collect: python Tools/gbot.py thread --to kalli --full. S178 operator: 'you should not assign kali for reasearch' - design only. S150: K85 RUNNING via gbot (scene tree review) - collect next session. S139: K83 scorebug spec COLLECTED (K83_THE_BROADCAST_HUD_SPEC.md). Operator: 'use a new chat for kalli !!!!!' - every task via grokbots.py send --to Kalli --new.",
-  "changed": "2026-10-02T09:45:23Z",
+  "changed": "2026-12-09T00:13:27Z",
   "role": "S299 LEAN: game content + numbers (content banks, fight words, offer/purse tables). Proven in Lean weeks 2-5: 4 of 4 collected.",
   "out_until": "2026-12-03",
-  "out_why": "Grok bots out of quota until Thursday 3 Dec (owner, S591; first said S577)"
+  "out_why": "S609 owner: 'check bots i think we cant use them anymore' - every gbot send fails 401: Grok Bot requires an Ultra subscription or a Premium self-serve team seat. Out until he restores the plan."
  },
  "john": {
-  "in_rotation": true,
+  "in_rotation": false,
   "note": "S208 IN FLIGHT: J_CLOTHES2 (MetaHuman clothes, licence first) via gbot; J_CLOTHES_S207 saved. | S150: J61 (+J60) RUNNING via gbot (scene tree review) - collect next session. S137: J58 four rooms SENT (attached renders+concepts) into the plain 'John Research' thread, queued behind J56/J57 - collect by scrolling that thread.\n2026-10-15 operator via board: available",
-  "changed": "2026-10-12 S208",
+  "changed": "2026-12-09T00:13:27Z",
   "role": "S299 LEAN: deep real-world research (amateur records, judging, purses, injury rates) that numbers are grounded in. 15 runs, 5 collected.",
   "out_until": "2026-12-03",
-  "out_why": "Grok bots out of quota until Thursday 3 Dec (owner, S591; first said S577)"
+  "out_why": "S609 owner: 'check bots i think we cant use them anymore' - every gbot send fails 401: Grok Bot requires an Ultra subscription or a Premium self-serve team seat. Out until he restores the plan."
  },
  "maria": {
-  "in_rotation": true,
+  "in_rotation": false,
   "note": "S208: M_WARDROBE + M_ICONS text saved; asked to deliver icon PNG/SVG to _maria_delivery/M_ICONS_S207. | S150: M41 RUNNING via gbot (scene tree review) - collect next session. S146: M39 part 3 + M40 COLLECTED (M40 = week review look spec, Claude builds). M39 parts 1-2 still in her chat \"Venue ladder\". grokbots send --new now works (picker fix), use --out.",
-  "changed": "2026-10-12 S208",
+  "changed": "2026-12-09T00:13:27Z",
   "role": "S299 LEAN: art-direction review of each weekly build's stills (a second eye, not a gate). 12 runs, 7 collected.",
   "out_until": "2026-12-03",
-  "out_why": "Grok bots out of quota until Thursday 3 Dec (owner, S591; first said S577)"
+  "out_why": "S609 owner: 'check bots i think we cant use them anymore' - every gbot send fails 401: Grok Bot requires an Ultra subscription or a Premium self-serve team seat. Out until he restores the plan."
  },
  "dola": {
   "in_rotation": true,

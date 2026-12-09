@@ -5964,6 +5964,12 @@
     "who": "Opus 5.5 console worker (PC, tab c9 of S609, wt/cage1)",
     "started": "2026-12-09T00:45",
     "run": "CAGE1"
+   },
+   {
+    "id": "NWBUILD1_ARENA",
+    "run": "NWBUILD1_ARENA",
+    "who": "Arena agent (cloud, built-in pane)",
+    "title": "New World-style build design (Arena's) - Fable's and Opus's are in"
    }
   ],
   "next": [
@@ -6857,6 +6863,16 @@
   },
   "done_recently": [
    {
+    "id": "HUDTOP1",
+    "who": "Opus 5.5 console",
+    "title": "Fighter panels: no black plate, attributes as meters, readable numbers (v0.609.3)"
+   },
+   {
+    "id": "MMAGEAR1C",
+    "who": "Opus 5.5 console",
+    "title": "The MMA kit on every fighter frame: corner-colour gloves, bare feet, trunks (v0.609.4)"
+   },
+   {
     "title": "Dead turns round 2: the four-way turn split, each arm alone v LIVE 1.6 (his designer's method)",
     "who": "Opus 5.5 console worker (PC, tab c5 of S609, resumed after the 21:21 freeze)",
     "when": "2026-12-09"
@@ -7070,6 +7086,14 @@
     },
     {
      "text": "TEST 1.8: no-attack 13.6 -> 9.4%",
+     "who": "claude"
+    },
+    {
+     "text": "MMA kit on every frame: v0.609.4",
+     "who": "claude"
+    },
+    {
+     "text": "Fighter panels readable: v0.609.3",
      "who": "claude"
     }
    ],

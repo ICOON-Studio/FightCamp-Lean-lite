@@ -5623,18 +5623,24 @@
    "seat": "john",
    "brief": "research/TASK_NWBUILD1_JOHN.md",
    "stem": "NWBUILD1_JOHN",
-   "status": "queued",
+   "status": "cancelled",
    "queued_at": "2026-12-09 01:19",
-   "tries": 0
+   "tries": 0,
+   "skips": 2,
+   "last_error": "2026-12-09 02:10 gbot send rc=1: ['GROKBOT FAIL EnsureSandBox 401: Grok Bot requires an Ultra subscription or a Premium self-serve team seat']",
+   "note": "S609: Grok Bot 401 (needs an Ultra / Premium seat) - Kalli/John out; the design goes to the Fable / Opus consoles"
   },
   {
    "id": "SQ387",
    "seat": "kalli",
    "brief": "research/TASK_NWBUILD1_DESIGN.md",
    "stem": "NWBUILD1_KALLI",
-   "status": "queued",
+   "status": "cancelled",
    "queued_at": "2026-12-09 01:19",
-   "tries": 0
+   "tries": 0,
+   "skips": 2,
+   "last_error": "2026-12-09 02:10 gbot send rc=1: ['GROKBOT FAIL EnsureSandBox 401: Grok Bot requires an Ultra subscription or a Premium self-serve team seat']",
+   "note": "S609: Grok Bot 401 (needs an Ultra / Premium seat) - Kalli/John out; the design goes to the Fable / Opus consoles"
   }
  ]
 }

@@ -185,11 +185,11 @@ func show_frame(run: String, k: int, m: float) -> void:
 	lb.visible = false
 	lr.visible = false
 	men.visible = true
-	men.texture = load(Set.dir() + f)
+	men.texture = load(Set.pic(f))
 	_kit(men)
 	men.size = Vector2(MEN * (2.0 if wide else 1.0), MEN)
 	men.position = Vector2(960 - men.size.x / 2 - m * PXM, MEN_TOP)
-	shadows.put("men", Set.dir() + f, men.position, men.size)
+	shadows.put("men", Set.pic(f), men.position, men.size)
 	if trace != null:
 		trace.append(["men", Set.dir() + f, men.position.x, men.size.x])
 	last_pic = {} if wide else {"run": str(Set.runs()[run][0]), "k": k, "m": m}
@@ -233,11 +233,11 @@ func flush_cues() -> void:
 func draw_step(s: Dictionary) -> void:
 	for pair in [[lb, s.blue], [lr, s.red]]:
 		var t: TextureRect = pair[0]
-		t.texture = load(Set.ld_dir() + str(pair[1].file))
+		t.texture = load(Set.ld_pic(str(pair[1].file)))
 		_kit(t)
 		t.position = Vector2(960 - MEN / 2 - float(pair[1].dx) * PXM, MEN_TOP)
 		t.visible = true
-		shadows.put("lb" if t == lb else "lr", Set.ld_dir() + str(pair[1].file), t.position, t.size)
+		shadows.put("lb" if t == lb else "lr", Set.ld_pic(str(pair[1].file)), t.position, t.size)
 	men.visible = false
 	if trace != null:
 		trace.append(["pair", Set.ld_dir() + str(s.blue.file), lb.position.x, Set.ld_dir() + str(s.red.file), lr.position.x])

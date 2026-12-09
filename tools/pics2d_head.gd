@@ -94,7 +94,8 @@ func _run() -> void:
 	for who in 2:
 		var col: String = ["red", "blue"][who]
 		for key in HEAD_RUNS:
-			if RANGE_AT != 0 and not (HEAD_RANGES[key] as Array).has(RANGE_AT):
+			# any_range=1 (MMAGEAR1C): a run at a range its HEAD_RANGES row no longer lists - the page's older Long runs re-dressed
+			if RANGE_AT != 0 and not (HEAD_RANGES[key] as Array).has(RANGE_AT) and _arg("any_range", "0") != "1":
 				continue
 			var name := "%s_%s" % [col, key] + ("_r%d" % RANGE_AT if RANGE_AT in [1, 2] else "")
 			if _want(name):

@@ -35,6 +35,11 @@ export class StageArt {
     try {
       const aj = await fetch(ASSET + 'img/anim/frames.json').then((r) => { if (!r.ok) throw new Error('frames.json ' + r.status); return r.json(); });
       this.ANIM = aj.runs; this.CAM = aj.camera;
+      // MMAGEAR1 (S608, owner: "if it is mma fight do not use the boxing gear"; Q-441 "different colour gloves for each fighter"):
+      // the men re-rendered in the MMA kit (img/men_mma/, tools/mmagear1_align.py: same names, laid on the shipped frames, so every
+      // table above still fits). A picture the MMA set has is drawn from it; any other stays the boxing one.
+      try { const mj = await fetch('img/men_mma/files.json').then((r) => r.ok ? r.json() : { anim: [], layers: [] }); this.MMA = { anim: new Set(mj.anim), layers: new Set(mj.layers) }; }
+      catch (e) { this.MMA = null; }
     } catch (e) { console.warn('MMAART1: no rendered men, the stick men stay:', e.message); return false; }
     // the old page's layer planners (fight4_layers.js answerPlan) and the boots' shadows it brings (f4_shadows.js, drawn under the
     // men in #ring): written for a page at the site root, so their relative 'img/' fetches are pointed there while they load
@@ -47,7 +52,7 @@ export class StageArt {
   }
   // ---- pictures
   slide(el, m) { const c = this.CAM, k = BOX / ((c && c.render_px) || 1024), a = (c && c.axis_px) || [325.18, -0.78]; el.style.translate = m ? (m * a[0] * k).toFixed(1) + 'px ' + (m * a[1] * k).toFixed(1) + 'px' : ''; }
-  url(dir, f) { return ASSET + 'img/' + dir + '/' + f; }
+  url(dir, f) { return this.MMA && this.MMA[dir] && this.MMA[dir].has(f) ? 'img/men_mma/' + dir + '/' + f : ASSET + 'img/' + dir + '/' + f; }
   // at most 6 pictures load at once (a bout's warm-up asked for hundreds together and the page server ran out of sockets)
   load1(u) {
     return this.PRE[u] || (this.PRE[u] = new Promise((ok) => {

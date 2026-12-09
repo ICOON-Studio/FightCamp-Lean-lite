@@ -39,6 +39,10 @@ const FloorStand := preload("res://scripts/fight3d/FloorStand.gd")
 const FootLock := preload("res://scripts/fight3d/FootLock.gd")
 const PunchWeight := preload("res://scripts/fight3d/PunchWeight.gd")
 const WalkPure := preload("res://scripts/fight3d/WalkPure.gd")
+const FightKit := preload("res://scripts/rules/FightKit.gd")
+const MmaGloves := preload("res://scripts/fight3d/MmaGloves.gd")
+const KitTrunks := preload("res://scripts/fight3d/KitTrunks.gd")
+const HandCurl := preload("res://scripts/fight3d/HandCurl.gd")
 
 
 static func build(stage: Node3D, spec: Dictionary, index: int) -> Dictionary:
@@ -48,10 +52,14 @@ static func build(stage: Node3D, spec: Dictionary, index: int) -> Dictionary:
 	body.scale = Vector3.ONE * float(spec.get("scale", 1.0))
 	var skel := body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	var corner := str(spec.get("corner", "red"))
+	# MMAGEAR1: what she wears comes from her bout's kit (scripts/rules/FightKit.gd, the one place that picks it).
+	var kit := FightKit.kit_for(spec)
 	MH.colour_trunks(body, stage.TRUNKS[corner], stage.CLOTH_ROUGHNESS)
+	if str(kit["trunks"]) == "short":
+		KitTrunks.shorten(body)
 	FighterKit.colour_vest(body, stage.VESTS[corner], stage.CLOTH_ROUGHNESS)
 	FighterKit.cloth_normals(body)
-	FighterKit.dress(body, str(spec["glb"]), str(spec.get("discipline", "boxing")))   # DECKS2: a barefoot discipline (kickboxing / muay thai / mma) wears no boots
+	FighterKit.dress(body, str(spec["glb"]), "boxing" if str(kit["feet"]) == "boots" else str(kit["kit"]))   # DECKS2: a barefoot discipline (kickboxing / muay thai / mma) wears no boots
 	# FIGHTERLOOK1: her own look from her data (`who`, else her body's name): skin, hair, trim, boots, scars, eyes.
 	var look := {} if FighterFace.off() else FighterLook.look(spec.get("who", {"name": str(spec["glb"]).get_file().get_basename()}))
 	var face := FighterFace.apply(body, skel, look, str(spec["glb"])) if not look.is_empty() else {"eyes": []}
@@ -63,10 +71,18 @@ static func build(stage: Node3D, spec: Dictionary, index: int) -> Dictionary:
 		skel.move_child(ec, 0)
 	else:
 		ec.free()
-	var gl := Gloves.new()
+	var gl: Node = null
+	if str(kit["gloves"]) == "mma":
+		gl = MmaGloves.new()
+	else:
+		gl = Gloves.new()
 	gl.name = "Gloves"
 	body.add_child(gl)
-	gl.mount(body, stage.CORNERS[corner][0], stage.CORNERS[corner][1])
+	if str(kit["gloves"]) == "mma":
+		gl.mount(body, FightKit.glove_colour(spec, stage.CORNERS[corner][0]))   # owner S608 Q-441: each fighter his own colour (corner by default)
+		HandCurl.attach(skel)
+	else:
+		gl.mount(body, stage.CORNERS[corner][0], stage.CORNERS[corner][1])
 	var ap := body.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	FightClips.load_into(ap, skel)
 	# S302: a southpaw plays every clip mirrored (lead = right).
@@ -247,7 +263,7 @@ static func build(stage: Node3D, spec: Dictionary, index: int) -> Dictionary:
 	if " ".join(OS.get_cmdline_user_args()).contains("handtap="):   # S510 debug: which layer moves a wrist on a jump frame
 		load("res://tools/hand_tap.gd").attach_all(skel, ap, index)
 	ap.animation_finished.connect(stage._on_finished.bind(index))
-	return {"node": body, "skel": skel, "ap": ap, "gloves": gl, "joinfeet": jf, "weave": gw, "js": js, "reach": pr, "snap": hs, "gclear": gc, "tuck": gt, "sag": ts, "knee": kt, "feet": fp, "rig": rig, "floor": fc, "stand": fs, "lock": fl, "life": life, "weight": pw, "look": look, "south": south, "front": gl.front_m(),
+	return {"node": body, "skel": skel, "ap": ap, "gloves": gl, "joinfeet": jf, "weave": gw, "js": js, "reach": pr, "snap": hs, "gclear": gc, "tuck": gt, "sag": ts, "knee": kt, "feet": fp, "rig": rig, "floor": fc, "stand": fs, "lock": fl, "life": life, "weight": pw, "look": look, "south": south, "front": gl.front_m(), "kit": str(kit["kit"]),
 		"pos": Vector3.ZERO, "vel": Vector3.ZERO, "move_left": 0.0,
 		"aim_m": 0.0, "aim_dir": 0.0, "hold_m": 0.0}
 

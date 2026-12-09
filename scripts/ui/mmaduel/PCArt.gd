@@ -35,6 +35,7 @@ var played: Array = []           # tests: every job asked for, in order
 func build(pace: float) -> void:
 	name = "Art"
 	size = Vector2(1920, 640)
+	Set.mma = preload("res://scripts/rules/FightKit.gd").pick({"game": "punchers_chance"}) == "mma"   # MMAGEAR1: the men in the MMA kit
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tex: Texture2D = load("res://assets/ui/mmaduel/arena/ring_bg_c.webp")
 	var bg := TextureRect.new()

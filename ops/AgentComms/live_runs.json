@@ -62,7 +62,7 @@
   },
   "MMAGEAR1C": {
    "id": "MMAGEAR1C",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c7 of S609; the SDK run died in the 21:21 freeze)",
    "worktree": "E:/FightCamp/wt/combo1",
@@ -70,11 +70,12 @@
    "started": "2026-12-08T21:40",
    "eta": "3-5 h",
    "title": "MMA kit: the last 88 fighter runs, then the whole kit merges at once",
-   "brief": "ops/research/TASK_MMAGEAR1.md"
+   "brief": "ops/research/TASK_MMAGEAR1.md",
+   "note": "merged 60c4182fa v0.609.4"
   },
   "HUDTOP1": {
    "id": "HUDTOP1",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c8 of S609, main checkout)",
    "worktree": "E:/FightCamp/Lean",
@@ -82,7 +83,8 @@
    "started": "2026-12-09T00:20",
    "eta": "2-3 h",
    "title": "Fighter panels at the top: no opaque plate, attributes as meters, readable numbers (page + game)",
-   "brief": "ops/research/TASK_HUDTOP1.md"
+   "brief": "ops/research/TASK_HUDTOP1.md",
+   "note": "f76765020 v0.609.3"
   },
   "CAGE1": {
    "id": "CAGE1",
@@ -95,6 +97,43 @@
    "eta": "2-4 h",
    "title": "Cage pressure: measured off, and versions that bite from the first push (TEST 1.9 if one wins)",
    "brief": "ops/research/TASK_CAGE1.md"
+  },
+  "NWBUILD1_FABLE": {
+   "id": "NWBUILD1_FABLE",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Fable 5.2 console (tab c10 of S609)",
+   "worktree": "E:/FightCamp/Lean",
+   "branch": "main",
+   "started": "2026-12-09T01:30",
+   "title": "New World-style build design (Fable's)",
+   "brief": "ops/research/TASK_NWBUILD1_DESIGN.md",
+   "note": "ops/research/NWBUILD1_FABLE.md, depth 7.5 self"
+  },
+  "NWBUILD1_OPUS": {
+   "id": "NWBUILD1_OPUS",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Opus 5.5 console (tab c11 of S609)",
+   "worktree": "E:/FightCamp/Lean",
+   "branch": "main",
+   "started": "2026-12-09T01:30",
+   "title": "New World-style build design (Opus's)",
+   "brief": "ops/research/TASK_NWBUILD1_DESIGN.md",
+   "note": "ops/research/NWBUILD1_OPUS.md"
+  },
+  "NWBUILD1_ARENA": {
+   "id": "NWBUILD1_ARENA",
+   "status": "running",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, chat 01a25827-7c6c-7564-bfa9-8ced799047bd, Claude's built-in browser pane)",
+   "worktree": "",
+   "branch": "arena/799047bd-fightcamp-lean-lite",
+   "started": "2026-12-09T02:05",
+   "eta": "1-2 h",
+   "title": "New World-style build design (Arena's), blind",
+   "brief": "ops/research/TASK_NWBUILD1_DESIGN.md",
+   "issue": "https://arena.ai/agent/01a25827-7c6c-7564-bfa9-8ced799047bd"
   }
  },
  "codex_budget": {

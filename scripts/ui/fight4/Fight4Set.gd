@@ -15,12 +15,19 @@ const Kit := preload("res://scripts/ui/fight4/Fight4Kit.gd")
 static var women := false   # set by Fight4Screen.start_bout, as Kit.she
 static var red_me := false  # career: his boxer is in the red corner (fight night, the result page) - the men's frames get the kit swap
 static var force_women := false   # tests / stills only: a house bout drawn with the women's set
+## MMAGEAR1 (S608, owner: "if it is mma fight do not use the boxing gear"): the men re-rendered in the MMA kit (own gloves in the
+## corner colours, bare feet, short trunks), same names and places as the men's set (tools/mmagear1_align.py). Set by the
+## Puncher's Chance screen from FightKit (the one place that picks the kit); a picture the MMA set has is drawn from it.
+static var mma := false
+const MMA_DIR := "res://assets/fight4/men_mma/"
+const MMA_LD_DIR := "res://assets/fight4/men_mma/layers/"
 
 
 ## the bout opens: career = his booked bout (his boxer in the red corner), women = two women box
 static func career(on: bool, two_women: bool) -> void:
 	women = two_women or force_women
 	red_me = on
+	mma = false   # the card fight is boxing
 	Kit.ME = Kit.RED if on else Kit.BLUE
 	Kit.HIM = Kit.BLUE if on else Kit.RED
 
@@ -64,3 +71,17 @@ static func ld_pos() -> Dictionary:
 
 static func ld_front() -> Dictionary:
 	return LDW.FRONT if women else LD.FRONT
+
+
+## A two-man frame's path: the MMA kit's copy when the bout is MMA and it exists, else the set's own.
+static func pic(f: String) -> String:
+	if mma and not women and ResourceLoader.exists(MMA_DIR + f):
+		return MMA_DIR + f
+	return dir() + f
+
+
+## A one-man layer's path, the same way.
+static func ld_pic(f: String) -> String:
+	if mma and not women and ResourceLoader.exists(MMA_LD_DIR + f):
+		return MMA_LD_DIR + f
+	return ld_dir() + f
