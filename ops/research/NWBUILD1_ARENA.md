@@ -701,7 +701,7 @@ R7  <U-P MACHINE IN THE POCKET>  (10 in A)     R7  <U-C MATADOR'S ANSWER>  (10 i
 | Q1 | **Feint footwork** | `[PASSIVE]` First `shoulder_feint` committed each round costs **0 breath** (1 -> 0) | No breath generated; feint Momentum on `BAITED` unchanged |
 | B1 | **Pull Counter** (`BOX-C1`) | `[ACTIVE]` **1 AP, 2 breath, CD 3**, MID / STANDING -> HEAD straight counter: **dmg 3, hit +1, crit +0**, heavy strike; if opponent **missed or was stopped on a SLOW / heavy attack** on his last activation, **+1 damage** (printed condition) and step to **LONG** on land; otherwise step to **LONG** only if you did not attack HEAD yet this turn | Conditional +1 lives in the card bucket (HEAD build+condition <= +1 over base); ready chip names **PULL COUNTER** |
 | Q2 | **Straight measure** | `[FAMILY]` `jab`, `stiff_jab`, `cross`, `body_cross` get **+1 attack score** when thrown at **MID** on a strip with **no forward MOVE** before them | Inside FAST +2 / heavy +1 build hit caps (replaces SP hit point where capped) |
-| B1a | **Pull step** | `[A-UP: B1]` Pull Counter's step to LONG also works from **CLOSE** (playing it from CLOSE deals base 3 with no +1, then steps MID -> LONG? CLOSE -> MID one step: set range **MID** from CLOSE, **LONG** from MID) | Range legality normal; pinned at `CAGE_PRESSURE 3` cannot retreat |
+| B1a | **Pull step** | `[A-UP: B1]` Pull Counter may also be played from **CLOSE**: from CLOSE it deals base 3 with no condition bonus and steps **CLOSE -> MID** on land; from MID it steps **MID -> LONG** | Range legality normal; pinned at `CAGE_PRESSURE 3` cannot retreat |
 | D1 | **Stiff Jab** | `[CARD]` Teaches `stiff_jab` (table 3.3) | `offBal` cleared at defender turn end as today |
 | Q3 | **Slip & angle** | `[PASSIVE]` **Once a round**, after your `slip` scores FULL (no Read required), your first `MOVE` next activation placed in slot 1 costs **0 AP** | Replaces Speed 4 Lead step when both apply (never two free lead moves in a round) |
 | B2 | **Shell Turn** (`BOX-C2`) | `[ACTIVE]` **1 AP, 1 breath, CD 3**, SETUP: arms **`switch_stance`** for this turn (alternating strike <-> non-strike/grapple families grants **-1 breath** on the next card, once) **and** sets `roundArm.shell = 1`: your first `high_guard` / `parry` before your next activation gets **+1 reaction score** | Build reaction +1 cap; discount uses existing `switchDisc` once-per-turn |
@@ -719,9 +719,9 @@ R7  <U-P MACHINE IN THE POCKET>  (10 in A)     R7  <U-C MATADOR'S ANSWER>  (10 i
 | U-C | **Matador's Answer** | `[ULTIMATE]` **Once a round**, when your fitting specialist scores FULL **without a Read** against a **SLOW or >= 3-breath** attack, arm **Counter window**: your first Straight-family punch before the end of your next activation gets **+1 attack score and +1 damage** (expires then; consumed on commit) | Needs **10 in Counter-puncher + Grade 2**; inside HEAD +1 / BODY-LEGS +2 card bucket (replaces F1/SP damage where capped); Read stops keep `readStakes 3` and do not arm it; **never a sure crit** |
 
 **Three legal 19-point Boxing spends and what each gives up:**
-- **Pressure ultimate (12 A / 7 B):** A takes R1(2: P1,A1) -> R2(2: A1a,C1) -> R3(2: A2,F1) -> R4(1: C2) -> R5(1: A3) ->
-  R6(2: A3a,P5) -> R7 U-P (**10**: P1,A1,A1a,C1,A2,F1,C2,A3,A3a,P5 = 11? count precisely: P1(1), A1(2), A1a(3), C1(4),
-  A2(5), F1(6), C2(7), A3(8), A3a(9), P5(10), U-P(11) -> **11 A + 8 B**). Gives up B's ultimates, B3 and deep economy F2.
+- **Pressure ultimate (11 A / 8 B):** down A takes P1(1), A1(2), A1a(3), C1(4), A2(5), F1(6), C2(7), A3(8), A3a(9),
+  P5(10), then U-P(11) - **10 prerequisite points in A + U-P**, leaving **8 points in B** (early counters, Stiff Jab, Check
+  Hook). Gives up B's ultimate, B3 Tape Call and deep Straight economy F2.
 - **Counter ultimate (11 B / 8 A):** mirror shape down B to U-C (11 points), plus 8 early Pressure nodes (A1 + upgrades +
   body work). Gives up U-P and A3.
 - **Two-weapon hybrid, no ultimate (9 A / 10 B or 10 A / 9 B without U):** takes **four actives' unlocks** (e.g. A1, A2, B1,
@@ -928,6 +928,11 @@ they can be typed straight into the bot harness. At lower bands the same player 
 
 ### 5.1 Three example builds (two arts each) and the weakness each keeps [proposal]
 
+*ID note for the harness:* snake_case IDs already in `content_v18.json` run as-is; Boxing additions are defined in 3.3;
+Karate / Muay Thai `[CARD]` IDs are tree-unlocked moves (kept distinct from `[ACTIVE]` names in 3.5) and carry a **v18
+harness stub** in brackets so all three builds can be typed today before those arts' pools ship. School starters and gaps
+follow ARTS_SCOPE's table.
+
 **Build 1 - "Fence & Collar": Pressure Boxing (main) + Wrestling (second)**
 *Idea: cut the cage, work the trunk, force the clinch/shot when he shells up, keep Combo chain alive.*
 - **Attributes (30):** **Power 10 / Grappling 7 / Craft 6 / Conditioning 5 / Speed 2** (`8 + 5 + 4 + 3 + 0 = 20` AttrP).
@@ -937,7 +942,8 @@ they can be typed straight into the bot harness. At lower bands the same player 
     `SP = 2*5 + 8 = 18` -> **Step +2** (+2 control; pre-grade still pays **+1 breath** and holds **<= 3** Wrestling cards).
 - **Trees:** Boxing **11 Pressure** (`U-P Machine in the Pocket`, `Dig & Rise` + A1a, `Swarm Wave` + A2a, `Left Body Hook`,
   `Hook stamp`, `Overhand`, `Body work pays`) **/ 8 Counter** (`Feint footwork`, `Stiff Jab`, `Straight measure`, `Check Hook`).
-  Wrestling **rank 6 (5 MP)** down **Shot Chain**: `Level Change`, shot drill, `sprawl` / `underhook_frame` defence first.
+  Wrestling **rank 6 (5 MP)** down **Shot Chain**: `[ACTIVE] Level Change`, shot drill, defence-first `sprawl` /
+  `underhook_frame` picks.
 - **11 dealt (scale-up Versus cut):** `jab`, `body_jab`, `cross`, `hook`, `left_body_hook`, `rib_tax`, `high_guard`,
   `body_shell`, `cage_cut`, **`sprawl` (WR)**, **`single_leg` (WR)** (2 of max 3 pre-grade Wrestling cards; basics supply
   `step_in`, `step_back`, `recover_breath`, `study_him`, `basic_cover`, `long_jab_w`).
@@ -946,7 +952,7 @@ they can be typed straight into the bot harness. At lower bands the same player 
 - **3 slotted abilities:** **`Dig & Rise`** (Load 2), **`Swarm Wave`** (Load 1), **`Level Change`** (WR, Load 1).
 - **School (country & flag = training tradition):** **Caucasus wrestling school (Russia)** - starter `uppercut`, +1 breath at
   each round break, gap: `stiff_jab` absent from starting moves (trainable away in 4 / 8 pad weeks); under wrestling rules its
-  art card `underhook` replaces the boxing starter per ARTS_SCOPE.
+  art card `underhook_frame` replaces the boxing starter per ARTS_SCOPE.
 - **Corner & Fight Load:** Corner **Body work** (Load 2) + abilities **4** + Hook stamp **1** = **Load 7 -> Balanced**.
 - **What it beats:** shell-and-cover strikers who let him close; one-dimensional kickers once `sprawl` / cage pressure
   removes their kick lanes; tired round-3 opponents (Power 10 discount vs winded / limping / pinned).
@@ -965,12 +971,13 @@ they can be typed straight into the bot harness. At lower bands the same player 
     `SP = 2*6 + 8 = 20` -> **Step +2** (pre-grade: max 3 Karate cards, +1 breath each).
 - **Trees:** Kickboxing **11 Long Guard & Combinations** (`U: End on the Kick`, `Intercept Teep`, `Switch Roundhouse`,
   `Longline Trap`) **/ 8 Low-Kick Factory** (`Chop Down`, `Dutch Three`, low-kick drills). Karate **rank 5 (4 MP)** down
-  **Counter Distance**: `Angle Reset`, distance drill, `mae_geri_stop`.
-- **11 dealt:** `jab`, `teep`, `low_kick`, `low_kick`, `roundhouse`, `check_kick`, `step_out`, `shoulder_feint`,
-  **`angle_reset` (KAR)**, **`mae_geri_stop` (KAR)**, **`gyaku_counter` (KAR)** (3 Karate cards at the pre-grade cap; basics
-  cover `step_in`, `step_back`, `recover_breath`, `study_him`, `basic_cover`, `short_knee`).
-  - *Gauntlet route picks:* `intercept_teep`, `chop_down`, second `teep` / `roundhouse`, one `sprawl` from shared pool; first
-    cuts: `cross`, `high_guard` duplicate, `step_in` duplicate (aim ~16–18 cards).
+  **Counter Distance**: `[ACTIVE] Angle Reset`, distance drill, `[CARD]` front-kick / reverse-punch picks.
+- **11 dealt:** `jab`, `teep`, `low_kick`, `low_kick`, `roundhouse`, `check_kick`, `step_out`, `spinning_back_kick`,
+  **`mae_geri` (KAR `[CARD]`, stub `teep`)**, **`gyaku_zuki` (KAR `[CARD]`, stub `cross`)**, **`ashi_barai` (KAR `[CARD]`,
+  stub `step_out`)** - 3 Karate cards at the pre-grade cap; basics cover `step_in`, `step_back`, `recover_breath`,
+  `study_him`, `basic_cover`, `short_knee`.
+  - *Gauntlet route picks:* second `teep` / `roundhouse`, `switch_stance`, one `sprawl` from shared pool; first cuts:
+    `cross`, `shoulder_feint`, `high_guard` duplicate (aim ~16–18 cards).
 - **3 slotted abilities:** **`Intercept Teep`** (KB, Load 1), **`Chop Down`** (KB, Load 1), **`Angle Reset`** (KAR, Load 1).
 - **School:** **Japanese dojo (Japan)** - starter `body_cross` (replaced by `body_kick` under kick/karate ruleset), once-a-round
   first clean light punch +1 judge weight (scoring only), gap: `left_hook` absent (irrelevant to this build, so the kit costs
@@ -979,11 +986,11 @@ they can be typed straight into the bot harness. At lower bands the same player 
   first retreat/pivot each round ignores +1 LIMPING/Chop breath tax; **`guard` pool is 2** instead of 3 (soak cap 1).
 - **What it beats:** slow Pressure / Planted entries (Build 1 if it keeps LONG–MID), head-hunters who swing SLOW into Craft-8
   counters, judges' fights under kick / point-friendly rules.
-- **Weakness it keeps:** **Grappling 2**: `ctrlDef` vs takedowns is `BAND(2)=1 + pmod(BAND(8)=4)=0 =` **1**, `sprawl` uses
-  `BAND(Grappling)=1` with no Grappling-4 +1, and there is **no hand swap** if `step_out` / `sprawl` stay in the draw pile - a
-  chain wrestler who walks through one teep gets **80–90%** unanswered shots. **Power 5** misses Power 6 body/leg +1 and
-  close-range Momentum; trapped on the cage by Build 1 it trades down. **Conditioning 5** keeps 12 / 13 / 11 health and Mobile
-  cuts `guard` to 2, so one Combo-heavy cage rush can end it early.
+- **Weakness it keeps:** **Grappling 2**: `ctrlDef` vs takedowns is `BAND(Grappling 2) = 1` plus `pmod(BAND(Craft 8) = 4) = 0`
+  -> **1**, `sprawl` uses `BAND(Grappling) = 1` with no Grappling-4 +1, and there is **no hand swap** if `step_out` / `sprawl`
+  stay in the draw pile - a chain wrestler who walks through one teep gets **80–90%** unanswered shots. **Power 5** misses
+  Power 6 body/leg +1 and close-range Momentum; trapped on the cage by Build 1 it trades down. **Conditioning 5** keeps
+  12 / 13 / 11 health and Mobile cuts `guard` to 2, so one Combo-heavy cage rush can end it early.
 
 **Build 3 - "Cold Strangler": BJJ (main) + Muay Thai (second)**
 *Idea: take the tie-up on his terms or yours, pull or trip to guard, climb one rung at a time until Threat makes the lock bite.*
@@ -991,17 +998,18 @@ they can be typed straight into the bot harness. At lower bands the same player 
   - Thresholds live: Grappling **4 / 6 / 8 / 10**, Craft **4 / 6 / 8**, Power **4 / 6**, Conditioning **4**. Speed **none**.
   - Art Steps: **BJJ** `SP = 2*8 + 6 = 22` -> **Step +2** (+2 control on passes, sweeps, escapes, subs). **Muay Thai**
     (Power primary / Grappling secondary) `SP = 2*4 + 8 = 16` -> **Step +1** (pre-grade max 3 MT cards, +1 breath each).
-- **Trees:** BJJ **11 Guard & Submissions** (`U: One Grip Away`, `Collar Clamp`, `Triangle Trap`, `Arm-drag`)
-  **/ 8 Sweep & Pass** (`Hip-bump Sweep`, `Knee-slice`, `Technical Get-up`). Muay Thai **rank 5 (4 MP)** down **Clinch &
-  Knees**: `Collar Knee`, inside-frame drill.
+- **Trees:** BJJ **11 Guard & Submissions** (`U: One Grip Away`, `[ACTIVE]`s `Collar Clamp`, `Triangle Trap`, `Arm-drag`,
+  guard drills) **/ 8 Sweep & Pass** (`[ACTIVE]`s `Hip-bump Sweep`, `Knee-slice`, `Technical Get-up`, pass drills). Muay Thai
+  **rank 5 (4 MP)** down **Clinch & Knees**: `[ACTIVE] Collar Knee`, inside-frame drill, `[CARD]` round-kick / elbow picks.
 - **11 dealt:** `pull_guard`, `close_guard`, `scissor_sweep`, `guard_pass`, `armbar`, `triangle_choke`,
-  `hip_escape_reaction`, `arm_defence`, **`clinch_entry` (MT)**, **`collar_knee` (MT)**, **`long_guard_frame` (MT)** (basics:
+  `hip_escape_reaction`, `arm_defence`, **`clinch_entry` (MT pool)**, **`body_round_kick` (MT `[CARD]`, stub `roundhouse`)**,
+  **`inside_elbow` (MT `[CARD]`, stub `short_knee`)** - 3 Muay Thai cards at the pre-grade cap; basics:
   `technical_standup_basic`, `hip_escape_basic`, `basic_upkick`, `basic_jab`, `step_in`, `recover_breath`, `study_him`,
-  `basic_cover`).
+  `basic_cover`.
   - *Gauntlet route picks:* `rear_naked_choke`, `take_the_back`, `chain_lock`, `half_guard_pass`; first cuts: `parry`,
     spare `high_guard`, `slip` (aim ~16–18 cards).
 - **3 slotted abilities:** **`Collar Clamp`** (BJJ, Load 1), **`Triangle Trap`** (BJJ, Load 2), **`Collar Knee`** (MT, Load 2).
-- **School:** **Brazilian jiu-jitsu academy (Brazil)** - starter `shoulder_feint` (replaced by `closed_guard` under BJJ rules),
+- **School:** **Brazilian jiu-jitsu academy (Brazil)** - starter `shoulder_feint` (replaced by `close_guard` under BJJ rules),
   while tired (<= 3 breath) first clinch of the round costs 0 (watched against LOCK1A's budgeted-clinch bar <= 45), gap:
   `overhand` absent (accepts having no big right hand).
 - **Corner & Fight Load:** Corner **Mat ride** (Load 3) + abilities **5** + two BJJ family stamps (**2**) = **Load 10 ->
@@ -1216,9 +1224,9 @@ ACT I: LOCAL CLUB            ACT II: REGIONAL SHOW          ACT III: NATIONAL EL
  Boxer+WR · +1 HP (1/0/0)    KB · KICK QUOTA (1/1/0)   │    KAR+KB · Tokyo dojo JP             · ABC cage · R3 bell +1 br
                                                          · SAME-NIGHT fat1 (2/1/0)             · boosters (2/1/1) · purse $250
 
-* == one legal path: 1A -> 2A -> 3B -> 4A -> 5A -> 6B? (example ledger below takes 1A -> 2A -> 3B -> 4A -> 5A -> 6A/6B
-    -> 7A -> 8A -> 9B -> 10A -> 11A -> 12C; edges always join each column to both same-row & adjacent-row next nodes,
-    with one cross-link per act; full link list lives in map data, checked by a reachability test: every node reaches 12C.)
+* == worked ledger path: 1A -> 2A -> 3B -> 4A -> 5A -> 6A -> 7A -> 8A -> 9B -> 10A -> 11A -> 12C.
+    Edges join each column to same-row & adjacent-row next-column nodes with one cross-link per act; the full link list
+    lives in map data behind a reachability test: every node can reach 12C, and 12C is reachable from 1A / 1B.)
 ```
 
 **Worked route ledger (entering at Level 6, Run Cash $0, starter 16 cards, Build 1 base Load 7):**
@@ -1233,7 +1241,7 @@ ACT I: LOCAL CLUB            ACT II: REGIONAL SHOW          ACT III: NATIONAL EL
 | **6A Bout** Owen Hale (small cage) | **W TKO (body/legs)**; **SKIP +$35** | $250 + $100 + $35 = **$385** | 18 (+2) | +125 | +14 / +5 | Purse & TKO tag; Load stays Balanced |
 | **7A Bout** Tomas Kerr (open scoring) | **W decision**; take 2nd `body_jab` | $385 + $100 = **$485** | 18 -> **19** (+3 -> **PLANTED**) | +100 | +10 / +5 | Round cards shown at bell; `NEW Body Jab (2)` |
 | **8A Sparring** Read + Sprawl goal | Goal met in 1-round spar; take **+$25** | $485 + $25 = **$510** | 19 (+3) | +20 | +6 / 0 | Goal tick; +20 FXP |
-| **9B Rival** Ren Takahashi (same-night) | **L**; **SKIP +$35** (already holds `sprawl` / `step_out`) | $510 + $50 + $35 = **$595** | 19 (+3) | +50 | +6 / 0 | Opens `Learn it the hard way: angle_reset` drill; running tally after 9B: **4 wins (1A, 3B, 6A, 7A), 2 losses (4A, 9B)** |
+| **9B Rival** Ren Takahashi (same-night) | **L**; **SKIP +$35** (already holds `sprawl` / `step_out`) | $510 + $50 + $35 = **$595** | 19 (+3) | +50 | +6 / 0 | Opens `Learn it the hard way: step_out counter-distance` drill; running tally after 9B: **4 wins (1A, 3B, 6A, 7A), 2 losses (4A, 9B)** |
 | **10A Bout** Caio Nunes (Rio mat) | **W decision**; **SKIP +$35** and **cut `shoulder_feint`** ($75) to drop back to 18 cards | $595 + $100 + $35 - $75 = **$655** | 19 -> **18** (+2 -> **BALANCED**) | +100 | +10 / +5 | `CUT Shoulder Feint`; Guard back to 3, MOVE untaxed |
 | **11A Rest** Corner reset | Re-slot `Level Change` -> `Corner Avalanche` for the champion's shot-heavy file | **$655** | 18 (+2) | 0 | 0 | `SLOT 3: Level Change -> Corner Avalanche (NEW)` |
 | **12C Champion** Artyom Valev | **W decision** -> **6 wins of 8 -> BELT WON** | $655 + $250 = **$905** -> banks `floor(905/2) =` **$452** to Savings | 18 final | +100 + 50 title | +12 / +5 (half if >=2 WR plays) | Belt card, grade-skip credit if eligible, `16 -> 18` deck summary |
@@ -1348,3 +1356,157 @@ ring; plain menu words (`Build`, `Arts`, `Deck`, `Map`, `Coach`).
 | Respec, tokens, loadouts, savings | Build; Arts; Gym/Coach; Champion banking | Wallet (`runCash`, `savings`, `attrToken <= 1`), level/rank fee functions, 2 loadout slots | `$320 -> $0 · 20 POINTS REFUNDED`; `BANKED $452` |
 
 ---
+
+## 8. Risks: what could break the duel or bury the player, and what to cut first
+
+### 8.1 Risk register (balance, number load, bots and content) [proposal]
+
+| # | Risk | How it breaks the duel or buries the player | Earliest warning signal | Brake already in this design | Fallback / cut |
+|---|---|---|---|---|---|
+| R1 | **Discounted heavy-strip burst** | Heavy Step +2 (-1 breath) + A1a / F2 + Power 6 body/legs +1 lets 3 heavies land cheaply; `3x Cross` or `body_jab -> Dig & Rise -> hook` becomes the fixed best plan and pushes early KOs/TKOs (Heavy hands already moved early endings +7.9 in PROGRESS4) | Early endings **> +5** over TEST 1.8; finishes > 60%; any heavy-rotation script **> 55%** target / **> 60%** fail | Heavy damage capped +1 card bucket (+1 more BODY/LEGS only); -1 breath max floor 1; same-kind replaces; `kdDamage` & crit +2 untouched | Drop heavy Step +2 breath discount (make Step +2 give +1 A only, or cap SP at Step +1 = arm S1) before touching base cards |
+| R2 | **Craft becomes the everything stat** | Craft feeds strike accuracy, strike defence, reaction `pmod`, grapple defence, ground/sub `pmod`, Reads and counter damage; everyone goes Craft 8–10, bouts stall to judges, unread play dies | Craft highest marginal value (**> +6** per threshold) or present at 8+ in **> 65%** of top builds; decisions **> 50%**; Read premium **> +18** | Crit term frozen at `min(3, BAND(Craft))`; Read cap 3; `readStakes` stays 3; reaction +1 cap | Cap Craft's `pmod` contribution inside `defenseScore` at `BAND(Craft) <= 3` unless Craft is primary or secondary of your main art, or move Craft 6 / 10 Read pips to corner-only |
+| R3 | **Conditioning is mandatory or always dumped** | Like New World's CON tension: +HP + recovery + bell + Guard either makes finishes < 45%, or every damage build dumps it to 2–5 | Conditioning >= 6 in **> 70%** or **< 25%** of Title builds; finishes **< 45%** when Cond 6 + Planted stack | Scales no art SP; recovery cap stays 2 (Cond 8, not 10); Guard global cap 4 & per-hit 1; status lines keep damage-taken distances | Reduce Cond 6 to `+1/+2/+1` or move +HP to Cond 8 and give Cond 6 a once-a-round winded-recovery floor of **1** (never 0 lock) |
+| R4 | **Shared-stat hybrids beat pure arts** | Power bridges (Box+WR, Box+Sambo, MT+BJJ) or Speed/Craft (KB+Karate) get Step +2 in **both** arts while pures get one | Cross-trained man **> -5** vs pure main-art mirror *and* > 55% vs field; pure pick share collapses | Zero-sum 20 AttrP (Speed / Cond / third stat starved); pre-grade 3-card cap & +1 breath; half Art XP; 3 shared active slots | Restrict second art to **defence + entries** until Grade 2 (strict ARTS_SCOPE defence-first), and bar second-art ultimates to main art only |
+| R5 | **Always-ready actives flatten deckbuilding or Reads** | Guaranteed openers beat draw variance; bots spam `READY` rotation; `SIG` notch either makes defence automatic or leaks too much; reaction active crowds hand answers | A3 vs A0 **> +6**; one active slotted in **> 65%** of winning builds; `fire-when-READY` script **> 55%**; Read premium **> +18** or **< +8** | 3 shared slots (1 reaction max, normal token); AP/place/breath paid; CD in own turns, no jab push; `SIG` notch reveals only "an ability", not which | Cut `[A-UP]` sub-nodes first; raise offending active `CD +1` or make its ready chip generic `SIGNATURE READY` (name on scout/Read only) |
+| R6 | **Clock off-by-one & LOOKAHEAD blow-up** | Turn vs reaction clocks disagree across bells; 3 extra always-available cards multiply 4-place permutations, slowing bot gates and .exe turns | Unit/golden tests on T1/T4/bell/reaction ticks; LOOKAHEAD median **> 1.5x** TEST 1.8 ms/bout | Single `clock = CD + 1` on use, `-1` at own `startActivation`, no bell tick; canonical setup ordering & plan cache in bot search | Cap bot candidate setups to top-1 active setup + hand setup; port identical golden clock fixtures to `MDOdds.gd` before UI |
+| R7 | **Fight Load breakpoint camping & anti-draft incentive** | Players game `Load 5` / `Load 9` like NW's 12.7 medium-chest trick; `max(0, deck - 16)` punishes taking Gauntlet cards (perverse SKIP spam); Planted + school clinch breaks clinch bar | One band **> 60%** adoption or **> 60%** pairwise; SKIP taken **> 45%** while deck < 20; budgeted clinch **> 45** | No ±damage by band; Load preview before confirm; Guard cap 4 / per-hit 1; public badge | **Cut 1:** remove deck-bulk term first; if still camped or confusing, cut Fight Load entirely and keep the Corner card alone |
+| R8 | **Numbers & dual-sheet overload** | Old 8 stats + new 5 + `BAND` + `pmod` + `SP` + `Step` + buckets + Load + 3 currencies reads like a tax form; violates S544/S545 | Playtester cannot say why Cross changed in <= 10 s; choice cards > 4 facts; BOUNDS / tooltip walls | Old 8 stats **deleted**, replaced by `BAND`; non-negative `SP = 2(P-2)+(S-2)`; final numbers on faces, one best source per bucket; details on hover | Cut thresholds to **two per attribute (4 & 8 or 6 & 10)** and drop Build Spark micro-triggers before adding any tutorial wall |
+| R9 | **Persistent stats beat cards (or grind walls)** | Veteran facerolls Club nodes; newcomer gets stat-checked at Overseas Title; opponent seed stacks hard counters | Built-vs-unbuilt **> +12** at equal skill; campaign clear rate swings wildly by entry level; > 2 worst-cell opponents in a run | Region budgets & circuit tiers; normalized circuit toggle; half XP only downward; public builds & free Versus re-cuts; anti-counter-streak generator | Normalize each venue's bout to `min(your band, venue cap + 1)` in campaign early acts, or gate campaign entry band per circuit |
+| R10 | **Fourteen-art content explosion** | 14 arts x 38 nodes = **532 nodes**, ~84 actives, new cards x schools x rulesets cannot be balanced before the 2-hour build | Any new art outside 40–60 under its ruleset; dead nodes < 5% use; critic DEPTH < 7 | Approved order keeps all 14 **after** the 2-hour build; one skeleton & RULESET data; <= 16 cards/art; Capoeira add-on only | Ship scale-up probe with **Boxing + one counter-art**, then 4 live arts + Muay Thai / Judo; hold the rest until each passes |
+| R11 | **Economy & farming exploits** | Spar XP loops, Rival loss farming, loadouts bypassing respec fees, banking inflation making fees meaningless (or starvation) | Wallet growth / run out of line; respec every stop; spar share > 15% of lifetime FXP; cuts < 1 or > 4/run | Forward-only DAG; spar paid once/stop (20 FXP); Rival upgrade on win only; loadouts never waive fees; token cap 1; 50% bank | Cut token shop at Coach (`$250`) first; move in-run respecs to Gym only; set bank rate by harness wallet curve (25–50%) |
+| R12 | **Attrition / control snowball & zero-breath lock** | Chop + LIMPING + winded + `ribPen` + fatigue can hold recovery at 0; Combo U-P + Momentum + KD rewards make round-3 comebacks dead | Opponent recovery == 0 on **> 8%** of activations; man behind after R2 wins **< 10%** (or **> 25%**); leader Momentum saturation | `chopStack 0` kept; `ribPen` 1 turn; Control cap 3 / escape tax +2 / escape -2 / bell -1; ref stand-up gives bottom +1 Momentum; U-P breaks on FULL; no hurt-head nodes | Give winded a **minimum activation recovery of 1** unless `fat >= 5` (probe arm), and enforce shared Build Spark +1 Momentum/round strictly |
+
+### 8.2 What I would cut first (in order, with the trigger) [proposal]
+
+1. **Cut 1a: the deck-bulk term in Fight Load** (`max(0, deck - 16)`). *Trigger:* non-full-deck SKIP rate > 45% or players
+   feel punished for taking cards. *Cut 1b: all of Fight Load* if one band > 60% adoption / win share or the bar needs counting
+   by hand. **What remains:** attributes, SP, trees, actives, map, and ARTS_SCOPE's single pre-bout **Corner card**.
+2. **Cut 2: Heavy Step +2 breath discount, then Step +3** (fall back to arm **S1**, Steps -1..+1). *Trigger:* early endings
+   > +5 over TEST 1.8, finishes > 60%, or `3x heavy` script > 55% target / 60% hard cap. **What remains:** +1 heavy family
+   damage, FAST hit steps, grapple control steps - the PROGRESS4 levers that showed without doubling turn burst.
+3. **Cut 3: half the attribute thresholds and the small Momentum/breath triggers** (keep **two pips per attribute**, e.g.
+   **4 & 8**; drop Power 8, Speed 8, Grappling 10 first). *Trigger:* any threshold > +6 alone, Craft/Cond mandatory, or
+   players cannot track why a resource ticked. **What remains:** clean even-grade breakpoints and tree/map decisions.
+4. **Cut 4: `[A-UP]` active-upgrade sub-nodes** (six per art become folded into the base active; trees shrink or fill with
+   `[CARD]` / `[FAMILY]`). *Trigger:* LOOKAHEAD > 1.5x, only fully-upgraded actives ever slotted, or tree UI too dense.
+   **What remains:** two trees, 19 MP, 3 actives per tree, 3 shared slots, 10-point exclusive ultimates.
+5. **Cut 5: second-art offence before Grade 2 and second-art ultimates.** *Trigger:* Power- or Speed-bridged hybrids beat
+   pure main arts by more than ARTS_SCOPE's -5 mirror bar while also winning > +15 vs their target. **What remains:**
+   defence-first cross-training (Sprawl, Underhook, Check, Frame, entries) and real first-grade progression.
+6. **Cut 6: bespoke map twists and playable 1-round Sparring.** *Trigger:* schedule / bug risk before the 2-hour build.
+   Keep **four RULESET presets** (Club smoker, Small cage, Open scoring / strict break, Host ABC) and make Sparring a
+   three-card pad-goal scene paying the same capped XP. **What remains:** four venues, 12 stops, 8 bouts, branching route.
+7. **Cut 7: every art past the pilot set until proven.** Ship Boxing (full trees) against the existing Kickboxing /
+   Wrestling / BJJ pools, then add arts one at a time behind the 10-gate + 7+ DEPTH bar; fourteen arts stays the
+   post-2-hour commitment, not a day-one balancing debt.
+8. **Never cut:** one pure odds/cost source for UI + resolver + bots, shown odds on every option, Read & answer integrity,
+   the no-hand-swap rule, and the 10-gate instrument with the fresh-seed fixed-plan grid.
+
+---
+
+## 9. DEPTH self-score and what would take it to 10
+
+**Self-score for DEPTH: 7.5 / 10.** (Above the current **7** keep-bar of S596; not yet an 8+ proven mechanic under S534 because
+none of the new numbers has run on our bot instrument. **No fun / PLAY score**: rated only after the owner plays it.)
+
+**Why it earns more than a flat stat-stick (the depth that is really here):**
+- **Three scarcities that argue with each other:** **20 AttrP** across five bars and even pips, **19 MP** against 38 nodes
+  with a 10-point exclusive ultimate, and **3 shared active slots** plus an **11-card cut / capped run deck**. A point spent
+  making Boxing heavier is also a point not making Wrestling safer or lungs deeper.
+- **Scaling lands where our own measurements say a player and a bot can feel it:** whole **Steps** on **families**, heavy
+  damage capped at +1, body/leg TKO support, breath and control dials, and discrete rule thresholds - not +5% on one card
+  (PROGRESS3) and never more crit or hurt-head damage (LOCK1A).
+- **In-fight counterplay survives the RPG layer:** reactions take no SP, FULL stays <= 90%, Reads stay capped at 3, offensive
+  actives carry public readiness and a `SIG` wind-up for Reads, U-P still dies to a clean stop, U-C expires after one straight,
+  and referee / escape / sweep rules still cut Control and Threat.
+- **Deckbuilding extends between bouts instead of only "pick 1 of 3":** public opponent builds + venue RULESET twists make
+  the Versus cut, corner card, active slots, cuts vs skips, Gym drills, scouting and Rival-vs-Rest routing all pull on the
+  same limited purse and deck - and ARTS_SCOPE's real belts, coach grades, six schools and defence-first second art plug in
+  as gates rather than a parallel game.
+
+**Why it is 7.5 and not 10 yet:**
+1. **Unmeasured interactions:** Craft touches five formulas; Power-bridged pairs can reach Step +2 in two arts at once;
+   heavy Step +2's breath discount beside Power 6 body/legs could create one dominant burst/TKO script.
+2. **Fight Load's deck-bulk term fights deckbuilder joy:** needing to cut back to 18 to stay Balanced (worked in 6.5) may be
+   interesting discipline or may just teach players to press SKIP. That is a genuine open design risk, not a settled virtue.
+3. **Only Boxing's 38 nodes are fully specified:** the other arts have complete two-tree structures, actives and ultimates,
+   but not 19-node row-by-row tables yet; cross-art node power cannot be scored at 9–10 on sketches.
+4. **Persistent build vs run fairness is designed but unfelt:** two wallets (Run Cash / Savings), campaign vs normalized
+   circuits and belt gates need harness economy runs and a real greybox playthrough before claiming they never wall a player.
+5. **Cognitive budget is close to full:** five bars x four pips + SP + Load + CDs + venue chips only stays readable if the
+   final-number card face and hover breakdown carry the weight; one more subsystem would tip it into spreadsheet territory.
+
+**What would take it to 10 (most important first, concrete enough to build and measure):**
+1. **Pass calibration + SP-only gates with real diversity, not one solved spread.** Reproduce / re-baseline TEST 1.8 with the
+   four Title presets, then run S0 / S1 / S2 at National and Title: 10/10 gates, families 45–55%, pairings 40–60%, finishes
+   45–60% & early endings <= +5, Read premium +8 to +18, fixed plans <= 55% target (60% fail). Add a **breakpoint diversity
+   audit**: at least **3 distinct spreads per art** (e.g. heavy Power-led, balanced primary/Craft, threshold-skewed) within
+   **3 win points** of that art's best spread; if one spread wins by > 3, flatten the outlier pip before building trees.
+2. **Prove Craft and Conditioning are choices, not taxes.** Marginal audit keeps every threshold <= +6; Craft 8+ sits in
+   **30–65%** of top builds (else split strike defence toward Speed or cap Craft's defensive `pmod` off-Craft arts);
+   Conditioning 6+ sits in **30–60%** while finishes stay 45–60% and zero-recovery activations stay <= 8%. Cross-trained
+   hybrids pass ARTS_SCOPE's **within -5 vs pure main art / +15 vs target** simultaneously.
+3. **Greybox Boxing's full trees + 3 slots, then write three more arts to the same 19-node bar.** Pressure U-P, Counter U-C
+   and no-ult hybrid each land 45–55% vs the field and 52–58% vs unskilled equal-attribute Boxer; each ultimate is **+3 to
+   +7** over an equal-point non-ult spend; 3 actives are **+3 to +6** over 0, no active > +4 alone or > 65% slot share;
+   `READY`-spam scripts <= 55%; LOOKAHEAD <= 1.5x runtime with golden clock parity in JS and Godot. Then draw **Kickboxing,
+   Wrestling and BJJ** node-for-node (38 each) and repeat pairwise so depth lives across arts, not only inside Boxing.
+4. **Settle Fight Load with an A/B probe and keep only what earns its bar.** Compare **Load without deck bulk** vs **with
+   deck bulk** vs **Corner-only**: require all three bands 40–60% pairwise and 25–60% adoption, budgeted clinch <= 45, and
+   non-full SKIP <= 45%. If with-bulk fails and without-bulk passes, drop bulk; if both fail, ship Corner-only and spend the
+   saved complexity on richer tree counter-nodes.
+5. **Make route choice measurably matter without rigging matchups.** Seeded opponent-build generator + 200-map runs x 6–8
+   build families x 3 route policies: clear (>= 5/8) **35–55%**, belt **15–35%**, best-vs-naive route **+3 to +8** points,
+   no camp stop > 70% column share, Rest 15–45% when fatigued, 1–3 cuts/run, no unplayable offers, 100% Champion
+   reachability, and end-card `WHY` separating *build mismatch* from *turn decision* so losses teach rather than mystify.
+6. **Prove the 3-run economy and respec loop.** Across simulated win/loss streaks, a losing run still yields ~0.5–1 level of
+   progress without trivializing the next circuit tier; one good run banks roughly one mid-level respec (worked: **$452**),
+   loadouts cannot dodge fees, and a fighter walled by a counter can pivot build inside **one** Gym stop + one run's purse.
+7. **Pass the screen comprehension gate and two fresh critics.** At 1920x1080 with BOUNDS clean and zero pop-up stacks, a new
+   player places 6 points, slots one active and states why Cross changed in **<= 3 minutes** with <= 4 facts per choice card;
+   two fresh critics (one code-checked) score **DEPTH >= 8** (target **9+** once steps 1–6 hold) and **BALANCE >= 7** before
+   full build, and only then scale to six schools and the fourteen arts.
+
+**The 10/10 decision moment, drawn in words (stays inside this file; no extra mockup file per task rules):**
+
+```
+MAP (Act II col C)             VERSUS (one click, no pop-up)                 BUILD / DECK (what changed)
++-------------------+          +----------------------------------------+    +-------------------------------+
+| BOUT: Small cage  |   GO     | HIM: Boxer+WR · Power 10 Grap 7 Spd 2   | -> | CUT Reset Distance  19 -> 18  |
+| +1 HP · KB        | -------> | DIG & RISE READY · LEVEL CHANGE READY   |    | LOAD 10 PLANTED -> 9 BALANCED |
+| RIVAL: Kick quota |          | YOU: LOAD 9 (+1 = PLANTED) · 18 cards   |    | NEW: Sprawl in for Step Out   |
++-------------------+          | [11-cut] [3 slots] [Corner: Legs] FIGHT |    | Cross: 3 -> 4 dmg, 2 -> 1 br  |
+                               +----------------------------------------+    +-------------------------------+
+Then in the ring: his DIG & RISE chip reads READY; a SIG back appears at CLOSE; your Read -> fitting High Guard preview
+reads SURE STOP + 3; after the bell the end card says WHY ("stopped Dig & Rise twice; body hooks winded him in round 3"),
+XP bars move into the reward pick, and the map opens the next fork. Every number on screen came from one pure function.
+```
+
+---
+
+## Feedback loops (every loop this design creates or feeds, and its cap)
+
+House requirement (S541): every loop is named with its cap **before** any probe. **One-rep trial method:** before the full
+instrument, run **40 bouts per arm** (mirrored seats, National and Title) logging each loop's firings, resources granted per
+round, clamp hits (`90%` hit/control/FULL), recovery-0 turns, early endings and fixed-script share. Because *already winning*
+causes many triggers, measure a trigger's causal lift on a **cloned state at trigger time with that single trigger disabled**
+(the DEADTURN2 D2 copy-state method), not raw "won when triggered" correlation.
+
+| # | Loop | Direction / danger | Hard cap(s) | One-rep & full-instrument check |
+|---|---|---|---|---|
+| L1 | **Win -> Fighter XP -> level -> +1 AttrP -> stronger families / pips -> more wins** | Positive across bouts; veteran faceroll or grind wall | **20 AttrP** total (**30** across bars), **10/bar**, L1–15 rising XP (`60+20L`), half XP vs >= 2 lower bands (min 20), region-budgeted PvE, normalized Single Bout / Circuit bands, respec fee `$40 x level` past L5 | FXP/run ~500–850; built vs unbuilt equal-skill **+8..+12**; campaign clear by entry band within target; no early-act faceroll > 65% |
+| L2 | **Commit art cards -> Art XP -> rank / Grade-Rank MP -> `[CARD]`, stamps, actives -> commit art more** | Positive per art; main-art lock-in or sheathed second-art grind | **19 MP/art**, rank cost `8+3(r-1)` (665 total), ranks 5/10/15/20 gated by **real belts/coach grade**, second art **half XP** & requires >= 2 plays, spar +6 once/stop | Ranks reached by bout count (~5 / 17 / 35 / 60); second-art XP <= ~55% of main; every bought node used >= 5% or flagged |
+| L3 | **Cross-train to cover a counter -> fewer bad matchups -> invest in both arts -> wider coverage** | Positive toward the "everything man" | Zero-sum 20 AttrP; pre-grade **<= 3 second-art cards** & **+1 breath** after discounts; half Art XP; 11 dealt / `copiesMax 2`; 3 shared active slots; one ultimate per art | Hybrid within **-5 vs pure main art** and **+15 vs target**; hybrid vs field **45–55%** |
+| L4 | **Guaranteed READY active -> skip draw variance -> reliable opener -> slot more actives** | Positive in-bout; flattens deck identity / CD rotation bot | **3 shared slots** (2 early), AP + width + breath + Momentum paid, once/act/slot, `CD N` skips N own turns, no bell reset, **no jab clock-push**, `SIG` wind-up & public clock, Load cost; deck copies allow 2x with no CD | A3 vs A0 **+3..+6**; single active <= +4 & <= 65% slot share; `fire-when-READY` script <= 55% target / 60% fail |
+| L5 | **Heavy damage & -1 breath -> bigger 3-card strips -> winded / hurt -> Power 10 discount -> finish sooner** | Positive snowball; early-ending & fixed-plan spike (Heavy hands +7.9 lesson) | Heavy build dmg **+1** card bucket (+1 more BODY/LEGS only from Power 6), **-1 breath max floor 1**, same-kind replaces, **no crit or hurt-head bonus**, `kdDamage 5` & crit +2 unchanged, fatigue at 0 breath | Early endings **<= +5** vs TEST 1.8; finishes **45–60%**; `3x heavy` / `body -> Dig & Rise` scripts <= 55/60; causal copy-state lift per discount <= +4 |
+| L6 | **Craft / scouting / Study / Tape Call -> Reads -> sure stop + 3 & second answer -> take less damage -> hold more Reads** | Positive defence loop; turtle or Read autopilot | `readsMax 3`, `reads0` <= 2 (Craft 6), `readsPerRound` <= 1 (Craft 10), `readStakes` stays **3** (Craft 8 only lifts unread `specCounter` 1->2), `stakesSpecOnly`, `narrow`, `answer2Feed = 0` until Boxer fix, reaction +1 & FULL <= 90% | Read premium **+8..+18**; decisions **<= 50%**; `SIG` notch adds +3..+6 to skilled Read counterplay without exceeding +18 |
+| L7 | **Body/leg hits (Power 6, Chop, `rib_tax`, Low-Kick tree) -> winded / limping / breath tax -> easier further body/leg control** | Positive attrition lock; opponent stuck at 0 recovery | Chop cap 3 & `chopStack 0` (never doubles LIMPING retreat tax), `ribPen` lasts 1 enemy turn & `rib_tax` once/round, recovery penalties bounded by existing formula (floor 0; R3/R12 probe floor-1 arm if locked), Build Spark +1 bonus breath/round | Recovery-0 enemy activations **<= 8%**; TKO share **6–12%** target without KO > ~42%; man behind after R2 wins **10–25%** |
+| L8 | **Takedown / clinch / pass -> Control & Submission Threat -> dearer escapes / double sub -> harder to leave -> more top time** | Positive grappler snowball | Control cap **3**, escape tax max **+2**, drain 1 at 3, escape removes **2** & bell **1**; `standAfter 2` (+1 max from Control 2; mat preset replaces base at 3, max 4) & `stallBoth`; ref stand-up grants bottom **+1 Momentum**; Threat cap **3**, sweep/stand-up removes **1**, `subMax 3` & `subMinus 8` unchanged | Tie-ups **< 35%** exchanges; budgeted clinch **<= 45** vs level-1; SUB endings **<= 25%** of MMA bouts; stalled rides stood up on schedule |
+| L9 | **Landed punches / positional pay / pocket presence -> Combo links & Momentum -> power setups & knockdown rewards -> lead grows** | Positive leader snowball | Combo cap **3** (+1/link), broken by miss (first miss/round spared only by U-P), **FULL stop** or bell; Momentum cap **3**, bell **-1**; **Build Spark +1 Momentum/round across all build triggers**; TEST 1.6kd costs stay ruleset-gated | Leader Momentum saturation & leader-after-R2 win share **75–90%** bout win (i.e. trailing wins **10–25%**); causal Momentum-trigger lift <= +3 |
+| L10 | **Planted / Conditioning / Guard & blocks -> soak small hits -> survive to judges -> win long** | Negative-vs-burst / stall loop if overtuned | Guard pool **4 global max** (Planted & Cond 10 replace), soaks **1/hit**, expires at attacker's turn end; Mobile Guard -1; Planted first MOVE +1 breath & public badge; Cond HP keeps damage-taken status lines | Finishes **>= 45%**, decisions **<= 50%**; Planted vs Mobile **40–60%**; multi-punch strikers drain Guard as designed |
+| L11 | **Win purse / SKIP +$35 -> cuts, corner, scout, respec, banked Savings -> leaner deck & better matchup -> more wins** | Positive run economy; rich-get-richer or fee irrelevance | Run Cash starts **$0**; purse $100/$40 (Rival $150/$50, Champion $250/$60); **1 cut/bout stop** (2 at Coach) at **$50 + $25/step**; `deckMin 15` / `deckMax 26`; respec scales with level/rank; **loadouts never waive fees**; token cap 1; **50% bank** at end | Cuts **1–3**/run; wallet >= $0 always; bank/run ~$150–$450 (mid-level respec ~= 1–2 runs); no per-stop respec spam |
+| L12 | **Take reward cards -> more options & copies -> deck grows past 16 -> +Fight Load bulk & more draws between answers** | Self-limiting positive draft loop (or perverse SKIP loop if bulk mispriced) | `copiesMax 2`, `deckMax 26`, `deckMin 15`, `max(0, deck - 16)` Load (**Cut 1a** if perverse), draw 2 / keep 7 unchanged, **no hand swap** | Non-full SKIP **<= 45%**; deck 16–20 most common; dead-hand / no-attack **<= 10%**; E+S < 30% / < 40% |
+| L13 | **Pick Rival / bracket lane -> higher XP, cash, drills -> faster build -> take harder lanes** vs **pick Gym / Rest -> steadier deck & clear fatigue but fewer elite spoils** | Risk-vs-stabilize route loop | Forward-only 12 stops (8 bouts + 4 camp stops), <= 1 Rival per act col C, Rival drill only on **win**, bracket `fat 1` symmetric & cleared by spending Rest, belt needs Champion W + **>= 5/8** | Clear **35–55%**, belt **15–35%** at National normalization; best-vs-naive route **+3..+8**; no camp kind > 70% column share |
+| L14 | **Stabilizers kept & extended (negative loops): loss -> $40 + answer-tagged 1-of-2 + Learn-it-the-hard-way drill; FULL stop / misses -> break Combo; escape / sweep / stand-up -> cut Control & Threat; ref stand-up -> +1 Momentum to bottom; 0 breath -> fatigue -> Recover Breath / Rest** | Negative feedback against both losing spirals and winner snowballs | Loss XP 40–60 < win 100–125; drill opens a **pad drill**, not free MP/cards; Recover Breath once/act (`once_act`) & Build Spark caps; Rest pad +2 one zone for one bout only | Losing-streak next-bout win rate recovers without loss-farming (> win payout never); comeback band **10–25%**; no repeatable farm node |
+
+NWBUILD1 ARENA DONE
