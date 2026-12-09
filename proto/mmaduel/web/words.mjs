@@ -114,7 +114,7 @@ export const RES = {
   RATTLED: { name: 'RATTLED', does: '-1 to hit with every strike.', get: 'At HEAD 6 or less (the mark on the head bar). Stays: head does not heal in the fight.' },
   WINDED: { name: 'WINDED', does: '-1 breath back at the start of each turn.', get: 'At BODY 10 or less (the mark on the body bar).' },
   LIMPING: { name: 'LIMPING', does: 'Steps back cost +1 breath; slips and step-outs -1.', get: 'At LEGS half or less (the mark on the legs bar).' },
-  GASSED: { name: 'GASSED', does: '-1 breath back a turn; at fatigue 5, -2.', get: 'At FATIGUE 3 (the marks on the fatigue pips). Fatigue comes from spending your breath to 0.' },
+  GASSED: { name: 'GASSED', does: '-1 breath back a turn; at fatigue 5, -2.', get: 'At FATIGUE 3 (the fatigue meter then says -1 BREATH A TURN). Fatigue comes from spending your breath to 0.' },
   FOCUS: { name: 'FOCUS', does: 'Your next strike: + this much to hit.', get: 'From set-up cards (Focus). Gone after that strike or at the end of the turn.' },
   OPENING: { name: 'OPENING', does: 'Your next strike: +1 to hit.', get: 'He did not answer your feint. Gone after that strike or at the end of the turn.' },
   COMBO: { name: 'COMBO', does: 'Each landed strike this turn: +2% crit on the next, and combo cards hit harder.', get: 'Land strikes in a row in one turn. Back to 0 at your next turn.' },

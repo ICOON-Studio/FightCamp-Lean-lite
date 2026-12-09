@@ -21,6 +21,7 @@ static var force_women := false   # tests / stills only: a house bout drawn with
 static var mma := false
 const MMA_DIR := "res://assets/fight4/men_mma/"
 const MMA_LD_DIR := "res://assets/fight4/men_mma/layers/"
+const MMA_LIFE_DIR := "res://assets/fight4/men_mma/life/"
 
 
 ## the bout opens: career = his booked bout (his boxer in the red corner), women = two women box
@@ -78,6 +79,14 @@ static func pic(f: String) -> String:
 	if mma and not women and ResourceLoader.exists(MMA_DIR + f):
 		return MMA_DIR + f
 	return dir() + f
+
+
+## A waiting picture's path (Fight4Ring's life layers, Fight4LifeData rows): the MMA kit's copy when the bout is MMA and it
+## exists (MMAGEAR1D: assets/fight4/men_mma/life/, same names, same table), else the set's own.
+static func life_pic(dir_default: String, key: String) -> String:
+	if mma and not women and ResourceLoader.exists(MMA_LIFE_DIR + key + ".webp"):
+		return MMA_LIFE_DIR + key + ".webp"
+	return dir_default + key + ".webp"
 
 
 ## A one-man layer's path, the same way.

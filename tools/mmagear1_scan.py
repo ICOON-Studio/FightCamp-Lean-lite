@@ -23,6 +23,10 @@ every picture of these runs the men's set has (else Fight4Ring draws the boxing 
     python tools/mmagear1_scan.py            -> MMAGEAR1_SCAN runs=<n> frames=<n> layers=<n> fail=<n> ...
     python tools/mmagear1_scan.py mutant=boxing   scans the boxing originals instead: must FAIL (proves the scan can read worse)
     python tools/mmagear1_scan.py mutant=bare     the MMA frames with every glove piece painted skin: must FAIL on GLOVES
+MMAGEAR1D (S610): the WAITING set - the page's waiting take (wait_lg / wait_lg_r2, two-man, the page draws men_mma when
+files.json lists it) and every waiting picture of the .exe (assets/fight4/men/life/life_*: one man a layer; the MMA copy
+assets/fight4/men_mma/life/ must have each, else Fight4Ring draws the boxing one). Same three checks; mutants as above.
+    python tools/mmagear1_scan.py waiting=1 [mutant=boxing|mutant=bare]
 """
 from __future__ import annotations
 
@@ -80,7 +84,64 @@ def counts(p: Path, bare: bool = False) -> tuple[int, int, dict]:
     return int(grey.sum()), int(white.sum()), gl
 
 
+WAIT_RUNS = ["wait_lg", "wait_lg_r2"]
+
+
+def waiting_items(mutant: bool) -> list:
+    """(group, page_or_game, path or None, side) for every waiting frame: None = the MMA copy is missing (a fail)."""
+    table = json.loads((BOX / "anim" / "frames.json").read_text())["runs"]
+    listed = set(json.loads((MMA / "files.json").read_text())["anim"])
+    out = []
+    for run in WAIT_RUNS:
+        for f in table[run]["files"]:
+            out.append((run, "anim/" + f, BOX / "anim" / f if mutant else (MMA / "anim" / f if f in listed else None), ""))
+    for p in sorted((GAME_BOX / "life").glob("life_*.webp")):
+        row, side = p.stem.rsplit("_", 1)[0], "blue" if "_blue_" in p.stem else "red"
+        q = GAME_MMA / "life" / p.name
+        out.append((row, "life/" + p.name, p if mutant else (q if q.exists() else None), side))
+    return out
+
+
+def waiting(mutant: bool, bare: bool) -> int:
+    fails, seen, notes, worst = [], {}, 0, [0, 0, ""]
+    bad = set()
+    items = waiting_items(mutant)
+    for group, name, p, side in items:
+        if p is None:
+            fails.append("%s %s boxing (no MMA copy)" % (group, name))
+            bad.add(group)
+            continue
+        g, w, gl = counts(p, bare)
+        if max(g, w) > max(worst[0], worst[1]):
+            worst = [g, w, name]
+        if g > GREY_MAX or w > WHITE_MAX:
+            fails.append("%s %s grey=%d white=%d" % (group, name, g, w))
+            bad.add(group)
+        for c in ([side] if side else ["red", "blue"]):
+            s = seen.setdefault((group, c), [0, 0])
+            s[1] += 1
+            s[0] += gl[c] >= GLOVE_MIN
+            notes += gl[c] < GLOVE_MIN
+    no_glove = set()
+    for (group, c), (n_on, n_all) in sorted(seen.items()):
+        if n_on < GLOVE_RUN_SHARE * n_all:
+            fails.append("%s GLOVES missing on %s in %d of %d frames" % (group, c, n_all - n_on, n_all))
+            bad.add(group)
+            no_glove.add(group)
+    for line in fails[:40]:
+        print("MMAGEAR1_SCAN FAIL " + line)
+    groups = {i[0] for i in items}
+    print("MMAGEAR1_SCAN waiting runs=%d frames=%d fail=%d runs_failing=%d runs_no_gloves=%d notes=%d worst_grey_white=%d/%d (%s)%s"
+          % (len(groups), len(items), len(fails), len(bad), len(no_glove), notes, worst[0], worst[1], worst[2],
+             " MUTANT=boxing" if mutant else " MUTANT=bare" if bare else ""))
+    if bad and not mutant and not bare:
+        print("MMAGEAR1_SCAN failing runs: " + ",".join(sorted(bad)[:60]) + (" ..." if len(bad) > 60 else ""))
+    return 1 if fails else 0
+
+
 def main() -> int:
+    if "waiting=1" in sys.argv:
+        return waiting("mutant=boxing" in sys.argv, "mutant=bare" in sys.argv)
     mutant = "mutant=boxing" in sys.argv
     bare = "mutant=bare" in sys.argv
     runs = json.loads((ROOT / "docs" / "mmagear1" / "page_runs.json").read_text())["runs"]

@@ -397,17 +397,18 @@ func _life_draw(i: int, f: Array, sp: Dictionary, data: Dictionary, shown: Array
 	if key != shown[i]:
 		shown[i] = key
 		var tr: TextureRect = lb if i == 0 else lr
-		tr.texture = load(LifeData.dir(Set.women) + key + ".webp")
+		var lp := Set.life_pic(LifeData.dir(Set.women), key)   # MMAGEAR1D: the MMA kit's copy in an MMA bout
+		tr.texture = load(lp)
 		_kit(tr)
 		tr.position = Vector2(960 - MEN / 2 - (spot - float(r[1][0])) * PXM, MEN_TOP)
-		shadows.put("lb" if i == 0 else "lr", LifeData.dir(Set.women) + key + ".webp", tr.position, tr.size)
+		shadows.put("lb" if i == 0 else "lr", lp, tr.position, tr.size)
 		tr.visible = true
 		men.visible = false
 		life_frames += 1
 		life_rows[row] = 1
 		life_lands += int(row.contains("_landed"))
 		if trace != null:
-			trace.append(["life", i, LifeData.dir(Set.women) + key + ".webp", tr.position.x])
+			trace.append(["life", i, lp, tr.position.x])
 	return spot + float(r[1][int(f[1])]) - float(r[1][0])
 
 

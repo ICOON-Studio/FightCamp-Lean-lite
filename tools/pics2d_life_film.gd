@@ -3,7 +3,7 @@ extends SceneTree
 ## lead, so the beat is seen starting from where the men stand, and the loop again after it. ~20 s at a fixed 24 fps.
 ## Run ONLY on the never-shown desktop, with Godot's movie writer:
 ##   python tools/hidden_desktop.py run --timeout=300 <godot.exe> --path . --windowed --resolution 1920x1080 --audio-driver Dummy \
-##       --write-movie <out.avi> --fixed-fps 24 --script res://tools/pics2d_life_film.gd -- <still_dir> m|w [blue_id] [red_id]
+##       --write-movie <out.avi> --fixed-fps 24 --script res://tools/pics2d_life_film.gd -- <still_dir> m|w [blue_id] [red_id] [mma]
 ## m = the men's house bout, w = the same screen with the women's set. Stills: <still_dir>/<set>_think_<n>.png and _beat.png.
 
 const C := preload("res://scripts/rules/fight4/F4Core.gd")
@@ -32,6 +32,7 @@ func _initialize() -> void:
 	scr.choose_man(0, args[2] if args.size() > 2 else "silk")
 	scr.choose_man(1, args[3] if args.size() > 3 else "iron")
 	scr.start_bout()
+	S.mma = args.has("mma")   # MMAGEAR1D: the MMA kit's pictures (Fight4Set.pic / life_pic), as the Puncher's Chance screen sets it
 	var fr := 0
 	var shots := 0
 	while fr < int(24 * WAIT_S):   # the wait: nobody clicks

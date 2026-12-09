@@ -60,18 +60,6 @@
    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
    "brief": "ops/research/TASK_DEFENCE7.md"
   },
-  "MMAGEAR1D": {
-   "id": "MMAGEAR1D",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c1 of S610, wt/kd20)",
-   "worktree": "E:/FightCamp/wt/kd20",
-   "branch": "mmagear1d",
-   "started": "2026-12-09T09:42",
-   "eta": "3-5 h",
-   "title": "The waiting fighters in the MMA kit (page wait_lg + game life_*)",
-   "brief": "ops/research/TASK_MMAGEAR1D.md"
-  },
   "REVIEWFIX2": {
    "id": "REVIEWFIX2",
    "status": "running",

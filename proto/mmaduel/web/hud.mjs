@@ -48,8 +48,13 @@ function bar(label, v, max, key, mark, cls0 = 'hp') {
 }
 // HUDTOP1: the attribute meters' length (the most any fighter has, at least 5). HUDTOP2: the meters left the panel for the profile card.
 export const statMax = (C) => Math.max(5, ...Object.values(C.fighters || {}).flatMap((F) => Object.values(F.stats || {}).map(Number).filter((n) => n === n)));
-function fatPips(n, max) {
-  return '<span class="fp">' + Array.from({ length: max }, (_, i) => (i === 2 || i === 4 ? '<u></u>' : '') + '<i class="' + (i < n ? (i >= 4 ? 'on hi' : i >= 2 ? 'on mid' : 'on') : '') + '"></i>').join('') + '</span>';
+// S610 (owner: "fatigue meter is confusing"): FRESH at 0; the pips fill (amber, red from 5) and say what they cost once they bite.
+export const fatCost = (n) => (n >= 5 ? 2 : n >= 3 ? 1 : 0);
+export function fatPips(n, max) {
+  if (!n) return '<span class="fp fresh">FRESH</span>';
+  const c = fatCost(n);
+  return '<span class="fp">' + Array.from({ length: max }, (_, i) => '<i class="' + (i < n ? (i >= 4 ? 'on hi' : 'on mid') : '') + '"></i>').join('')
+    + (c ? '<b class="fpx' + (c > 1 ? ' hi' : '') + '">-' + c + ' BREATH A TURN</b>' : '') + '</span>';
 }
 // V15MIX1: the style meter (name, value / max, the mark where it starts to pay, like the health bars), the two face-up traits
 // (an edge and a gap) as plain chips, and the Guard pool while it is up (pips that drain one by one as his hits land).

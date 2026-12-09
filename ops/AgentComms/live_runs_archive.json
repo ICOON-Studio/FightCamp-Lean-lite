@@ -28548,6 +28548,19 @@
    "title": "Tournament judge: the web page v0.609.10 played + scored + 3 synergies",
    "brief": "ops/research/TASK_REVIEW609.md",
    "collected": "2026-12-09 S610 (1cd6f337d)"
+  },
+  {
+   "id": "MMAGEAR1D",
+   "status": "collected",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c1 of S610, wt/kd20)",
+   "worktree": "E:/FightCamp/wt/kd20",
+   "branch": "mmagear1d",
+   "started": "2026-12-09T09:42",
+   "eta": "3-5 h",
+   "title": "The waiting fighters in the MMA kit (page wait_lg + game life_*)",
+   "brief": "ops/research/TASK_MMAGEAR1D.md",
+   "collected": "2026-12-09 S610 merge 295bbd7a9"
   }
  ],
  "KNOWBUILD1": {

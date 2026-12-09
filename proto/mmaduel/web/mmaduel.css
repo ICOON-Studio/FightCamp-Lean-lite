@@ -55,7 +55,8 @@ b, .rnd, .pname, .ptitle, .btn, .cname, .stamp, .qm, .tell, .ribbon, .fname, .ti
 .hp .hb em.mk { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #ff6b5e; margin-left: -1px; }
 .fp { display: inline-flex; gap: 2px; align-items: center; vertical-align: middle; }
 .fp i { width: 9px; height: 12px; background: #26303f; display: inline-block; } .fp i.on { background: #c3ccd9; } .fp i.on.mid { background: #f0a73a; } .fp i.on.hi { background: var(--dmg); }
-.fp u { width: 2px; height: 16px; background: #ff6b5e; display: inline-block; margin: 0 1px; }
+.fp.fresh { font: 15px Bebas, Impact, sans-serif; letter-spacing: 2px; color: #8fd18a; }   /* S610: no meter at 0 fatigue */
+.fp .fpx { font: 14px Bebas, Impact, sans-serif; letter-spacing: 1px; color: #f0a73a; margin-left: 6px; white-space: nowrap; } .fp .fpx.hi { color: var(--dmg); }
 #mid { position: absolute; left: 700px; top: 12px; width: 520px; height: 128px; text-align: center; background: #0d1422; border: 1px solid var(--line); }
 .rnd { font-size: 46px; color: var(--gold); line-height: 46px; margin-top: 4px; } .rnd small { font-size: 26px; color: var(--mut); }
 .turn { font-size: 24px; letter-spacing: 3px; } .turn.you { color: #8db8ff; } .turn.him { color: #ff8f86; }

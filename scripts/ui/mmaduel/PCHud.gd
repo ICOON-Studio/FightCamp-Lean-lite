@@ -103,22 +103,33 @@ static func _pips(parent: Control, n: int, mx: int, shape: String) -> Control:
 	return d
 
 
+## S610 (owner: "fatigue meter is confusing"): FRESH at 0; the pips fill (amber, red from 5) and say what they cost once they bite
+## (3+ = -1 breath a turn, 5+ = -2) - no tick marks to decode. Same as the page's hud.mjs fatPips.
 static func _fat_pips(parent: Control, n: int, mx: int) -> Control:
-	var d: Control = K.drawn(parent, Rect2(Vector2.ZERO, Vector2(mx * 11 + 10, 16)), func(c: Control):
-		var x: float = 0.0
+	if n <= 0:
+		var fl := M.lab(parent, "FRESH", "b", 15, Color("#8fd18a"), Rect2(0, 0, 60, 16))
+		fl.custom_minimum_size = Vector2(60, 16)
+		fl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		return fl
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	parent.add_child(row)
+	var d: Control = K.drawn(row, Rect2(Vector2.ZERO, Vector2(mx * 11, 16)), func(c: Control):
 		for i in mx:
-			if i == 2 or i == 4:
-				c.draw_rect(Rect2(x + 1, 0, 2, 16), Color("#ff6b5e"))
-				x += 5
-			var col: Color = M.TRACK
+			var r := Rect2(i * 11, 2, 9, 12)
 			if i < n:
-				col = K.DMG if i >= 4 else (K.AMB if i >= 2 else Color("#e4eaf3"))
-			c.draw_rect(Rect2(x, 2, 9, 12), col)
-			if i >= n:
-				c.draw_rect(Rect2(x, 2, 9, 12), M.EDGE, false, 1.0)
-			x += 11)
+				c.draw_rect(r, K.DMG if i >= 4 else K.AMB)
+			else:
+				c.draw_rect(r, M.TRACK)
+				c.draw_rect(r, M.EDGE, false, 1.0))
 	d.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	return d
+	var cost: int = 2 if n >= 5 else (1 if n >= 3 else 0)
+	if cost > 0:
+		var cl := M.lab(row, "-%d BREATH A TURN" % cost, "b", 14, K.DMG if cost > 1 else K.AMB, Rect2(0, 0, 130, 16))
+		cl.custom_minimum_size = Vector2(130, 16)
+	row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return row
 
 
 static func _chip(parent, t: String, bg: Color, fg: Color, edge: Color, icon: String = "") -> PanelContainer:

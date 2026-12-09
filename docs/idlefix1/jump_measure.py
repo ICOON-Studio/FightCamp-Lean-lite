@@ -11,7 +11,7 @@ A change is a JUMP when legs > BAR_LEGS or head > BAR_HEAD. The bars come from t
 take, life_lg..lg6 played in order, frame to frame, 12 a second): its 95th percentile (legs 8.5 / 8.8 picture px, head 9)
 x 1.5, in screen px - a picture change bigger than one and a half times the take's own big frame-to-frame changes is a jump.
 
-    python docs/idlefix1/jump_measure.py <probe.txt> [--set men|women] [--json out.json]
+    python docs/idlefix1/jump_measure.py <probe.txt> [--set men|women|mma] [--json out.json]
 Prints: IDLEFIX1_JUMPS changes=N jumps=N max_legs=.. max_head=.. per_10s=.. and the worst five.
 """
 import json, sys
@@ -176,6 +176,8 @@ def main():
     women = "--set" in a and a[a.index("--set") + 1] == "women"
     rows = rows_of(women)
     dirp = ROOT / ("assets/fight4/women/life" if women else "assets/fight4/men/life")
+    if "--set" in a and a[a.index("--set") + 1] == "mma":   # MMAGEAR1D: the MMA kit's copies
+        dirp = ROOT / "assets/fight4/men_mma/life"
     last = {}
     changes, jumps, worst, seams, src_max = 0, 0, [], 0, [0.0, 0.0]
     mx_l = mx_h = 0.0

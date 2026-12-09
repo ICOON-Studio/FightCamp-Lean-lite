@@ -15,6 +15,7 @@ func _init() -> void:
 	var d := int(a[2]) if a.size() > 2 else 2
 	var styles: Array = (str(a[3]).split(",") as Array) if a.size() > 3 else ["out", "press"]
 	var clicks: bool = a.size() > 4 and str(a[4]) == "clicks"
+	preload("res://scripts/ui/fight4/Fight4Set.gd").mma = a.has("mma")   # MMAGEAR1D: the MMA kit's docks table (Fight4LifeDocksMma)
 	var L := Life.new()
 	L.setup(LifeData.rows(false), d, styles, ["", ""], seed_v)
 	var t := 0.0

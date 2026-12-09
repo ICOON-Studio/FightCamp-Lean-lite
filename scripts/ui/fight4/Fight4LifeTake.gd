@@ -12,6 +12,8 @@ extends RefCounted
 ## Pure: no node, no picture.
 
 const Docks := preload("res://scripts/ui/fight4/Fight4LifeDocks.gd")
+const DocksMma := preload("res://scripts/ui/fight4/Fight4LifeDocksMma.gd")   # MMAGEAR1D: the MMA kit's pictures (make_docks.py --mma)
+const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")
 const ROW := "@take"     # what Fight4Life._rhythm_row returns for a take man (Fight4Life._push plays it here)
 const LATE := 0.6        # s: an answer / follow that would wait longer than this for a dock is not played
 const START_GAP := 12    # pictures: the run starts on a dock whose next dock is at most this far (moves come early)
@@ -22,7 +24,7 @@ const WALK_N := 12       # the click's walk home (Fight4Ring._settle, SETTLE_S 0
 ## at setup, after m has its side / state: the take, or nothing (the man keeps his rows)
 static func setup(L, m: Dictionary) -> void:
 	m.erase("take")
-	var D: Dictionary = Docks.M.get(str(m.side), {})
+	var D: Dictionary = (DocksMma.M if Set.mma and not Set.women else Docks.M).get(str(m.side), {})
 	if str(m.state) != "" or D.is_empty() or not str(L._base_row(m)).begins_with("life_lg_"):
 		return
 	for r in D.chain:

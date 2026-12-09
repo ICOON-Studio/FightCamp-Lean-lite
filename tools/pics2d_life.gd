@@ -318,7 +318,10 @@ func _take_run(key: String, name: String) -> void:
 				stage.v2._join_next = Player2.JOIN_HOME
 				stage.v2.guard(who)])
 		return ev
-	await _solo(name, clip, T[3], build)
+	var times: Array = T[3]
+	if _arg("times_" + key, "") != "":   # MMAGEAR1D: other picture times for one take (bodyfeint: the lead foot home by its last picture)
+		times = Array(_arg("times_" + key, "").split(",")).map(func(x): return float(x))
+	await _solo(name, clip, times, build)
 	_pin_gate(name, float(PIN.get(key, [0.015])[0]))
 
 
