@@ -1784,7 +1784,7 @@
       "seat": "claude",
       "status": "queued",
       "queued": "2026-12-08T07:30",
-      "note": "nightly 12-08: palette_guard red - ~280 raw colours in the Puncher's Chance port (scripts/ui/mmaduel); same values into Palette.gd; start after the running mmaduel work merges"
+      "note": "nightly 12-08: palette_guard red - ~280 raw colours in the Puncher's Chance port (scripts/ui/mmaduel); same values into Palette.gd; start after the running mmaduel work merges; 12-09: now 22 files / 304 colours (+PCGround, PCMeters, PCProfile)"
     }
   ]
 }
