@@ -15,6 +15,7 @@ import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 (off unless rules.comeba
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
 
 export const width = (c) => Math.max(1, c.ap);
+const hpSum = (st) => st.f[0].head + st.f[0].body + st.f[0].legs + st.f[1].head + st.f[1].body + st.f[1].legs; // S610 STANDNODMG
 export function startActivation(st) {
   const a = st.active, f = st.f[a], o = st.f[opp(a)];
   st.actNo++;
@@ -27,6 +28,7 @@ export function startActivation(st) {
   if (CB.on(st)) CB.turnStart(st, a); // COMEBACK1: the chance arms while he is behind, disarms when he is not
   for (let i = 0; i < st.rules.drawPerAct; i++) drawOne(st, f);
   f.combo = 0; f.onceAct = []; f.arm = {}; f.punches = 0; f.legHits = 0; f.landed = 0; f.bonusDrawn = 0; f.usedBasics = [];
+  if (st.rules.standNoDmg) st.hp0 = hpSum(st); // S610 STANDNODMG: the health of both at the start of the turn
   f.meaningful = false; f.spent = false; f.exposed = false; f.focus = 0; f.lastFamily = null;
   o.token = 1;
   if (A2.on(st)) A2.turnStart(st, o); // ANSWER2: answersPerTurn tokens
@@ -107,7 +109,17 @@ export function endActivation(st, ctl) {
   if (KD2.on(st)) KD2.endTurn(st, a); // COMEBACK2 KDB: his places come back after his turn
   // Referee stand-up (patch 8): two top activations in a row with no meaningful event (a fresh, more dominant edge; a
   // ground strike of 1+; own submission progress; the back take). SUBFIX arm (stallBoth): bottom progress also resets it.
-  if (st.ground && st.ground.top === a) {
+  if (R.standNoDmg) { // S610 STANDNODMG (owner: "referee stands them up only if no damage in 3 consqutive turns"): either man's turns
+    if (st.ground) {
+      st.noDmg = hpSum(st) < st.hp0 ? 0 : (st.noDmg || 0) + 1; st.bottomProg = false;
+      if (st.noDmg >= R.standNoDmg) {
+        const top = st.ground.top, bot = st.f[opp(top)];
+        st.ground = null; st.sub = null; st.clinch = false; st.range = 'CLOSE'; st.stall = [0, 0]; st.gseq = []; st.noDmg = 0;
+        bot.mom = Math.min(R.momMax, bot.mom + 1);
+        logEv(st, 'REF_STANDUP', { top });
+      }
+    } else st.noDmg = 0;
+  } else if (st.ground && st.ground.top === a) {
     st.stall[a] = f.meaningful || (R.stallBoth && st.bottomProg) ? 0 : st.stall[a] + 1;
     st.bottomProg = false;
     if (st.stall[a] >= R.standAfter + (R.sigStyle ? sigStall(st, a) : 0)) { // SIGNATURE1: Control lets him ride longer

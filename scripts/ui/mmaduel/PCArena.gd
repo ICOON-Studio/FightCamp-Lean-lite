@@ -39,14 +39,7 @@ func build() -> void:
 	add_child(crowd)
 	var ropes := _pic("ropes.webp", Rect2(0, 100.0 * BGK + BGY, 1920, 380.0 * BGK))
 	ropes.name = "Ropes"
-	var bl := _pic("banner.svg", Rect2(250, 498, 380, 36))
-	bl.modulate.a = 0.92
-	var br := _pic("banner.svg", Rect2(1920 - 300 - 380, 498, 380, 36))
-	br.flip_h = true
-	br.modulate.a = 0.92
-	for side in [[314.0, 0], [1920.0 - 300.0 - 300.0 + 14.0, 0]]:
-		var l := K.lab(self, "PUNCHER'S CHANCE", Vector2(side[0], 500), Vector2(300, 30), "b", 23, Color("#c9a92c"), 0)
-		l.modulate.a = 0.8
+	# S610 (owner: "why is this showing up in the boxing ring"): the two apron banners read as a stray menu bar - removed
 	var tr := _pic("truss.svg", Rect2(0, 146, 1920, 72))
 	tr.modulate.a = 0.95
 

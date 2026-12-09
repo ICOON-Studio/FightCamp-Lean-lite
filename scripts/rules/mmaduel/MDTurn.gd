@@ -15,6 +15,11 @@ const KD := preload("res://scripts/rules/mmaduel/MDKd2.gd")   # COMEBACK2: what 
 const KEEP := ["TAKEDOWN", "PULL_GUARD", "GROUND", "SUB", "FOLLOW", "CLINCH"]
 
 
+## S610 STANDNODMG: the health of both men (the no-damage stand-up count, engine v12/turn.mjs hpSum)
+static func hp_sum(st: Dictionary) -> int:
+	return int(st.f[0].head + st.f[0].body + st.f[0].legs + st.f[1].head + st.f[1].body + st.f[1].legs)
+
+
 static func width(c: Dictionary) -> int:
 	return maxi(1, c.ap)
 
@@ -46,6 +51,8 @@ static func start_activation(st: Dictionary) -> void:
 	f.landed = 0
 	f.bonusDrawn = 0
 	f.usedBasics = []
+	if st.rules.get("standNoDmg", 0):
+		st.hp0 = hp_sum(st)   # S610 STANDNODMG
 	f.meaningful = false
 	f.spent = false
 	f.exposed = false
@@ -231,7 +238,25 @@ static func end_post(st: Dictionary) -> void:
 		S.log_ev(st, "KD_RETREAT", {"p": a})
 	if KD.on(st):
 		KD.end_turn(st, a)   # COMEBACK2 KDB: his places come back after his turn
-	if st.ground != null and st.ground.top == a:
+	if R.get("standNoDmg", 0):   # S610 STANDNODMG (owner: no damage in 3 turns in a row, either man's, = the referee stands them up)
+		if st.ground != null:
+			st.noDmg = 0 if hp_sum(st) < int(st.get("hp0", 0)) else int(st.get("noDmg", 0)) + 1
+			st.bottomProg = false
+			if st.noDmg >= int(R.standNoDmg):
+				var top: int = st.ground.top
+				var bot: Dictionary = st.f[1 - top]
+				st.ground = null
+				st.sub = null
+				st.clinch = false
+				st.range = "CLOSE"
+				st.stall = [0, 0]
+				st.gseq = []
+				st.noDmg = 0
+				bot.mom = mini(R.momMax, bot.mom + 1)
+				S.log_ev(st, "REF_STANDUP", {"top": top})
+		else:
+			st.noDmg = 0
+	elif st.ground != null and st.ground.top == a:
 		st.stall[a] = 0 if (f.meaningful or (R.stallBoth and st.bottomProg)) else st.stall[a] + 1
 		st.bottomProg = false
 		if st.stall[a] >= R.standAfter + (SIG.sig_stall(st, a) if R.get("sigStyle") else 0):

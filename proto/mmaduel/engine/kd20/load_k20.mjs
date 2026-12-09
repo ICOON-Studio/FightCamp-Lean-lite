@@ -9,5 +9,11 @@ import { armKeys } from './arms_k20.mjs';
 export function loadK20(name, file = null) {
   const j = loadRulesV15(file || join(ENGINE, 'rules_v19.json'));
   const raw = readJson(j.content.file);
-  return contentV15From(raw, { ...rulingsOn(j.rules), ...armKeys(name) }, j.content.decks);
+  const C = contentV15From(raw, { ...rulingsOn(j.rules), ...armKeys(name) }, j.content.decks);
+  if (name.split('+').includes('BRE')) { // S610 (owner: "how come i dont have any options to rest on my turn ?"): one Recover Breath in 22-24 cards
+    const rb = Object.values(C.cards).find((c) => c.kind === 'RECOVERY');
+    C.cards.breathe_basic = { ...rb, id: 'breathe_basic', name: 'Breathe', basic: true, amount: 2 };
+    C.basics = C.basics.concat(['breathe_basic']);
+  }
+  return C;
 }

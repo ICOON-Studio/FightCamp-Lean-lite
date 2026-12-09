@@ -11,7 +11,7 @@ export function initArena(frame, opts = {}) {
   freeze = !!opts.freeze;
   const a = document.createElement('div'); a.id = 'arena';
   a.innerHTML = '<canvas id="crowd" width="1920" height="400"></canvas><img id="ropes" src="img/arena/ropes.webp" alt="" draggable="false">'
-    + '<img class="banner l" src="img/arena/banner.svg" alt=""><img class="banner r" src="img/arena/banner.svg" alt=""><span class="bword l">PUNCHER\'S CHANCE</span><span class="bword r">PUNCHER\'S CHANCE</span>'
+    // S610 (owner: "why is this showing up in the boxing ring"): the two apron banners read as a stray menu bar - removed
     + '<img id="truss" src="img/arena/truss.svg" alt="">';
   const bg = frame.querySelector('#ringbg');
   if (bg && bg.nextSibling) frame.insertBefore(a, bg.nextSibling); else frame.insertBefore(a, frame.querySelector('#stagebox'));

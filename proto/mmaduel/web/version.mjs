@@ -1,5 +1,6 @@
 // MMAWEB1: the running version and the changelog (newest first). Every change a player can see adds one line here.
 export const CHANGES = [
+  ['0.609.13', 'The two PUNCHER\'S CHANCE banners on the ring floor are gone (your "why is this showing up in the boxing ring"): they looked like a stray menu bar.'],
   ['0.609.12', 'The fatigue meter says what it does (your "fatigue meter is confusing"): FRESH while you have none; then its boxes fill (orange, red from 5) and once it costs you it says so - -1 BREATH A TURN at 3, -2 at 5. The red tick marks are gone.'],
   ['0.609.11', 'The waiting fighters wear the MMA kit too (your "if it is mma fight do not use the boxing gear"): between exchanges both men now stand in their own corner-colour MMA gloves, barefoot, in short trunks - no more boxing gloves and boots while you think. Same moves, same places; the body feint now ends standing as it starts.'],
   ['0.609.10', 'THE GAUNTLET: each opponent has a nickname, a country and a ring intro on the tale of the tape (your "Yes, show them") - Danny Roe "Short Fuse" of Ireland: "Fast start, sharp temper, and he hits before you have a plan." They never name a style: his style changes with the fighter you pick.'],

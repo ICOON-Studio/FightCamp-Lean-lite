@@ -126,7 +126,7 @@ static func side(st: Dictionary, p: int) -> float:
 		v -= 3
 	if st.sub != null and st.sub.att == p:
 		v += SUBV[mini(4, st.sub.progress)]
-	if st.ground != null and st.ground.top == p and st.stall[p] >= 1:
+	if st.ground != null and st.ground.top == p and ((int(st.get("noDmg", 0)) >= int(st.rules.standNoDmg) - 1) if st.rules.get("standNoDmg", 0) else st.stall[p] >= 1):   # S610 STANDNODMG
 		v -= 1.5
 	if st.ground == null and st.kd == null:
 		v += 2 * range_fit(st, p)

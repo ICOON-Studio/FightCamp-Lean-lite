@@ -1,4 +1,4 @@
-# TASK ANSWERROW1 - answers in their own row + no empty turns, measured (S610, REVIEW609's top 1 and 2)
+# TASK ANSWERROW1 - answers in their own row + no empty turns + two answers + range odds, measured (S610: REVIEW609's top 1-2 + the owner's two asks)
 
 Kind: probe (engine arms + measurement; the page and game only after the numbers). Model: Opus 5.5, high. Discipline: rules design
 on the JS engine (proto/mmaduel/engine), the KD20 instrument (kd20/measure_k20.sh + tables_k20.mjs).
@@ -20,6 +20,18 @@ The local players agree on the second (docs/review609/LLMPLAY_RESULT.md: range l
    - TR: the paid trade (1 point; put back up to 2, draw 2; once a turn).
    - BA: one basic action per position (three cards in `basics`, each legal in exactly one place; costs as the existing basics).
    - AR+TR, AR+BA, AR+TR+BA.
+   - D2 (the owner, S610: "why i only play 1 card in defence ? is that balanced right ? why not defend more in the turn ?"): two
+     answers every turn, the second paid with 1 breath (today: one, a Read earns a second - ANSWER3). ANSWER2 measured the free
+     second on v14: used in 1 of 8 of his turns, almost always Basic Cover - so test it WITH the answers row (AR+D2), where real
+     answer cards are on hand, and say how often the second answer is a specialist.
+   - RB (the owner, S610: "i played only read him and i didnt get any breath back"): today breath comes back only at the START of
+     your next turn, +1 (+2 at Cardio 5) minus fatigue 3+ / 5+, WINDED and the cage - often 0 - and a quiet turn gives nothing. Arm:
+     a turn in which you play no attack card gives +1 breath at its end (on top of recovery). Watch the striker mirror's breath (23%
+     no-attack, DEADTURN2's open problem) and that nobody farms rest turns (the fixed-plan grid: PASSIVE / FARM plans stay under 60).
+   - RS (the owner, S610: "the % should change for a move when you change the distance, it doesnt make sense for a move to have the
+     % on mid and on close"): each strike has a BEST range (a table you write from real fighting and cite: jab / cross / teep /
+     roundhouse long or mid, hooks / uppercuts / knees / elbows close, low kick mid...): +1 to hit at its best range, -1 at its other
+     legal ranges (the off-range price stays on top). Shown on the card's odds at the range you stand at. RS alone and with the best AR arm.
 2. The one-rep trial first (50 bouts Boxer v Kickboxer per arm): stop an arm that loops (activations > 24, a hand that never
    empties, a trade every turn).
 3. The full instrument (4,800 pairs, premium, policies, the fixed-plan grid, picked plans re-run) per surviving arm, the same seeds

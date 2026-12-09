@@ -103,7 +103,7 @@ function side(st, p) {
   if (st.ground) v += (st.ground.top === p ? 1 : -1) * POS[st.ground.pos] * (st.ground.top === p ? groundSkill(f) : 1);
   if (st.kd && st.kd.down === p) v -= 3;
   if (st.sub && st.sub.att === p) v += SUBV[Math.min(4, st.sub.progress)];
-  if (st.ground && st.ground.top === p && st.stall[p] >= 1) v -= 1.5;
+  if (st.ground && st.ground.top === p && (st.rules.standNoDmg ? (st.noDmg || 0) >= st.rules.standNoDmg - 1 : st.stall[p] >= 1)) v -= 1.5; // S610 STANDNODMG: the stand-up is near
   if (!st.ground && !st.kd) v += 2 * rangeFit(st, p);
   if (st.clinch) v += 0.5 * (f.s.wrestling - 3);
   if (st.cage.on === p) v -= cageW(st) * st.cage.n;

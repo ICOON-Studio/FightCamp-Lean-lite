@@ -96,7 +96,7 @@ export function recovery(st, f) {
   let r = Math.min(R.recCap, R.recBase + (f.s.cardio >= 5 ? R.recCardio5 : 0));
   r -= (f.fat >= 3 ? 1 : 0) + (f.fat >= 5 ? 1 : 0) + (winded(f) ? 1 : 0) + f.ribPen;
   if (R.cageBite) r -= CG.recMinus(st, f.idx); // CAGE1: less breath back on the cage
-  return Math.max(0, r);
+  return Math.max(R.recFloor || 0, r); // S610 RECFLOOR (owner: "second turn in a row without breath, this not balanced"): penalties slow, never freeze
 }
 export const gassed = (f) => f.fat >= 3;
 

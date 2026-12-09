@@ -16,6 +16,9 @@ export const PARTS = {
   R: { kdRattle: 1, kdReadLoss: 1 },
   M: { kdMomGain: 2, kdReadGain: 1, kdMomWipe: 1 },
   T: { kdTkoRound: 3, kdTkoBout: 4 },
+  SND: { standNoDmg: 3 },
+  FLR: { recFloor: 1 },
+  BRE: {},                  // S610: BREATHE as a basic for everyone (1 point, +2 breath, once a turn) - content, added by load_k20     // S610: at least 1 breath back every turn (winded + the cage took it to 0 two turns running)   // S610: the referee stands them up after 3 turns in a row (either man's) with no damage
 };
 PARTS.BRM = { ...PARTS.B, ...PARTS.R, ...PARTS.M };
 PARTS.BR = { ...PARTS.B, ...PARTS.R };
