@@ -532,3 +532,18 @@ duel (a deckbuilder fight). The gym career is SHELVED (dimmed on the title) - do
 - LOOK: the ground on our own rendered fighters with one smooth camera move to top-down and back; the waiting fighters play one
   continuous take (no stance jumps); a livelier menu background. MMA kit (open-finger gloves in each fighter's colour, bare feet,
   trunks) is being rendered - some frames may still show boxing gear.
+
+## Added S610: what changed since the S609 section (facts, page + .exe v0.609.9)
+- RULES on the pick screen: LIVE 1.9 (default for new fights and the Gauntlet) = 1.6 + the Short Knee / Long Jab of 1.7 + an
+  off-range price (a strike thrown from a range it cannot reach costs +1 breath and -2 hit) + THE CAGE (a clean close shot walks
+  the man hit onto the cage; on the cage each of his strikes is 7% less likely to land; Cage Cut pushes him there, Pivot Out
+  leaves); TEST 2.0 = 1.9 + the knockdown costs of the old TEST 1.6kd (above); OLD 1.6, OLD 1.5, OLD 1.4. TEST 1.6kd and 1.7 / 1.8
+  left the list (folded into 1.9 / 2.0).
+- HIS ? says ATTACK or NO ATTACK, and an attack also says STRIKE (a strike or a feint), GRAPPLE (takedown, clinch, ground,
+  submission) or PUSH (Cage Cut, a push onto the cage; S610 - it used to say GRAPPLE).
+- His hidden cards never leak (a rules check scrambles them and the bots and the page must not change); every grey answer,
+  fizzle or no-effect says why; a miss says the odds it had ("HAD 90% TO HIT").
+- FIGHTER PROFILE CARD: the attributes left the fight screen - click a fighter's figure or name in the top panel. The top panels
+  have no black plate (readable numbers).
+- LOOK: the MMA kit (own open-finger gloves in the corner colour, bare feet, short trunks) on every move and the ground; the
+  waiting fighters between exchanges may still show boxing gear (being re-rendered: MMAGEAR1D).

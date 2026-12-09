@@ -4,7 +4,9 @@
 import { cardOf } from './odds.mjs';
 
 // TOURNEY1 BANDK (rules.tellBand 'kind'): the ? says only STRIKE (a strike or a feint, which looks like one) or GRAPPLE
-export const kindBand = (c) => (c.kind === 'STRIKE' || c.kind === 'FEINT' ? 'STRIKE' : 'GRAPPLE');
+// S610 BANDFIX (owner: "why is it shown that it is grapple attack ?"): a movement attack (Cage Cut, family MOVEMENT) is a push,
+// not a grapple - it said GRAPPLE and a sprawl does not answer it.
+export const kindBand = (c) => (c.kind === 'STRIKE' || c.kind === 'FEINT' ? 'STRIKE' : c.family === 'MOVEMENT' ? 'PUSH' : 'GRAPPLE');
 export function publicStrip(st) {
   const P = st.plan, out = [null, null, null, null];
   if (!P) return out;

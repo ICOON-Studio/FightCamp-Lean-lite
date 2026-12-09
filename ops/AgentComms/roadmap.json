@@ -3,16 +3,16 @@
  "updated": "2026-12-06",
  "author": "claude S294",
  "now": {
-  "id": "S608",
+  "id": "S610",
   "owner": "claude",
-  "updated": "2026-12-08",
-  "summary": "S609: shaky legs fixed; designer's reconciliation adopted; rules checked (2 hidden-card leaks fixed); TEST 1.8 off-range price; TEST 1.9 cage; RULES 1.9 LIVE (his yes); readable top panels + profile card; MMA kit on every move; practice keys follow the camera; five New World designs + his picks; PLAY bar + TRY TEST buttons on the board; Grok bots out; v0.609.7.",
-  "last_working_commit": "Lean fdf029e5f",
+  "updated": "2026-12-09",
+  "summary": "S610: KD20 merged (TEST 2.0 = 1.9 + knockdowns worth more: first KD wins 86 -> 93%, 10/10 gates); BANDFIX - his hidden Cage Cut says PUSH not GRAPPLE (his question), re-measured, nothing moved; v0.609.9 published; MMAGEAR1D running (waiting take in the MMA kit); REVIEW609 brief + critic pack on 1.9 / 2.0; Strata installed for him (local AI, Inkling-2-Mini on E:), strata_seat.py; 3 old worktrees retired (E: 18.9 -> 31 GB before the model).",
+  "last_working_commit": "Lean 39a9119f7",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
   "incomplete_blocked": "Waiting on him: Q-S294-433 (play the MMA Duel page; port it or change the look). Merged S606: MMACORE4, MMAPORT1, MMAPORT2, MMAWEB1.",
-  "next_action": "S610: collect KD20 (tab c14, wt/kd20: TEST 2.0 = 1.9 + knockdowns worth more, measured). Then MMAGEAR1D (the waiting take still in boxing gear), then the second critic round (TASK_REVIEW609).",
+  "next_action": "Collect MMAGEAR1D (tab c1, wt/kd20 branch mmagear1d). Launch REVIEW609: Ziva on the v0.609.9 .exe (prompt E:/FightCamp/tmp/ziva_review609_prompt.txt), the Fable + Opus console critics after the weekly reset (Thu 10 Dec 16:00). Then his play-through of LIVE 1.9 / TEST 2.0 and the lock.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
-  "awaiting_operator": "Nothing blocking. Optional: try TEST 1.7 and TEST 1.6kd; his filming session (round start, cage, head kick, bell walk-back).",
+  "awaiting_operator": "Optional: play TEST 2.0 (TRY TEST 2.0 on the board). Strata: its API is off until the app's server setting is switched on (left alone while he was in a game).",
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
   "method": "WALKING (S599): the take is the fix, and it is working - WALK3 passes every ruler bar; what is left is in the guard pose (rear knee), the weight shift and the pivots (WALK4). No layer in scripts/fight3d or scripts/freeplay. WALKING (S598): the take is the fix - no step take passes; re-author in Cascadeur, measured by tools/walk_ruler.gd and filmed on a fixed side camera; no layer in scripts/fight3d or scripts/freeplay; the practice room waits for a walk he accepts. ['S596 MMACRIT4: a ground answer must be a way on the map (counter-ways first), no map number tuning before them', \"S596 TURNAP1: his turn rule is exact - a turn never holds more than 2 turns' AP (bank cap 5); a trade on his turn costs the AP he kept\"]",
@@ -5672,7 +5672,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-09 03:31 board_sync",
+  "updated": "2026-12-09 10:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5954,18 +5954,13 @@
   },
   "working_now": [
    {
-    "id": "KD20",
-    "run": "KD20",
-    "who": "Opus 5.5 console worker (PC, tab c14 of S609)",
-    "title": "TEST 2.0: LIVE 1.9 + knockdowns worth more (his yes)"
+    "title": "The waiting fighters in the MMA kit (page wait_lg + game life_*)",
+    "who": "Opus 5.5 console worker (PC, tab c1 of S610, wt/kd20)",
+    "started": "2026-12-09T09:42",
+    "run": "MMAGEAR1D"
    }
   ],
   "next": [
-   {
-    "id": "MMAGEAR1D",
-    "who": "console worker",
-    "title": "The waiting fighters still wear boxing gear: re-render the waiting take in the MMA kit"
-   },
    {
     "id": "NWBUILD1",
     "who": "John (facts) + Kalli, Fable console, Opus console (designs, blind)",
@@ -5973,9 +5968,9 @@
    },
    {
     "id": "REVIEW609",
-    "who": "three fresh critic seats (Fable console, Ziva, an Opus console)",
-    "title": "Second critic round on the fixed build (7+ locks the fight) + his designer's beginner measures + knockdowns",
-    "after": "DEADTURN2"
+    "who": "Ziva (.exe) now; Fable + Opus consoles after the weekly reset",
+    "title": "Second critic round on v0.609.9 (LIVE 1.9 + TEST 2.0; 7+ locks the fight) + his designer's beginner measures + knockdowns",
+    "after": "BANDFIX"
    },
    {
     "id": "ANIM30C",
@@ -6856,6 +6851,34 @@
   },
   "done_recently": [
    {
+    "id": "KD20",
+    "who": "Opus 5.5 console",
+    "title": "TEST 2.0: knockdowns worth more - first KD wins 86 -> 93%, all gates kept (v0.609.8)",
+    "when": "2026-12-09"
+   },
+   {
+    "id": "BANDFIX",
+    "who": "Claude",
+    "title": "His hidden Cage Cut says PUSH, not GRAPPLE (v0.609.9)",
+    "when": "2026-12-09"
+   },
+   {
+    "id": "STRATA",
+    "who": "Claude",
+    "title": "Strata (local AI chat, free) installed for you; model on E:",
+    "when": "2026-12-09"
+   },
+   {
+    "title": "NWBUILD1_GEMINI",
+    "who": "",
+    "when": "2026-12-09"
+   },
+   {
+    "title": "HUDTOP2",
+    "who": "",
+    "when": "2026-12-09"
+   },
+   {
     "id": "LIVE19",
     "who": "Claude",
     "title": "Rules 1.9 are LIVE (his yes); a miss says what its number was (v0.609.6)"
@@ -6904,26 +6927,6 @@
     "title": "New World-style build design (Opus's)",
     "who": "Opus 5.5 console (tab c11 of S609)",
     "when": "2026-12-09"
-   },
-   {
-    "title": "New World-style build design (Fable's)",
-    "who": "Fable 5.2 console (tab c10 of S609)",
-    "when": "2026-12-09"
-   },
-   {
-    "title": "Fighter panels at the top: no opaque plate, attributes as meters, readable numbers (page + game)",
-    "who": "Opus 5.5 console worker (PC, tab c8 of S609, main checkout)",
-    "when": "2026-12-09"
-   },
-   {
-    "title": "MMA kit: the last 88 fighter runs, then the whole kit merges at once",
-    "who": "Opus 5.5 console worker (PC, tab c7 of S609; the SDK run died in the 21:21 freeze)",
-    "when": "2026-12-09"
-   },
-   {
-    "id": "HUDTOP1",
-    "who": "Opus 5.5 console",
-    "title": "Fighter panels: no black plate, attributes as meters, readable numbers (v0.609.3)"
    }
   ],
   "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",
@@ -7012,6 +7015,34 @@
   "map": {
    "done_earlier": [
     {
+     "text": "Shaky legs fixed: v0.608.9",
+     "who": "claude"
+    },
+    {
+     "text": "Hidden card leaks fixed: v0.609.1",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 1.8: no-attack 13.6 -> 9.4%",
+     "who": "claude"
+    },
+    {
+     "text": "MMA kit on every frame: v0.609.4",
+     "who": "claude"
+    },
+    {
+     "text": "Fighter panels readable: v0.609.3",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 1.9 cage: v0.609.5",
+     "who": "claude"
+    },
+    {
+     "text": "Rules 1.9 LIVE + profile card",
+     "who": "claude"
+    },
+    {
      "text": "Ground 7 merged (Ziva): 89 moves",
      "who": "agent"
     },
@@ -7038,63 +7069,15 @@
     {
      "text": "Critics' defects fixed: v0.607.6",
      "who": "agent"
-    },
-    {
-     "text": "Comeback measured: safe, rare",
-     "who": "agent"
-    },
-    {
-     "text": "Ground on our men: page v0.608.1",
-     "who": "agent"
-    },
-    {
-     "text": "Ground in the .exe too",
-     "who": "agent"
-    },
-    {
-     "text": "Read earns a 2nd answer: live",
-     "who": "agent"
-    },
-    {
-     "text": "Tourney: 81% dead turns found",
-     "who": "agent"
-    },
-    {
-     "text": "MMA gloves stage 1: Q-441",
-     "who": "agent"
-    },
-    {
-     "text": "TEST 1.6: 10/10, v0.608.3",
-     "who": "agent"
     }
    ],
    "done_session": [
     {
-     "text": "Shaky legs fixed: v0.608.9",
+     "text": "TEST 2.0 merged: KD first win 93%",
      "who": "claude"
     },
     {
-     "text": "Hidden card leaks fixed: v0.609.1",
-     "who": "claude"
-    },
-    {
-     "text": "TEST 1.8: no-attack 13.6 -> 9.4%",
-     "who": "claude"
-    },
-    {
-     "text": "MMA kit on every frame: v0.609.4",
-     "who": "claude"
-    },
-    {
-     "text": "Fighter panels readable: v0.609.3",
-     "who": "claude"
-    },
-    {
-     "text": "TEST 1.9 cage: v0.609.5",
-     "who": "claude"
-    },
-    {
-     "text": "Rules 1.9 LIVE + profile card",
+     "text": "Strata installed (local AI)",
      "who": "claude"
     }
    ],
@@ -7125,6 +7108,14 @@
     },
     {
      "text": "Cup round 3 on the ? rules",
+     "who": "claude"
+    },
+    {
+     "text": "Cage Cut ? says PUSH (measuring)",
+     "who": "claude"
+    },
+    {
+     "text": "Waiting men in MMA kit (1D)",
      "who": "claude"
     }
    ],
@@ -7242,15 +7233,11 @@
      "who": "agent"
     },
     {
-     "text": "Waiting take in MMA kit (1D)",
-     "who": "claude"
-    },
-    {
      "text": "Critic round 2 on LIVE 1.9",
      "who": "claude"
     }
    ],
-   "session": "S609",
+   "session": "S610",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [

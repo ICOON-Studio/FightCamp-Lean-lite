@@ -8,9 +8,9 @@ Updated 2026-12-06 by claude S294.
 
 ## Now
 
-**S608 — ?** *(claude)*
+**S610 — ?** *(claude)*
 
-S609: shaky legs fixed; designer's reconciliation adopted; rules checked (2 hidden-card leaks fixed); TEST 1.8 off-range price; TEST 1.9 cage; RULES 1.9 LIVE (his yes); readable top panels + profile card; MMA kit on every move; practice keys follow the camera; five New World designs + his picks; PLAY bar + TRY TEST buttons on the board; Grok bots out; v0.609.7.
+S610: KD20 merged (TEST 2.0 = 1.9 + knockdowns worth more: first KD wins 86 -> 93%, 10/10 gates); BANDFIX - his hidden Cage Cut says PUSH not GRAPPLE (his question), re-measured, nothing moved; v0.609.9 published; MMAGEAR1D running (waiting take in the MMA kit); REVIEW609 brief + critic pack on 1.9 / 2.0; Strata installed for him (local AI, Inkling-2-Mini on E:), strata_seat.py; 3 old worktrees retired (E: 18.9 -> 31 GB before the model).
 
 ## Next
 

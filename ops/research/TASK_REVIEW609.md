@@ -1,4 +1,4 @@
-# TASK REVIEW609 - the second critic round: rate the FIXED build of Puncher's Chance + the beginner measures (S609, launch after DEADTURN2)
+# TASK REVIEW609 - the second critic round: rate the FIXED build of Puncher's Chance + the beginner measures (S609; S610: on v0.609.9 = LIVE 1.9 + TEST 2.0 + the PUSH tell)
 
 Kind: critic review (play + judge; no code change). Model: per seat. Discipline: game design critique (card battlers / fighting
 games), UI and art direction.
@@ -13,14 +13,14 @@ Use FRESH seats or fresh chats (never one that wrote REVIEW608).
 - The page's own HOW TO PLAY (main menu) and every hover tip.
 
 ## The build (two homes of the same game - say which one each remark is about)
-1. THE WEB PAGE (v0.608.9 or later - the version shown on its menu; the spec the game copies): http://127.0.0.1:8797/mmaduel/web/mmaduel.html on the PC, or online
+1. THE WEB PAGE (v0.609.9 or later - the version shown on its menu; the spec the game copies): http://127.0.0.1:8797/mmaduel/web/mmaduel.html on the PC, or online
    https://punchers-chance-test.onrender.com/mmaduel/web/mmaduel.html. Intro, menus, art, sounds, the show, THE GAUNTLET.
 2. THE .EXE, `E:/FightCamp/Lean/Builds/FightCamp.exe` (title -> PUNCHER'S CHANCE), matched to the page (same version number).
 
 ## Do
 1. PLAY: your FIRST bout exactly as a new player gets it (fresh save / cleared site data: the simpler computer + the coach), then at
-   least 3 whole bouts with three different fighters (one striker, one grappler) on LIVE 1.6, one on the newest TEST set (1.8 if
-   it is on the pick screen, else 1.7) and one on TEST 1.6kd, HINT off; then 2 bouts of THE GAUNTLET (or as far as it goes). Note each bout: fighters, result, rounds, the moment you
+   least 3 whole bouts with three different fighters (one striker, one grappler) on LIVE 1.9 (the cage, the off-range price), one on TEST 2.0
+   (1.9 + knockdowns worth more), HINT off; then 2 bouts of THE GAUNTLET (or as far as it goes). Note each bout: fighters, result, rounds, the moment you
    understood (or did not) what to do. Then the .exe from its stills (seats on the PC may run it only on the hidden desktop:
    `python tools/hidden_desktop.py run --timeout=600 Builds/FightCamp.exe`; never on his monitors).
 2. SCORE each out of 10, with one line of why:

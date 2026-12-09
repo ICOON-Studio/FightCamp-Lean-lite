@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Puncher's Chance - progress and open design issues (8 Dec 2026)</title>
+<title>Puncher's Chance - progress and open design issues (9 Dec 2026)</title>
 <style>
   :root { --ink:#1d232b; --dim:#5b6573; --line:#d9dde3; --head:#f3f5f8; --blue:#2f6fd6; --red:#c8433c; --gold:#b58a1f; }
   * { box-sizing:border-box; }
@@ -39,16 +39,25 @@
 <p class="lead">The fight core is playable and balanced by the numbers, but not yet good enough to lock: critics score it 5 to 6.5 out of 10 against a bar of 7, and too many turns still leave the player with nothing to do.</p>
 <ul>
   <li><b>The game:</b> Puncher's Chance, a one-on-one MMA card duel (a deckbuilder fight). Four fighters: Pressure Boxer, Range Kickboxer, Chain Wrestler, BJJ Technician. The Godot .exe is the product; the web page is the test bench and the spec the .exe copies.</li>
-  <li><b>Today's state:</b> page v0.608.9, the .exe matched to it. Rules 1.6 became the default today (owner's call); TEST 1.7 (a deck fix for the strikers' dead turns) and TEST 1.6kd (knockdowns worth more) can be picked to try.</li>
+  <li><b>Today's state:</b> page and .exe v0.609.9. Rules 1.9 are LIVE (owner's call, 9 Dec): 1.6 + the strikers' deck fix + the off-range price + the cage. TEST 2.0 (1.9 + knockdowns worth more) can be picked to try; OLD 1.6 / 1.5 / 1.4 stay on the list.</li>
   <li><b>What works:</b> the Read (see a hidden card, answer it right, hit back 3) is the strongest mechanic, measured at +12.2 points of win rate on Rules 1.6 (the +14 figure was the ANSWER2/3 trial arm A2R on 1.5 without the Boxer fix, 14.4, which failed 3 gates and was not shipped). All 10 balance gates pass on 1.6; every fighter wins 47 to 53%.</li>
   <li><b>What does not yet:</b> dead turns (turns with zero or one attack you can play), clarity of why things happen, and the feel of the motion.</li>
   <li><b>Approved order after the fight is locked:</b> the fighter scale-up (trained moves become cards, upgrades, belts, schools by origin), then a 2-hour .exe, then strangers playing it.</li>
 </ul>
 
-<h2>What changed in the build on 8 Dec</h2>
-<p>Thirteen changes landed on the page and in the .exe, newest first.</p>
+<h2>What changed in the build, 8-9 Dec</h2>
+<p>Twenty-two changes landed on the page and in the .exe, newest first.</p>
 <table>
   <tr><th>Version</th><th>Change</th><th>Why</th></tr>
+  <tr><td class="num">0.609.9</td><td>His hidden Cage Cut says ATTACK &middot; PUSH, not GRAPPLE: the ? names a strike, a grapple or a push onto the cage (re-measured on 1.9 and 2.0)</td><td>Owner: "why is it shown that it is grapple attack ?" - a sprawl does not answer a push</td></tr>
+  <tr><td class="num">0.609.8</td><td>TEST 2.0 = LIVE 1.9 + the knockdown costs of 1.6kd. Measured on 1.9: first knockdown wins 86% -> 93%, a trailer who drops the other wins 71% -> 78%, the dropped leader holds on 29% -> 21%; the downed man's next turn has an attack ready 78% -> 38%; knockdowns 0.21 -> 0.24 a bout; 10/10 gates, READCARD1 bar 7/7, Read premium 14.6, no fighter beats all three</td><td>Owner: "Yes, make TEST 2.0"</td></tr>
+  <tr><td class="num">0.609.7</td><td>Fighter profile card: the attributes leave the fight screen; click a fighter's figure or name</td><td>Owner: "these should be inside the players profile card"</td></tr>
+  <tr><td class="num">0.609.6</td><td>Rules 1.9 LIVE for new fights and the Gauntlet</td><td>Owner's yes after playing TEST 1.9</td></tr>
+  <tr><td class="num">0.609.5</td><td>TEST 1.9, the cage: a clean close shot walks the man hit onto the cage; on the cage each of his strikes is 7% less likely; Cage Cut pushes him there, Pivot Out leaves. Cage events x2.7, every gate kept</td><td>Owner: the cage did not matter ("what if you ignore it ?")</td></tr>
+  <tr><td class="num">0.609.4</td><td>MMA kit on every frame of our fighters (own open-finger gloves in each fighter's colour, bare feet, trunks), 269 runs + the ground; the waiting take is being re-rendered</td><td>Owner: no boxing gear in an MMA fight</td></tr>
+  <tr><td class="num">0.609.3</td><td>The two fighter panels at the top are readable (no black plate)</td><td>Owner could not read the numbers</td></tr>
+  <tr><td class="num">0.609.2</td><td>TEST 1.8: a strike one range out costs +1 breath and -2 hit; no-attack turns 13.6% -> 9.4% (folded into 1.9)</td><td>Your dead-turns split (DEADTURN2)</td></tr>
+  <tr><td class="num">0.609.1</td><td>His hidden card stays hidden (breath bar, submission-threat answers no longer leak it); every grey answer, fizzle and no-effect says why; a miss says the odds it had</td><td>Your rules checks (RULECHECK1)</td></tr>
   <tr><td class="num">0.608.9</td><td>Shaky legs fixed: each fighter plays his waiting take in one piece (0 jumps in 4.3 min, was 3-5 every 10 s); a 0.4 s step home before the exchange</td><td>Owner: both fighters' legs shook, movement erratic</td></tr>
   <tr><td class="num">0.608.8</td><td>The critics' five: hand on screen and one click a card (6.5 -> 3.3 clicks a turn), his empty turns play themselves, why-you-lost end card, first bout v the simpler bot with a 3-step coach, DIFFICULTY setting, the range sentence; TEST 1.7 (Kickboxer Short Knee, Boxer weaker Long Jab: Kickboxer dead turns 71% -> 59%, all gates kept)</td><td>Owner's yes to all five</td></tr>
   <tr><td class="num">0.608.7</td><td>TEST 1.6kd, knockdowns worth more: the downed man rises with 2 less breath, 2 strip places next turn, +1 on head hits for the round, loses a Read; the scorer gains 2 Momentum and a Read. A trailer who scores a knockdown wins 71% (52% before), gates unchanged</td><td>Owner: knockdowns worth more</td></tr>
@@ -143,28 +152,27 @@
 </table>
 
 <h2>Work running now and next</h2>
-<p>Three pieces of work are running; each comes back measured, with before / after films or stills for the owner. The critics' five, knockdowns and shaky legs have landed (table above).</p>
+<p>Dead turns round 2, the rules checks, the cage and the knockdowns have landed (table above).</p>
 <table>
   <tr><th>Work</th><th>What it delivers</th><th>Status</th></tr>
-  <tr><td>Dead turns, round 2 (DEADTURN2)</td><td>Your split, measured: only 10.2% of turns on 1.6 are forced empty or single option; the real problem was no-attack turns (13.6%). Two-range cards barely moved it (one card of seven); a hand swap broke balance (grapplers swapped their ground cards away: BJJ 57-61%); two striking bands 11.7%; range as a cost was the best single lever. TEST 1.8 = TEST 1.7 + a strike one range out costs +1 breath, -2 hit: no-attack 9.4%, 10/10 gates, fighters 48.8-51.7, Read premium 13.2, range changes 8.54 a bout (8.61). Left: the striker mirror runs out of breath with a hand of answer cards - a balance question (breath costs or the decks)</td><td>Done, v0.609.2; LIVE on the owner's yes</td></tr>
-  <tr><td>Rules checks (RULECHECK1 + RULEFIX1)</td><td>Your section 4 checks on Rules 1.6 (graph, producer / consumer, hidden information, second answer, refusals, determinism): 19 of 25 at first. Fixed in v0.609.1: his breath bar and the submission-threat answers no longer reveal his hidden card; every greyed answer, fizzle and no-effect names its reason. Graph, second answer (once, only after a Read) and determinism were clean. Now 24 of 25; the last is a tidy-up of unused card fields</td><td>Done</td></tr>
-  <tr><td>MMA kit, last 88 runs (MMAGEAR1C)</td><td>Every fighter frame in the MMA kit with corner-colour gloves; merged whole so no bout mixes kits</td><td>Running</td></tr>
+  <tr><td>The waiting take in the MMA kit (MMAGEAR1D)</td><td>The fighters between exchanges still wear boxing gloves and boots; re-rendered in the MMA kit with the take's six pieces kept</td><td>Running</td></tr>
+  <tr><td>Second critic round (REVIEW609)</td><td>Three fresh critics play v0.609.9 (LIVE 1.9 + TEST 2.0) and score it; with your beginner measures (first bout finished / won / minutes, refused cards and whether the reason was clear, hint use, clicks a turn, empty turns) and every knockdown they saw. 7+ locks the fight, then the owner's play-through</td><td>Next (10 Dec)</td></tr>
 </table>
-<p>Next, in order:</p>
+<p>Open for you:</p>
 <ol>
-  <li>Dead turns, round 2 (running, see above); the winner becomes TEST 1.8 for the owner's play.</li>
-  <li>A second critic round on the fixed build, also measuring what you asked for a new player (first-bout completion, win rate, illegal attempts, hint use, can they say why a card was refused) and the knockdown numbers still missing (second-knockdown rate, upset rate when ahead, by round); the fight is locked at 7 or more and the owner's own play-through.</li>
-  <li>The owner's filming session for the animation lifts: round start, back on the cage, head kick, bell walk-back; then the ground animation pieces.</li>
-  <li>The fighter scale-up (the approved next step): trained moves become cards, upgrades, real belts, six fighting schools by origin.</li>
+  <li>The striker mirror (Boxer v Kickboxer) still has 23% no-attack turns: the hand fills with answer cards and breath runs out - breath costs or the decks?</li>
+  <li>HIGH_KICK and PUSH (Cage Cut) have no specialist answer card (rules check G).</li>
+  <li>New World-style builds (attributes you spend, arts with skill trees, a Gauntlet map): designed, the owner picked career carry-over, no weigh-in, and Power / Speed / Grappling / Ring IQ / Cardio; built only after the fight is locked (docs/NWBUILD1_COMPARE.md).</li>
 </ol>
+<p>Next, in order: the critic round and the owner's play-through (lock the fight), the owner's filming session and the ground animation pieces, then the fighter scale-up (trained moves become cards, upgrades, real belts, schools by origin).</p>
 
 <h2>How to play it and where things are</h2>
 <p>Play the online test page (the owner gives you a tester code), then read the critics' reviews before judging.</p>
 <ul>
-  <li><b>Online test page:</b> <a href="https://punchers-chance-test.onrender.com/mmaduel/web/mmaduel.html">punchers-chance-test.onrender.com/mmaduel/web/mmaduel.html</a> (asks for a personal tester code). Rules are picked on the fighter pick screen (LIVE 1.6 / TEST 1.5 / OLD 1.4) or in Settings; HINT off is the real game.</li>
+  <li><b>Online test page:</b> <a href="https://punchers-chance-test.onrender.com/mmaduel/web/mmaduel.html">punchers-chance-test.onrender.com/mmaduel/web/mmaduel.html</a> (asks for a personal tester code). Rules are picked on the fighter pick screen (LIVE 1.9 / TEST 1.5 / OLD 1.4) or in Settings; HINT off is the real game.</li>
   <li><b>The .exe:</b> the owner's build, the same game as the page (Windows).</li>
   <li><b>Repository</b> (private, GitHub ICOON-Studio/FightCamp-Lean): the page and its rules engine in <code>proto/mmaduel</code> (<code>web/</code> = the page, <code>engine/</code> = rules, bots, balance checks); the Godot game in <code>scripts/rules/mmaduel</code> and <code>scripts/ui/mmaduel</code>.</li>
-  <li><b>Rules files:</b> <code>proto/mmaduel/engine/rules_v16.json</code> + <code>content_v16.json</code> (1.6), <code>rulings.json</code> (the owner's rulings applied on top of every set).</li>
+  <li><b>Rules files:</b> <code>proto/mmaduel/engine/rules_v19.json</code> + <code>content_v19.json</code> (1.9; TEST 2.0 = these + <code>kd_test.json</code>), <code>rulings.json</code> (the owner's rulings applied on top of every set).</li>
 </ul>
 <p>Results to read, each a short report with its numbers:</p>
 <table>

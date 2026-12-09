@@ -9,7 +9,9 @@ const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 ## the 4 strip slots: null or {tell, timing, resolved, card (id if revealed), zone (if revealed), head[, band]}
 ## TOURNEY1 BANDK (engine v12/view.mjs kindBand): a strike or a feint shows STRIKE, any other attack GRAPPLE
 static func kind_band(c: Dictionary) -> String:
-	return "STRIKE" if c.kind == "STRIKE" or c.kind == "FEINT" else "GRAPPLE"
+	if c.kind == "STRIKE" or c.kind == "FEINT":
+		return "STRIKE"
+	return "PUSH" if c.get("family", "") == "MOVEMENT" else "GRAPPLE"   # S610 BANDFIX: Cage Cut is a push, not a grapple
 
 
 static func public_strip(st: Dictionary) -> Array:
