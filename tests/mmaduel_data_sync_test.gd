@@ -19,6 +19,7 @@ const PAIRS := [
 	["res://assets/data/mmaduel_content_v19.json", "res://proto/mmaduel/engine/content_v19.json"],
 	["res://assets/data/mmaduel_rulings.json", "res://proto/mmaduel/engine/rulings.json"],
 	["res://assets/data/mmaduel_kd_test.json", "res://proto/mmaduel/engine/kd_test.json"],   # COMEBACK2: TEST 1.5kd
+	["res://assets/data/mmaduel_test21.json", "res://proto/mmaduel/engine/test21.json"],   # TEST21: TEST 2.1
 	["res://assets/data/fight_hud_layout.json", "res://proto/mmaduel/web/hud_layout.json"],
 	["res://assets/data/mmaduel_run_rules.json", "res://proto/mmaduel/engine/run/run_rules.json"],   # MMAPORT4: the Gauntlet
 ]
@@ -95,6 +96,21 @@ func _initialize() -> void:
 		kd_ok = kd_ok and str(T20.get(k)) == str(T19[k])
 	if not kd_ok or kdj.get("rules", {}).is_empty():
 		print("FAIL v19kd: not v19 + the kd keys (%s)" % [T20.get("error", "")])
+		bad += 1
+	# TEST21: TEST 2.1 (v19t21) = TEST 2.0 + the keys of mmaduel_test21.json; its content has the Breathe basic, TEST 2.0's has not
+	n += 1
+	var T21: Dictionary = MDContent.load_ruleset("v19t21")
+	var t21j: Dictionary = MDContent._raw(MDContent.T21_FILE)
+	var t21_ok: bool = not T21.has("error") and not t21j.get("rules", {}).is_empty()
+	for k in t21j.get("rules", {}):
+		t21_ok = t21_ok and T21.get(k) == t21j.rules[k] and not T20.has(k)
+	for k in T20:
+		t21_ok = t21_ok and str(T21.get(k)) == str(T20[k])
+	var c21: Dictionary = MDContent.load_content(T21, str(T21._content), str(T21._decks)) if t21_ok else {}
+	var c20: Dictionary = MDContent.load_content(T20, str(T20._content), str(T20._decks))
+	var breathe_ok: bool = int(t21j.get("rules", {}).get("breathe", 0)) == 0 or (c21.get("basics", []).has("breathe_basic") and not c20.get("basics", []).has("breathe_basic"))
+	if not t21_ok or not breathe_ok:
+		print("FAIL v19t21: not TEST 2.0 + the test21 keys, or the Breathe basic is wrong (%s)" % [T21.get("error", "")])
 		bad += 1
 	print("MMADUEL DATA SYNC: %d files, %d different" % [n, bad])
 	quit(1 if bad > 0 else 0)

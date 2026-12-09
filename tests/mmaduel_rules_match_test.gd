@@ -11,7 +11,7 @@ const MDRules := preload("res://scripts/rules/mmaduel/MDRules.gd")
 const MDContent := preload("res://scripts/rules/mmaduel/MDContent.gd")
 const MDRng := preload("res://scripts/rules/mmaduel/MDRng.gd")
 const DIR := "res://tests/fixtures/mmaduel/"
-const SETS := ["v12", "all3_spec", "v13", "v14", "v15", "v15kd", "v18", "v19", "v19kd"]   # MMAPORT3: v14 / v15 = rules file + the owner's rulings; COMEBACK2: v15kd = TEST 1.5kd; DEADTURN2: v18 = TEST 1.8 (the off-range price)
+const SETS := ["v12", "all3_spec", "v13", "v14", "v15", "v15kd", "v18", "v19", "v19kd", "v19t21"]   # MMAPORT3: v14 / v15 = rules file + the owner's rulings; COMEBACK2: v15kd = TEST 1.5kd; DEADTURN2: v18 = TEST 1.8 (the off-range price)
 const DATA := "res://assets/data/"
 const MAX_PRINT := 25
 
@@ -39,10 +39,11 @@ func _initialize() -> void:
 			if tune.has("error"):
 				_fail("%s: %s" % [set_name, tune.error])
 				continue
-		if idx.get("test_set") != null:   # COMEBACK2: the TEST set's knockdown keys on top, as the game loads them
-			tune = MDContent.apply_test_set(tune, DATA + str(idx.test_set))
-			if tune.has("error"):
-				_fail("%s: %s" % [set_name, tune.error])
+		if idx.get("test_set") != null:   # COMEBACK2: the TEST set's knockdown keys on top, as the game loads them; TEST21: a list of files, in order
+			for ts in (idx.test_set if typeof(idx.test_set) == TYPE_ARRAY else [idx.test_set]):
+				tune = MDContent.apply_test_set(tune, DATA + str(ts))
+				if tune.has("error"):
+					_fail("%s: %s" % [set_name, tune.error])
 				continue
 		_tune_parity(set_name, tune, idx.rules)
 		for part in idx.parts:

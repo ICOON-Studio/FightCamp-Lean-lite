@@ -27,10 +27,18 @@ export function buildContent(rulesJson, contentJson) {
 export const RULING_KEYS = ['answersPerTurn', 'answer2Read', 'answer2Chain', 'answer2Feed'];
 // COMEBACK2: a TEST set's extra keys (engine/kd_test.json, "knockdowns worth more") on top of its base + the rulings
 export const KD_KEYS = ['kdBreath', 'kdPlaces', 'kdRattle', 'kdReadLoss', 'kdMomGain', 'kdReadGain', 'kdMomWipe', 'kdTkoRound', 'kdTkoBout'];
+// TEST21 (S611, his play-through): the referee's 5 quiet turns, the breath floor and a Breathe basic join the TEST keys
+export const T21_KEYS = ['standNoDmg', 'recFloor', 'recFloorStanding', 'breathe'];
 export function applyTestSet(C, testJson) {
   if (!testJson || !testJson.rules) return C;
-  for (const k of Object.keys(testJson.rules)) if (!KD_KEYS.includes(k)) throw new Error('kd_test.json: unknown rule key ' + k);
-  return { ...C, rules: { ...C.rules, ...testJson.rules } };
+  for (const k of Object.keys(testJson.rules)) if (!KD_KEYS.includes(k) && !T21_KEYS.includes(k)) throw new Error('test set: unknown rule key ' + k);
+  const out = { ...C, rules: { ...C.rules, ...testJson.rules } };
+  const n = testJson.rules.breathe || 0, rb = C.cards.recover_breath;
+  if (n > 0 && rb) {   // TEST21 (owner: "how come i dont have any options to rest on my turn ?"): BREATHE, a basic for everyone - Recover Breath's card, +n breath
+    out.cards = { ...C.cards, breathe_basic: { ...rb, id: 'breathe_basic', name: 'Breathe', basic: true, amount: n } };
+    out.basics = C.basics.concat(['breathe_basic']);
+  }
+  return out;
 }
 export function applyRulings(C, rulingsJson) {
   if (!rulingsJson || !rulingsJson.rules) return C;
@@ -55,6 +63,8 @@ export const RULESETS = [
   { v: 'v19', name: 'LIVE', line: 'The rules the fight plays now (v1.9): the Kickboxer holds a Short Knee and the Boxer a Long Jab, a strike one range out costs +1 breath and hits less, and a cage that matters: a clean shot up close walks him back onto the cage (+1, up to 3), and each point makes his punches and kicks 7% less likely to land. Pivot Out takes it all off; at 3 he cannot step back.' },   // CAGE1
   // KD20 (S609 owner "Yes, make TEST 2.0"): LIVE 1.9 + engine/kd_test.json (knockdowns worth more), measured on 1.9 (docs/KD20_RESULT.md);
   // label: the name the player and the board see (TEST 2.0), else the id ('v19' -> 1.9). TEST 1.6kd (its old base 1.6) left the list.
+  // TEST21 (S611, his play-through of TEST 2.0): TEST 2.0 + engine/test21.json; TEST 2.0 left the list (kept loadable for the fixtures)
+  { v: 'v19t21', name: 'TEST', label: '2.1', line: 'TEST 2.0 + your play-through: the referee stands them up after 5 turns in a row with no damage, you always get at least 1 breath back a turn on your feet, and BREATHE is always in your hand (1 point, +1 breath, once a turn).' },
   { v: 'v19kd', name: 'TEST', label: '2.0', line: 'LIVE 1.9 + knockdowns worth more: the man knocked down gets up with 2 less breath, only 2 places on his next turn, takes +1 on every head hit until the bell and loses a Read; the man who dropped him gains 2 Momentum and a Read.' },
   { v: 'v15', name: 'OLD', line: 'v1.5: GUARD as a third answer and a style meter for each fighter, without the extra cards and the hint of 1.6.' },
   { v: 'v16', name: 'OLD', line: 'The rules before 1.9 (v1.6): the Guard and a style meter for each fighter, a strike from the bottom of a guard for everyone, a jab for the Wrestler and the BJJ man, and each ? says STRIKE or GRAPPLE.' },
@@ -67,6 +77,7 @@ export const currentRules = () => {   // the address wins, then the Settings cho
 };
 export const rulesFile = (v) => 'rules_' + (/^v1[456789]/.test(v || '') ? v.slice(0, 3) : RULES_DEFAULT) + '.json';   // COMEBACK2: a <set>kd plays rules_<set>.json + kd_test.json; FIVEFIX1: v17; DEADTURN2: v18; CAGE1: v19
 export const isKdSet = (v) => /^v1[456789]kd$/.test(v || '');   // KD20: v19kd = TEST 2.0
+export const isT21Set = (v) => v === 'v19t21';   // TEST21: TEST 2.0 (its knockdown keys) + test21.json
 // KD20: how a rule set is named on screen: 'TEST 2.0' (its label), 'LIVE 1.9' (its id)
 export const rulesTag = (r) => (r && r.label) || String((r && r.v) || '').replace('v1', '1.');
 export const rulesName = (r) => (r && r.name ? r.name + ' ' : '') + rulesTag(r);
@@ -77,5 +88,6 @@ export async function loadBrowser(engineUrl, which = typeof location !== 'undefi
   const rulings = await get('rulings.json');
   const C = applyRulings(buildContent(rules, content), rulings);
   setCageRules(C.rules);   // CAGE1: the cage words follow the rule set
-  return { C: isKdSet(which) ? applyTestSet(C, await get('kd_test.json')) : C, version: rules.rules_version };
+  const T = isKdSet(which) || isT21Set(which) ? applyTestSet(C, await get('kd_test.json')) : C;
+  return { C: isT21Set(which) ? applyTestSet(T, await get('test21.json')) : T, version: rules.rules_version };
 }

@@ -20,7 +20,7 @@ export const CLIPS = {
   shoulder_feint: R('feint'), step_in: R('step_in'), step_in_basic: R('step_in'), close_distance: R('step_in'), cage_cut: R('step_in'),
   reset_distance: R('back_off'), step_back: R('back_off'), pivot_out: R('circle_out'),
   // set-ups and breath: no technique, the men hold their guard (honest: nothing is thrown)
-  focus: H('a set-up: nothing is thrown'), recover_breath: H('breath: nothing is thrown'), study_him: H('a set-up: nothing is thrown'),
+  focus: H('a set-up: nothing is thrown'), recover_breath: H('breath: nothing is thrown'), breathe_basic: H('breath: nothing is thrown'), study_him: H('a set-up: nothing is thrown'),
   second_wind: H('a set-up'), read_the_tape: H('a set-up'), perfect_window: H('a set-up'), pressure_wave: H('a set-up'), perfect_read: H('a set-up'),
   longline_trap: H('a set-up'), rib_tax: H('a set-up'), ride_clock: H('a set-up'), chain_lock: H('a set-up'), chop_down: H('a set-up'),
   switch_stance: H('no stance switch is rendered'), pressure_burst: H('momentum: nothing is thrown'), chain_drive: H('momentum: nothing is thrown'),

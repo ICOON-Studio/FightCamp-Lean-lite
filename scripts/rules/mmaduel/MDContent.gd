@@ -14,10 +14,13 @@ const RULINGS_FILE := "res://assets/data/mmaduel_rulings.json"
 ## ANSWER3 (loader.mjs RULING_KEYS): measured engine keys a rules file does not carry (off when absent) may come from the rulings
 const RULING_KEYS := ["answersPerTurn", "answer2Read", "answer2Chain", "answer2Feed"]
 const RULESETS := {"v14": "res://assets/data/mmaduel_rules_v14.json", "v15": "res://assets/data/mmaduel_rules_v15.json", "v16": "res://assets/data/mmaduel_rules_v16.json", "v17": "res://assets/data/mmaduel_rules_v17.json", "v18": "res://assets/data/mmaduel_rules_v18.json", "v19": "res://assets/data/mmaduel_rules_v19.json",
-	"v15kd": "res://assets/data/mmaduel_rules_v15.json", "v16kd": "res://assets/data/mmaduel_rules_v16.json", "v19kd": "res://assets/data/mmaduel_rules_v19.json"}   # COMEBACK2: a <set>kd = that set + the rulings + KD_TEST_FILE; FIVEFIX1: v17; KD20: v19kd = TEST 2.0
+	"v15kd": "res://assets/data/mmaduel_rules_v15.json", "v16kd": "res://assets/data/mmaduel_rules_v16.json", "v19kd": "res://assets/data/mmaduel_rules_v19.json", "v19t21": "res://assets/data/mmaduel_rules_v19.json"}   # COMEBACK2: a <set>kd = that set + the rulings + KD_TEST_FILE; FIVEFIX1: v17; KD20: v19kd = TEST 2.0
 ## COMEBACK2 (loader.mjs applyTestSet): the "knockdowns worth more" TEST keys (proto/mmaduel/engine/kd_test.json)
 const KD_TEST_FILE := "res://assets/data/mmaduel_kd_test.json"
 const KD_KEYS := ["kdBreath", "kdPlaces", "kdRattle", "kdReadLoss", "kdMomGain", "kdReadGain", "kdMomWipe", "kdTkoRound", "kdTkoBout"]
+## TEST21 (loader.mjs T21_KEYS, S611 his play-through): TEST 2.1 = TEST 2.0 + proto/mmaduel/engine/test21.json
+const T21_FILE := "res://assets/data/mmaduel_test21.json"
+const T21_KEYS := ["standNoDmg", "recFloor", "recFloorStanding", "breathe"]
 const GUARD_IDS := ["guard", "guard_head", "guard_body", "guard_legs"]
 const KINDS := ["STRIKE", "FEINT", "SETUP", "MOVE", "RECOVERY", "REACTION", "TAKEDOWN", "CLINCH", "PULL_GUARD", "GROUND", "SUB",
 	"FOLLOW", "ESCAPE", "STANDUP", "SPECIAL", "CAGE", "MOMENTUM", "DISENGAGE"]
@@ -106,8 +109,10 @@ static func load_ruleset(which: String) -> Dictionary:
 	if tune.has("error"):
 		return tune
 	tune = apply_rulings(tune, RULINGS_FILE)
-	if which.ends_with("kd") and not tune.has("error"):
+	if (which.ends_with("kd") or which == "v19t21") and not tune.has("error"):
 		tune = apply_test_set(tune, KD_TEST_FILE)
+	if which == "v19t21" and not tune.has("error"):
+		tune = apply_test_set(tune, T21_FILE)
 	return tune
 
 
@@ -118,8 +123,8 @@ static func apply_test_set(tune: Dictionary, path: String = KD_TEST_FILE) -> Dic
 		return {"error": "cannot read " + path}
 	var out: Dictionary = tune.duplicate(true)
 	for k in j.rules:
-		if not KD_KEYS.has(k):
-			return {"error": "kd_test: unknown rule key " + str(k)}
+		if not KD_KEYS.has(k) and not T21_KEYS.has(k):
+			return {"error": "test set: unknown rule key " + str(k)}
 		out[k] = j.rules[k]
 	return out
 
@@ -257,6 +262,17 @@ static func load_content(tune: Dictionary = {}, path: String = CONTENT_FILE, dec
 		return {"error": "no deck set %s in %s" % [deck_key, path]}
 	var content: Dictionary = {"name": deck_key, "cards": raw._cards, "basics": raw._basics, "fighters": raw.fighters,
 		"decks": raw.decks[deck_key].duplicate(true), "rules": rules(tune)}
+	var nb: int = int(content.rules.get("breathe", 0))
+	if nb > 0 and content.cards.has("recover_breath"):   # TEST21 (loader.mjs applyTestSet): BREATHE, a basic for everyone - Recover Breath's card, +n breath
+		var bc: Dictionary = content.cards.recover_breath.duplicate(true)
+		bc.id = "breathe_basic"
+		bc.name = "Breathe"
+		bc.basic = true
+		bc.amount = nb
+		content.cards = content.cards.duplicate()
+		content.cards["breathe_basic"] = bc
+		content.basics = content.basics.duplicate()
+		content.basics.append("breathe_basic")
 	for f in content.decks:
 		var e: Array = validate_deck(content, content.decks[f])
 		if not e.is_empty():

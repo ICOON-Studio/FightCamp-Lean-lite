@@ -1,0 +1,16 @@
+{
+ "about": "TEST21 (S611) TEST 2.1 = TEST 2.0 (LIVE 1.9 + rulings + kd_test.json, knockdowns worth more) + these keys, from the owner's play-through of TEST 2.0 (S610). Applied after kd_test.json when the player picks TEST 2.1. Never LIVE without his yes. Measured: docs/STANDUP_RESULT.md (arm BRM+SND+FLS+BRE1, KD20's instrument, rows E:/FightCamp/wt_tmp/BANDFIX/rows).",
+ "base": "v19kd",
+ "rules": {
+  "standNoDmg": 5,
+  "recFloor": 1,
+  "recFloorStanding": 1,
+  "breathe": 1
+ },
+ "why": {
+  "standNoDmg": "his rule: 'he stands them up after 5 rounds that did not do damage' - the referee stands them up after 5 turns in a row (either man's) with no damage",
+  "recFloor": "his 'second turn in a row without breath, this not balanced': at least 1 breath back every turn",
+  "recFloorStanding": "the floor only on the feet (with it on the ground too, the grapplers stopped gassing and won too much)",
+  "breathe": "his 'how come i dont have any options to rest on my turn ?': BREATHE, a basic for everyone, 1 point, +1 breath, once a turn"
+ }
+}

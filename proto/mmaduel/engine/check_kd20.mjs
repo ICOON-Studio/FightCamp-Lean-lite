@@ -21,7 +21,7 @@ const L = await import('../web/loader.mjs');
 const row = L.RULESETS.find((r) => r.v === 'v19kd'), tests = L.RULESETS.filter((r) => r.name === 'TEST');
 ok(!!row, 'K1 RULESETS has v19kd');
 if (!row) { console.log('RESULT: check_kd20 -> ' + pass + '/' + (pass + fail) + ' (red: no TEST 2.0)'); process.exit(1); }
-ok(row.name === 'TEST' && row.label === '2.0' && tests[0] === row, 'K1 v19kd is the first TEST row, label 2.0');
+ok(row.name === 'TEST' && row.label === '2.0' && tests.includes(row) && tests[0].v === 'v19t21', 'K1 v19kd is a TEST row, label 2.0 (S611: TEST 2.1 leads the TEST rows, the board TRY button follows it)');
 ok(L.rulesName(row) === 'TEST 2.0' && L.rulesName(L.RULESETS[0]) === 'LIVE 1.9', 'K1 on screen: TEST 2.0 / LIVE 1.9 (' + L.rulesName(row) + ')');
 ok(!L.RULESETS.some((r) => r.v === 'v16kd'), 'K1 TEST 1.6kd left the list');
 ok(L.isKdSet('v19kd') && L.rulesFile('v19kd') === 'rules_v19.json' && L.RULES_DEFAULT === 'v19', 'K1 isKdSet / rulesFile / LIVE v19');
