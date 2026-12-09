@@ -181,7 +181,7 @@ static func recovery(st: Dictionary, f: Dictionary) -> int:
 	r -= (1 if f.fat >= 3 else 0) + (1 if f.fat >= 5 else 0) + (1 if winded(f) else 0) + f.ribPen
 	if R.get("cageBite") != null:
 		r -= CG.rec_minus(st, f.idx)   # CAGE1: less breath back on the cage
-	return maxi(int(R.get("recFloor", 0)), r)   # S610 RECFLOOR: penalties slow, never freeze
+	return maxi(int(R.get("recFloor", 0)) if not (R.get("recFloorStanding", 0) and st.ground != null) else 0, r)   # recFloorStanding: the floor only on the feet   # S610 RECFLOOR: penalties slow, never freeze
 
 
 static func gassed(f: Dictionary) -> bool:

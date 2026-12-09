@@ -22,6 +22,11 @@ k20_FLR,k20_FLR-BRE,k20_BRM,k20_BRM-SND-FLR-BRE`. What passes all 10 gates + REA
 homes (rules file / kd_test-like set + loader RULESETS + MDContent + fixtures + data sync, as KD20 did) for HIS play; FLR + BRE to
 LIVE only on his yes.
 
+## MEASURED SO FAR (docs/STANDUP_RESULT.md): his 5-turn rule SND 9/10 (only first-activator 53.4) - GOES IN; no stand-up NOS 7/10 - out.
+Breath on 1.9: FLR 8/10 (W v K 63.3, strikers 45.3), FLR+BRE 7/10 (finishes 60.8, BJJ v W 65.5, BJJ beats all) but stuck turns
+11.0 -> 4.2% and no-attack 10 -> 4.5% - grapplers stop gassing. Tuning measuring (chain br1wldl96): FLS (floor only standing) +
+BRE1 (Breathe +1), alone and with SND. Pick the first arm with all gates (or 9/10 on first-activator only) -> TEST 2.1.
+
 ## RUNNING (yours - collect; merge by diff after check_workflow; open stills; publish + export)
 - FEETFIX1 - terminal c4, wt/kd20 branch feetfix1 (TASK_FEETFIX1.md): bare feet point down like a dancer's; fix the take, re-render.
 - ANSWERROW1 - terminal c5, wt/answerrow1 (SPARSE: no assets/, node only) branch answerrow1 (TASK_ANSWERROW1.md): answers row, card

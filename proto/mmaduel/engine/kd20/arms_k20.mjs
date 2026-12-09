@@ -22,6 +22,8 @@ export const PARTS = {
   NOS: { standAfter: 999 },               // the owner's other option (S610): no referee stand-up at all
   SNDDMG: { standNoDmg: 3 },              // his first wording (damage only): BJJ 33%, subs 12 -> 4.6%, gates 8/10 (rows k20_SNDDMG)
   FLR: { recFloor: 1 },                   // at least 1 breath back every turn (winded + the cage took it to 0 two turns running)
+  BRE1: {},                               // BREATHE +1 (BRE +2: E+S 4.2% but 7/10 gates - grapplers stop gassing)
+  FLS: { recFloor: 1, recFloorStanding: 1 },   // the floor only while standing (grapplers on the ground recover as today)
   BRE: {},                                // BREATHE as a basic for everyone (1 point, +2 breath, once a turn) - content, added by load_k20
 };
 PARTS.BRM = { ...PARTS.B, ...PARTS.R, ...PARTS.M };
