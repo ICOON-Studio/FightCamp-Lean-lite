@@ -276,3 +276,150 @@ balance gate.
    breath/Momentum (DEADTURN2 arm 2 failed on identity and gates).
 
 ---
+
+## 1. Attributes
+
+**Five attributes, each from 2 (floor) to 10 (hard cap). [proposal]** We replace the eight 1–5 roster stats with five
+player-allocated attributes. The eight old numbers are not kept as a second hidden sheet: the engine reads the five attributes
+through one grade table plus the art-scaling formula in section 2.
+
+| Attribute | What it is in the corner's words | What it does directly in a card fight | Old stats it replaces |
+|---|---|---|---|
+| **Power** | Sitting down on shots; hip and frame strength | Feeds heavy-strike damage through art SP; adds `pmod(grade)` to **takedown / clinch** control; thresholds reward cage cutting, body/leg digging and close-range heavies | `power` (and the strength half of `wrestling`) |
+| **Speed** | Feet, hand speed, entries and exits | Adds `pmod(grade)` to every strike's attack score, `CAGE` attacks and clinch breaks; is the stat behind **EVADE / PARRY / FRAME** answers; thresholds improve lead steps, off-range reach and fast-strike rhythm | `speed` (and the evasion half of `defense`) |
+| **Craft** | Shot placement, guard discipline, reading him, calm under fire | `grade` is strike **accuracy**; `grade + pmod(grade)` is **defence score** against strikes; `pmod(grade)` backs grapple defence, reactions and **ground / submission / escape** attacks; thresholds feed Reads and specialist counters | `accuracy`, `composure`, and the guard/reading half of `defense` |
+| **Grappling** | Wrestling, grips, guard, passing, locks and escapes | `grade` is both **wrestling** and **grappling** base in control attack and defence (art SP and Power/Craft separate a wrestler from a guard player); stat behind **SPRAWL / CLINCH_DEFENSE / GROUND_ESCAPE** answers and Basic Cover vs grapples | `wrestling`, `grappling` |
+| **Conditioning** | Lungs, trunk, chin, round-three pace | `grade` is **cardio** (activation breath recovery); thresholds add opening/recovery breath, health on all three zones, round-break recovery and Guard depth. **Scales no art's damage or control through SP** (our Constitution) | `cardio`, plus chin/body/leg durability |
+
+### 1.1 One grade table (`BAND`) [proposal]
+
+For any attribute `X` in `2..10`:
+`BAND(X) = clamp(floor(X / 2), 1, 5)` and `pmod(g) = floor((g - 3) / 2)` (unchanged from `state.mjs`).
+
+| Attribute value X | 2–3 | 4–5 | 6–7 | 8–9 | 10 |
+|---|---:|---:|---:|---:|---:|
+| `BAND(X)` (old 1–5 scale) | 1 | 2 | 3 | 4 | 5 |
+| `pmod(BAND(X))` | -1 | -1 | 0 | 0 | +1 |
+| **Threshold unlocked** | none (2 is the floor) | **4** | **6** | **8** | **10** |
+
+Why even thresholds: every even number both raises the old-scale grade **and** lights one named threshold pip, while odd
+numbers still move Art Scaling Points (section 2) toward the next Step. Nothing is a dead point, yet the player only ever
+reads **four pips per bar**, not ten tiny percentage lines.
+
+Substitutions in the existing odds functions [proposal]:
+- `attackScore`: replace `s.accuracy + pmod(s.speed)` with `BAND(Craft) + pmod(BAND(Speed))`, then add the card's **build hit
+  bonus** from section 2 / 3 (bucket cap +2 FAST, +1 heavy). Existing `focus`, `exposed`, `rattled`, `chop`, armed card
+  effects and `rangeCost` penalty stay as written.
+- `defenseScore`: `BAND(Craft) + pmod(BAND(Craft))` (range 0–2 at Craft 2–3 up to 6 at Craft 10, same span as old defence).
+- `critChance`: use `min(3, BAND(Craft))` in place of `s.accuracy`:
+  `clamp(5 + 2 * max(0, min(3, BAND(Craft)) - 2) + 2 * combo + c.crit_bonus, 5, 25)`.
+  **Attributes never raise base crit chance past the old accuracy-3 baseline** (LOCK1A guardrail).
+- `ctrlAtt`: takedown / clinch uses `c.control + BAND(Grappling) + pmod(BAND(Power))`; ground / sub / escape / standup /
+  follow uses `c.control + BAND(Grappling) + pmod(BAND(Craft))`; `CAGE` uses `c.control + BAND(Speed) +
+  pmod(BAND(Power))`; clinch break uses `c.clinch_break + BAND(Grappling) + pmod(BAND(Speed))` — **plus** the card's build
+  control bonus (cap +2, section 2).
+- `ctrlDef`: `BAND(Grappling) + pmod(BAND(Craft))` (knockdown count vs `STANDUP` stays a flat 2; `CAGE` defence uses
+  `BAND(Speed) + pmod(BAND(Craft))`).
+- `reactionScore`: `RSTAT` reads `defense -> Craft`, `speed -> Speed`, `wrestling -> Grappling`, `grappling -> Grappling`
+  through `BAND(...)`, and `pmod(d.s.defense)` becomes `pmod(BAND(Craft))`; then add at most **+1 build reaction bonus**.
+  `blockFull` uses `BAND(Craft)` in place of `s.defense`.
+- `recovery(st, f)`: `min(recCap, recBase + (BAND(Conditioning) >= 4 ? recCardio5 : 0))` minus the existing fatigue / winded /
+  rib penalties. So Conditioning **8–9** reaches today's Cardio-5 recovery (+1, cap 2); Conditioning **10** pays through its
+  threshold, not a third recovery point.
+- Basic shared/fundamental strikes that belong to no art (`basic_jab`, `long_jab_w`, `short_knee` when loaned as a basic,
+  `ground_strike_basic`, `basic_upkick`) take **no SP Step**; they use only `BAND(Craft) / BAND(Speed)` above, so trained art
+  cards are what attributes specialize.
+
+### 1.2 Threshold bonuses (all twenty) [proposal]
+
+Every threshold obeys the section 0.3 caps: same-kind replaces, Build Spark limits (+1 Momentum / round and +1 Focus /
+activation from triggers across the whole build), no crit boost, no sure stop without a Read, FULL clamp 90%.
+
+| Attr | 4 | 6 | 8 | 10 |
+|---|---|---|---|---|
+| **Power** | **Heavy frame:** your `CAGE` cards (`cage_cut`) and clinch breaks get **+1 control score** (within the +2 build control cap). | **Dig the trunk & legs:** your **heavy strikes** (printed `dmg >= 3`) aimed at **BODY or LEGS** deal **+1 damage** (zone-threshold bucket: HEAD gets 0 from this; BODY/LEGS build total <= +2). Aims at the under-used TKO route (3.5% today), not faster head KOs. | **Pocket presence:** **once a round**, when you land a heavy strike at **CLOSE or in CLINCH**, gain **+1 Momentum** (Build Spark cap; `momMax` 3). | **Break their wind:** **once a round**, your first heavy strike against an opponent who is **winded, limping or pinned on the cage** (`CAGE_PRESSURE 3`) costs **-1 breath** (floor 1; replaces other build discounts). **Never triggered by rattled / low head**, and adds no damage. |
+| **Speed** | **Lead step:** **once a round**, a `MOVE` card placed in **slot 1** of your strip costs **0 AP** (still takes its 1 strip place and pays normal breath, LIMPING, Chop and cage legality). | **Long measure:** your TEST 1.8 off-range strike penalty is **-1 attack score (-7% hit)** instead of **-2 (-14%)**. Off-range still costs **+1 breath** and never applies to grapples or two steps out. | **Hand first:** **once per activation**, if your **first strike of the activation is FAST and lands**, gain **Focus +1** (+1 attack score on your next strike this activation; Build Spark cap; cleared at turn end as normal `focus`). | **Blitz** *(once a bout; counts toward the 2 once-a-bout cap)*: toggle before committing a strip for **+1 AP** that activation (4 AP total; strip places unchanged). Your committed strip carries a visible **BLITZ** tag before he picks his answer. |
+| **Craft** | **Tape study:** playing `Study Him` (or `read_the_tape`) also pins his **most-committed attack family so far this bout** on the Read panel (display only; Reads still cap 3; no hit % bonus). | **Sharp eyes:** start each bout with **2 Reads** instead of 1 (`reads0 + 1`; `readsMax` stays **3**). | **Counterfit:** when your fitting specialist scores a FULL stop **without** a Read, its counter hit is **2 head** instead of 1 (`specCounter`). With a Read it stays **3** (`readStakes`), never 4; Basic Cover never gets either. | **Corner notebook:** at each round break gain **+1 Read** (`readsPerRound` 0 -> 1 for you, cap **3**). |
+| **Grappling** | **Frames & underhooks:** your `SPRAWL`, `FRAME` and `GROUND_ESCAPE` answers (`sprawl`, `underhook_frame`, `frame_and_circle`, `hip_escape_reaction`) get **+1 reaction score** (build reaction cap +1; FULL <= 90%). | **Mat habit:** the **first** `GROUND`, `ESCAPE` or `STANDUP` card you commit each round costs **-1 breath** (floor 1; replaces other build discounts; Control / second-art taxes apply after). | **Chain instinct:** **once per activation**, when your `TAKEDOWN`, `GROUND` or `FOLLOW` card **fails its contest** (and was not FULL-stopped), set `arm.chain = max(arm.chain, 1)` (+1 control on your next grapple this activation; replaces rather than adds to `chain_drive`; cleared at turn end). | **Positional pay:** **once a round**, when you move to a strictly more dominant ground `RANK` (a pass up the ladder, back take, or completed sweep), gain **+1 Momentum** (Build Spark cap; `momMax` 3). |
+| **Conditioning** | **Roadwork:** start each bout with **9 breath** instead of 8 (`sta0 + 1`, cap 10), and a played `recover_breath` card restores **+1 extra breath** beyond its printed amount (fatigue -1 unchanged). | **Good chin & trunk:** **+2 Head, +2 Body, +2 Legs** maximum and starting health (12 / 13 / 11 -> **14 / 15 / 13**). Status lines keep their **damage-taken** distances: rattled at `head <= headMax - 6`, winded at `body <= bodyMax - 3`, limping at `legs * 2 <= legsMax`. Single-hit knockdown stays **5**. | **Between-rounds tank:** round breaks restore **+4 breath** (instead of +3) and clear **2 fatigue** (instead of 1). Momentum -1 at the bell unchanged. | **Second lungs:** your `guard` answer holds **4** points instead of 3 (`guardPerHit` stays **1**, expires at turn end as today), and the **first time each bout** you would gain fatigue from ending an activation on 0 breath, that 1 fatigue is ignored. |
+
+Deliberate omissions: **no** threshold adds strip places permanently, draw count, reaction tokens, hand cycling, crit chance,
+submission progress per hit, or hurt-head damage. AP beyond 3 exists only on **Speed 10 Blitz** (once a bout, telegraphed),
+**Speed 4** (only by spending slot 1 on a MOVE), or already-measured setup cards.
+
+### 1.3 Points per win, per level and per belt; caps [proposal]
+
+Two currencies stay strictly separate so neither inflates the other:
+- **Attribute Points (AttrP)** come from **fighter levels** only (plus the starting spread). Hard cap: **20 allocatable
+  points** above the five 2s (**30 total** across five bars, each **<= 10**).
+- **Art Mastery Points (MP)** come from **per-art mastery ranks and real belt gates** (section 3): **19 tree points per art**.
+  Belts never add AttrP beyond the 20 cap.
+
+**Starting spread (fighter creation / walk-in):** all five at **2**, plus **6 AttrP** to place immediately (**16 total**).
+Respec is free at this stage (1.4).
+
+**Bout XP -> Levels 2..15 (+1 AttrP each level = +14; 6 + 14 = 20):**
+
+| Result in a scored bout | Fighter XP | Notes |
+|---|---:|---|
+| Win by decision | **100** | + purse and normal card offer |
+| Win by KO / TKO / SUB | **125** | finish bonus +25; never extra AttrP directly |
+| Draw | **70** | counts as non-win for card offers, as today |
+| Close loss (loses by <= 2 judge points, or stopped in round 3 after winning >= 1 round) | **60** | softens a hard-luck night without paying losing as much as winning |
+| Other loss | **40** | still advances; loss offer leans to an answer (existing `lossAnswer`) |
+| Sparring event on the map | **20** | **once per sparring stop** (section 6); repeatable grinding gives 0 XP |
+
+- **XP to reach next level from level `L`:** `60 + 20 * L` (L1->2: **80**, L2->3: **100**, L3->4: **120**, ..., L14->15:
+  **340**). Total L1->15 = **2,940 XP**, i.e. roughly **24 finishing wins** or **28–32 mixed bouts** (about **3 Gauntlet
+  circuits**, or one career season).
+- **Anti-farm rule:** a bout against an opponent whose budget band is **two or more bands below yours** pays **half XP**
+  (rounded down, minimum 20). Map routes are forward-only (section 6), and Single Bout exhibitions pay **0 XP** unless booked
+  as a scored match.
+- **On level-up:** +1 AttrP, land on **Build** with the bar's next pip / SP change shown `was -> now` and **NEW** on any newly
+  reachable threshold (S544 / S545 flow).
+
+**Real belts / grades (ARTS_SCOPE decision "Yes, real belts"):**
+- Each art has five grades on one data ladder per tradition (e.g. BJJ white / blue / purple / brown / black; Judo kyu grades
+  into dan ranks; Sambo & wrestling / boxing / Thai / kickboxing mapped to novice / open / regional / national / world-class
+  grades, about one grade a season, a major title skipping the minimum-time wait as IBJJF allows).
+- **Main art first grade** (at mastery rank 5 + its grade bout/tournament): **+1 MP**, opens **3rd Signature slot** (with
+  level 8 as the alternate early opener), and marks that art's **Ultimate eligibility** once rank & points allow.
+- **Second art first grade:** **removes** that art's **+1 breath tax** and **3-card deck limit** (ARTS_SCOPE main + supporting
+  clan rule) and awards **+1 MP** in it; its SP always used its own attribute pair from day one (no third hidden tax).
+- Higher grades award **+1 MP** (inside the 19-point cap), open higher **coach-grade** nodes, and serve as gates on deep map
+  venues. They never push total AttrP past 20.
+
+**Point budgets by band (used by map opponents, Single Bout normalization and bot gates):**
+
+| Band | Fighter level | Allocatable AttrP (total across bars) | Typical main-art rank | Example legal spread |
+|---|---|---:|---:|---|
+| **Club** | 1–4 | **6** (16) | 1–4 | Boxer starter: Power 4 / Speed 4 / Craft 4 / Grappling 2 / Conditioning 2 |
+| **Regional** | 5–9 | **11** (21) | 5–9 | Power 6 / Speed 5 / Craft 5 / Grappling 2 / Conditioning 3 |
+| **National** | 10–13 | **16** (26) | 10–14 | Power 8 / Speed 5 / Craft 7 / Grappling 2 / Conditioning 4 |
+| **Title** | 14–15 | **20** (30) | 15–20 | Power 10 / Craft 8 / Grappling 6 / Conditioning 4 / Speed 2 |
+
+**Four roster archetypes as calibration presets [proposal]:** each current fighter gets a Club starter (sum 16) and a Title
+preset (sum 30). Before any player allocation is enabled, the Title presets are run against today's stock LIVE 1.6 / TEST 1.8
+sheets on the 10-gate instrument (target: each preset **45–55%**, pairings **40–60%**, early endings within **±5** points).
+Starting drafts to calibrate (not exempt from measurement):
+
+| Fighter | Club starter (sum 16) | Title preset draft (sum 30) | What the preset keeps giving up |
+|---|---|---|---|
+| Pressure Boxer | Power 4 / Speed 4 / Craft 4 / Grappling 2 / Cond 2 | Power 8 / Speed 6 / Craft 8 / Grappling 2 / Cond 6 | Grappling 2 (`BAND` 1 mat defence); no Conditioning 8 bell bonus |
+| Range Kickboxer | Power 3 / Speed 4 / Craft 3 / Grappling 2 / Cond 4 | Power 6 / Speed 8 / Craft 6 / Grappling 3 / Cond 7 | Craft 6 (defence grade 3), Grappling 3; relies on range & Chop |
+| Chain Wrestler | Power 3 / Speed 2 / Craft 3 / Grappling 5 / Cond 3 | Power 6 / Speed 4 / Craft 5 / Grappling 10 / Cond 5 | Craft 5, Cond 5 (no +HP at 6); hands stay basic |
+| BJJ Technician | Power 2 / Speed 2 / Craft 4 / Grappling 5 / Cond 3 | Power 3 / Speed 3 / Craft 8 / Grappling 10 / Cond 6 | Power 3 / Speed 3 on feet; loses stand-up-only exchanges |
+
+### 1.4 Attribute loops and caps (summary for section 1)
+
+- **Win -> XP -> level -> AttrP -> stronger families / thresholds -> more wins.** Caps: **15 levels / 20 AttrP / 10 per bar**,
+  rising XP curve, half XP vs far-weaker bands, map opponents built at their region's budget, and equal-budget bands for
+  competitive / instrument bouts. Losses still give 40–60 XP so a losing fighter is never hard-stuck, but winning pays ~2x.
+- **Chase even pips -> thresholds -> rule edges.** Caps: four pips per attribute; reaching **10** costs 8 of 20 points and
+  forces real gaps elsewhere (you can only ever reach **two 10s** by leaving three bars at 2 / 2 / 4 or 2 / 3 / 5); dominant
+  single nodes are barred by bucket caps and tested pairwise on the instrument (no single threshold may add > +6 win points
+  alone at equal total points).
+- **Body/leg & ride thresholds -> opponent breath tax -> more control.** Caps: Chop / LIMPING non-stacking kept, Control cap 3
+  & escape tax cap +2 kept, `ribPen` expires each turn, Power 10 never keys off head damage, Build Spark +1 Momentum/round.
+
+---
