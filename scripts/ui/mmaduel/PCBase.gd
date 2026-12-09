@@ -44,6 +44,7 @@ var st = null
 var human := 0
 var ids: Array = []
 var names: Array = []
+var bio: Dictionary = {}   # S610: a Gauntlet opponent's nickname / country / ring intro (the tale of the tape)
 var seed := ""
 var bot = null
 var ghost = null

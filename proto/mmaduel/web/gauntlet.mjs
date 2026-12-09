@@ -62,7 +62,7 @@ function nextBout() {
   G.scene = 'bout'; G.offer = null; G.changed = null; G.removing = false;
   box.classList.add('hidden');
   const duel = new GDuel(R.boutContent(C(), run), { fa: run.fid, fb: opp.fid, seed, human: 0 }, opp.boosters);
-  return A.start(run.fid, opp.fid, String(seed), { duel, gauntlet: G, names: [C().fighters[run.fid].name, opp.name] });
+  return A.start(run.fid, opp.fid, String(seed), { duel, gauntlet: G, names: [C().fighters[run.fid].name, opp.name], bio: opp });
 }
 // the bout is over (play.mjs showEnd): purse, then the reward scene - or the run's end
 export function gauntletOver(st) {

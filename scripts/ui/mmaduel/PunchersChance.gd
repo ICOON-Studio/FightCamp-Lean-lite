@@ -130,6 +130,7 @@ func start(you: String, him: String, seed_s: String, g: Dictionary = {}) -> void
 	seed = seed_s
 	ids = [you, him]
 	names = [C.fighters[you].name, g.opp.name if g.has("opp") else C.fighters[him].name]
+	bio = g.opp if g.has("opp") and str(g.opp.get("nickname", "")) != "" else {}
 	var n: int = int(seed_s) if seed_s.is_valid_int() else MDRng.hash_seed([seed_s])
 	snaps = []
 	var hook := func(s: Dictionary): snaps.append(D.snap(s, human))   # RULEFIX1 A: his unshown card's breath stays hidden

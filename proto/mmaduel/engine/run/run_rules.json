@@ -19,7 +19,7 @@
   "removeStep": "each removal raises the price by this much",
   "removesPerStop": "removals allowed at one reward stop",
   "library": "shared: the pool cards every style can use; per art: that style's own cards (cards with an \"art\" field of that art are added too; a basic or another art's card is never offered)",
-  "ladder": "the 8 opponents: name, the style slot (0-2 of the three other fighters) and the shown boosters",
+  "ladder": "the 8 opponents: name, the style slot (0-2 of the three other fighters), the shown boosters; nickname, country and the ring intro shown on the tale of the tape (S610, his 'Yes, show them'; drafted by the Strata seat, checked by Claude)",
   "boosters": "health: + this much to head, body and legs; breath: + this much starting breath (to the cap); reads: + this many starting Reads (to the cap)",
   "styleWeight": "an offer slot draws the style's own cards this many times more often than shared ones (on top of the rarity weight)",
   "notOffered": "pool cards never offered, with the reason (an engine fault found by DECKPICK1 is reported, not patched: the engine belongs to the rules workers)",
@@ -217,7 +217,10 @@
     "health": 0,
     "breath": 0,
     "reads": 0
-   }
+   },
+   "nickname": "Short Fuse",
+   "country": "Ireland",
+   "intro": "Fast start, sharp temper, and he hits before you have a plan."
   },
   {
    "name": "Marco Vidal",
@@ -226,7 +229,10 @@
     "health": 0,
     "breath": 0,
     "reads": 0
-   }
+   },
+   "nickname": "Cold Measure",
+   "country": "Spain",
+   "intro": "Measured calm, sudden nerve, and a temper that grows under pressure."
   },
   {
    "name": "Tomas Kerr",
@@ -235,7 +241,10 @@
     "health": 1,
     "breath": 0,
     "reads": 0
-   }
+   },
+   "nickname": "Hard Patience",
+   "country": "Wales",
+   "intro": "Patient first, then relentless; he wins by wearing the fight down."
   },
   {
    "name": "Ivo Brandt",
@@ -244,7 +253,10 @@
     "health": 1,
     "breath": 0,
     "reads": 0
-   }
+   },
+   "nickname": "Heavy Rhythm",
+   "country": "Germany",
+   "intro": "Steady pace, hard nerve, and a patience that turns pressure into power."
   },
   {
    "name": "Sami Okoro",
@@ -253,7 +265,10 @@
     "health": 1,
     "breath": 1,
     "reads": 0
-   }
+   },
+   "nickname": "Slow Burn",
+   "country": "Nigeria",
+   "intro": "Quiet, patient, and cruel; he waits, then forces the fight to bend."
   },
   {
    "name": "Lev Marsh",
@@ -262,7 +277,10 @@
     "health": 2,
     "breath": 1,
     "reads": 0
-   }
+   },
+   "nickname": "Undertow",
+   "country": "Russia",
+   "intro": "Calm pace, ruthless nerve, and a rhythm that leaves no room to breathe."
   },
   {
    "name": "Rui Castell",
@@ -271,7 +289,10 @@
     "health": 2,
     "breath": 1,
     "reads": 1
-   }
+   },
+   "nickname": "Iron Pulse",
+   "country": "Portugal",
+   "intro": "Restless tempo, hard will, and a temper that punishes every stumble."
   },
   {
    "name": "Owen Hale",
@@ -280,7 +301,10 @@
     "health": 2,
     "breath": 1,
     "reads": 1
-   }
+   },
+   "nickname": "Last Word",
+   "country": "Scotland",
+   "intro": "Cold nerve, calm patience, and one clean line that ends the fight."
   }
  ]
 }

@@ -40,8 +40,9 @@ function countUp(root, ms) {
 const TAPE = [['power', 'POWER'], ['speed', 'SPEED'], ['accuracy', 'ACCURACY'], ['defense', 'DEFENSE'], ['cardio', 'CARDIO'], ['wrestling', 'WRESTLING'], ['grappling', 'GRAPPLING'], ['composure', 'COMPOSURE']];
 export async function opening(U) {
   const st = U.duel.st, H = U.human, P = [H, 1 - H];
-  const side = (p) => { const s = STYLE[U.ids[p]] || {}; return '<div class="tp ' + SIDE(U, p) + '"><div class="tpaint" style="background-image:url(img/' + (s.paint || 'boxing') + '.webp)"></div>'
-    + '<div class="tcorner">' + (p === H ? 'BLUE CORNER · YOU' : 'RED CORNER') + '</div><div class="tname">' + U.names[p].toUpperCase() + '</div><div class="tstyle">' + (s.short || '') + '</div><div class="tline">' + (s.line || '') + '</div></div>'; };
+  const side = (p) => { const s = STYLE[U.ids[p]] || {}, b = p !== H && U.bio && U.bio.nickname ? U.bio : null;   // S610: the Gauntlet opponent's nickname / country / intro
+    return '<div class="tp ' + SIDE(U, p) + '"><div class="tpaint" style="background-image:url(img/' + (s.paint || 'boxing') + '.webp)"></div>'
+    + '<div class="tcorner">' + (p === H ? 'BLUE CORNER · YOU' : 'RED CORNER' + (b ? ' · ' + b.country.toUpperCase() : '')) + '</div><div class="tname">' + U.names[p].toUpperCase() + '</div><div class="tstyle">' + (b ? '"' + b.nickname.toUpperCase() + '" · ' : '') + (s.short || '') + '</div><div class="tline">' + (b ? '“' + b.intro + '”' : (s.line || '')) + '</div></div>'; };
   const rows = TAPE.map(([k, l], i) => { const a = st.f[P[0]].s[k], b = st.f[P[1]].s[k];
     return '<div class="trow" style="--i:' + i + '"><b class="v you' + (a > b ? ' up' : '') + '" data-to="' + a + '">0</b><i class="bar you"><u style="--w:' + (a / 5 * 100) + '%"></u></i><span>' + l + '</span><i class="bar him"><u style="--w:' + (b / 5 * 100) + '%"></u></i><b class="v him' + (b > a ? ' up' : '') + '" data-to="' + b + '">0</b></div>'; }).join('');
   const rv = RULESETS.find((r) => r.v === U.C.rulesKey) || {}, R = st.rules;

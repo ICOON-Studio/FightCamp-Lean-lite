@@ -2,7 +2,7 @@
 
 Owner S610: "https://github.com/Niko1221/Strata can you install this", then "how can we use strata ?". Strata 0.2.29
 (%LOCALAPPDATA%\\Programs\\Strata\\strata-desktop.exe; model Inkling-2-Mini GSQ-RCO IQ3_S in E:\\Strata\\models) serves an
-OpenAI-compatible API at http://127.0.0.1:8080/v1 while the desktop app has the model loaded. Free, no quota, nothing leaves
+OpenAI-compatible API at http://127.0.0.1:47831/v1 (its Settings port) while the desktop app has the model loaded. Free, no quota, nothing leaves
 the PC - but a small model: content tables (names, bios, commentary lines, card text), first drafts and summaries, a
 low-weight extra opinion. Never a gate, never a critic score on its own, never a picture judge.
 It shares the RX 6800 XT with Godot: do not run it beside a windowed render (VRAM + heat); the watchdog still gates.
@@ -12,13 +12,14 @@ It shares the RX 6800 XT with Godot: do not run it beside a windowed render (VRA
 Prints the answer; stderr: STRATA_SEAT <seconds>s model <id> prompt <n> gen <n>. Exit 4 = Strata not running / no model.
 """
 import argparse
+import os
 import json
 import pathlib
 import sys
 import time
 import urllib.request
 
-BASE = "http://127.0.0.1:8080"
+BASE = os.environ.get("STRATA_URL", "http://127.0.0.1:47831")   # the desktop app's port (Settings: "Using port 47831"); the Terminal route uses 8080
 
 
 def get(path: str, timeout: float = 10):

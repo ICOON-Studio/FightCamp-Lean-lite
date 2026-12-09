@@ -56,7 +56,8 @@ export function newRun(C, RR, fid, seed) {
 // bout i (0-based) of the ladder: who, which fighter, the shown boosters
 export function opponent(run, RR, i = run.bout) {
   const L = RR.ladder[i % RR.ladder.length];
-  return { name: L.name, fid: opponentsOf(run.fid)[L.slot % 3], boosters: { health: 0, breath: 0, reads: 0, ...L.boosters }, index: i };
+  return { name: L.name, fid: opponentsOf(run.fid)[L.slot % 3], boosters: { health: 0, breath: 0, reads: 0, ...L.boosters }, index: i,
+    nickname: L.nickname || '', country: L.country || '', intro: L.intro || '' };   // S610: shown on the tale of the tape only
 }
 export function applyBoosters(st, side, b) {
   const f = st.f[side], R = st.rules;

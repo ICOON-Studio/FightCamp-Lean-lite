@@ -151,7 +151,8 @@ static func opponent(run: Dictionary, RR: Dictionary, i: int = -1) -> Dictionary
 	var b: Dictionary = {"health": 0, "breath": 0, "reads": 0}
 	for k in L.get("boosters", {}):
 		b[k] = L.boosters[k]
-	return {"name": L.name, "fid": opponents_of(run.fid)[int(L.slot) % 3], "boosters": b, "index": i}
+	return {"name": L.name, "fid": opponents_of(run.fid)[int(L.slot) % 3], "boosters": b, "index": i,
+		"nickname": str(L.get("nickname", "")), "country": str(L.get("country", "")), "intro": str(L.get("intro", ""))}   # S610: shown on the tale of the tape only
 
 
 static func apply_boosters(st: Dictionary, side: int, b: Dictionary) -> void:

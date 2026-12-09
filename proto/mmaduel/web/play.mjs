@@ -86,6 +86,7 @@ function showEnd() { if (!U.counted && !U.auto) { U.counted = true; noteBout(); 
 export async function start(you, him, seed, opts = {}) {
   U.seed = String(seed); U.ids = [you, him]; U.names = opts.names || [U.C.fighters[you].name, U.C.fighters[him].name];
   U.gauntlet = opts.gauntlet || null;
+  U.bio = opts.bio || null;   // S610: a Gauntlet opponent's nickname / country / ring intro (the tale of the tape)
   // FIVEFIX1 item 3: the very first bout (and DIFFICULTY Learner) is against the one-step bot (GREEDY); Fighter = LOOKAHEAD
   U.diff = QS.get('diff') || (QS.has('auto') ? 'fighter' : difficulty());
   U.duel = opts.duel || new Duel(U.C, { fa: you, fb: him, seed: seedNum(seed), human: 0, makeBot: U.diff === 'learner' ? () => learnerBot() : null });

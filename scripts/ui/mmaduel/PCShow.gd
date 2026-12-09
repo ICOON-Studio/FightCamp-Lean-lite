@@ -106,10 +106,12 @@ static func opening(u) -> void:
 		o.add_child(c)
 		_paint(c, u.ids[p], Rect2(30, 90, 500, 690), YOU if k == 0 else HIM)
 		var al: int = 0 if k == 0 else 2
-		K.lab(c, "BLUE CORNER · YOU" if p == H else "RED CORNER", Vector2(40, 800), Vector2(480, 28), "b", 22, YOU_T if k == 0 else HIM_T, al)
+		var b: Dictionary = u.bio if p != H else {}   # S610: the Gauntlet opponent's nickname / country / ring intro
+		K.lab(c, "BLUE CORNER · YOU" if p == H else "RED CORNER" + (" · " + str(b.country).to_upper() if not b.is_empty() else ""), Vector2(40, 800), Vector2(480, 28), "b", 22, YOU_T if k == 0 else HIM_T, al)
 		K.lab(c, str(u.names[p]).to_upper(), Vector2(40, 830), Vector2(480, 80), "b", 76, Color.WHITE, al)
-		K.lab(c, str(stl.get("short", "")), Vector2(40, 908), Vector2(480, 36), "b", 30, GOLD, al)
-		K.lab(c, str(stl.get("line", "")), Vector2(40, 944), Vector2(480, 24), "r", 18, MUT, al)
+		K.lab(c, ("\"" + str(b.nickname).to_upper() + "\" · " if not b.is_empty() else "") + str(stl.get("short", "")), Vector2(40, 908), Vector2(480, 36), "b", 30, GOLD, al)
+		var tl := K.lab(c, ("“" + str(b.intro) + "”") if not b.is_empty() else str(stl.get("line", "")), Vector2(40, 944), Vector2(480, 48), "r", 18, MUT, al)
+		tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		sides.append(c)
 		var tw: Tween = c.create_tween()
 		tw.tween_property(c, "position:x", 0.0 if k == 0 else 1360.0, 0.55 / HF.spd(u)).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
