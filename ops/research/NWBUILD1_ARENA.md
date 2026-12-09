@@ -423,3 +423,166 @@ Starting drafts to calibrate (not exempt from measurement):
   & escape tax cap +2 kept, `ribPen` expires each turn, Power 10 never keys off head damage, Build Spark +1 Momentum/round.
 
 ---
+
+## 2. "Weapons" = the arts: primary / secondary attributes and card scaling
+
+In New World you feel your attribute spread **through the weapon in your hands**. Here you feel it **through the art your cards
+come from**. Each art names **one primary** and **one secondary** attribute (2:1 weight). Conditioning scales **no art**, just
+as Constitution scales no weapon; dumping Conditioning is always the price of maximum offence.
+
+### 2.1 Attribute pair per art [proposal]
+
+The four live arts come first; the rest follow ARTS_SCOPE_S601's shared skeleton and fourteen-art order after the 2-hour
+build. Arts that share a pair are natural stablemates (as Sword/Hatchet or Rapier/Musket were in New World); their **trees,
+one bent rule and card pools**, not arbitrary stat twists, make them fight differently.
+
+| Art | Primary (x2) | Secondary (x1) | What the pair says in the ring | Natural stablemates (share >= 1 stat) |
+|---|---|---|---|---|
+| **Boxing** (live: Pressure Boxer) | **Power** | **Craft** | Heavy, well-placed hands; counters off guard discipline | Muay Thai / Sambo / Lethwei (Power); BJJ / Karate (Craft) |
+| **Dutch Kickboxing** (live: Range Kickboxer) | **Speed** | **Power** | Bounce, combination pace into low kicks and the right hand | Boxing / Lethwei / Sambo (Power); TKD / Karate / Sanda (Speed) |
+| **Freestyle / Folkstyle Wrestling** (live: Chain Wrestler) | **Grappling** | **Power** | Mat skill first, horsepower to finish the shot and ride | BJJ / Judo / Sanda (Grappling); Muay Thai / Sambo / Boxing (Power) |
+| **BJJ** (live: BJJ Technician) | **Grappling** | **Craft** | Guard, passes and locks built on position plus calm precision | Wrestling / Judo / Sanda (Grappling); Boxing / Karate (Craft) |
+| **Muay Thai** | **Power** | **Grappling** | Inside tie-up, knees, elbows and body kicks off strong posture | Boxing / Lethwei (Power); Wrestling / BJJ / Judo (Grappling) |
+| **Judo** | **Grappling** | **Speed** | Grip, off-balance timing and footwork into the throw | Wrestling / BJJ / Muay Thai (Grappling); TKD / Karate (Speed) |
+| **Sambo** | **Power** | **Grappling** | Explosive pickup throws straight into leg entanglements | Boxing / Lethwei (Power); Wrestling / BJJ / Judo (Grappling) |
+| **Karate** | **Craft** | **Speed** | Distance judgment, clean entry, counter timing | Boxing / BJJ (Craft); TKD / Kickboxing (Speed) |
+| **Taekwondo** | **Speed** | **Craft** | Chamber, long kicking lanes and counter kicks | Kickboxing / Sanda / Judo (Speed); Karate / Boxing / BJJ (Craft) |
+| **Sanda** | **Speed** | **Grappling** | Fast kicks into kick-catches, throws and edge pressure | Kickboxing / TKD / Judo (Speed); Wrestling / BJJ (Grappling) |
+| **Lethwei** (judged / WLC rules) | **Power** | **Speed** | Relentless close pressure, clinch head position, cuts | Boxing / Muay Thai (Power); Kickboxing / TKD (Speed) |
+| **Catch Wrestling** | **Grappling** | **Power** | Shares wrestling's pair; trees bend toward pins, rides and painful top control | Wrestling / BJJ / Judo; Power stablemates |
+| **Capoeira** *(cross-training add-on only, ARTS_SCOPE ruling)* | **Speed** | **Craft** | Rhythm changes, feints and unorthodox kicks; at most 3 add-on cards, never a main-art deck | TKD / Karate / Kickboxing |
+| **MMA** | — | — | **No cards of its own** (ARTS_SCOPE): your main art + second art under the ABC ruleset | all trained arts |
+
+### 2.2 The scaling formula [proposal]
+
+For a card belonging to an art with primary attribute `P` and secondary `S` (each `2..10`):
+
+```
+SP   = 2 * (P - 2) + (S - 2)                  // integer, 0 .. 24
+Step = clamp(floor(SP / 6) - 1, -1, +3)       // whole art step: -1, 0, +1, +2, +3
+```
+
+| SP | 0–5 | 6–11 | 12–17 | 18–23 | 24 |
+|---|---:|---:|---:|---:|---:|
+| **Step** | **-1** (neglected) | **0** (starter) | **+1** (trained) | **+2** (specialist) | **+3** (capstone) |
+
+Worked spread lookup (primary first):
+
+| P / S | SP | Step | | P / S | SP | Step |
+|---|---:|---:|---|---|---:|---:|
+| 2 / 2 | 0 | -1 | | 7 / 6 | 14 | +1 |
+| 4 / 2 | 4 | -1 | | 8 / 6 | 16 | +1 |
+| 4 / 4 | 6 | 0 | | 8 / 8 | 18 | +2 |
+| 5 / 5 | 9 | 0 | | 9 / 7 | 19 | +2 |
+| 6 / 4 | 10 | 0 | | 10 / 8 | 22 | +2 |
+| 6 / 6 | 12 | +1 | | 10 / 9 | 23 | +2 |
+| — | — | — | | **10 / 10** | **24** | **+3** |
+
+- **Why 2:1 and non-negative SP:** +1 primary = +2 SP, +1 secondary = +1 SP, **6 SP = one Step**. There is no negative-floor
+  rounding trap, and only **10 / 10** (or a temporary ruleset effect if one ever existed - none in this proposal) reaches
+  **Step +3**.
+- **Primary order matters:** at **Power 9 / Grappling 6**, **Sambo** (Power/Grappling) has `SP = 14 + 4 = 18` -> **Step +2**,
+  while **Wrestling** (Grappling/Power) has `SP = 8 + 7 = 15` -> **Step 0**.
+- **Build screen readout:** each art chip shows e.g. `BOXING · SP 17 · STEP +1 · next step at 18 (+1 Power or +2 Craft)`. The
+  card face shows only the **resulting numbers**; the tooltip shows `base + art step + threshold = final`.
+
+### 2.3 Which dial a Step turns (by card class) [proposal]
+
+SP never raises every number on a card at once. Each class has **one main dial** and one late-step economy effect, all inside
+the section 0.3 buckets:
+
+| Card class (read from card data) | Step -1 | Step 0 | Step +1 | Step +2 | Step +3 (10/10 capstone) |
+|---|---|---|---|---|---|
+| **Light / FAST strike** (`timing FAST`, or printed `sta <= 1` and `dmg <= 2`: `jab`, `body_jab`, `teep`, `short_knee`, art light kicks) | **-1 attack score** (-7% hit) | printed card | **+1 attack score** (+7% hit) | **+2 attack score** (+14% hit, build cap) | +2 attack score (capped) **and +1 damage** (HEAD build cap +1) |
+| **Heavy strike** (printed `dmg >= 3`: `cross`, `hook`, `low_kick`, `roundhouse`, `spinning_back_kick`, `ground_pound`, art power shots) | **-1 damage** (min 1) **and -1 attack score** | printed card | **+1 damage** (heavy build cap; never on crit) | +1 damage (capped) **and -1 breath** (floor 1) | +1 damage, -1 breath, **and +1 attack score** (heavy build hit cap) |
+| **Takedown / Throw / Clinch / Guard pull** (`TAKEDOWN`, `CLINCH`, `PULL_GUARD`, art throws) | **-1 control score** (-6%) | printed card | **+1 control score** (+6%) | **+2 control score** (+12%, build cap) | +2 control (capped) **and -1 breath** (floor 1) |
+| **Ground advance / Sweep / Escape / Stand-up / Follow** (`GROUND`, `ESCAPE`, `STANDUP`, `FOLLOW`) | **-1 control score** | printed card | **+1 control score** | **+2 control score** (cap) | +2 control (capped) **and -1 breath** (floor 1; replaces Grappling 6 discount) |
+| **Submission** (`SUB`) | **-1 control score** | printed card | **+1 control score** | **+2 control score** (cap; `-8` subMinus and 15–90% clamp kept) | +2 control (capped) **and -1 breath** (floor 1); progress per hit unchanged |
+| **REACTION / MOVE / SETUP / RECOVERY / FEINT / MOMENTUM / SPECIAL** | no SP | no SP | no SP | no SP | no SP (answers take at most +1 from named reaction nodes, never from SP) |
+
+**Order of operations on every card** (matches `staCost` / `attackScore` / `oddsFor`):
+1. Start from printed `ap`, `sta`, `dmg`, `hit_bonus`, `control`, `crit_bonus`.
+2. Apply **one** build package per bucket: art Step, tree upgrade/stamp, attribute threshold - **same-kind replaces** within
+   each bucket (damage: card/family bucket <= +1 any zone, plus zone bucket <= +1 BODY/LEGS only; breath: best single discount
+   -1, floor 1; hit: <= +2 FAST / +1 heavy; control: <= +2; reaction: <= +1).
+3. Apply **mode & fight taxes/discounts**: second-art **+1 breath** until first grade; TEST 1.8 **off-range +1 breath** and
+   **-2 attack score** (**-1** with Speed 6); `switch_stance` discount, LIMPING retreat +1, Chop step/slip & regen tax,
+   Control escape tax (existing `sigCost`).
+4. Resolve against the opponent using the **unchanged** `hitChance`, `ctrlChance`, `contestOdds`, Guard (`guardPerHit` 1) and
+   knockdown (`kdDamage` 5) functions; add in-fight Combo links / crit +2 only on resolution exactly as today.
+
+**Second art (main + supporting clan, ARTS_SCOPE):**
+- Its cards always scale from **that art's own** `P / S` pair.
+- Until its **first real grade**: at most **3** of its cards in your bout deck (11 dealt in scale-up; Gauntlet run deck) and
+  each costs **+1 breath** after any discount; offered/taught **defence first** (`sprawl`, `underhook_frame`, `check_kick`,
+  `frame_and_circle`, `hip_escape_reaction` before its attacks).
+- First grade removes both taxes; deck cap and `copiesMax` still apply.
+- Basics (`basic_jab`, `basic_upkick`, `ground_strike_basic`, kit fallback `long_jab_w` / `short_knee` when not from your art)
+  take **no Step**.
+
+### 2.4 Three worked cards (full arithmetic) [proposal]
+
+All three use the live `content_v18.json` base rows and `odds.mjs` formulas. Strike defender below has **Craft 6** unless
+noted: `BAND(6) = 3`, so **`D = 3 + pmod(3) = 3`**.
+
+**Worked card 1 - `cross` (Boxing heavy straight; printed: 1 AP, 2 breath, MID/CLOSE, HEAD/BODY, dmg 3, `hit_bonus +1`, `crit_bonus +1`).**
+Boxing scales **Power primary / Craft secondary**.
+
+| Attacker spread (Boxing-relevant bars) | SP -> Step | Attack score `A` vs `D = 3` | Hit % | Damage (HEAD / BODY) | Breath (in band / off-range LONG) |
+|---|---|---|---|---|---|
+| **Club:** Power 4 / Craft 4 / Speed 4 | `2*2 + 2 = 6` -> **0** | `1 + BAND(4)=2 + pmod(2)=-1 + 0 = 2` | `68 + 7*(2-3) =` **61%** | **3 / 3** (no Power 6 yet) | **2** / illegal from LONG if LONG->MID is one step: **3** breath, `A = 0` -> **54%** |
+| **National:** Power 8 / Craft 7 / Speed 5 | `2*6 + 5 = 17` -> **+1** | `1 + BAND(7)=3 + pmod(2)=-1 + 0 = 3` | `68 + 7*(3-3) =` **68%** | HEAD `3+1 =` **4**; BODY `3+1 + 1(Power 6) =` **5** | **2** / off-range **3** breath, `A = 3-2 = 1` -> **54%** |
+| **Title:** Power 10 / Craft 8 / Speed 6 | `2*8 + 6 = 22` -> **+2** | `1 + BAND(8)=4 + pmod(3)=0 + 0 = 4` | `68 + 7*(4-3) =` **75%** | HEAD **4**; BODY **5** (crit adds +2 -> 6 / 7; base crit **8%** before Combo links) | `2-1 =` **1** / off-range `1+1 =` **2** breath; Speed 6 cuts penalty to -1: `A = 3` -> **68%** |
+
+Against a Craft-8 defender (`D = 4 + 0 = 4`), those three hit chances are **54% / 61% / 68%** before off-range. `AP` stays
+**1**; `kdDamage` stays **5**, so a Title cross to the head (4) still needs Combo links or a crit to knock down from one hit -
+the exact pressure point the early-endings gate watches.
+
+**Worked card 2 - `jab` (Boxing FAST strike; printed: 1 AP, 1 breath, MID/CLOSE, HEAD, dmg 2, `hit_bonus +1`, `crit_bonus 0`).**
+
+| Attacker spread | SP -> Step | Attack score `A` vs `D = 3` | Hit % (vs `D = 3` / vs `D = 4`) | Damage | Breath (in band / off-range LONG) |
+|---|---|---|---|---|---|
+| **Club:** Power 4 / Craft 4 / Speed 4 | `6` -> **0** | `1 + 2 - 1 + 0 = 2` | **61%** / **54%** | **2** | **1** / off-range **2** breath, `A = 0` -> **54%** / **47%** |
+| **National:** Power 8 / Craft 7 / Speed 5 | `17` -> **+1** | `1 + 3 - 1 + 1 = 4` | **75%** / **68%** | **2** | **1** / off-range **2** breath, `A = 2` -> **61%** / **54%** |
+| **Title:** Power 10 / Craft 8 / Speed 6 | `22` -> **+2** | `1 + 4 + 0 + 2 = 7` | `96 ->` **90%** / **89%** | **2** | **1** / off-range **2** breath, `A = 7-1 = 6` -> **89%** / **82%** |
+| **Dual-max:** Power 10 / Craft 10 / Speed 6 | `2*8 + 8 = 24` -> **+3** | `1 + 5 + 0 + 2(cap) = 8` | **90%** / **90%** | `2+1 =` **3** | **1** / off-range **2** breath |
+
+Note honestly what the table shows: against weak defence (`D = 3`), Title Jab already sits at the **90% ceiling**, so Step +2
+mostly buys **insurance** against rattled / Chop / Craft-8 opponents and off-range pokes, while damage stays **2** until
+10/10. That keeps Jab from becoming a damage printer (Heavy-hands early-ending lesson) and leaves "always Jab first" to be
+checked in the fixed-plan grid.
+
+**Worked card 3 - `single_leg` (Wrestling takedown; printed: 2 AP, 3 breath, MID/CLOSE, `control 2`, never off-range stretched).**
+Wrestling scales **Grappling primary / Power secondary**.
+
+| Attacker spread | SP -> Step | `ctrlAtt` | vs Boxer (`Grap 2 / Craft 7` -> def `1 + 0 = 1`) | vs Kickboxer (`Grap 4 / Craft 6` -> def `2 + 0 = 2`) | vs Wrestler mirror (`Grap 8 / Craft 6` -> def `4 + 0 = 4`) | Breath |
+|---|---|---|---|---|---|---|
+| **National:** Grap 8 / Power 7 / Cond 5 / Craft 4 / Speed 2 (sum 26) | `2*6 + 5 = 17` -> **+1** | `2 + BAND(8)=4 + pmod(3)=0 + 1 =` **7** | `50 + 6*6 =` **86%** | `50 + 6*5 =` **80%** | `50 + 6*3 =` **68%** | **3** |
+| **Title:** Grap 10 / Power 8 / Craft 5 / Cond 5 / Speed 2 (sum 30) | `2*8 + 6 = 22` -> **+2** | `2 + BAND(10)=5 + pmod(4)=0 + 2 =` **9** | `50 + 6*8 ->` **90%** cap | `50 + 6*7 ->` **90%** cap | vs mirror `def 5-1 = 4`: `50 + 6*5 =` **80%** | **3** |
+| **Dual-max:** Grap 10 / Power 10 | `2*8 + 8 = 24` -> **+3** | `2 + 5 + pmod(5)=1 + 2(cap) =` **10** | **90%** cap | **90%** cap | vs `def 5-1 = 4`: `50 + 6*6 =` **86%** | `3-1 =` **2** |
+
+If the defender answers with `sprawl`, the contest uses `margin = reactionScore(defender, sprawl) - attackForContest`
+(where `attackForContest = ctrlAtt`, e.g. **7** at National) and `FULL = clamp(50 + 10 * margin, 10, 90)`; Grappling 4 adds at
+most +1 to that `reactionScore`. After a **Read**, a fitting Sprawl remains a sure stop. SP makes the shot more likely to
+succeed **unanswered or partially answered**; it never switches defence off.
+
+**Submission check (same formula, fourth card for completeness):** `armbar` (BJJ: Grappling primary / Craft secondary;
+printed 2 AP, 3 breath, `control 2`, CLOSED_GUARD_BOTTOM or MOUNT_TOP). At **Grap 9 / Craft 8** (`SP = 14 + 6 = 20` -> Step
++2): `ctrlAtt = 2 + BAND(9)=4 + pmod(BAND(8)=4)=0 + 2 = 8`. Against Boxer (`Grap 2 / Craft 8`: def `1 + 0 = 1`):
+`50 + 6*(8-1) - 8 = 84%`. Against a BJJ mirror (`Grap 9 / Craft 8`: def `4 + 0 = 4`): `50 + 6*(8-4) - 8 = 66%`. On success it
+adds **1** submission progress (**2** only if Submission threat is at 3 under existing BJJ meter rules), still needing **3**.
+
+### 2.5 Smallest bot probe for attributes + SP alone (before any tree) [proposal]
+
+Run one-rep trials first, then 4 seeds x 120 bouts on the four archetypes with seat swaps, then the full instrument on the
+winner (16 pairings x 300; policies and whole fixed-plan grid n=25/deck, fresh seeds n=100; Read premium n=50):
+- **Arm S0:** five attributes + thresholds, `Step` forced 0 everywhere (isolates thresholds & grade mapping).
+- **Arm S1:** SP live, capped **-1..+1** (no heavy breath discount, no FAST +2).
+- **Arm S2:** full SP **-1..+3** as tabled.
+- **Bars:** all 10 release gates + DEADTURN2 taxonomy kept (each archetype 45–55%, pairings 40–60%, none beats all three;
+  finishes **45–60%** and early endings **<= +5** over TEST 1.8; TKO share moving from 3.5% toward **6–12%** is welcome if KO
+  share rises **<= +3**; Read premium **>= +8** with control ~13.2; no-attack **<= 10%**; range changes **>= 8.5**/bout;
+  best fixed plan **<= 55%** target, hard fail **> 60%** - explicitly including `3x Cross`, `Jab-first`, `BODY/Cover/rec`
+  and `shot-chain` scripts; LOOKAHEAD vs GREEDY **>= 72%**; same-budget built vs unbuilt archetype **+8 to +12** points).
+
+---
