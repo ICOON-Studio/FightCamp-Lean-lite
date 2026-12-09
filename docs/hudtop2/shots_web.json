@@ -1,0 +1,118 @@
+{
+ "A_fight": {
+  "cut": [],
+  "men": false,
+  "panelMeters": 0,
+  "open": false
+ },
+ "H_hint_holo": {
+  "cut": [],
+  "men": false,
+  "panelMeters": 0,
+  "open": false
+ },
+ "P_you_card": {
+  "cut": [],
+  "men": false,
+  "panelMeters": 0,
+  "open": true,
+  "box": [
+   24,
+   182,
+   580,
+   636
+  ],
+  "attrs": [
+   "POWER 4/5",
+   "SPEED 4/5",
+   "ACCURACY 3/5",
+   "DEFENSE 3/5",
+   "CARDIO 4/5",
+   "WRESTLING 2/5",
+   "GRAPPLING 2/5",
+   "COMPOSURE 3/5"
+  ],
+  "text": "\u2715 YOU RANGE KICKBOXER KICKBOXER Range and kicks: teeps, low kicks, roundhouses + Long range - Easy to take down POWER 4 /5 SPEED 4 /5 ACCURACY 3 /5 DEFENSE 3 /5 CARDIO 4 /5 WRESTLING 2 /5 GRAPPLING 2 /5 COMPOSURE 3 /5 CHOP 0 /3 PAYS FROM 2 Every kick that lands chops you (up to 3). YOUR OWN CARD SHORT KNEE",
+  "glow": false
+ },
+ "P_you_hover_power": {
+  "cut": [],
+  "men": false,
+  "panelMeters": 0,
+  "open": true,
+  "box": [
+   24,
+   182,
+   580,
+   636
+  ],
+  "attrs": [
+   "POWER 4/5",
+   "SPEED 4/5",
+   "ACCURACY 3/5",
+   "DEFENSE 3/5",
+   "CARDIO 4/5",
+   "WRESTLING 2/5",
+   "GRAPPLING 2/5",
+   "COMPOSURE 3/5"
+  ],
+  "text": "\u2715 YOU RANGE KICKBOXER KICKBOXER Range and kicks: teeps, low kicks, roundhouses + Long range - Easy to take down POWER 4 /5 SPEED 4 /5 ACCURACY 3 /5 DEFENSE 3 /5 CARDIO 4 /5 WRESTLING 2 /5 GRAPPLING 2 /5 COMPOSURE 3 /5 CHOP 0 /3 PAYS FROM 2 Every kick that lands chops you (up to 3). YOUR OWN CARD SHORT KNEE",
+  "glow": false
+ },
+ "esc": {
+  "before": "{\"d\":1,\"q\":\"commit\",\"a\":1}",
+  "after": "{\"d\":1,\"q\":\"commit\",\"a\":1}",
+  "paused": false,
+  "closed": true
+ },
+ "P_him_card": {
+  "cut": [],
+  "men": false,
+  "panelMeters": 0,
+  "open": true,
+  "box": [
+   1340,
+   182,
+   1896,
+   636
+  ],
+  "attrs": [
+   "POWER 3/5",
+   "SPEED 3/5",
+   "ACCURACY 3/5",
+   "DEFENSE 4/5",
+   "CARDIO 4/5",
+   "WRESTLING 5/5",
+   "GRAPPLING 3/5",
+   "COMPOSURE 3/5"
+  ],
+  "text": "\u2715 CPU CHAIN WRESTLER WRESTLER Shots, top control, ground and pound + Takes you down and keeps you there - Plain hands POWER 3 /5 SPEED 3 /5 ACCURACY 3 /5 DEFENSE 4 /5 CARDIO 4 /5 WRESTLING 5 /5 GRAPPLING 3 /5 COMPOSURE 3 /5 CONTROL 0 /3 PAYS FROM 3 Every turn he ends on top of you, or with you on the cage, adds 1 Control (up to 3). HIS OWN CARD BASIC JAB",
+  "glow": false
+ },
+ "outside": "{\"closed\":true,\"d\":1,\"q\":\"commit\",\"a\":1}",
+ "G_gauntlet_him_card": {
+  "cut": [],
+  "men": false,
+  "panelMeters": 0,
+  "open": true,
+  "box": [
+   1340,
+   182,
+   1896,
+   636
+  ],
+  "attrs": [
+   "POWER 4/5",
+   "SPEED 4/5",
+   "ACCURACY 3/5",
+   "DEFENSE 3/5",
+   "CARDIO 4/5",
+   "WRESTLING 2/5",
+   "GRAPPLING 2/5",
+   "COMPOSURE 3/5"
+  ],
+  "text": "\u2715 CPU DANNY ROE KICKBOXER Range and kicks: teeps, low kicks, roundhouses + Long range - Easy to take down POWER 4 /5 SPEED 4 /5 ACCURACY 3 /5 DEFENSE 3 /5 CARDIO 4 /5 WRESTLING 2 /5 GRAPPLING 2 /5 COMPOSURE 3 /5 CHOP 0 /3 PAYS FROM 2 Every kick that lands chops you (up to 3). HIS OWN CARD SHORT KNEE",
+  "glow": false
+ },
+ "errors": []
+}

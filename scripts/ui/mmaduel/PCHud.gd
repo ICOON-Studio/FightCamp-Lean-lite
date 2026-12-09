@@ -9,6 +9,7 @@ const HOLO := preload("res://scripts/ui/mmaduel/PCHolo.gd")
 const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
 const J := preload("res://scripts/rules/mmaduel/MDJudges.gd")
 const M := preload("res://scripts/ui/mmaduel/PCMeters.gd")
+const PROF := preload("res://scripts/ui/mmaduel/PCProfile.gd")   # HUDTOP2: the fighter profile card (the attributes live there)
 const STATS := ["power", "speed", "accuracy", "defense", "cardio", "wrestling", "grappling", "composure"]
 
 
@@ -156,8 +157,8 @@ static func _short(t) -> String:
 
 
 ## one fighter's panel into holder (w x h of the piece). HUDTOP1 (S609): no plate - the see-through shade (PCMeters), outlined type;
-## (a) name, (b) HEAD / BODY / LEGS one bar a row with the number big, BREATH the biggest | (c) the statuses (dim until on), the eight
-## attributes as pip meters (the number in the hover), FATIGUE / READ / MOMENTUM; (d) the style meter, traits, Guard and the short-lived
+## (a) name, (b) HEAD / BODY / LEGS one bar a row with the number big, BREATH the biggest | (c) the statuses (dim until on),
+## FATIGUE / READ / MOMENTUM (HUDTOP2: the eight attribute meters moved to the profile card, PCProfile, opened from the holo / name); (d) the style meter, traits, Guard and the short-lived
 ## statuses in the row under. The red corner is the mirror: columns swapped, bars filled from the right.
 static func panel(holder: Control, s: Dictionary, p: int, u) -> void:
 	K.clear(holder)
@@ -169,9 +170,11 @@ static func panel(holder: Control, s: Dictionary, p: int, u) -> void:
 	var H: float = holder.size.y
 	M.shade(holder, W, H, me)
 	var hol := HOLO.new()
+	hol.name = "holo"
 	hol.position = Vector2(10 if me else W - 84, 2)
 	hol.size = Vector2(74, minf(124.0, H - 8))
 	holder.add_child(hol)
+	_opens_card(hol, p, u)
 	var legs_mk: int = int(floor(float(f.get("legsMax", R.legs)) / 2.0))
 	hol.set_lit({"head": HOLO.hurt_col(f.head, R.head, 6), "body": HOLO.hurt_col(f.body, R.body, 10), "legs": HOLO.hurt_col(f.legs, f.get("legsMax", R.legs), legs_mk)})
 	var last: Dictionary = u.get_meta("holo_last_" + str(p), {})
@@ -191,7 +194,9 @@ static func panel(holder: Control, s: Dictionary, p: int, u) -> void:
 	# (a) the name, YOU / CPU, his colour under it
 	var nm: String = str(u.names[p]).to_upper()
 	var tcol: Color = Color("#7fb2ff") if me else Color("#ff6b74")
-	M.lab(inner, nm, "b", 38, tcol, Rect2(ax, 0, 300, 36), 2 if him else 0).name = "pname"
+	var pn := M.lab(inner, nm, "b", 38, tcol, Rect2(ax, 0, 300, 36), 2 if him else 0)
+	pn.name = "pname"
+	_opens_card(pn, p, u)
 	var nw: float = minf(M.text_w(nm, "b", 38), 250.0)
 	M.lab(inner, "YOU" if me else "CPU", "b", 16, M.LAB, Rect2(ax + nw + 10 if me else ax + 300 - nw - 50, 10, 40, 24), 0 if me else 2)
 	M.underline(inner, Rect2(ax, 36, 300, 3), Color("#3d8bff") if me else Color("#ff3b4a"), him)
@@ -239,23 +244,8 @@ static func panel(holder: Control, s: Dictionary, p: int, u) -> void:
 			cl.add_theme_font_size_override("font_size", 10)
 		_add(crow, cp, him)
 		K.tip(cp, u.tip_for("res:" + ch[2]))
-	# the eight attributes: two rows of four pip meters, the exact number in the hover
-	var smax: int = stat_max(u.C)
-	for i in STATS.size():
-		var k: String = STATS[i]
-		var v: int = int(u.st.f[p].s.get(k, 0)) if u.st != null else 0
-		var cx: float = float(i % 4) * 75.0
-		var cell := Control.new()
-		cell.name = "attr_" + k.to_upper()
-		cell.position = Vector2(bx + (296.0 - cx - 71.0 if him else cx), 32.0 + float(i / 4) * 30.0)
-		cell.size = Vector2(71, 28)
-		cell.mouse_filter = Control.MOUSE_FILTER_PASS
-		inner.add_child(cell)
-		M.lab(cell, k.to_upper(), "b", 15, M.LAB, Rect2(0, 0, 71, 15), 2 if him else 0, true)
-		M.pip_meter(cell, Vector2(71.0 - (smax * 14 - 3) if him else 0.0, 18), v, smax, him)
-		K.tip(cell, u.tip_for("stat:" + k.to_upper() + ":" + str(v) + ":" + str(smax)))
 	# FATIGUE, READ, MOMENTUM: a label over its pips
-	var trow := _row(inner, Vector2(bx, 96), 296, 34, him, 18, true)
+	var trow := _row(inner, Vector2(bx, 40), 296, 34, him, 22, true)   # HUDTOP2: right under the statuses (the attribute meters left)
 	for t in [["FATIGUE", "FAT"], ["READ", "READ"], ["MOMENTUM", "MOM"]]:
 		var vb := VBoxContainer.new()
 		vb.add_theme_constant_override("separation", 2)
@@ -284,6 +274,23 @@ static func panel(holder: Control, s: Dictionary, p: int, u) -> void:
 	if f.ribPen:
 		temp.append(["RIBS HURT", "RIBS", false])
 	_sig_row(inner, s, p, u, Vector2(4, 135), iw - 8, temp)
+	if me:
+		PROF.note(u, s)   # HUDTOP2: an open card follows the picture; a new bout closes it
+
+
+static func _card_click(e: InputEvent, c: Control, p: int, u) -> void:
+	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and is_instance_valid(u):
+		c.accept_event()
+		PROF.open(u, p)
+
+
+## HUDTOP2: the holo and the name open this man's profile card on a click; our hover says so
+static func _opens_card(c: Control, p: int, u) -> void:
+	c.mouse_filter = Control.MOUSE_FILTER_STOP
+	c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	c.gui_input.connect(_card_click.bind(c, p, u))
+	var me: bool = p == u.human
+	K.tip(c, "# " + ("YOUR CARD" if me else "HIS CARD") + "\nClick: " + ("your attributes, style, your own cards." if me else "his attributes, style, his own cards."), "down")
 
 
 ## the most any fighter has in any attribute (at least 5): the attribute meters' length, read from the data

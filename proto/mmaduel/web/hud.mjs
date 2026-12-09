@@ -5,6 +5,7 @@ import { PROFILES } from '../engine/v11/judges.mjs';
 import { STYLE } from './words.mjs';
 import { holo, hurtCol } from './holo.mjs';
 import { statusUrl } from './showdata.mjs';   // MMAART2: our status icons
+import { initProfile, noteProfile } from './profile.mjs';   // HUDTOP2: the fighter profile card (the attributes live there)
 
 // MMAART2: a status that starts pops in, one that ends fades (0.7 s, kept across re-renders by a negative animation delay);
 // a short-lived one that ends is drawn once more, fading out. First sight of a fighter: no animation.
@@ -29,7 +30,7 @@ function badgeHTML(f, p, R) {
   for (const k of ['head', 'body', 'legs']) { const d = (was[k] ?? now[k]) - now[k]; if (d > big) { big = d; flash = k; } }
   PREV[p] = now;
   const lit = { head: hurtCol(f.head, R.head, 6), body: hurtCol(f.body, R.body, 10), legs: hurtCol(f.legs, legsMax, Math.floor(legsMax / 2)) };
-  return '<div class="phol" data-tip="res:HEAD">' + holo({ h: 120, lit, flash, cls: 'pholo' }) + '</div>';
+  return '<div class="phol">' + holo({ h: 120, lit, flash, cls: 'pholo' }) + '</div>';
 }
 
 const pips = (n, max, cls, tip) => '<span class="pips ' + cls + '" data-tip="' + tip + '">' + Array.from({ length: max }, (_, i) => '<i class="' + (i < n ? 'on' : '') + '"></i>').join('') + '</span>';
@@ -45,15 +46,8 @@ function bar(label, v, max, key, mark, cls0 = 'hp') {
   const val = key === 'STA' ? '<b data-sta="' + mark + '">' : '<b data-hp="' + key + '">';
   return '<div class="' + cls0 + '" data-tip="res:' + key + '"><span class="hl">' + label + '</span><span class="hb"><i class="' + cls + '" style="width:' + (100 * f).toFixed(1) + '%"></i>' + (key === 'STA' ? '' : m) + '</span><span class="hv">' + val + v + '</b><span class="hm">/' + max + '</span></span></div>';
 }
-// HUDTOP1: the eight attributes as pip meters (filled out of the most any fighter has, at least 5), the exact number in the hover.
+// HUDTOP1: the attribute meters' length (the most any fighter has, at least 5). HUDTOP2: the meters left the panel for the profile card.
 export const statMax = (C) => Math.max(5, ...Object.values(C.fighters || {}).flatMap((F) => Object.values(F.stats || {}).map(Number).filter((n) => n === n)));
-const SHORT = { power: 'POWER', speed: 'SPEED', accuracy: 'ACCURACY', defense: 'DEFENSE', cardio: 'CARDIO', wrestling: 'WRESTLING', grappling: 'GRAPPLING', composure: 'COMPOSURE' };
-function attrHTML(vals, max) {
-  return '<div class="pkAttr">' + STATS.map((k) => { const v = +vals[k] || 0;
-    return '<span class="at" data-tip="stat:' + k.toUpperCase() + ':' + v + ':' + max + '"><span class="al">' + SHORT[k] + '</span><span class="ap">'
-      + Array.from({ length: max }, (_, i) => '<i class="' + (i < v ? 'on' : '') + '"></i>').join('') + '</span></span>'; }).join('') + '</div>';
-}
-const STATS = ['power', 'speed', 'accuracy', 'defense', 'cardio', 'wrestling', 'grappling', 'composure'];
 function fatPips(n, max) {
   return '<span class="fp">' + Array.from({ length: max }, (_, i) => (i === 2 || i === 4 ? '<u></u>' : '') + '<i class="' + (i < n ? (i >= 4 ? 'on hi' : i >= 2 ? 'on mid' : 'on') : '') + '"></i>').join('') + '</span>';
 }
@@ -87,14 +81,12 @@ export function panelHTML(s, p, ctx) {
   if (f.offBal) temp.push(['OFF BALANCE', 'OFFBAL', 'down']);
   if (f.chop) temp.push(['CHOPPED -' + f.chop, 'CHOPPED', 'down']);
   if (f.ribPen) temp.push(['RIBS HURT', 'RIBS', 'down']);
-  const vals = ctx.duel ? ctx.duel.st.f[p].s : {};
   const staCls = f.sta / R.maxSta <= 0.25 ? ' low' : '';
   return badgeHTML(f, p, R) + '<div class="pk">'
     + '<div class="pkA"><div class="pkName"><span class="pname">' + ctx.names[p].toUpperCase() + '</span><span class="pkWho">' + (me ? 'YOU' : 'CPU') + '</span></div>'
     + '<div class="pkBody">' + bar('HEAD', f.head, R.head, 'HEAD', 6) + bar('BODY', f.body, R.body, 'BODY', 10) + bar('LEGS', f.legs, R.legs, 'LEGS', legsMark) + '</div>'
     + bar('BREATH', f.sta, R.maxSta, 'STA', p, 'hp sta' + staCls) + '</div>'
     + '<div class="pkB"><div class="chips">' + chips.map(([t, on, k]) => { const a = track(ctx, p, k, !!on, t, ''); return '<span class="' + (on ? 'on ' : '') + a.anim + '"' + a.delay + ' data-tip="res:' + k + '">' + icon(k) + t + '</span>'; }).join('') + '</div>'
-    + attrHTML(vals, statMax(ctx.C))
     + '<div class="pkTok"><span class="tk" data-tip="res:FAT"><span class="al">FATIGUE</span>' + fatPips(f.fat, R.fatMax) + '</span>'
     + '<span class="tk" data-tip="res:READ"><span class="al">READ</span>' + pips(f.reads, R.readsMax, 'rd', 'res:READ') + '</span>'
     + '<span class="tk" data-tip="res:MOM"><span class="al">MOMENTUM</span>' + pips(f.mom, R.momMax, 'mom', 'res:MOM') + '</span></div></div>'
@@ -128,6 +120,7 @@ export function midHTML(s, ctx) {
     + '<div class="rw" data-tip="res:JUDGES">' + Array.from({ length: R.rounds }, (_, r) => '<span class="' + (r < rw.length ? (rw[r] === ctx.human ? 'you' : rw[r] < 0 ? 'even' : 'him') : '') + '">R' + (r + 1) + '</span>').join('') + '</div>';
 }
 export function renderHud(root, s, ctx) {
+  initProfile(root, ctx); noteProfile(s, ctx);   // HUDTOP2
   root.querySelector('#pYou').innerHTML = panelHTML(s, ctx.human, ctx);
   root.querySelector('#pHim').innerHTML = panelHTML(s, 1 - ctx.human, ctx);
   root.querySelector('#mid').innerHTML = midHTML(s, ctx);
