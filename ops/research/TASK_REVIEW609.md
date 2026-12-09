@@ -70,3 +70,10 @@ None: a review.
 
 ## VISUAL GATE
 A review changes no picture. Its 10/10 drawing is rendered at 1920x1080 and opened with the file tool (nothing on his monitors).
+
+## Addendum S610 - the tournament (owner, Q-S294-449: "Yes, run it")
+Judges: Ziva (the .exe, v0.609.10, prompt E:/FightCamp/tmp/ziva_review609_prompt.txt), Fable (a Fable 5.2 console, the page; after
+the weekly reset Thu 10 Dec 16:00), Dola (TASK_REVIEW609_DOLA.md: design judge from the rules, numbers and stills; plays the local
+page if its browser can). Players only, for the beginner measures (2b): Gemma (Ollama gemma4:12b) and Strata (Inkling-2-Mini) play
+v the LEARNER through proto/mmaduel/engine/llmplay (rows E:/FightCamp/wt_tmp/LLMPLAY/<seat>.jsonl): refused attempts with the
+engine's reason, gave-up turns, passes, Reads, answers. Every judge's improvement goes to the instrument before it becomes a TEST set.

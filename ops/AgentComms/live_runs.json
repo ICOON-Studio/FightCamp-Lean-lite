@@ -71,6 +71,37 @@
    "eta": "3-5 h",
    "title": "The waiting fighters in the MMA kit (page wait_lg + game life_*)",
    "brief": "ops/research/TASK_MMAGEAR1D.md"
+  },
+  "REVIEW609_DOLA": {
+   "id": "REVIEW609_DOLA",
+   "status": "running",
+   "seat": "dola",
+   "agent": "Dola (Cici app, new chat, CDP 9333)",
+   "started": "2026-12-09T11:45",
+   "eta": "15-40 min",
+   "title": "Tournament judge: scores, missing options, 10/10 list, 3 synergy proposals",
+   "brief": "ops/research/TASK_REVIEW609_DOLA.md",
+   "collect": "python ops/Tools/cici/cici.py read --out docs/review609/REVIEW609_DOLA.md"
+  },
+  "LLMPLAY": {
+   "id": "LLMPLAY",
+   "status": "running",
+   "seat": "local",
+   "agent": "Strata running (8 bouts); Gemma stopped after its bouts so far (its 12 GB model + the rest put the PC on RED) - rest later, alone",
+   "started": "2026-12-09T11:30",
+   "eta": "1.5 h",
+   "title": "Tournament players: beginner measures v the LEARNER",
+   "brief": "ops/research/TASK_REVIEW609.md"
+  },
+  "REVIEW609_FABLE": {
+   "id": "REVIEW609_FABLE",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Fable 5.2 console (PC, tab c2 of S610, main checkout, writes docs/review609/fable/ only, no git)",
+   "started": "2026-12-09T11:36",
+   "eta": "1-3 h",
+   "title": "Tournament judge: the web page v0.609.10 played + scored + 3 synergies",
+   "brief": "ops/research/TASK_REVIEW609.md"
   }
  },
  "codex_budget": {
