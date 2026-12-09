@@ -1,5 +1,7 @@
 # TASK RUNDESIGN3 - the career as a roguelike deckbuilder run: one design page per mechanism (S604)
 
+Status: DONE (S604, collected; S610 marked it so the visual-gate check stops listing a finished brief)
+
 Model: Opus 5.5, high effort.
 Discipline: Puncher's Chance (design only). Seat: console worker (PC) - read `ops/research/WORKER_S566.md` first. Estimate: 3-4 hours.
 

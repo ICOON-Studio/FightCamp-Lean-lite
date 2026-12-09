@@ -1,0 +1,13 @@
+node kd20/run_k20.mjs onerep --arm CTL --n 50   (Boxer v Kickboxer, LOOKAHEAD v LOOKAHEAD)
+CAGE events/bout 2.72 pressured acts 23.2% pivots/bout 0.12 episodes/bout 2.26 escaped 43% reach3 2% longest run 6 ends flip 22 step 43 bell 33 pivot 6 kd 4 end 5
+SPLIT EMPTY 5.2 NOATK 19.8 SINGLE 0.0 CHOICE1 0.4 CHOICE2 8.6 MULTI 66.0 (sum 729 = turns 729)
+KD 22 (0.44 a bout) first-KD scorer won 15/17 most down 2 TKO_KD 0
+ONEREP k20_CTL fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 40/50 dead turns 34.0% (no attack 25.0%) most activations 24 ok
+DONE onerep k20_CTL 0 bouts 9s E:\FightCamp\wt_tmp\KD20\rows\onerep_k20_CTL.jsonl
+
+node kd20/run_k20.mjs onerep --arm BRM --n 50
+CAGE events/bout 2.52 pressured acts 22.8% pivots/bout 0.12 episodes/bout 2.06 escaped 45% reach3 2% longest run 6 ends flip 18 kd 6 step 40 bell 27 pivot 6 end 6
+SPLIT EMPTY 5.5 NOATK 17.2 SINGLE 0.0 CHOICE1 0.3 CHOICE2 9.0 MULTI 68.0 (sum 657 = turns 657)
+KD 26 (0.52 a bout) first-KD scorer won 17/19 most down 3 TKO_KD 0
+ONEREP k20_BRM fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 45/50 dead turns 32.0% (no attack 22.7%) most activations 24 ok
+DONE onerep k20_BRM 0 bouts 8s E:\FightCamp\wt_tmp\KD20\rows\onerep_k20_BRM.jsonl

@@ -11,7 +11,7 @@ const MDRules := preload("res://scripts/rules/mmaduel/MDRules.gd")
 const MDContent := preload("res://scripts/rules/mmaduel/MDContent.gd")
 const MDRng := preload("res://scripts/rules/mmaduel/MDRng.gd")
 const DIR := "res://tests/fixtures/mmaduel/"
-const SETS := ["v12", "all3_spec", "v13", "v14", "v15", "v15kd", "v18", "v19"]   # MMAPORT3: v14 / v15 = rules file + the owner's rulings; COMEBACK2: v15kd = TEST 1.5kd; DEADTURN2: v18 = TEST 1.8 (the off-range price)
+const SETS := ["v12", "all3_spec", "v13", "v14", "v15", "v15kd", "v18", "v19", "v19kd"]   # MMAPORT3: v14 / v15 = rules file + the owner's rulings; COMEBACK2: v15kd = TEST 1.5kd; DEADTURN2: v18 = TEST 1.8 (the off-range price)
 const DATA := "res://assets/data/"
 const MAX_PRINT := 25
 

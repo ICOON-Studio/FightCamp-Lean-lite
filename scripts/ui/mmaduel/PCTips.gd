@@ -54,7 +54,7 @@ static func tip_for(u, key: String):
 		"rv":
 			for r in TX.RULESETS:
 				if r.v == a:
-					return {"title": a.replace("v1", "RULES 1."), "rows": [], "foot": r.line}
+					return {"title": "RULES " + str(r.get("label", str(r.v).replace("v1", "1."))), "rows": [], "foot": r.line}
 			return null
 		"sig":
 			var F = u.C.fighters.get(a)

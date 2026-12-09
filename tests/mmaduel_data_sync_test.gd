@@ -83,6 +83,19 @@ func _initialize() -> void:
 	if typeof(cb) != TYPE_DICTIONARY or int(cb.get("land", 0)) < 1 or int(cb.get("cramp", 0)) < 1 or MDContent.load_ruleset("v18").has("cageBite") or MDContent.load_ruleset("v16").has("cageBite"):
 		print("FAIL cageBite: v19 %s, v16 / v18 must have none" % [cb])
 		bad += 1
+	# KD20: TEST 2.0 (v19kd) = LIVE 1.9 (its cage bite, its rulings) + the knockdown keys of mmaduel_kd_test.json; LIVE 1.9 has none of them
+	n += 1
+	var T20: Dictionary = MDContent.load_ruleset("v19kd")
+	var T19: Dictionary = MDContent.load_ruleset("v19")
+	var kdj: Dictionary = MDContent._raw(MDContent.KD_TEST_FILE)
+	var kd_ok: bool = not T20.has("error") and typeof(T20.get("cageBite")) == TYPE_DICTIONARY and int(T20.get("answersPerTurn", 0)) == 2
+	for k in kdj.get("rules", {}):
+		kd_ok = kd_ok and T20.get(k) == kdj.rules[k] and not T19.has(k)
+	for k in T19:
+		kd_ok = kd_ok and str(T20.get(k)) == str(T19[k])
+	if not kd_ok or kdj.get("rules", {}).is_empty():
+		print("FAIL v19kd: not v19 + the kd keys (%s)" % [T20.get("error", "")])
+		bad += 1
 	print("MMADUEL DATA SYNC: %d files, %d different" % [n, bad])
 	quit(1 if bad > 0 else 0)
 

@@ -9,7 +9,7 @@ import { FINISH } from './showdata.mjs';
 import { holo } from './holo.mjs';
 import { roundEdge } from '../engine/v13/judge13.mjs';
 import { PROFILES } from '../engine/v11/judges.mjs';
-import { RULESETS } from './loader.mjs';
+import { RULESETS, rulesTag } from './loader.mjs';
 import { play as sfx } from './sound.mjs';
 import { push, release, shake } from './hitfx.mjs';
 import { flashCrowd } from './arena.mjs';
@@ -45,7 +45,7 @@ export async function opening(U) {
   const rows = TAPE.map(([k, l], i) => { const a = st.f[P[0]].s[k], b = st.f[P[1]].s[k];
     return '<div class="trow" style="--i:' + i + '"><b class="v you' + (a > b ? ' up' : '') + '" data-to="' + a + '">0</b><i class="bar you"><u style="--w:' + (a / 5 * 100) + '%"></u></i><span>' + l + '</span><i class="bar him"><u style="--w:' + (b / 5 * 100) + '%"></u></i><b class="v him' + (b > a ? ' up' : '') + '" data-to="' + b + '">0</b></div>'; }).join('');
   const rv = RULESETS.find((r) => r.v === U.C.rulesKey) || {}, R = st.rules;
-  open('tape', side(P[0]) + '<div class="tmid"><div class="thead">TALE OF THE TAPE</div><div class="trows">' + rows + '</div><div class="trules">' + ((rv.name || 'RULES') + ' ' + String(U.C.rulesKey || '').replace('v1', '1.')).toUpperCase() + ' · ' + R.rounds + ' ROUNDS · ' + R.slots + ' PLACES A TURN · ' + R.ap + ' POINTS</div></div>' + side(P[1]));
+  open('tape', side(P[0]) + '<div class="tmid"><div class="thead">TALE OF THE TAPE</div><div class="trows">' + rows + '</div><div class="trules">' + ((rv.name || 'RULES') + ' ' + (rv.v ? rulesTag(rv) : String(U.C.rulesKey || '').replace('v1', '1.'))).toUpperCase() + ' · ' + R.rounds + ' ROUNDS · ' + R.slots + ' PLACES A TURN · ' + R.ap + ' POINTS</div></div>' + side(P[1]));
   setTimeout(() => { box.classList.add('race'); countUp(box, 900 / spd(U)); }, 650 / spd(U));
   await sw(U, 3400);
   await close(U, 280);

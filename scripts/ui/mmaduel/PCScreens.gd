@@ -74,17 +74,21 @@ static func pick(parent: Control, u) -> Control:
 	K.tip(rl, u.tip_for("res:RULESET"))
 	var x: float = 652.0
 	var line: String = ""
+	var tag: String = str(u.rules_version)   # KD20: TEST 2.0 says 2.0
 	for r in TX.RULESETS:
 		var on: bool = r.v == u.rules_key
-		var b: Button = K.btn(o, str(r.name) + " " + str(r.v).replace("v1", "1."), Rect2(x, 48, 120, 36), "go" if on else "ghost small", u.act_cb("rules:" + str(r.v)), 20)
+		var b: Button = K.btn(o, str(r.name) + " " + str(r.get("label", str(r.v).replace("v1", "1."))), Rect2(x, 48, 120, 36), "go" if on else "ghost small", u.act_cb("rules:" + str(r.v)), 20)
 		b.name = "rules_" + str(r.v)
 		K.tip(b, u.tip_for("rv:" + str(r.v)))
 		x += 130.0
 		if on:
 			line = r.line
-	K.lab(o, line, Vector2(x + 10, 48), Vector2(700, 36), "r", 15, Color("#c3ccd9"))
+			tag = str(r.get("label", tag))
+	var rline := K.lab(o, line, Vector2(x + 10, 34), Vector2(1900.0 - x - 10.0, 64), "r", 14, Color("#c3ccd9"))   # KD20: inside 1920, wrapped (it ran off the edge)
+	rline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rline.clip_text = false
 	K.lab(o, "PUNCHER'S CHANCE", Vector2(x0, 92), Vector2(1800, 84), "b", 84, K.GOLD)
-	K.lab(o, "The tuned rules (v" + str(u.rules_version) + ") against the computer. Pick your fighter, then his.", Vector2(x0, 176), Vector2(1800, 28), "r", 20, K.MUT)
+	K.lab(o, "The tuned rules (v" + tag + ") against the computer. Pick your fighter, then his.", Vector2(x0, 176), Vector2(1800, 28), "r", 20, K.MUT)
 	for r2 in [["you", 222.0], ["him", 544.0]]:
 		K.lab(o, "YOU" if r2[0] == "you" else "HIM", Vector2(x0, r2[1]), Vector2(90, 300), "b", 44, K.YOU_T if r2[0] == "you" else K.HIM_T)
 		for i in FIGHTERS.size():

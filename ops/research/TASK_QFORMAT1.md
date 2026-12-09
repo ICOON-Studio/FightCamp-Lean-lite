@@ -1,5 +1,7 @@
 # TASK QFORMAT1 - the fight's balance under the ? view, at four fighter tiers: a measurement (S605)
 
+Status: DONE (S605, collected; S610 marked it so the visual-gate check stops listing a finished brief)
+
 Kind: rules probe (JavaScript; a measurement - no rule changes, nothing ported). Model: Opus 5.5, high.
 Discipline: Puncher's Chance card fight balance. Seat: console worker (PC) - read `ops/research/WORKER_S566.md` first.
 Scope: `ops/research/FORMAT_SCOPE_S605.md` section 2 (read it whole) and `ops/research/LEVERS_SCOPE_S604.md` (the METHOD).

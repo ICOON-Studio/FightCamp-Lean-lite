@@ -1,5 +1,7 @@
 # TASK MMAPORT3 - Puncher's Chance in the game: the web fight page ported 1:1 into our Godot HUD, its layout editable (S607)
 
+Status: DONE (S607, collected; S610 marked it so the visual-gate check stops listing a finished brief)
+
 Kind: port (GDScript rules catch-up + one game screen + tests + stills). Model: Opus 5.5, high.
 Discipline: deterministic port, Godot UI (Control nodes, our own theme), game feel. Seat: console worker (PC).
 Read first, whole: `ops/research/WORKER_S566.md`, `ops/research/GDSCRIPT_TRAPS.md`, `docs/MMAPORT1_RESULT.md`,

@@ -48,6 +48,8 @@ func _main() -> void:
 	await process_frame
 	ok(u.pick_ov != null, "the pick screen opens first")
 	ok(u.pick_ov != null and u.pick_ov.find_child("rules_v14", true, false) != null and u.pick_ov.find_child("rules_v15", true, false) != null, "RULES LIVE 1.4 / TEST 1.5 on the pick screen")
+	var b20 = u.pick_ov.find_child("rules_v19kd", true, false) if u.pick_ov != null else null
+	ok(b20 is Button and b20.text == "TEST 2.0" and u.pick_ov.find_child("rules_v16kd", true, false) == null, "KD20: TEST 2.0 on the pick screen, TEST 1.6kd gone (" + (b20.text if b20 is Button else "none") + ")")
 	for pc in TX.PIECES:
 		ok(u.holders.has(pc[0]) and u.holders[pc[0]] is Control, "piece " + pc[0] + " exists")
 	u.hints = false

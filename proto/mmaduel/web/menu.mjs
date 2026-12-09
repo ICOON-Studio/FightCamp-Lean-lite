@@ -7,7 +7,7 @@
 import { initBg, setFighters, start as bgStart, stop as bgStop, setReduced } from './menubg.mjs';
 import { STYLE } from './words.mjs';
 import { VERSION, CHANGES } from './version.mjs';
-import { RULESETS, currentRules } from './loader.mjs';
+import { RULESETS, currentRules, rulesName, rulesTag } from './loader.mjs';
 import { showHelp } from './help.mjs';
 import { setHudEdit, resetHudLayout, hudEditOn } from './hudedit.mjs';
 
@@ -96,7 +96,7 @@ function mainHTML() {
     + '<div class="mface"><div class="fside you"><span class="fc">BLUE CORNER</span><b>' + nm(p.you) + '</b><small>' + (STYLE[p.you] ? STYLE[p.you].line : '') + '</small></div><div class="fvs">VS</div>'
     + '<div class="fside him"><span class="fc">RED CORNER</span><b>' + nm(p.him) + '</b><small>' + (STYLE[p.him] ? STYLE[p.him].line : '') + '</small></div>'
     + '<div class="fgo"><span class="mbtn go" data-go="quick">FIGHT THIS BOUT</span><span class="mbtn ghost" data-go="fight">CHANGE FIGHTERS</span></div>'
-    + '<div class="frules">' + (rules.name || '') + ' rules ' + (rules.v || '').replace('v1', '1.') + '</div></div>'
+    + '<div class="frules">' + (rules.name || '') + ' rules ' + (rules.v ? rulesTag(rules) : '') + '</div></div>'
     + '<div class="mfoot">v' + VERSION + '<span>Hover anything in a fight to see what it does.</span></div></div>';
 }
 function seg(key, opts, cur) { return '<div class="seg">' + opts.map(([v, l]) => '<span class="sg' + (v === cur ? ' on' : '') + '" data-set="' + key + ':' + v + '">' + l + '</span>').join('') + '</div>'; }
@@ -106,7 +106,7 @@ function settingsHTML() {
   return '<div class="mset"><div class="mhead"><span class="mbtn ghost back" data-go="back">BACK</span><h2>SETTINGS</h2></div><div class="scols">'
     + '<section><h3>Gameplay</h3>'
     + row('Hints', 'On: the computer’s pick goes in when you click him, and the best card and answer are marked.', seg('pc_hints', [['0', 'OFF'], ['1', 'ON']], hints))
-    + row('Rules', RULESETS.map((r) => r.name + ' ' + r.v.replace('v1', '1.') + ': ' + r.line).join(' '), seg('pc_rules', RULESETS.map((r) => [r.v, r.name + ' ' + r.v.replace('v1', '1.')]), currentRules()))
+    + row('Rules', RULESETS.map((r) => rulesName(r) + ': ' + r.line).join(' '), seg('pc_rules', RULESETS.map((r) => [r.v, rulesName(r)]), currentRules()))
     + row('Difficulty', 'Learner: ' + DIFF.learner.line + '. Fighter: ' + DIFF.fighter.line + '. Your first bout is against the Learner.', seg('pc_diff', [['learner', 'LEARNER'], ['fighter', 'FIGHTER']], difficulty()))   // FIVEFIX1
     + row('Intro', 'The title sequence when the game opens.', seg('pc_intro', [['on', 'PLAY'], ['off', 'SKIP']], ls.get('pc_intro', 'on')))
     + '</section><section><h3>Screen</h3>'

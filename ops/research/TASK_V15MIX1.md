@@ -1,5 +1,7 @@
 # TASK V15MIX1 - the Guard pool + the four style meters together (rules v15), then the fight page on v15 (S606)
 
+Status: DONE (S608, collected; S610 marked it so the visual-gate check stops listing a finished brief)
+
 Kind: rules probe + screen (JavaScript engine, bots, measurement, then the web page). Model: Opus 5.5, high.
 Discipline: card-battler balance; card-battler UI. Seat: console worker (PC). Read `ops/research/WORKER_S566.md` first. Work in
 the NEW worktree `E:/FightCamp/wt/v15mix1` on branch `v15mix1` cut from origin/main. Node + headless Edge for stills only (playwright

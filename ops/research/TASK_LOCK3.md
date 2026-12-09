@@ -1,5 +1,7 @@
 # TASK LOCK3 - the zone answer: why "block where his first punch goes" wins, then three fixes (S604)
 
+Status: DONE (S606, collected; S610 marked it so the visual-gate check stops listing a finished brief)
+
 Kind: rules probe (JavaScript; scratch TUNE switches, nothing ON in the game until Claude ports a passer). Model: Opus 5.5, high.
 Discipline: Puncher's Chance card fight balance (proto/twohands/core, the Fight4 boxing deck). Seat: console worker (PC) - read
 `ops/research/WORKER_S566.md` first. Estimate: 3-5 hours (node only, 2 processes at most, the watchdog before each start).

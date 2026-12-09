@@ -1,5 +1,7 @@
 # TASK RUNDESIGN4 - the run design, round 2: answer both critics (S604)
 
+Status: DONE (S604, collected; S610 marked it so the visual-gate check stops listing a finished brief)
+
 Kind: design (no code). Model: Opus 5.5, high. Seat: console worker (PC) - read `ops/research/WORKER_S566.md` first.
 Discipline: Puncher's Chance design. Estimate: 2-3 hours.
 

@@ -1,5 +1,7 @@
 # TASK ANIMLIB1 - the animation piece library: every piece the fight rules need, what we own, where each missing one comes from (S607)
 
+Status: DONE (S607, collected; S610 marked it so the visual-gate check stops listing a finished brief)
+
 Kind: study (read-only inventory + sourcing plan; no rendering, no animation edits). Model: Opus 5.5, high.
 Discipline: game animation pipeline, motion capture sourcing, combat animation. Seat: console worker (PC).
 Read first: `ops/research/WORKER_S566.md`, then `python ops/Tools/prior_research.py animation pieces clips sources blend` and the

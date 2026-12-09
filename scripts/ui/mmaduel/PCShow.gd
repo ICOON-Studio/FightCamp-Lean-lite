@@ -144,7 +144,7 @@ static func opening(u) -> void:
 	for r in TX.RULESETS:
 		if r.v == u.rules_key:
 			rv = r
-	K.lab(mid, (str(rv.get("name", "RULES")) + " " + str(u.rules_key).replace("v1", "1.")).to_upper() + " · " + str(R.rounds) + " ROUNDS · " + str(R.slots) + " PLACES A TURN · " + str(R.ap) + " POINTS", Vector2(0, 770), Vector2(800, 30), "b", 22, GOLD, 1)
+	K.lab(mid, (str(rv.get("name", "RULES")) + " " + str(rv.get("label", str(u.rules_key).replace("v1", "1.")))).to_upper() + " · " + str(R.rounds) + " ROUNDS · " + str(R.slots) + " PLACES A TURN · " + str(R.ap) + " POINTS", Vector2(0, 770), Vector2(800, 30), "b", 22, GOLD, 1)
 	var race: Tween = u.create_tween().set_parallel(true)
 	race.tween_interval(0.65 / HF.spd(u))
 	for bar in bars:

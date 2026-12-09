@@ -1,5 +1,7 @@
 # TASK MMAPORT4 - the game catches up with the page: front end, art, sound, holo look, the show, the options fix, the Gauntlet (S607)
 
+Status: DONE (S608, collected; S610 marked it so the visual-gate check stops listing a finished brief)
+
 Kind: port (Godot UI + effects + one rules module + tests + stills). Model: Opus 5.5, high.
 Discipline: Godot UI / motion, deterministic port. Seat: console worker (PC).
 Read first, whole: `ops/research/WORKER_S566.md`, `ops/research/GDSCRIPT_TRAPS.md`, `docs/MMAPORT3_RESULT.md` (the screen you extend:

@@ -146,7 +146,7 @@ static func face(f, body: Control) -> void:
 	for r in TX.RULESETS:
 		if r.v == u.rules_key:
 			rv = r
-	K.lab(p, str(rv.get("name", "")) + " rules " + str(rv.get("v", "")).replace("v1", "1."), Vector2(40, y + 86), Vector2(580, 22), "r", 16, MUT2, 0)
+	K.lab(p, str(rv.get("name", "")) + " rules " + str(rv.get("label", str(rv.get("v", "")).replace("v1", "1."))), Vector2(40, y + 86), Vector2(580, 22), "r", 16, MUT2, 0)
 	if not (f.reduced() or u.instant):
 		p.modulate.a = 0.0
 		p.position.x += 90
@@ -180,9 +180,9 @@ static func settings(f, body: Control) -> void:
 	var rows: Dictionary = {}
 	for r in T4.SETTINGS:
 		rows[r[0]] = r[1]
-	var rules_line: String = " ".join(TX.RULESETS.map(func(r): return str(r.name) + " " + str(r.v).replace("v1", "1.") + ": " + str(r.line)))
+	var rules_line: String = " ".join(TX.RULESETS.map(func(r): return str(r.name) + " " + str(r.get("label", str(r.v).replace("v1", "1."))) + ": " + str(r.line)))
 	var cols: Array = [["Gameplay", [["Hints", rows.get("Hints", ""), "seg", "hints", [["0", "OFF"], ["1", "ON"]], "1" if u.hints else "0"],
-		["Rules", rules_line, "seg", "rules", TX.RULESETS.map(func(r): return [r.v, str(r.name) + " " + str(r.v).replace("v1", "1.")]), u.rules_key],
+		["Rules", rules_line, "seg", "rules", TX.RULESETS.map(func(r): return [r.v, str(r.name) + " " + str(r.get("label", str(r.v).replace("v1", "1.")))]), u.rules_key],
 		["Difficulty", "Learner: " + F5.DIFF.learner.line + ". Fighter: " + F5.DIFF.fighter.line + ". Your first bout is against the Learner.", "seg", "diff", [["learner", "LEARNER"], ["fighter", "FIGHTER"]], F5.difficulty(u)],   # FIVEFIX1
 		["Intro", rows.get("Intro", ""), "seg", "intro", [["on", "PLAY"], ["off", "SKIP"]], str(u.setting("intro", "on"))]]],
 		["Screen", [["Fight screen layout", rows.get("Fight screen layout", ""), "btn", "edithud", "EDIT LAYOUT"],

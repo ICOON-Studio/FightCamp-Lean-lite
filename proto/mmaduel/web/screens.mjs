@@ -2,7 +2,7 @@
 import { STYLE, METHOD } from './words.mjs';
 import { CHANGES, VERSION } from './version.mjs';
 import { FIGHTERS } from './duel.mjs';
-import { RULESETS } from './loader.mjs';
+import { RULESETS, rulesName } from './loader.mjs';
 import { whyHTML, DIFF, difficulty } from './fivefix.mjs';   // FIVEFIX1: why you lost, the judges' rounds; who reads
 
 const STATS = [['power', 'POWER'], ['speed', 'SPEED'], ['accuracy', 'ACCURACY'], ['wrestling', 'WRESTLING'], ['grappling', 'GRAPPLING'], ['defense', 'DEFENSE'], ['cardio', 'CARDIO']];
@@ -13,8 +13,8 @@ function fcard(C, fid, side, sel) {
     + STATS.map(([k, l]) => '<div><span>' + l + '</span><i>' + Array.from({ length: 5 }, (_, i) => '<b class="' + (i < F.stats[k] ? 'on' : '') + '"></b>').join('') + '</i></div>').join('') + '</div></div>';
 }
 export function pickHTML(C, P) {
-  const rv = '<div class="prules"><span class="plab2" data-tip="res:RULESET">RULES</span>' + RULESETS.map((r) => '<span class="btn ghost small rv' + (r.v === C.rulesKey ? ' on' : '') + '" data-act="rules:' + r.v + '" data-tip="rv:' + r.v + '">' + r.name + ' ' + r.v.replace('v1', '1.') + '</span>').join('') + '<span class="rvline">' + ((RULESETS.find((r) => r.v === C.rulesKey) || {}).line || '') + '</span></div>';
-  return rv + '<div class="ptop"><div class="title">PUNCHER&#39;S CHANCE</div><div class="sub">The tuned rules (v' + C.rulesVersion + ') against the computer. Pick your fighter, then his.</div></div>'
+  const rv = '<div class="prules"><span class="plab2" data-tip="res:RULESET">RULES</span>' + RULESETS.map((r) => '<span class="btn ghost small rv' + (r.v === C.rulesKey ? ' on' : '') + '" data-act="rules:' + r.v + '" data-tip="rv:' + r.v + '">' + rulesName(r) + '</span>').join('') + '<span class="rvline">' + ((RULESETS.find((r) => r.v === C.rulesKey) || {}).line || '') + '</span></div>';
+  return rv + '<div class="ptop"><div class="title">PUNCHER&#39;S CHANCE</div><div class="sub">The tuned rules (v' + ((RULESETS.find((r) => r.v === C.rulesKey) || {}).label || C.rulesVersion) + ') against the computer. Pick your fighter, then his.</div></div>'
     + '<div class="prow"><div class="plab you">YOU</div>' + FIGHTERS.map((f) => fcard(C, f, 'you', P.you === f)).join('') + '</div>'
     + '<div class="prow"><div class="plab him">HIM</div>' + FIGHTERS.map((f) => fcard(C, f, 'him', P.him === f)).join('') + '</div>'
     + '<div class="pgo"><span class="seed" data-tip="res:SEED">BOUT No. <input id="seedIn" value="' + P.seed + '" spellcheck="false"></span><span class="btn ghost" data-act="reseed">NEW No.</span><span class="btn go" data-act="fight">FIGHT</span><span class="btn" data-act="gauntlet" data-tip="gg">THE GAUNTLET: 8 BOUTS</span></div>'

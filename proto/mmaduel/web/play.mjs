@@ -1,6 +1,6 @@
 // MMAWEB1 page controller: the pick screen, one bout on duel.mjs, the events played out one by one with their effects,
 // then the question the engine asks (commit -> read -> react -> discard, the engine's own order, for MMAPORT3 to copy).
-import { loadBrowser, currentRules, RULESETS } from './loader.mjs';
+import { loadBrowser, currentRules, RULESETS, rulesTag } from './loader.mjs';
 import { Duel, FIGHTERS, snap } from './duel.mjs';
 import { Stage } from './stage.mjs';
 import { sceneFor } from './stage_art.mjs';   // MMAART1: the log -> the rendered clip
@@ -60,7 +60,7 @@ async function boot() {
   stage = new Stage($('#stage'), (t) => onTarget(t));
   initArena($('#frame'), { freeze: U.freeze }); initHitFx($('#frame'), stage, U, { freeze: U.freeze }); initShow($('#frame'), stage);
   await initGauntlet({ U, start, showPick });
-  initTips($('#frame'), (k) => (k.startsWith('g') ? gauntletTip(k) : k === 'res:CHANGES' ? { title: 'WHAT CHANGED', rows: CHANGES.map((c) => ['v' + c[0], '']), foot: CHANGES[0][1] } : k === 'res:RULESET' ? { title: 'RULES', rows: [], foot: 'Which rules the fight uses. LIVE is the game as it plays now; TEST is the next rules being tried. Your pick stays in the address, so a link plays the same rules.' } : k.startsWith('rv:') ? { title: k.slice(3).replace('v1', 'RULES 1.'), rows: [], foot: (RULESETS.find((r) => r.v === k.slice(3)) || {}).line || '' } : k === 'res:SEED' ? { title: 'BOUT No.', rows: [], foot: 'The number deals the cards and the computer\'s dice. The same number and the same choices play the same bout.' } : tipFor(U, k)));
+  initTips($('#frame'), (k) => (k.startsWith('g') ? gauntletTip(k) : k === 'res:CHANGES' ? { title: 'WHAT CHANGED', rows: CHANGES.map((c) => ['v' + c[0], '']), foot: CHANGES[0][1] } : k === 'res:RULESET' ? { title: 'RULES', rows: [], foot: 'Which rules the fight uses. LIVE is the game as it plays now; TEST is the next rules being tried. Your pick stays in the address, so a link plays the same rules.' } : k.startsWith('rv:') ? { title: 'RULES ' + rulesTag(RULESETS.find((r) => r.v === k.slice(3)) || { v: k.slice(3) }), rows: [], foot: (RULESETS.find((r) => r.v === k.slice(3)) || {}).line || '' } : k === 'res:SEED' ? { title: 'BOUT No.', rows: [], foot: 'The number deals the cards and the computer\'s dice. The same number and the same choices play the same bout.' } : tipFor(U, k)));
   initFx($('#frame'), { freeze: U.freeze });
   initHudEdit($('#frame'));
   initHelp($('#frame'));   // S607: HOW TO PLAY

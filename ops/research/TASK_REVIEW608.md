@@ -1,5 +1,7 @@
 # TASK REVIEW608 - review and rate the current build of Puncher's Chance (S608)
 
+Status: DONE (S608, collected; S610 marked it so the visual-gate check stops listing a finished brief)
+
 Kind: critic review (play + judge; no code change). Model: per seat. Discipline: game design critique (card battlers / fighting
 games), UI and art direction.
 The owner (S608): "check the board and have the agents review and rate the current build".

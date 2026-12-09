@@ -198,7 +198,7 @@ svg.armed .zones.him .zone.on:hover circle.zs { fill: rgba(255, 255, 255, .22); 
 .fstats i { display: inline-flex; gap: 3px; } .fstats i b { width: 14px; height: 10px; background: #26303f; } .fstats i b.on { background: var(--gold); }
 .pgo { margin-top: 26px; display: flex; gap: 20px; align-items: center; justify-content: center; }
 .seed { font: 26px Bebas; color: var(--mut); } .seed input { font: 30px Bebas; width: 170px; background: #0d1422; color: var(--txt); border: 2px solid var(--line); padding: 2px 10px; letter-spacing: 2px; }
-.chg { position: absolute; left: 60px; right: 60px; bottom: 26px; font-size: 14px; color: var(--mut); } .chg b { color: var(--gold); font: 18px Bebas; }
+.chg { position: absolute; left: 160px; right: 60px; bottom: 26px; font-size: 14px; color: var(--mut); } .chg b { color: var(--gold); font: 18px Bebas; }
 #end { display: flex; align-items: center; justify-content: center; background: rgba(5, 8, 13, .82); }
 .ebox { width: 760px; background: var(--pan); border: 2px solid var(--line); padding: 26px 40px; text-align: center; }
 .ebox.you { border-top: 8px solid var(--you); } .ebox.him { border-top: 8px solid var(--him); }

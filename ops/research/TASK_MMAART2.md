@@ -1,5 +1,7 @@
 # TASK MMAART2 - a lot more fight graphics: the moments of a bout as a show (test page first, then the game) (S607)
 
+Status: DONE (S607, collected; S610 marked it so the visual-gate check stops listing a finished brief)
+
 Kind: page art + effects (web, ES modules) + our own new 2D assets + films. Model: Opus 5.5, high.
 Discipline: game VFX / UI motion design, 2D asset direction. Seat: console worker (PC). Starts only after MMAART1 has landed
 (one worker films / edits the fight screen at a time - memory feedback_one_filmer_per_screen_s596).

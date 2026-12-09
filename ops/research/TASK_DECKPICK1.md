@@ -1,5 +1,7 @@
 # TASK DECKPICK1 - the deck grows between bouts: pick 1 of 3 after a bout, paid removal, a gauntlet run on the page (S606)
 
+Status: DONE (S606, collected; S610 marked it so the visual-gate check stops listing a finished brief)
+
 Kind: design + probe + screen (JavaScript engine module, bots, measurement, and the web page's new run mode). Model: Opus 5.5, high.
 Discipline: roguelike deckbuilder progression (rewards, deck thinning, pity), card-battler UI. Seat: console worker (PC). Read
 `ops/research/WORKER_S566.md` first. Work in the NEW worktree `E:/FightCamp/wt/deckpick1` on branch `deckpick1` cut from

@@ -1,0 +1,39 @@
+{
+ "shots": {
+  "pick_rules": [
+   "RULES",
+   "LIVE 1.9",
+   "TEST 2.0*",
+   "OLD 1.5",
+   "OLD 1.6",
+   "OLD 1.4",
+   "LIVE 1.9 + knockdowns worth more: the man knocked down gets up with 2 less breath, only 2 places on his next turn, takes +1 on every head hit until the bell and loses a Read; the man who dropped him gains 2 Momentum and a Read."
+  ],
+  "pick": [],
+  "seed": 806,
+  "places": [],
+  "places_text": "PASS\n3 POINTS LEFT \u00b7 2 SLOTS (DOWN)\nBREATH 6 \u2192 6\nYOUR CARDS \u00b7 9\nHINT OFF\nSPEED 1x\nSOUND ON",
+  "kd_cost": {
+   "t": "KD_COST",
+   "r": 1,
+   "a": 2,
+   "p": 0,
+   "by": 1,
+   "sta": -2,
+   "places": 2,
+   "rattle": 1,
+   "reads": -1,
+   "momWipe": -0.0,
+   "mom": 2,
+   "readGain": 1
+  },
+  "banner": [],
+  "rules": "v19kd",
+  "banner_text": [
+   "THE COUNT COSTS YOU\n-2 BREATH \u00b7 2 PLACES \u00b7 HEAD +1 A HIT \u00b7 -1 READ \u00b7 HE +2 MOMENTUM +1 READ",
+   "THE COUNT COSTS YOU",
+   "-2 BREATH \u00b7 2 PLACES \u00b7 HEAD +1 A HIT \u00b7 -1 READ \u00b7 HE +2 MOMENTUM +1 READ"
+  ]
+ },
+ "errors": []
+}

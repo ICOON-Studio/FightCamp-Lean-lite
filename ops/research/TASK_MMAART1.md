@@ -1,5 +1,7 @@
 # TASK MMAART1 - Puncher's Chance page with our real assets: rendered fighters, card paintings, sounds, the old HUD look + our holo (S607)
 
+Status: DONE (S607, collected; S610 marked it so the visual-gate check stops listing a finished brief)
+
 Kind: page art (web, ES modules) + films. Model: Opus 5.5, high.
 Discipline: web front end, sprite / frame playback, game feel. Seat: console worker (PC).
 Read first: `ops/research/WORKER_S566.md`, `docs/MMAWEB1_RESULT.md` (the page), `proto/twohands/fight4_layers.js` +

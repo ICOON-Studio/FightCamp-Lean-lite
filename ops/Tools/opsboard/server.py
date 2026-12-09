@@ -1130,14 +1130,15 @@ def web_versions() -> dict[str, Any]:
             out["local"] = m.group(1) if m else ""
             break
     # S609 owner "when tehre is something to test make a biutton with the test version as name": the newest TEST rule set is the
-    # first name:'TEST' row of the page's own RULESETS list (proto/mmaduel/web/loader.mjs); "v19" -> "TEST 1.9", "v16kd" -> "TEST 1.6kd"
+    # first name:'TEST' row of the page's own RULESETS list (proto/mmaduel/web/loader.mjs); "v19" -> "TEST 1.9", "v16kd" -> "TEST 1.6kd";
+    # KD20: a row with a label field is named by it ({v: 'v19kd', name: 'TEST', label: '2.0'} -> "TEST 2.0")
     out["test"] = {}
     for base in (ROOT, ROOT.parent):
         lj = base / "proto" / "mmaduel" / "web" / "loader.mjs"
         if lj.is_file():
-            m = re.search(r"\{\s*v:\s*'(v(\d)(\d)([a-z]*))',\s*name:\s*'TEST'", lj.read_text(encoding="utf-8", errors="replace"))
+            m = re.search(r"\{\s*v:\s*'(v(\d)(\d)([a-z]*))',\s*name:\s*'TEST'(?:,\s*label:\s*'([^']+)')?", lj.read_text(encoding="utf-8", errors="replace"))
             if m:
-                out["test"] = {"v": m.group(1), "label": "TEST %s.%s%s" % (m.group(2), m.group(3), m.group(4))}
+                out["test"] = {"v": m.group(1), "label": "TEST " + (m.group(5) or "%s.%s%s" % (m.group(2), m.group(3), m.group(4)))}
             break
     for base in (ROOT, ROOT.parent / "ops"):
         ps = base / "AgentComms" / "public_site.json"

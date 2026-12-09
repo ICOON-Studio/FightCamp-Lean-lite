@@ -1,5 +1,7 @@
 # TASK COMBO1 - deeper combos on the strip we already have: count trigger, strip-position buff, feint broadcaster (S606)
 
+Status: DONE (S606, collected; S610 marked it so the visual-gate check stops listing a finished brief)
+
 Kind: rules probe (JavaScript engine + bots + measurement; the page is not changed). Model: Opus 5.5, high.
 Discipline: card-battler combo design (triggers, engines), balance. Seat: console worker (PC). Read `ops/research/WORKER_S566.md`
 first. Work in the NEW worktree `E:/FightCamp/wt/combo1` on branch `combo1` cut from origin/main. Node only, at most 2 node

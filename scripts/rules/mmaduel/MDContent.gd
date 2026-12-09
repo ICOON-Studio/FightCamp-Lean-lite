@@ -14,7 +14,7 @@ const RULINGS_FILE := "res://assets/data/mmaduel_rulings.json"
 ## ANSWER3 (loader.mjs RULING_KEYS): measured engine keys a rules file does not carry (off when absent) may come from the rulings
 const RULING_KEYS := ["answersPerTurn", "answer2Read", "answer2Chain", "answer2Feed"]
 const RULESETS := {"v14": "res://assets/data/mmaduel_rules_v14.json", "v15": "res://assets/data/mmaduel_rules_v15.json", "v16": "res://assets/data/mmaduel_rules_v16.json", "v17": "res://assets/data/mmaduel_rules_v17.json", "v18": "res://assets/data/mmaduel_rules_v18.json", "v19": "res://assets/data/mmaduel_rules_v19.json",
-	"v15kd": "res://assets/data/mmaduel_rules_v15.json", "v16kd": "res://assets/data/mmaduel_rules_v16.json"}   # COMEBACK2: a <set>kd = that set + the rulings + KD_TEST_FILE; FIVEFIX1: v17
+	"v15kd": "res://assets/data/mmaduel_rules_v15.json", "v16kd": "res://assets/data/mmaduel_rules_v16.json", "v19kd": "res://assets/data/mmaduel_rules_v19.json"}   # COMEBACK2: a <set>kd = that set + the rulings + KD_TEST_FILE; FIVEFIX1: v17; KD20: v19kd = TEST 2.0
 ## COMEBACK2 (loader.mjs applyTestSet): the "knockdowns worth more" TEST keys (proto/mmaduel/engine/kd_test.json)
 const KD_TEST_FILE := "res://assets/data/mmaduel_kd_test.json"
 const KD_KEYS := ["kdBreath", "kdPlaces", "kdRattle", "kdReadLoss", "kdMomGain", "kdReadGain", "kdMomWipe", "kdTkoRound", "kdTkoBout"]

@@ -53,7 +53,9 @@ export const RULES_DEFAULT = 'v19';
 // retired set - v12, v13 - is not listed). A new set goes live here: add it, with plain words for what it changes.
 export const RULESETS = [
   { v: 'v19', name: 'LIVE', line: 'The rules the fight plays now (v1.9): the Kickboxer holds a Short Knee and the Boxer a Long Jab, a strike one range out costs +1 breath and hits less, and a cage that matters: a clean shot up close walks him back onto the cage (+1, up to 3), and each point makes his punches and kicks 7% less likely to land. Pivot Out takes it all off; at 3 he cannot step back.' },   // CAGE1
-  { v: 'v16kd', name: 'TEST', line: 'LIVE 1.6 + knockdowns worth more: the man knocked down gets up with 2 less breath, only 2 places on his next turn, takes +1 on every head hit until the bell and loses a Read; the man who dropped him gains 2 Momentum and a Read.' },
+  // KD20 (S609 owner "Yes, make TEST 2.0"): LIVE 1.9 + engine/kd_test.json (knockdowns worth more), measured on 1.9 (docs/KD20_RESULT.md);
+  // label: the name the player and the board see (TEST 2.0), else the id ('v19' -> 1.9). TEST 1.6kd (its old base 1.6) left the list.
+  { v: 'v19kd', name: 'TEST', label: '2.0', line: 'LIVE 1.9 + knockdowns worth more: the man knocked down gets up with 2 less breath, only 2 places on his next turn, takes +1 on every head hit until the bell and loses a Read; the man who dropped him gains 2 Momentum and a Read.' },
   { v: 'v15', name: 'OLD', line: 'v1.5: GUARD as a third answer and a style meter for each fighter, without the extra cards and the hint of 1.6.' },
   { v: 'v16', name: 'OLD', line: 'The rules before 1.9 (v1.6): the Guard and a style meter for each fighter, a strike from the bottom of a guard for everyone, a jab for the Wrestler and the BJJ man, and each ? says STRIKE or GRAPPLE.' },
   { v: 'v14', name: 'OLD', line: 'The old rules (v1.4): no Guard, no style meters - kept to compare.' },
@@ -64,7 +66,10 @@ export const currentRules = () => {   // the address wins, then the Settings cho
   return RULESETS.some((r) => r.v === q) ? q : RULESETS.some((r) => r.v === s) ? s : RULES_DEFAULT;
 };
 export const rulesFile = (v) => 'rules_' + (/^v1[456789]/.test(v || '') ? v.slice(0, 3) : RULES_DEFAULT) + '.json';   // COMEBACK2: a <set>kd plays rules_<set>.json + kd_test.json; FIVEFIX1: v17; DEADTURN2: v18; CAGE1: v19
-export const isKdSet = (v) => /^v1[45678]kd$/.test(v || '');
+export const isKdSet = (v) => /^v1[456789]kd$/.test(v || '');   // KD20: v19kd = TEST 2.0
+// KD20: how a rule set is named on screen: 'TEST 2.0' (its label), 'LIVE 1.9' (its id)
+export const rulesTag = (r) => (r && r.label) || String((r && r.v) || '').replace('v1', '1.');
+export const rulesName = (r) => (r && r.name ? r.name + ' ' : '') + rulesTag(r);
 export async function loadBrowser(engineUrl, which = typeof location !== 'undefined' ? currentRules() : null) {
   const get = (f) => fetch(engineUrl + f, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
   const rules = await get(rulesFile(which));
