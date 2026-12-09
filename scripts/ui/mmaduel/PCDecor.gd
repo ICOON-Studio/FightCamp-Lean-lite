@@ -155,9 +155,9 @@ static func apply(u, ev: Dictionary, s: Dictionary, quiet: bool) -> void:
 					u.stage_hit(1 - ev.p, ev.z, false)
 					u.float_num(1 - ev.p, ev.z, "-" + str(ev.d))
 		"MISS":
-			D.stamps[D.cur] = {"txt": ("YOU MISSED" if ev.p == H else "HE MISSED") + " · " + str(ev.hit) + "%", "cls": "miss", "w": "MISSED"}
+			D.stamps[D.cur] = {"txt": ("YOU MISSED" if ev.p == H else "HE MISSED") + " · HAD " + str(ev.hit) + "% TO HIT", "cls": "miss", "w": "MISSED"}
 		"FAILED":
-			D.stamps[D.cur] = {"txt": ("YOURS FAILED" if ev.p == H else "HIS FAILED") + " · " + str(ev.ch) + "%", "cls": "miss"}
+			D.stamps[D.cur] = {"txt": ("YOURS FAILED" if ev.p == H else "HIS FAILED") + " · HAD " + str(ev.ch) + "% TO WORK", "cls": "miss"}
 		"FIZZLE":
 			finish_slot(u, s)
 			var k: int = -1

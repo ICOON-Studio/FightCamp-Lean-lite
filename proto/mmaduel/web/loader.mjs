@@ -46,16 +46,16 @@ export function applyRulings(C, rulingsJson) {
 // which did not pass every bar (docs/V15MIX1_RESULT.md) - switching the default is one line here once it does.
 // S608 owner Q-S294-442 "Yes, make 1.6 default": v16 (TOURNEY1/1B: 10/10 gates, no-attack turns 36% -> 14%) is the live set for
 // new fights and the Gauntlet; v14 stays pickable as OLD 1.4.
-export const RULES_DEFAULT = 'v16';
+// S609 owner Q-S294-447 "Yes, make 1.9 LIVE": v19 (TEST 1.7 kit cards + TEST 1.8 off-range price + CAGE1 cage) is the live set for
+// new fights and the Gauntlet; v16 stays pickable as OLD 1.6; v17 / v18 are inside 1.9 and leave the list.
+export const RULES_DEFAULT = 'v19';
 // S607 owner: "add option to select versions that are not retired". The rule sets a player may pick on the pick screen (a
 // retired set - v12, v13 - is not listed). A new set goes live here: add it, with plain words for what it changes.
 export const RULESETS = [
-  { v: 'v16', name: 'LIVE', line: 'The rules the fight plays now (v1.6): the Guard and a style meter for each fighter, a strike from the bottom of a guard for everyone, a jab for the Wrestler and the BJJ man, and each ? says STRIKE or GRAPPLE.' },
-  { v: 'v19', name: 'TEST', line: 'TEST 1.8 + a cage that matters: a clean shot up close walks him back onto the cage (+1, up to 3), and each point makes his punches and kicks 7% less likely to land. Pivot Out takes it all off; at 3 he cannot step back.' },   // CAGE1
-  { v: 'v18', name: 'TEST', line: 'LIVE 1.6 + a strike one range out of its reach: you may throw it from one step too far or too close for +1 breath and a lower hit chance, both shown on the card. Never a takedown or a knee from long range.' },   // DEADTURN2
-  { v: 'v17', name: 'TEST', line: 'LIVE 1.6 + fewer dead turns for the strikers: the Kickboxer always holds a Short Knee at close range, the Boxer a Long Jab at long range.' },   // FIVEFIX1
+  { v: 'v19', name: 'LIVE', line: 'The rules the fight plays now (v1.9): the Kickboxer holds a Short Knee and the Boxer a Long Jab, a strike one range out costs +1 breath and hits less, and a cage that matters: a clean shot up close walks him back onto the cage (+1, up to 3), and each point makes his punches and kicks 7% less likely to land. Pivot Out takes it all off; at 3 he cannot step back.' },   // CAGE1
   { v: 'v16kd', name: 'TEST', line: 'LIVE 1.6 + knockdowns worth more: the man knocked down gets up with 2 less breath, only 2 places on his next turn, takes +1 on every head hit until the bell and loses a Read; the man who dropped him gains 2 Momentum and a Read.' },
-  { v: 'v15', name: 'TEST', line: 'v1.5: GUARD as a third answer and a style meter for each fighter, without the extra cards and the hint of 1.6.' },
+  { v: 'v15', name: 'OLD', line: 'v1.5: GUARD as a third answer and a style meter for each fighter, without the extra cards and the hint of 1.6.' },
+  { v: 'v16', name: 'OLD', line: 'The rules before 1.9 (v1.6): the Guard and a style meter for each fighter, a strike from the bottom of a guard for everyone, a jab for the Wrestler and the BJJ man, and each ? says STRIKE or GRAPPLE.' },
   { v: 'v14', name: 'OLD', line: 'The old rules (v1.4): no Guard, no style meters - kept to compare.' },
 ];
 export const currentRules = () => {   // the address wins, then the Settings choice (S607 pc_rules), then the live set

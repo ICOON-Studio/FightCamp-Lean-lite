@@ -30,11 +30,11 @@ func run(t) -> void:
 	var n := {"turns": 0, "standing": 0, "clicks": 0, "clicks_st": 0, "drops": 0, "his_empty": 0, "sent": 0}
 	var F: Array = ["fighter_pressure_boxer", "fighter_chain_wrestler", "fighter_kickboxer", "fighter_bjj_technician"]
 	for b in 2:
-		var u = t._open("v16" if b == 0 else "v17")   # TEST 1.6, then TEST 1.7 (the strikers' kit cards)
+		var u = t._open("v16" if b == 0 else "v19")   # OLD 1.6, then LIVE 1.9 (S609: the strikers kit cards of 1.7 are inside 1.9)
 		await t.process_frame
 		u.start(F[b * 2], F[(b * 2 + 1) % 4], str(5600 + b))
 		if b == 1:
-			t.ok(u.rules_version == "1.7" and u.C.rules.kit.get("fighter_kickboxer", []).has("short_knee") and u.st.f[0].basics.any(func(i): return str(u.st.inst[i]) == "short_knee"), "F4 TEST 1.7: the Kickboxer holds the Short Knee")
+			t.ok(u.rules_version == "1.9" and u.C.rules.kit.get("fighter_kickboxer", []).has("short_knee") and u.st.f[0].basics.any(func(i): return str(u.st.inst[i]) == "short_knee"), "F4 LIVE 1.9: the Kickboxer holds the Short Knee")
 		for i in 900:
 			var q = u.q
 			if q == null:

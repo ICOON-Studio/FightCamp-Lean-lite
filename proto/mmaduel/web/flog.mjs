@@ -104,8 +104,8 @@ export function logLines(log, upto, U, snaps = U.duel && U.duel.snaps) {
           else slot.back = (slot.back || 0) + e.d;
         }
         break;
-      case 'MISS': if (slot) { slot.miss = true; slot.out = 'missed (' + e.hit + '%)'; } break;
-      case 'FAILED': if (slot) { slot.failed = true; slot.out = 'failed (' + e.ch + '%)'; } break;
+      case 'MISS': if (slot) { slot.miss = true; slot.out = 'missed: ' + e.hit + '% to hit, the ' + (100 - e.hit) + '% came up'; } break;
+      case 'FAILED': if (slot) { slot.failed = true; slot.out = 'failed: ' + e.ch + '% to work, the ' + (100 - e.ch) + '% came up'; } break;
       case 'CONTROL_OK': if (slot) { slot.ok = true; slot.out = C[e.card] && C[e.card].kind === 'SUB' ? 'sub ' + e.sub + '/3' : e.pos ? (POS[e.pos] || e.pos).toLowerCase() : 'worked'; } break;
       case 'BAITED': if (slot) { slot.baited = true; slot.out = turn && turn.mine ? 'he bit: +1 momentum' : 'you bit: +1 his momentum'; } break;
       case 'KNOCKDOWN': flush(); out.push({ cls: 'big', html: 'KNOCKDOWN · ' + (e.p === H ? 'he is down' : 'you are down') }); break;

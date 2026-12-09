@@ -197,11 +197,11 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 			"MISS":
 				if ctx.slot != null:
 					ctx.slot.miss = true
-					ctx.slot.out = "missed (" + str(e.hit) + "%)"
+					ctx.slot.out = "missed: " + str(e.hit) + "% to hit, the " + str(100 - int(e.hit)) + "% came up"
 			"FAILED":
 				if ctx.slot != null:
 					ctx.slot.failed = true
-					ctx.slot.out = "failed (" + str(e.ch) + "%)"
+					ctx.slot.out = "failed: " + str(e.ch) + "% to work, the " + str(100 - int(e.ch)) + "% came up"
 			"CONTROL_OK":
 				if ctx.slot != null:
 					ctx.slot.ok = true

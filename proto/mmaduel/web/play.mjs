@@ -225,8 +225,8 @@ function apply(ev, s, quiet) {
       }
       break;
     }
-    case 'MISS': if (!quiet && !D.snd) sfx('miss', 0.7); D.snd = false; D.stamps[D.cur] = { txt: (ev.p === H ? 'YOU MISSED' : 'HE MISSED') + ' · ' + ev.hit + '%', cls: 'miss', w: 'MISSED' }; break;
-    case 'FAILED': D.stamps[D.cur] = { txt: (ev.p === H ? 'YOURS FAILED' : 'HIS FAILED') + ' · ' + ev.ch + '%', cls: 'miss' }; break;
+    case 'MISS': if (!quiet && !D.snd) sfx('miss', 0.7); D.snd = false; D.stamps[D.cur] = { txt: (ev.p === H ? 'YOU MISSED' : 'HE MISSED') + ' · HAD ' + ev.hit + '% TO HIT', cls: 'miss', w: 'MISSED' }; break;
+    case 'FAILED': D.stamps[D.cur] = { txt: (ev.p === H ? 'YOURS FAILED' : 'HIS FAILED') + ' · HAD ' + ev.ch + '% TO WORK', cls: 'miss' }; break;
     case 'FIZZLE': {
       finishSlot(s);
       const k = P ? P.cards.findIndex((x) => x.fizzled && !D.stamps[x.start]) : -1;
