@@ -9,10 +9,15 @@ import { STYLE, FAM, ZONE, does } from './words.mjs';
 import { createMatch, pmod } from '../engine/v12/state.mjs';
 import { playActivation, advance } from '../engine/v12/turn.mjs';
 import * as R from '../engine/run/run.mjs';
+import { RULESETS, RULES_DEFAULT, rulesName } from './loader.mjs';   // REVIEWFIX2 8: the run's own rules
+import { runRules } from './reviewfix2.mjs';
 import { whyOf } from './fivefix.mjs';   // FIVEFIX1 item 2: the loss card's why line, the pick leans to its answer
 
 let A = null, RR = null, box = null;
-export const G = { fid: FIGHTERS[0], seed: 0, run: null, offer: null, scene: 'pick', changed: null, removing: false, last: null };
+export const G = { fid: FIGHTERS[0], seed: 0, run: null, offer: null, scene: 'pick', changed: null, removing: false, last: null, rules: null };
+// REVIEWFIX2 8 (REVIEW609: "the Gauntlet took the rules I last tried", its tape said TEST 2.0): a run plays LIVE unless the
+// player picks another set for the run on its pick screen; a ?gauntlet= link keeps the rules in its address.
+const runSets = () => RULESETS.filter((r) => r.name !== 'OLD');
 
 // The page's Duel with the run deck in the content and the ladder's boosters put on him before the first turn (Duel.run's
 // loop otherwise unchanged).
@@ -40,6 +45,8 @@ export async function initGauntlet(api) {
   box = document.createElement('div'); box.id = 'gaunt'; box.className = 'overlay hidden';
   document.querySelector('#frame').appendChild(box);
   box.addEventListener('click', onClick);
+  const q = new URLSearchParams(location.search);
+  if (q.has('gauntlet') && runSets().some((r) => r.v === q.get('rules'))) G.rules = q.get('rules');
 }
 const C = () => A.U.C;
 const short = (fid) => STYLE[fid].short;
@@ -49,12 +56,15 @@ export const gauntletActive = () => !!A && !!A.U.gauntlet;
 
 export function gauntletOpen(fid, seed) {
   G.fid = fid || G.fid; G.seed = seed != null ? seed >>> 0 : (Math.random() * 4e9) >>> 0; G.scene = 'pick'; G.run = null;
+  if (!new URLSearchParams(location.search).has('gauntlet')) G.rules = null;   // REVIEWFIX2 8: LIVE unless picked for this run
   document.querySelector('#pick').classList.add('hidden'); document.querySelector('#end').classList.add('hidden');
   draw();
 }
-export function startRun(fid = G.fid, seed = G.seed) {
+export async function startRun(fid = G.fid, seed = G.seed) {
+  const want = runRules(G.rules, RULES_DEFAULT);
+  if (C().rulesKey !== want) await A.setRules(want, false);   // REVIEWFIX2 8
   G.fid = fid; G.seed = seed >>> 0; G.run = R.newRun(C(), RR, fid, G.seed); G.offer = null; G.changed = null; G.removing = false;
-  history.replaceState(null, '', '?gauntlet=' + fid.replace('fighter_', '') + '&seed=' + G.seed + (A.U.freeze ? '&freeze=1' : ''));
+  history.replaceState(null, '', '?gauntlet=' + fid.replace('fighter_', '') + '&seed=' + G.seed + (want !== RULES_DEFAULT ? '&rules=' + want : '') + (A.U.freeze ? '&freeze=1' : ''));
   return nextBout();
 }
 function nextBout() {
@@ -92,6 +102,7 @@ function onClick(e) {
   e.stopPropagation();
   const [k, v] = a.dataset.g.split(':');
   if (k === 'fighter') { G.fid = v; return draw(); }
+  if (k === 'grules') { G.rules = v === RULES_DEFAULT ? null : v; return draw(); }   // REVIEWFIX2 8
   if (k === 'start') return startRun();
   if (k === 'single') { box.classList.add('hidden'); A.U.gauntlet = null; return A.showPick(); }
   if (k === 'take') return take(v);
@@ -146,12 +157,17 @@ function head() {
 }
 
 // ---- scenes
+function rulesRow() {   // REVIEWFIX2 8: which rules this run plays, said and pickable on its pick screen
+  const cur = runRules(G.rules, RULES_DEFAULT);
+  return '<div class="grules" data-grules="' + cur + '"><span class="plab2">RULES FOR THIS RUN</span>' + runSets().map((r) => '<span class="btn ghost small rv' + (r.v === cur ? ' on' : '') + '" data-g="grules:' + r.v + '" data-tip="rv:' + r.v + '">' + rulesName(r) + '</span>').join('')
+    + '<span class="rvline">' + (cur === RULES_DEFAULT ? 'The Gauntlet plays the LIVE rules unless you pick another set here.' : 'This run plays ' + rulesName(RULESETS.find((r) => r.v === cur)) + ': ' + (RULESETS.find((r) => r.v === cur) || {}).line) + '</span></div>';
+}
 function scenePick() {
   const run = R.newRun(C(), RR, G.fid, G.seed), ladder = RR.ladder.map((_, i) => R.opponent(run, RR, i));
   const fc = (fid) => { const F = C().fighters[fid], st = STYLE[fid];
     return '<div class="gfp' + (fid === G.fid ? ' sel' : '') + '" data-g="fighter:' + fid + '"><div class="fpaint" style="background-image:url(img/' + st.paint + '.webp)"></div><div class="fname">' + F.name.toUpperCase() + '</div><div class="fline">' + st.line + '</div><div class="gdeck">' + (RR.starter[fid] || []).length + ' CARDS TO START</div></div>'; };
   return '<div class="gtitle">THE GAUNTLET</div><div class="gline">Eight bouts in a row. After each bout pick a card for your deck - or skip it for money. Pay to cut a card you do not want.</div>'
-    + '<div class="gfrow">' + FIGHTERS.map(fc).join('') + '</div>'
+    + '<div class="gfrow">' + FIGHTERS.map(fc).join('') + '</div>' + rulesRow()
     + '<div class="glad"><div class="glt">THE LADDER - ' + short(G.fid) + '</div>' + ladder.map((o) => oppChip(o)).join('') + '</div>'
     + '<div class="ggo"><span class="btn ghost" data-g="single">SINGLE BOUT</span><span class="btn go" data-g="start">START THE GAUNTLET</span></div>';
 }

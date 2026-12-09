@@ -28561,6 +28561,19 @@
    "title": "The waiting fighters in the MMA kit (page wait_lg + game life_*)",
    "brief": "ops/research/TASK_MMAGEAR1D.md",
    "collected": "2026-12-09 S610 merge 295bbd7a9"
+  },
+  {
+   "id": "REVIEWFIX2",
+   "status": "collected",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c3 of S610, worktree Lean/.claude/worktrees/judges1-830186)",
+   "worktree": "E:/FightCamp/Lean/.claude/worktrees/judges1-830186",
+   "branch": "reviewfix2",
+   "started": "2026-12-09T18:03",
+   "eta": "2-4 h",
+   "title": "The 10 defects Fable found in play, fixed in page + game (his 'Worker now', Q-S294-450)",
+   "brief": "ops/research/TASK_REVIEWFIX2.md",
+   "collected": "2026-12-09 S610 merge 72143d128"
   }
  ],
  "KNOWBUILD1": {

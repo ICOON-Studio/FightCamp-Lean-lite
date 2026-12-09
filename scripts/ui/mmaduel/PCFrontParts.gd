@@ -163,14 +163,22 @@ static func _head(f, p: Control, title: String) -> void:
 
 
 ## a switch of a few values (menu.css .seg / .sg): the one on is gold
-static func seg(f, p: Control, pos: Vector2, key: String, opts: Array, cur: String) -> void:
+## REVIEWFIX2 7: the switches wrap inside their column (max_w) and the rules' each say their set on hover; returns the height used
+static func seg(f, p: Control, pos: Vector2, key: String, opts: Array, cur: String, max_w: float = 467.0) -> float:
 	var x: float = pos.x
+	var y: float = pos.y
 	for o in opts:
 		var on: bool = str(o[0]) == cur
 		var w: float = 26.0 + str(o[1]).length() * 13.0
-		var b := K.btn(p, str(o[1]), Rect2(x, pos.y, w, 40), "go" if on else "ghost", func(): f.set_opt(key, str(o[0])), 24)
+		if x + w > pos.x + max_w:
+			x = pos.x
+			y += 46.0
+		var b := K.btn(p, str(o[1]), Rect2(x, y, w, 40), "go" if on else "ghost", func(): f.set_opt(key, str(o[0])), 24)
 		b.name = "set_" + key + "_" + str(o[0])
+		if key == "rules" and f.host != null:
+			K.tip(b, f.host.tip_for("rv:" + str(o[0])))
 		x += w
+	return y - pos.y + 40.0
 
 
 static func settings(f, body: Control) -> void:
@@ -180,12 +188,12 @@ static func settings(f, body: Control) -> void:
 	var rows: Dictionary = {}
 	for r in T4.SETTINGS:
 		rows[r[0]] = r[1]
-	var rules_line: String = " ".join(TX.RULESETS.map(func(r): return str(r.name) + " " + str(r.get("label", str(r.v).replace("v1", "1."))) + ": " + str(r.line)))
+	var rules_line: String = preload("res://scripts/ui/mmaduel/PCFix2.gd").RULES_ROW   # REVIEWFIX2 7: was every set's line (150 words): DIFFICULTY and INTRO sat below 1080
 	var cols: Array = [["Gameplay", [["Hints", rows.get("Hints", ""), "seg", "hints", [["0", "OFF"], ["1", "ON"]], "1" if u.hints else "0"],
 		["Rules", rules_line, "seg", "rules", TX.RULESETS.map(func(r): return [r.v, str(r.name) + " " + str(r.get("label", str(r.v).replace("v1", "1.")))]), u.rules_key],
-		["Difficulty", "Learner: " + F5.DIFF.learner.line + ". Fighter: " + F5.DIFF.fighter.line + ". Your first bout is against the Learner.", "seg", "diff", [["learner", "LEARNER"], ["fighter", "FIGHTER"]], F5.difficulty(u)],   # FIVEFIX1
-		["Intro", rows.get("Intro", ""), "seg", "intro", [["on", "PLAY"], ["off", "SKIP"]], str(u.setting("intro", "on"))]]],
-		["Screen", [["Fight screen layout", rows.get("Fight screen layout", ""), "btn", "edithud", "EDIT LAYOUT"],
+		["Difficulty", "Learner: " + F5.DIFF.learner.line + ". Fighter: " + F5.DIFF.fighter.line + ". Your first bout is against the Learner.", "seg", "diff", [["learner", "LEARNER"], ["fighter", "FIGHTER"]], F5.difficulty(u)]]],   # FIVEFIX1
+		["Screen", [["Intro", rows.get("Intro", ""), "seg", "intro", [["on", "PLAY"], ["off", "SKIP"]], str(u.setting("intro", "on"))],   # REVIEWFIX2 7: in the Screen column, inside 1080
+		["Fight screen layout", rows.get("Fight screen layout", ""), "btn", "edithud", "EDIT LAYOUT"],
 		["Reset layout", rows.get("Reset layout", ""), "btn", "resethud", "SURE? RESET" if f._reset_armed else "RESET"],
 		["Motion", rows.get("Motion", ""), "seg", "motion", [["full", "FULL"], ["reduced", "REDUCED"]], str(u.setting("motion", "full"))]]],
 		["Sound", [["Sound", rows.get("Sound", ""), "seg", "sound", [["on", "ON"], ["off", "OFF"]], str(u.setting("sound", "on"))],
@@ -203,9 +211,10 @@ static func settings(f, body: Control) -> void:
 				r2.fit_content = true
 				hl = maxf(24.0, ceil(str(row[1]).length() / 48.0) * 24.0)
 			var cy: float = y + 40.0 + hl
+			var ch: float = 40.0
 			match row[2]:
 				"seg":
-					seg(f, p, Vector2(x, cy), row[3], row[4], str(row[5]))
+					ch = seg(f, p, Vector2(x, cy), row[3], row[4], str(row[5]))
 				"btn":
 					K.btn(p, row[4], Rect2(x, cy, 220, 46), "" if row[3] == "edithud" else "ghost", func(): f.go(row[3]), 30).name = row[3]
 				"vol":
@@ -219,7 +228,7 @@ static func settings(f, body: Control) -> void:
 					sl.name = "Volume"
 					sl.value_changed.connect(func(v: float): f.set_volume(v))
 					p.add_child(sl)
-			y = cy + 72.0
+			y = cy + ch + 32.0
 			K.box(p, Rect2(x, y - 14, 467, 1), Color(1, 1, 1, 0.06))
 
 

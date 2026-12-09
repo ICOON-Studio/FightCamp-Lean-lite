@@ -46,6 +46,7 @@ var ids: Array = []
 var names: Array = []
 var bio: Dictionary = {}   # S610: a Gauntlet opponent's nickname / country / ring intro (the tale of the tape)
 var seed := ""
+var last_fought := ""   ## REVIEWFIX2 10: the No. of the bout just fought - the pick screen never offers it again by itself
 var bot = null
 var ghost = null
 var auto := false
@@ -190,6 +191,9 @@ func show_pick() -> void:
 		end_ov = null
 	if pick_ov != null:
 		pick_ov.queue_free()
+	if not pick_sel.get("typed", false):   # REVIEWFIX2 10
+		pick_sel.seed = preload("res://scripts/ui/mmaduel/PCFix2.gd").pick_number(str(pick_sel.seed), last_fought)
+	pick_sel.shown = str(pick_sel.seed)
 	pick_ov = SCREENS.pick(self, self)
 	_raise()
 

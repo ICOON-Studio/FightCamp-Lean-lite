@@ -1,51 +1,47 @@
-# S611 handover (written 2026-12-09 ~18:30 by S610, Opus 5.5). REWRITE this file at the next handover - never append.
-Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
+# S611 handover (written 2026-12-09 ~20:20 by S610, Opus 5.5). REWRITE this file at the next handover - never append.
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Digest: ops/research/S610_DIGEST.md.
 
 ## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
 
-## STATE: page + .exe v0.609.11 (publish + export started 18:12 - check Builds/VERSION.txt and public_site.json say 0.609.11).
-RULES 1.9 LIVE; TEST 2.0 (= 1.9 + knockdowns worth more) on the pick list and the board's TRY TEST 2.0.
-S610 landed: KD20 (TEST 2.0); BANDFIX (hidden Cage Cut says PUSH - his question); GAUNTLETBIO (Q-448 "Yes, show them": Gauntlet
-opponents' nickname / country / ring intro, style-neutral, drafted by Strata); MMAGEAR1D (the waiting fighters in the MMA kit, 78
-runs, boxing frames 0; merge 295bbd7a9); LLMPLAY (Gemma / Strata play as new players: proto/mmaduel/engine/llmplay).
+## STATE: page + .exe v0.609.14 (publish + export started 20:12 - check Builds/VERSION.txt + public_site.json say 0.609.14).
+RULES 1.9 LIVE; TEST 2.0 (= 1.9 + knockdowns worth more). S610 shipped: KD20, BANDFIX (PUSH tell), GAUNTLETBIO, MMAGEAR1D,
+FATMETER, banners removed, REVIEWFIX2 (Fable's 10 bugs). Details: the digest.
 
-## REVIEW609 = THE TOURNAMENT (Q-449 "Yes, run it"); scores so far
-- FABLE (played 9 bouts, the page): OVERALL 6 - look 6, clarity 6, depth 6, balance 5, speed 7, play 6. docs/review609/fable/
-  (REVIEW609_FABLE.md, its 10/10 drawing on his review board). Top 5: answers in their own row + choose every discard; no empty turns
-  (paid trade + a basic action per position); a won position pays; a first bout that teaches; one look (cage, kit, four bodies).
-- DOLA (from stills, NOT played - weigh low): 8/7/8/8/9; 4 of its "missing" exist (fact check in docs/review609/REVIEW609_DOLA.md).
-- PLAYERS: docs/review609/LLMPLAY_RESULT.md - points budget then range legality are the top confusions. Gemma has 4 of 8 bouts:
-  run the rest ALONE (its 12 GB model put the PC on RED: `node llmplay/run_llm.mjs --seat gemma --n 4` with nothing else loaded,
-  then `ollama stop gemma4:12b`).
-- ZIVA: NOT STARTED - waits for REVIEWFIX2's windowed stills to end (never two windowed Godots), then judges the FIXED .exe.
-  Start: `ops/Tools/godot_hidden.ps1 -e --path E:/FightCamp/wt/ZIVA_LEAN` (put ZIVA_LEAN on a fresh branch from origin/main first),
-  chat http://127.0.0.1:7012/ in the built-in pane, New chat, paste E:/FightCamp/tmp/ziva_review609_prompt.txt (say v0.609.12+).
-- Then docs/review609/SUMMARY.md; under 7 -> the fixes and ANSWERROW1 before the lock (told him: lock earliest Fri 11 Dec,
-  synergies start after the lock; Dola's 3 + Fable's 3 synergy proposals are in their reviews).
+## FIRST: COLLECT THE MEASUREMENT (his play-through asks; rows E:/FightCamp/wt_tmp/BANDFIX/rows, KD20's instrument)
+Rules keys (off by default, page + game: v12/turn.mjs, v12/state.mjs, MDTurn.gd, MDState.gd; arms in kd20/arms_k20.mjs):
+- SND {standNoDmg 5} = HIS rule ("stands them up after 5 rounds that did not do damage"). SNDDMG (3 turns, damage only) failed:
+  BJJ 33%, subs 12 -> 4.6%, gates 8/10. SNP3 (3 turns + progress) rows kept for the record.
+- NOS {standAfter 999}: his other option ("or you can remove the standup rule completely") - no referee stand-up; measuring on 1.9
+  (chain b62atvubn). Pick SND or NOS by the gates (watch the Wrestler riding on top and decisions).
+- FLR {recFloor 1}: at least 1 breath back a turn (WINDED + the cage made it 0, two turns running - his screenshot).
+- BRE: a BREATHE basic for everyone (1 point, +2 breath, once a turn; content added in kd20/load_k20.mjs only - the page / game
+  content need it too if it ships). One-rep: Boxer v Kickboxer no-attack 11.8 -> 5.1%.
+Running: background chain bz8vro715 of S610 (SND on 1.9, then BRM+SND+FLR+BRE) and bl7us6518 (FLR+BRE after FLR) - if gone, rerun
+`sh kd20/measure_k20.sh a|b <ARM>` from proto/mmaduel/engine with MMA_ROWS set, then `node kd20/tables_k20.mjs k20_CTL,k20_SND,
+k20_FLR,k20_FLR-BRE,k20_BRM,k20_BRM-SND-FLR-BRE`. What passes all 10 gates + READCARD1 7/7 with fighters 45-55 -> TEST 2.1 in both
+homes (rules file / kd_test-like set + loader RULESETS + MDContent + fixtures + data sync, as KD20 did) for HIS play; FLR + BRE to
+LIVE only on his yes.
 
-## RUNNING (yours - collect)
-- REVIEWFIX2 - Opus console, terminal tab c3 of S610 (his "Worker now", Q-450), worktree E:/FightCamp/Lean/.claude/worktrees/
-  judges1-830186 branch reviewfix2 (ops/research/TASK_REVIEWFIX2.md): Fable's 10 defects (reach line lists OFF RANGE cards,
-  Recover Breath "no effect" at 2 breath, knockout logged as knockdown, ground header, add-not-swap, rules switch reloads to the
-  title, Settings cut at 1080, Gauntlet takes the last-tried rules, Cage Cut reward text cut, same bout No.). Merge by diff after
-  check_workflow; open its before/after stills; publish + export.
+## RUNNING (yours - collect; merge by diff after check_workflow; open stills; publish + export)
+- FEETFIX1 - terminal c4, wt/kd20 branch feetfix1 (TASK_FEETFIX1.md): bare feet point down like a dancer's; fix the take, re-render.
+- ANSWERROW1 - terminal c5, wt/answerrow1 (SPARSE: no assets/, node only) branch answerrow1 (TASK_ANSWERROW1.md): answers row, card
+  trade, basic per position, D2 two answers, RS range odds, RB quiet-turn breath -> TEST 2.1 candidates. Coordinate with the above.
+- HUDCLEAN1 - terminal c6, Lean/.claude/worktrees/judges1-830186 branch hudclean1 (TASK_HUDCLEAN1.md): lower ropes, bigger men,
+  panels to tooltips / a log window, the stray white box, every card's hover (Guard Pass), a Guard meter.
 
-## NEXT (briefed)
-- ANSWERROW1 (ops/research/TASK_ANSWERROW1.md): Fable's top 1-2 as arms on the instrument -> TEST 2.1. Launch after the weekly
-  reset (Thu 10 Dec 16:00) - Claude was at 93% at 18:00 on 9 Dec.
-- MMAGEAR1D left: the .exe film waits at Close only (Long / Mid shown on the page film).
-- His filming (ANIM30C): his first clip IMG_4443.MOV was judged (reshoot: fitted clothes, side-on 45-90 deg, phone at waist,
-  closer, landscape; the list: bell walk, round start, back on the cage, head kick, 3 takes each).
+## THE TOURNAMENT (REVIEW609) - finish it
+Fable 6 (docs/review609/fable/), Dola 8 from stills (docs/review609/REVIEW609_DOLA.md, fact-checked), players (LLMPLAY_RESULT.md).
+ZIVA not started: after HUDCLEAN1 / FEETFIX1 windowed renders end (never two windowed Godots); `ops/Tools/godot_hidden.ps1 -e --path
+E:/FightCamp/wt/ZIVA_LEAN` (fresh branch from origin/main first), chat 127.0.0.1:7012 in the built-in pane, paste
+E:/FightCamp/tmp/ziva_review609_prompt.txt (say the current version). Then docs/review609/SUMMARY.md + the designer doc.
+Gemma has 4 of 8 bouts - the rest ALONE (12 GB): `node llmplay/run_llm.mjs --seat gemma --n 4`, then `ollama stop gemma4:12b`.
 
-## STRATA / LOCAL MODELS
-Strata (Inkling-2-Mini, E:\Strata\models) API http://127.0.0.1:47831/v1, ops/Tools/strata_seat.py, tasks ops/AgentComms/strata/.
-Both local models need reasoning_effort none. Dola: never give it a link (it opened our page IN its chat window); cici.py
-launch / open --new / attach / send --file / read. Memory: reference_strata_install_s610.
-
-## OPEN FOR HIM / HIS DESIGNER
-Striker mirror no-attack 23%. PUSH and HIGH_KICK have no specialist answer card. Designer page + Claude Doc PfXdLKjcsRZ9ThU7AQ1ymu
-updated to v0.609.10 (an "Update 9 Dec" section on top) - add REVIEW609 when the summary is in.
+## OPEN ON THE BOARD
+Q-S294-451 Pull Guard shows ATTACK - keep or "MOVE"? Q-S294-452 menu background footage: free stock / his clips / our 3D film?
+His defend-twice / range-% / quiet-turn-breath asks are ANSWERROW1 arms. His filming clip (IMG_4443.MOV) judged: reshoot side-on,
+fitted clothes, closer, landscape (ANIM30C list).
 
 ## SEATS / PC
-Grok bots OUT. E: ~20 GB (AMBER line); kd20 worktree is free now (MMAGEAR1D merged) - retire or reuse it. ArcheAge fine beside
-our jobs; NBA 2K26 only with the GPU freed (he was told).
+Claude weekly limit ~95%+, resets Thu 10 Dec 16:00 (three workers running on his "Start now"). E: ~12 GB free (AMBER; RED < 10):
+retire wt/answerrow1 and the kd20 worktree when their runs land. Strata quit (he plays); restart it from the Start menu when needed
+(API :47831). Grok bots OUT. Traps: memory reference_s610_traps + reference_strata_install_s610.

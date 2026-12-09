@@ -128,6 +128,8 @@ func start_gauntlet_bout(run: Dictionary, opp: Dictionary, bseed: int) -> void:
 
 func start(you: String, him: String, seed_s: String, g: Dictionary = {}) -> void:
 	seed = seed_s
+	last_fought = seed_s   # REVIEWFIX2 10
+	pick_sel.typed = false
 	ids = [you, him]
 	names = [C.fighters[you].name, g.opp.name if g.has("opp") else C.fighters[him].name]
 	bio = g.opp if g.has("opp") and str(g.opp.get("nickname", "")) != "" else {}

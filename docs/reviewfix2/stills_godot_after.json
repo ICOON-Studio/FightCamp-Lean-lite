@@ -1,0 +1,22 @@
+{
+ "D1_reach_line_after": {
+  "bad": [],
+  "over": []
+ },
+ "D3_knockout_log_after": {
+  "bad": [],
+  "over": []
+ },
+ "D4_ground_header_after": {
+  "bad": [],
+  "over": []
+ },
+ "D7_settings_1080_after": {
+  "bad": [],
+  "over": []
+ },
+ "D9_reward_text_after": {
+  "bad": [],
+  "over": []
+ }
+}

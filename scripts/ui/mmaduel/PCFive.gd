@@ -25,11 +25,18 @@ static func _join(a: Array) -> String:
 
 
 ## 5. where you are, which of your cards reach him now, the ranges none of your attacks reaches
+## REVIEWFIX2 1 (REVIEW609: "Your cards reach: ... Hook, Long Jab" while both were tagged OFF RANGE): reach = the attacks that work
+## from here, price = the ones legal only one range out (OFF RANGE: more breath, less to hit; MDOdds.stretched)
 static func range_facts(st: Dictionary, pi: int) -> Dictionary:
 	var reach: Array = []
-	for o in OP.plan_options(st, pi, []):
-		if _atk(o.card) and not reach.has(o.card.name):
+	var price: Array = []
+	var atk: Array = OP.plan_options(st, pi, []).filter(func(o): return _atk(o.card))
+	for o in atk:
+		if not O.stretched(st, pi, o.card) and not reach.has(o.card.name):
 			reach.append(o.card.name)
+	for o in atk:
+		if O.stretched(st, pi, o.card) and not reach.has(o.card.name) and not price.has(o.card.name):
+			price.append(o.card.name)
 	var where: String
 	if st.kd != null:
 		where = "You are DOWN" if st.kd.down == pi else "He is DOWN"
@@ -50,12 +57,13 @@ static func range_facts(st: Dictionary, pi: int) -> Dictionary:
 			if r != st.range or st.clinch:
 				if not own.any(func(c): return c.get("legal_ranges", []).has(r)):
 					none.append(r)
-	return {"where": where, "reach": reach, "none": none}
+	return {"where": where, "reach": reach, "price": price, "none": none}
 
 
 static func range_sentence(st: Dictionary, pi: int) -> String:
 	var F: Dictionary = range_facts(st, pi)
-	return F.where + ". " + (("Your cards reach: " + ", ".join(F.reach.slice(0, 5)) + ".") if not F.reach.is_empty() else "Nothing of yours reaches him from here.") \
+	var first: String = ("Work from here: " + ", ".join(F.reach.slice(0, 5)) + ".") if not F.reach.is_empty() else ("Nothing of yours reaches him from here." if F.price.is_empty() else "Nothing works clean from here.")
+	return F.where + ". " + first + ((" At a price (off range): " + ", ".join(F.price.slice(0, 4)) + ".") if not F.price.is_empty() else "") \
 		+ ((" Nothing of yours reaches " + _join(F.none) + ".") if not F.none.is_empty() else "")
 
 

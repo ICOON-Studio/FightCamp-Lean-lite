@@ -52,7 +52,7 @@ static func finish_slot(u, s: Dictionary) -> void:
 	if D.stamps.has(x.start):
 		return
 	var c: Dictionary = u.C.cards[x.id]
-	var none: String = RF.empty_why(c, D.before.f[P.pi] if D.get("before") != null else null, s.f[P.pi])   # RULEFIX1 F
+	var none: String = RF.empty_why(c, D.before.f[P.pi] if D.get("before") != null else null, s.f[P.pi], u.R)   # RULEFIX1 F
 	if none != "":
 		D.stamps[x.start] = {"txt": none.to_upper(), "cls": "miss"}
 		return
@@ -197,7 +197,8 @@ static func apply(u, ev: Dictionary, s: Dictionary, quiet: bool) -> void:
 				u.arena.flash_crowd(10, 0.9)
 			D.kdFx = false
 			if not quiet:
-				u.fx_ribbon("KNOCKDOWN", "drop", 0 if ev.p == H else 1, "he is down" if ev.p == H else "you are down", 1800)
+				var kw: Dictionary = preload("res://scripts/ui/mmaduel/PCFix2.gd").kd_words(u.st.log, u.st.log.find(ev), H) if u.get("st") != null else {"title": "KNOCKDOWN", "sub": "he is down" if ev.p == H else "you are down"}   # REVIEWFIX2 3
+				u.fx_ribbon(kw.title, "drop", 0 if ev.p == H else 1, kw.sub, 1800)
 		"KD_COST":   # COMEBACK2: what the knockdown cost (TEST 1.5kd)
 			if not quiet:
 				var kc: Dictionary = KDC.cost_line(ev, H)

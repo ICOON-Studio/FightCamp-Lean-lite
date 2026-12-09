@@ -105,7 +105,7 @@ static func pick(parent: Control, u) -> Control:
 	le.add_theme_font_size_override("font_size", 30)
 	le.add_theme_stylebox_override("normal", K.sbox(K.DARK, K.LINE, [2, 2, 2, 2]))
 	le.add_theme_stylebox_override("focus", K.sbox(K.DARK, K.GOLD, [2, 2, 2, 2]))
-	le.text_changed.connect(func(t: String): u.pick_sel.seed = t.strip_edges())
+	le.text_changed.connect(func(t: String): u.pick_sel.seed = t.strip_edges(); u.pick_sel.typed = true)   # REVIEWFIX2 10: a typed No. is kept
 	o.add_child(le)
 	K.btn(o, "NEW No.", Rect2(810, 870, 150, 50), "ghost", u.act_cb("reseed"))
 	K.btn(o, "FIGHT", Rect2(980, 862, 300, 66), "go", u.act_cb("fight"), 44).name = "Fight"

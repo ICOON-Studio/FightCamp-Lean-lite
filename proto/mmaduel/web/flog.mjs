@@ -4,6 +4,7 @@
 // One line a card: who, the card, where it went, his answer (or why there was none), what came of it.
 import { POS, fizzleWhy } from './words.mjs';
 import { fizzleExtra, emptyWhy } from './rulefix.mjs';   // RULEFIX1 D (taxed cost, knockdowns), F (a card that did nothing)
+import { kdWords } from './reviewfix2.mjs';   // REVIEWFIX2 3: a knockout says KNOCKOUT
 
 const ZW = { HEAD: 'head', BODY: 'body', LEGS: 'legs' };
 const esc = (t) => String(t).replace(/</g, '&lt;');
@@ -54,7 +55,7 @@ export function logLines(log, upto, U, snaps = U.duel && U.duel.snaps) {
       slot = null; return;
     }
     if (!slot.out && slot.cres && slot.cres !== 'FAIL' && !slot.gres) slot.out = 'stopped';
-    if (!slot.out && slot.p != null && slot.sn && last) slot.out = emptyWhy(c, slot.sn.f[slot.p], last.f[slot.p]);   // RULEFIX1 F
+    if (!slot.out && slot.p != null && slot.sn && last) slot.out = emptyWhy(c, slot.sn.f[slot.p], last.f[slot.p], U.R || U.C.rules);   // RULEFIX1 F (REVIEWFIX2 2: by the rule)
     let ans = '';
     if (slot.react) ans = (slot.react.p === H ? 'your ' : 'his ') + nm(slot.react.card) + (slot.react.read ? ' (read)' : '') + ': ' + answerWord(slot, C[slot.react.card]);
     else if (atk && turn && !slot.fizz) ans = turn.answered ? (mine ? 'no answer: he had used his answer' : 'no answer: you had used your answer')
@@ -108,7 +109,7 @@ export function logLines(log, upto, U, snaps = U.duel && U.duel.snaps) {
       case 'FAILED': if (slot) { slot.failed = true; slot.out = 'failed: ' + e.ch + '% to work, the ' + (100 - e.ch) + '% came up'; } break;
       case 'CONTROL_OK': if (slot) { slot.ok = true; slot.out = C[e.card] && C[e.card].kind === 'SUB' ? 'sub ' + e.sub + '/3' : e.pos ? (POS[e.pos] || e.pos).toLowerCase() : 'worked'; } break;
       case 'BAITED': if (slot) { slot.baited = true; slot.out = turn && turn.mine ? 'he bit: +1 momentum' : 'you bit: +1 his momentum'; } break;
-      case 'KNOCKDOWN': flush(); out.push({ cls: 'big', html: 'KNOCKDOWN · ' + (e.p === H ? 'he is down' : 'you are down') }); break;
+      case 'KNOCKDOWN': { flush(); const k = kdWords(log, i, H); out.push({ cls: 'big', html: k.title + ' · ' + k.sub }); break; }
       case 'LIMPING': flush(); out.push({ cls: 'big', html: (e.p === H ? 'YOU ARE' : 'HE IS') + ' LIMPING' }); break;
       case 'REF_STANDUP': flush(); out.push({ cls: 'big', html: 'REFEREE: STAND UP' }); break;
       case 'ROUND_END': flush(); out.push({ cls: 'round', html: 'END OF ROUND ' + e.r }); break;

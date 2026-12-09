@@ -80,7 +80,7 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 		if not slot.has("out") and slot.get("cres") != null and slot.cres != "FAIL" and not slot.has("gres"):
 			slot.out = "stopped"
 		if not slot.has("out") and slot.has("p") and slot.get("sn") != null and ctx.last != null:   # RULEFIX1 F
-			var ew: String = RF.empty_why(c, slot.sn.f[slot.p], ctx.last.f[slot.p])
+			var ew: String = RF.empty_why(c, slot.sn.f[slot.p], ctx.last.f[slot.p], RR)
 			if ew != "":
 				slot.out = ew
 		var ans: String = ""
@@ -213,7 +213,8 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 					ctx.slot.out = "he bit: +1 momentum" if ctx.turn != null and ctx.turn.mine else "you bit: +1 his momentum"
 			"KNOCKDOWN":
 				flush.call(false)
-				out.append({"cls": "big", "bb": K.cl("KNOCKDOWN · " + ("he is down" if e.p == H else "you are down"), K.GOLD)})
+				var kw: Dictionary = preload("res://scripts/ui/mmaduel/PCFix2.gd").kd_words(log, i, H)   # REVIEWFIX2 3: a knockout says KNOCKOUT
+				out.append({"cls": "big", "bb": K.cl(kw.title + " · " + kw.sub, K.GOLD)})
 			"LIMPING":
 				flush.call(false)
 				out.append({"cls": "big", "bb": K.cl(("YOU ARE" if e.p == H else "HE IS") + " LIMPING", K.GOLD)})

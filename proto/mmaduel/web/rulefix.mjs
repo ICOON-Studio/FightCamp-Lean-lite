@@ -75,9 +75,12 @@ export function refusedWhy(st, d, k, iid) {
 }
 
 // F: what a card that came up changed (before / after = snapshots of its man): null = it did something
-export function emptyWhy(c, b, a) {
+// REVIEWFIX2 2 (REVIEW609: "no effect: already fresh" at 2 breath of 10): Recover Breath logs no event of its own, so the
+// snapshot "after" it was the one taken BEFORE it (the card had worked: +3 breath). It did nothing only when it could do nothing:
+// breath already full and no fatigue to take off (resolve.mjs: sta = min(maxSta, sta + amount), fat = max(0, fat - 1)). R = rules.
+export function emptyWhy(c, b, a, R = null) {
   if (!c || !b || !a) return null;
-  if (c.kind === 'RECOVERY' && a.sta === b.sta && a.fat === b.fat) return 'no effect: already fresh';
+  if (c.kind === 'RECOVERY' && b.sta >= (R && R.maxSta != null ? R.maxSta : Infinity) && !(b.fat > 0)) return 'no effect: already fresh';
   if (c.effect_id === 'STUDY' && a.reads === b.reads) return 'no effect: Reads already full';
   return null;
 }

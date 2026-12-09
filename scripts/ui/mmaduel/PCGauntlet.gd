@@ -28,6 +28,7 @@ var removing := false
 var last: Dictionary = {}
 var msg := ""
 var ov: Control = null
+var rules := ""   ## REVIEWFIX2 8: the rule set picked for this run ("" = LIVE, TX.RULES_DEFAULT)
 
 
 func open(host, f: String) -> void:
@@ -35,6 +36,7 @@ func open(host, f: String) -> void:
 	RR = R.load_rules()
 	fid = f if R.FIGHTERS.has(f) else R.FIGHTERS[0]
 	seed = randi() & 0x7fffffff
+	rules = ""   # REVIEWFIX2 8: a run plays LIVE unless picked on its pick screen
 	scene = "pick"
 	run = {}
 	draw()
@@ -52,7 +54,13 @@ func short(f: String) -> String:
 	return str(TX.STYLE.get(f, {}).get("short", ""))
 
 
+func run_rules() -> String:
+	return rules if rules != "" else TX.RULES_DEFAULT
+
+
 func start_run() -> void:
+	if u.rules_key != run_rules():   # REVIEWFIX2 8 (REVIEW609: the Gauntlet took the rules last tried, its tape said TEST 2.0)
+		u.set_rules(run_rules())
 	run = R.new_run(C(), RR, fid, seed)
 	offer = {}
 	changed = null
@@ -119,6 +127,9 @@ func act(k: String, v: String = "") -> void:
 	match k:
 		"fighter":
 			fid = v
+			draw()
+		"grules":   # REVIEWFIX2 8
+			rules = "" if v == TX.RULES_DEFAULT else v
 			draw()
 		"start":
 			start_run()
@@ -235,10 +246,30 @@ func _pick() -> void:
 		K.lab(card, str((RR.starter.get(f, []) as Array).size()) + " CARDS TO START", Vector2(12, 286), Vector2(356, 28), "b", 22, GOLD, 0)
 		K.clickable(card, act.bind("fighter", f))
 		card.name = "fighter_" + f
-	K.lab(ov, "THE LADDER - " + short(fid), Vector2(160, 566), Vector2(1600, 36), "b", 30, GOLD, 0)
+	_rules_row(Vector2(160, 552))
+	K.lab(ov, "THE LADDER - " + short(fid), Vector2(160, 598), Vector2(1600, 36), "b", 30, GOLD, 0)
 	var r0: Dictionary = R.new_run(C(), RR, fid, seed)
 	for i in RR.ladder.size():
-		_opp_chip(ov, R.opponent(r0, RR, i), Vector2(160 + (i % 2) * 810, 610 + (i / 2) * 54), 790)
+		_opp_chip(ov, R.opponent(r0, RR, i), Vector2(160 + (i % 2) * 810, 640 + (i / 2) * 54), 790)
+
+
+## REVIEWFIX2 8: which rules this run plays, said and pickable on its pick screen (LIVE and TEST sets; OLD ones are for single bouts)
+func _rules_row(pos: Vector2) -> void:
+	K.lab(ov, "RULES FOR THIS RUN", pos, Vector2(250, 36), "b", 24, K.TXT, 0).name = "RunRules"
+	var x: float = pos.x + 260.0
+	var line: String = "The Gauntlet plays the LIVE rules unless you pick another set here."
+	for r in TX.RULESETS:
+		if str(r.name) == "OLD":
+			continue
+		var on: bool = r.v == run_rules()
+		var b := _btn(str(r.name) + " " + str(r.get("label", str(r.v).replace("v1", "1."))), Rect2(x, pos.y, 130, 36), "go" if on else "ghost small", "grules", str(r.v), 20)
+		K.tip(b, u.tip_for("rv:" + str(r.v)))
+		x += 140.0
+		if on and r.v != TX.RULES_DEFAULT:
+			line = "This run plays " + str(r.name) + " " + str(r.get("label", "")) + ": " + str(r.line)
+	var rl := K.lab(ov, line, Vector2(x + 10, pos.y - 4), Vector2(1760 - x, 44), "r", 15, K.MUT, 0)
+	rl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	rl.name = "RunRulesLine"
 	_btn("SINGLE BOUT", Rect2(560, 880, 360, 70), "ghost", "single", "", 34)
 	_btn("START THE GAUNTLET", Rect2(940, 872, 440, 86), "go", "start", "", 44)
 
@@ -306,8 +337,8 @@ func _reward() -> void:
 		var fc := K.box(host, Rect2(0, 36, 380, 184), Color("#172033"), Color("#3a4a66"), [2, 2, 2, 2])
 		fc.scale = Vector2.ONE
 		BOARD.face(fc, c, 380, _card_line(c), null)
-		K.rt(host, W.does(c), Rect2(0, 230, 380, 120), 17, K.TXT, 0, true)
-		var b := K.btn(host, "TAKE", Rect2(90, 300, 200, 60), "go", act.bind("take", str(id)), 36)
+		K.rt(host, W.does(c), Rect2(0, 228, 380, 92), 17, K.TXT, 0, true).name = "does"   # REVIEWFIX2 9: four lines, the TAKE button under them (was over the third)
+		var b := K.btn(host, "TAKE", Rect2(90, 328, 200, 60), "go", act.bind("take", str(id)), 36)
 		b.name = "take_" + str(id)
 		K.tip(fc, u.tip_for("card:" + str(id) + ":you:-1"))
 		x += 420.0

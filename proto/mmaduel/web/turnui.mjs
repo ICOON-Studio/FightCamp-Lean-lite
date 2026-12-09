@@ -13,6 +13,7 @@ import { offerOptions } from './options.mjs';   // RULEFIX1 B: the offer from pu
 import { heldOff } from './rulefix.mjs';        // RULEFIX1 C: an answer card you hold that cannot answer now says why
 import { placesOf } from './kdcost.mjs';   // COMEBACK2: 2 places on the turn after a knockdown (TEST 1.5kd)
 import { rangeSentence, DIFF } from './fivefix.mjs';   // FIVEFIX1: the range sentence
+import { SWAP_LINE } from './reviewfix2.mjs';   // REVIEWFIX2 5: a strip card selected - this panel swaps; elsewhere a click adds
 import { stretched } from '../engine/deadturn2/rc.mjs';   // DEADTURN2 (TEST 1.8): a strike one range out, at a price
 // TEST 1.8: the off-range price on the card before it goes on the strip (the hit % shown already has the penalty in it)
 let RC = null;
@@ -128,7 +129,7 @@ function leftPanel0(U, s, q) {
   }
   if (U.focus >= 0 && U.draft[U.focus]) {
     const k = U.focus, d = U.draft[k], all = planOptions(st, pi, U.draft.slice(0, k)), alts = targetOpts(all, d.target, U.hints), best = U.hints ? bestFor(all, d.target) : null;
-    return '<div class="ptitle">' + TARGET[d.target] + ' · SLOT ' + (slotStart(st, U.draft, k) + 1) + '</div><div class="pnote">' + (alts[0] && alts[0].ifWorks ? '<span class="oif">Only if ' + alts[0].ifWorks.name + ' works' + (alts[0].ifWorks.chance != null ? ' (' + pct(alts[0].ifWorks.chance) + ')' : '') + ' - if it fails, this card fizzles: no breath spent, the card is lost.</span> ' : '') + 'Click another card to swap it.</div>'
+    return '<div class="ptitle">' + TARGET[d.target] + ' · SLOT ' + (slotStart(st, U.draft, k) + 1) + '</div><div class="pnote">' + (alts[0] && alts[0].ifWorks ? '<span class="oif">Only if ' + alts[0].ifWorks.name + ' works' + (alts[0].ifWorks.chance != null ? ' (' + pct(alts[0].ifWorks.chance) + ')' : '') + ' - if it fails, this card fizzles: no breath spent, the card is lost.</span> ' : '') + SWAP_LINE + '</div>'
       + list(alts.map((o, i) => optRow(o, 'alt:' + i, o.iid === d.iid && o.zone === d.zone || (o.id === cardOf(st, d.iid).id && o.zone === d.zone), '', same(o, best)))) + '<div class="pbtns"><span class="btn ghost" data-act="back">BACK</span><span class="btn ghost" data-act="remove">TAKE IT OFF</span></div>';   // S608 owner: "add a back button to this menu"
   }
   if (U.pickT) {   // S607: HINT off - the cards that reach this target, in a plain order; the player picks one

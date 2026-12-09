@@ -6,6 +6,8 @@ const K := preload("res://scripts/ui/mmaduel/PCKit.gd")
 const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
 const W := preload("res://scripts/ui/mmaduel/PCWords.gd")
 const OP := preload("res://scripts/ui/mmaduel/PCOptions.gd")
+const FX2 := preload("res://scripts/ui/mmaduel/PCFix2.gd")   # REVIEWFIX2: the knockout, the turn line, the reach line
+const F5 := preload("res://scripts/ui/mmaduel/PCFive.gd")
 
 
 static func badge(holder: Control, s: Dictionary, q, u) -> void:
@@ -14,10 +16,11 @@ static func badge(holder: Control, s: Dictionary, q, u) -> void:
 	var R: Dictionary = u.R
 	var Wd: float = holder.size.x
 	var pos_key: String = "KNOCKDOWN" if s.kd != null else (s.ground.pos if s.ground != null else ("CLINCH" if s.clinch else "STANDING"))
-	var pos: String = "KNOCKDOWN" if s.kd != null else (str(TX.POS[s.ground.pos]).to_upper() if s.ground != null else ("CLINCH" if s.clinch else "STANDING"))
+	var ko: bool = s.kd != null and s.over != null and (str(s.over.method).begins_with("KO") or str(s.over.method).begins_with("TKO"))   # REVIEWFIX2 3
+	var pos: String = ("KNOCKOUT" if ko else "KNOCKDOWN") if s.kd != null else (str(TX.POS[s.ground.pos]).to_upper() if s.ground != null else ("CLINCH" if s.clinch else "STANDING"))
 	var sub: String
 	if s.kd != null:
-		sub = "you are down" if s.kd.down == H else "he is down"
+		sub = ("you are out" if ko else "you are down") if s.kd.down == H else ("he is out" if ko else "he is down")
 	elif s.ground != null:
 		sub = ("you on top" if s.ground.top == H else "he is on top") + (("" if not str(s.ground.pos).ends_with("GUARD") else (", in his guard" if s.ground.top == H else ", in your guard")))   # REVIEWFIX1 D4
 	elif s.clinch:
@@ -69,11 +72,9 @@ static func badge(holder: Control, s: Dictionary, q, u) -> void:
 		cl.mouse_filter = Control.MOUSE_FILTER_PASS
 		K.tip(cl, u.tip_for("res:CAGE"))
 	if q != null and q.t == "commit":
-		var reach: Array = []
-		for o in OP.plan_options(q.st, q.pi, []):
-			if o.card.tell == "ATTACK" and o.card.kind != "FEINT" and not reach.has(o.card.name):
-				reach.append(o.card.name)
-		var rl := K.rt(v, ("YOU REACH: " + ", ".join(reach.slice(0, 5))) if not reach.is_empty() else "NO ATTACK REACHES FROM HERE", Rect2(0, 0, Wd - 32, 20), 13, K.MUT)
+		var RF5: Dictionary = F5.range_facts(q.st, q.pi)   # REVIEWFIX2 1: an OFF RANGE strike is not "in reach"
+		var reach: Array = RF5.reach
+		var rl := K.rt(v, ("YOU REACH: " + ", ".join(reach.slice(0, 5))) if not reach.is_empty() else (("ONLY OFF RANGE: " + ", ".join(RF5.price.slice(0, 4))) if not RF5.price.is_empty() else "NO ATTACK REACHES FROM HERE"), Rect2(0, 0, Wd - 32, 20), 13, K.MUT)
 		rl.custom_minimum_size = Vector2(Wd - 32, 0)
 		rl.mouse_filter = Control.MOUSE_FILTER_PASS
 		K.tip(rl, u.tip_for("res:REACH"))
@@ -96,7 +97,7 @@ static func header(holder: Control, s: Dictionary, q, u) -> void:
 	var left: String
 	var right: String = ""
 	if q != null and q.t == "commit":
-		left = K.bb("YOUR TURN", 28, K.YOU_T) + "  click his head, body or legs · the floor to step · yourself to set up"
+		left = K.bb("YOUR TURN", 28, K.YOU_T) + "  " + FX2.turn_hint(q.st, q.pi, OP.plan_options(q.st, q.pi, []).map(func(o): return o.target))   # REVIEWFIX2 4
 		right = "he can answer one of your attacks"
 	elif q != null and (q.t == "read" or q.t == "react"):
 		left = K.bb("HIS TURN", 28, K.HIM_T) + "  you defend · click a ? to Read it · Read + the right answer card = a counter: sure stop, 3 back"

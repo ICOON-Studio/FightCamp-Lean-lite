@@ -10,7 +10,7 @@ Updated 2026-12-06 by claude S294.
 
 **S610 — ?** *(claude)*
 
-S610: KD20 merged (TEST 2.0 = 1.9 + knockdowns worth more: first KD wins 86 -> 93%, 10/10 gates); BANDFIX - his hidden Cage Cut says PUSH not GRAPPLE (his question), re-measured, nothing moved; v0.609.9 published; MMAGEAR1D running (waiting take in the MMA kit); REVIEW609 brief + critic pack on 1.9 / 2.0; Strata installed for him (local AI, Inkling-2-Mini on E:), strata_seat.py; 3 old worktrees retired (E: 18.9 -> 31 GB before the model); MMAGEAR1D merged (waiting men in MMA kit, v0.609.11); REVIEW609 tournament: Fable 6 (played), Dola 8 (stills only), players' beginner numbers; REVIEWFIX2 running; ANSWERROW1 briefed.
+S610: TEST 2.0 (KD20), PUSH tell, Gauntlet intros, waiting men in MMA kit, fatigue meter, banners gone, REVIEWFIX2 (Fable's 10 bugs) - v0.609.14 published; tournament: Fable 6 (played), Dola 8 (stills), beginner numbers from Gemma/Strata; his play-through: referee 5 turns no damage, breath floor + Breathe basic being measured; FEETFIX1, ANSWERROW1, HUDCLEAN1 running; Strata installed.
 
 ## Next
 

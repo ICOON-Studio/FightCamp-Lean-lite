@@ -1,0 +1,107 @@
+{
+ "D1_reach_line": {
+  "seed": 200,
+  "line": "You are at MID. Work from here: Body Jab, Cage Cut. At a price (off range): Hook, Long Jab.",
+  "badge": "STANDING\nmid range\nLONG\nMID\nCLOSE\nYOU REACH: Body Jab, Cage Cut"
+ },
+ "D4_ground_header": {
+  "seed": 200,
+  "header": "YOUR TURN on the ground \u00b7 click his head, body or legs to strike, pass or submit \u00b7 the floor to stand away \u00b7 yourself to set up or breathe\nhe can answer one of your attacks"
+ },
+ "D3_knockout_log": {
+  "seed": 201,
+  "log": [
+   "YOUR TURN",
+   "YOU Recover Breath",
+   "YOU Cross head CRIT 5 his Guard: up (3) his Guard took 1 \u00b7 2 left YOUR COMBO CHAIN: +1 damage",
+   "KNOCKOUT \u00b7 he is out"
+  ]
+ },
+ "D5_add_not_swap": {
+  "clicked": "add:0",
+  "strip": 2,
+  "focus": -1
+ },
+ "D6_rules_in_place": {
+  "pickShown": true,
+  "menuOpen": false,
+  "him": "fighter_bjj_technician",
+  "rules": "v19kd",
+  "url": "?you=boxer&him=wrestler&rules=v19kd"
+ },
+ "D10_bout_number": {
+  "fought": "916308",
+  "shown_after": "673434",
+  "before_rules_click": "916308",
+  "shown_before_fight": "916308"
+ },
+ "D8_gauntlet_pick": {
+  "pick_says": "RULES FOR THIS RUN LIVE 1.9 TEST 2.0 The Gauntlet plays the LIVE rules unless you pick another set here.",
+  "bout_rules": "v19"
+ },
+ "D9_reward_text": {
+  "scene": "reward",
+  "cards": [
+   {
+    "text": "push him on the cage: cage pressure +1 - each point: his punches and kicks are 7% less likely to land",
+    "cut": false,
+    "takeBottom": 886
+   },
+   {
+    "text": "escape to open guard",
+    "cut": false,
+    "takeBottom": 886
+   }
+  ]
+ },
+ "D7_settings_1080": {
+  "rows": [
+   [
+    "Hints",
+    339,
+    509
+   ],
+   [
+    "Rules",
+    509,
+    726
+   ],
+   [
+    "Difficulty",
+    726,
+    943
+   ],
+   [
+    "Intro",
+    339,
+    485
+   ],
+   [
+    "Fight screen layout",
+    485,
+    666
+   ],
+   [
+    "Reset layout",
+    666,
+    824
+   ],
+   [
+    "Motion",
+    824,
+    994
+   ],
+   [
+    "Sound",
+    339,
+    485
+   ],
+   [
+    "Volume",
+    485,
+    581
+   ]
+  ],
+  "below1080": []
+ }
+}

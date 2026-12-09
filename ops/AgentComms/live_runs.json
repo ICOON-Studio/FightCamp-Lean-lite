@@ -60,18 +60,6 @@
    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
    "brief": "ops/research/TASK_DEFENCE7.md"
   },
-  "REVIEWFIX2": {
-   "id": "REVIEWFIX2",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c3 of S610, worktree Lean/.claude/worktrees/judges1-830186)",
-   "worktree": "E:/FightCamp/Lean/.claude/worktrees/judges1-830186",
-   "branch": "reviewfix2",
-   "started": "2026-12-09T18:03",
-   "eta": "2-4 h",
-   "title": "The 10 defects Fable found in play, fixed in page + game (his 'Worker now', Q-S294-450)",
-   "brief": "ops/research/TASK_REVIEWFIX2.md"
-  },
   "FEETFIX1": {
    "id": "FEETFIX1",
    "status": "running",
@@ -95,6 +83,18 @@
    "eta": "3-6 h",
    "title": "Answers row, card trade, basic per position, 2 answers, range odds, quiet-turn breath: measured -> TEST 2.1",
    "brief": "ops/research/TASK_ANSWERROW1.md"
+  },
+  "HUDCLEAN1": {
+   "id": "HUDCLEAN1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c6 of S610, worktree Lean/.claude/worktrees/judges1-830186)",
+   "worktree": "E:/FightCamp/Lean/.claude/worktrees/judges1-830186",
+   "branch": "hudclean1",
+   "started": "2026-12-09T20:14",
+   "eta": "3-5 h",
+   "title": "The fight scene, not the menus: lower ropes, bigger men, panels to tooltips / log window, card hovers, a Guard meter",
+   "brief": "ops/research/TASK_HUDCLEAN1.md"
   }
  },
  "codex_budget": {

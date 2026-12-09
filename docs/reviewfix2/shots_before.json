@@ -1,0 +1,110 @@
+{
+ "D1_reach_line": {
+  "seed": 200,
+  "line": "You are at MID. Your cards reach: Body Jab, Cage Cut, Hook, Long Jab.",
+  "badge": "STANDING\nmid range\nLONG\nMID\nCLOSE\nYOU REACH: Body Jab, Cage Cut, Hook, Long Jab"
+ },
+ "D4_ground_header": {
+  "seed": 200,
+  "header": "YOUR TURN click his head, body or legs \u00b7 the floor to step \u00b7 yourself to set up\nhe can answer one of your attacks"
+ },
+ "D3_knockout_log": {
+  "seed": 201,
+  "log": [
+   "YOUR TURN",
+   "YOU Recover Breath no effect: already fresh",
+   "YOU Cross head CRIT 5 his Guard: up (3) his Guard took 1 \u00b7 2 left YOUR COMBO CHAIN: +1 damage",
+   "KNOCKDOWN \u00b7 he is down"
+  ]
+ },
+ "D5_add_not_swap": {
+  "clicked": "alt:0",
+  "strip": 1,
+  "focus": 0
+ },
+ "D6_rules_in_place": {
+  "pickShown": true,
+  "menuOpen": true,
+  "him": "fighter_chain_wrestler",
+  "rules": "v19kd",
+  "url": "?you=boxer&him=wrestler&rules=v19kd"
+ },
+ "D10_bout_number": {
+  "fought": "211063",
+  "shown_after": "211063",
+  "before_rules_click": "408891",
+  "shown_before_fight": "211063"
+ },
+ "D8_gauntlet_pick": {
+  "pick_says": null,
+  "bout_rules": "v19kd"
+ },
+ "D9_reward_text": {
+  "scene": "reward",
+  "cards": [
+   {
+    "text": "push him on the cage: cage pressure +1 - each point: his punches and kicks are 7% less likely to land",
+    "cut": true,
+    "takeBottom": 868
+   },
+   {
+    "text": "",
+    "cut": false,
+    "takeBottom": 868
+   }
+  ]
+ },
+ "D7_settings_1080": {
+  "rows": [
+   [
+    "Hints",
+    339,
+    509
+   ],
+   [
+    "Rules",
+    509,
+    1059
+   ],
+   [
+    "Difficulty",
+    1059,
+    1276
+   ],
+   [
+    "Intro",
+    1276,
+    1422
+   ],
+   [
+    "Fight screen layout",
+    339,
+    521
+   ],
+   [
+    "Reset layout",
+    521,
+    678
+   ],
+   [
+    "Motion",
+    678,
+    848
+   ],
+   [
+    "Sound",
+    339,
+    485
+   ],
+   [
+    "Volume",
+    485,
+    581
+   ]
+  ],
+  "below1080": [
+   "Difficulty",
+   "Intro"
+  ]
+ }
+}

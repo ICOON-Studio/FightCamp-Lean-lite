@@ -6,13 +6,13 @@
   "id": "S610",
   "owner": "claude",
   "updated": "2026-12-09",
-  "summary": "S610: KD20 merged (TEST 2.0 = 1.9 + knockdowns worth more: first KD wins 86 -> 93%, 10/10 gates); BANDFIX - his hidden Cage Cut says PUSH not GRAPPLE (his question), re-measured, nothing moved; v0.609.9 published; MMAGEAR1D running (waiting take in the MMA kit); REVIEW609 brief + critic pack on 1.9 / 2.0; Strata installed for him (local AI, Inkling-2-Mini on E:), strata_seat.py; 3 old worktrees retired (E: 18.9 -> 31 GB before the model); MMAGEAR1D merged (waiting men in MMA kit, v0.609.11); REVIEW609 tournament: Fable 6 (played), Dola 8 (stills only), players' beginner numbers; REVIEWFIX2 running; ANSWERROW1 briefed.",
-  "last_working_commit": "Lean 7eecc4fa4",
+  "summary": "S610: TEST 2.0 (KD20), PUSH tell, Gauntlet intros, waiting men in MMA kit, fatigue meter, banners gone, REVIEWFIX2 (Fable's 10 bugs) - v0.609.14 published; tournament: Fable 6 (played), Dola 8 (stills), beginner numbers from Gemma/Strata; his play-through: referee 5 turns no damage, breath floor + Breathe basic being measured; FEETFIX1, ANSWERROW1, HUDCLEAN1 running; Strata installed.",
+  "last_working_commit": "Lean 5669fd089",
   "verified_playable": "Builds/FightCamp.exe 6 Dec 05:44 (RESOLVE4B in): fight4_roundcount / verdict_card / resolve / resolve_fit / resolve_why / screen / rules_match / file_limits PASS on main 8cc5456f4. Web fight page v0.602.2.",
   "incomplete_blocked": "Waiting on him: Q-S294-433 (play the MMA Duel page; port it or change the look). Merged S606: MMACORE4, MMAPORT1, MMAPORT2, MMAWEB1.",
-  "next_action": "Collect REVIEWFIX2 (tab c3, branch reviewfix2); then Ziva judges the fixed .exe (REVIEW609); SUMMARY.md; launch ANSWERROW1 after the weekly reset (Thu 16:00); Gemma's last 4 bouts alone.",
+  "next_action": "Collect the measurement (SND 5-turn on 1.9; TEST 2.0 + SND + FLR + BRE; 1.9 + FLR + BRE): what passes -> TEST 2.1 in both homes for his play; FLR + BRE on LIVE only on his yes. Collect FEETFIX1 (c4), ANSWERROW1 (c5), HUDCLEAN1 (c6). Then Ziva judges the fixed .exe; REVIEW609 SUMMARY.md.",
   "next_acceptance": "An .exe with the fight on the new HUD that he plays; the GDScript rules match the JS on seeded bouts. PLANWATCH3: premium 20+ at skill 0.5 and under 10 at 0.9, no plan over 60, moments 2-4, a call rule a player can follow at +3; then two fresh critics at 8 / 8. Kicks: the revised rules at 8 / 8 from two fresh critics, then a kicks page.",
-  "awaiting_operator": "Optional: play TEST 2.0 and the new Gauntlet intros; reshoot the filming clip (side-on, fitted clothes).",
+  "awaiting_operator": "Q-451 (Pull Guard: ATTACK or MOVE), Q-452 (menu background footage source).",
   "what": "EARLIER: S594 (2 Dec): his 'Yes, build it' -> CARDHUD1: the fight screen as mock-up v3 (picture cards, HUD, beat box, ringside). Fight v0.594.1-.6: Feint + survival clinch ON (FEINT2 part: a blocked feint can be countered, refund, 60% hold after a warning), speed dots, trade beats, unthrown punches, FX moments on the ring, FEINT READY / HOLDS tags, the pack's answers at Close (ANIMOCLOSE1, the Philly lean out), the corner's body pick brings breath back (Iron's first lever). Found: the bots' look-ahead counted its own feints (fixed); Silk speed 8 -> 7. Balance with all ON: 50/48/52, pairs 48-53 (s32). Critics: feint 6/5-7, clinch 4-5 (round 3 after the plan work). His idea (plan per range, watch, corner calls, coach cards; Q-366 'Probe it first') probed: plan worth 30 pts, skill 50 -> 80%; METHOD: a fixed defence per range is solvable -> PLANWATCH2. RUNDESIGN2 landed (critics held). Arena on FIGHT4MMA1.",
   "method_hudfx": "S596: HUD + effects scope (HUDFX_SCOPE_S596.md) - no new visual layer in fight4 until HUDFX1 mock-ups are picked",
   "method": "WALKING (S599): the take is the fix, and it is working - WALK3 passes every ruler bar; what is left is in the guard pose (rear knee), the weight shift and the pivots (WALK4). No layer in scripts/fight3d or scripts/freeplay. WALKING (S598): the take is the fix - no step take passes; re-author in Cascadeur, measured by tools/walk_ruler.gd and filmed on a fixed side camera; no layer in scripts/fight3d or scripts/freeplay; the practice room waits for a walk he accepts. ['S596 MMACRIT4: a ground answer must be a way on the map (counter-ways first), no map number tuning before them', \"S596 TURNAP1: his turn rule is exact - a turn never holds more than 2 turns' AP (bank cap 5); a trade on his turn costs the AP he kept\"]",
@@ -5672,7 +5672,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-09 18:11 board_sync",
+  "updated": "2026-12-09 19:12 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5958,19 +5958,30 @@
     "who": "Opus 5.5 console worker (PC, tab c3 of S610, worktree Lean/.claude/worktrees/judges1-830186)",
     "started": "2026-12-09T18:03",
     "run": "REVIEWFIX2"
+   },
+   {
+    "title": "The waiting fighters' bare feet point down like a dancer's: fix the take, re-render",
+    "who": "Opus 5.5 console worker (PC, tab c4 of S610, wt/kd20)",
+    "started": "2026-12-09T19:10",
+    "run": "FEETFIX1"
+   },
+   {
+    "title": "Answers row, card trade, basic per position, 2 answers, range odds, quiet-turn breath: measured -> TEST 2.1",
+    "who": "Opus 5.5 console worker (PC, tab c5 of S610, wt/answerrow1 sparse: no assets)",
+    "started": "2026-12-09T19:10",
+    "run": "ANSWERROW1"
    }
   ],
   "next": [
    {
+    "id": "TEST21",
+    "who": "Claude",
+    "title": "TEST 2.1: your referee rule (5 turns no damage) + breath floor + Breathe move - if the numbers pass"
+   },
+   {
     "id": "REVIEW609",
     "who": "Ziva (the fixed .exe)",
     "title": "Last judge of the tournament: Ziva plays the .exe after REVIEWFIX2; then the summary (Fable 6, Dola 8)",
-    "after": "REVIEWFIX2"
-   },
-   {
-    "id": "ANSWERROW1",
-    "who": "console worker",
-    "title": "Fable's top fixes measured: answers in their own row, a paid card swap, a basic move per position -> TEST 2.1",
     "after": "REVIEWFIX2"
    },
    {
@@ -6856,6 +6867,18 @@
    }
   },
   "done_recently": [
+   {
+    "id": "REVIEWFIX2",
+    "who": "Opus 5.5 console",
+    "title": "Fable's 10 bugs fixed (v0.609.14)",
+    "when": "2026-12-09"
+   },
+   {
+    "id": "FATMETER",
+    "who": "Claude",
+    "title": "Fatigue meter says what it costs (v0.609.12)",
+    "when": "2026-12-09"
+   },
    {
     "id": "MMAGEAR1D",
     "who": "Opus 5.5 console",

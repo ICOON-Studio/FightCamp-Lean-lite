@@ -1,6 +1,7 @@
 // MMAWEB1 page controller: the pick screen, one bout on duel.mjs, the events played out one by one with their effects,
 // then the question the engine asks (commit -> read -> react -> discard, the engine's own order, for MMAPORT3 to copy).
-import { loadBrowser, currentRules, RULESETS, rulesTag } from './loader.mjs';
+import { loadBrowser, currentRules, RULESETS, rulesTag, RULES_DEFAULT } from './loader.mjs';
+import { kdWords, turnHint, boutNumber, pickNumber } from './reviewfix2.mjs';   // REVIEWFIX2: the REVIEW609 defects
 import { Duel, FIGHTERS, snap } from './duel.mjs';
 import { Stage } from './stage.mjs';
 import { sceneFor } from './stage_art.mjs';   // MMAART1: the log -> the rendered clip
@@ -31,7 +32,7 @@ import { initHitFx, impact, knockdownMoment, slotHit, push, release } from './hi
 import { initShow, opening, roundSlam, roundCard, finish } from './show.mjs';   // MMAART2: tale of the tape, round cards, finishes
 import { boardFx, resetBoardFx } from './cardfx.mjs';   // MMAART2: cards that move
 import { initGauntlet, gauntletOpen, gauntletOver, gauntletTip, startRun } from './gauntlet.mjs';   // DECKPICK1: the gauntlet mode
-import { difficulty, learnerBot, noteBout, coachOn, coachDone, coachAgain, coachHTML, savedSpeed, saveSpeed } from './fivefix.mjs';   // FIVEFIX1
+import { difficulty, learnerBot, noteBout, coachOn, coachDone, coachAgain, coachHTML, savedSpeed, saveSpeed, rangeFacts } from './fivefix.mjs';   // FIVEFIX1
 
 const $ = (s) => document.querySelector(s);
 const QS = new URLSearchParams(location.search);
@@ -59,13 +60,13 @@ async function boot() {
   if (C.rules.sigStyle || C.rules.guardPool) $('#frame').classList.add('v15');   // V15MIX1: the meter / Guard row under each panel
   stage = new Stage($('#stage'), (t) => onTarget(t));
   initArena($('#frame'), { freeze: U.freeze }); initHitFx($('#frame'), stage, U, { freeze: U.freeze }); initShow($('#frame'), stage);
-  await initGauntlet({ U, start, showPick });
+  await initGauntlet({ U, start, showPick, setRules });
   initTips($('#frame'), (k) => (k.startsWith('g') ? gauntletTip(k) : k === 'res:CHANGES' ? { title: 'WHAT CHANGED', rows: CHANGES.map((c) => ['v' + c[0], '']), foot: CHANGES[0][1] } : k === 'res:RULESET' ? { title: 'RULES', rows: [], foot: 'Which rules the fight uses. LIVE is the game as it plays now; TEST is the next rules being tried. Your pick stays in the address, so a link plays the same rules.' } : k.startsWith('rv:') ? { title: 'RULES ' + rulesTag(RULESETS.find((r) => r.v === k.slice(3)) || { v: k.slice(3) }), rows: [], foot: (RULESETS.find((r) => r.v === k.slice(3)) || {}).line || '' } : k === 'res:SEED' ? { title: 'BOUT No.', rows: [], foot: 'The number deals the cards and the computer\'s dice. The same number and the same choices play the same bout.' } : tipFor(U, k)));
   initFx($('#frame'), { freeze: U.freeze });
   initHudEdit($('#frame'));
   initHelp($('#frame'));   // S607: HOW TO PLAY
   $('#frame').addEventListener('coach-again', () => { coachAgain(); U.coach = 0; if (U.q) rerender(); });   // FIVEFIX1
-  initMenu($('#frame'), { U, showPick, start, gauntletOpen, rerender: () => U.q && rerender() });   // S607: the front end
+  initMenu($('#frame'), { U, showPick, start, gauntletOpen, setRules, rerender: () => U.q && rerender() });   // S607: the front end
   initSound($('#frame'));
   $('#frame').addEventListener('click', onClick);
   addEventListener('keydown', onKey);
@@ -79,12 +80,24 @@ async function boot() {
   if (QS.get('go') === '1' || QS.has('auto')) start(U.pick.you, U.pick.him, U.pick.seed); else showPick();
 }
 function warmArt(you, him) { warmSounds(); return stage.art.ready.then(() => stage.art.warmBout([...(U.C.decks[you] || []), ...U.C.basics], [...(U.C.decks[him] || []), ...U.C.basics])); }   // MMAART1: the frames a bout needs
-function showPick() { warmArt(U.pick.you, U.pick.him); $('#end').classList.add('hidden'); $('#pick').classList.remove('hidden'); $('#pick').innerHTML = pickHTML(U.C, U.pick); }
+// REVIEWFIX2 6 (REVIEW609: a rules click on the pick screen reloaded the page to the title): the rules switch in place - the
+// content is loaded again, the address keeps the set (url), the pick screen and both picks stay.
+export async function setRules(v, url = true) {
+  if (!RULESETS.some((r) => r.v === v) || (U.C && v === U.C.rulesKey)) return U.C;
+  const { C, version } = await loadBrowser('../engine/', v);
+  C.rulesVersion = version; C.rulesKey = v; U.C = C;
+  $('#frame').classList.toggle('v15', !!(C.rules.sigStyle || C.rules.guardPool));
+  if (url) { const p = new URLSearchParams(location.search); if (v === RULES_DEFAULT) p.delete('rules'); else p.set('rules', v); p.delete('go'); history.replaceState(null, '', '?' + p.toString()); }
+  return C;
+}
+const newNo = () => String(Math.floor(Math.random() * 900000) + 100000);
+const keepNo = () => { const i = $('#seedIn'), t = i ? i.value.trim() : ''; if (t && t !== U.pick.seed) { U.pick.seed = t; U.pick.typed = true; } };   // a typed number survives a click on a fighter or the rules
+function showPick() { if (!U.pick.typed) U.pick.seed = pickNumber(U.pick.seed, U.fought, newNo); warmArt(U.pick.you, U.pick.him); $('#end').classList.add('hidden'); $('#pick').classList.remove('hidden'); $('#pick').innerHTML = pickHTML(U.C, U.pick); }
 function showEnd() { if (!U.counted && !U.auto) { U.counted = true; noteBout(); coachDone(); } if (U.gauntlet) return gauntletOver(U.duel.st); $('#end').classList.remove('hidden'); $('#end').innerHTML = endHTML(U, U.duel.st); }
 
 // opts (DECKPICK1, the gauntlet): { duel, names, gauntlet } - a prepared Duel (run deck, his boosters) and the names shown
-export async function start(you, him, seed, opts = {}) {
-  U.seed = String(seed); U.ids = [you, him]; U.names = opts.names || [U.C.fighters[you].name, U.C.fighters[him].name];
+export async function start(you, him, seed, opts = {}) {   // REVIEWFIX2 10: U.fought - the pick screen never offers this number again by itself
+  U.seed = String(seed); U.ids = [you, him]; U.fought = U.seed; if (U.pick) U.pick.typed = false; U.names = opts.names || [U.C.fighters[you].name, U.C.fighters[him].name];
   U.gauntlet = opts.gauntlet || null;
   U.bio = opts.bio || null;   // S610: a Gauntlet opponent's nickname / country / ring intro (the tale of the tape)
   // FIVEFIX1 item 3: the very first bout (and DIFFICULTY Learner) is against the one-step bot (GREEDY); Fighter = LOOKAHEAD
@@ -93,7 +106,7 @@ export async function start(you, him, seed, opts = {}) {
   U.coach = !U.gauntlet && !QS.has('auto') && (QS.has('coach') || (!QS.has('fast') && coachOn())) ? 0 : -1; U.drops = []; U.lastT = null; U.counted = false;
   U.ghost = makeLookahead(hashSeed(seedNum(seed), 'a'));
   U.auto = QS.has('auto') ? U.ghost : null;
-  if (!U.gauntlet) history.replaceState(null, '', '?you=' + shortOf(you) + '&him=' + shortOf(him) + '&seed=' + encodeURIComponent(seed) + '&go=1' + (QS.has('auto') ? '&auto=1' : '') + (U.freeze ? '&freeze=1' : '') + (QS.get('rules') ? '&rules=' + encodeURIComponent(QS.get('rules')) : ''));
+  if (!U.gauntlet) history.replaceState(null, '', '?you=' + shortOf(you) + '&him=' + shortOf(him) + '&seed=' + encodeURIComponent(seed) + '&go=1' + (QS.has('auto') ? '&auto=1' : '') + (U.freeze ? '&freeze=1' : '') + (U.C.rulesKey && U.C.rulesKey !== RULES_DEFAULT ? '&rules=' + encodeURIComponent(U.C.rulesKey) : ''));   // REVIEWFIX2 6: the rules shown, not the address it opened with
   U.shown = 0; U.decor = fresh(); U.draft = []; U.focus = -1; U.pending = null; U.refAns = null; U.notes = []; U.msg = null; U.handOpen = false;
   $('#pick').classList.add('hidden'); $('#end').classList.add('hidden'); clearRibbons();
   U.bell = true; U.opening = true; resetBoardFx(); warmArt(you, him);
@@ -174,7 +187,7 @@ function finishSlot(s) {
   if (!P || D.curK < 0 || !P.cards[D.curK]) return;
   const x = P.cards[D.curK];
   if (D.stamps[x.start]) return;
-  const c = U.C.cards[x.id], f = s.f[P.pi], none = emptyWhy(c, D.before && D.before.f[P.pi], f);   // RULEFIX1 F
+  const c = U.C.cards[x.id], f = s.f[P.pi], none = emptyWhy(c, D.before && D.before.f[P.pi], f, U.R);   // RULEFIX1 F (REVIEWFIX2 2: by the rule)
   if (none) { D.stamps[x.start] = { txt: none.toUpperCase(), cls: 'miss' }; return; }
   const t = c.kind === 'MOVE' ? (c.effect_id ? 'OFF THE CAGE' : s.clinch ? 'CLINCH' : 'RANGE ' + s.range)
     : c.kind === 'RECOVERY' ? '+' + (c.amount || 0) + ' BREATH' : c.kind === 'FEINT' ? 'NOT BITTEN · NEXT +1' : c.kind === 'DISENGAGE' ? 'STOOD UP'
@@ -257,7 +270,7 @@ function apply(ev, s, quiet) {
     case 'CLINCH_BREAK': D.stamps[D.cur] = { txt: 'BROKE FREE', cls: 'ctl' }; break;
     case 'PIVOT_OUT': D.stamps[D.cur] = { txt: 'OFF THE CAGE', cls: 'ctl' }; break;
     case 'RIDE_ADVANCE': if (!quiet) ribbon('RODE TO ' + (POS[ev.pos] || ev.pos).toUpperCase(), 'slam', ev.p === H ? 0 : 1); break;
-    case 'KNOCKDOWN': if (!quiet && !D.kdFx) { knockdownMoment(null); flashCrowd(10, 900); } D.kdFx = false; if (!quiet) { sfx('fall', 0.9); sfx('oooh', 0.7); } if (!quiet) ribbon('KNOCKDOWN', 'drop', ev.p === H ? 0 : 1, ev.p === H ? 'he is down' : 'you are down', 1800); break;
+    case 'KNOCKDOWN': if (!quiet && !D.kdFx) { knockdownMoment(null); flashCrowd(10, 900); } D.kdFx = false; if (!quiet) { sfx('fall', 0.9); sfx('oooh', 0.7); } if (!quiet) { const k = kdWords(U.duel.log, U.duel.log.indexOf(ev), H); ribbon(k.title, 'drop', ev.p === H ? 0 : 1, k.sub, 1800); } break;   // REVIEWFIX2 3
     case 'KD_COST': if (!quiet) { const k = kdCostLine(ev, H); ribbon(k.title, 'drop', ev.p === H ? 1 : 0, k.line, 2600); } break;   // COMEBACK2: what the knockdown cost
     case 'REF_STANDUP': if (!quiet) ribbon('STAND THEM UP', 'bell', -1, 'the referee: no progress on top', 1500); break;
     case 'LIMPING': if (!quiet) ribbon(ev.p === H ? 'YOU ARE LIMPING' : 'HE IS LIMPING', 'flat', ev.p === H ? 1 : 0, 'steps back cost more', 1200); break;
@@ -275,7 +288,7 @@ function labels(s, q) {
   return ['<b>HIM</b>' + tok(1 - H) + '<span data-tip="res:READ">' + f[1 - H].reads + ' READ</span>', '<b>YOU</b>' + tok(H) + '<span data-tip="res:READ">' + f[H].reads + ' READ</span>'];
 }
 function header(s, q) {
-  if (q && q.t === 'commit') return '<span class="you">YOUR TURN</span> click his head, body or legs · the floor to step · yourself to set up<span class="r">he can answer one of your attacks</span>';
+  if (q && q.t === 'commit') return '<span class="you">YOUR TURN</span> ' + turnHint(q.st, q.pi, planOptions(q.st, q.pi, []).map((o) => o.target)) + '<span class="r">he can answer one of your attacks</span>';   // REVIEWFIX2 4
   if (q && (q.t === 'read' || q.t === 'react')) return '<span class="him">HIS TURN</span> you defend · click a ? to Read it · Read + the right answer card = a counter: sure stop, 3 back<span class="r">' + (U.R.answersPerTurn > 1 ? 'one answer · a Read earns a second' : 'one answer covers his whole turn') + '</span>';
   if (q && q.t === 'discard') return '<span class="you">END OF YOUR TURN</span> too many cards in your hand';
   if (s.over) return '<span>THE FIGHT IS OVER</span>';
@@ -283,14 +296,15 @@ function header(s, q) {
 }
 function badge(s, q) {
   const H = U.human, R = U.R;
-  let pos = s.kd ? 'KNOCKDOWN' : s.ground ? POS[s.ground.pos].toUpperCase() : s.clinch ? 'CLINCH' : 'STANDING';
-  let sub = s.kd ? (s.kd.down === H ? 'you are down' : 'he is down') : s.ground ? (s.ground.top === H ? 'you on top' : 'he is on top') + (/GUARD$/.test(s.ground.pos) ? (s.ground.top === H ? ', in his guard' : ', in your guard') : '') : s.clinch ? 'close: knees, throws, the cage' : s.range.toLowerCase() + ' range';
+  const ko = s.kd && s.over && /^(KO|TKO)/.test(s.over.method || '');   // REVIEWFIX2 3: the bout ended on it
+  let pos = s.kd ? (ko ? 'KNOCKOUT' : 'KNOCKDOWN') : s.ground ? POS[s.ground.pos].toUpperCase() : s.clinch ? 'CLINCH' : 'STANDING';
+  let sub = s.kd ? (s.kd.down === H ? (ko ? 'you are out' : 'you are down') : (ko ? 'he is out' : 'he is down')) : s.ground ? (s.ground.top === H ? 'you on top' : 'he is on top') + (/GUARD$/.test(s.ground.pos) ? (s.ground.top === H ? ', in his guard' : ', in your guard') : '') : s.clinch ? 'close: knees, throws, the cage' : s.range.toLowerCase() + ' range';
   let extra = '';
   if (s.sub) extra += '<div data-tip="res:SUB" class="bsub ' + (s.sub.att === H ? 'you' : 'him') + '">' + (s.sub.att === H ? 'YOUR ' : 'HIS ') + (s.sub.type === 'ARM' ? 'ARM LOCK' : 'CHOKE') + ' <b>' + s.sub.progress + '/' + R.subMax + '</b></div>';
   if (s.cage.on >= 0 && s.cage.n > 0) extra += '<div class="bsub" data-tip="res:CAGE">' + (s.cage.on === H ? 'YOU ARE' : 'HE IS') + ' ON THE CAGE <b>' + s.cage.n + '/3</b></div>';
   if (q && q.t === 'commit') {
-    const reach = [...new Set(planOptions(q.st, q.pi, []).filter((o) => o.card.tell === 'ATTACK' && o.card.kind !== 'FEINT').map((o) => o.card.name))];
-    extra += '<div class="breach" data-tip="res:REACH">' + (reach.length ? 'YOU REACH: ' + reach.slice(0, 5).join(', ') : 'NO ATTACK REACHES FROM HERE') + '</div>';
+    const F = rangeFacts(q.st, q.pi);   // REVIEWFIX2 1: an OFF RANGE strike is not "in reach"
+    extra += '<div class="breach" data-tip="res:REACH">' + (F.reach.length ? 'YOU REACH: ' + F.reach.slice(0, 5).join(', ') : F.price.length ? 'ONLY OFF RANGE: ' + F.price.slice(0, 4).join(', ') : 'NO ATTACK REACHES FROM HERE') + '</div>';
   }
   const rng = s.ground || s.kd ? '' : '<div class="brange" data-tip="res:RANGE">' + (s.clinch ? ['CLINCH'] : ['LONG', 'MID', 'CLOSE']).map((r) => '<span class="' + (s.clinch || r === s.range ? 'on' : '') + '">' + r + '</span>').join('') + '</div>';
   $('#badge').innerHTML = '<div class="bpos" data-tip="pos:' + (s.kd ? 'KNOCKDOWN' : s.ground ? s.ground.pos : s.clinch ? 'CLINCH' : 'STANDING') + '">' + pos + '</div><div class="bwho">' + sub + '</div>' + rng + extra;
@@ -329,7 +343,7 @@ function onTarget(t) {
   if (!opts.length) { U.msg = { target: t, text: noneWhy(st, pi, t) }; U.focus = -1; return rerender(); }
   if (!U.hints) { U.pickT = t; U.focus = -1; return rerender(); }   // S607: no hint - you pick the card yourself
   U.pickT = null;
-  U.draft.push({ iid: opts[0].iid, zone: opts[0].zone, target: t }); U.focus = U.draft.length - 1;
+  U.draft.push({ iid: opts[0].iid, zone: opts[0].zone, target: t }); U.focus = -1;   // REVIEWFIX2 5: the next click adds; a click on the strip card swaps
   rerender();
 }
 function noneWhy(st, pi, t) {
@@ -350,15 +364,15 @@ function onClick(e) {
   const a = e.target.closest('[data-act]');
   if (!a) return;
   const [k, v, w] = a.dataset.act.split(':'), q = U.q;
-  if (k === 'rules') { if (v !== U.C.rulesKey) { const p = new URLSearchParams(location.search); p.set('rules', v); p.delete('go'); location.search = p.toString(); } return; }   // S607: the pick screen's rule sets
-  if (k === 'pick') { U.pick[v] = w; return showPick(); }
+  if (k === 'rules') { keepNo(); if (v !== U.C.rulesKey) setRules(v).then(() => showPick()); return; }   // S607: the pick screen's rule sets (REVIEWFIX2 6: in place)
+  if (k === 'pick') { keepNo(); U.pick[v] = w; return showPick(); }
   if (k === 'gauntlet') return gauntletOpen(U.pick.you);
-  if (k === 'reseed') { U.pick.seed = String(Math.floor(Math.random() * 900000) + 100000); return showPick(); }
-  if (k === 'fight') { U.pick.seed = ($('#seedIn').value || '').trim() || U.pick.seed; return start(U.pick.you, U.pick.him, U.pick.seed); }
+  if (k === 'reseed') { U.pick.seed = newNo(); return showPick(); }
+  if (k === 'fight') { U.pick.seed = boutNumber(U.pick.seed, ($('#seedIn') || {}).value, U.fought, newNo); return start(U.pick.you, U.pick.him, U.pick.seed); }   // REVIEWFIX2 10
   if (k === 'endlog') { const b = $('#elog'); if (b) { b.classList.toggle('hidden'); b.closest('.ebox').classList.toggle('logon', !b.classList.contains('hidden')); b.innerHTML = logHTML(U.duel.log, U.duel.log.length, U, 400); const l = b.querySelector('.flines'); if (l) l.scrollTop = l.scrollHeight; } return; }   // FIVEFIX1: the log one click away
   if (k === 'rematch') return start(U.ids[0], U.ids[1], U.seed);
   if (k === 'again') return start(U.ids[0], U.ids[1], String(Math.floor(Math.random() * 900000) + 100000));
-  if (k === 'picker') { U.pick = { you: U.ids[0], him: U.ids[1], seed: U.seed }; return showPick(); }
+  if (k === 'picker') { U.pick = { you: U.ids[0], him: U.ids[1], seed: newNo() }; return showPick(); }   // REVIEWFIX2 10: a new number
   if (k === 'hint') { U.hints = !U.hints; try { localStorage.setItem('pc_hints', U.hints ? '1' : '0'); } catch (err) { /* private mode */ } if (q) rerender(); return; }
   if (k === 'sound') { setSound(!soundOn()); if (soundOn()) sfx('block', 0.5); if (q) rerender(); return; }   // MMAART1
   if (k === 'coachoff') { U.coach = -2; coachDone(); return rerender(); }
@@ -383,7 +397,7 @@ function onClick(e) {
   if (k === 'tgt') return onTarget(v);
   if (k === 'pickadd' && U.pickT) {
     const t = U.pickT, o = targetOpts(planOptions(st, pi, U.draft), t, U.hints)[+v];
-    if (o) { U.draft.push({ iid: o.iid, zone: o.zone, target: t }); U.focus = U.draft.length - 1; if (U.coach >= 0) U.coach = 2; }
+    if (o) { U.draft.push({ iid: o.iid, zone: o.zone, target: t }); U.focus = -1; if (U.coach >= 0) U.coach = 2; }   // REVIEWFIX2 5: ADD, not swap
     U.pickT = null; return rerender();
   }
   if (k === 'cancelpick') { U.pickT = null; return rerender(); }

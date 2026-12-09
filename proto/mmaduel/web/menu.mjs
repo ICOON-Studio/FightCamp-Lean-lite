@@ -11,7 +11,8 @@ import { RULESETS, currentRules, rulesName, rulesTag } from './loader.mjs';
 import { showHelp } from './help.mjs';
 import { setHudEdit, resetHudLayout, hudEditOn } from './hudedit.mjs';
 
-import { difficulty, DIFF } from './fivefix.mjs';   // FIVEFIX1 item 3: DIFFICULTY
+import { difficulty, DIFF } from './fivefix.mjs';
+import { RULES_ROW } from './reviewfix2.mjs';   // REVIEWFIX2 7: the Rules row in a few words, each set's line on its hover   // FIVEFIX1 item 3: DIFFICULTY
 const ls = { get: (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : v; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private */ } } };
 let F = null, A = null, root = null, screen = '', back = 'main', focus = 0, fromPause = false;
 const QS = new URLSearchParams(location.search);
@@ -99,17 +100,17 @@ function mainHTML() {
     + '<div class="frules">' + (rules.name || '') + ' rules ' + (rules.v ? rulesTag(rules) : '') + '</div></div>'
     + '<div class="mfoot">v' + VERSION + '<span>Hover anything in a fight to see what it does.</span></div></div>';
 }
-function seg(key, opts, cur) { return '<div class="seg">' + opts.map(([v, l]) => '<span class="sg' + (v === cur ? ' on' : '') + '" data-set="' + key + ':' + v + '">' + l + '</span>').join('') + '</div>'; }
+function seg(key, opts, cur, tip = null) { return '<div class="seg">' + opts.map(([v, l]) => '<span class="sg' + (v === cur ? ' on' : '') + '" data-set="' + key + ':' + v + '"' + (tip ? ' data-tip="' + tip(v) + '"' : '') + '>' + l + '</span>').join('') + '</div>'; }
 function row(name, line, ctl) { return '<div class="srow"><div class="sl"><b>' + name + '</b><small>' + line + '</small></div><div class="sc">' + ctl + '</div></div>'; }
 function settingsHTML() {
   const hints = ls.get('pc_hints', '0') === '1' ? '1' : '0';
   return '<div class="mset"><div class="mhead"><span class="mbtn ghost back" data-go="back">BACK</span><h2>SETTINGS</h2></div><div class="scols">'
     + '<section><h3>Gameplay</h3>'
     + row('Hints', 'On: the computer’s pick goes in when you click him, and the best card and answer are marked.', seg('pc_hints', [['0', 'OFF'], ['1', 'ON']], hints))
-    + row('Rules', RULESETS.map((r) => rulesName(r) + ': ' + r.line).join(' '), seg('pc_rules', RULESETS.map((r) => [r.v, rulesName(r)]), currentRules()))
+    + row('Rules', RULES_ROW, seg('pc_rules', RULESETS.map((r) => [r.v, rulesName(r)]), currentRules(), (v) => 'rv:' + v))   // REVIEWFIX2 7: was 150 words, DIFFICULTY and INTRO sat below 1080
     + row('Difficulty', 'Learner: ' + DIFF.learner.line + '. Fighter: ' + DIFF.fighter.line + '. Your first bout is against the Learner.', seg('pc_diff', [['learner', 'LEARNER'], ['fighter', 'FIGHTER']], difficulty()))   // FIVEFIX1
-    + row('Intro', 'The title sequence when the game opens.', seg('pc_intro', [['on', 'PLAY'], ['off', 'SKIP']], ls.get('pc_intro', 'on')))
     + '</section><section><h3>Screen</h3>'
+    + row('Intro', 'The title sequence when the game opens.', seg('pc_intro', [['on', 'PLAY'], ['off', 'SKIP']], ls.get('pc_intro', 'on')))   // REVIEWFIX2 7: in the Screen column, inside 1080
     + row('Fight screen layout', 'Move, resize, scale or hide any part of the fight screen. Opens a practice bout to edit on. Shortcut in a fight: E.', '<span class="mbtn" data-go="edithud">EDIT LAYOUT</span>')
     + row('Reset layout', 'Put every part of the fight screen back where it started.', '<span class="mbtn ghost" data-go="resethud">RESET</span>')
     + row('Motion', 'Reduced keeps the menus still: no drifting background, no intro moves.', seg('pc_motion', [['full', 'FULL'], ['reduced', 'REDUCED']], ls.get('pc_motion', 'full')))
@@ -158,7 +159,7 @@ function set(key, v) {
   ls.set(key, v); sfx('ui_click_2', 0.5);
   if (key === 'pc_hints') { A.U.hints = v === '1'; A.rerender(); }
   if (key === 'pc_motion') setReduced(reducedMotion());
-  if (key === 'pc_rules' && v !== currentRules()) { const q = new URLSearchParams(location.search); q.set('rules', v); q.delete('go'); location.search = q.toString(); return; }
+  if (key === 'pc_rules') { A.setRules(v).then(() => { if (screen === 'settings') root.querySelector('#mbody').innerHTML = settingsHTML(); }); return; }   // REVIEWFIX2 6: in place, no reload
   root.querySelector('#mbody').innerHTML = settingsHTML();
 }
 function onClick(e) {

@@ -118,10 +118,12 @@ static func refused_why(st: Dictionary, d: int, k: int, iid: int) -> String:
 
 
 ## F: what a card that came up changed (b / a = snapshots of its man before / after): "" = it did something
-static func empty_why(c, b, a) -> String:
+## REVIEWFIX2 2: Recover Breath logs no event, so the "after" snapshot was the one before it (the card had worked). It did
+## nothing only when it could do nothing: breath full, no fatigue (MDResolve: sta = min(maxSta, sta + amount), fat - 1). R = rules.
+static func empty_why(c, b, a, R = null) -> String:
 	if c == null or b == null or a == null:
 		return ""
-	if c.kind == "RECOVERY" and int(a.sta) == int(b.sta) and int(a.fat) == int(b.fat):
+	if c.kind == "RECOVERY" and int(b.sta) >= (int(R.maxSta) if R != null and R.has("maxSta") else 1 << 30) and int(b.fat) <= 0:
 		return "no effect: already fresh"
 	if c.get("effect_id") == "STUDY" and int(a.reads) == int(b.reads):
 		return "no effect: Reads already full"

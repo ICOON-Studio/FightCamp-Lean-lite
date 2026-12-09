@@ -183,7 +183,7 @@ static func left(holder: Control, u, s: Dictionary, q) -> void:
 		if not alts.is_empty() and alts[0].ifWorks != null:
 			var iw: Dictionary = alts[0].ifWorks
 			note = K.cl("Only if " + str(iw.name) + " works" + (" (" + W.pct(iw.chance) + ")" if iw.chance != null else "") + " - if it fails, this card fizzles: no breath spent, the card is lost. ", K.GOLD)
-		_line(v, note + "Click another card to swap it.")
+		_line(v, note + preload("res://scripts/ui/mmaduel/PCFix2.gd").SWAP_LINE)   # REVIEWFIX2 5
 		var cur_id: String = O.card_of(st, d.iid).id
 		var rows3: Array = []
 		for i in alts.size():

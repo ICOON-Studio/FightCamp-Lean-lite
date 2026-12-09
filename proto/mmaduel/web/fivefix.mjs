@@ -7,6 +7,7 @@ import { PROFILES } from '../engine/v11/judges.mjs';
 import { makeGreedy } from '../engine/v12/bots.mjs';
 import { planOptions } from './options.mjs';
 import { POS, FAM } from './words.mjs';
+import { stretched } from '../engine/deadturn2/rc.mjs';   // REVIEWFIX2 1: a strike one range out works only at a price
 
 const ATK = (c) => c.tell === 'ATTACK' && c.kind !== 'FEINT' && c.kind !== 'REACTION';
 const plural = (w) => (/(ch|sh|s)$/.test(w) ? w + 'es' : w + 's');
@@ -14,8 +15,12 @@ const uniq = (a) => [...new Set(a)];
 const join = (a) => (a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
 
 // ---- 5. THE RANGE SENTENCE: where you are, which of your cards reach him now, and which ranges none of them reaches
+// REVIEWFIX2 1 (REVIEW609: "Your cards reach: ... Hook, Long Jab" while both were tagged OFF RANGE): reach = the attacks that work
+// from here, price = the ones that are legal only one range out (OFF RANGE: more breath, less to hit).
 export function rangeFacts(st, pi) {
-  const f = st.f[pi], reach = uniq(planOptions(st, pi, []).filter((o) => ATK(o.card)).map((o) => o.card.name));
+  const f = st.f[pi], atk = planOptions(st, pi, []).filter((o) => ATK(o.card));
+  const reach = uniq(atk.filter((o) => !stretched(st, pi, o.card)).map((o) => o.card.name));
+  const price = uniq(atk.filter((o) => stretched(st, pi, o.card)).map((o) => o.card.name)).filter((n) => !reach.includes(n));
   let where;
   if (st.kd) where = st.kd.down === pi ? 'You are DOWN' : 'He is DOWN';
   else if (st.ground) where = 'You are ' + (st.ground.top === pi ? 'on top' : 'underneath') + ' in ' + (POS[st.ground.pos] || st.ground.pos).toUpperCase();
@@ -27,11 +32,12 @@ export function rangeFacts(st, pi) {
     const own = uniq(f.hand.concat(f.basics)).map((i) => cardOf(st, i)).filter((c) => ATK(c) && (c.source_positions || []).includes('STANDING'));
     for (const r of ['LONG', 'MID', 'CLOSE']) if (r !== st.range || st.clinch) { if (!own.some((c) => (c.legal_ranges || c.ranges || []).includes(r))) none.push(r); }
   }
-  return { where, reach, none };
+  return { where, reach, price, none };
 }
 export function rangeSentence(st, pi) {
   const F = rangeFacts(st, pi);
-  return F.where + '. ' + (F.reach.length ? 'Your cards reach: ' + F.reach.slice(0, 5).join(', ') + '.' : 'Nothing of yours reaches him from here.')
+  return F.where + '. ' + (F.reach.length ? 'Work from here: ' + F.reach.slice(0, 5).join(', ') + '.' : !F.price.length ? 'Nothing of yours reaches him from here.' : 'Nothing works clean from here.')
+    + (F.price.length ? ' At a price (off range): ' + F.price.slice(0, 4).join(', ') + '.' : '')
     + (F.none.length ? ' Nothing of yours reaches ' + join(F.none) + '.' : '');
 }
 

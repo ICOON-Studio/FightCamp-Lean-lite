@@ -39,7 +39,7 @@ static func on_target(u, t: String) -> void:
 		return
 	u.pick_t = ""
 	u.draft.append({"iid": opts[0].iid, "zone": opts[0].zone, "target": t})
-	u.focus = u.draft.size() - 1
+	u.focus = -1   # REVIEWFIX2 5: the next click adds; a click on the strip card swaps
 	u.rerender()
 
 
@@ -95,8 +95,8 @@ static func on_act(u, a: String) -> void:
 			u.show_pick()
 			return
 		"fight":
-			if u.pick_sel.seed == "":
-				u.pick_sel.seed = str(randi_range(100000, 999999))
+			var le = u.pick_ov.find_child("SeedIn", true, false) if u.pick_ov != null else null   # REVIEWFIX2 10: a typed No., else never the last bout's
+			u.pick_sel.seed = preload("res://scripts/ui/mmaduel/PCFix2.gd").bout_number(str(u.pick_sel.get("shown", u.pick_sel.seed)), le.text if le != null else str(u.pick_sel.seed), str(u.last_fought))
 			u.start(u.pick_sel.you, u.pick_sel.him, u.pick_sel.seed)
 			return
 		"rematch":
@@ -106,7 +106,7 @@ static func on_act(u, a: String) -> void:
 			u.start(u.ids[0], u.ids[1], str(randi_range(100000, 999999)))
 			return
 		"picker":
-			u.pick_sel = {"you": u.ids[0], "him": u.ids[1], "seed": u.seed}
+			u.pick_sel = {"you": u.ids[0], "him": u.ids[1], "seed": str(randi_range(100000, 999999))}   # REVIEWFIX2 10: a new No.
 			u.show_pick()
 			return
 		"helpclose":
@@ -177,7 +177,7 @@ static func on_act(u, a: String) -> void:
 		if int(v) < lst.size():
 			var o: Dictionary = lst[int(v)]
 			u.draft.append({"iid": o.iid, "zone": o.zone, "target": t})
-			u.focus = u.draft.size() - 1
+			u.focus = -1   # REVIEWFIX2 5: ADD, not swap
 			if u.coach >= 0:
 				u.coach = 2
 		u.pick_t = ""
