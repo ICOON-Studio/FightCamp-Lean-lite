@@ -16,9 +16,11 @@ export const PARTS = {
   R: { kdRattle: 1, kdReadLoss: 1 },
   M: { kdMomGain: 2, kdReadGain: 1, kdMomWipe: 1 },
   T: { kdTkoRound: 3, kdTkoBout: 4 },
-  SND: { standNoDmg: 3 },
-  FLR: { recFloor: 1 },
-  BRE: {},                  // S610: BREATHE as a basic for everyone (1 point, +2 breath, once a turn) - content, added by load_k20     // S610: at least 1 breath back every turn (winded + the cage took it to 0 two turns running)   // S610: the referee stands them up after 3 turns in a row (either man's) with no damage
+  // S610 arms (the owner's asks):
+  SND: { standNoDmg: 3, standProg: 1 },   // the referee stands them up after 3 turns in a row (either man's) with no damage AND no progress
+  SNDDMG: { standNoDmg: 3 },              // his first wording (damage only): BJJ 33%, subs 12 -> 4.6%, gates 8/10 (rows k20_SNDDMG)
+  FLR: { recFloor: 1 },                   // at least 1 breath back every turn (winded + the cage took it to 0 two turns running)
+  BRE: {},                                // BREATHE as a basic for everyone (1 point, +2 breath, once a turn) - content, added by load_k20
 };
 PARTS.BRM = { ...PARTS.B, ...PARTS.R, ...PARTS.M };
 PARTS.BR = { ...PARTS.B, ...PARTS.R };

@@ -240,7 +240,8 @@ static func end_post(st: Dictionary) -> void:
 		KD.end_turn(st, a)   # COMEBACK2 KDB: his places come back after his turn
 	if R.get("standNoDmg", 0):   # S610 STANDNODMG (owner: no damage in 3 turns in a row, either man's, = the referee stands them up)
 		if st.ground != null:
-			st.noDmg = 0 if hp_sum(st) < int(st.get("hp0", 0)) else int(st.get("noDmg", 0)) + 1
+			var work: bool = hp_sum(st) < int(st.get("hp0", 0)) or (R.get("standProg", 0) and (f.meaningful or st.bottomProg))   # standProg: a submission step or a better position is work too
+			st.noDmg = 0 if work else int(st.get("noDmg", 0)) + 1
 			st.bottomProg = false
 			if st.noDmg >= int(R.standNoDmg):
 				var top: int = st.ground.top

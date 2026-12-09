@@ -111,7 +111,8 @@ export function endActivation(st, ctl) {
   // ground strike of 1+; own submission progress; the back take). SUBFIX arm (stallBoth): bottom progress also resets it.
   if (R.standNoDmg) { // S610 STANDNODMG (owner: "referee stands them up only if no damage in 3 consqutive turns"): either man's turns
     if (st.ground) {
-      st.noDmg = hpSum(st) < st.hp0 ? 0 : (st.noDmg || 0) + 1; st.bottomProg = false;
+      const work = hpSum(st) < st.hp0 || (R.standProg && (f.meaningful || st.bottomProg)); // standProg: a submission step or a better position is work too (S610: damage alone dropped BJJ to 33%)
+      st.noDmg = work ? 0 : (st.noDmg || 0) + 1; st.bottomProg = false;
       if (st.noDmg >= R.standNoDmg) {
         const top = st.ground.top, bot = st.f[opp(top)];
         st.ground = null; st.sub = null; st.clinch = false; st.range = 'CLOSE'; st.stall = [0, 0]; st.gseq = []; st.noDmg = 0;
