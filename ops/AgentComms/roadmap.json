@@ -5672,7 +5672,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-09 19:12 board_sync",
+  "updated": "2026-12-10 00:10 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5954,12 +5954,6 @@
   },
   "working_now": [
    {
-    "title": "The 10 defects Fable found in play, fixed in page + game (his 'Worker now', Q-S294-450)",
-    "who": "Opus 5.5 console worker (PC, tab c3 of S610, worktree Lean/.claude/worktrees/judges1-830186)",
-    "started": "2026-12-09T18:03",
-    "run": "REVIEWFIX2"
-   },
-   {
     "title": "The waiting fighters' bare feet point down like a dancer's: fix the take, re-render",
     "who": "Opus 5.5 console worker (PC, tab c4 of S610, wt/kd20)",
     "started": "2026-12-09T19:10",
@@ -5970,6 +5964,18 @@
     "who": "Opus 5.5 console worker (PC, tab c5 of S610, wt/answerrow1 sparse: no assets)",
     "started": "2026-12-09T19:10",
     "run": "ANSWERROW1"
+   },
+   {
+    "title": "The fight scene, not the menus: lower ropes, bigger men, panels to tooltips / log window, card hovers, a Guard meter",
+    "who": "Opus 5.5 console worker (PC, tab c6 of S610, worktree Lean/.claude/worktrees/judges1-830186)",
+    "started": "2026-12-09T20:14",
+    "run": "HUDCLEAN1"
+   },
+   {
+    "title": "New World builds greybox: today's four fighters as builds, then a search over every build (how many different builds can win)",
+    "who": "Opus 5.5 console worker (PC, tab c1 of S611, wt/nwgrey1 sparse: no assets)",
+    "started": "2026-12-09T23:55",
+    "run": "NWGREY1"
    }
   ],
   "next": [
@@ -6868,6 +6874,16 @@
   },
   "done_recently": [
    {
+    "title": "How the world looks: the four venue sizes, the real cage and ring (rope count), the road between fights",
+    "who": "Dola (Cici app, chat \"Puncher's Chance Venue & World Design\")",
+    "when": "2026-12-10"
+   },
+   {
+    "title": "Your career mode and the paths to the fights: a design map + one picture of a run's map",
+    "who": "Antigravity CLI agy (PC, wt/careermap1 sparse docs-only)",
+    "when": "2026-12-10"
+   },
+   {
     "id": "REVIEWFIX2",
     "who": "Opus 5.5 console",
     "title": "Fable's 10 bugs fixed (v0.609.14)",
@@ -6923,56 +6939,6 @@
    {
     "title": "HUDTOP2",
     "who": "",
-    "when": "2026-12-09"
-   },
-   {
-    "id": "LIVE19",
-    "who": "Claude",
-    "title": "Rules 1.9 are LIVE (his yes); a miss says what its number was (v0.609.6)"
-   },
-   {
-    "id": "HUDTOP2",
-    "who": "Opus 5.5 console",
-    "title": "Attributes moved into a fighter profile card (click the portrait) (v0.609.7)"
-   },
-   {
-    "title": "New World-style design, Gemini 4 Neon's (blind)",
-    "who": "Antigravity desktop app, Gemini 4 Neon High, brainstorming action (his PC, driven by computer use)",
-    "when": "2026-12-09"
-   },
-   {
-    "title": "Four New World designs side by side",
-    "who": "Opus 5.5 console (tab c12 of S609)",
-    "when": "2026-12-09"
-   },
-   {
-    "title": "New World-style build design (Arena's), blind",
-    "who": "Arena agent (cloud, chat 01a25827-7c6c-7564-bfa9-8ced799047bd, Claude's built-in browser pane)",
-    "when": "2026-12-09"
-   },
-   {
-    "title": "Cage pressure: measured off, and versions that bite from the first push (TEST 1.9 if one wins)",
-    "who": "Opus 5.5 console worker (PC, tab c9 of S609, wt/cage1)",
-    "when": "2026-12-09"
-   },
-   {
-    "id": "NWBUILD1_GEMINI",
-    "who": "Antigravity app, Gemini 4 Neon",
-    "title": "Fifth New World design (Gemini 4 Neon) added to the compare"
-   },
-   {
-    "id": "NWCOMPARE1",
-    "who": "Opus 5.5 console",
-    "title": "Four New World designs side by side: 3 picks on the board (Q-444..446)"
-   },
-   {
-    "id": "CAGE1",
-    "who": "Opus 5.5 console",
-    "title": "TEST 1.9: the cage comes up 2.7x more, each point his strikes 7% less likely; all gates (v0.609.5)"
-   },
-   {
-    "title": "New World-style build design (Opus's)",
-    "who": "Opus 5.5 console (tab c11 of S609)",
     "when": "2026-12-09"
    }
   ],
@@ -7062,6 +7028,38 @@
   "map": {
    "done_earlier": [
     {
+     "text": "TEST 2.0 merged: KD first win 93%",
+     "who": "claude"
+    },
+    {
+     "text": "Strata installed (local AI)",
+     "who": "claude"
+    },
+    {
+     "text": "Waiting men in MMA kit: v0.609.11",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 2.0 + PUSH tell",
+     "who": "claude"
+    },
+    {
+     "text": "Gauntlet intros (Strata)",
+     "who": "claude"
+    },
+    {
+     "text": "Fatigue meter, banners gone",
+     "who": "claude"
+    },
+    {
+     "text": "Fable's 10 bugs fixed v0.609.14",
+     "who": "claude"
+    },
+    {
+     "text": "Referee 5-turn rule passes",
+     "who": "claude"
+    },
+    {
      "text": "Shaky legs fixed: v0.608.9",
      "who": "claude"
     },
@@ -7084,52 +7082,32 @@
     {
      "text": "TEST 1.9 cage: v0.609.5",
      "who": "claude"
-    },
-    {
-     "text": "Rules 1.9 LIVE + profile card",
-     "who": "claude"
-    },
-    {
-     "text": "Ground 7 merged (Ziva): 89 moves",
-     "who": "agent"
-    },
-    {
-     "text": "Briefs: comeback + first 30 anims",
-     "who": "claude"
-    },
-    {
-     "text": "Two answers measured: keep one?",
-     "who": "agent"
-    },
-    {
-     "text": "Game = page v0.607.5 (MMAPORT4)",
-     "who": "agent"
-    },
-    {
-     "text": "Critics: Fable 5, Ziva 6 /10",
-     "who": "agent"
-    },
-    {
-     "text": "Arena 6.5: range sentence first",
-     "who": "agent"
-    },
-    {
-     "text": "Critics' defects fixed: v0.607.6",
-     "who": "agent"
     }
    ],
    "done_session": [
     {
-     "text": "TEST 2.0 merged: KD first win 93%",
+     "text": "HUDCLEAN1 merged: scene cleared",
+     "who": "agent"
+    },
+    {
+     "text": "Profile: meter off, signature",
      "who": "claude"
     },
     {
-     "text": "Strata installed (local AI)",
+     "text": "READ / MOMENTUM as meters",
      "who": "claude"
     },
     {
-     "text": "Waiting men in MMA kit: v0.609.11",
+     "text": "Ground ladder picture (Q-451)",
      "who": "claude"
+    },
+    {
+     "text": "Career + fight paths design",
+     "who": "agent"
+    },
+    {
+     "text": "World look research (Dola)",
+     "who": "agent"
     }
    ],
    "now": [
@@ -7168,6 +7146,22 @@
     {
      "text": "Waiting men in MMA kit (1D)",
      "who": "claude"
+    },
+    {
+     "text": "FEETFIX1: bare feet",
+     "who": "claude"
+    },
+    {
+     "text": "ANSWERROW1: answers row probe",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 2.1: last breath round",
+     "who": "claude"
+    },
+    {
+     "text": "NWGREY1: New World builds",
+     "who": "agent"
     }
    ],
    "next": [
@@ -7268,10 +7262,6 @@
      "who": "claude"
     },
     {
-     "text": "Your filming: round start, cage",
-     "who": "operator"
-    },
-    {
      "text": "Dead turns round 2 (levers)",
      "who": "agent"
     },
@@ -7286,9 +7276,25 @@
     {
      "text": "Critic round 2 on LIVE 1.9",
      "who": "claude"
+    },
+    {
+     "text": "Ground ladder + words (Q-454)",
+     "who": "claude"
+    },
+    {
+     "text": "Arena cage, 3 ropes, on floor",
+     "who": "claude"
+    },
+    {
+     "text": "Menu film of our fighters",
+     "who": "claude"
+    },
+    {
+     "text": "Critics on the career design",
+     "who": "agent"
     }
    ],
-   "session": "S610",
+   "session": "S611",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [

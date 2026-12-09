@@ -95,6 +95,17 @@
    "eta": "3-5 h",
    "title": "The fight scene, not the menus: lower ropes, bigger men, panels to tooltips / log window, card hovers, a Guard meter",
    "brief": "ops/research/TASK_HUDCLEAN1.md"
+  },
+  "NWGREY1": {
+   "id": "NWGREY1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c1 of S611, wt/nwgrey1 sparse: no assets)",
+   "started": "2026-12-09T23:55",
+   "eta": "3-5 h",
+   "title": "New World builds greybox: today's four fighters as builds, then a search over every build (how many different builds can win)",
+   "brief": "ops/research/TASK_NWGREY1.md",
+   "note": "his 'shouldnt we design those in parallel ?' (S611); weekly 96% at launch"
   }
  },
  "codex_budget": {
