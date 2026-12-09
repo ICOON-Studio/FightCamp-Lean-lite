@@ -131,7 +131,7 @@ static func profile(t, u) -> void:
 		if c.is_visible_in_tree() and c.size.x > 0 and not cr.grow(1).encloses(c.get_global_rect()):
 			out.append(str(c.name) + " " + str(c.get_global_rect()))
 	t.ok(out.is_empty(), "nothing in the card is cut by its edges " + str(out.slice(0, 3)))
-	t.ok(n.find_child("psig", true, false) != null or not u.R.get("sigStyle"), "the card shows his style meter")
+	t.ok(n.find_child("psig", true, false) == null, "the card leaves his style meter to the HUD (PROFILE611, his 'why is in the profile ?')")
 	_esc(n)
 	await t.process_frame
 	var after := str(u.q.t if u.q != null else "") + "|" + str(u.draft.size()) + "|" + str(u.focus) + "|" + str(u.hand_open)

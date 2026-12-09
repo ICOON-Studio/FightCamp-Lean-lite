@@ -5,7 +5,7 @@
 // question stay as they were, so closing returns exactly where you were. Both corners open one (the attributes are public).
 // Every line has our own hover (turnui tipFor: stat:, trait:, sig:, card:).
 import { STYLE } from './words.mjs';
-import { statMax, METER_AT, METER_MAX } from './hud.mjs';
+import { statMax } from './hud.mjs';
 
 const ATTR = ['power', 'speed', 'accuracy', 'defense', 'cardio', 'wrestling', 'grappling', 'composure'];
 const P = { frame: null, U: null, box: null, hint: null, open: -1, s: null, duel: null };
@@ -42,7 +42,7 @@ export function initProfile(frame, U) {
     if (!who || P.open >= 0) { P.hint.style.display = 'none'; return; }
     const me = !!who.closest('#pYou');
     const F = U.C && U.ids ? U.C.fighters[U.ids[me ? U.human : 1 - U.human]] : null, tr = F && F.traits ? '<div class="tr"><span>edge</span><b class="up">+ ' + short(F.traits.edge) + '</b></div><div class="tr"><span>gap</span><b class="down">- ' + short(F.traits.gap) + '</b></div>' : '';   // HUDCLEAN1: the trait chips left the panel
-    P.hint.innerHTML = '<div class="tt">' + (me ? 'YOUR CARD' : 'HIS CARD') + '</div>' + tr + '<div class="tf">' + (me ? 'Click: your attributes, style, your own cards.' : 'Click: his attributes, style, his own cards.') + '</div>';
+    P.hint.innerHTML = '<div class="tt">' + (me ? 'YOUR CARD' : 'HIS CARD') + '</div>' + tr + '<div class="tf">' + (me ? 'Click: your attributes, style, your signature move.' : 'Click: his attributes, style, his signature move.') + '</div>';
     P.hint.style.display = 'block';
     const k = (/scale\(([\d.]+)\)/.exec(frame.style.transform || '') || [0, 1])[1], fr = frame.getBoundingClientRect(), r = who.getBoundingClientRect();
     const x = (r.left - fr.left) / k, y = (r.bottom - fr.top) / k + 10;
@@ -74,21 +74,15 @@ function pips(n, max, cls = '') { return '<span class="ppips ' + cls + '">' + Ar
 
 export function cardHTML(p) {
   const U = P.U, C = U.C, fid = U.ids[p], F = C.fighters[fid], st = STYLE[fid] || {}, me = p === U.human;
-  const vals = U.duel.st.f[p].s, max = statMax(C), R = U.duel.st.rules || C.rules, s = P.s || U.duel.st;
+  const vals = U.duel.st.f[p].s, max = statMax(C), R = U.duel.st.rules || C.rules;
   const attr = ATTR.map((k) => { const v = +vals[k] || 0;
     return '<div class="pa" data-tip="stat:' + k.toUpperCase() + ':' + v + ':' + max + '"><span class="pal">' + k.toUpperCase() + '</span>' + pips(v, max) + '<b>' + v + '</b><small>/' + max + '</small></div>'; }).join('');
   const traits = F.traits ? '<div class="ptr"><span class="trait edge" data-tip="trait:' + fid + ':edge">+ ' + short(F.traits.edge) + '</span><span class="trait gap" data-tip="trait:' + fid + ':gap">- ' + short(F.traits.gap) + '</span></div>' : '';
-  let sig = '';
-  if (F.signature && R.sigStyle) {
-    const k = F.signature.kind, mx = METER_MAX(R, k), at = METER_AT(R, k), v = (s.f && s.f[p] && s.f[p].sigV) || 0;
-    sig = '<div class="psig" data-tip="sig:' + fid + '"><div class="psh"><span class="psn">' + F.signature.name.toUpperCase() + '</span>' + pips(v, mx, v >= at ? 'pay' : '') + '<b>' + v + '</b><small>/' + mx + '</small><span class="psa">PAYS FROM ' + at + '</span></div>'
-      + '<div class="psx">' + first(F.signature.text) + '</div></div>';
-  }
   const kit = (R.kit && R.kit[fid]) || [];
-  const kitH = kit.length ? '<div class="pkit"><span class="pkl">' + (me ? 'YOUR OWN CARD' : 'HIS OWN CARD') + (kit.length > 1 ? 'S' : '') + '</span>' + kit.map((id) => '<span class="pkc" data-tip="card:' + id + (me ? '' : ':him') + '">' + ((C.cards[id] || {}).name || id).toUpperCase() + '</span>').join('') + '</div>' : '';
+  const kitH = kit.length ? '<div class="pkit"><span class="pkl">' + (me ? 'YOUR SIGNATURE MOVE' : 'HIS SIGNATURE MOVE') + (kit.length > 1 ? 'S' : '') + '</span>' + kit.map((id) => '<span class="pkc" data-tip="card:' + id + (me ? '' : ':him') + '">' + ((C.cards[id] || {}).name || id).toUpperCase() + '</span>').join('') + '</div>' : '';
   return '<span class="pclose" title="">&#x2715;</span>'
     + '<div class="phead"><div class="ppaint" style="background-image:url(img/' + (st.paint || 'boxing') + '.webp)"></div>'
     + '<div class="pid"><div class="pwho">' + (me ? 'YOU' : 'CPU') + '</div><div class="pnm">' + String(U.names[p]).toUpperCase() + '</div>'
     + '<div class="pstyle">' + (st.short || '') + '</div><div class="pln">' + (st.line || '') + '</div>' + traits + '</div></div>'
-    + '<div class="pattr">' + attr + '</div>' + sig + kitH;
+    + '<div class="pattr">' + attr + '</div>' + kitH;   // PROFILE611 (his 'wtf is this ? why is in the profile ?'): the style meter lives on the HUD, not on the profile
 }

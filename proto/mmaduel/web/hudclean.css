@@ -40,3 +40,12 @@ svg.armed .zones.art.you .zone:hover .zs, svg.armed .zones.you .zone:hover .zs {
 .tip .tr b.up { color: #9be6a8; } .tip .tr b.down { color: #ffc58a; }
 /* the status chips: only the ones that are on (hud.mjs) */
 .chips span:not(.on) { display: none; }
+
+/* METER611 (his "use different graph meters"): READ / MOMENTUM as segmented slanted meters with their number */
+.segm { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
+.segm .sgs { display: inline-flex; gap: 3px; }
+.segm .sgs i { width: 13px; height: 12px; transform: skewX(-20deg); background: rgba(0, 0, 0, .5); border: 1px solid rgba(230, 236, 245, .45); display: inline-block; }
+.segm.rd .sgs i.on { background: var(--gold); border-color: var(--gold); }
+.segm.mom .sgs i.on { background: #b98cff; border-color: #b98cff; }
+.segm b { font: 22px Bebas, sans-serif; line-height: 18px; color: #fff; } .segm.rd b { color: var(--gold); } .segm.mom b { color: #cfb2ff; }
+.segm small { font: 14px Bebas, sans-serif; color: #c9d3e2; }

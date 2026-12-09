@@ -103,6 +103,29 @@ static func _pips(parent: Control, n: int, mx: int, shape: String) -> Control:
 	return d
 
 
+## METER611 (his mark on the READ / MOMENTUM dots: "use different graph meters"): a segmented, slanted meter and its number, like the
+## breath bar - gold for Read, purple for Momentum. Same as the page's hud.mjs segMeter.
+static func _seg_meter(parent: Control, n: int, mx: int, col: Color) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	parent.add_child(row)
+	var d: Control = K.drawn(row, Rect2(Vector2.ZERO, Vector2(mx * 16 + 4, 16)), func(c: Control):
+		for i in mx:
+			var r := Rect2(4 + i * 16, 2, 13, 12)
+			if i < n:
+				M.para(c, r, col, 1.0)
+			else:
+				M.para(c, r, Color(0, 0, 0, 0.5), 1.0)
+				M.para(c, r, Color(0.9, 0.93, 0.96, 0.45), 1.0, false))
+	d.custom_minimum_size = Vector2(mx * 16 + 4, 16)
+	d.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var nl := M.lab(row, str(n), "b", 20, col.lightened(0.25), Rect2(0, 0, 14, 18))
+	nl.custom_minimum_size = Vector2(12, 18)
+	row.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return row
+
+
 ## S610 (owner: "fatigue meter is confusing"): FRESH at 0; the pips fill (amber, red from 5) and say what they cost once they bite
 ## (3+ = -1 breath a turn, 5+ = -2) - no tick marks to decode. Same as the page's hud.mjs fatPips.
 static func _fat_pips(parent: Control, n: int, mx: int) -> Control:
@@ -267,7 +290,7 @@ static func panel(holder: Control, s: Dictionary, p: int, u) -> void:
 		_add(trow, vb, him)
 		var tl := M.lab(vb, t[0], "b", 15, M.LAB, Rect2(0, 0, 10, 15), 2 if him else 0)
 		tl.custom_minimum_size = Vector2(0, 15)
-		var pp: Control = _fat_pips(vb, f.fat, R.fatMax) if t[1] == "FAT" else _pips(vb, f.reads if t[1] == "READ" else f.mom, R.readsMax if t[1] == "READ" else R.momMax, "rd" if t[1] == "READ" else "mom")
+		var pp: Control = _fat_pips(vb, f.fat, R.fatMax) if t[1] == "FAT" else _seg_meter(vb, f.reads if t[1] == "READ" else f.mom, R.readsMax if t[1] == "READ" else R.momMax, K.GOLD if t[1] == "READ" else K.PUR)
 		pp.size_flags_horizontal = Control.SIZE_SHRINK_END if him else Control.SIZE_SHRINK_BEGIN
 		K.tip(vb, u.tip_for("res:" + t[1]))
 	# (d) the short-lived statuses join the style-meter row
@@ -305,7 +328,7 @@ static func _opens_card(c: Control, p: int, u) -> void:
 	var me: bool = p == u.human
 	var F: Dictionary = u.C.fighters.get(u.ids[p], {}) if u.ids.size() > p else {}
 	var tr: String = ("\nedge|+ " + _short(F.traits.edge) + "|grn\ngap|- " + _short(F.traits.gap) + "|red") if F.get("traits") != null else ""   # HUDCLEAN1: the trait chips left the panel
-	K.tip(c, "# " + ("YOUR CARD" if me else "HIS CARD") + tr + "\nClick: " + ("your attributes, style, your own cards." if me else "his attributes, style, his own cards."), "down")
+	K.tip(c, "# " + ("YOUR CARD" if me else "HIS CARD") + tr + "\nClick: " + ("your attributes, style, your signature move." if me else "his attributes, style, his signature move."), "down")
 
 
 ## the most any fighter has in any attribute (at least 5): the attribute meters' length, read from the data

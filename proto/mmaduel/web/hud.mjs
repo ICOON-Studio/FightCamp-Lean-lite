@@ -33,6 +33,9 @@ function badgeHTML(f, p, R) {
   return '<div class="phol">' + holo({ h: 120, lit, flash, cls: 'pholo' }) + '</div>';
 }
 
+// METER611 (his mark on the READ / MOMENTUM dots: "use different graph meters"): a segmented, slanted meter with its number, like the
+// breath bar - gold for Read, purple for Momentum
+const segMeter = (n, max, cls, tip) => '<span class="segm ' + cls + '" data-tip="' + tip + '"><span class="sgs">' + Array.from({ length: max }, (_, i) => '<i class="' + (i < n ? 'on' : '') + '"></i>').join('') + '</span><b>' + n + '</b></span>';
 const pips = (n, max, cls, tip) => '<span class="pips ' + cls + '" data-tip="' + tip + '">' + Array.from({ length: max }, (_, i) => '<i class="' + (i < n ? 'on' : '') + '"></i>').join('') + '</span>';
 // S606 (owner: "add statuses and make their thresholds known and visible to the player"): each health bar carries a mark
 // where its status starts (RATTLED / WINDED / LIMPING); the status chips are ALWAYS shown, dim until they are on, so the
@@ -93,8 +96,8 @@ export function panelHTML(s, p, ctx) {
     + bar('BREATH', f.sta, R.maxSta, 'STA', p, 'hp sta' + staCls) + '</div>'
     + '<div class="pkB"><div class="chips">' + chips.map(([t, on, k]) => { const a = track(ctx, p, k, !!on, t, ''); return on || a.anim === 'unpop' ? '<span class="on ' + a.anim + '"' + a.delay + ' data-tip="res:' + k + '">' + icon(k) + (on ? t : a.m.lab) + '</span>' : ''; }).join('') + '</div>'   // HUDCLEAN1 (REVIEW609: "show a status only when it is on")
     + '<div class="pkTok"><span class="tk" data-tip="res:FAT"><span class="al">FATIGUE</span>' + fatPips(f.fat, R.fatMax) + '</span>'
-    + '<span class="tk" data-tip="res:READ"><span class="al">READ</span>' + pips(f.reads, R.readsMax, 'rd', 'res:READ') + '</span>'
-    + '<span class="tk" data-tip="res:MOM"><span class="al">MOMENTUM</span>' + pips(f.mom, R.momMax, 'mom', 'res:MOM') + '</span></div></div>'
+    + '<span class="tk" data-tip="res:READ"><span class="al">READ</span>' + segMeter(f.reads, R.readsMax, 'rd', 'res:READ') + '</span>'
+    + '<span class="tk" data-tip="res:MOM"><span class="al">MOMENTUM</span>' + segMeter(f.mom, R.momMax, 'mom', 'res:MOM') + '</span></div></div>'
     + sigRow(s, p, ctx, '<span class="temp">' + tempHTML(ctx, p, temp) + '</span>') + '</div>';
 }
 function tempHTML(ctx, p, temp) {

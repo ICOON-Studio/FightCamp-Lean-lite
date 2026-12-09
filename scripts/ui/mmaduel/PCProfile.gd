@@ -192,34 +192,8 @@ func show_for(who: int) -> void:
 		K.lab(cell, "/" + str(smax), Vector2(230, 2), Vector2(24, 26), "b", 16, K.MUT)
 		K.tip(cell, u.tip_for("stat:" + k.to_upper() + ":" + str(v) + ":" + str(smax)))
 	var y := 330.0
-	# his style meter: name, pips at its value now, where it pays, its first sentence (the whole text in the hover)
-	var sig = F.get("signature")
-	if sig != null and R.get("sigStyle"):
-		var sk: String = str(sig.kind)
-		var mx: int = {"COMBO": R.get("comboMax", 3), "CHOP": R.get("chopMax", 3), "CONTROL": R.get("ctlMax", 3), "THREAT": R.get("thrMax", 3)}[sk]
-		var at: int = {"COMBO": 1, "CHOP": R.get("chopAt", 2), "CONTROL": R.get("ctlDrainAt", 2), "THREAT": R.get("thrMax", 3)}[sk]
-		var sv: int = int(_s.f[who].get("sigV", 0)) if _s != null else int(u.st.f[who].get("sigV", 0))
-		var row := Control.new()
-		row.name = "psig"
-		row.position = Vector2(18, y)
-		row.size = Vector2(W - 36, 64)
-		row.mouse_filter = Control.MOUSE_FILTER_PASS
-		card.add_child(row)
-		K.box(row, Rect2(0, -6, W - 36, 1), Color(1, 1, 1, 0.14))
-		var nw: float = M.text_w(str(sig.name).to_upper(), "b", 21) + 12.0
-		K.lab(row, str(sig.name).to_upper(), Vector2(0, 2), Vector2(nw, 26), "b", 21, Color.WHITE)
-		K.drawn(row, Rect2(nw, 9, mx * 18, 12), func(c: Control):
-			for j in mx:
-				var r := Rect2(j * 18, 0, 14, 12)
-				M.para(c, r, (K.GOLD if sv >= at else M.LIT) if j < sv else K.SUNK, 1.0)
-				if j >= sv:
-					M.para(c, r, M.EDGE, 1.0, false))
-		K.lab(row, str(sv), Vector2(nw + mx * 18 + 8, 0), Vector2(18, 28), "b", 24, K.GOLD)
-		K.lab(row, "/" + str(mx), Vector2(nw + mx * 18 + 24, 4), Vector2(30, 24), "b", 15, Color("#c9d3e2"))
-		K.lab(row, "PAYS FROM " + str(at), Vector2(W - 36 - 120, 4), Vector2(120, 24), "b", 15, Color("#ff8a80"), 2)
-		K.lab(row, str(sig.text).split(". ")[0].trim_suffix(".") + ".", Vector2(0, 32), Vector2(W - 36, 22), "r", 14, Color("#c9d3e2"))
-		K.tip(row, u.tip_for("sig:" + fid))
-		y += 72.0
+	# PROFILE611 (his "wtf is this ? why is in the profile ? have you seen other games fighter profiles ?"): the style meter lives
+	# on the HUD under his bars, not on the profile - a profile is who he is (attributes, style, signature move)
 	# his own kit cards (the rules' kit), each with its card hover
 	var kit: Array = R.get("kit", {}).get(fid, []) if R.get("kit") is Dictionary else []
 	if not kit.is_empty():
@@ -229,7 +203,7 @@ func show_for(who: int) -> void:
 		kr.size = Vector2(W - 36, 28)
 		kr.add_theme_constant_override("separation", 8)
 		card.add_child(kr)
-		var kt: String = ("YOUR OWN CARD" if me else "HIS OWN CARD") + ("S" if kit.size() > 1 else "")
+		var kt: String = ("YOUR SIGNATURE MOVE" if me else "HIS SIGNATURE MOVE") + ("S" if kit.size() > 1 else "")
 		var kl := K.lab(kr, kt, Vector2.ZERO, Vector2(0, 28), "b", 16, M.LAB)
 		kl.name = "kitlab"
 		kl.clip_text = false
