@@ -1,0 +1,248 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Puncher's Chance - the fight screen at 10/10 (REVIEW609 Fable)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#0a0d14;color:#e9edf5;font-family:"Bahnschrift","Segoe UI",Arial,sans-serif}
+.cn{font-family:"Bahnschrift Condensed","Bahnschrift","Arial Narrow",Arial,sans-serif;font-stretch:condensed;letter-spacing:.5px}
+#f{position:relative;width:1920px;height:1080px}
+/* ---------- top ---------- */
+#top{position:absolute;left:0;top:0;width:1920px;height:112px;background:#0d1220;border-bottom:2px solid #1d2740}
+.pan{position:absolute;top:8px;width:760px;height:96px}
+.pan.you{left:24px}.pan.him{right:24px}
+.nm{font-size:36px;font-weight:700;line-height:40px}
+.you .nm{color:#6fa8ff}.him .nm{color:#ff6b62;text-align:right}
+.tag{font-size:13px;color:#8d99b3;letter-spacing:2px}
+.him .tag{text-align:right}
+.bars{position:absolute;top:0;width:270px}
+.you .bars{left:322px}.him .bars{right:322px}
+.bar{display:flex;align-items:center;height:22px;margin-bottom:3px;font-size:13px;color:#aab4ca;letter-spacing:1.5px}
+.bar b{width:52px}.bar i{flex:1;height:12px;background:#1b2337;position:relative;display:block}
+.bar i u{position:absolute;left:0;top:0;bottom:0;background:#e9edf5}
+.bar.low i u{background:#ff5a4f}
+.bar.br i u{background:#34c36b}
+.bar s{width:54px;text-align:right;text-decoration:none;color:#fff;font-size:17px;font-weight:700}
+.him .bar{flex-direction:row-reverse}.him .bar s{text-align:left}.him .bar b{text-align:right}.him .bar i u{left:auto;right:0}
+.meta{position:absolute;top:4px;width:150px;font-size:13px;color:#aab4ca;letter-spacing:1.5px}
+.you .meta{left:608px}.him .meta{right:608px;text-align:right}
+.pips{display:inline-flex;gap:5px;vertical-align:middle;margin-left:6px}
+.pips em{width:13px;height:13px;border-radius:50%;border:2px solid #ffd21f;display:block}.pips em.on{background:#ffd21f}
+.sig em{border-radius:0;border-color:#6fa8ff;width:22px;height:10px}.sig em.on{background:#6fa8ff}
+.him .sig em{border-color:#ff6b62}.him .sig em.on{background:#ff6b62}
+.st{white-space:nowrap;display:inline-block;margin-top:6px;padding:3px 9px;background:#5a1d1a;color:#ffb1ab;font-size:13px;letter-spacing:1.5px;font-weight:700}
+#mid{position:absolute;left:790px;top:0;width:340px;height:112px;text-align:center}
+#mid .r{font-size:40px;font-weight:700;color:#ffd21f;line-height:44px}
+#mid .r small{font-size:22px;color:#8d99b3}
+#mid .t{font-size:17px;color:#6fa8ff;letter-spacing:3px;font-weight:700}
+.jud{margin:8px auto 0;width:330px;display:flex;gap:6px;font-size:12px;color:#aab4ca;letter-spacing:1px}
+.jud div{flex:1;padding:3px 0;background:#141b2c}.jud .w{background:#1c3566;color:#cfe0ff}.jud .now{outline:2px solid #ffd21f;color:#fff}
+/* ---------- stage ---------- */
+#stage{position:absolute;left:0;top:112px;width:1920px;height:508px;background:#131722;overflow:hidden}
+#stage svg{position:absolute;left:0;top:0}
+.pos{position:absolute;left:24px;top:18px;padding:10px 18px;background:#0d1220;border-left:5px solid #ffd21f}
+.pos .a{font-size:30px;color:#ffd21f;font-weight:700;line-height:30px}.pos .b{font-size:14px;color:#c6cee0;margin-top:3px}
+.zone{position:absolute;width:118px;padding:5px 9px;background:#0d1220;border:2px solid #39456b;font-size:13px;color:#aab4ca;letter-spacing:1px}
+.zone b{display:block;color:#fff;font-size:20px}.zone b span{color:#ff5a4f}
+.zone.sel{border-color:#ffd21f}
+.zl{position:absolute;height:2px;background:#39456b;transform-origin:left center}
+.his{position:absolute;right:40px;top:16px;width:470px}
+.his h4{font-size:14px;letter-spacing:3px;color:#ff6b62;font-weight:700;margin-bottom:6px}
+.his h4 span{color:#aab4ca;letter-spacing:1px;font-weight:400}
+.hq{display:flex;gap:10px}
+.q{width:150px;height:112px;background:#1a1f30;border:2px solid #39456b;position:relative;text-align:center}
+.q .m{font-size:52px;color:#5d6a8c;line-height:60px;font-weight:700}
+.q .k{position:absolute;left:0;right:0;bottom:24px;font-size:15px;font-weight:700;letter-spacing:1.5px}
+.q .c{position:absolute;left:0;right:0;bottom:0;height:22px;line-height:22px;font-size:12px;background:#ffd21f;color:#11141c;font-weight:700;letter-spacing:1px}
+.q.atk{border-color:#ff5a4f}.q.atk .k{color:#ff8d85}.q.no .k{color:#6f7b98}.q.no{opacity:.6}
+.q .n{position:absolute;left:6px;top:3px;font-size:13px;color:#ffd21f}
+.ruler{position:absolute;left:420px;top:436px;width:1080px;height:58px;display:flex;gap:4px}
+.ruler div{flex:1;background:#0d1220;border-top:4px solid #2a3350;padding:6px 12px;font-size:13px;color:#8d99b3;letter-spacing:1px}
+.ruler div b{display:block;font-size:19px;color:#c6cee0;letter-spacing:3px}
+.ruler .here{border-top-color:#ffd21f;background:#1a1d12}.ruler .here b{color:#ffd21f}
+.cage{position:absolute;right:40px;top:440px;padding:8px 14px;background:#0d1220;font-size:13px;letter-spacing:1.5px;color:#aab4ca}
+.cage b{color:#fff}
+.last{position:absolute;left:24px;top:420px;width:370px;background:#0d1220;padding:8px 14px;font-size:14px;color:#c6cee0;line-height:21px}
+.last h5{font-size:12px;letter-spacing:3px;color:#8d99b3;font-weight:400}
+.last b{color:#fff}.last .g{color:#57d68a}.last .r{color:#ff8d85}
+/* ---------- bottom ---------- */
+#why{position:absolute;left:0;top:620px;width:1920px;height:44px;background:#10182b;border-top:2px solid #1d2740;border-bottom:2px solid #1d2740;line-height:40px;padding:0 24px;font-size:18px;color:#dfe6f5}
+#why b{color:#6fa8ff;letter-spacing:4px;font-size:20px;margin-right:18px}
+#why i{font-style:normal;color:#ffd21f}
+#why span{float:right;color:#8d99b3;font-size:14px;letter-spacing:1px}
+#bot{position:absolute;left:0;top:664px;width:1920px;height:416px;background:#0a0d14}
+.h{font-size:14px;letter-spacing:3px;color:#8d99b3;margin-bottom:8px}
+.h b{color:#fff;font-size:20px;letter-spacing:2px;margin-right:10px}
+#strip{position:absolute;left:24px;top:22px;width:520px}
+.slots{display:flex;gap:10px;position:relative}
+.card{width:160px;height:226px;background:#141a2b;border:2px solid #33405f;position:relative;flex:none}
+.card .art{height:104px;position:relative;overflow:hidden}
+.card .gm{position:absolute;right:5px;top:5px;display:flex;gap:4px}
+.card .gm em{font-style:normal;width:26px;height:26px;line-height:26px;text-align:center;font-weight:700;font-size:16px;color:#11141c;display:block}
+.gm .p{background:#ffd21f;border-radius:50%}.gm .b{background:#34c36b}
+.card .n{font-size:23px;font-weight:700;padding:6px 9px 0;line-height:24px}
+.card .z{font-size:12px;color:#8d99b3;letter-spacing:2px;padding:0 9px}
+.card .num{position:absolute;left:9px;right:9px;bottom:8px;display:flex;justify-content:space-between;align-items:flex-end}
+.card .num div{font-size:11px;color:#8d99b3;letter-spacing:1px}
+.card .num b{display:block;font-size:26px;color:#fff;line-height:26px}
+.card .num .d b{color:#ff5a4f}
+.card .tx{padding:4px 9px;font-size:13px;color:#c6cee0;line-height:17px}
+.card.on{border-color:#ffd21f}
+.card.dim{opacity:.45}
+.card .why{position:absolute;left:-2px;right:-2px;bottom:-2px;background:#39456b;color:#fff;font-size:12px;letter-spacing:1px;text-align:center;padding:4px 0;font-weight:700}
+.card.empty{border-style:dashed;background:none;text-align:center;color:#5d6a8c;font-size:14px;letter-spacing:1px;padding-top:86px;line-height:22px}
+.card .ord{position:absolute;left:5px;top:5px;width:24px;height:24px;line-height:24px;text-align:center;background:#0a0d14;color:#ffd21f;font-weight:700;font-size:15px;z-index:2}
+.link{position:absolute;top:92px;height:26px;line-height:26px;padding:0 9px;background:#6fa8ff;color:#0a0d14;font-size:12px;font-weight:700;letter-spacing:1px;z-index:3;white-space:nowrap}
+.sum{margin-top:10px;display:flex;gap:8px}
+.sum div{flex:1;background:#101627;padding:7px 10px;font-size:11px;letter-spacing:1px;color:#8d99b3}
+.sum b{display:block;font-size:20px;color:#fff;letter-spacing:0}
+.sum .g b{color:#57d68a}.sum .r b{color:#ff8d85}
+#hand{position:absolute;left:572px;top:22px;width:870px}
+.fan{display:flex;gap:8px}
+.fan .card{width:138px;height:226px}
+.fan .card .n{font-size:20px;line-height:21px}
+#ans{position:absolute;left:1466px;top:22px;width:430px}
+.arow{display:flex;gap:8px}
+.ansc{flex:1;height:112px;background:#0f1a30;border:2px solid #2d4f8f;padding:7px 9px;position:relative}
+.ansc b{display:block;font-size:19px;color:#cfe0ff;line-height:20px}
+.ansc span{font-size:12px;color:#8fa5cc;line-height:15px;display:block;margin-top:4px}
+.ansc u{position:absolute;right:7px;bottom:5px;text-decoration:none;font-size:11px;color:#57d68a;letter-spacing:1px;font-weight:700}
+.keep{font-size:12px;color:#8d99b3;margin-top:6px;line-height:16px}
+.go{margin-top:12px;height:92px;background:#ffd21f;color:#11141c;font-size:58px;font-weight:700;text-align:center;line-height:92px;letter-spacing:4px;transform:skewX(-8deg)}
+.go small{font-size:15px;letter-spacing:1.5px;margin-left:14px;vertical-align:middle}
+.sm{display:flex;gap:8px;margin-top:12px}
+.sm div{flex:1;border:2px solid #33405f;color:#c6cee0;text-align:center;font-size:14px;letter-spacing:1.5px;padding:7px 0}
+.cap{position:absolute;left:24px;bottom:6px;font-size:11px;color:#4f5a78;letter-spacing:1px}
+</style></head><body><div id="f">
+
+<div id="top">
+  <div class="pan you">
+    <div class="nm cn">RANGE KICKBOXER</div><div class="tag">YOU · BLUE CORNER</div>
+    <div class="bars">
+      <div class="bar"><b>HEAD</b><i><u style="width:75%"></u></i><s>9/12</s></div>
+      <div class="bar"><b>BODY</b><i><u style="width:100%"></u></i><s>13/13</s></div>
+      <div class="bar"><b>LEGS</b><i><u style="width:100%"></u></i><s>11/11</s></div>
+      <div class="bar br"><b>BREATH</b><i><u style="width:70%"></u></i><s>7/10</s></div>
+    </div>
+    <div class="meta">READS <span class="pips"><em class="on"></em><em></em><em></em></span><br><span style="display:inline-block;margin-top:7px">CHOP</span> <span class="pips sig"><em class="on"></em><em class="on"></em><em></em></span></div>
+  </div>
+  <div id="mid">
+    <div class="r cn">ROUND 2 <small>/ 3</small></div>
+    <div class="t cn">YOUR TURN · 3 OF 4</div>
+    <div class="jud cn"><div class="w">R1 · YOURS 10-9</div><div class="now">R2 · HIS SO FAR</div><div>R3</div></div>
+  </div>
+  <div class="pan him">
+    <div class="nm cn">CHAIN WRESTLER</div><div class="tag">THE COMPUTER · RED CORNER</div>
+    <div class="bars">
+      <div class="bar low"><b>HEAD</b><i><u style="width:42%"></u></i><s>5/12</s></div>
+      <div class="bar"><b>BODY</b><i><u style="width:85%"></u></i><s>11/13</s></div>
+      <div class="bar"><b>LEGS</b><i><u style="width:73%"></u></i><s>8/11</s></div>
+      <div class="bar br"><b>BREATH</b><i><u style="width:40%"></u></i><s>4/10</s></div>
+    </div>
+    <div class="meta">READS <span class="pips"><em class="on"></em><em class="on"></em><em></em></span><br><span style="display:inline-block;margin-top:7px">CONTROL</span> <span class="pips sig"><em></em><em></em><em></em></span><br><span class="st">RATTLED · -1 to hit</span></div>
+  </div>
+</div>
+
+<div id="stage">
+  <svg width="1920" height="508" viewBox="0 0 1920 508">
+    <rect width="1920" height="508" fill="#151a26"/>
+    <!-- crowd -->
+    <g fill="#1c2233"><rect x="0" y="0" width="1920" height="150"/></g>
+    <g fill="#232a3f"><circle cx="120" cy="120" r="26"/><circle cx="210" cy="108" r="24"/><circle cx="300" cy="122" r="27"/><circle cx="700" cy="104" r="22"/><circle cx="790" cy="118" r="26"/><circle cx="880" cy="106" r="23"/><circle cx="980" cy="120" r="25"/><circle cx="1070" cy="108" r="24"/><circle cx="1160" cy="122" r="26"/><circle cx="1250" cy="110" r="23"/><circle cx="570" cy="116" r="25"/><circle cx="460" cy="106" r="23"/></g>
+    <!-- cage fence: posts + mesh -->
+    <defs><pattern id="mesh" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H26M0 0V26" stroke="#3a445f" stroke-width="2" fill="none"/></pattern></defs>
+    <polygon points="150,60 620,36 1300,36 1770,60 1770,330 150,330" fill="url(#mesh)" opacity=".9"/>
+    <g fill="#0b0e16"><rect x="142" y="50" width="18" height="290"/><rect x="612" y="28" width="16" height="304"/><rect x="1292" y="28" width="16" height="304"/><rect x="1760" y="50" width="18" height="290"/></g>
+    <polygon points="150,60 620,36 1300,36 1770,60 1770,76 1300,52 620,52 150,76" fill="#b3261e"/>
+    <!-- canvas -->
+    <polygon points="60,508 150,330 1770,330 1860,508" fill="#c9c4b8"/>
+    <polygon points="60,508 150,330 1770,330 1860,508" fill="#000" opacity=".12"/>
+    <ellipse cx="960" cy="420" rx="330" ry="46" fill="none" stroke="#9c978b" stroke-width="5"/>
+    <!-- YOU: kickboxer, blue trunks, mid stance (own drawing) -->
+    <g transform="translate(760,96)">
+      <ellipse cx="60" cy="338" rx="96" ry="14" fill="#000" opacity=".28"/>
+      <path d="M38 196 L18 286 L4 330 L40 334 L52 292 L66 214Z" fill="#e2b48f"/>
+      <path d="M78 200 L112 268 L128 326 L160 322 L146 262 L112 188Z" fill="#d5a680"/>
+      <path d="M30 150 L118 150 L126 226 L84 236 L64 214 L28 226Z" fill="#2f6fe0"/>
+      <path d="M30 150 L118 150 L120 166 L30 166Z" fill="#e9edf5"/>
+      <path d="M36 56 Q74 36 112 58 L120 150 L30 150Z" fill="#e8bd98"/>
+      <path d="M76 58 Q112 58 112 58 L120 150 L80 150Z" fill="#d5a680"/>
+      <path d="M104 70 L150 96 L168 62 L154 54 L140 76 L112 58Z" fill="#e2b48f"/>
+      <path d="M44 74 L96 110 L128 84 L118 70 L96 88 L56 60Z" fill="#e8bd98"/>
+      <rect x="150" y="34" width="30" height="34" rx="9" fill="#2f6fe0"/><rect x="118" y="58" width="30" height="32" rx="9" fill="#2f6fe0"/>
+      <ellipse cx="84" cy="28" rx="25" ry="29" fill="#e8bd98"/><path d="M59 24 Q64 -6 96 0 Q112 6 108 26 Q88 10 59 24Z" fill="#3a2a20"/>
+    </g>
+    <!-- HIM: wrestler, red trunks, crouched -->
+    <g transform="translate(1060,104)">
+      <ellipse cx="86" cy="330" rx="104" ry="14" fill="#000" opacity=".28"/>
+      <path d="M96 196 L128 280 L150 322 L112 328 L96 286 L74 214Z" fill="#8a5636"/>
+      <path d="M52 200 L20 262 L2 318 L-30 312 L-10 252 L24 190Z" fill="#7a4a2e"/>
+      <path d="M22 150 L112 150 L118 226 L74 234 L56 214 L18 224Z" fill="#d7362c"/>
+      <path d="M22 150 L112 150 L112 165 L22 165Z" fill="#11141c"/>
+      <path d="M30 66 Q66 46 106 66 L112 150 L22 150Z" fill="#8a5636"/>
+      <path d="M30 66 Q50 56 62 58 L56 150 L22 150Z" fill="#7a4a2e"/>
+      <path d="M36 80 L-10 104 L-30 72 L-16 62 L-2 84 L28 64Z" fill="#8a5636"/>
+      <path d="M92 82 L40 116 L10 92 L20 78 L42 94 L82 66Z" fill="#96603d"/>
+      <rect x="-42" y="44" width="30" height="34" rx="9" fill="#d7362c"/><rect x="-10" y="66" width="30" height="32" rx="9" fill="#d7362c"/>
+      <ellipse cx="54" cy="38" rx="25" ry="29" fill="#8a5636"/>
+    </g>
+  </svg>
+  <div class="pos cn"><div class="a">ON THE FEET · MID RANGE</div><div class="b">5 of your cards work here · he wants CLOSE</div></div>
+  <!-- click-the-body chips: the best card for each part of him -->
+  <div class="zone sel cn" style="left:1290px;top:150px">HEAD · ROUNDHOUSE<b>61% <span>5</span></b></div><div class="zl" style="left:1150px;top:156px;width:142px;transform:rotate(8deg)"></div>
+  <div class="zone cn" style="left:1290px;top:232px">BODY · TEEP<b>68% <span>2</span></b></div><div class="zl" style="left:1168px;top:256px;width:122px"></div>
+  <div class="zone cn" style="left:1290px;top:314px">LEGS · LOW KICK<b>61% <span>3</span></b></div><div class="zl" style="left:1178px;top:370px;width:114px;transform:rotate(-12deg)"></div>
+  <div class="his cn" style="right:40px;top:14px;left:auto;width:482px">
+    <h4>HIS NEXT TURN <span>· you have 1 answer · click a ? to Read it (1 left)</span></h4>
+    <div class="hq">
+      <div class="q no"><span class="n">1</span><div class="m">?</div><div class="k">NO ATTACK</div></div>
+      <div class="q atk"><span class="n">2</span><div class="m">?</div><div class="k">GRAPPLE</div><div class="c">READ IT</div></div>
+      <div class="q atk"><span class="n">3</span><div class="m">?</div><div class="k">STRIKE</div><div class="c">READ IT</div></div>
+    </div>
+  </div>
+  <div class="last cn"><h5>LAST EXCHANGE</h5><b>His Single Leg</b> <span class="g">stopped by your Sprawl, 3 back to his head</span><br><b>His Jab</b> <span class="r">hit you for 2 - your answer was used</span></div>
+  <div class="ruler cn">
+    <div><b>LONG</b>2 of your cards · step back 62%</div>
+    <div class="here"><b>MID · YOU ARE HERE</b>5 of your cards: Roundhouse, Teep, Low Kick, Jab, Feint</div>
+    <div><b>CLOSE</b>1 of your cards · his takedowns +12%</div>
+  </div>
+  <div class="cage cn">CAGE BEHIND HIM <b>1 / 3</b> · each point: his strikes 7% less</div>
+</div>
+
+<div id="why"><b class="cn">YOUR TURN</b>He holds <i>2 Reads</i>: the first strike you throw is the one he counters. Lead with the cheap one, land the big one second.<span class="cn">3 POINTS · 3 PLACES · SPACE = GO · ESC = MENU</span></div>
+
+<div id="bot">
+  <div id="strip">
+    <div class="h cn"><b>YOUR STRIP</b>left to right</div>
+    <div class="slots">
+      <div class="card on"><span class="ord cn">1</span><div class="art" style="background:#27314d"><svg width="160" height="104"><polygon points="0,104 50,40 160,70 160,104" fill="#1c2540"/><path d="M30 90 L70 50 L132 58 L134 70 L78 68 L50 98Z" fill="#6fa8ff"/><circle cx="140" cy="62" r="10" fill="#e9edf5"/></svg><div class="gm"><em class="p">1</em><em class="b">2</em></div></div><div class="n cn">TEEP</div><div class="z cn">BODY · KICK</div><div class="num cn"><div><b>68%</b>LANDS</div><div class="d"><b>2</b>DAMAGE</div></div></div>
+      <div class="card on"><span class="ord cn">2</span><div class="art" style="background:#3a2530"><svg width="160" height="104"><polygon points="0,104 40,30 160,60 160,104" fill="#2a1a24"/><path d="M20 96 L60 44 L138 22 L146 34 L78 62 L44 100Z" fill="#6fa8ff"/><circle cx="148" cy="24" r="11" fill="#ff5a4f"/></svg><div class="gm"><em class="p">2</em><em class="b">3</em></div></div><div class="n cn">ROUNDHOUSE</div><div class="z cn">HEAD · KICK</div><div class="num cn"><div><b>61%</b>LANDS</div><div class="d"><b>5+1</b>DAMAGE</div></div></div>
+      <div class="link cn" style="left:96px;top:72px">KICK AFTER KICK · +1 DAMAGE</div>
+      <div class="card empty cn">PLACE 3<br>no points left<br><span style="color:#8d99b3">a 0-point card still fits:<br>Study Him</span></div>
+    </div>
+    <div class="sum cn"><div class="r"><b>about 4 to him</b>MOST LIKELY · 9 AT BEST</div><div class="g"><b>BREATH 7 → 2</b>TIRED NEXT TURN</div><div><b>5+ TO THE HEAD</b>= A KNOCKDOWN</div></div>
+  </div>
+
+  <div id="hand">
+    <div class="h cn"><b>YOUR HAND</b>click a card: it goes on your strip · grey = not from here, the tag says what it needs</div>
+    <div class="fan">
+      <div class="card"><div class="art" style="background:#27314d"><svg width="138" height="104"><polygon points="0,104 40,50 138,76 138,104" fill="#1c2540"/><path d="M26 92 L58 62 L112 86 L106 96 L62 82 L42 100Z" fill="#6fa8ff"/></svg><div class="gm"><em class="p">1</em><em class="b">2</em></div></div><div class="n cn">LOW KICK</div><div class="z cn">LEGS · KICK</div><div class="num cn"><div><b>61%</b>LANDS</div><div class="d"><b>3</b>DAMAGE</div></div></div>
+      <div class="card"><div class="art" style="background:#27314d"><svg width="138" height="104"><polygon points="0,104 30,44 138,66 138,104" fill="#1c2540"/><path d="M22 70 L96 52 L100 64 L28 82Z" fill="#6fa8ff"/><rect x="96" y="44" width="26" height="26" rx="8" fill="#e9edf5"/></svg><div class="gm"><em class="p">1</em><em class="b">1</em></div></div><div class="n cn">JAB</div><div class="z cn">HEAD · PUNCH</div><div class="num cn"><div><b>68%</b>LANDS</div><div class="d"><b>2</b>DAMAGE</div></div></div>
+      <div class="card"><div class="art" style="background:#2c2a40"><svg width="138" height="104"><polygon points="0,104 30,44 138,66 138,104" fill="#201e33"/><path d="M26 76 L80 58 L84 70 L32 88Z" fill="#6fa8ff" opacity=".45"/><path d="M40 64 L94 46 L98 58 L46 76Z" fill="#6fa8ff"/></svg><div class="gm"><em class="p">1</em><em class="b">1</em></div></div><div class="n cn">SHOULDER FEINT</div><div class="tx">Looks like a strike. If he answers it, his answer is gone for the turn.</div></div>
+      <div class="card"><div class="art" style="background:#22303a"><svg width="138" height="104"><circle cx="69" cy="52" r="30" fill="none" stroke="#ffd21f" stroke-width="5"/><circle cx="69" cy="52" r="10" fill="#ffd21f"/></svg><div class="gm"><em class="p">0</em><em class="b">0</em></div></div><div class="n cn">STUDY HIM</div><div class="tx">+1 Read. Fits in place 3 for nothing.</div></div>
+      <div class="card"><div class="art" style="background:#22303a"><svg width="138" height="104"><path d="M100 30 L40 52 L100 74" fill="none" stroke="#e9edf5" stroke-width="7"/></svg><div class="gm"><em class="p">1</em><em class="b">0</em></div></div><div class="n cn">STEP BACK</div><div class="tx">Mid to long. 62% - he can cut you off.</div></div>
+      <div class="card dim"><div class="art" style="background:#27314d"><svg width="138" height="104"><polygon points="0,104 30,44 138,66 138,104" fill="#1c2540"/><path d="M40 96 L62 54 L92 44 L96 58 L74 66 L58 100Z" fill="#6fa8ff"/></svg><div class="gm"><em class="p">1</em><em class="b">1</em></div></div><div class="n cn">SHORT KNEE</div><div class="z cn">BODY · KNEE</div><div class="why cn">NEEDS CLOSE · 1 STEP IN</div></div>
+    </div>
+  </div>
+
+  <div id="ans">
+    <div class="h cn"><b>YOUR ANSWERS</b>kept apart from your hand</div>
+    <div class="arow cn">
+      <div class="ansc"><b>SPRAWL</b><span>stops a takedown, 3 back to his head</span><u>READY</u></div>
+      <div class="ansc"><b>CHECK KICK</b><span>stops a leg or body kick</span><u>READY</u></div>
+      <div class="ansc"><b>SLIP</b><span>stops a head punch</span><u>READY</u></div>
+    </div>
+    <div class="keep">Hold 3. A 4th asks you which one to let go - the game never drops one for you.</div>
+    <div class="go cn">GO<small>TEEP, THEN ROUNDHOUSE</small></div>
+    <div class="sm cn"><div>UNDO</div><div>HINT OFF</div><div>FIGHT LOG</div><div>SPEED 1x</div></div>
+  </div>
+  <div class="cap">REVIEW609 FABLE · the fight screen at 10/10 · own drawing, CSS and SVG only · not a screenshot of the game</div>
+</div>
+</div></body></html>

@@ -28514,6 +28514,29 @@
    "title": "TEST 2.0 = LIVE 1.9 + knockdowns worth more, re-measured, page + game",
    "brief": "ops/research/TASK_KD20.md",
    "collected": "2026-12-09T09:20 S610 merge 155d897f7 (TEST 2.0)"
+  },
+  {
+   "id": "REVIEW609_DOLA",
+   "status": "collected",
+   "seat": "dola",
+   "agent": "Dola (Cici app, new chat, CDP 9333)",
+   "started": "2026-12-09T11:45",
+   "eta": "15-40 min",
+   "title": "Tournament judge: scores, missing options, 10/10 list, 3 synergy proposals",
+   "brief": "ops/research/TASK_REVIEW609_DOLA.md",
+   "collect": "python ops/Tools/cici/cici.py read --out docs/review609/REVIEW609_DOLA.md",
+   "collected": "2026-12-09 S610"
+  },
+  {
+   "id": "LLMPLAY",
+   "status": "collected",
+   "seat": "local",
+   "agent": "Strata running (8 bouts); Gemma stopped after its bouts so far (its 12 GB model + the rest put the PC on RED) - rest later, alone",
+   "started": "2026-12-09T11:30",
+   "eta": "1.5 h",
+   "title": "Tournament players: beginner measures v the LEARNER",
+   "brief": "ops/research/TASK_REVIEW609.md",
+   "collected": "2026-12-09 S610"
   }
  ],
  "KNOWBUILD1": {
