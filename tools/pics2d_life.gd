@@ -121,6 +121,14 @@ const Travel := preload("res://tools/pics2d_life_travel.gd")   # THINKLIFE5: fee
 
 var lifes: Array = []
 
+## FEETFIX1 (S610): every take re-keyed first - toes no lower than level (tools/feetfix1_rekey.gd) - so the re-keys and records after
+func _setup() -> bool:
+	if not await super._setup():
+		return false
+	for i in 2:
+		print("FEETFIX1_TOES %s %s" % [["red", "blue"][i], preload("res://tools/feetfix1_rekey.gd").every_clip(stage.boxers[i]["ap"], stage.boxers[i]["skel"])])
+	return true
+
 
 func _run() -> void:
 	if _arg("layers", "0") == "1":   # pics2d_anim._run's own set-up (this _run replaces it): the part mask and the solo views

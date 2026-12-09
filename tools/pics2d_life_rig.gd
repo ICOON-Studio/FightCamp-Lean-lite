@@ -11,6 +11,11 @@ extends "res://tools/pics2d_bob.gd".Bob
 ##   arm_lock: the rear glove kept at the chin (the rear arm's own turns from the guard, held through the take);
 ##   turn (head yaw), drop [lead, rear] (rad each upper arm hangs lower; negative raises the glove): the beat-to-beat jitter.
 ## lift_seen [lead, rear]: the highest each ankle stood above its guard height while pinned (the take gate, LIFE_PIN).
+## FEETFIX1 (S610, the owner on the barefoot MMA wait: "look at their feet the are walking wierd" - the rear foot pointed down
+## like a dancer's, the heel 16 cm up, the toe 4 cm into the canvas): the heel roll is a BALL roll - the foot turns about the
+## ball and the TOES KEEP THEIR KEYED TURN (flat on the canvas: the bend is at the ball joint, as a real foot's), and it stops
+## where the foot stands PITCH_MAX deg off level (ankle over ball; the rest foot stands 27 deg): a real foot's range, from the
+## real film (tools/feetfix1_real.py, docs/FEETFIX1_RESULT.md). Every foot the rig moves (pin, carry, roll) keeps its toes' turn.
 
 var heels := [0.0, 0.0]        # m each heel lifts: [lead (left), rear (right)]
 var roll := 0.0                # rad the chest turns about the up axis
@@ -33,6 +38,8 @@ var home_q: Array = []         # global foot turns at the guard
 var home_arm := {}             # bone -> local turn at the guard
 var lift_seen := [0.0, 0.0]
 var feet := [Vector3.ZERO, Vector3.ZERO]   # THINKLIFE5: world m each foot (lead, rear) is carried off its place (tools/pics2d_life_travel.gd)
+var pitch_max := 40.0           # FEETFIX1: deg off level a foot on its ball may stand (ankle over ball; rest 27 + 13: 42 left a hop's lead foot 16 deg past the shin)
+var home_b: Array = []          # FEETFIX1: skeleton space balls at the guard (a ball within 1.5 cm of its guard height is down)
 
 
 func _process_modification() -> void:
@@ -44,6 +51,7 @@ func _process_modification() -> void:
 	if capture:
 		home_a = legs.map(func(ids): return skel.get_bone_global_pose(ids[2]).origin)
 		home_q = legs.map(func(ids): return skel.get_bone_global_pose(ids[2]).basis.get_rotation_quaternion())
+		home_b = toes.map(func(tb): return skel.get_bone_global_pose(int(tb)).origin if int(tb) >= 0 else Vector3.ZERO)
 		home_arm = {}
 		for b in rear_arm:
 			if int(b) >= 0:
@@ -57,6 +65,7 @@ func _process_modification() -> void:
 	var pinned := pin and home_a.size() == legs.size()
 	if dip != 0.0 or sway != Vector3.ZERO or heel_on or pinned:
 		var targets: Array = []
+		var toe_g: Array = toes.map(func(tb): return skel.get_bone_global_pose(int(tb)).basis.get_rotation_quaternion() if int(tb) >= 0 else Quaternion.IDENTITY)
 		for i in legs.size():
 			var ag := skel.get_bone_global_pose(legs[i][2])
 			var a: Vector3 = ag.origin
@@ -78,14 +87,19 @@ func _process_modification() -> void:
 				a += off
 				ball += off
 			var hl: float = float(heels[i])
-			if hl > 0.0:   # the heel rolls up about the ball of the foot: the toe stays where it stood
+			var down: bool = pinned and home_b.size() == legs.size() and (ball - (home_b[i] as Vector3)).dot(up_s) < 0.015
+			if hl > 0.0 or down:   # the heel rolls up about the ball of the foot: the toe stays where it stood
 				var v := a - ball
 				var vu := v.dot(up_s)
 				var vh := v - up_s * vu
 				if vh.length() > 1e-4:
 					var hd := vh.normalized()
-					var th := asin(clampf((vu + hl) / v.length(), -1.0, 1.0)) - atan2(vu, vh.length())
-					var q := Quaternion(hd.cross(up_s).normalized(), th)
+					var p0 := atan2(vu, vh.length())
+					var pm := deg_to_rad(pitch_max)
+					var p1 := maxf(p0, minf(asin(clampf((vu + hl) / v.length(), -1.0, 1.0)), maxf(p0, pm))) if hl > 0.0 else p0
+					if down and p1 > pm:   # FEETFIX1: a planted foot on its ball stands no steeper than a real foot (the take's push-off)
+						p1 = pm
+					var q := Quaternion(hd.cross(up_s).normalized(), p1 - p0)
 					a = ball + q * v
 					fq = q * fq
 			targets.append([a, fq])
@@ -96,6 +110,8 @@ func _process_modification() -> void:
 			skel.set_bone_pose_position(hips, skel.get_bone_pose_position(hips) + pb.inverse() * move)
 		for i in legs.size():
 			_reach3(skel, legs[i], targets[i][0], targets[i][1])
+			if int(toes[i]) >= 0:   # FEETFIX1: the toes keep their keyed turn (the foot moved under them: the bend is at the ball)
+				skel.set_bone_pose_rotation(int(toes[i]), ((targets[i][1] as Quaternion).inverse() * (toe_g[i] as Quaternion)).normalized())
 			if pinned:
 				lift_seen[i] = maxf(float(lift_seen[i]), ((targets[i][0] as Vector3) - (home_a[i] as Vector3)).dot(up_s))
 	var fwd_s := (xf.basis.inverse() * fwd).normalized() if fwd != Vector3.ZERO else Vector3.ZERO
