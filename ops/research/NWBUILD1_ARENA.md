@@ -680,7 +680,7 @@ R7  <U-P MACHINE IN THE POCKET>  (10 in A)     R7  <U-C MATADOR'S ANSWER>  (10 i
 | A1a | **Low first** | `[A-UP: A1]` While Dig & Rise is slotted: using it on BODY costs **-1 breath** (2 -> 1) | Breath bucket -1 max, floor 1; replaces SP discount |
 | C1 | **Left Body Hook** | `[CARD]` Teaches `left_body_hook` (table 3.3) | Deck / copy caps |
 | P3 | **Ring cutter** | `[PASSIVE]` `cage_cut` gets **+1 control score** when opponent is at **MID** | Replaces Power 4's +1 if both owned (same-kind) |
-| A2 | **Swarm Wave** (`BOX-P2`) | `[ACTIVE]` **1 AP, 1 breath, CD 3**, SETUP (standing / clinch): arms `pw` (the `pressure_wave` rule: after your **2nd punch committed this turn**, next punch this turn gets **+2 attack score**) | Uses existing `arm.pw / pwReady`; no damage add-on (`pwDmg` omitted on the ability version) |
+| A2 | **Swarm Wave** (`BOX-P2`) | `[ACTIVE]` **0 AP, takes 1 strip place, 1 breath, CD 3**, SETUP (standing / clinch): arms `pw` (the `pressure_wave` rule: after your **2nd punch committed this turn**, next punch this turn gets **+2 attack score**) | Uses existing `arm.pw / pwReady`; `f.arm` clears at your next turn start, so it sits before the boosted punch; no damage add-on (`pwDmg` omitted) |
 | A1b | **Rib opener** | `[A-UP: A1]` If Dig & Rise lands on **BODY**, opponent's next `slip` / `step_out` before your next activation costs **+1 breath** | One status at a time; replaces itself, never stacks with Chop tax above existing `chopStack` rule |
 | F1 | **Hook stamp** | `[FAMILY]` Every Hook-family card (`hook`, `left_body_hook`, `check_hook`, `overhand`) gets **+1 damage** | Replaces SP heavy +1 in the card bucket (HEAD <= +1; BODY/LEGS <= +2 with Power 6) |
 | A2a | **Two-punch tell** | `[A-UP: A2]` Swarm Wave arms its +2 attack-score punch after **1 earlier punch on this strip** instead of 2 | Turn-local only; still needs an earlier punch, so it never boosts slot 1 |
@@ -766,5 +766,158 @@ one-art probe before their 38 nodes are written in full; ARTS_SCOPE's ruling put
   **52–58%** (ARTS_SCOPE signature bar; > 60% = over-tuned, < 51% = dead nodes); early endings **<= +5** over TEST 1.8;
   best fixed plan **<= 55%** target / **<= 60%** hard cap (including `Swarm Wave -> 2 punches` and `feint -> straight`
   scripts); Read premium **>= +8**; every node clicked in >= 5% of its tree's bouts or flagged for redesign.
+
+---
+
+## 4. Abilities: what an "active with a cooldown" is in a turn-based card duel
+
+### 4.1 The rule in plain words [proposal]
+
+An **active ability** is a **Signature move or corner call you always carry**, learned from an `[ACTIVE]` node and **equipped
+in one of your 3 Signature slots**:
+- **Slots:** **2 slots** from fighter creation; **slot 3** opens at **Level 8 or your first real grade**, whichever comes
+  first. Both arts share the same 3 slots (never 3 per art - in an MMA duel your corner cannot call six specials at once).
+- **Always beside your basics, never in the draw pile:** slotted abilities sit in a dock of 3 card faces next to Step / Cover
+  / Study (the same presentation pattern as `rules.kit`). They **do not** take one of your 7 hand places, are never drawn and
+  never discarded under hand limit, and are not in `draw` / `discard`.
+- **Paid like a real card:** playing one uses its **AP**, takes **strip width `max(1, ap)`**, pays **breath** (including
+  off-range if it is a strike stretched one step, second-art **+1 breath** if from an ungraded second art, Chop / LIMPING
+  taxes) and any **Momentum** cost. Each slot can be used **at most once per activation**. It goes through the exact same
+  `checkPlan` both-outcomes legality check (`success` / `fail` copies) and can fizzle mid-strip for a named reason just like a
+  hand card.
+- **At most 1 reaction-type ability** may be slotted. Using it spends your **ordinary reaction token** (or LIVE 1.6's second
+  answer after a Read) and obeys `narrow`, `contestOdds` (FULL 10–90%), `specCounter` and `readStakes` / `stakesSpecOnly`
+  exactly like a fitting specialist card in hand. It never grants an extra answer by itself.
+- **Once-a-bout actives** carry `once_fight` and count toward the global **at most 2 once-a-bout effects** across deck,
+  thresholds and slots. **Speed 10 Blitz** counts as one such effect.
+
+### 4.2 Cooldown clock - exact tick, display and off-by-one definition [proposal]
+
+`CD N` means **"unavailable for your next N own activations"**:
+- When you **commit** the ability on your activation `t`, set `clock = N + 1` (your activation `t` has already had its start
+  tick). While used / cooling, the card face and his public plate show **`IN k`**.
+- At **`startActivation` of each of your later activations**, `clock -= 1`. If `clock <= 0`, it flips to **`READY`** and is
+  legal that turn.
+- **No reset or bonus tick at the bell:** round 2 turn 1 is simply your 5th activation. **No jab, hit, block or knockdown
+  pushes or pulls an ability clock** (COOLDOWN1 / C-arm measured the jab-push loop at 55.8–59.8% for the out-fighter).
+  `[A-UP]` nodes never reduce `CD` below **CD 1** (none of Boxing's A-UPs reduce CD).
+- If a committed ability **fizzles** because an earlier slot changed range/position on both-outcome-legal plans, AP/breath
+  are spent as committed and the clock still starts (same honesty rule as fizzled hand cards; refusal reasons are logged).
+
+| Your activations after playing on **R1 T1** | R1 T2 | R1 T3 | R1 T4 | R2 T1 | R2 T2 | Most uses if opened R1 T1 |
+|---|---|---|---|---|---|---|
+| **CD 1** | `IN 1` (out) | **READY** | `IN 1` if replayed T3 | **READY** | out | **2 per round** (T1, T3) |
+| **CD 2** | `IN 2` (out) | `IN 1` (out) | **READY** | out if replayed T4 | out | **1–2 per round** (T1 -> T4 -> R2 T3) |
+| **CD 3** | `IN 3` (out) | `IN 2` (out) | `IN 1` (out) | **READY** | out if replayed R2 T1 | **1 per round** (T1 -> R2 T1 -> R3 T1) |
+
+Played late instead (e.g. **CD 2 on R1 T4**): R2 T1 `IN 2`, R2 T2 `IN 1`, R2 T3 `READY`.
+
+### 4.3 Telegraph / wind-up, and why deck copies still matter [proposal]
+
+- **Public readiness:** any slotted **offensive** ability shows a plain named chip under your plate: **`DIG & RISE · READY`**
+  or **`DIG & RISE · IN 2`**, no glow. Setup actives show **`CORNER · 2/3 READY`** with names on hover; reaction actives show
+  their family badge (`CHECK`, `SPRAWL`) and clock. `bots.mjs` public-knowledge counts include slotted abilities and clocks,
+  just as `rules.kit` is public today.
+- **The `SIG` notch (wind-up):** when an **offensive** ability is on your committed strip, its `?` back carries a small
+  **`SIG`** corner notch alongside the usual `ATTACK` / `STRIKE` or `GRAPPLE` (and never shows target or exact name without a
+  Read or scout). The defender learns "when Dig & Rise is READY and he closes to CLOSE, that `SIG` punch is live", can spend
+  a **Read** on it, hold a fitting answer, or manage range. This is ARTS_SCOPE's *Signature with a wind-up* and C-arm's
+  *threat ring* applied to our own actives.
+- **Deck card vs slotted ability:** a deck attack can exist in **2 copies**, has **no cooldown once in hand**, adds Load 0,
+  and carries **no `SIG` notch**, but you must draw it. An ability is **guaranteed access** on a known clock, at the price of
+  **1 of 3 slots**, **Fight Load** (5.2), a fixed rest between uses and a visible tell. Neither strictly replaces the other.
+
+### 4.4 Worked abilities [proposal]
+
+**1. `BOX-P1` Dig & Rise - Boxing Pressure strike (1 AP, 2 breath, CD 2; CLOSE / STANDING, CLINCH; BODY or HEAD; base dmg 3, `hit +0`, `crit +1`, heavy strike).**
+- **Rule:** targets **BODY** normally; if an earlier slot on this strip **landed BODY damage**, it may target **HEAD** with
+  **+1 attack score** (printed on the ability; A1b adds its breath tax when used on BODY; A1a makes BODY use cost 1 breath).
+- **Numbers (National Pressure Boxer: Power 8 / Craft 7 / Speed 5; Boxing SP = `2*6 + 5 = 17` -> Step +1) vs `D = 3`:**
+  - Step +1 heavy gives **+1 damage** -> base becomes **4**; Power 6 zone threshold adds **+1 on BODY** -> **5 BODY / 4 HEAD**
+    (F1 Hook stamp would **replace**, not add to, the Step +1 damage).
+  - Attack score to BODY: `0 + BAND(7)=3 + pmod(BAND(5)=2)=-1 = 2` -> `68 + 7*(2-3) =` **61%**, **5 BODY**, **2 breath**
+    (**1** with A1a).
+  - Attack score to HEAD after `body_jab` landed: `1(condition) + 3 - 1 = 3` -> **68%**, **4 HEAD**, **2 breath**.
+- **Worked strip at CLOSE:** `body_jab` (slot 1: 1 AP, 1 breath, 2 BODY) -> `Dig & Rise` HEAD (slot 2: 1 AP, 2 breath, 4 HEAD,
+  builds Combo links as punches land) -> `hook` BODY (slot 3: 1 AP, 2 breath, `3+1+1 = 5 BODY`). Total **3 AP, 5 breath**,
+  before any Combo-link damage. **His answers:** `body_shell` (+1 if P2) threatens slot 1; stepping out / clinch break denies
+  CLOSE; a Read on the `SIG` back with `high_guard` / `slip` stops Dig & Rise and takes `readStakes 3`. Clock: used R1 T1 ->
+  out R1 T2–T3 -> **READY R1 T4**.
+
+**2. `BOX-C1` Pull Counter - Boxing Counter strike (1 AP, 2 breath, CD 3; MID / STANDING; HEAD; base dmg 3, `hit +1`, `crit +0`, heavy strike).**
+- **Condition:** met if on his last activation he **missed or was PARTIAL/FULL-stopped on a SLOW or >= 3-breath attack**.
+  When met: **+1 damage** (condition and SP heavy +1 share the card bucket: `3 + max(1, 1) =` **4 HEAD**, never 5 from those
+  two) and on land step **MID -> LONG** (illegal to retreat if you are pinned at `CAGE_PRESSURE 3`, which `checkPlan` flags);
+  **B1b** makes the conditioned play cost **1 breath**. **B1a** lets it be played from **CLOSE** for base damage, stepping
+  CLOSE -> MID.
+- **Numbers (National Counter Boxer: Power 6 / Craft 8 / Speed 7; SP = `2*4 + 6 = 14` -> Step +1) vs `D = 3`:**
+  `A = 1 + BAND(8)=4 + pmod(BAND(7)=3)=0 = 5` -> `68 + 7*(5-3) =` **82%** hit, **4 HEAD**, **1 breath** with B1b (2 without),
+  then **LONG** on land. Used R1 T1 -> `IN 3 / 2 / 1` on R1 T2–T4 -> **READY R2 T1**.
+- **His counterplay:** do not feed the condition with naked SLOW heavies; pin him at `CAGE_PRESSURE 3` so the exit is
+  barred; throw FAST body punches / kicks or feints; takedown against his Grappling-2 base if he neglected mat defence.
+
+**3. `BOX-P2` Swarm Wave - Boxing Pressure setup (0 AP, takes 1 strip place, 1 breath, CD 3; STANDING / CLINCH).**
+- Arms `arm.pw`: after your **2nd punch this activation** (**1st** with A2a), your **next punch this activation** gets
+  **+2 attack score** (existing `pwReady`; unlike the rare `pressure_wave` card, **no `pwDmg` damage add-on**). A2b adds
+  **+1 CAGE_PRESSURE** if that boosted punch lands while his back is already to the cage.
+- **Worked strip:** `f.arm` clears at your next `startActivation`, so Swarm Wave must sit **before** the punch it boosts.
+  At **0 AP / width 1 / 1 breath**: `jab` (slot 1: 1 AP, 1 breath) -> `cross` (slot 2: 1 AP, 2 breath) -> `Swarm Wave`
+  (slot 3: 0 AP, width 1, 1 breath; sees `f.punches == 2` and arms `pwReady`) -> `hook` (slot 4: 1 AP, 2 breath, **+2 A**).
+  Total **3 AP, 4 places, 6 breath** (`slots = 4` in v18; under a 3-place strip rule, A2a enables the 3-card version
+  `jab -> Swarm Wave -> hook` at 3 places, 4 breath). No damage is added beyond normal Hook / Combo rules.
+
+**4. `KB-L3` Shin Check & Return - Dutch Kickboxing reaction ability (REACTION, `check_kick` profile, CD 3; uses your normal reaction token).**
+- Answers `LOW_KICK` (first family under `narrow`); gets **+1 reaction score** over your printed `check_kick` (inside the +1
+  build reaction cap; FULL clamp 90%). On a **FULL without a Read**, arms **Return**: your first `low_kick` before the end of
+  your next activation gets **+1 attack score** (replaces other build hit points where capped). With a **Read**, it is a sure
+  stop + `readStakes 3` exactly like a fitting specialist in hand, and arms **no** extra Return.
+- **Why it does not break defence:** holding it costs one of your 3 slots and your **1 reaction-ability** allowance; after one
+  check it sits out **3 of your turns** (e.g. answered his R1 T1 -> unavailable vs his R1 T2? defender acts once per enemy
+  activation: checked on your T1 defence -> cooling through your T1, T2, T3 defences -> back on your **T4** defence? Reaction
+  clock ticks on **your `startActivation`**, and you defend **after** your activation: checked during his activation following
+  your T1 -> set `clock = CD = 3` (not `CD + 1`, since your T1 start already passed): your T2 defence `IN 3` -> tick T2 start
+  to 2? Exact reaction rule: **set `clock = CD + 1` on use as well**; your next start ticks it to `CD`, so you defend without
+  it for **CD** enemy turns - `CD 3` used vs his R1 T1: out vs his R1 T2 (`IN 3`), R1 T3 (`IN 2`), R1 T4 (`IN 1`), **READY vs
+  his R2 T1**). While it rests you still have Basic Cover / hand answers.
+
+**5. `BJJ-G2` Triangle Trap - BJJ Guard & Submissions active (2 AP, 3 breath, CD 3; CLOSED_GUARD_BOTTOM; `control 3` SUB).**
+- **Rule:** normal submission (`subMax 3`, `subMinus 8`); if you already attempted an `ARM_SUB` or `NECK_SUB` earlier **this
+  bout** that did not finish, **+1 control score** (inside the +2 build control cap, replacing one SP point where capped).
+  Builds BJJ Submission threat under existing `thrPull` rules whether it finishes or not; at Threat 3 it doubles progress and
+  ignores Basic Cover **only because of the existing BJJ meter**, never because it is an ability.
+- **Numbers (Title BJJ: Grap 10 / Craft 8 / Power 3; SP = `2*8 + 6 = 22` -> Step +2):** `ctrlAtt = 3 + BAND(10)=5 +
+  pmod(BAND(8)=4)=0 + 2(cap) = 10`. Vs Boxer (`Grap 2 / Craft 8`: def `1 + 0 = 1`): `50 + 6*9 - 8 ->` **90%** clamp; vs BJJ
+  mirror (`def 4 + 0 = 4`): `50 + 6*6 - 8 =` **78%**. Costs **2 AP + 3 breath**, so from closed guard it leaves **1 AP** for
+  `close_guard`, `focus` or `recover_breath`; `hip_escape_reaction` / `arm_defence` / sweep / stand-up remain live answers,
+  and a failed try still advances referee / Threat bookkeeping as printed.
+
+### 4.5 Bot handling, search cost and ability probe [proposal]
+
+- **One state, both bots:** `abi = [{ id, clock, usedAct }]` lives on `f`, is cloned in `cloneState` / `cloneF`, ticks in
+  `startActivation`, and is checked by the same `canPlay` / `legalNow` / `staCost` / `oddsFor` / `attackForContest` functions.
+  LOOKAHEAD therefore prices cooldown loss automatically over its search horizon instead of needing a special case.
+- **GREEDY anti-dump:** GREEDY is myopic, so its one-turn valuation subtracts **`0.35 x CD`** value points when committing a
+  non-finishing setup/burst ability (otherwise GREEDY fires all three on turn 1 and skews LOOKAHEAD-vs-GREEDY).
+- **Branching-factor brake:** up to 3 extra always-available cards multiply strip permutations. Before exact lookahead, rank
+  candidate abilities with `sim.mjs`'s single-card EV and keep at most **2 setup/burst abilities per candidate plan** plus all
+  legal strikes/grapples; cache plans by `(range, pos, bucket(sta), apLeft, abiReadyMask)`. Target: median LOOKAHEAD planning
+  time **<= 1.5x** TEST 1.8 per 1,000 bouts on the harness; if exceeded, prune duplicate setup orderings (commuting setups
+  resolve in canonical order in bot search only - player order is untouched).
+- **Probe arms:** **A0** (SP + trees, 0 actives slotted), **A2** (2 slots), **A3** (3 slots), each on Boxing first then one
+  active family per other art. **Bars:** A3 vs A0 at equal AttrP & MP **+3 to +6** points (**52–58%** mirror ceiling per
+  ARTS_SCOPE); no single active alone **> +4** points at equal budget; no active slotted in **> 65%** of all winning cross-art
+  builds (mandatory-slot check); fixed rotation scripts (`fire every READY active ASAP`, `Dig & Rise whenever CLOSE`, `hold
+  Tape Call for round 3`) **<= 55%** target / **<= 60%** hard fail; Read premium **>= +8** (a `SIG` notch should make Reads
+  sharper, not autopilot); DEADTURN2 no-attack **<= 10%** (setup actives count as useful non-attacks only when their armed
+  effect changes a copy state, per D2); early endings **<= +5** over TEST 1.8.
+
+### 4.6 Ability loops and caps (summary for section 4)
+
+- **Guaranteed READY active -> skip waiting on draw -> reliable opener -> want more actives.** Caps: **3 shared slots** (2
+  early), AP + strip place + breath + Momentum paid, fixed own-turn clock (**CD 2** skips two own activations and is READY on the next one: R1 T1 -> R1 T4), no bell reset, no jab
+  clock-push, `SIG` telegraph, Fight Load cost, deck copies hold 2x without clocks.
+- **Reaction active -> safer defence -> hold token for it -> fewer answers while it rests.** Caps: 1 reaction slot, normal
+  reaction token (or post-Read second), `CD 3` = misses 3 enemy turns after use, FULL <= 90%, no extra Read payoff beyond
+  standard fitting-specialist rules.
 
 ---
