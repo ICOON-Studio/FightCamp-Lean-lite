@@ -462,6 +462,8 @@ func _input(e: InputEvent) -> void:
 		used = k == KEY_ESCAPE
 		if used:
 			go("back")
+	elif k == KEY_ESCAPE and bool(host.get_meta("log_open", false)):   # HUDCLEAN1: Esc shuts the log window first
+		preload("res://scripts/ui/mmaduel/PCClean.gd").set_log(host, false)
 	elif host.pick_ov != null and k == KEY_ESCAPE:
 		host.pick_ov.queue_free()
 		host.pick_ov = null

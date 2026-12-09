@@ -4,7 +4,7 @@
 // (img/arena/ropes.webp, made by make_arena.py), cage-side banners at the sides (img/arena/banner.svg) and camera flashes
 // in the crowd on the big moments. The middle, where the men stand, stays plain: no flash and no banner there.
 // Godot: a Node2D under the fighters: a crowd shader or a few hundred Sprite2D silhouettes with a sine sway, a flash sprite pool.
-const BGK = 1920 / 1344, BGY = -135;   // #ringbg: 1344 px painting scaled to 1920 wide, 135 px up
+const BGK = 1920 / 1344, BGY = -75;    // #ringbg: 1344 px painting scaled to 1920 wide, 75 px up (HUDCLEAN1: was 135 - the ropes 60 px lower)
 let cv = null, cx = null, people = [], flashes = [], raf = 0, last = 0, freeze = false;
 const MEN = [700, 1260];                // the men's band (frame x): nothing flashes there
 export function initArena(frame, opts = {}) {

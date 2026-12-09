@@ -12,7 +12,8 @@ const B := preload("res://scripts/ui/mmaduel/PCBoard.gd")
 const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 const KDC := preload("res://scripts/ui/mmaduel/PCKdCost.gd")   # COMEBACK2: 2 places after a knockdown
 const F5 := preload("res://scripts/ui/mmaduel/PCFive.gd")   # FIVEFIX1: the range sentence
-const RF := preload("res://scripts/ui/mmaduel/PCRuleFix.gd")   # RULEFIX1 C: the answer cards you hold that cannot answer now
+const RF := preload("res://scripts/ui/mmaduel/PCRuleFix.gd")
+const CLEAN := preload("res://scripts/ui/mmaduel/PCClean.gd")   # HUDCLEAN1: a hover on every card name   # RULEFIX1 C: the answer cards you hold that cannot answer now
 static var _rc: Dictionary = {}   # DEADTURN2 (TEST 1.8): the turn whose hand rows tag a strike one range out (MDOdds.stretched)
 
 
@@ -235,14 +236,15 @@ static func _hand(v: Control, st: Dictionary, pi: int, u) -> void:
 		if ids.has(c.id):
 			continue
 		if c.kind == "REACTION":
-			if not ans.has(c.name):
-				ans.append(c.name)
-		elif not off.any(func(x): return x.begins_with(str(c.name) + " ")):
-			off.append(str(c.name) + " " + K.cl(OP.why_not(st, pi, u.draft, iid), Color("#c98f6a")))
+			if not ans.any(func(x): return x[0] == str(c.name)):
+				ans.append([str(c.name), c.id])
+		elif not off.any(func(x): return x[0].begins_with(str(c.name) + " ")):
+			off.append([str(c.name) + " " + K.cl(OP.why_not(st, pi, u.draft, iid), Color("#c98f6a")), c.id])
+	# HUDCLEAN1 (owner: "what guard pass does, it has no tooltip"): every name on these lines has its card's hover
 	if not off.is_empty():
-		_line(v, K.cl("NOT NOW  ", Color("#8a9ab5")) + "   ".join(off), 12)
+		CLEAN.tip_line(v, u, K.cl("NOT NOW  ", Color("#8a9ab5")), off, 12)
 	if not ans.is_empty():
-		_line(v, K.cl("ANSWERS  ", Color("#8a9ab5")) + ", ".join(ans), 12)
+		CLEAN.tip_line(v, u, K.cl("ANSWERS  ", Color("#8a9ab5")), ans, 12, ", ")
 
 
 ## his turn: the slot, his card if read, your answers with their numbers
@@ -287,7 +289,7 @@ static func _answer_panel(v: Control, holder: Control, u, q) -> void:
 	var why2: String = A3.second_why(st.rules, st.f[d], OP.chain_blocks(st, d, k))   # ANSWER3: the second answer's why
 	if why2 != "" and opts.is_empty():
 		_line(v, why2, 16, K.WHY)
-		_not_now(v, st, d, k, opts)
+		_not_now(v, st, d, k, opts, u)
 		return
 	if gone != "" and tok:
 		_line(v, gone, 16, K.WHY)
@@ -333,18 +335,21 @@ static func _answer_panel(v: Control, holder: Control, u, q) -> void:
 			nums = K.bb(str(gv.fit) + "%", 21, K.TXT) + " fits   " + K.bb("~" + str(gv.full) + "%", 21, K.TXT) + " stops   " + K.cl(", ".join(W.answers(st.rules, rc)), Color("#c3ccd9"))
 		rows.append(opt_row(u, {"card": rc, "n": {}, "basic_tag": rc.get("basic", false)}, "ans:" + str(iid), false, iid == best_a, nums, tipk))
 	_list(v, rows, 3 if known else 4)
-	_not_now(v, st, d, k, opts)
+	_not_now(v, st, d, k, opts, u)
 
 
 ## RULEFIX1 C: the answer cards you hold that cannot answer now - the hand's NOT NOW look, each with its reason
-static func _not_now(v: Control, st: Dictionary, d: int, k: int, opts: Array) -> void:
+static func _not_now(v: Control, st: Dictionary, d: int, k: int, opts: Array, u = null) -> void:
 	if st.f[d].token <= 0:
 		return
 	var parts: Array = []
 	for x in RF.held_off(st, d, k, opts):
-		parts.append(str(x.name).to_upper() + " " + K.cl(x.why, K.WHY))
+		parts.append([str(x.name).to_upper() + " " + K.cl(x.why, K.WHY), x.get("id", "")])
 	if not parts.is_empty():
-		_line(v, K.bb("NOT NOW", 15, K.WHY) + "  " + "   ".join(parts), 14)
+		if u == null:
+			_line(v, K.bb("NOT NOW", 15, K.WHY) + "  " + "   ".join(parts.map(func(x): return x[0])), 14)
+		else:
+			CLEAN.tip_line(v, u, K.bb("NOT NOW", 15, K.WHY) + "  ", parts, 14)
 
 
 static func right(holder: Control, u, s: Dictionary, q) -> void:

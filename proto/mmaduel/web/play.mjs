@@ -20,6 +20,7 @@ import { initHudEdit } from './hudedit.mjs';
 import { initHelp } from './help.mjs';
 import { initMenu } from './menu.mjs';   // S607: intro, main menu, settings, pause (owner: 'build a proper intro/landing/menu')
 import { logHTML } from './flog.mjs';
+import { initClean, renderClean, slimBadge, cleanTip } from './hudclean.mjs';   // HUDCLEAN1: the stage cleared
 import { planOptions, forTarget, targetOpts, repair, cardNumbers, planAP, planSlots, whyNot, targetOf, answerOptions } from './options.mjs';
 import { POS, fizzleWhy, does } from './words.mjs';
 import { fizzleExtra, emptyWhy, refusedWhy } from './rulefix.mjs';   // RULEFIX1: taxed fizzles, empty cards, an answer that did nothing
@@ -59,9 +60,10 @@ async function boot() {
   await holoReady;
   if (C.rules.sigStyle || C.rules.guardPool) $('#frame').classList.add('v15');   // V15MIX1: the meter / Guard row under each panel
   stage = new Stage($('#stage'), (t) => onTarget(t));
+  initClean($('#frame'), U, stage);
   initArena($('#frame'), { freeze: U.freeze }); initHitFx($('#frame'), stage, U, { freeze: U.freeze }); initShow($('#frame'), stage);
   await initGauntlet({ U, start, showPick, setRules });
-  initTips($('#frame'), (k) => (k.startsWith('g') ? gauntletTip(k) : k === 'res:CHANGES' ? { title: 'WHAT CHANGED', rows: CHANGES.map((c) => ['v' + c[0], '']), foot: CHANGES[0][1] } : k === 'res:RULESET' ? { title: 'RULES', rows: [], foot: 'Which rules the fight uses. LIVE is the game as it plays now; TEST is the next rules being tried. Your pick stays in the address, so a link plays the same rules.' } : k.startsWith('rv:') ? { title: 'RULES ' + rulesTag(RULESETS.find((r) => r.v === k.slice(3)) || { v: k.slice(3) }), rows: [], foot: (RULESETS.find((r) => r.v === k.slice(3)) || {}).line || '' } : k === 'res:SEED' ? { title: 'BOUT No.', rows: [], foot: 'The number deals the cards and the computer\'s dice. The same number and the same choices play the same bout.' } : tipFor(U, k)));
+  initTips($('#frame'), (k) => (k.startsWith('hc:') ? cleanTip(U, k) : k.startsWith('g') ? gauntletTip(k) : k === 'res:CHANGES' ? { title: 'WHAT CHANGED', rows: CHANGES.map((c) => ['v' + c[0], '']), foot: CHANGES[0][1] } : k === 'res:RULESET' ? { title: 'RULES', rows: [], foot: 'Which rules the fight uses. LIVE is the game as it plays now; TEST is the next rules being tried. Your pick stays in the address, so a link plays the same rules.' } : k.startsWith('rv:') ? { title: 'RULES ' + rulesTag(RULESETS.find((r) => r.v === k.slice(3)) || { v: k.slice(3) }), rows: [], foot: (RULESETS.find((r) => r.v === k.slice(3)) || {}).line || '' } : k === 'res:SEED' ? { title: 'BOUT No.', rows: [], foot: 'The number deals the cards and the computer\'s dice. The same number and the same choices play the same bout.' } : tipFor(U, k)));
   initFx($('#frame'), { freeze: U.freeze });
   initHudEdit($('#frame'));
   initHelp($('#frame'));   // S607: HOW TO PLAY
@@ -294,21 +296,8 @@ function header(s, q) {
   if (s.over) return '<span>THE FIGHT IS OVER</span>';
   return s.active === U.human ? '<span class="you">YOUR CARDS</span>' : '<span class="him">HIS CARDS</span>';
 }
-function badge(s, q) {
-  const H = U.human, R = U.R;
-  const ko = s.kd && s.over && /^(KO|TKO)/.test(s.over.method || '');   // REVIEWFIX2 3: the bout ended on it
-  let pos = s.kd ? (ko ? 'KNOCKOUT' : 'KNOCKDOWN') : s.ground ? POS[s.ground.pos].toUpperCase() : s.clinch ? 'CLINCH' : 'STANDING';
-  let sub = s.kd ? (s.kd.down === H ? (ko ? 'you are out' : 'you are down') : (ko ? 'he is out' : 'he is down')) : s.ground ? (s.ground.top === H ? 'you on top' : 'he is on top') + (/GUARD$/.test(s.ground.pos) ? (s.ground.top === H ? ', in his guard' : ', in your guard') : '') : s.clinch ? 'close: knees, throws, the cage' : s.range.toLowerCase() + ' range';
-  let extra = '';
-  if (s.sub) extra += '<div data-tip="res:SUB" class="bsub ' + (s.sub.att === H ? 'you' : 'him') + '">' + (s.sub.att === H ? 'YOUR ' : 'HIS ') + (s.sub.type === 'ARM' ? 'ARM LOCK' : 'CHOKE') + ' <b>' + s.sub.progress + '/' + R.subMax + '</b></div>';
-  if (s.cage.on >= 0 && s.cage.n > 0) extra += '<div class="bsub" data-tip="res:CAGE">' + (s.cage.on === H ? 'YOU ARE' : 'HE IS') + ' ON THE CAGE <b>' + s.cage.n + '/3</b></div>';
-  if (q && q.t === 'commit') {
-    const F = rangeFacts(q.st, q.pi);   // REVIEWFIX2 1: an OFF RANGE strike is not "in reach"
-    extra += '<div class="breach" data-tip="res:REACH">' + (F.reach.length ? 'YOU REACH: ' + F.reach.slice(0, 5).join(', ') : F.price.length ? 'ONLY OFF RANGE: ' + F.price.slice(0, 4).join(', ') : 'NO ATTACK REACHES FROM HERE') + '</div>';
-  }
-  const rng = s.ground || s.kd ? '' : '<div class="brange" data-tip="res:RANGE">' + (s.clinch ? ['CLINCH'] : ['LONG', 'MID', 'CLOSE']).map((r) => '<span class="' + (s.clinch || r === s.range ? 'on' : '') + '">' + r + '</span>').join('') + '</div>';
-  $('#badge').innerHTML = '<div class="bpos" data-tip="pos:' + (s.kd ? 'KNOCKDOWN' : s.ground ? s.ground.pos : s.clinch ? 'CLINCH' : 'STANDING') + '">' + pos + '</div><div class="bwho">' + sub + '</div>' + rng + extra;
-}
+// HUDCLEAN1: one slim line under the top bar (hudclean.mjs slimBadge); its details in its hover
+function badge(s, q) { $('#badge').innerHTML = slimBadge(U, s, q); }
 export function render(s, q) {
   renderHud($('#frame'), s, U);
   stage.draw(s, U.human);
@@ -329,6 +318,7 @@ export function render(s, q) {
     const el = $('#flog'); el.innerHTML = logHTML(U.duel.log, upto, U);
     const ls = el.querySelector('.flines'); if (ls) ls.scrollTop = ls.scrollHeight;
   }
+  renderClean(U, s, upto);   // HUDCLEAN1: the log's last line, the Guard meter
 }
 const rerender = () => U.q && render(snap(U.q.st, U.human), U.q);
 

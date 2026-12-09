@@ -41,7 +41,8 @@ export function initProfile(frame, U) {
     const who = e.target.closest && e.target.closest('#pYou .phol, #pYou .pkName, #pHim .phol, #pHim .pkName');
     if (!who || P.open >= 0) { P.hint.style.display = 'none'; return; }
     const me = !!who.closest('#pYou');
-    P.hint.innerHTML = '<div class="tt">' + (me ? 'YOUR CARD' : 'HIS CARD') + '</div><div class="tf">' + (me ? 'Click: your attributes, style, your own cards.' : 'Click: his attributes, style, his own cards.') + '</div>';
+    const F = U.C && U.ids ? U.C.fighters[U.ids[me ? U.human : 1 - U.human]] : null, tr = F && F.traits ? '<div class="tr"><span>edge</span><b class="up">+ ' + short(F.traits.edge) + '</b></div><div class="tr"><span>gap</span><b class="down">- ' + short(F.traits.gap) + '</b></div>' : '';   // HUDCLEAN1: the trait chips left the panel
+    P.hint.innerHTML = '<div class="tt">' + (me ? 'YOUR CARD' : 'HIS CARD') + '</div>' + tr + '<div class="tf">' + (me ? 'Click: your attributes, style, your own cards.' : 'Click: his attributes, style, his own cards.') + '</div>';
     P.hint.style.display = 'block';
     const k = (/scale\(([\d.]+)\)/.exec(frame.style.transform || '') || [0, 1])[1], fr = frame.getBoundingClientRect(), r = who.getBoundingClientRect();
     const x = (r.left - fr.left) / k, y = (r.bottom - fr.top) / k + 10;

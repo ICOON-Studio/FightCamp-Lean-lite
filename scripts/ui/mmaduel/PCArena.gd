@@ -8,7 +8,7 @@ extends Control
 const K := preload("res://scripts/ui/mmaduel/PCKit.gd")
 const DIR := "res://assets/ui/mmaduel/arena/"
 const BGK := 1920.0 / 1344.0
-const BGY := -135.0
+const BGY := -75.0   # HUDCLEAN1: the ring painting 60 px lower (was -135)
 const MEN := [700.0, 1260.0]
 
 var people: Array = []
@@ -32,7 +32,7 @@ func build() -> void:
 			people.append({"x": (i + rnd.call() * 0.6) * (1920.0 / row[3]), "y": row[0] + rnd.call() * 8.0, "s": row[1] * (0.85 + rnd.call() * 0.3),
 				"col": row[2], "ph": rnd.call() * 6.28, "sp": 0.6 + rnd.call() * 0.9, "w": 0.8 + rnd.call() * 0.4})
 	crowd = preload("res://scripts/ui/mmaduel/PCDraw.gd").new()
-	crowd.position = Vector2(0, 140)
+	crowd.position = Vector2(0, 200)   # HUDCLEAN1: was 140
 	crowd.size = Vector2(1920, 400)
 	crowd.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	crowd.fn = _draw_crowd

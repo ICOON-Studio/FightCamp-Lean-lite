@@ -1,0 +1,90 @@
+{
+ "close_before": {
+  "bad": [],
+  "over": []
+ },
+ "close_before_godot": {
+  "bad": [],
+  "coverPct": 20.7,
+  "men": [
+   351,
+   333
+  ],
+  "over": []
+ },
+ "ground_before": {
+  "bad": [],
+  "over": []
+ },
+ "ground_before_godot": {
+  "bad": [],
+  "coverPct": 20.7,
+  "men": [],
+  "over": []
+ },
+ "guard_before": {
+  "bad": [],
+  "over": []
+ },
+ "guard_before_godot": {
+  "bad": [],
+  "coverPct": 21.8,
+  "men": [
+   351,
+   333
+  ],
+  "over": []
+ },
+ "hover_body_before": {
+  "bad": [],
+  "over": []
+ },
+ "hover_body_before_godot": {
+  "bad": [],
+  "coverPct": 20.7,
+  "men": [
+   351,
+   333
+  ],
+  "over": []
+ },
+ "hover_self_before": {
+  "bad": [],
+  "over": []
+ },
+ "hover_self_before_godot": {
+  "bad": [],
+  "coverPct": 20.7,
+  "men": [
+   351,
+   333
+  ],
+  "over": []
+ },
+ "long_before": {
+  "bad": [],
+  "over": []
+ },
+ "long_before_godot": {
+  "bad": [],
+  "coverPct": 20.7,
+  "men": [
+   348,
+   333
+  ],
+  "over": []
+ },
+ "mid_before": {
+  "bad": [],
+  "over": []
+ },
+ "mid_before_godot": {
+  "bad": [],
+  "coverPct": 20.7,
+  "men": [
+   351,
+   333
+  ],
+  "over": []
+ }
+}

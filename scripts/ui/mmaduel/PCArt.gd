@@ -12,6 +12,7 @@ const Set := preload("res://scripts/ui/fight4/Fight4Set.gd")
 const Lay := preload("res://scripts/ui/fight4/Fight4Layers.gd")
 const T4 := preload("res://scripts/ui/mmaduel/PCText4.gd")
 const Ground := preload("res://scripts/ui/mmaduel/PCGround.gd")
+const CLEAN := preload("res://scripts/ui/mmaduel/PCClean.gd")   # HUDCLEAN1
 const RX := 1318.0                 # the page's ring box: its right edge (frame x), top 128, 640 px for 480 picture units
 const TOP := 128.0
 const PX := 640.0 / 480.0
@@ -44,7 +45,7 @@ func build(pace: float) -> void:
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_SCALE
 	bg.size = Vector2(1920, 1920.0 * tex.get_size().y / tex.get_size().x)
-	bg.position = Vector2(0, -135)
+	bg.position = Vector2(0, -75)   # HUDCLEAN1: 60 px lower (was -135)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 	var g := Gradient.new()   # #ringbg::after
@@ -82,6 +83,8 @@ func build(pace: float) -> void:
 	ground = Ground.new()
 	add_child(ground)
 	ground.setup(self, pace)
+	for n in [cam, ground]:   # HUDCLEAN1 (owner: "why the ropes are so high"): the men 10% bigger about their feet (PCClean)
+		CLEAN.scale_men(n)
 
 
 func cam() -> Control:
@@ -103,7 +106,7 @@ static func contact_at(s: Dictionary, human: int, victim: int, zone: String) -> 
 	var h: float = b[3] - b[1]
 	var x: float = RX - (b[4] if zone == "HEAD" else (b[0] + b[2]) / 2.0) * PX
 	var y: float = TOP + (b[1] + (0.1 if zone == "HEAD" else (0.7 if zone == "LEGS" else 0.36)) * h) * PX
-	return Vector2(x, y)
+	return CLEAN.to_frame(Vector2(x, y))
 
 
 static func _fig_key(s: Dictionary) -> String:
@@ -113,7 +116,8 @@ static func _fig_key(s: Dictionary) -> String:
 ## a standing man's box in frame px [x0, y0, x1, y1] (the click zones, the finish's grey)
 static func man_box(s: Dictionary, human: int, seat: int) -> Rect2:
 	var b: Array = T4.FIG[_fig_key(s)]["blue" if seat == human else "red"]
-	return Rect2(RX - b[2] * PX, TOP + b[1] * PX, (b[2] - b[0]) * PX, (b[3] - b[1]) * PX)
+	var a: Vector2 = CLEAN.to_frame(Vector2(RX - b[2] * PX, TOP + b[1] * PX))
+	return Rect2(a, Vector2((b[2] - b[0]) * PX, (b[3] - b[1]) * PX) * CLEAN.SK)
 
 
 # ---- the waiting picture

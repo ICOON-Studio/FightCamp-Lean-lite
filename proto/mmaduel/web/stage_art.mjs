@@ -12,6 +12,24 @@ const ALT = { slipped: 'missed', rolled: 'missed', short: 'missed', ko: 'landed'
 const KD_SHIFT = { blue_knockdown: { 3: 0.69, 2: 0.69, 1: 0.69 }, red_knockdown: { 3: -0.33, 2: -0.67, 1: -0.86 } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const colOf = (p, human) => (p === human ? 'blue' : 'red');
+// HUDCLEAN1: both men's boxes in a two-man picture, from its alpha: [x0, y0, x1, y1, head x] in 480 picture units, blue = the
+// right-hand man in the picture (mirrored onto the left of the stage). Touching men are split at the thinnest column between them.
+const MS = 240;
+export function menBoxes(im) {
+  try {
+    const cv = document.createElement('canvas'); cv.width = cv.height = MS; const cx = cv.getContext('2d', { willReadFrequently: true });
+    cx.drawImage(im, 0, 0, MS, MS); const d = cx.getImageData(0, 0, MS, MS).data, col = new Array(MS).fill(0), on = (x, y) => d[(y * MS + x) * 4 + 3] > 40;
+    for (let x = 0; x < MS; x++) for (let y = 0; y < MS; y++) if (on(x, y)) col[x]++;
+    const xs = col.map((n, x) => (n > 2 ? x : -1)).filter((x) => x >= 0); if (xs.length < 8) return null;
+    const lo = xs[0], hi = xs[xs.length - 1], a = lo + Math.round((hi - lo) * 0.3), b = lo + Math.round((hi - lo) * 0.7);
+    let cut = a; for (let x = a; x <= b; x++) if (col[x] < col[cut]) cut = x;
+    const box = (x0, x1) => { let y0 = MS, y1 = 0; for (let x = x0; x <= x1; x++) for (let y = 0; y < MS; y++) if (on(x, y)) { if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      const yh = y0 + (y1 - y0) * 0.12; let sx = 0, n = 0; for (let x = x0; x <= x1; x++) for (let y = y0; y <= yh; y++) if (on(x, y)) { sx += x; n++; }
+      let c0 = x0, c1 = x1; while (c0 < x1 && col[c0] <= 2) c0++; while (c1 > c0 && col[c1] <= 2) c1--;
+      const k = 480 / MS; return [c0 * k, y0 * k, (c1 + 1) * k, (y1 + 1) * k, (n ? sx / n : (c0 + c1) / 2) * k]; };
+    return { red: box(lo, cut), blue: box(cut + 1, hi) };
+  } catch (e) { return null; }
+}
 
 export class StageArt {
   constructor(host, frame) {
@@ -69,7 +87,12 @@ export class StageArt {
   }
   warmRuns(names, urgent = true) { const fs = []; for (const n of names) { const r = this.ANIM && this.ANIM[n]; if (r) fs.push(...r.files); } return this.warm('anim', fs, urgent); }
   hideStand() { this.idleStop(); this.aimg.style.visibility = 'hidden'; this.layb.style.display = this.layr.style.display = 'none'; }
-  show(file, wide, m) { if (this.G.cur) this.G.off(); const a = this.aimg; this.layb.style.display = this.layr.style.display = 'none'; a.style.visibility = ''; a.classList.toggle('wide', !!wide); const u = this.url('anim', file); if (a.getAttribute('src') !== u) a.src = u; this.slide(a, m); }
+  show(file, wide, m) { if (this.G.cur) this.G.off(); const a = this.aimg; this.layb.style.display = this.layr.style.display = 'none'; a.style.visibility = ''; a.classList.toggle('wide', !!wide); const u = this.url('anim', file); if (a.getAttribute('src') !== u) a.src = u; this.slide(a, m); this.shown = { u, wide: !!wide, m }; if (this.onFrame) this.onFrame(this.shown); }
+  // HUDCLEAN1 (S610, owner on a white box and circle between the men: "wtf is this"): the click zones sit on the men in the
+  // picture SHOWN (the waiting take walks them about and the Mid take is slid back), measured from its own pixels, not the
+  // guard picture's fixed box. In picture units (480) like clips.mjs FIG, plus the slide in stage px.
+  slideOf(m) { const c = this.CAM, k = BOX / ((c && c.render_px) || 1024), a = (c && c.axis_px) || [325.18, -0.78]; return m ? [-m * a[0] * k * SCALE, m * a[1] * k * SCALE] : [0, 0]; }
+  measure(u) { return (this.MEAS || (this.MEAS = {}))[u] || (this.MEAS[u] = new Promise((ok) => { const im = new Image(); im.onload = () => ok(menBoxes(im)); im.onerror = () => ok(null); im.src = u; })); }
   // the old page's slide rule (fight4.html slideM): a red run rendered at Mid / Close is drawn back onto the pair's spot
   slideM(r, t) {
     if (KD_SHIFT[r]) return KD_SHIFT[r][this.d || 3];

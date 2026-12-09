@@ -1,0 +1,42 @@
+/* HUDCLEAN1 (S610, owner: "why the ropes are so high, the fight scene is covered by menus, fix this, use tooltips or modals for
+   things that can be hidden"): the stage cleared. Loaded after mmaduel.css / show.css. */
+/* THE STAGE: the men (their pictures, click zones, the ground) 10% bigger about their feet and 6 px lower (stage.mjs SK / SDY / SOY,
+   the individual scale / translate so the hit shake's transform still composes); the ring painting and the crowd 60 px lower */
+#stage { scale: 1.1; translate: 0 6px; transform-origin: 960px 450px; }
+#ringbg { background-position: 50% -75px; }
+#arena #crowd { top: 200px; }
+/* the click zones: invisible until hovered, then a soft tint ON the head / body / legs (no white box, no dashes) */
+svg.armed .zones.art.him .zone.on:hover rect.zs, svg.armed .zones.art.him .zone.on:hover circle.zs,
+svg.armed .zones.him .zone.on:hover .zs, svg.armed .zones.him .zone.on:hover circle.zs { fill: rgba(255, 209, 0, .14); stroke: rgba(255, 209, 0, .55); stroke-width: 2; stroke-dasharray: none; }
+svg.armed .zones.art.you .zone:hover .zs, svg.armed .zones.you .zone:hover .zs { fill: rgba(61, 127, 224, .12); stroke: rgba(141, 184, 255, .5); stroke-width: 2; stroke-dasharray: none; }
+/* THE POSITION: one slim line under the top bar (was a 520 x 130 box over the ring) */
+#badge, #frame.v15 #badge { top: 40px; left: 24px; width: auto; max-width: 900px; height: 34px; padding: 0 12px 0 10px; display: flex; align-items: center; gap: 10px;
+  background: rgba(5, 7, 12, .78); border-left: 5px solid var(--gold); clip-path: none; white-space: nowrap; }
+#badge .bpos { font-size: 26px; line-height: 30px; } #badge .bpos small { font: 15px Barlow, sans-serif; letter-spacing: .5px; color: var(--txt); margin-left: 4px; }
+#badge .brange { margin: 0; gap: 3px; } #badge .brange span { font-size: 17px; padding: 0 9px; line-height: 24px; }
+#badge .bsub { margin: 0; font-size: 14px; color: #ffd0cb; } #badge .bsub b { font-size: 20px; }
+/* THE FIGHT LOG: a window (LOG / L), the last line small at the stage's bottom-left edge */
+#flog, #frame.v15 #flog { display: none; }
+#flog.open, #frame.v15 #flog.open { display: flex; position: absolute; left: 460px; top: 140px; width: 1000px; height: 760px; z-index: 70; opacity: 1; background: #05070c; border: 2px solid #3a4a66; border-left: 6px solid var(--gold); }
+#flog.open .ftitle { font-size: 30px; padding: 10px 18px 4px; color: var(--gold); }
+#flog.open .flines { font-size: 17px; line-height: 23px; padding: 0 18px 14px; }
+#flog .lclose { position: absolute; right: 14px; top: 8px; font-size: 26px; color: var(--mut); cursor: pointer; }
+#flog .lclose:hover { color: #fff; }
+#flast { position: absolute; left: 24px; top: 452px; max-width: 620px; height: 28px; display: flex; align-items: center; gap: 10px; z-index: 3; font-size: 14px; color: #dfe6f1; white-space: nowrap; overflow: hidden; cursor: pointer;
+  paint-order: stroke fill; -webkit-text-stroke: 3px rgba(0, 0, 0, .85); }
+#flast .lbtn { flex: none; font: 17px Bebas, Impact, sans-serif; letter-spacing: 1px; padding: 1px 9px; background: rgba(5, 7, 12, .85); border: 1px solid #3a4a66; color: var(--txt); -webkit-text-stroke: 0; }
+#flast .lbtn small { color: var(--gold); font-size: 13px; margin-left: 3px; }
+#flast:hover .lbtn { border-color: var(--gold); }
+#flast .ltxt { overflow: hidden; text-overflow: ellipsis; }
+/* THE GUARD METER: beside the man whose Guard is up; nothing when it is down */
+#gmeter { position: absolute; z-index: 6; width: 178px; padding: 6px 10px 7px; background: rgba(5, 7, 12, .82); border-left: 4px solid #3d7fe0; color: #dfe6f1; }
+#gmeter.him { border-left-color: #d9534a; } #gmeter.hidden { display: none; }
+.gmh { font: 18px Bebas, Impact, sans-serif; letter-spacing: 1px; color: #9fc1ff; } .gmh b { font-size: 24px; color: #fff; margin-left: 6px; } .gmh small { color: var(--mut); }
+#gmeter.him .gmh { color: #ff9a92; }
+.gmb { display: flex; gap: 4px; margin-top: 3px; } .gmb i { flex: 1; height: 12px; background: #1d2638; border: 1px solid #3a4a66; transition: background .35s; }
+.gmb i.on { background: #4f8ff0; border-color: #8db8ff; } #gmeter.him .gmb i.on { background: #d9534a; border-color: #ff9a92; }
+.gms { font-size: 12px; color: #ffcf8a; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tip .gmb { width: 150px; } .tip .gmh { font-size: 16px; }
+.tip .tr b.up { color: #9be6a8; } .tip .tr b.down { color: #ffc58a; }
+/* the status chips: only the ones that are on (hud.mjs) */
+.chips span:not(.on) { display: none; }

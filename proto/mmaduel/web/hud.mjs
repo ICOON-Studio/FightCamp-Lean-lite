@@ -68,8 +68,8 @@ function sigRow(s, p, ctx, temp = '') {
     const segs = Array.from({ length: max }, (_, i) => (i === at - 1 && at > 1 ? '<u></u>' : '') + '<i class="' + (i < v ? (v >= at ? 'on pay' : 'on') : '') + '"></i>').join('');
     out.push('<span class="meter' + (v >= at ? ' paying' : '') + '" data-tip="sig:' + ctx.ids[p] + '">' + F.signature.name.toUpperCase() + ' <span class="mseg">' + segs + '</span><b>' + v + '</b><small>/' + max + '</small></span>');
   }
-  if (F.traits) out.push('<span class="trait edge" data-tip="trait:' + ctx.ids[p] + ':edge">+ ' + short(F.traits.edge) + '</span>', '<span class="trait gap" data-tip="trait:' + ctx.ids[p] + ':gap">- ' + short(F.traits.gap) + '</span>');
-  if (f.gZ && R.guardPool) out.push('<span class="gpool pop" data-tip="res:GUARD">' + icon('GUARD') + 'GUARD ' + pips(f.gN, R.guardPool, 'gd', 'res:GUARD') + '</span>');
+  // HUDCLEAN1 (S610): the edge / gap chips live in the profile card (and the name's hover); the Guard is a meter on the stage (hudclean.mjs)
+  void short; void pips;
   return '<div class="sigrow">' + out.join('') + temp + '</div>';
 }
 export function panelHTML(s, p, ctx) {
@@ -91,7 +91,7 @@ export function panelHTML(s, p, ctx) {
     + '<div class="pkA"><div class="pkName"><span class="pname">' + ctx.names[p].toUpperCase() + '</span><span class="pkWho">' + (me ? 'YOU' : 'CPU') + '</span></div>'
     + '<div class="pkBody">' + bar('HEAD', f.head, R.head, 'HEAD', 6) + bar('BODY', f.body, R.body, 'BODY', 10) + bar('LEGS', f.legs, R.legs, 'LEGS', legsMark) + '</div>'
     + bar('BREATH', f.sta, R.maxSta, 'STA', p, 'hp sta' + staCls) + '</div>'
-    + '<div class="pkB"><div class="chips">' + chips.map(([t, on, k]) => { const a = track(ctx, p, k, !!on, t, ''); return '<span class="' + (on ? 'on ' : '') + a.anim + '"' + a.delay + ' data-tip="res:' + k + '">' + icon(k) + t + '</span>'; }).join('') + '</div>'
+    + '<div class="pkB"><div class="chips">' + chips.map(([t, on, k]) => { const a = track(ctx, p, k, !!on, t, ''); return on || a.anim === 'unpop' ? '<span class="on ' + a.anim + '"' + a.delay + ' data-tip="res:' + k + '">' + icon(k) + (on ? t : a.m.lab) + '</span>' : ''; }).join('') + '</div>'   // HUDCLEAN1 (REVIEW609: "show a status only when it is on")
     + '<div class="pkTok"><span class="tk" data-tip="res:FAT"><span class="al">FATIGUE</span>' + fatPips(f.fat, R.fatMax) + '</span>'
     + '<span class="tk" data-tip="res:READ"><span class="al">READ</span>' + pips(f.reads, R.readsMax, 'rd', 'res:READ') + '</span>'
     + '<span class="tk" data-tip="res:MOM"><span class="al">MOMENTUM</span>' + pips(f.mom, R.momMax, 'mom', 'res:MOM') + '</span></div></div>'

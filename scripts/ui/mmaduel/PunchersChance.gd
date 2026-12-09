@@ -19,6 +19,7 @@ const A3 := preload("res://scripts/ui/mmaduel/PCAnswer3.gd")   # ANSWER3: the an
 const RF := preload("res://scripts/ui/mmaduel/PCRuleFix.gd")   # RULEFIX1 B: an answer his hidden card forbade
 
 const PCStage := preload("res://scripts/ui/mmaduel/PCStage.gd")
+const CLEAN := preload("res://scripts/ui/mmaduel/PCClean.gd")   # HUDCLEAN1: the stage cleared
 const PCFx := preload("res://scripts/ui/mmaduel/PCFx.gd")
 const Fight4Sound := preload("res://scripts/ui/fight4/Fight4Sound.gd")
 const DELAY := {"START": 320, "SLOT": 430, "READ": 700, "REACT": 560, "CONTEST": 560, "MISS": 560, "DMG": 600, "KNOCKDOWN": 1200,
@@ -46,11 +47,12 @@ func _ready() -> void:
 	stage.size = Vector2(1920, 490)
 	stage.pick.connect(on_target)
 	stage.art_on = true
-	add_child(stage)
+	stage.art_node = art
+	CLEAN.holder(self).add_child(stage)   # HUDCLEAN1: the zones scaled like the men
 	mat = PCMat.new()
 	mat.position = Vector2(0, 150)
 	mat.size = Vector2(1920, 490)
-	add_child(mat)
+	CLEAN.holder(self).add_child(mat)
 	stage.mat = mat
 	stage.gart = art.ground
 	K.box(self, Rect2(0, 640, 1920, 440), Color("#0a0f18"), Color("#1d2a40"), [0, 2, 0, 0])
@@ -60,6 +62,7 @@ func _ready() -> void:
 		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(h)
 		holders[pc[0]] = h
+	CLEAN.setup(self)   # HUDCLEAN1: the log's last line + its window, the Guard meter
 	fx = PCFx.new()
 	fx.size = Vector2(1920, 1080)
 	add_child(fx)
@@ -326,6 +329,7 @@ func render(s: Dictionary, qq) -> void:
 	if upto != _log_upto:
 		_log_upto = upto
 		LOG.render(holders.flog, st.log, upto, self)
+	CLEAN.render(self, s, upto)
 
 
 func rerender() -> void:

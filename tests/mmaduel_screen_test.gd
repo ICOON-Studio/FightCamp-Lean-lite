@@ -248,7 +248,7 @@ func _layout(u) -> void:
 	var back: bool = true
 	for pc in TX.PIECES:
 		var h: Control = u.holders[pc[0]]
-		if h.position != D[pc[0]].position or h.size != D[pc[0]].size or h.scale != Vector2.ONE or not h.visible:
+		if h.position != D[pc[0]].position or h.size != D[pc[0]].size or h.scale != Vector2.ONE or (not h.visible and pc[0] != "flog"):   # HUDCLEAN1: the log is a window, shut until L
 			back = false
 	ok(back, "RESET ALL puts every piece back")
 	ok(LY.read(LAYOUT).get("pieces", {"x": 1}).is_empty(), "the layout is saved at once (RESET ALL: no pieces)")

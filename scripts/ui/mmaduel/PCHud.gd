@@ -246,6 +246,8 @@ static func panel(holder: Control, s: Dictionary, p: int, u) -> void:
 		["GASSED", f.fat >= 3, "GASSED"], ["ON THE CAGE " + str(s.cage.n) + "/3" if cage else "CAGE", cage, "CAGE"]]
 	var crow := _row(inner, Vector2(bx, 4), 296, 20, me, 2, true)
 	for ch in chips:
+		if not ch[1]:   # HUDCLEAN1 (REVIEW609: "show a status only when it is on")
+			continue
 		var cp := _chip(null, ch[0], Color("#a3261f") if ch[1] else Color(0, 0, 0, 0.35), Color.WHITE if ch[1] else Color(0.88, 0.91, 0.95, 0.5), Color("#ff8a80") if ch[1] else Color(1, 1, 1, 0.2), ch[2])
 		cp.name = "chip_" + ch[2]
 		var csb: StyleBoxFlat = cp.get_theme_stylebox("panel")
@@ -301,7 +303,9 @@ static func _opens_card(c: Control, p: int, u) -> void:
 	c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	c.gui_input.connect(_card_click.bind(c, p, u))
 	var me: bool = p == u.human
-	K.tip(c, "# " + ("YOUR CARD" if me else "HIS CARD") + "\nClick: " + ("your attributes, style, your own cards." if me else "his attributes, style, his own cards."), "down")
+	var F: Dictionary = u.C.fighters.get(u.ids[p], {}) if u.ids.size() > p else {}
+	var tr: String = ("\nedge|+ " + _short(F.traits.edge) + "|grn\ngap|- " + _short(F.traits.gap) + "|red") if F.get("traits") != null else ""   # HUDCLEAN1: the trait chips left the panel
+	K.tip(c, "# " + ("YOUR CARD" if me else "HIS CARD") + tr + "\nClick: " + ("your attributes, style, your own cards." if me else "his attributes, style, his own cards."), "down")
 
 
 ## the most any fighter has in any attribute (at least 5): the attribute meters' length, read from the data
@@ -354,24 +358,7 @@ static func _sig_row(inner: Control, s: Dictionary, p: int, u, pos: Vector2, iw:
 		M.ol(_l(mh, str(v), "b", 22, K.GOLD))
 		M.ol(_l(mh, "/" + str(mx), "b", 15, M.SUB))
 		K.tip(mp, u.tip_for("sig:" + str(u.ids[p])))
-	if F.get("traits") != null:
-		for t in [["edge", "+ ", Color("#1f3b26"), Color("#9be6a8")], ["gap", "- ", Color("#4a2a12"), Color("#ffc58a")]]:
-			var tc := _chip(null, t[1] + _short(F.traits[t[0]]), t[2], t[3], Color(0, 0, 0, 0))
-			_add(row, tc, him)
-			K.tip(tc, u.tip_for("trait:" + str(u.ids[p]) + ":" + t[0]))
-	if f.gZ != null and R.get("guardPool", 0):
-		var gp := PanelContainer.new()
-		var gs := K.sbox(Color(0, 0, 0, 0), K.YOU, [1, 1, 1, 1])
-		gs.content_margin_left = 6
-		gs.content_margin_right = 6
-		gp.add_theme_stylebox_override("panel", gs)
-		gp.mouse_filter = Control.MOUSE_FILTER_PASS
-		_add(row, gp, him)
-		var gh := HBoxContainer.new()
-		gp.add_child(gh)
-		_l(gh, "GUARD", "b", 16, K.GUARD)
-		_pips(gh, f.gN, R.guardPool, "gd")
-		K.tip(gp, u.tip_for("res:GUARD"))
+	# HUDCLEAN1 (S610): the edge / gap chips live in the profile card and the name's hover; the Guard is a meter on the stage (PCClean)
 	if not temp.is_empty():   # HUDTOP1: the short-lived statuses at the far end of the row
 		var sp := Control.new()
 		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL

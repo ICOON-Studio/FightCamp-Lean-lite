@@ -8,6 +8,7 @@ extends Control
 const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
 const T4 := preload("res://scripts/ui/mmaduel/PCText4.gd")
 const ART := preload("res://scripts/ui/mmaduel/PCArt.gd")
+const CLEAN := preload("res://scripts/ui/mmaduel/PCClean.gd")   # HUDCLEAN1: the zones follow the men in the picture shown
 const FLOOR := 440.0
 const CX := 960.0
 
@@ -33,6 +34,7 @@ var ground_on := false
 ## drawGroundZones, stage_mat.mjs matZones); the mat from above only when the ground pictures fail
 var gart = null
 var gz := false
+var art_node = null               # HUDCLEAN1: the ring player (its picture now -> the zones)
 
 
 func _ready() -> void:
@@ -153,6 +155,8 @@ func _process(_d: float) -> void:
 		if t - shake[s] < 0.26:
 			live = true
 	fx = fx.filter(func(e): return t - e.t < 0.6)
+	if armed and hover != "" and art_on:   # HUDCLEAN1: the tint follows the man while the waiting take moves him
+		live = true
 	if live or not fx.is_empty():
 		queue_redraw()
 
@@ -303,6 +307,9 @@ func _him_shapes(j: Dictionary) -> Dictionary:
 	if gz:
 		return _gz_shapes(j)
 	if not fig.is_empty():
+		var lv: Array = CLEAN.live_boxes(self, art_node)
+		if not lv.is_empty():
+			return CLEAN.him_shapes(lv[1])
 		var b: Array = fig[1]
 		var h: float = b[3] - b[1]
 		return {"head": [_art_head(b)], "body": [_art_box(b, b[1] + 0.2 * h, b[1] + 0.52 * h, 8)], "legs": [_art_box(b, b[1] + 0.52 * h, b[3], 0)]}
@@ -316,6 +323,9 @@ func _self_shapes(j: Dictionary) -> Array:
 		var g: Dictionary = _gz_shapes(j)
 		return g.legs + g.body + g.head
 	if not fig.is_empty():
+		var lv: Array = CLEAN.live_boxes(self, art_node)
+		if not lv.is_empty():
+			return CLEAN.self_shapes(lv[0])
 		var b: Array = fig[0]
 		return [_art_box(b, b[1] + 0.2 * (b[3] - b[1]), b[3], 0), _art_head(b)]
 	return [["l", j.n, j.p, 76.0], ["l", j.p, j.kf, 46.0], ["l", j.kf, j.ff, 40.0], ["l", j.p, j.kb, 46.0], ["l", j.kb, j.fb, 40.0], ["c", j.h, 38.0]]
@@ -355,26 +365,27 @@ func target_at(m: Vector2) -> String:
 func _hover_look() -> void:
 	if hover == "" or hover == "floor":
 		return
-	var white := Color(1, 1, 1, 0.22)
+	# HUDCLEAN1 (owner on a white box and circle between the men: "wtf is this"): a soft tint ON the man, no white box
 	if hover == "self":
 		for sh in _self_shapes(joints[human]):
-			_shape(sh, white)
+			_shape(sh, Color(0.24, 0.5, 0.88, 0.12), Color(0.55, 0.72, 1.0, 0.5))
 		return
 	if not enabled.has(hover):
 		return
 	for sh in _him_shapes(joints[1 - human])[hover]:
-		_shape(sh, white)
-		if sh[0] == "c":
-			draw_arc(sh[1], sh[2], 0, TAU, 40, Color.WHITE, 3.0, true)
+		_shape(sh, Color(1.0, 0.82, 0.0, 0.14), Color(1.0, 0.82, 0.0, 0.55))
 
 
-func _shape(sh: Array, col: Color) -> void:
+func _shape(sh: Array, col: Color, edge: Color = Color(1, 1, 1, 0)) -> void:
 	if sh[0] == "r":
 		draw_rect(sh[1], col)
-		draw_rect(sh[1], Color(1, 1, 1, 0.7), false, 3.0)
+		if edge.a > 0.0:
+			draw_rect(sh[1], edge, false, 2.0)
 		return
 	if sh[0] == "c":
 		draw_circle(sh[1], sh[2], col)
+		if edge.a > 0.0:
+			draw_arc(sh[1], sh[2], 0, TAU, 40, edge, 2.0, true)
 	else:
 		draw_line(sh[1], sh[2], col, sh[3], true)
 

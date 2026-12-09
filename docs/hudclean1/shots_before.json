@@ -1,0 +1,164 @@
+{
+ "long": {
+  "seed": 307,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 20.7,
+   "by": {
+    "flog": 300,
+    "badge": 156
+   },
+   "men": [
+    [
+     "zones art you",
+     272,
+     605,
+     334
+    ],
+    [
+     "zones art him",
+     282,
+     601,
+     320
+    ]
+   ]
+  },
+  "cut": []
+ },
+ "mid": {
+  "seed": 300,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 20.7,
+   "by": {
+    "flog": 300,
+    "badge": 156
+   },
+   "men": [
+    [
+     "zones art you",
+     272,
+     608,
+     336
+    ],
+    [
+     "zones art him",
+     282,
+     601,
+     320
+    ]
+   ]
+  },
+  "cut": []
+ },
+ "close": {
+  "seed": 300,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 20.7,
+   "by": {
+    "flog": 300,
+    "badge": 156
+   },
+   "men": [
+    [
+     "zones art you",
+     272,
+     608,
+     336
+    ],
+    [
+     "zones art him",
+     282,
+     601,
+     320
+    ]
+   ]
+  },
+  "cut": []
+ },
+ "ground": {
+  "seed": 300,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 18.3,
+   "by": {
+    "flog": 300,
+    "badge": 104
+   },
+   "men": []
+  },
+  "cut": []
+ },
+ "zones_debug": {
+  "seed": 300,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 20.7,
+   "by": {
+    "flog": 300,
+    "badge": 156
+   },
+   "men": [
+    [
+     "zones art you",
+     272,
+     608,
+     336
+    ],
+    [
+     "zones art him",
+     282,
+     601,
+     320
+    ]
+   ]
+  },
+  "cut": []
+ },
+ "guard": {
+  "seed": 300,
+  "meter": "",
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 21.8,
+   "by": {
+    "flog": 300,
+    "badge": 181
+   },
+   "men": [
+    [
+     "zones art you",
+     272,
+     608,
+     336
+    ],
+    [
+     "zones art him",
+     282,
+     601,
+     320
+    ]
+   ]
+  },
+  "cut": []
+ }
+}

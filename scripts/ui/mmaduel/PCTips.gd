@@ -3,6 +3,7 @@ extends RefCounted
 ## word: {title, rows: [[label, value, cls]], foot} (PCKit.tip turns it into our Fight4Tip panel). null = no panel.
 
 const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
+const CLEAN := preload("res://scripts/ui/mmaduel/PCClean.gd")   # HUDCLEAN1
 const W := preload("res://scripts/ui/mmaduel/PCWords.gd")
 const S := preload("res://scripts/rules/mmaduel/MDState.gd")
 const A3 := preload("res://scripts/ui/mmaduel/PCAnswer3.gd")
@@ -90,10 +91,14 @@ static func _card(u, id: String, row: String):
 	var R: Dictionary = u.C.rules
 	var rows: Array = []
 	var react = card.get("reaction")
+	var who0: int = (1 - u.human) if row == "him" else u.human
 	if react != null and react.get("kind") == "GUARD":
-		return {"title": "GUARD " + str(R.get("guardPool")), "rows": [["on your whole body", str(R.get("guardPool")) + " points"],
+		return {"title": "GUARD " + str(R.get("guardPool")), "rows": CLEAN.guard_rows(u, who0) + [["on your whole body", str(R.get("guardPool")) + " points"],
 			["each hit that lands", "-" + str(R.get("guardPerHit") if R.get("guardPerHit") else R.get("guardPool")) + " damage"],
 			["a takedown or submission", str(R.get("guardCtrl")) + " harder"]], "foot": TX.RES.GUARD.does}
+	var mv: Dictionary = CLEAN.move_tip(u, card, who0)   # HUDCLEAN1 (owner: "what guard pass does, it has no tooltip")
+	if not mv.is_empty():
+		return mv
 	if card.kind == "REACTION":
 		rows.append(["stops", ", ".join(W.answers(u.C.rules, card))])
 	else:

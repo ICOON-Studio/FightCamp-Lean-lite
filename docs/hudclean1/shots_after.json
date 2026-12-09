@@ -1,0 +1,211 @@
+{
+ "long": {
+  "seed": 307,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 2.6,
+   "by": {
+    "flast": 44,
+    "badge": 14
+   },
+   "men": [
+    [
+     "zones art you",
+     244,
+     609,
+     365
+    ],
+    [
+     "zones art him",
+     263,
+     606,
+     343
+    ]
+   ]
+  },
+  "cut": []
+ },
+ "mid": {
+  "seed": 300,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 1,
+   "by": {
+    "badge": 14,
+    "flast": 8
+   },
+   "men": [
+    [
+     "zones art you",
+     279,
+     653,
+     374
+    ],
+    [
+     "zones art him",
+     219,
+     559,
+     340
+    ]
+   ]
+  },
+  "cut": []
+ },
+ "close": {
+  "seed": 300,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 1.4,
+   "by": {
+    "flast": 16,
+    "badge": 14
+   },
+   "men": [
+    [
+     "zones art you",
+     244,
+     612,
+     368
+    ],
+    [
+     "zones art him",
+     252,
+     606,
+     354
+    ]
+   ]
+  },
+  "cut": []
+ },
+ "ground": {
+  "seed": 300,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 1.6,
+   "by": {
+    "flast": 24,
+    "badge": 12
+   },
+   "men": []
+  },
+  "cut": []
+ },
+ "zones_debug": {
+  "seed": 300,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 1,
+   "by": {
+    "badge": 14,
+    "flast": 8
+   },
+   "men": [
+    [
+     "zones art you",
+     282,
+     650,
+     368
+    ],
+    [
+     "zones art him",
+     225,
+     562,
+     337
+    ]
+   ]
+  },
+  "cut": []
+ },
+ "guard": {
+  "seed": 300,
+  "meter": "GUARD 2/3\ntook 1 \u00b7 Body Jab",
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 3.3,
+   "by": {
+    "gmeter": 32,
+    "badge": 22,
+    "flast": 18
+   },
+   "men": [
+    [
+     "zones art you",
+     282,
+     650,
+     368
+    ],
+    [
+     "zones art him",
+     222,
+     562,
+     340
+    ]
+   ]
+  },
+  "cut": []
+ },
+ "log_modal": {
+  "open": true,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 42.6,
+   "by": {
+    "flog": 900,
+    "badge": 22,
+    "flast": 18
+   },
+   "men": [
+    [
+     "zones art you",
+     282,
+     650,
+     368
+    ],
+    [
+     "zones art him",
+     222,
+     574,
+     351
+    ]
+   ]
+  },
+  "cut": []
+ },
+ "hover": {
+  "tip": "GUARD PASS\nfrom\non top in his open guard or on top in his closed guard\nto\non top in his half guard\nworks\n50% (your grappling v his)\npoints\n2\nbreath\n2\nHalf guard (a step toward mount): On the ground, one of the top man's legs is trapped. Better for the top man than guard, but he cannot reach everything yet.",
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 1.6,
+   "by": {
+    "flast": 18,
+    "badge": 17
+   },
+   "men": []
+  },
+  "cut": []
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "close_after": {
+  "bad": [],
+  "over": []
+ },
+ "close_after_godot": {
+  "bad": [],
+  "coverPct": 2.7,
+  "men": [
+   374,
+   365
+  ],
+  "over": []
+ },
+ "ground_after": {
+  "bad": [],
+  "over": []
+ },
+ "ground_after_godot": {
+  "bad": [],
+  "coverPct": 2.9,
+  "men": [],
+  "over": []
+ },
+ "guard_after": {
+  "bad": [],
+  "over": []
+ },
+ "guard_after_godot": {
+  "bad": [],
+  "coverPct": 4.6,
+  "men": [
+   348,
+   348
+  ],
+  "over": []
+ },
+ "hover_body_after": {
+  "bad": [],
+  "over": []
+ },
+ "hover_body_after_godot": {
+  "bad": [],
+  "coverPct": 2.7,
+  "men": [
+   374,
+   361
+  ],
+  "over": []
+ },
+ "hover_self_after": {
+  "bad": [],
+  "over": []
+ },
+ "hover_self_after_godot": {
+  "bad": [],
+  "coverPct": 2.7,
+  "men": [
+   352,
+   356
+  ],
+  "over": []
+ },
+ "log_window_after": {
+  "bad": [],
+  "over": []
+ },
+ "log_window_after_godot": {
+  "bad": [],
+  "coverPct": 54.5,
+  "men": [],
+  "over": []
+ },
+ "long_after": {
+  "bad": [],
+  "over": []
+ },
+ "long_after_godot": {
+  "bad": [],
+  "coverPct": 2.7,
+  "men": [
+   348,
+   356
+  ],
+  "over": []
+ },
+ "mid_after": {
+  "bad": [],
+  "over": []
+ },
+ "mid_after_godot": {
+  "bad": [],
+  "coverPct": 2.7,
+  "men": [
+   387,
+   365
+  ],
+  "over": []
+ },
+ "tip_guardpass_after": {
+  "bad": [],
+  "over": []
+ },
+ "tip_guardpass_after_godot": {
+  "bad": [],
+  "coverPct": 2.9,
+  "men": [],
+  "over": []
+ }
+}

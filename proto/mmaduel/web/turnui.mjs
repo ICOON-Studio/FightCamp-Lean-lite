@@ -14,7 +14,8 @@ import { heldOff } from './rulefix.mjs';        // RULEFIX1 C: an answer card yo
 import { placesOf } from './kdcost.mjs';   // COMEBACK2: 2 places on the turn after a knockdown (TEST 1.5kd)
 import { rangeSentence, DIFF } from './fivefix.mjs';   // FIVEFIX1: the range sentence
 import { SWAP_LINE } from './reviewfix2.mjs';   // REVIEWFIX2 5: a strip card selected - this panel swaps; elsewhere a click adds
-import { stretched } from '../engine/deadturn2/rc.mjs';   // DEADTURN2 (TEST 1.8): a strike one range out, at a price
+import { stretched } from '../engine/deadturn2/rc.mjs';
+import { moveWords, guardCardRows } from './hudclean.mjs';   // HUDCLEAN1: a ground move in plain words, the Guard's meter   // DEADTURN2 (TEST 1.8): a strike one range out, at a price
 // TEST 1.8: the off-range price on the card before it goes on the strip (the hit % shown already has the penalty in it)
 let RC = null;
 const rcTag = (c) => (RC && stretched(RC.st, RC.pi, c) ? ' <span class="oif" data-tip="card:' + c.id + '">OFF RANGE</span>' : '');
@@ -99,11 +100,11 @@ function handPanel(U, st, pi) {
   for (const iid of st.f[pi].hand) {
     const c = cardOf(st, iid);
     if (by.has(c.id) || seen.has(c.id)) continue; seen.add(c.id);
-    if (c.kind === 'REACTION') ans.push(c.name); else off.push('<span data-tip="card:' + c.id + '">' + c.name + ' <i>' + whyNot(st, pi, U.draft, iid) + '</i></span>');
+    if (c.kind === 'REACTION') ans.push('<span data-tip="card:' + c.id + '">' + c.name + '</span>'); else off.push('<span data-tip="card:' + c.id + '">' + c.name + ' <i>' + whyNot(st, pi, U.draft, iid) + '</i></span>');
   }
   const full = !opts.length && U.draft.length;
   return '<div class="ptitle">YOUR HAND <small>click a card: it goes on your strip</small></div>' + (full ? '<div class="pwhy">Your strip is full: GO.</div>' : list(rows))
-    + (off.length ? '<div class="hoff"><b>NOT NOW</b> ' + off.join(' ') + '</div>' : '') + (ans.length ? '<div class="hoff ans"><b>ANSWERS</b> ' + ans.join(', ') + '</div>' : '');
+    + (off.length ? '<div class="hoff"><b>NOT NOW</b> ' + off.join(' ') + '</div>' : '') + (ans.length ? '<div class="hoff ans"><b>ANSWERS</b> ' + ans.map((h, i) => (i < ans.length - 1 ? h.replace('</span>', ',</span>') : h)).join(' ') + '</div>' : '');
 }
 function leftPanel0(U, s, q) {
   RC = q && q.t === 'commit' ? { st: q.st, pi: q.pi } : null;
@@ -240,7 +241,9 @@ export function tipFor(U, key) {
     if (!card) return null;
     const rows = [];
     const R = U.C.rules;
-    if (card.reaction && card.reaction.kind === 'GUARD') return { title: 'GUARD ' + R.guardPool, rows: [['on your whole body', R.guardPool + ' points'], ['each hit that lands', '-' + (R.guardPerHit || R.guardPool) + ' damage'], ['a takedown or submission', R.guardCtrl + ' harder']], foot: RES.GUARD.does };
+    const who0 = b === 'him' ? 1 - U.human : U.human;
+    if (card.reaction && card.reaction.kind === 'GUARD') return { title: 'GUARD ' + R.guardPool, rows: guardCardRows(U, R, who0).concat([['on your whole body', R.guardPool + ' points'], ['each hit that lands', '-' + (R.guardPerHit || R.guardPool) + ' damage'], ['a takedown or submission', R.guardCtrl + ' harder']]), foot: RES.GUARD.does };
+    const mv = moveWords(U, card, who0); if (mv) return mv;   // HUDCLEAN1 (owner: "what guard pass does, it has no tooltip")
     if (card.kind === 'REACTION') rows.push(['stops', answers(U.C.rules, card).join(', ')]);
     else {
       // S606: the real damage for the man who holds the card - the card's number + his power bonus (pmod), never "+ power"

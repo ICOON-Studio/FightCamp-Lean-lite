@@ -7,6 +7,11 @@ import { StageArt, PX, RX, TY } from './stage_art.mjs';   // MMAART1: the render
 import { FIG, RANGE_D } from './clips.mjs';
 const NS = 'http://www.w3.org/2000/svg';
 const FLOOR = 440, CX = 960;
+// HUDCLEAN1 (S610, owner: "why the ropes are so high, the fight scene is covered by menus"): the stage (the men, their click zones,
+// the ground) is drawn 10% bigger about the men's feet and 6 px lower (#stage scale / translate, hudclean.css); the ring painting
+// and the crowd behind it sit 60 px lower. toFrame maps a stage point to #stagebox px (the fx layer, the finish, the Guard meter).
+export const SK = 1.1, SDY = 6, SOY = 450;
+export const toFrame = (x, y) => [CX + (x - CX) * SK, SOY + SDY + (y - SOY) * SK];
 export const COL = [{ main: '#3d7fe0', dark: '#24508f', shorts: '#13284d', glove: '#0d1424' }, { main: '#d9534a', dark: '#8f2f2a', shorts: '#4a1412', glove: '#1a0d0c' }];
 
 // A standing pose, facing right, feet origin (local x, y up negative). Joints: h head, n neck, p pelvis, kf/ff front knee/foot,
@@ -82,14 +87,23 @@ function figure(parent, j, c, seat) {
 }
 // MMAART1: click zones on a rendered man, from where he stands in the guard picture (clips.mjs FIG: 480 px picture units, the
 // picture mirrored into the ring box): his head, his body, his legs (or the whole man for 'self').
+// HUDCLEAN1: built once, then moved onto the man in each picture shown (place(b, slide)): the box sat on the guard picture's
+// spot while the waiting take had walked him away, and its hover drew a white box and circle in the gap between the men.
 function artZones(parent, b, who, onPick) {
-  const X = (x) => RX - x * PX, Y = (y) => TY + y * PX, [x0, y0, x1, y1, hx] = b, h = y1 - y0;
-  const g = el('g', { class: 'zones art ' + who }, parent);
+  const g = el('g', { class: 'zones art ' + who }, parent), parts = [];
   const add = (target, make) => { const z = el('g', { class: 'zone', 'data-target': target }, g); make(z); z.addEventListener('click', (e) => { e.stopPropagation(); onPick(target); }); };
-  const box = (z, ya, yb, pad = 0) => el('rect', { x: X(x1) + pad, y: Y(ya), width: (x1 - x0) * PX - 2 * pad, height: (yb - ya) * PX, rx: 10, class: 'zs' }, z);
-  const head = (z) => el('circle', { cx: X(hx), cy: Y(y0 + 0.1 * h), r: 0.1 * h * PX + 6, class: 'zs' }, z);
-  if (who === 'him') { add('legs', (z) => box(z, y0 + 0.52 * h, y1)); add('body', (z) => box(z, y0 + 0.2 * h, y0 + 0.52 * h, 8)); add('head', head); }
-  else add('self', (z) => { box(z, y0 + 0.2 * h, y1); head(z); });
+  const box = (z, fa, fb, pad = 0) => parts.push(['rect', el('rect', { rx: 14, class: 'zs' }, z), fa, fb, pad]);
+  const head = (z) => parts.push(['head', el('circle', { class: 'zs' }, z)]);
+  if (who === 'him') { add('legs', (z) => box(z, 0.52, 1)); add('body', (z) => box(z, 0.17, 0.52, 6)); add('head', head); }
+  else add('self', (z) => { box(z, 0.17, 1); head(z); });
+  g.place = (bb, sl = [0, 0]) => {
+    const X = (x) => RX - x * PX + sl[0], Y = (y) => TY + y * PX + sl[1], [x0, y0, x1, y1, hx] = bb, h = y1 - y0;
+    for (const [k, e, fa, fb, pad] of parts) {
+      if (k === 'head') { e.setAttribute('cx', X(hx)); e.setAttribute('cy', Y(y0 + 0.09 * h)); e.setAttribute('r', 0.085 * h * PX + 4); continue; }
+      e.setAttribute('x', X(x1) + pad); e.setAttribute('y', Y(y0 + fa * h)); e.setAttribute('width', Math.max(10, (x1 - x0) * PX - 2 * pad)); e.setAttribute('height', (fb - fa) * h * PX);
+    }
+  };
+  g.place(b);
   return g;
 }
 // Click zones on one man: head, body, legs (or the whole man for 'self').
@@ -145,9 +159,16 @@ export class Stage {
     this.onGround = false;
     // MMAART1: the rendered men in the old page's ring box, under the click zones; redraw once the pictures are known
     this.art = new StageArt(host, host.closest('#frame') || document.body);
+    this.art.onFrame = () => this.follow();   // HUDCLEAN1: the zones follow the men picture by picture
     window.mmaStage = this;   // GROUNDART1: the film tool (tools/groundart1_film.py demo) drives named states
     this.art.ready.then((ok) => { if (ok && this.last) { this.key = ''; this.draw(this.last[0], this.last[1]); } });
   }
+  // HUDCLEAN1: the boxes of the picture on screen (measured once a picture, then cached) -> the zones and the contact points
+  follow() {
+    const sh = this.art.shown; if (!this.az || !sh || sh.wide) return;
+    this.art.measure(sh.u).then((mb) => { if (!mb || this.art.shown !== sh || !this.az) return; const sl = this.art.slideOf(sh.m); this.mb = { blue: mb.blue, red: mb.red, sl }; this.az[0].place(mb.blue, sl); this.az[1].place(mb.red, sl); });
+  }
+  figOf(s, seat, human) { const col = seat === human ? 'blue' : 'red', m = this.mb; if (m && this.az) return { b: m[col], sl: m.sl }; return { b: FIG[s.clinch ? 'clinch' : RANGE_D[s.range] || 2][col], sl: [0, 0] }; }
   arm(on) { this.armed = on; this.svg.classList.toggle('armed', on); this.mat.classList.toggle('armed', on); }
   draw(s, human = 0) {
     this.last = [s, human]; this.art.setState(s, human);
@@ -165,8 +186,9 @@ export class Stage {
     const order = C.ground ? [s.ground.top === 0 ? 1 : 0, s.ground.top] : [0, 1];
     if (C.ground && s.ground.pos === 'BACK_CONTROL') order.reverse();
     for (const p of order) figure(this.men, C.joints[p], COL[p === human ? 0 : 1], p);
-    if (artOn) { const b = FIG[s.clinch ? 'clinch' : RANGE_D[s.range] || 2]; artZones(this.men, b.blue, 'you', (t) => this.armed && this.onPick(t)); artZones(this.men, b.red, 'him', (t) => this.armed && this.onPick(t)); }
+    if (artOn) { const b = FIG[s.clinch ? 'clinch' : RANGE_D[s.range] || 2]; this.az = [artZones(this.men, b.blue, 'you', (t) => this.armed && this.onPick(t)), artZones(this.men, b.red, 'him', (t) => this.armed && this.onPick(t))]; this.follow(); }
     else {
+    this.az = null;
     zones(this.men, C.joints[human], 'you', (t) => this.armed && this.onPick(t));
     zones(this.men, C.joints[1 - human], 'him', (t) => this.armed && this.onPick(t));
     }
@@ -216,21 +238,22 @@ export class Stage {
     const s = this.last && this.last[0], human = this.last ? this.last[1] : 0, top = (this.host.closest('#stagebox') || this.host).offsetTop || 150;
     let x, y;
     if (s && !s.ground && !s.kd && this.art.on && !this.host.classList.contains('artfail')) {
-      const [x0, y0, x1, y1, hx] = FIG[s.clinch ? 'clinch' : RANGE_D[s.range] || 2][victim === human ? 'blue' : 'red'], h = y1 - y0;
-      x = RX - (zone === 'HEAD' ? hx : (x0 + x1) / 2) * PX; y = TY + (zone === 'HEAD' ? y0 + 0.1 * h : zone === 'LEGS' ? y0 + 0.7 * h : y0 + 0.36 * h) * PX;
+      const { b: [x0, y0, x1, y1, hx], sl } = this.figOf(s, victim, human), h = y1 - y0;
+      x = RX - (zone === 'HEAD' ? hx : (x0 + x1) / 2) * PX + sl[0]; y = TY + (zone === 'HEAD' ? y0 + 0.1 * h : zone === 'LEGS' ? y0 + 0.7 * h : y0 + 0.36 * h) * PX + sl[1];
     } else if (this.joints && this.joints[victim]) {
       const j = this.joints[victim];
       [x, y] = zone === 'HEAD' ? j.h : zone === 'LEGS' ? j.kf : [(j.n[0] + j.p[0]) / 2, (j.n[1] + j.p[1]) / 2];
       if (this.onGround && !this.art.G.ok) { x = 960 + (x - 960) * 1.45; y = 250 + (y - 250) * 1.45; }
     } else return null;
+    [x, y] = toFrame(x, y);   // HUDCLEAN1: the stage's scale
     return { x, y: y + top };
   }
   // MMAART2: a standing man's left / right edge in frame px (the guard picture's box), for the finish's grey; null elsewhere
   manBox(seat) {
     const s = this.last && this.last[0], human = this.last ? this.last[1] : 0;
     if (!s || s.ground || s.kd || !this.art.on || this.host.classList.contains('artfail')) return null;
-    const [x0, , x1] = FIG[s.clinch ? 'clinch' : RANGE_D[s.range] || 2][seat === human ? 'blue' : 'red'];
-    return { x0: RX - x1 * PX, x1: RX - x0 * PX };
+    const { b: [x0, , x1], sl } = this.figOf(s, seat, human);
+    return { x0: toFrame(RX - x1 * PX + sl[0], 0)[0], x1: toFrame(RX - x0 * PX + sl[0], 0)[0] };
   }
   // Highlight the zones the player can click now (his head / body / legs that have options; self; floor).
   enable(targets) {
