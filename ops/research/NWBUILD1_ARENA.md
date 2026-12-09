@@ -1225,7 +1225,7 @@ ACT I: LOCAL CLUB            ACT II: REGIONAL SHOW          ACT III: NATIONAL EL
 
 | Stop | Result / choice | Run Cash | Deck (Load bulk) | Fighter XP | Art XP (Box / WR) | What changed on screen |
 |---|---|---|---:|---:|---:|---|
-| **1A Bout** Danny Roe (smoker) | **W decision**; take `left_body_hook` | $0 + $100 = **$100** | 16 -> **17** (+1) | +100 | +10 / +5 | `NEW Left Body Hook`; `100 -> 200` toward L7 |
+| **1A Bout** Danny Roe (smoker) | **W decision**; take `left_body_hook` | $0 + $100 = **$100** | 16 -> **17** (+1) | +100 | +10 / +5 | `NEW Left Body Hook`; `+100 / 180 XP` toward L7 |
 | **2A Gym** Home pads | Drill `hook` **-1 breath** (run) | **$100** | 17 (+1) | 0 | +0 | `hook 2 -> 1 br` (replaces SP Step +2 discount, never -2) |
 | **3B Rival** Kian Ward | **W**; take `pressure_burst` (18 cards); Rival bonus: take **+$40 sponsor** | $100 + $150 + $40 = **$290** | 17 -> **18** (+2) | +125 | +14 / +5 | `NEW Pressure Burst`; rival file updated |
 | **4A Bout** Ivo Brandt (small cage) | **Close L**; take `sprawl` (answers his kick/shot family as tagged) | $290 + $40 = **$330** | 18 -> **19** (+3 -> **Load 10 PLANTED**) | +60 | +6 / +3 | Versus warns `PLANTED: first MOVE +1 br`; why line names cage loss |
@@ -1238,7 +1238,7 @@ ACT I: LOCAL CLUB            ACT II: REGIONAL SHOW          ACT III: NATIONAL EL
 | **11A Rest** Corner reset | Re-slot `Level Change` -> `Corner Avalanche` for the champion's shot-heavy file | **$655** | 18 (+2) | 0 | 0 | `SLOT 3: Level Change -> Corner Avalanche (NEW)` |
 | **12C Champion** Artyom Valev | **W decision** -> **6 wins of 8 -> BELT WON** | $655 + $250 = **$905** -> banks `floor(905/2) =` **$452** to Savings | 18 final | +100 + 50 title | +12 / +5 (half if >=2 WR plays) | Belt card, grade-skip credit if eligible, `16 -> 18` deck summary |
 
-Totals on that path: **6–2**, **830 Fighter XP**, **103 Boxing / 29–39 Wrestling Art XP** (before grade gates), **$452**
+Totals on that path: **6–2**, **830 Fighter XP**, **88–92 Boxing / 33 Wrestling Art XP** (before grade gates; 92 Boxing if 9B logged >= 3 Boxing plays), **$452**
 banked toward a paid respec or camp. Notice the decision the map created twice: taking cards pushed **deck bulk** over the
 Balanced/Planted line (Load 9 -> 10), so skipping/cutting at 5A and 10A was a real build choice, not busywork.
 
@@ -1257,5 +1257,94 @@ Balanced/Planted line (Load 9 -> 10), so skipping/cutting at 5A and 10A was a re
   decides); no camp-stop kind chosen **> 70%** in its column across matchups (Rest **15–45%** when fatigued / PLANTED);
   cuts **1–3**/run, wallet never < $0, no offer without a playable pick; all 12 nodes reachable to Champion in 100% of seeds
   (graph check), average camp-stop decision <= 3 clicks with zero pop-up stacks.
+
+---
+
+## 7. What the player sees
+
+House rules kept throughout (S544, S545, S546, S586, S597, ARTS_SCOPE): a decision is a **scene with real card faces**, not a
+spreadsheet or an icon-tile pop-up; after a click you **land where the change lives** with plain `was -> now` words, **NEW** on
+what changed and **one** pulsing next action; little text on the face, the breakdown in our hover panel; **no glow**, no card
+cut by the bottom of 1920x1080 (BOUNDS check); odds on every option from the same pure module; at most **two meters** in the
+ring; plain menu words (`Build`, `Arts`, `Deck`, `Map`, `Coach`).
+
+### 7.1 The screens, in a few lines each [proposal]
+
+1. **Main menu / Single Bout setup.**
+   `SINGLE BOUT`, `THE GAUNTLET`, `YOUR FIGHTER` (opens Build), `HOW TO PLAY`, `SETTINGS`. A plain corner tag says
+   `2 POINTS TO SPEND` when AttrP or MP waits. Single Bout adds one `RULES & BUDGET` strip: **Normalized** (`Club 6 /
+   Regional 11 / National 16 / Title 20`) or **Custom** (your real build vs his real build), plus ruleset and difficulty
+   (`LEARNER / FIGHTER`). New players still get the LEARNER first bout and 3-step turn-1 coach.
+
+2. **Build screen (`Your Fighter > Build`).**
+   Left: your man in MMA kit, school **country & flag** badge (with his edge and cracked-gap weeks on hover), real belt/grade,
+   level and XP bar. Centre: **five bars (2–10)** - Power, Speed, Craft, Grappling, Conditioning - each with **four pips**
+   (4 / 6 / 8 / 10) and `+ / -` while points are unspent. Right: **three live card previews** (a heavy, a FAST strike, a
+   grapple or answer) whose breath / damage / hit % / control % update `was -> now` as you hover `+`, before you confirm.
+   Bottom: Main & Second art chips (`BOXING · SP 17 · STEP +1 · +1 Power = STEP +2`), the **Fight Load** bar
+   (`Mobile 0–5 | Balanced 6–9 | Planted 10+`, with a `you` marker), two saved **Loadouts**, and **Respec** (`FREE` or
+   `$320`, or `1 TOKEN`). Level-up lands here: top line `LEVEL 7 -> 8 · +1 POINT`, `NEW` on any newly lit pip, one pulsing
+   `PLACE POINT` -> `BACK TO MAP`.
+
+3. **Arts / Tree screen (`Your Fighter > Arts`).**
+   Top strip: Main art, Second art, then the other arts with rank (`RANK 11`), XP bar and `GRADE GATE` lock where rank 5 / 10 /
+   15 / 20 waits on a real belt or coach grade. Two columns show that art's **two trees** in seven rows: **square** actives,
+   **round** cards / stamps / passives, two upgrade circles hanging under each active, and the **ultimate** at the bottom
+   (`10 IN THIS TREE + GRADE 2`). Hovering a node shows the exact card face(s) or `was -> now` rule it touches. Buying a
+   `[CARD]` lands on **Deck** with `NEW` on the added / swapped card; buying an `[ACTIVE]` lights the **3-slot tray** at the
+   bottom to choose `SLOT 1 / 2 / 3` inline. `RESPEC BOXING` sits beside `MP LEFT` with its plain price (`FREE` to rank 10,
+   then `$15 x rank`).
+
+4. **Deck & Versus screen (before FIGHT).**
+   His side: portrait, public five-bar spread, arts, ultimate (if any), **three slotted abilities with their CDs**, school
+   edge & gap, scouted habit, `MOBILE / PLANTED` badge, shown boosters, and the **RULESET & venue twist** in one line
+   (`SMALL CAGE: first cage cut each round adds +1 pressure`). Your side: run-deck grid (or **`DEALT 11 OF 13 KNOWN`** cut row
+   in scale-up), the **3 Signature slots**, **Corner card** choices, and the **Fight Load** bar (`LOAD 9 · +1 LOAD = PLANTED`).
+   Clicking a card / slot / corner updates numbers and Load immediately with `NEW`; illegal cuts or fourth pre-grade
+   second-art cards say why inline (`SECOND ART: 3 OF 3 UNTIL FIRST GRADE`). `FIGHT` locks the build for that bout.
+
+5. **Gauntlet Map screen (`The Gauntlet`).**
+   One wide circuit board across the four venue banners - **Local Club -> Regional Show -> National Eliminator -> Overseas
+   Title Night** - three columns per venue. Each node is a card: opponent portrait or stop painting, name, art & school flag,
+   stop kind, rules-twist chip, boosters (`+1 HP`), reward line, its own button. Top strip: `3 W - 1 L (BOUT 5 OF 8)`, Run
+   Cash, Fighter Savings, level / unspent AttrP, art ranks / unspent MP, belt requirement (`BEAT CHAMPION + 5 WINS`). Your
+   taken route is stamped `W` / `L`; reachable next nodes are framed plainly (no glow); visited branches stay visible.
+   Gym / Coach / Sparring / Rest open as small scenes of 2–4 choice cards, then land on **Deck**, **Build** or **Versus**
+   with `was -> now` and `NEW`.
+
+6. **In the ring (card panel, fighter plates, `?` strip).**
+   - **Ability dock:** three faces beside your basics with AP, green breath number, Momentum pip and **`READY` / `IN 2`**;
+     cooling or unmet ones sit under **NOT NOW** with the reason (`COOLING: IN 2`, `NEEDS BODY HIT ON THIS STRIP`,
+     `OFF RANGE: +1 BREATH`, `BLITZ ALREADY USED`). **Speed 10 Blitz** is a small toggle by `GO` (`BLITZ +1 AP · ONCE A BOUT`).
+   - **Fighter plates:** only decision-relevant chips - school edge icon, `MOBILE` / `PLANTED`, each **ready offensive
+     ability** (`DIG & RISE · READY` / `IN 2`), hurt-line ticks on head/body, and **at most two meters** (main-art meter +
+     Control / position). Attribute totals stay on hover / Versus, not five extra bars in the ring.
+   - **Cards & `?` strip:** hand cards show final numbers plus a small stamp dot when a family/threshold moved them; hover
+     breaks down `base -> build (best source) -> taxes = final`. Off-range keeps TEST 1.8's `OFF RANGE` tag. His committed
+     offensive ability shows a **`SIG` notch** on its `?` back beside `STRIKE` / `GRAPPLE`; Read, second answer after Read,
+     sure-stop preview and lethal mark all read the same pure odds.
+
+7. **After the bout, level/rank-up and run end.**
+   The current reward scene stays: result, `WHY` line, purse, W/L tally, **pick 1 of 3** real faces (or 1 of 2 with
+   `ANSWERS HIS ...` after a loss), `SKIP +$35`, `CUT $50+`, `YOUR DECK`. One slim strip above the picks animates **purse ->
+   Fighter XP bar -> Art XP bar** before you choose, so progress is visible moving into the decision. If a level or Grade
+   Rank lands, `SPEND 1 POINT` leads to Build / Arts (`NEW` marked) and straight back. Run end keeps `YOU WON X OF 8` and
+   deck `start -> end`, adds the **12-stop route ribbon**, **BELT WON / CONTENDER**, `RUN CASH $905 -> BANKED $452 SAVINGS`,
+   drills opened (`Learn it the hard way`), and `SAVE AS LOADOUT 2` / `NEW CIRCUIT`.
+
+### 7.2 Menu wiring table (every place each mechanic appears) [proposal]
+
+| Mechanic | Menus where it is seen / clicked | Wired to (pure data / rule hook, web + Godot port) | `Was -> now` / NEW feedback |
+|---|---|---|---|
+| Five attributes & `BAND` | Main menu badge; Build; Versus (his bars); in-ring hover | Fighter profile resource / run state -> `BAND` + shared `odds` / `recovery` / `reactionScore` (`MDOdds.gd` port) | Card previews on hover `+`; level-up lands on Build with `NEW` pip |
+| Attribute thresholds (4/6/8/10) | Build pips; Versus; in-ring triggered chips; NOT NOW (`Blitz`) | Data table `thresholds` keyed by attr & value -> cost/odds/turn-start & Build Spark counters | Pip lights `NEW`; first trigger logged & shown as plain chip |
+| Art pairs & SP Step | Build art chips; Arts header; Deck & card hover; in-ring cards | Art data `{primary, secondary}` -> `SP` / `Step` inside shared cost/damage/control functions | `SP 17 -> 18 · STEP +1 -> +2`; stamped card faces |
+| Second-art tax & grade lift | Build second-art chip; Arts; Versus cut; Deck; NOT NOW | Art grade field -> `+1 breath` after discounts & `<= 3` second-art cards pre-grade | `+1 BREATH UNTIL FIRST GRADE`; promotion removes tax with `NEW` |
+| Two trees, `[CARD]` / `[FAMILY]` / `[PASSIVE]` / `[ULTIMATE]` | Arts; Deck; Versus; in-ring stamps & chips | Per-art rank/XP/MP + node table; `[CARD]` -> Known / run swap; stamps -> family bucket | Node buy lands on Deck / Build; `10/10 IN TREE + GRADE 2` state |
+| Slotted actives & cooldowns | Arts slot tray; Versus; in-ring dock & plates; `?` `SIG` notch; Rest re-slot | `f.abi[] {id, clock, usedAct}` in match state, ticked at `startActivation`, public in bot view | `SLOT 3: old -> NEW`; `READY -> IN 3 -> ... -> READY` |
+| Fight Load (Mobile/Balanced/Planted) | Build bar; Versus bar; Map deck warning; in-ring badge | Load sum from slots + corner + stamps + deck bulk -> Guard pool / first-retreat / first-MOVE hooks | `LOAD 9 -> 10 · BALANCED -> PLANTED` before confirm |
+| Corner card & scouting | Coach/Shop; Rest; Versus; between rounds; Read panel | `FIGHT4CORNER`-style corner hook + scouted habit / last-round strip | Corner pick `NEW`; habit pinned on Read panel |
+| Gauntlet map & stop rewards | Main menu -> Map; camp scenes; reward scene; run end | Seeded map graph + stop table -> `run.mjs`-style pure reducer + RULESET preset + boosters | Node stamp `W/L`; camp choice lands on Deck/Build/Versus |
+| Respec, tokens, loadouts, savings | Build; Arts; Gym/Coach; Champion banking | Wallet (`runCash`, `savings`, `attrToken <= 1`), level/rank fee functions, 2 loadout slots | `$320 -> $0 · 20 POINTS REFUNDED`; `BANKED $452` |
 
 ---
