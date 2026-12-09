@@ -919,3 +919,196 @@ Played late instead (e.g. **CD 2 on R1 T4**): R2 T1 `IN 2`, R2 T2 `IN 1`, R2 T3 
   standard fitting-specialist rules.
 
 ---
+
+## 5. Builds, armour-weight translation, balance plan and respec
+
+All three example builds below sit at the **Title budget: 20 allocatable AttrP (30 total across five bars, min 2, max 10)** so
+they can be typed straight into the bot harness. At lower bands the same player is simply earlier on the same road; sections
+5.3–5.4 explain how Single Bout and the map keep unequal careers from deciding bouts before the first card.
+
+### 5.1 Three example builds (two arts each) and the weakness each keeps [proposal]
+
+**Build 1 - "Fence & Collar": Pressure Boxing (main) + Wrestling (second)**
+*Idea: cut the cage, work the trunk, force the clinch/shot when he shells up, keep Combo chain alive.*
+- **Attributes (30):** **Power 10 / Grappling 7 / Craft 6 / Conditioning 5 / Speed 2** (`8 + 5 + 4 + 3 + 0 = 20` AttrP).
+  - Thresholds live: Power **4 / 6 / 8 / 10**, Grappling **4 / 6**, Craft **6** (2 opening Reads), Conditioning **4** (9
+    opening breath, `recover_breath` +1 -> 4). Speed has **none**.
+  - Art Steps: **Boxing** `SP = 2*8 + 4 = 20` -> **Step +2** (heavy +1 dmg & -1 breath; FAST +2 A). **Wrestling**
+    `SP = 2*5 + 8 = 18` -> **Step +2** (+2 control; pre-grade still pays **+1 breath** and holds **<= 3** Wrestling cards).
+- **Trees:** Boxing **11 Pressure** (`U-P Machine in the Pocket`, `Dig & Rise` + A1a, `Swarm Wave` + A2a, `Left Body Hook`,
+  `Hook stamp`, `Overhand`, `Body work pays`) **/ 8 Counter** (`Feint footwork`, `Stiff Jab`, `Straight measure`, `Check Hook`).
+  Wrestling **rank 6 (5 MP)** down **Shot Chain**: `Level Change`, shot drill, `sprawl` / `underhook_frame` defence first.
+- **11 dealt (scale-up Versus cut):** `jab`, `body_jab`, `cross`, `hook`, `left_body_hook`, `rib_tax`, `high_guard`,
+  `body_shell`, `cage_cut`, **`sprawl` (WR)**, **`single_leg` (WR)** (2 of max 3 pre-grade Wrestling cards; basics supply
+  `step_in`, `step_back`, `recover_breath`, `study_him`, `basic_cover`, `long_jab_w`).
+  - *Gauntlet route picks:* second `hook` / `body_jab`, `pressure_burst` (P6), `overhand`; first cuts: `reset_distance`,
+    second `high_guard`, `shoulder_feint` (aim ~17–18 cards).
+- **3 slotted abilities:** **`Dig & Rise`** (Load 2), **`Swarm Wave`** (Load 1), **`Level Change`** (WR, Load 1).
+- **School (country & flag = training tradition):** **Caucasus wrestling school (Russia)** - starter `uppercut`, +1 breath at
+  each round break, gap: `stiff_jab` absent from starting moves (trainable away in 4 / 8 pad weeks); under wrestling rules its
+  art card `underhook` replaces the boxing starter per ARTS_SCOPE.
+- **Corner & Fight Load:** Corner **Body work** (Load 2) + abilities **4** + Hook stamp **1** = **Load 7 -> Balanced**.
+- **What it beats:** shell-and-cover strikers who let him close; one-dimensional kickers once `sprawl` / cage pressure
+  removes their kick lanes; tired round-3 opponents (Power 10 discount vs winded / limping / pinned).
+- **Weakness it keeps:** **Speed 2** (`BAND` 1, `pmod -1` on every strike, weak `slip`/`parry` contests, no Lead step and full
+  **-14% / +1 breath** off-range price). A mover who chops his lead leg taxes every retreat while he cannot reliably slip on
+  the way in. **Conditioning 5** misses the +2/+2/+2 health at 6 and +4/-2 bell at 8. Against a **Grappling-10 guard player**,
+  his Craft-6 / Grappling-7 bottom game can still get swept and submitted if he over-commits `single_leg`. Clean FULL stops
+  still break `U-P` immediately.
+
+**Build 2 - "Long Blade": Dutch Kickboxing (main) + Karate (second)**
+*Idea: own LONG and MID, chop the lead leg, poke off-range at Speed-6 prices, counter with Craft and vanish off the centre line.*
+- **Attributes (30):** **Speed 10 / Craft 8 / Conditioning 5 / Power 5 / Grappling 2** (`8 + 6 + 3 + 3 + 0 = 20` AttrP).
+  - Thresholds live: Speed **4 / 6 / 8 / 10** (`Blitz` uses **1 of 2** once-a-bout slots), Craft **4 / 6 / 8** (`Tape study`,
+    2 opening Reads, unread specialist counter **2**), Power **4**, Conditioning **4**. Grappling **none**.
+  - Art Steps: **Dutch Kickboxing** `SP = 2*8 + 3 = 19` -> **Step +2**. **Karate** (Craft primary / Speed secondary)
+    `SP = 2*6 + 8 = 20` -> **Step +2** (pre-grade: max 3 Karate cards, +1 breath each).
+- **Trees:** Kickboxing **11 Long Guard & Combinations** (`U: End on the Kick`, `Intercept Teep`, `Switch Roundhouse`,
+  `Longline Trap`) **/ 8 Low-Kick Factory** (`Chop Down`, `Dutch Three`, low-kick drills). Karate **rank 5 (4 MP)** down
+  **Counter Distance**: `Angle Reset`, distance drill, `mae_geri_stop`.
+- **11 dealt:** `jab`, `teep`, `low_kick`, `low_kick`, `roundhouse`, `check_kick`, `step_out`, `shoulder_feint`,
+  **`angle_reset` (KAR)**, **`mae_geri_stop` (KAR)**, **`gyaku_counter` (KAR)** (3 Karate cards at the pre-grade cap; basics
+  cover `step_in`, `step_back`, `recover_breath`, `study_him`, `basic_cover`, `short_knee`).
+  - *Gauntlet route picks:* `intercept_teep`, `chop_down`, second `teep` / `roundhouse`, one `sprawl` from shared pool; first
+    cuts: `cross`, `high_guard` duplicate, `step_in` duplicate (aim ~16–18 cards).
+- **3 slotted abilities:** **`Intercept Teep`** (KB, Load 1), **`Chop Down`** (KB, Load 1), **`Angle Reset`** (KAR, Load 1).
+- **School:** **Japanese dojo (Japan)** - starter `body_cross` (replaced by `body_kick` under kick/karate ruleset), once-a-round
+  first clean light punch +1 judge weight (scoring only), gap: `left_hook` absent (irrelevant to this build, so the kit costs
+  a low-value slot rather than hit %).
+- **Corner & Fight Load:** Corner **Legs** (Load 1) + abilities **3** + no damage stamp (**0**) = **Load 4 -> Mobile**:
+  first retreat/pivot each round ignores +1 LIMPING/Chop breath tax; **`guard` pool is 2** instead of 3 (soak cap 1).
+- **What it beats:** slow Pressure / Planted entries (Build 1 if it keeps LONG–MID), head-hunters who swing SLOW into Craft-8
+  counters, judges' fights under kick / point-friendly rules.
+- **Weakness it keeps:** **Grappling 2**: `ctrlDef` vs takedowns is `BAND(2)=1 + pmod(BAND(8)=4)=0 =` **1**, `sprawl` uses
+  `BAND(Grappling)=1` with no Grappling-4 +1, and there is **no hand swap** if `step_out` / `sprawl` stay in the draw pile - a
+  chain wrestler who walks through one teep gets **80–90%** unanswered shots. **Power 5** misses Power 6 body/leg +1 and
+  close-range Momentum; trapped on the cage by Build 1 it trades down. **Conditioning 5** keeps 12 / 13 / 11 health and Mobile
+  cuts `guard` to 2, so one Combo-heavy cage rush can end it early.
+
+**Build 3 - "Cold Strangler": BJJ (main) + Muay Thai (second)**
+*Idea: take the tie-up on his terms or yours, pull or trip to guard, climb one rung at a time until Threat makes the lock bite.*
+- **Attributes (30):** **Grappling 10 / Craft 8 / Power 6 / Conditioning 4 / Speed 2** (`8 + 6 + 4 + 2 + 0 = 20` AttrP).
+  - Thresholds live: Grappling **4 / 6 / 8 / 10**, Craft **4 / 6 / 8**, Power **4 / 6**, Conditioning **4**. Speed **none**.
+  - Art Steps: **BJJ** `SP = 2*8 + 6 = 22` -> **Step +2** (+2 control on passes, sweeps, escapes, subs). **Muay Thai**
+    (Power primary / Grappling secondary) `SP = 2*4 + 8 = 16` -> **Step +1** (pre-grade max 3 MT cards, +1 breath each).
+- **Trees:** BJJ **11 Guard & Submissions** (`U: One Grip Away`, `Collar Clamp`, `Triangle Trap`, `Arm-drag`)
+  **/ 8 Sweep & Pass** (`Hip-bump Sweep`, `Knee-slice`, `Technical Get-up`). Muay Thai **rank 5 (4 MP)** down **Clinch &
+  Knees**: `Collar Knee`, inside-frame drill.
+- **11 dealt:** `pull_guard`, `close_guard`, `scissor_sweep`, `guard_pass`, `armbar`, `triangle_choke`,
+  `hip_escape_reaction`, `arm_defence`, **`clinch_entry` (MT)**, **`collar_knee` (MT)**, **`long_guard_frame` (MT)** (basics:
+  `technical_standup_basic`, `hip_escape_basic`, `basic_upkick`, `basic_jab`, `step_in`, `recover_breath`, `study_him`,
+  `basic_cover`).
+  - *Gauntlet route picks:* `rear_naked_choke`, `take_the_back`, `chain_lock`, `half_guard_pass`; first cuts: `parry`,
+    spare `high_guard`, `slip` (aim ~16–18 cards).
+- **3 slotted abilities:** **`Collar Clamp`** (BJJ, Load 1), **`Triangle Trap`** (BJJ, Load 2), **`Collar Knee`** (MT, Load 2).
+- **School:** **Brazilian jiu-jitsu academy (Brazil)** - starter `shoulder_feint` (replaced by `closed_guard` under BJJ rules),
+  while tired (<= 3 breath) first clinch of the round costs 0 (watched against LOCK1A's budgeted-clinch bar <= 45), gap:
+  `overhand` absent (accepts having no big right hand).
+- **Corner & Fight Load:** Corner **Mat ride** (Load 3) + abilities **5** + two BJJ family stamps (**2**) = **Load 10 ->
+  Planted**: `guard` pool **4** (global cap 4, soak still 1/hit), `CLINCH_DEFENSE` & `CAGE` defence **+1** (replaces same-kind
+  build +1 where capped); **first MOVE each round costs +1 breath**.
+- **What it beats:** Power-heavy brawlers with Grappling 2–4 who clinch willingly or shoot sloppily; single-plan strikers once
+  Threat reaches 3; Planted clinch/cage mirrors.
+- **Weakness it keeps:** **Speed 2 + Planted** leaves it slow in open space: disciplined `stand_away` / `technical_standup` /
+  `step_out` / LONG teep-and-jab opponents make every approach cost breath, and striking-first judge profiles punish guard
+  pulls when no finish follows. **Conditioning 4** has no +2/+2/+2 health and no +4 bell: body kicks and knees on entry wind
+  him after **3 body damage**. Referee `standAfter 2` (+ `stallBoth`), escapes clearing Control and sweeps/stand-ups stripping
+  1 Threat all still run at full strength; `subMax` stays 3.
+
+### 5.2 Armour weight -> **Fight Load** (Mobile / Balanced / Planted) [proposal]
+
+Our fighters wear trunks and 4 oz gloves, so literal armour weight would be theatre. What New World's equip load *actually
+does* is force a visible **mobility vs mitigation / commitment** triangle with breakpoints players tune just under. In our
+duel that commitment is **how much corner plan and special kit you carry into the cage**:
+
+```
+Load = sum(slotted ability Load: 1 tool/counter/setup, 2 finisher / ride / once-a-bout)
+     + corner card Load (Legs / Cut / Footwork = 1; Body / Stand-up = 2; Mat ride / Inside clinch = 3)
+     + number of [FAMILY] stamps equipped (1 each, max 2 counted)
+     + max(0, bout deck size - 16)          // Gauntlet bulk; an 11-card scale-up cut adds 0
+```
+
+| Band | Load | What you gain | What you give up | Shown to opponent |
+|---|---:|---|---|---|
+| **Mobile** | **0–5** | **Once a round**, your first retreat / pivot (`step_back`, `reset_distance`, `step_out`, `pivot_out`) ignores **+1 breath** from LIMPING or Chop (base cost and cage-pin legality unchanged) | Your `guard` pool is **-1** (`3 -> 2`; Conditioning 10 gives **3** instead of 4; per-hit soak still 1) | `MOBILE` badge |
+| **Balanced** | **6–9** | Nothing extra - all printed pools and costs (the instrument baseline) | No relief and no penalty | `BALANCED` badge (or no badge) |
+| **Planted** | **10+** | `guard` pool **+1** (**global cap 4**: replaces Conditioning 10's +1 rather than stacking to 5; per-hit soak stays **1**), and `CLINCH_DEFENSE` / `CAGE` defence get **+1 score** (replaces same-kind build +1 where capped) | Your **first `MOVE` card each round costs +1 breath** | `PLANTED` badge |
+
+Deliberately **no ±15–20% damage modifier** by weight band: New World's light-load damage bonus pushed damage players toward
+one dodge tier; here Mobile buys *escape economy*, Planted buys *Guard & tie-up soak*, and neither prints damage. Fight Load
+is probed as its own ON/OFF arm after SP + trees + actives, and is **first on the cut list** (8.2) if any band exceeds **60%**
+usage at equal budget or if players cannot predict their band without counting by hand (the Versus bar always shows
+`Load 8 / 9 - +1 Load makes you PLANTED`).
+
+### 5.3 How the game stops one build from beating all (balance plan) [proposal]
+
+1. **Zero-sum attributes, capped multipliers.** Twenty points cannot buy Power 10, Grappling 10, Craft 10 and Conditioning
+   8+: every hybrid picks its hole (Build 1 Speed 2 / Cond 5; Build 2 Grappling 2 / Power 5; Build 3 Speed 2 / Cond 4).
+   Section 0.3 caps stop multiplicative stacking (same-kind replaces; HEAD +1 / BODY-LEGS +2; -1 breath floor 1; no build
+   crit; reaction +1 & FULL <= 90%; Build Spark +1 Momentum / +1 breath per round; 2 once-a-bout; no hand swap).
+2. **Cross-training pays for coverage, never free superiority.** Until the second art's first grade: **3-card cap**, **+1
+   breath**, half Art XP. The measured bar from ARTS_SCOPE is kept verbatim: a cross-trained boxer should land **within -5**
+   points of his pure-boxing self against boxers while gaining **+15 or more** against the style the second art answers
+   (e.g. Boxer + Wrestling defence vs Wrestlers). Power-bridged pairs (Boxing/Wrestling, Boxing/Sambo, Muay Thai/BJJ) get
+   their own pairing cells in the harness so shared-stat hybrids cannot quietly become strictly-better pures.
+3. **Visible opponent builds + pre-bout adaptation + ruleset variety.** Opponent attribute bars, arts, ultimate, slotted
+   actives & clocks, school edge/gap, scouted habit, Fight Load and the node's **RULESET** are all public on Versus. You may
+   re-cut your **11**, swap **corner card** and **slotted actives** freely before FIGHT; map regions rotate rulesets (ABC MMA,
+   small-cage MMA, kick rules with quota, Thai tie-up, grappling mat, point/amateur) so no single deck is legal-and-optimal
+   everywhere.
+4. **Equal-budget competition, depth-scaled PvE.** Single Bout offers **Normalized bands** (Club 6 / Regional 11 / National 16
+   / Title 20 AttrP, mirrored art-rank cap, boosters 0 - our version of New World's PvP gear-score bracket) alongside Custom.
+   Gauntlet opponents are generated from **real legal builds** at their region's budget with any extra boosters shown as chips
+   (0 to +2 health / +1 breath / +1 Read as today), never hidden stat multipliers.
+5. **Instrument matrix & gates (must all pass before release):**
+   - **Win-rate matrix:** >= **6 build families** x each other (pure Pressure Boxer, pure Counter Boxer, Long Blade KB/KAR,
+     Fence & Collar BOX/WR, Chain Wrestler / Wrestler+Boxer, Cold Strangler BJJ/MT, plus pure BJJ & pure Kickboxer controls),
+     16+ pairings x 300 bouts with seat swaps, LOOKAHEAD v LOOKAHEAD, at National **and** Title budgets: each family
+     **45–55%** overall, every cell **40–60%**, mirrors **47.5–52.5%**, **no family beats all others**, every family has
+     **>= 2 cells <= 45%** (real counters) and **>= 2 cells >= 55%** within the 60% ceiling (real prey).
+   - **Finish & pace gates:** finishes **45–60%**; early endings within **+5** of TEST 1.8; KO / TKO / SUB / decision all
+     reported (TKO 6–12% target vs 3.5% today without KO > ~42%; SUB <= 25% of MMA endings; decisions <= ~50%); man behind
+     after round 2 wins **10–25%** (snowball watch); range changes **>= 8.5**/bout; budgeted clinch **<= 45** vs level-1 bot;
+     tie-ups **< 35%** of exchanges; DEADTURN2 E+S **< 30%** all / **< 40%** each; no-attack **<= 10%**.
+   - **Thinking gates:** Read premium **+8 to +18** (control ~13.2; > +18–20 like HXF2's 21.1 means unread play is dead);
+     LOOKAHEAD vs GREEDY **>= 72%** (control ~77%); full fixed-plan grid per build (n=25/deck) + fresh-seed re-run (n=100):
+     **<= 55%** target, **> 60%** automatic fail, plus plan-diversity check (top single script share and strip-entropy reported
+     so `3x discounted heavy` cannot pass quietly).
+   - **Marginal-value audit:** each threshold alone at equal total points **<= +6** win points; each ultimate vs the same
+     19-point spend without it **+3 to +7** (< +3 trap, > +7 mandatory); each active alone **<= +4**, 3 slots vs 0 **+3 to
+     +6**; each Fight Load band **40–60%** pairwise and **25–60%** adoption across the field.
+   - **Process:** one-rep loop trial -> 4 seeds x 120 screen -> full instrument on finalists -> **two fresh critics** (one
+     code-checked) score **DEPTH >= 7** and **BALANCE >= 7** before build (S534 / S596; PLAY only after the owner plays).
+
+### 5.4 Respec rules and saved loadouts [proposal]
+
+- **When:** out of combat only - on Build / Arts between bouts, at a **Gym / Coach** map stop, or between circuits; never
+  mid-activation, mid-answer, or after pressing **FIGHT** on Versus.
+- **Always free:** re-cutting which Known cards make your **11 dealt**, choosing your **corner card**, and **re-slotting
+  unlocked actives** into the 3 slots before a bout (all ability clocks start `READY` at bout 1 anyway). Gauntlet run-deck
+  additions/cuts stay governed by run stops.
+- **Attribute refund:** **free through Level 5**. From Level 6: **`$40 x fighter level`** (L6 **$240**, L10 **$400**,
+  L15 **$600**) at a Gym / Coach stop or between circuits. Each **new belt / grade promotion** grants **1 Attribute Token**
+  (held cap **1**) that pays one attribute refund in full.
+- **Art tree refund (per art):** **free through rank 10**. From rank 11: **`$15 x art rank`** (rank 11 **$165**, rank 15
+  **$225**, rank 20 **$300**), same places. **Rank, Art XP and real grades are never lost.** If refunding a `[CARD]` /
+  `[ACTIVE]` invalidates your current cut or slots, you land on Versus / Arts with **NEW / REPLACE** marked and cannot press
+  FIGHT until legal (second-art pre-grade 3-card cap included).
+- **Two named Loadouts** unlock at your first grade (like Nighthaven's gear-set storage): each saves attributes, both tree
+  spends, the 11-cut, 3 slots, corner card and Fight Load. Loading a different allocation still pays the normal fee / token
+  unless it is already your active allocation - **loadouts save forty clicks, never waive respec costs**.
+- **School / origin** is biography, not a respec: its gap is trained away in **4 / 8 pad weeks** (ARTS_SCOPE); camp abroad can
+  teach a card or clear half a gap, never grant a second school edge.
+
+### 5.5 Build / economy loops and caps (summary for section 5)
+
+- **Purses & skips -> cuts / corner / respecs -> better matchup -> more wins & purses.** Caps: one cut per stop at
+  **$50 + $25/step**, skip **$35** forgone, deckMin 15 / deckMax 26 / copiesMax 2, respec fees scaling with level/rank, at
+  most 1 stored Attribute Token, loadouts never waive fees, loss purse $40 + answer-leaning offer brakes losing streaks.
+- **Second art covers a counter -> fewer bad matchups -> pour points into both.** Caps: zero-sum 20 AttrP, pre-grade +1
+  breath & 3-card limit, half Art XP, 3 shared active slots, ARTS_SCOPE `-5 vs pure main art` ceiling on hybrid dominance.
+- **Planted -> bigger Guard & clinch defence -> survive -> win long.** Caps: Guard pool **4 max**, **1 soaked per hit**,
+  expires at attacker's turn end, first MOVE each round +1 breath and public `PLANTED` badge invite kicking & disengagement;
+  decision share <= 50% gate.
+
+---
