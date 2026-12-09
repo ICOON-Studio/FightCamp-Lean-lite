@@ -871,14 +871,12 @@ Played late instead (e.g. **CD 2 on R1 T4**): R2 T1 `IN 2`, R2 T2 `IN 1`, R2 T3 
   build reaction cap; FULL clamp 90%). On a **FULL without a Read**, arms **Return**: your first `low_kick` before the end of
   your next activation gets **+1 attack score** (replaces other build hit points where capped). With a **Read**, it is a sure
   stop + `readStakes 3` exactly like a fitting specialist in hand, and arms **no** extra Return.
-- **Why it does not break defence:** holding it costs one of your 3 slots and your **1 reaction-ability** allowance; after one
-  check it sits out **3 of your turns** (e.g. answered his R1 T1 -> unavailable vs his R1 T2? defender acts once per enemy
-  activation: checked on your T1 defence -> cooling through your T1, T2, T3 defences -> back on your **T4** defence? Reaction
-  clock ticks on **your `startActivation`**, and you defend **after** your activation: checked during his activation following
-  your T1 -> set `clock = CD = 3` (not `CD + 1`, since your T1 start already passed): your T2 defence `IN 3` -> tick T2 start
-  to 2? Exact reaction rule: **set `clock = CD + 1` on use as well**; your next start ticks it to `CD`, so you defend without
-  it for **CD** enemy turns - `CD 3` used vs his R1 T1: out vs his R1 T2 (`IN 3`), R1 T3 (`IN 2`), R1 T4 (`IN 1`), **READY vs
-  his R2 T1**). While it rests you still have Basic Cover / hand answers.
+- **Why it does not break defence:** holding it costs one of your 3 slots and your **1 reaction-ability** allowance, and its
+  clock uses the **same `clock = CD + 1` on use, `-1` at each of your `startActivation`s** rule as turn abilities. Since you
+  defend after your own activation, using it against his **R1 T1** attack sets `clock = 4`; your R1 T2 start ticks it to
+  **`IN 3`** (out vs his R1 T2), R1 T3 start to **`IN 2`** (out vs his R1 T3), R1 T4 start to **`IN 1`** (out vs his R1 T4),
+  and R2 T1 start to **`READY`** (available vs his R2 T1): **CD enemy turns missed**. While it rests you rely on hand answers
+  or Basic Cover.
 
 **5. `BJJ-G2` Triangle Trap - BJJ Guard & Submissions active (2 AP, 3 breath, CD 3; CLOSED_GUARD_BOTTOM; `control 3` SUB).**
 - **Rule:** normal submission (`subMax 3`, `subMinus 8`); if you already attempted an `ARM_SUB` or `NECK_SUB` earlier **this
