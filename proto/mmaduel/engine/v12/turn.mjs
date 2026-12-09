@@ -13,6 +13,7 @@ import { sigStart, sigEnd, sigBreak, sigAp, sigStall } from '../v15s/sig.mjs'; /
 import * as A2 from '../answer2/a2.mjs'; // ANSWER2 (off unless rules.answersPerTurn > 1)
 import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 (off unless rules.comeback)
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
+import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rules.nwThr)
 
 export const width = (c) => Math.max(1, c.ap);
 const hpSum = (st) => st.f[0].head + st.f[0].body + st.f[0].legs + st.f[1].head + st.f[1].body + st.f[1].legs; // S610 STANDNODMG
@@ -97,7 +98,7 @@ export function endActivation(st, ctl) {
   const a = st.active, f = st.f[a], o = st.f[opp(a)], R = st.rules;
   o.token = 0;
   if (R.sigStyle) sigEnd(st, a); // SIGNATURE1: Control +1, the full chain for Rhythm
-  while (f.hand.length > R.handLimit) {
+  while (f.hand.length > R.handLimit + (R.nwThr ? NW.freeHand(st, a) : 0)) { // NWGREY1 IQ7
     const pick = ctl && ctl[a].discard ? ctl[a].discard(st, a) : defaultDiscard(st, a);
     const k = f.hand.indexOf(pick);
     f.discard.push(f.hand.splice(k >= 0 ? k : 0, 1)[0]);
@@ -129,6 +130,7 @@ export function endActivation(st, ctl) {
       logEv(st, 'REF_STANDUP', { top: a });
     }
   } else st.stall[a] = 0;
+  if (R.nwThr) NW.endTurn(st, a); // NWGREY1 GRP7 / CAR10
   logEv(st, 'END', { p: a, sta: f.sta, fat: f.fat, at: here(st) });
 }
 export function defaultDiscard(st, pi) {
@@ -163,6 +165,7 @@ export function advance(st) {
     f.sta = Math.min(R.maxSta, f.sta + R.breakSta); f.fat = Math.max(0, f.fat - R.breakFat); f.mom = Math.max(0, f.mom - R.breakMom);
     f.reads = Math.min(R.readsMax, f.reads + R.readsPerRound); f.onceRound = []; f.roundArm = {}; f.recycled = []; f.bodyRound = 0;
   }
+  if (R.nwThr) NW.bell(st); // NWGREY1 CAR4
   if (R.sigStyle) sigBreak(st); // SIGNATURE1: meter decay at the break
   if (R.kd2) KD2.roundEnd(st); // COMEBACK2 KDR: the rattle wears off at the bell
   if (st.kd) { st.kd = null; st.range = 'MID'; }

@@ -4,6 +4,7 @@ import { pmod, posOf, rattled, limping, pinned, pressured } from './state.mjs';
 import { sigCost } from '../v15s/sig.mjs'; // SIGNATURE1 (off unless rules.sigStyle)
 import { stretch as rcStretch, staExtra as rcSta, hitMinus as rcHit } from '../deadturn2/rc.mjs'; // DEADTURN2 arm 3 (off unless rules.rangeCost)
 import * as CG from '../cage1/bite.mjs'; // CAGE1 (off unless rules.cageBite)
+import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rules.nwThr)
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const cardOf = (st, iid) => st.C[st.inst[iid]];
@@ -36,6 +37,7 @@ export function staCost(st, pi, c) {
   if (st.rules.sigStyle) s += sigCost(st, pi, c); // SIGNATURE1: Chop / Control tax, Arena's cheap leg kicks
   if (st.rules.rangeCost) s += rcSta(st, pi, c); // DEADTURN2: the off-range breath
   if (st.rules.cageBite) s += CG.escPlus(st, pi, c); // CAGE1: stepping off the cage costs breath a point
+  if (st.rules.nwThr) s -= NW.staLess(st, pi, c); // NWGREY1 GRP4
   return Math.max(0, s);
 }
 
@@ -69,6 +71,7 @@ export function attackScore(st, pi, c, consume) {
   if (f.arm.burst) a += f.arm.burst; // Pressure Burst (7)
   if (st.rules.rangeCost) a -= rcHit(st, pi, c); // DEADTURN2: the off-range hit penalty
   if (st.rules.cageBite) a += CG.hitPlus(st, 1 - pi) - CG.crampMinus(st, pi); // CAGE1: his back is on the cage, he is easier to hit / has no room to throw
+  if (st.rules.nwThr) a += NW.hitPlus(st, pi, c); // NWGREY1 SPD4 / IQ10
   if (consume) {
     f.focus = 0; f.exposed = false; f.arm.burst = 0;
     if (f.arm.pwReady && c.family === 'PUNCH') f.arm.pwReady = false;
@@ -91,6 +94,7 @@ export function ctrlAtt(st, pi, c, consume = false) {
     : c.clinch_break ? c.clinch_break + f.s.wrestling + pmod(f.s.speed)
     : c.control + (wrestle(c) ? f.s.wrestling + pmod(f.s.power) : f.s.grappling + pmod(f.s.composure));
   if (f.arm.chain && ['TAKEDOWN', 'GROUND', 'FOLLOW'].includes(c.kind)) { a += f.arm.chain; if (consume) f.arm.chain = 0; }
+  if (st.rules.nwThr) a += NW.ctrlPlus(st, pi, c); // NWGREY1 GRP10
   return a;
 }
 export function ctrlDef(st, di, c) {

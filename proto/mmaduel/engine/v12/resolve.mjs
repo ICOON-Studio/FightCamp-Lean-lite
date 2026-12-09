@@ -3,6 +3,7 @@
 import { opp, pmod, zkey, logEv, here, posOf, drawOne, goTo, addCage, limping, RANK } from './state.mjs';
 import * as CG from '../cage1/bite.mjs'; // CAGE1 (off unless rules.cageBite)
 import { randInt } from '../rng.mjs';
+import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rules.nwThr)
 import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hooks (off unless a v15g key is set)
 import * as A2 from '../answer2/a2.mjs'; // ANSWER2 hooks (off unless rules.answersPerTurn > 1)
 import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 hooks (off unless rules.comeback)
@@ -67,6 +68,7 @@ function contestRx(st, d, rc, c, zone, att, sure) {
   const fit = reactionFits(st, rc, c, zone);
   const res = fit == null ? 'FAIL' : sure ? 'FULL' : rollContest(st, reactionScore(st, d, rc, c, zone) - att, st.rules.coverCap ? rc : null);
   logEv(st, 'CONTEST', { p: d, card: rc.id, vs: c.id, res, fit: fit != null, fam: familyOf(c, zone) });
+  if (st.rules.nwThr) NW.answered(st, d, rc, res); // NWGREY1 SPD7 / IQ4
   // READCARD1 readEarnStop: 1 = a FULL by a specialist card earns the defender a Read, 2 = any FULL (Basic Cover too);
   // a FULL that a Read already made sure never earns (the Read paid readStakes); 3 = a specialist FULL, sure or not.
   const E = st.rules.readEarnStop;
@@ -101,11 +103,13 @@ function strike(st, a, c, zone, rc, sure0) {
   if (misfitPunished(st, rc, c, zone)) { dmg += st.rules.misfitPunish; logEv(st, 'MISFIT_PUNISH', { p: a, card: c.id, by: rc.id }); }
   if (st.rules.sigStyle) dmg += sigDmg(st, a, c); // SIGNATURE1 COMBO: +comboDmg a chain step
   if (f.arm.pwDmg && c.family === 'PUNCH') { dmg += 1; f.arm.pwDmg = false; }
+  if (st.rules.nwThr) dmg += NW.dmgPlus(st, a, c, zone); // NWGREY1 POW4 / POW10
   dmg = Math.max(0, dmg - mit);
   if (G15.on(st)) dmg = G15.soak(st, d, zone, dmg); // GUARDPOOL1: the Guard / passive pool soaks
   if (KD2.on(st)) dmg = KD2.headDmg(st, d, zone, dmg); // COMEBACK2 KDR: a rattled head takes more
   if (crit) logEv(st, 'CRIT', { p: a, card: c.id });
   applyDamage(st, a, d, zone, dmg);
+  if (st.rules.nwThr && !st.over) NW.landed(st, a, zone, dmg); // NWGREY1 POW7
   if (c.cb && CB.on(st)) { const kd0 = st.kd; CB.landed(st, a, c, res); if (!kd0 && st.kd && KD2.on(st) && KD2.knockdown(st, a, d)) stop(st, a, 'TKO_KD'); } // COMEBACK1: the chance landed on an opening = a knockdown (COMEBACK2: its cost)
   // READCARD1 readEarnLand: 1 = a landed FAST strike (jab, body jab, teep: finding the range) earns a Read, 2 = any landed strike
   if (st.rules.readEarnLand && !st.over && dmg > 0 && (st.rules.readEarnLand === 2 || c.timing === 'FAST')) earnRead(st, a, 'land');

@@ -4,6 +4,7 @@ import { shuffle, randInt } from '../rng.mjs';
 import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 (off unless rules.comeback)
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
 import * as CG from '../cage1/bite.mjs'; // CAGE1 (off unless rules.cageBite)
+import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rules.nwThr)
 
 export const GROUND = ['OPEN_GUARD', 'CLOSED_GUARD', 'HALF_GUARD', 'SIDE_CONTROL', 'MOUNT', 'BACK_CONTROL'];
 // Dominance of the top man's node (patch 2.1 progression; the closed guard is the worst place to be on top).
@@ -67,7 +68,7 @@ export function createMatch(content, fA, fB, seed, over = {}) {
 }
 
 export function roundOrder(st) {
-  const a = (st.first + st.round - 1) % 2, b = 1 - a, n = st.rules.acts;
+  const a0 = (st.first + st.round - 1) % 2, a = st.rules.nwThr ? NW.opener(st, a0) : a0, b = 1 - a, n = st.rules.acts; // NWGREY1 SPD10
   const out = [];
   for (let i = 0; i < n; i++) {
     if (st.rules.initiative === 'pair' && i % 2 === 1) out.push(b, a); else out.push(a, b);
@@ -96,6 +97,7 @@ export function recovery(st, f) {
   let r = Math.min(R.recCap, R.recBase + (f.s.cardio >= 5 ? R.recCardio5 : 0));
   r -= (f.fat >= 3 ? 1 : 0) + (f.fat >= 5 ? 1 : 0) + (winded(f) ? 1 : 0) + f.ribPen;
   if (R.cageBite) r -= CG.recMinus(st, f.idx); // CAGE1: less breath back on the cage
+  if (R.nwThr) r += NW.recPlus(st, f); // NWGREY1 CAR7
   return Math.max(R.recFloor && !(R.recFloorStanding && st.ground) ? R.recFloor : 0, r); // recFloorStanding: the floor only on the feet // S610 RECFLOOR (owner: "second turn in a row without breath, this not balanced"): penalties slow, never freeze
 }
 export const gassed = (f) => f.fat >= 3;

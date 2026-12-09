@@ -14,3 +14,21 @@ E:/FightCamp/wt_tmp/BANDFIX/rows. Keys (off by default, page + game): standNoDmg
 
 SND's one fail: first-activator decisive share 53.4 (bar <= 53). Verdict: his 5-turn rule goes into the next TEST set (with the
 breath floor and the Breathe basic if their numbers hold - BRM+SND+FLR+BRE measuring); no stand-up at all is rejected (3 gates).
+
+## S611: TEST 2.1 = TEST 2.0 (BRM) + his 5-turn stand-up (SND) + a breath fix - the rounds
+Same instrument and seeds (KD20's, on LIVE 1.9). Tables: docs/kd20/tables_s611_breath.md, tables_s611_test21.md, tables_s611_test21b.md.
+FLR = at least 1 breath back a turn; FLS = that floor only on the feet; BRE / BRE1 = a BREATHE basic for everyone, +2 / +1 breath.
+
+| arm | gates | bar | fighters B / K / W / BJJ | worst pairing | finishes | stuck turns (E+S) | first-KD wins |
+|---|---:|---:|---|---|---:|---:|---:|
+| LIVE 1.9 | 10/10 | 7/7 | 49.2 / 49.2 / 52.6 / 49.0 | W v K 57.8 | 52.0 | 11.0 | 86.0 |
+| TEST 2.0 (BRM) | 10/10 | 7/7 | 49.0 / 50.8 / 51.7 / 48.5 | K v BJJ 56.3 | 52.9 | 10.9 | 93.1 |
+| BRM+SND+FLR+BRE | 9/10 | 6/7 | 50.9 / 47.0 / 49.8 / 52.4 | W v K 58.2 | **60.0** | 3.7 | 90.5 |
+| SND+FLS+BRE1 (no BRM) | 9/10 | 7/7 | 51.2 / 47.2 / 51.2 / 50.4 | **W v K 61.3** | 56.1 | 2.7 | 86.5 |
+| BRM+SND+FLS+BRE1 (TEST 2.1 as first built) | 9/10 | 7/7 | 50.4 / 47.5 / 51.6 / 50.6 | **W v K 61.7** | 57.0 | 2.8 | 91.8 |
+| BRM+SND+FLR+BRE1 | 9/10 | 7/7 | 50.0 / 47.0 / 51.9 / 51.1 | **W v K 62.0** | 57.1 | 2.9 | 91.4 |
+
+What it says: Breathe +2 keeps the Kickboxer alive against the Wrestler (58.2) but pushes finishes to the 60 line; Breathe +1
+keeps finishes at 57 but the Wrestler beats the Kickboxer 61-62. The floor on the ground or only on the feet changes little.
+Every arm cuts stuck turns from 11% to about 3% and keeps the knockdown rules' bite (first knockdown wins 90-92%).
+Measuring next: BRM+SND+FLS+BRE (Breathe +2, the floor on the feet only).
