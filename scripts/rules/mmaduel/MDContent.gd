@@ -5,6 +5,7 @@ extends RefCounted
 ## (every arm flag off); a key the TUNE leaves out takes the default, a key this file does not know is kept as given.
 
 const MDState := preload("res://scripts/rules/mmaduel/MDState.gd")
+const CG := preload("res://scripts/rules/mmaduel/MDCage.gd")   # CAGE1: the cage words follow the rule set
 
 const CONTENT_FILE := "res://assets/data/mmaduel_content_v12.json"
 const RULES_V13_FILE := "res://assets/data/mmaduel_rules_v13.json"
@@ -12,7 +13,7 @@ const RULES_V13_FILE := "res://assets/data/mmaduel_rules_v13.json"
 const RULINGS_FILE := "res://assets/data/mmaduel_rulings.json"
 ## ANSWER3 (loader.mjs RULING_KEYS): measured engine keys a rules file does not carry (off when absent) may come from the rulings
 const RULING_KEYS := ["answersPerTurn", "answer2Read", "answer2Chain", "answer2Feed"]
-const RULESETS := {"v14": "res://assets/data/mmaduel_rules_v14.json", "v15": "res://assets/data/mmaduel_rules_v15.json", "v16": "res://assets/data/mmaduel_rules_v16.json", "v17": "res://assets/data/mmaduel_rules_v17.json", "v18": "res://assets/data/mmaduel_rules_v18.json",
+const RULESETS := {"v14": "res://assets/data/mmaduel_rules_v14.json", "v15": "res://assets/data/mmaduel_rules_v15.json", "v16": "res://assets/data/mmaduel_rules_v16.json", "v17": "res://assets/data/mmaduel_rules_v17.json", "v18": "res://assets/data/mmaduel_rules_v18.json", "v19": "res://assets/data/mmaduel_rules_v19.json",
 	"v15kd": "res://assets/data/mmaduel_rules_v15.json", "v16kd": "res://assets/data/mmaduel_rules_v16.json"}   # COMEBACK2: a <set>kd = that set + the rulings + KD_TEST_FILE; FIVEFIX1: v17
 ## COMEBACK2 (loader.mjs applyTestSet): the "knockdowns worth more" TEST keys (proto/mmaduel/engine/kd_test.json)
 const KD_TEST_FILE := "res://assets/data/mmaduel_kd_test.json"
@@ -260,4 +261,5 @@ static func load_content(tune: Dictionary = {}, path: String = CONTENT_FILE, dec
 		var e: Array = validate_deck(content, content.decks[f])
 		if not e.is_empty():
 			return {"error": "deck %s: %s" % [f, ", ".join(e)]}
+	CG.words_r = content.rules   # CAGE1 (loader.mjs setCageRules)
 	return content

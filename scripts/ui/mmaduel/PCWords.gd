@@ -3,6 +3,7 @@ extends RefCounted
 ## fizzled. The words themselves are PCText (generated from the page). Display only, no rule.
 
 const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
+const CG := preload("res://scripts/rules/mmaduel/MDCage.gd")   # CAGE1: the cage words follow the rule set
 const NEXT := {"CLOSER": {"LONG": "MID", "MID": "CLOSE"}, "AWAY": {"CLOSE": "MID", "MID": "LONG"}}
 
 
@@ -68,7 +69,7 @@ static func does(c: Dictionary) -> String:
 		"DISENGAGE":
 			return "stand up out of his guard"
 		"CAGE":
-			return "push him on the cage: cage pressure +1"
+			return CG.card_words(CG.words_r)
 	return ""
 
 

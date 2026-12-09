@@ -9,6 +9,7 @@ import { roundEdge } from '../v13/judge13.mjs';
 import { shuffle } from '../rng.mjs';
 import { sigAp, sigValue } from '../v15s/sig.mjs'; // SIGNATURE1 (off unless rules.sigStyle)
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
+import { weight as cageW } from '../cage1/bite.mjs'; // CAGE1: the bots' value of a cage point
 
 // Every legal plan (ordered card list with targets) up to 3 AP, built on the success projection (the commit rule).
 export function enumeratePlans(st, pi, cap = 180) {
@@ -105,7 +106,7 @@ function side(st, p) {
   if (st.ground && st.ground.top === p && st.stall[p] >= 1) v -= 1.5;
   if (!st.ground && !st.kd) v += 2 * rangeFit(st, p);
   if (st.clinch) v += 0.5 * (f.s.wrestling - 3);
-  if (st.cage.on === p) v -= 0.6 * st.cage.n;
+  if (st.cage.on === p) v -= cageW(st) * st.cage.n;
   v += 0.4 * judgePoints(st.score[st.round - 1][p], PROFILES.BALANCED);
   if (st.rules.sigStyle) v += sigValue(st, p); // SIGNATURE1: a held meter is worth what it buys
   if (st.rules.kd2) v -= KD2.sideCost(st, p); // COMEBACK2: a knockdown's cost still to pay (places, a rattled head)

@@ -5666,7 +5666,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-09 00:43 board_sync",
+  "updated": "2026-12-09 03:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5948,28 +5948,17 @@
   },
   "working_now": [
    {
-    "title": "MMA kit: the last 88 fighter runs, then the whole kit merges at once",
-    "who": "Opus 5.5 console worker (PC, tab c7 of S609; the SDK run died in the 21:21 freeze)",
-    "started": "2026-12-08T21:40",
-    "run": "MMAGEAR1C"
-   },
-   {
-    "title": "Fighter panels at the top: no opaque plate, attributes as meters, readable numbers (page + game)",
-    "who": "Opus 5.5 console worker (PC, tab c8 of S609, main checkout)",
-    "started": "2026-12-09T00:20",
-    "run": "HUDTOP1"
-   },
-   {
     "title": "Cage pressure: measured off, and versions that bite from the first push (TEST 1.9 if one wins)",
     "who": "Opus 5.5 console worker (PC, tab c9 of S609, wt/cage1)",
     "started": "2026-12-09T00:45",
     "run": "CAGE1"
    },
    {
-    "id": "NWBUILD1_ARENA",
+    "title": "New World-style build design (Arena's), blind",
+    "who": "Arena agent (cloud, chat 01a25827-7c6c-7564-bfa9-8ced799047bd, Claude's built-in browser pane)",
+    "started": "2026-12-09T02:05",
     "run": "NWBUILD1_ARENA",
-    "who": "Arena agent (cloud, built-in pane)",
-    "title": "New World-style build design (Arena's) - Fable's and Opus's are in"
+    "state": "LANDED - Claude collects"
    }
   ],
   "next": [
@@ -6863,6 +6852,41 @@
   },
   "done_recently": [
    {
+    "id": "NWBUILD1_GEMINI",
+    "who": "Antigravity app, Gemini 4 Neon",
+    "title": "Fifth New World design (Gemini 4 Neon) added to the compare"
+   },
+   {
+    "id": "NWCOMPARE1",
+    "who": "Opus 5.5 console",
+    "title": "Four New World designs side by side: 3 picks on the board (Q-444..446)"
+   },
+   {
+    "id": "CAGE1",
+    "who": "Opus 5.5 console",
+    "title": "TEST 1.9: the cage comes up 2.7x more, each point his strikes 7% less likely; all gates (v0.609.5)"
+   },
+   {
+    "title": "New World-style build design (Opus's)",
+    "who": "Opus 5.5 console (tab c11 of S609)",
+    "when": "2026-12-09"
+   },
+   {
+    "title": "New World-style build design (Fable's)",
+    "who": "Fable 5.2 console (tab c10 of S609)",
+    "when": "2026-12-09"
+   },
+   {
+    "title": "Fighter panels at the top: no opaque plate, attributes as meters, readable numbers (page + game)",
+    "who": "Opus 5.5 console worker (PC, tab c8 of S609, main checkout)",
+    "when": "2026-12-09"
+   },
+   {
+    "title": "MMA kit: the last 88 fighter runs, then the whole kit merges at once",
+    "who": "Opus 5.5 console worker (PC, tab c7 of S609; the SDK run died in the 21:21 freeze)",
+    "when": "2026-12-09"
+   },
+   {
     "id": "HUDTOP1",
     "who": "Opus 5.5 console",
     "title": "Fighter panels: no black plate, attributes as meters, readable numbers (v0.609.3)"
@@ -6901,36 +6925,6 @@
     "id": "RULECHECK1",
     "who": "Sonnet 5.5 console worker",
     "title": "Checks on Rules 1.6: 19/25 - two hidden-card leaks and missing reasons found (fixing: RULEFIX1)"
-   },
-   {
-    "title": "The fighters' shaky legs and erratic waiting motion",
-    "who": "Opus 5.5 console worker (PC, tab c12 of S608)",
-    "when": "2026-12-08"
-   },
-   {
-    "title": "A livelier main menu background (page + .exe)",
-    "who": "Opus 5.5 console worker (PC, tab c11 of S608)",
-    "when": "2026-12-08"
-   },
-   {
-    "title": "The critics' five, the rest: fewer clicks, why you lost, a gentler first bout, strikers' dead turns, the range sentence",
-    "who": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/fivefix1_sdk.log)",
-    "when": "2026-12-08"
-   },
-   {
-    "title": "Knockdowns worth more, with and without the puncher's chance",
-    "who": "Opus 5.5 console worker (PC, tab c10 of S608)",
-    "when": "2026-12-08"
-   },
-   {
-    "title": "MMA kit stage 2: gloves coloured per fighter, edges cleaned, every frame re-rendered",
-    "who": "Agent SDK worker, Opus 5.5, API credit $30 (log E:/FightCamp/tmp/mmagear1b_sdk.log)",
-    "when": "2026-12-08"
-   },
-   {
-    "title": "First 30 animation pieces, part A: the 16 standing pieces from owned clips",
-    "who": "Opus 5.5 console worker (PC, tab c9 of S608)",
-    "when": "2026-12-08"
    }
   ],
   "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",
@@ -7094,6 +7088,10 @@
     },
     {
      "text": "Fighter panels readable: v0.609.3",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 1.9 cage: v0.609.5",
      "who": "claude"
     }
    ],

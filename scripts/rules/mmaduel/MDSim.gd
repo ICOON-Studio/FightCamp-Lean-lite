@@ -10,6 +10,7 @@ const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 const SL := preload("res://scripts/rules/mmaduel/MDSlot.gd")
 const T := preload("res://scripts/rules/mmaduel/MDTurn.gd")
 const J := preload("res://scripts/rules/mmaduel/MDJudges.gd")
+const CG := preload("res://scripts/rules/mmaduel/MDCage.gd")   # CAGE1 (off unless rules.cageBite)
 const MDRng := preload("res://scripts/rules/mmaduel/MDRng.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 const KD := preload("res://scripts/rules/mmaduel/MDKd2.gd")   # COMEBACK2
@@ -132,7 +133,7 @@ static func side(st: Dictionary, p: int) -> float:
 	if st.clinch:
 		v += 0.5 * (f.s.wrestling - 3)
 	if st.cage.on == p:
-		v -= 0.6 * st.cage.n
+		v -= CG.weight(st) * st.cage.n   # CAGE1: the bots' value of a cage point
 	v += 0.4 * J.judge_points(st.score[st.round - 1][p], J.PROFILES.BALANCED)
 	if st.rules.get("sigStyle"):
 		v += SIG.sig_value(st, p)   # SIGNATURE1: a held meter is worth what it buys

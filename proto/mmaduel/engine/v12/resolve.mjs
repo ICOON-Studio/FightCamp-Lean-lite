@@ -1,6 +1,7 @@
 // v1.2 slot resolution (MMACORE3): v11's (3.6, 3.10-3.12, 4.3, 4.4, 6) with exact destinations, family-matched contested
 // reactions, basic actions, CAGE_PRESSURE, LIMPING, momentum spenders and the scored-edge record (patch 2, 4, 5, 6, 7, 8).
 import { opp, pmod, zkey, logEv, here, posOf, drawOne, goTo, addCage, limping, RANK } from './state.mjs';
+import * as CG from '../cage1/bite.mjs'; // CAGE1 (off unless rules.cageBite)
 import { randInt } from '../rng.mjs';
 import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hooks (off unless a v15g key is set)
 import * as A2 from '../answer2/a2.mjs'; // ANSWER2 hooks (off unless rules.answersPerTurn > 1)
@@ -118,6 +119,7 @@ function strike(st, a, c, zone, rc, sure0) {
   if (rc && res === 'FULL' && rc.reaction.counter && dmg === 0 && !st.over) applyDamage(st, d, a, 'LEGS', rc.reaction.counter);
   // a push builds CAGE_PRESSURE only when it lands unblocked (7: never from a blocked or failed push)
   if (c.cage_push && !st.over && dmg > 0 && (!rc || res === 'FAIL')) addCage(st, d, c.cage_push);
+  else if (st.rules.cageBite && CG.landPush(st, a, d, rc, res, dmg)) addCage(st, d, CG.landPts(st)); // CAGE1 land: a clean shot up close walks him back
   if (c.push && !st.over) changeRange(st, c.push);
   tape(st, f);
   return { res, dmg, crit };
@@ -195,7 +197,7 @@ function control(st, a, c, rc, sure0) {
       break;
     }
     case 'STANDUP': goTo(st, a, 'STANDING', 'CLOSE'); st.stall = [0, 0]; break;
-    case 'CAGE': if (st.range === 'MID') st.range = 'CLOSE'; addCage(st, d, 1); combo(f); break;
+    case 'CAGE': if (st.range === 'MID') st.range = 'CLOSE'; addCage(st, d, st.rules.cageBite ? CG.cutPts(st) : 1); combo(f); break; // CAGE1 cut: a harder push
   }
   if (st.rules.sigStyle) sigControl(st, a, c, from, true); // SIGNATURE1: THREAT / CONTROL
   logEv(st, 'CONTROL_OK', { p: a, card: c.id, pos: here(st), sub: st.sub ? st.sub.progress : 0, ch });
@@ -297,6 +299,7 @@ export function resolveSlot(st, ctl, k) {
           if (st.rules.sigStyle) sigReacted(st, d, rc); // SIGNATURE1: a slip taxed by Chop
           if (rc.basic && st.rules.coverPerRound) o.roundArm.cover = (o.roundArm.cover || 0) + 1;
           if (!rc.basic) { o.hand.splice(o.hand.indexOf(pick), 1); o.discard.push(pick); }
+          if (st.rules.cageBite) { const cb = CG.rxPlus(st, d, rc); if (cb) { o.sta = Math.max(0, o.sta - cb); logEv(st, 'CAGE_BITE', { p: d, card: rc.id, sta: cb }); } } // CAGE1: an answer on the cage costs breath
           logEv(st, 'REACT', { p: d, card: rc.id, vs: c.id, k, read: readHere, ...(A2.on(st) ? { n: A2.used(st, d), sta: o.sta } : {}) });
         }
       }
@@ -332,7 +335,8 @@ export function reactOptions(st, d) {
   const o = st.f[d];
   const opts = o.hand.filter((i) => cardOf(st, i).kind === 'REACTION' && reactionLegal(st, d, cardOf(st, i)));
   for (const i of o.basics) if (cardOf(st, i).kind === 'REACTION' && reactionLegal(st, d, cardOf(st, i)) && coverLeft(st, d)) opts.push(i);
-  return G15.on(st) ? G15.filterOpts(st, d, opts) : opts; // GUARDPOOL1: Guard cards by their key, breath
+  const op2 = st.rules.cageBite ? opts.filter((i) => o.sta >= CG.rxPlus(st, d, cardOf(st, i)) + (G15.on(st) ? G15.breathOf(st, cardOf(st, i)) : 0)) : opts; // CAGE1: he must pay the cage price
+  return G15.on(st) ? G15.filterOpts(st, d, op2) : op2; // GUARDPOOL1: Guard cards by their key, breath
 }
 // MMACORE4 lever COVER1 (rule coverPerRound, default 0 = no limit): Basic Cover this many times a round.
 export const coverLeft = (st, d) => !st.rules.coverPerRound || (st.f[d].roundArm.cover || 0) < st.rules.coverPerRound;

@@ -11254,6 +11254,74 @@
       "note": null,
       "answered_at": null,
       "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-444",
+      "asked": "2026-12-09T01:11:27.519098+00:00",
+      "session": "S294",
+      "text": "New World builds: does your fighter keep his build between Gauntlet runs, or start fresh each run?",
+      "options": [
+        "Fresh each run",
+        "Carry over (career)"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-444_0_compare.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-445",
+      "asked": "2026-12-09T01:11:28.184031+00:00",
+      "session": "S294",
+      "text": "Armour-weight twin: pick a weigh-in before each bout (hard cut, natural, big)?",
+      "options": [
+        "Yes, weigh-in pick",
+        "No, cut it"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-445_0_compare.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-446",
+      "asked": "2026-12-09T01:11:28.826250+00:00",
+      "session": "S294",
+      "text": "Names for the five attributes?",
+      "options": [
+        "Power Speed Grappling RingIQ Cardio",
+        "Power Speed Grip RingIQ Heart"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-446_0_compare.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-447",
+      "asked": "2026-12-09T01:20:59.701678+00:00",
+      "session": "S294",
+      "text": "TEST 1.9 (1.8 plus a cage that matters): all 10 checks pass. Make it LIVE after you play?",
+      "options": [
+        "Yes, make 1.9 LIVE",
+        "Keep testing"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-447_0_cage1tip_v19_web.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

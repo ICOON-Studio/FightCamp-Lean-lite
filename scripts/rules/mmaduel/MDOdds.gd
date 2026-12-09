@@ -4,6 +4,7 @@ extends RefCounted
 
 const S := preload("res://scripts/rules/mmaduel/MDState.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
+const CG := preload("res://scripts/rules/mmaduel/MDCage.gd")   # CAGE1 (off unless rules.cageBite)
 
 const CTRL := ["TAKEDOWN", "CLINCH", "PULL_GUARD", "GROUND", "SUB", "ESCAPE", "STANDUP", "FOLLOW", "CAGE"]
 const RSTAT := {"BLOCK": "defense", "EVADE": "speed", "PARRY": "speed", "FRAME": "speed", "SPRAWL": "wrestling",
@@ -61,6 +62,8 @@ static func sta_cost(st: Dictionary, pi: int, c: Dictionary) -> int:
 		s += SIG.sig_cost(st, pi, c)   # SIGNATURE1: Chop / Control tax
 	if stretched(st, pi, c):
 		s += int(st.rules.rangeCost.sta)   # DEADTURN2: the off-range breath
+	if st.rules.get("cageBite") != null:
+		s += CG.esc_plus(st, pi, c)   # CAGE1: stepping off the cage costs breath a point
 	return maxi(0, s)
 
 
@@ -135,6 +138,8 @@ static func attack_score(st: Dictionary, pi: int, c: Dictionary, consume: bool) 
 		a += f.arm.burst
 	if stretched(st, pi, c):
 		a -= int(st.rules.rangeCost.hit)   # DEADTURN2: the off-range hit penalty
+	if st.rules.get("cageBite") != null:
+		a += CG.hit_plus(st, 1 - pi) - CG.cramp_minus(st, pi)   # CAGE1: his back is on the cage, he is easier to hit / has no room to throw
 	if consume:
 		f.focus = 0
 		f.exposed = false

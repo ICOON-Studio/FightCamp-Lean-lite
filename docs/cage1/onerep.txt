@@ -1,0 +1,111 @@
+# CAGE1 one-rep trials: 50 bouts Boxer v Kickboxer, LOOKAHEAD v LOOKAHEAD, TEST 1.8 + the arm (node cage1/run_c1.mjs onerep --arm X --n 50)
+
+## CTL
+CAGE events/bout 1.16 pressured acts 11.6% pivots/bout 0.04 episodes/bout 1.08 escaped 39% reach3 0% longest run 4 ends bell 21 step 19 pivot 2 end 5 flip 3 kd 4
+SPLIT EMPTY 4.5 NOATK 17.6 SINGLE 0.0 CHOICE1 0.1 CHOICE2 8.0 MULTI 69.7 (sum 714 = turns 714)
+ONEREP c1_CTL fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 44/50 dead turns 30.3% (no attack 22.1%) most activations 24 ok
+
+## OFF
+CAGE events/bout 0.00 pressured acts 0.0% pivots/bout 0.00 episodes/bout 0.00 escaped 0% reach3 0% longest run 0 ends 
+SPLIT EMPTY 4.2 NOATK 16.4 SINGLE 0.0 CHOICE1 0.3 CHOICE2 8.0 MULTI 71.1 (sum 672 = turns 672)
+ONEREP c1_OFF fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 45/50 dead turns 28.9% (no attack 20.5%) most activations 24 ok
+
+## A1
+CAGE events/bout 1.42 pressured acts 12.9% pivots/bout 0.08 episodes/bout 1.26 escaped 30% reach3 0% longest run 7 ends bell 25 end 7 pivot 4 step 15 kd 5 flip 7
+SPLIT EMPTY 6.0 NOATK 18.4 SINGLE 0.0 CHOICE1 0.3 CHOICE2 9.4 MULTI 65.9 (sum 712 = turns 712)
+ONEREP c1_A1 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 42/50 dead turns 34.1% (no attack 24.4%) most activations 24 ok
+
+## B1
+CAGE events/bout 1.28 pressured acts 13.0% pivots/bout 0.00 episodes/bout 1.16 escaped 29% reach3 0% longest run 4 ends bell 26 step 17 end 5 kd 5 flip 5
+SPLIT EMPTY 4.7 NOATK 19.1 SINGLE 0.0 CHOICE1 0.1 CHOICE2 8.1 MULTI 67.9 (sum 716 = turns 716)
+ONEREP c1_B1 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 43/50 dead turns 32.1% (no attack 23.9%) most activations 24 ok
+
+## C1
+CAGE events/bout 1.22 pressured acts 12.1% pivots/bout 0.08 episodes/bout 1.12 escaped 23% reach3 0% longest run 4 ends bell 29 pivot 4 step 9 flip 5 end 5 kd 4
+SPLIT EMPTY 4.7 NOATK 17.2 SINGLE 0.0 CHOICE1 0.1 CHOICE2 8.0 MULTI 70.0 (sum 704 = turns 704)
+ONEREP c1_C1 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 44/50 dead turns 30.0% (no attack 21.9%) most activations 24 ok
+
+## D1
+CAGE events/bout 1.16 pressured acts 11.6% pivots/bout 0.04 episodes/bout 1.08 escaped 39% reach3 0% longest run 4 ends bell 21 step 19 pivot 2 end 5 flip 3 kd 4
+SPLIT EMPTY 4.5 NOATK 17.6 SINGLE 0.0 CHOICE1 0.1 CHOICE2 8.0 MULTI 69.7 (sum 714 = turns 714)
+ONEREP c1_D1 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 44/50 dead turns 30.3% (no attack 22.1%) most activations 24 ok
+
+## C2
+CAGE events/bout 1.14 pressured acts 12.1% pivots/bout 0.06 episodes/bout 1.06 escaped 17% reach3 0% longest run 4 ends bell 29 pivot 3 end 6 flip 5 step 6 kd 4
+SPLIT EMPTY 4.4 NOATK 18.0 SINGLE 0.0 CHOICE1 0.1 CHOICE2 7.6 MULTI 69.8 (sum 721 = turns 721)
+ONEREP c1_C2 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 45/50 dead turns 30.2% (no attack 22.5%) most activations 24 ok
+
+## D1A
+CAGE events/bout 1.26 pressured acts 11.9% pivots/bout 0.02 episodes/bout 1.14 escaped 28% reach3 0% longest run 4 ends bell 25 pivot 1 step 15 end 7 flip 4 kd 5
+SPLIT EMPTY 4.8 NOATK 19.0 SINGLE 0.0 CHOICE1 0.0 CHOICE2 8.5 MULTI 67.6 (sum 704 = turns 704)
+ONEREP c1_D1A fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 41/50 dead turns 32.4% (no attack 23.9%) most activations 24 ok
+
+## A2
+CAGE events/bout 1.46 pressured acts 14.3% pivots/bout 0.06 episodes/bout 1.32 escaped 26% reach3 0% longest run 4 ends kd 3 end 11 pivot 3 bell 26 step 14 flip 9
+SPLIT EMPTY 4.0 NOATK 17.8 SINGLE 0.0 CHOICE1 0.2 CHOICE2 9.6 MULTI 68.4 (sum 656 = turns 656)
+ONEREP c1_A2 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 44/50 dead turns 31.6% (no attack 21.8%) most activations 24 ok
+
+## CUT
+CAGE events/bout 1.20 pressured acts 12.5% pivots/bout 0.10 episodes/bout 1.12 escaped 29% reach3 2% longest run 4 ends bell 25 step 11 pivot 5 end 4 flip 7 kd 4
+SPLIT EMPTY 5.0 NOATK 18.5 SINGLE 0.0 CHOICE1 0.1 CHOICE2 7.9 MULTI 68.4 (sum 735 = turns 735)
+ONEREP c1_CUT fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 42/50 dead turns 31.6% (no attack 23.5%) most activations 24 ok
+
+## A1+CUT
+CAGE events/bout 1.50 pressured acts 14.7% pivots/bout 0.10 episodes/bout 1.34 escaped 18% reach3 0% longest run 7 ends bell 31 end 7 pivot 5 step 7 kd 6 flip 11
+SPLIT EMPTY 5.9 NOATK 19.6 SINGLE 0.0 CHOICE1 0.3 CHOICE2 9.1 MULTI 65.1 (sum 714 = turns 714)
+ONEREP c1_A1-CUT fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 42/50 dead turns 34.9% (no attack 25.5%) most activations 24 ok
+
+## A1+B1
+CAGE events/bout 1.48 pressured acts 13.9% pivots/bout 0.04 episodes/bout 1.32 escaped 32% reach3 0% longest run 7 ends kd 8 step 19 bell 24 end 9 flip 4 pivot 2
+SPLIT EMPTY 7.0 NOATK 21.0 SINGLE 0.1 CHOICE1 0.1 CHOICE2 9.6 MULTI 62.1 (sum 739 = turns 739)
+ONEREP c1_A1-B1 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 42/50 dead turns 37.9% (no attack 28.0%) most activations 24 ok
+
+## A1+C1
+CAGE events/bout 1.40 pressured acts 12.9% pivots/bout 0.10 episodes/bout 1.20 escaped 23% reach3 0% longest run 7 ends bell 28 end 7 pivot 5 step 9 flip 6 kd 5
+SPLIT EMPTY 6.1 NOATK 19.1 SINGLE 0.0 CHOICE1 0.3 CHOICE2 8.5 MULTI 66.0 (sum 705 = turns 705)
+ONEREP c1_A1-C1 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 42/50 dead turns 34.0% (no attack 25.2%) most activations 24 ok
+
+## A1+D1
+CAGE events/bout 1.42 pressured acts 12.9% pivots/bout 0.08 episodes/bout 1.26 escaped 30% reach3 0% longest run 7 ends bell 25 end 7 pivot 4 step 15 kd 5 flip 7
+SPLIT EMPTY 6.0 NOATK 18.6 SINGLE 0.0 CHOICE1 0.3 CHOICE2 9.4 MULTI 65.7 (sum 714 = turns 714)
+ONEREP c1_A1-D1 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 42/50 dead turns 34.3% (no attack 24.6%) most activations 24 ok
+
+## B1+D1
+CAGE events/bout 1.28 pressured acts 13.1% pivots/bout 0.00 episodes/bout 1.16 escaped 29% reach3 0% longest run 4 ends bell 26 step 17 end 5 kd 5 flip 5
+SPLIT EMPTY 4.8 NOATK 19.1 SINGLE 0.0 CHOICE1 0.1 CHOICE2 8.1 MULTI 67.8 (sum 712 = turns 712)
+ONEREP c1_B1-D1 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 43/50 dead turns 32.2% (no attack 23.9%) most activations 24 ok
+
+## L1
+CAGE events/bout 2.90 pressured acts 20.9% pivots/bout 0.08 episodes/bout 2.32 escaped 29% reach3 3% longest run 6 ends step 30 bell 38 flip 34 pivot 4 end 5 kd 5
+SPLIT EMPTY 6.3 NOATK 16.9 SINGLE 0.0 CHOICE1 0.6 CHOICE2 9.5 MULTI 66.8 (sum 704 = turns 704)
+ONEREP c1_L1 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 42/50 dead turns 33.2% (no attack 23.2%) most activations 24 ok
+
+## A1+L1
+CAGE events/bout 2.96 pressured acts 21.9% pivots/bout 0.06 episodes/bout 2.32 escaped 28% reach3 3% longest run 7 ends flip 38 step 30 bell 28 end 11 pivot 3 kd 6
+SPLIT EMPTY 7.1 NOATK 17.5 SINGLE 0.0 CHOICE1 0.9 CHOICE2 10.4 MULTI 64.1 (sum 675 = turns 675)
+ONEREP c1_A1-L1 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 40/50 dead turns 35.9% (no attack 24.6%) most activations 24 ok
+
+## L1+C1
+CAGE events/bout 3.14 pressured acts 22.2% pivots/bout 0.14 episodes/bout 2.50 escaped 24% reach3 5% longest run 6 ends step 23 bell 42 end 9 flip 36 pivot 7 kd 8
+SPLIT EMPTY 5.9 NOATK 17.8 SINGLE 0.0 CHOICE1 0.5 CHOICE2 8.8 MULTI 66.9 (sum 729 = turns 729)
+ONEREP c1_L1-C1 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 43/50 dead turns 33.1% (no attack 23.7%) most activations 24 ok
+
+## B1+L1
+CAGE events/bout 2.80 pressured acts 22.4% pivots/bout 0.06 episodes/bout 2.38 escaped 34% reach3 2% longest run 4 ends step 37 bell 31 flip 35 end 6 pivot 3 kd 7
+SPLIT EMPTY 5.5 NOATK 22.4 SINGLE 0.0 CHOICE1 0.6 CHOICE2 10.5 MULTI 61.0 (sum 705 = turns 705)
+ONEREP c1_B1-L1 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 39/50 dead turns 39.0% (no attack 27.9%) most activations 24 ok
+
+## A1+L1+W10
+CAGE events/bout 3.58 pressured acts 26.0% pivots/bout 0.16 episodes/bout 2.62 escaped 30% reach3 6% longest run 4 ends flip 44 step 31 bell 32 pivot 8 end 8 kd 8
+SPLIT EMPTY 4.8 NOATK 18.0 SINGLE 0.0 CHOICE1 0.3 CHOICE2 10.7 MULTI 66.2 (sum 662 = turns 662)
+ONEREP c1_A1-L1-W10 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 45/50 dead turns 33.8% (no attack 22.8%) most activations 24 ok
+
+## E1
+CAGE events/bout 1.30 pressured acts 11.0% pivots/bout 0.12 episodes/bout 1.18 escaped 47% reach3 0% longest run 4 ends bell 18 step 22 end 5 pivot 6 kd 3 flip 5
+SPLIT EMPTY 6.1 NOATK 17.4 SINGLE 0.0 CHOICE1 0.1 CHOICE2 8.8 MULTI 67.6 (sum 737 = turns 737)
+ONEREP c1_E1 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 43/50 dead turns 32.4% (no attack 23.5%) most activations 24 ok
+
+## L1+E1
+CAGE events/bout 2.84 pressured acts 20.1% pivots/bout 0.18 episodes/bout 2.28 escaped 38% reach3 3% longest run 4 ends step 34 bell 38 pivot 9 end 7 flip 23 kd 3
+SPLIT EMPTY 5.9 NOATK 17.0 SINGLE 0.0 CHOICE1 0.6 CHOICE2 9.8 MULTI 66.8 (sum 725 = turns 725)
+ONEREP c1_L1-E1 fighter_pressure_boxer v fighter_kickboxer bouts 50 finishes 43/50 dead turns 33.2% (no attack 22.9%) most activations 24 ok

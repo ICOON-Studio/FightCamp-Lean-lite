@@ -10,6 +10,7 @@ const RES := preload("res://scripts/rules/mmaduel/MDResolve.gd")
 const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 const A2 := preload("res://scripts/rules/mmaduel/MDAnswer2.gd")   # ANSWER3: a Read earns a second answer
+const CG := preload("res://scripts/rules/mmaduel/MDCage.gd")   # CAGE1 (off unless rules.cageBite)
 
 
 static func special(st: Dictionary, a: int, c: Dictionary) -> void:
@@ -168,6 +169,12 @@ static func react_options(st: Dictionary, d: int) -> Array:
 		var c2: Dictionary = O.card_of(st, i)
 		if c2.kind == "REACTION" and O.reaction_legal(st, d, c2) and cover_left(st, d):
 			opts.append(i)
+	if st.rules.get("cageBite") != null:   # CAGE1: he must pay the cage price
+		var op2: Array = []
+		for i in opts:
+			if o.sta >= CG.rx_plus(st, d, O.card_of(st, i)) + (G15.breath_of(st, O.card_of(st, i)) if G15.on(st) else 0):
+				op2.append(i)
+		opts = op2
 	return G15.filter_opts(st, d, opts) if G15.on(st) else opts   # GUARDPOOL1: Guard cards by their key, breath
 
 
@@ -221,6 +228,11 @@ static func apply_react(st: Dictionary, k: int, pick, opts: Array) -> void:
 	if not rc.get("basic", false):
 		S.js_remove(o.hand, pick)
 		o.discard.append(pick)
+	if st.rules.get("cageBite") != null:   # CAGE1: an answer on the cage costs breath
+		var cb: int = CG.rx_plus(st, d, rc)
+		if cb:
+			o.sta = maxi(0, o.sta - cb)
+			S.log_ev(st, "CAGE_BITE", {"p": d, "card": rc.id, "sta": cb})
 	st.slot_ctx.rc = rc
 	var ev: Dictionary = {"p": d, "card": rc.id, "vs": c.id, "k": k, "read": st.slot_ctx.readHere}
 	if A2.on(st):

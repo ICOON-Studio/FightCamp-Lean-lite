@@ -60,35 +60,9 @@
    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
    "brief": "ops/research/TASK_DEFENCE7.md"
   },
-  "MMAGEAR1C": {
-   "id": "MMAGEAR1C",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c7 of S609; the SDK run died in the 21:21 freeze)",
-   "worktree": "E:/FightCamp/wt/combo1",
-   "branch": "mmagear1",
-   "started": "2026-12-08T21:40",
-   "eta": "3-5 h",
-   "title": "MMA kit: the last 88 fighter runs, then the whole kit merges at once",
-   "brief": "ops/research/TASK_MMAGEAR1.md",
-   "note": "merged 60c4182fa v0.609.4"
-  },
-  "HUDTOP1": {
-   "id": "HUDTOP1",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c8 of S609, main checkout)",
-   "worktree": "E:/FightCamp/Lean",
-   "branch": "main",
-   "started": "2026-12-09T00:20",
-   "eta": "2-3 h",
-   "title": "Fighter panels at the top: no opaque plate, attributes as meters, readable numbers (page + game)",
-   "brief": "ops/research/TASK_HUDTOP1.md",
-   "note": "f76765020 v0.609.3"
-  },
   "CAGE1": {
    "id": "CAGE1",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c9 of S609, wt/cage1)",
    "worktree": "E:/FightCamp/wt/cage1",
@@ -96,35 +70,12 @@
    "started": "2026-12-09T00:45",
    "eta": "2-4 h",
    "title": "Cage pressure: measured off, and versions that bite from the first push (TEST 1.9 if one wins)",
-   "brief": "ops/research/TASK_CAGE1.md"
-  },
-  "NWBUILD1_FABLE": {
-   "id": "NWBUILD1_FABLE",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Fable 5.2 console (tab c10 of S609)",
-   "worktree": "E:/FightCamp/Lean",
-   "branch": "main",
-   "started": "2026-12-09T01:30",
-   "title": "New World-style build design (Fable's)",
-   "brief": "ops/research/TASK_NWBUILD1_DESIGN.md",
-   "note": "ops/research/NWBUILD1_FABLE.md, depth 7.5 self"
-  },
-  "NWBUILD1_OPUS": {
-   "id": "NWBUILD1_OPUS",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Opus 5.5 console (tab c11 of S609)",
-   "worktree": "E:/FightCamp/Lean",
-   "branch": "main",
-   "started": "2026-12-09T01:30",
-   "title": "New World-style build design (Opus's)",
-   "brief": "ops/research/TASK_NWBUILD1_DESIGN.md",
-   "note": "ops/research/NWBUILD1_OPUS.md"
+   "brief": "ops/research/TASK_CAGE1.md",
+   "note": "merged 4a5b91bf2 v0.609.5 TEST 1.9"
   },
   "NWBUILD1_ARENA": {
    "id": "NWBUILD1_ARENA",
-   "status": "running",
+   "status": "done",
    "seat": "arena",
    "agent": "Arena agent (cloud, chat 01a25827-7c6c-7564-bfa9-8ced799047bd, Claude's built-in browser pane)",
    "worktree": "",
@@ -133,7 +84,34 @@
    "eta": "1-2 h",
    "title": "New World-style build design (Arena's), blind",
    "brief": "ops/research/TASK_NWBUILD1_DESIGN.md",
-   "issue": "https://arena.ai/agent/01a25827-7c6c-7564-bfa9-8ced799047bd"
+   "issue": "https://arena.ai/agent/01a25827-7c6c-7564-bfa9-8ced799047bd",
+   "reconciled": "2026-12-09 03:10 board_reconcile: PR #489 open - collect it",
+   "note": "ops/research/NWBUILD1_ARENA.md (lite PR not merged)"
+  },
+  "NWCOMPARE1": {
+   "id": "NWCOMPARE1",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Opus 5.5 console (tab c12 of S609)",
+   "worktree": "E:/FightCamp/Lean",
+   "branch": "main",
+   "started": "2026-12-09T03:00",
+   "title": "Four New World designs side by side",
+   "brief": "ops/research/TASK_NWCOMPARE1.md",
+   "note": "docs/NWBUILD1_COMPARE.md, Q-444..446"
+  },
+  "NWBUILD1_GEMINI": {
+   "id": "NWBUILD1_GEMINI",
+   "status": "done",
+   "seat": "antigravity",
+   "agent": "Antigravity desktop app, Gemini 4 Neon High, brainstorming action (his PC, driven by computer use)",
+   "worktree": "E:/FightCamp/wt/agy_nwbuild1",
+   "branch": "",
+   "started": "2026-12-09T03:20",
+   "eta": "30-60 min",
+   "title": "New World-style design, Gemini 4 Neon's (blind)",
+   "brief": "ops/research/TASK_NWBUILD1_DESIGN.md",
+   "note": "ops/research/NWBUILD1_GEMINI4NEON.md, depth 8.5 self; compare section 6"
   }
  },
  "codex_budget": {

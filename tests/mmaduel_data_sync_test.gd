@@ -15,6 +15,8 @@ const PAIRS := [
 	["res://assets/data/mmaduel_content_v17.json", "res://proto/mmaduel/engine/content_v17.json"],
 	["res://assets/data/mmaduel_rules_v18.json", "res://proto/mmaduel/engine/rules_v18.json"],   # DEADTURN2: TEST 1.8
 	["res://assets/data/mmaduel_content_v18.json", "res://proto/mmaduel/engine/content_v18.json"],
+	["res://assets/data/mmaduel_rules_v19.json", "res://proto/mmaduel/engine/rules_v19.json"],   # CAGE1: TEST 1.9
+	["res://assets/data/mmaduel_content_v19.json", "res://proto/mmaduel/engine/content_v19.json"],
 	["res://assets/data/mmaduel_rulings.json", "res://proto/mmaduel/engine/rulings.json"],
 	["res://assets/data/mmaduel_kd_test.json", "res://proto/mmaduel/engine/kd_test.json"],   # COMEBACK2: TEST 1.5kd
 	["res://assets/data/fight_hud_layout.json", "res://proto/mmaduel/web/hud_layout.json"],
@@ -62,7 +64,7 @@ func _initialize() -> void:
 			bad += 1
 	# TOURNEY1B: the game plays the rulings as the page (loader.mjs applyRulings): the second answer on every set, the Boxer fix BX2
 	# (answer2Feed) on v14 / v15 and off on TEST 1.6 (rules_v16 rulingsSkip)
-	for want in [["v14", 1], ["v15", 1], ["v16", 0], ["v17", 0], ["v18", 0]]:
+	for want in [["v14", 1], ["v15", 1], ["v16", 0], ["v17", 0], ["v18", 0], ["v19", 0]]:
 		n += 1
 		var T: Dictionary = MDContent.load_ruleset(want[0])
 		if int(T.get("answersPerTurn", 0)) != 2 or int(T.get("answer2Read", 0)) != 1 or int(T.get("answer2Feed", 0)) != want[1]:
@@ -74,6 +76,12 @@ func _initialize() -> void:
 	var rc = T18.get("rangeCost")
 	if typeof(rc) != TYPE_DICTIONARY or int(rc.get("sta", 0)) < 1 or int(rc.get("hit", 0)) < 1 or MDContent.load_ruleset("v16").has("rangeCost"):
 		print("FAIL rangeCost: v18 %s, v16 must have none" % [rc])
+		bad += 1
+	# CAGE1: TEST 1.9 carries the cage bite into the game (MDCage reads rules.cageBite); no other set has it
+	n += 1
+	var cb = MDContent.load_ruleset("v19").get("cageBite")
+	if typeof(cb) != TYPE_DICTIONARY or int(cb.get("land", 0)) < 1 or int(cb.get("cramp", 0)) < 1 or MDContent.load_ruleset("v18").has("cageBite") or MDContent.load_ruleset("v16").has("cageBite"):
+		print("FAIL cageBite: v19 %s, v16 / v18 must have none" % [cb])
 		bad += 1
 	print("MMADUEL DATA SYNC: %d files, %d different" % [n, bad])
 	quit(1 if bad > 0 else 0)

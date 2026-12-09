@@ -1,3 +1,4 @@
+import { setCageRules } from './words.mjs';   // CAGE1: the cage words follow the rule set
 // MMAWEB1 browser loader: the same content object as the engine's loadV15() (engine/v15/content15.mjs), built from the two JSON
 // files the browser fetches (the engine reads them with node:fs). No rule lives here: check_web.mjs proves the result equals loadV15().
 // V15MIX1: the Guard answer card(s) come after Basic Cover (v15g contentFrom15); rules.sigStyle (fighter -> meter) is read from
@@ -50,6 +51,7 @@ export const RULES_DEFAULT = 'v16';
 // retired set - v12, v13 - is not listed). A new set goes live here: add it, with plain words for what it changes.
 export const RULESETS = [
   { v: 'v16', name: 'LIVE', line: 'The rules the fight plays now (v1.6): the Guard and a style meter for each fighter, a strike from the bottom of a guard for everyone, a jab for the Wrestler and the BJJ man, and each ? says STRIKE or GRAPPLE.' },
+  { v: 'v19', name: 'TEST', line: 'TEST 1.8 + a cage that matters: a clean shot up close walks him back onto the cage (+1, up to 3), and each point makes his punches and kicks 7% less likely to land. Pivot Out takes it all off; at 3 he cannot step back.' },   // CAGE1
   { v: 'v18', name: 'TEST', line: 'LIVE 1.6 + a strike one range out of its reach: you may throw it from one step too far or too close for +1 breath and a lower hit chance, both shown on the card. Never a takedown or a knee from long range.' },   // DEADTURN2
   { v: 'v17', name: 'TEST', line: 'LIVE 1.6 + fewer dead turns for the strikers: the Kickboxer always holds a Short Knee at close range, the Boxer a Long Jab at long range.' },   // FIVEFIX1
   { v: 'v16kd', name: 'TEST', line: 'LIVE 1.6 + knockdowns worth more: the man knocked down gets up with 2 less breath, only 2 places on his next turn, takes +1 on every head hit until the bell and loses a Read; the man who dropped him gains 2 Momentum and a Read.' },
@@ -61,7 +63,7 @@ export const currentRules = () => {   // the address wins, then the Settings cho
   let s = null; try { s = typeof localStorage !== 'undefined' ? localStorage.getItem('pc_rules') : null; } catch (e) { /* private */ }
   return RULESETS.some((r) => r.v === q) ? q : RULESETS.some((r) => r.v === s) ? s : RULES_DEFAULT;
 };
-export const rulesFile = (v) => 'rules_' + (/^v1[45678]/.test(v || '') ? v.slice(0, 3) : RULES_DEFAULT) + '.json';   // COMEBACK2: a <set>kd plays rules_<set>.json + kd_test.json; FIVEFIX1: v17; DEADTURN2: v18
+export const rulesFile = (v) => 'rules_' + (/^v1[456789]/.test(v || '') ? v.slice(0, 3) : RULES_DEFAULT) + '.json';   // COMEBACK2: a <set>kd plays rules_<set>.json + kd_test.json; FIVEFIX1: v17; DEADTURN2: v18; CAGE1: v19
 export const isKdSet = (v) => /^v1[45678]kd$/.test(v || '');
 export async function loadBrowser(engineUrl, which = typeof location !== 'undefined' ? currentRules() : null) {
   const get = (f) => fetch(engineUrl + f, { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
@@ -69,5 +71,6 @@ export async function loadBrowser(engineUrl, which = typeof location !== 'undefi
   const content = await get(rules.content.file);
   const rulings = await get('rulings.json');
   const C = applyRulings(buildContent(rules, content), rulings);
+  setCageRules(C.rules);   // CAGE1: the cage words follow the rule set
   return { C: isKdSet(which) ? applyTestSet(C, await get('kd_test.json')) : C, version: rules.rules_version };
 }

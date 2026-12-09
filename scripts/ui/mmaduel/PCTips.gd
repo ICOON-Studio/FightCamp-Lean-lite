@@ -12,6 +12,8 @@ static func _res(u, a: String):
 	var X = TX.RES.get(a)
 	if a == "ANSWER" and A3.answer_tip(u.C.rules) != null:
 		X = A3.answer_tip(u.C.rules)   # ANSWER3: a Read earns a second answer
+	if a == "CAGE":
+		X = W.CG.tip_words(u.C.rules)   # CAGE1: what a point does under the rule set being played
 	match a:
 		"TURNS":
 			X = {"name": "TURNS", "does": "Each round both men get 4 turns, one after the other (blue yours, red his).", "get": ""}

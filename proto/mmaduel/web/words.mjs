@@ -63,7 +63,7 @@ export function does(c) {
     case 'ESCAPE': return 'escape' + (DEST(c) ? ' to ' + DEST(c).toLowerCase() : '');
     case 'STANDUP': return 'back to your feet';
     case 'DISENGAGE': return 'stand up out of his guard';
-    case 'CAGE': return 'push him on the cage: cage pressure +1';
+    case 'CAGE': return cageCard(CAGE_R);
   }
   return '';
 }
@@ -143,7 +143,7 @@ export const RES = {
   TAKE: { name: 'TAKE IT', does: 'Do not answer this attack. Your answer stays for a later attack of this turn.', get: '' },
   GOON: { name: 'GO ON', does: 'Let this card play. It is not an attack, so there is nothing to answer.', get: '' },
   FLOG: { name: 'FIGHT LOG', does: 'Every card played, by whom, and what it did. HE = him, YOU = you. Scroll to see older turns.', get: '' },
-  CAGE: { name: 'CAGE PRESSURE', does: 'On the cage he cannot step back at 3; Cage Cut cards need it.', get: 'Cage Cut and landed pushes; stepping off or Pivot Out takes it away.' },
+  get CAGE() { return cageTip(CAGE_R); },   // CAGE1: what a point does under the rule set being played (setCageRules)
 };
 // Why a committed card did nothing when it came up (FIZZLE), in a few plain words (REVIEWFIX1 D5: every fizzle names why).
 // at = where the card's owner was (posOf), range / sta / mom from the snapshot of that moment.
@@ -173,3 +173,30 @@ export function fizzleWhy(c, at, range, sta, mom = 9, x = {}) {
   return 'too tired or not possible from there';
 }
 export const METHOD = { KO: 'KNOCKOUT', TKO_BODY: 'TKO - BODY', TKO_LEGS: 'TKO - LEGS', TKO_KD: 'TKO - KNOCKDOWNS', SUBMISSION: 'SUBMISSION', DECISION: 'DECISION', DRAW: 'DRAW' };
+
+// CAGE1 (S609): the cage words follow the rule set being played (loader.mjs calls setCageRules once the rules are loaded). TEST 1.8 and
+// older: a point does nothing until the pin at 3. TEST 1.9 (rules.cageBite): what each point does, in plain words, from the rule's own numbers.
+let CAGE_R = null;
+export function setCageRules(R) { CAGE_R = R || null; }
+const HIT_PCT = 7;   // odds.mjs hitChance: 7% a point of attack
+export function cageBits(R) {
+  const b = (R && R.cage !== false && R.cageBite) || null, out = [];
+  if (!b) return out;
+  if (b.hit) out.push('he is ' + (HIT_PCT * b.hit) + '% easier to hit');
+  if (b.cramp) out.push('his punches and kicks are ' + (HIT_PCT * b.cramp) + '% less likely to land');
+  if (b.rec) out.push(b.rec + ' less breath back each turn');
+  if (b.esc) out.push('stepping back costs him +' + b.esc + ' breath');
+  if (b.ans) out.push('at ' + (b.ansAt || 2) + '+ every answer costs him +' + b.ans + ' breath');
+  return out;
+}
+export function cageCard(R) {
+  if (R && R.cage === false) return 'step in: mid to close (a contest)';
+  const b = R && R.cageBite, n = 1 + ((b && b.cut) || 0), bits = cageBits(R);
+  return 'push him on the cage: cage pressure +' + n + (bits.length ? ' - each point: ' + bits.join(', ') : '');
+}
+export function cageTip(R) {
+  const bits = cageBits(R), b = R && R.cageBite;
+  if (!bits.length) return { name: 'CAGE PRESSURE', does: 'The man with his back on the cage, 0 to 3. It does nothing until 3: at 3 he cannot step back. Pivot Out (only on the cage) takes it all off.', get: 'Cage Cut and a clean Teep add 1. Stepping back takes 1 off; Pivot Out, a knockdown, the ground and the bell clear it.' };
+  return { name: 'CAGE PRESSURE', does: 'The man with his back on the cage, 0 to 3. Each point: ' + bits.join(', ') + '. At 3 he cannot step back. Pivot Out (only on the cage) takes it all off.',
+    get: 'Cage Cut adds ' + (1 + ((b && b.cut) || 0)) + ', a clean Teep 1' + (b && b.land ? ', a clean shot up close ' + b.land : '') + '. Stepping back takes 1 off; Pivot Out, a knockdown, the ground and the bell clear it.' };
+}

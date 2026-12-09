@@ -84,6 +84,27 @@ table.waitt td{border-left:4px solid var(--wait)}
 <main>
 <!-- S379 operator (Task Manager screenshot): "can i have this metrics on board" - CPU, memory, each disk, network, GPU live
      every 2 s with a 2-min trail; tiles drawn by /pc_metrics.js from /api/pc_metrics (Tools/pc_metrics.ps1). Full page: /pc -->
+<!-- S609 owner Q-447 "where can i test it , i do not see jumpswitch": the play switch at the very top, before the PC meters -->
+<section id="topPlay" style="margin:10px 0 14px;padding:14px 18px;border:2px solid #e3ab45;border-radius:10px;background:#1b1610;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+  <b style="color:#e3ab45;font-size:22px;letter-spacing:1px;margin-right:6px">PLAY PUNCHER'S CHANCE</b>
+  <a id="tpPage" class="playbtn quick" style="text-decoration:none;font-size:17px;padding:8px 16px;border-color:#e3ab45;color:#e3ab45;font-weight:700" target="_blank" rel="noopener">PAGE (this PC)</a>
+  <a id="tpOnline" class="playbtn quick" style="text-decoration:none;font-size:17px;padding:8px 16px" target="_blank" rel="noopener">ONLINE</a>
+  <button id="tpExe" type="button" class="playbtn quick" style="font-size:17px;padding:8px 16px">THE .EXE</button>
+  <a id="tpTest" class="playbtn quick" style="display:none;text-decoration:none;font-size:17px;padding:8px 16px;border-color:#4fd18b;color:#4fd18b;font-weight:700" target="_blank" rel="noopener">TRY TEST</a>
+  <a id="tpTestOn" class="playbtn quick" style="display:none;text-decoration:none;font-size:17px;padding:8px 16px;border-color:#4fd18b;color:#4fd18b" target="_blank" rel="noopener">TRY TEST ONLINE</a>
+  <span class="meta" id="tpTestNote" style="font-size:15px"></span>
+</section>
+<script>(function(){ var h=location.hostname;
+  document.getElementById("tpPage").href="http://"+h+":8797/mmaduel/web/mmaduel.html";
+  fetch("/api/launch").then(function(r){return r.json();}).then(function(i){ var g=(i&&i.game)||{}, w=g.web||{}, on=w.online||{};
+    if(w.local) document.getElementById("tpPage").textContent="PAGE (this PC) v"+w.local;
+    var o=document.getElementById("tpOnline"); if(on.url){ o.href=on.url; o.textContent="ONLINE v"+(on.version||"?"); } else { o.style.display="none"; }
+    var t=w.test||{}; if(t.v){ var a=document.getElementById("tpTest"); a.href="http://"+h+":8797/mmaduel/web/mmaduel.html?rules="+t.v; a.textContent="TRY "+t.label; a.style.display="";
+      if(on.url){ var b=document.getElementById("tpTestOn"); b.href=on.url+"?rules="+t.v; b.textContent="TRY "+t.label+" ONLINE"; b.style.display=""; }
+      document.getElementById("tpTestNote").textContent="opens the fight on "+t.label+" (LIVE stays 1.6 until you say yes)"; }
+    var e=document.getElementById("tpExe"); e.textContent="THE .EXE"+(g.version?" v"+g.version:"")+(g.built?" ("+g.built+")":"");
+    e.onclick=function(){ fetch("/api/launch",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({target:"fightcamp_latest"})}).then(function(r){return r.json();}).then(function(x){ e.textContent=x&&x.ok?"Starting the .exe...":"Could not start: "+((x&&x.error)||"?"); }); };
+  }).catch(function(){}); })();</script>
 <section class="pcm" id="pcMetrics" data-compact="1"><div class="meta">Reading the PC…</div></section>
 <script src="/pc_metrics.js"></script>
 <div class="top">

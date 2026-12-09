@@ -4,6 +4,7 @@ extends RefCounted
 ## scored-edge record of the current ground sequence (patch 8). clone_state is the bots' / commit projection copy.
 
 const MDRng := preload("res://scripts/rules/mmaduel/MDRng.gd")
+const CG := preload("res://scripts/rules/mmaduel/MDCage.gd")   # CAGE1 (off unless rules.cageBite)
 
 const GROUND := ["OPEN_GUARD", "CLOSED_GUARD", "HALF_GUARD", "SIDE_CONTROL", "MOUNT", "BACK_CONTROL"]
 const RANK := {"CLOSED_GUARD": 0, "OPEN_GUARD": 1, "HALF_GUARD": 2, "SIDE_CONTROL": 3, "MOUNT": 4, "BACK_CONTROL": 5}
@@ -178,6 +179,8 @@ static func recovery(st: Dictionary, f: Dictionary) -> int:
 	var R: Dictionary = st.rules
 	var r: int = mini(R.recCap, R.recBase + (R.recCardio5 if f.s.cardio >= 5 else 0))
 	r -= (1 if f.fat >= 3 else 0) + (1 if f.fat >= 5 else 0) + (1 if winded(f) else 0) + f.ribPen
+	if R.get("cageBite") != null:
+		r -= CG.rec_minus(st, f.idx)   # CAGE1: less breath back on the cage
 	return maxi(0, r)
 
 

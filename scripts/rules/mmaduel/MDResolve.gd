@@ -9,6 +9,7 @@ const MDRng := preload("res://scripts/rules/mmaduel/MDRng.gd")
 const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 const KD := preload("res://scripts/rules/mmaduel/MDKd2.gd")   # COMEBACK2: what a knockdown costs
+const CG := preload("res://scripts/rules/mmaduel/MDCage.gd")   # CAGE1 (off unless rules.cageBite)
 
 
 static func roll(st: Dictionary, chance: int, kind: String) -> bool:
@@ -208,6 +209,8 @@ static func strike(st: Dictionary, a: int, c: Dictionary, zone, rc, sure0: bool)
 		apply_damage(st, d, a, "LEGS", rc.reaction.counter)
 	if c.get("cage_push", 0) and st.over == null and dmg > 0 and (rc == null or res == "FAIL"):
 		S.add_cage(st, d, c.cage_push)
+	elif st.rules.get("cageBite") != null and CG.land_push(st, rc, res, dmg):
+		S.add_cage(st, d, CG.land_pts(st))   # CAGE1 land: a clean shot up close walks him back
 	if c.get("push") != null and c.get("push") != "" and st.over == null:
 		change_range(st, c.push)
 	tape(st, f)
@@ -357,7 +360,7 @@ static func control(st: Dictionary, a: int, c: Dictionary, rc, sure0: bool) -> D
 		"CAGE":
 			if st.range == "MID":
 				st.range = "CLOSE"
-			S.add_cage(st, d, 1)
+			S.add_cage(st, d, CG.cut_pts(st) if st.rules.get("cageBite") != null else 1)   # CAGE1 cut: a harder push
 			_combo(f)
 	if st.rules.get("sigStyle"):
 		SIG.sig_control(st, a, c, from, true)   # SIGNATURE1: THREAT / CONTROL

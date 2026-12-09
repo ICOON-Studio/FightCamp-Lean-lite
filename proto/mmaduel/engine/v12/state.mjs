@@ -3,6 +3,7 @@
 import { shuffle, randInt } from '../rng.mjs';
 import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 (off unless rules.comeback)
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
+import * as CG from '../cage1/bite.mjs'; // CAGE1 (off unless rules.cageBite)
 
 export const GROUND = ['OPEN_GUARD', 'CLOSED_GUARD', 'HALF_GUARD', 'SIDE_CONTROL', 'MOUNT', 'BACK_CONTROL'];
 // Dominance of the top man's node (patch 2.1 progression; the closed guard is the worst place to be on top).
@@ -94,6 +95,7 @@ export function recovery(st, f) {
   const R = st.rules;
   let r = Math.min(R.recCap, R.recBase + (f.s.cardio >= 5 ? R.recCardio5 : 0));
   r -= (f.fat >= 3 ? 1 : 0) + (f.fat >= 5 ? 1 : 0) + (winded(f) ? 1 : 0) + f.ribPen;
+  if (R.cageBite) r -= CG.recMinus(st, f.idx); // CAGE1: less breath back on the cage
   return Math.max(0, r);
 }
 export const gassed = (f) => f.fat >= 3;
