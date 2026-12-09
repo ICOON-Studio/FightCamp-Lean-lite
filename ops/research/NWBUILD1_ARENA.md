@@ -586,3 +586,185 @@ winner (16 pairings x 300; policies and whole fixed-plan grid n=25/deck, fresh s
   and `shot-chain` scripts; LOOKAHEAD vs GREEDY **>= 72%**; same-budget built vs unbuilt archetype **+8 to +12** points).
 
 ---
+
+## 3. Skill trees: two per art
+
+### 3.1 Shape, points and belt gates (every art uses this one template) [proposal]
+
+- **Two trees per art**, **19 nodes per tree (38 per art)**: **3 `[ACTIVE]`** nodes (square frame) and **16 other nodes**
+  (round frame: general passives, card/family nodes, two `[A-UP]` upgrades hanging under each active, and the tree's
+  **`[ULTIMATE]`** at the bottom).
+- **20 mastery ranks -> exactly 19 Mastery Points (MP) per art.** Rank 1 is where you start; each rank-up `2..20` awards
+  **1 MP**. **Ranks 5, 10, 15 and 20 are Grade Ranks**: their XP bar can fill early, but that rank's **1 MP** is paid only
+  when you pass the **real belt / grade gate** (and a coach of sufficient grade for taught nodes, ARTS_SCOPE). This keeps
+  New World's 19-point scarcity while making "Yes, real belts" bite inside the tree itself.
+- **Row gating:** Row `k` needs **at least one node taken in Row `k-1` of the same tree**; an `[A-UP]` node also needs its
+  parent `[ACTIVE]`. **`[ULTIMATE]` needs a Row-6 node, 10 points spent in that tree, and Grade 2 (rank-10 gate) in that
+  art.** Since `10 + 10 = 20 > 19`, **one art can never field both ultimates**.
+- **Earning Art XP:**
+  - **Main art:** **+10 Art XP** per scored bout in which you committed **>= 3 cards of that art** (**+4** more on a finish or
+    grade/title bout); **+6** if you committed fewer (you still learn from being in the bout).
+  - **Second art:** **half rate** (**+5 / +3**, finish bonus +2) and only if you committed **>= 2 of its cards** in the bout -
+    our version of New World's sheathed off-hand earning less, with no free ride for carrying dead weight.
+  - **Sparring stop:** **+6 Art XP** to one chosen art, once per stop.
+  - **XP for rank `r -> r+1`:** `8 + 3 * (r - 1)` (r1->2: 8, r2->3: 11, ..., r19->20: 62). Cumulative: **rank 5 = 50 XP**
+    (~5 bouts + grade), **rank 10 = 180 XP** (~16–18 bouts + grade), **rank 15 = 385 XP** (~33–38 bouts + grade),
+    **rank 20 = 665 XP** (~55–65 bouts + grade). `Learn it the hard way` (ARTS_SCOPE / Decktamer) can open a **drill** when a
+    move beats you or you stop it 5+ times; drills pay Art XP or open a `[CARD]` for drilling, never free raw MP.
+- **Respec:** per-art MP refund, free through **rank 10**; from rank 11 costs purse cash (`$15 x art rank`, cap `$300`) at a
+  Gym / Coach stop or between circuits. Rank, XP and earned grades are **kept** (New World rule).
+
+### 3.2 What a node gives in a card game [proposal]
+
+| Node tag | What buying it does | Hard rule |
+|---|---|---|
+| `[CARD]` | Teaches one specific move: enters **Known moves** in scale-up (Versus cuts to **11 dealt**); in a Gauntlet run it enters your core/run deck by **replacing one starter filler copy 1-for-1** if the deck is at cap or before bout 1, landing on Deck with **NEW** and `was -> now` | Never exceeds `copiesMax 2`, `deckMin 15` / `deckMax 26` in a run, or second-art **3-card** limit pre-grade; unplayable-position offers stay blocked by `reach(...)` |
+| `[UPGRADE]` | Improves **one card id you own** in breath economy or a once-a-round rule (all owned copies of that id carry the stamp) | Single-card nodes give **breath (-1, floor 1)** or setup economy, never +damage or +crit (PROGRESS3/4) |
+| `[FAMILY]` | Stamps a **named family** (every Hook, every Straight, every Low Kick, every Pass): +1 damage on the family **or** family economy, shown as one stamp icon on each card | Same-kind **replaces** SP / school / threshold bonuses within the bucket (HEAD build +1 max; BODY/LEGS +2 max; one family damage stamp per family) |
+| `[PASSIVE]` | A narrow always-on rule tied to a real ring habit (feints, cage cutting, slipping, passing) | Must state its own `once / turn` or `once / round`; obeys Build Spark (+1 Momentum/round, +1 bonus breath/round, +1 Focus/activation) and reaction +1 / FULL <= 90% caps |
+| `[ACTIVE]` | Unlocks a **Signature ability** for your **3 shared slots** (section 4); sits beside basics when slotted, pays AP / place / breath, ticks a fixed cooldown in your activations, shows a ready / wind-up chip | At most **3 slotted across both arts** (2 before level 8 or first grade); at most **1 reaction-type**; once-a-bout actives count toward the **2 once-a-bout** cap |
+| `[A-UP]` | Upgrades its parent active **only while that active is slotted** (why ability upgrades stay worth a point, as in New World) | Cannot remove a cooldown below **CD 1**, cannot grant unconditional stops, extra reaction tokens or hurt-head / crit damage |
+| `[ULTIMATE]` | One signature rule that defines the tree's endgame | One per art (10-in-tree out of 19); passive or once-a-round, never a once-a-turn damage multiplier |
+
+### 3.3 New Boxing cards referenced by the trees (within ARTS_SCOPE's <= 16 art cards) [proposal]
+
+Existing Boxing pool used: `jab`, `body_jab`, `cross`, `hook`, `pressure_wave`, `rib_tax`, `pressure_burst`, `switch_stance`
+(8). Six additions bring Boxing to **14 art cards**:
+
+| id / name | AP | Breath | Range / position | Zone | Base dmg / hit / crit | Timing & class | Printed rule |
+|---|---:|---:|---|---|---|---|---|
+| `left_body_hook` **Left Body Hook** | 1 | 2 | CLOSE / STANDING, CLINCH | BODY | 3 / +0 / +1 | NORMAL · Heavy strike · **Hook family** (`BODY_PUNCH`) | Plain inside body hook; takes Hook-family stamps |
+| `stiff_jab` **Stiff Jab** | 1 | 1 | MID / STANDING | HEAD | 2 / +0 / +0 | FAST · Light strike · **Straight family** (`HIGH_PUNCH`) | On land: sets opponent **`offBal`** (-1 on his reaction score against your later cards this turn, existing `o.offBal`) |
+| `check_hook` **Check Hook** *(also Philly school starter)* | 1 | 2 | CLOSE / STANDING | HEAD | 3 / +0 / +1 | NORMAL · Heavy strike · **Hook family** (`HIGH_PUNCH`) | If opponent ended his last activation at **CLOSE or CLINCH**, on land step out to **MID** |
+| `body_cross` **Body Cross** *(also Tokyo dojo starter)* | 1 | 2 | MID, CLOSE / STANDING | BODY | 3 / +1 / +0 | NORMAL · Heavy strike · **Straight family** (`BODY_PUNCH`) | Straight to the body; takes Straight-family stamps |
+| `uppercut` **Uppercut** *(also Caucasus school starter)* | 1 | 2 | CLOSE / STANDING, CLINCH | HEAD | 3 / +0 / +1 | NORMAL · Heavy strike · **Uppercut family** (`HIGH_PUNCH`) | **+1 attack score** if placed immediately after a BODY punch on this strip (printed combo condition, inside heavy build/card hit caps vs build sources) |
+| `overhand` **Overhand** | 2 | 3 | MID, CLOSE / STANDING | HEAD | 4 / -1 / +1 | SLOW · Heavy strike · **Hook/Overhand family** (`HIGH_PUNCH`) | SLOW already gives his answers +1 against it; on a **miss** (not stopped), you pay **+1 extra breath** |
+
+### 3.4 Boxing, drawn in full: Tree A - **Pressure**, Tree B - **Counter-puncher** [proposal]
+
+Legend: `[ ]` = active (square), `( )` = passive / card / family / upgrade (round), `< >` = ultimate. `A1a/A1b` hang under
+`A1`, etc. Each row needs a pick in the row above in that tree; `< >` needs **10 points in that tree + Grade 2**.
+
+```
+BOXING (38 nodes, 19 MP)                       BOXING (38 nodes, 19 MP)
+TREE A: PRESSURE                               TREE B: COUNTER-PUNCHER
+
+R1  (P1 Body-jab drill)   [A1 Dig & Rise]      R1  (Q1 Feint footwork)  [B1 Pull Counter]
+    (P2 Inside shoulders)                          (Q2 Straight measure)
+
+R2  (A1a Low first)       (C1 Left Body Hook)  R2  (B1a Pull step)      (D1 Stiff Jab)
+    (P3 Ring cutter)                               (Q3 Slip & angle)
+
+R3  [A2 Swarm Wave]       (A1b Rib opener)     R3  [B2 Shell Turn]      (B1b Counter jab)
+    (F1 Hook stamp)                                (Q4 Composed bell)
+
+R4  (A2a Second wind-up)  (P4 Rib Tax drill)   R4  (B2a Roll under)     (F2 Straight economy)
+    (C2 Overhand)                                  (D2 Check Hook)
+
+R5  [A3 Corner Avalanche] (A2b Crowd the exit) R5  [B3 Tape Call]       (B2b Shoulder shield)
+    (P5 Body work pays)                            (D3 Body Cross)
+
+R6  (A3a Paid in advance) (P6 Burst drill)     R6  (B3a Named habit)    (Q5 Make him miss)
+    (A3b Last bell)                                (B3b Free answer drill)
+
+R7  <U-P MACHINE IN THE POCKET>  (10 in A)     R7  <U-C MATADOR'S ANSWER>  (10 in B)
+```
+
+**Tree A - Pressure (19 nodes): walk him down, tax the trunk, keep the chain alive**
+
+| # | Node | Type & exact effect | Cap / interaction |
+|---|---|---|---|
+| P1 | **Body-jab drill** | `[UPGRADE]` Your `body_jab` cards gain: first `body_jab` landed each round counts **+1 body damage toward `rib_tax`'s 3-damage trigger** (not actual damage) | Setup synergy only; no damage change |
+| A1 | **Dig & Rise** (`BOX-P1`) | `[ACTIVE]` **1 AP, 2 breath, CD 2**, CLOSE / STANDING, CLINCH -> BODY then HEAD hook-uppercut strike: **dmg 3, hit +0, crit +1**, heavy strike; if preceded on this strip by a card that hit **BODY**, target HEAD with **+1 attack score** (else BODY). Full turn clock in 4.3 | Ready chip **DIG & RISE** visible; never free AP |
+| P2 | **Inside shoulders** | `[PASSIVE]` Your `body_shell` gets **+1 reaction score** vs `BODY_PUNCH` | Build reaction cap +1; FULL <= 90% |
+| A1a | **Low first** | `[A-UP: A1]` While Dig & Rise is slotted: using it on BODY costs **-1 breath** (2 -> 1) | Breath bucket -1 max, floor 1; replaces SP discount |
+| C1 | **Left Body Hook** | `[CARD]` Teaches `left_body_hook` (table 3.3) | Deck / copy caps |
+| P3 | **Ring cutter** | `[PASSIVE]` `cage_cut` gets **+1 control score** when opponent is at **MID** | Replaces Power 4's +1 if both owned (same-kind) |
+| A2 | **Swarm Wave** (`BOX-P2`) | `[ACTIVE]` **1 AP, 1 breath, CD 3**, SETUP (standing / clinch): arms `pw` (the `pressure_wave` rule: after your **2nd punch committed this turn**, next punch this turn gets **+2 attack score**) | Uses existing `arm.pw / pwReady`; no damage add-on (`pwDmg` omitted on the ability version) |
+| A1b | **Rib opener** | `[A-UP: A1]` If Dig & Rise lands on **BODY**, opponent's next `slip` / `step_out` before your next activation costs **+1 breath** | One status at a time; replaces itself, never stacks with Chop tax above existing `chopStack` rule |
+| F1 | **Hook stamp** | `[FAMILY]` Every Hook-family card (`hook`, `left_body_hook`, `check_hook`, `overhand`) gets **+1 damage** | Replaces SP heavy +1 in the card bucket (HEAD <= +1; BODY/LEGS <= +2 with Power 6) |
+| A2a | **Two-punch tell** | `[A-UP: A2]` Swarm Wave also counts a landed `body_jab` earlier **this round**? No - keep turn-local: Swarm Wave needs only **1 punch before it** on this strip instead of 2 | Still needs a punch before the boosted punch; never boosts slot 1 |
+| P4 | **Rib Tax drill** | `[CARD]` Teaches `rib_tax` (existing RARE: once a round, >= 3 body damage sets `ribPen = 1`, -1 opponent recovery next turn) | `ribPen` clears at his next activation start as today |
+| C2 | **Overhand** | `[CARD]` Teaches `overhand` (table 3.3) | SLOW + whiff breath cost stay |
+| A2b | **Crowd the exit** | `[A-UP: A2]` After Swarm Wave's boosted punch lands, add **+1 CAGE_PRESSURE** if his back is already to the cage | `addCage` cap 3; only when `cage.on == opp` |
+| A3 | **Corner Avalanche** (`BOX-P3`) | `[ACTIVE]` **1 AP, 0 breath + 1 Momentum, CD 3**, SETUP: your next two punches this turn each get **+1 attack score**; if both are stopped FULL, gain nothing and CD becomes **CD 4** | Spends Momentum like `pressure_burst`; telegraphed |
+| P5 | **Body work pays** | `[PASSIVE]` **Once a round**, after you land **>= 4 body damage in one activation**, recover **+1 breath** (cap 10) | Build Spark +1 bonus breath / round across whole build |
+| A3a | **Paid in advance** | `[A-UP: A3]` Corner Avalanche costs **0 AP** (still takes 1 strip place, width 1, and 1 Momentum) | Matches `pressure_burst`'s 0-AP / 1-place shape |
+| P6 | **Burst drill** | `[UPGRADE]` Your `pressure_burst` cards grant **+1 Momentum back at the bell**? No permanent econ: instead `pressure_burst`'s hit bonus applies to **punches only +1 extra** (total `amount + 1`, inside FAST +2 / heavy +1 build-vs-card rule: card-effect bucket, once a turn) | Watched on instrument; if it lifts early endings > +5, revert P6 to `-0 breath / once-a-round free slot-1 feint` |
+| A3b | **Last bell** | `[A-UP: A3]` In **round 3 only**, if Corner Avalanche's second boosted punch lands, gain **+1 Momentum** | Build Spark +1 Momentum / round; `momMax` 3 |
+| U-P | **Machine in the Pocket** | `[ULTIMATE]` Your **Combo chain** (cap 3, +1 dmg/link) survives **your first missed punch each round** without breaking. A **FULL stop**, a second miss, or the **bell** still breaks it | Needs **10 in Pressure + Grade 2**; gives the defender a clear answer: stop him cleanly or make him whiff twice; non-Boxer school fighters without Combo chain instead keep **1 `pwReady`** through their first miss each round |
+
+**Tree B - Counter-puncher (19 nodes): distance, feints, reads and the shot off his miss**
+
+| # | Node | Type & exact effect | Cap / interaction |
+|---|---|---|---|
+| Q1 | **Feint footwork** | `[PASSIVE]` First `shoulder_feint` committed each round costs **0 breath** (1 -> 0) | No breath generated; feint Momentum on `BAITED` unchanged |
+| B1 | **Pull Counter** (`BOX-C1`) | `[ACTIVE]` **1 AP, 2 breath, CD 3**, MID / STANDING -> HEAD straight counter: **dmg 3, hit +1, crit +0**, heavy strike; if opponent **missed or was stopped on a SLOW / heavy attack** on his last activation, **+1 damage** (printed condition) and step to **LONG** on land; otherwise step to **LONG** only if you did not attack HEAD yet this turn | Conditional +1 lives in the card bucket (HEAD build+condition <= +1 over base); ready chip names **PULL COUNTER** |
+| Q2 | **Straight measure** | `[FAMILY]` `jab`, `stiff_jab`, `cross`, `body_cross` get **+1 attack score** when thrown at **MID** on a strip with **no forward MOVE** before them | Inside FAST +2 / heavy +1 build hit caps (replaces SP hit point where capped) |
+| B1a | **Pull step** | `[A-UP: B1]` Pull Counter's step to LONG also works from **CLOSE** (playing it from CLOSE deals base 3 with no +1, then steps MID -> LONG? CLOSE -> MID one step: set range **MID** from CLOSE, **LONG** from MID) | Range legality normal; pinned at `CAGE_PRESSURE 3` cannot retreat |
+| D1 | **Stiff Jab** | `[CARD]` Teaches `stiff_jab` (table 3.3) | `offBal` cleared at defender turn end as today |
+| Q3 | **Slip & angle** | `[PASSIVE]` **Once a round**, after your `slip` scores FULL (no Read required), your first `MOVE` next activation placed in slot 1 costs **0 AP** | Replaces Speed 4 Lead step when both apply (never two free lead moves in a round) |
+| B2 | **Shell Turn** (`BOX-C2`) | `[ACTIVE]` **1 AP, 1 breath, CD 3**, SETUP: arms **`switch_stance`** for this turn (alternating strike <-> non-strike/grapple families grants **-1 breath** on the next card, once) **and** sets `roundArm.shell = 1`: your first `high_guard` / `parry` before your next activation gets **+1 reaction score** | Build reaction +1 cap; discount uses existing `switchDisc` once-per-turn |
+| B1b | **Counter jab** | `[A-UP: B1]` When Pull Counter's condition is met, its base `hit +1` becomes **`+2`** (inside heavy +1 build cap only vs build sources: treat the extra +1 as replacing Q2/SP hit bonus) | Heavy strike total hit bonus from build + active upgrades <= +1 over printed |
+| Q4 | **Composed bell** | `[PASSIVE]` At the start of rounds **2 and 3**, if you ended the last round with **>= 4 breath** and are **not rattled**, start your first activation with **Focus +1** | Build Spark +1 Focus / activation; cleared at activation end as normal |
+| B2a | **Roll under** | `[A-UP: B2]` While Shell Turn is armed, your next `uppercut` or `hook` this turn costs **-1 breath** | Shares the single -1 breath / card bucket with `switchDisc` (best one applies, never -2) |
+| F2 | **Straight economy** | `[FAMILY]` First **Straight-family** heavy card (`cross`, `body_cross`) committed each round costs **-1 breath** (floor 1) | Replaces SP Step +2 breath discount (never -2) |
+| D2 | **Check Hook** | `[CARD]` Teaches `check_hook` (table 3.3) | Deck / copy caps |
+| B3 | **Tape Call** (`BOX-C3`) | `[ACTIVE]` **1 AP, 0 breath, CD 3**, SETUP: acts as `Study Him` (**+1 Read**, cap 3) and reveals which **range band** (LONG / MID / CLOSE / CLINCH / GROUND) his committed strip's first attack is legal from *after* your commit? No leak: instead names his **last turn's most expensive attack** on the Read panel | Read cap 3; no hidden-info peek beyond normal Read spend |
+| P5B / D3 | **Body Cross** | `[CARD]` Teaches `body_cross` (table 3.3) | Deck / copy caps |
+| B2b | **Shoulder shield** | `[A-UP: B2]` While `roundArm.shell` is armed, if you answer with Basic Cover instead, Cover gets the **+1 reaction score** instead (consuming `shell`) | Still never gets `readStakes`; FULL <= 90% |
+| B3a | **Named habit** | `[A-UP: B3]` Tape Call also names his **most-used answer card so far this bout** (e.g. `sprawl`, `high_guard`) on your corner strip | Display / planning info, mirrors camp scouting; no stat bonus |
+| Q5 | **Make him miss** | `[PASSIVE]` **Once a round**, when your `slip` or `parry` scores FULL against a **SLOW or >= 3-breath** strike without a Read, gain **+1 Momentum** | Build Spark +1 Momentum / round; `momMax` 3 |
+| B3b | **Second answer drill** | `[A-UP: B3]` Once a round, when Tape Call's Read is spent and unlocks LIVE 1.6's second answer, a **second fitting specialist** used that turn gets **+1 reaction score** only when the attack was **not** the revealed card (never makes anything sure) | Respects `answer2Feed = 0` vs Boxer until Boxer fix; FULL <= 90% |
+| U-C | **Matador's Answer** | `[ULTIMATE]` **Once a round**, when your fitting specialist scores FULL **without a Read** against a **SLOW or >= 3-breath** attack, arm **Counter window**: your first Straight-family punch before the end of your next activation gets **+1 attack score and +1 damage** (expires then; consumed on commit) | Needs **10 in Counter-puncher + Grade 2**; inside HEAD +1 / BODY-LEGS +2 card bucket (replaces F1/SP damage where capped); Read stops keep `readStakes 3` and do not arm it; **never a sure crit** |
+
+**Three legal 19-point Boxing spends and what each gives up:**
+- **Pressure ultimate (12 A / 7 B):** A takes R1(2: P1,A1) -> R2(2: A1a,C1) -> R3(2: A2,F1) -> R4(1: C2) -> R5(1: A3) ->
+  R6(2: A3a,P5) -> R7 U-P (**10**: P1,A1,A1a,C1,A2,F1,C2,A3,A3a,P5 = 11? count precisely: P1(1), A1(2), A1a(3), C1(4),
+  A2(5), F1(6), C2(7), A3(8), A3a(9), P5(10), U-P(11) -> **11 A + 8 B**). Gives up B's ultimates, B3 and deep economy F2.
+- **Counter ultimate (11 B / 8 A):** mirror shape down B to U-C (11 points), plus 8 early Pressure nodes (A1 + upgrades +
+  body work). Gives up U-P and A3.
+- **Two-weapon hybrid, no ultimate (9 A / 10 B or 10 A / 9 B without U):** takes **four actives' unlocks** (e.g. A1, A2, B1,
+  B2) plus key upgrades and both `[FAMILY]` economy stamps; still slots **only 3**, and owns **no ultimate** - the trade New
+  World's 10-point gate is built to create. (Spending 10 in a tree without meeting its R6 / Grade-2 chain cannot take U.)
+
+### 3.5 The other arts on the same template (two trees, six actives, two ultimates each) [proposal]
+
+Every row below is **19 nodes / tree, 19 MP / art**, six actives per art competing with Boxing's if cross-trained, one
+ultimate max per art. Each art bends **one rule** under its RULESET card (ARTS_SCOPE), never two meters on screen at once.
+
+| Art | Tree 1 (19 nodes) | Its 3 actives (CD) | Tree 1 ultimate (10 in tree) | Tree 2 (19 nodes) | Its 3 actives (CD) | Tree 2 ultimate (10 in tree) |
+|---|---|---|---|---|---|---|
+| **Dutch Kickboxing** (Speed/Power; bent rule: **LEG / Chop** pressure) | **Low- Kick Factory** - low kicks, body kicks, punch-to-kick endings | **Chop Down** (CD 2: low kick, +1 Chop check within cap 3); **Dutch Three** (CD 3: after 2 punches, low kick -1 breath); **Shin Check & Return** (CD 3 reaction: `check_kick` +1 score, FULL arms +1 hit on your next low kick) | **Saw the Post:** first low kick each round vs an already **limping** man gets +1 hit score (no extra dmg beyond caps; LIMPING tax never stacks with Chop) | **Long Guard & Combinations** - teep, roundhouse, switching stance | **Intercept Teep** (CD 2: LONG/MID teep, on land pushes closer entry back / `offBal`); **Switch Roundhouse** (CD 3: 2 AP, 3 breath, MID head/body kick, alternates from `switch_stance` for -1 breath); **Longline Trap** (CD 3 setup: next kick +1 hit after a landed jab) | **End on the Kick:** once a round, ending your strip on a landed kick after >= 2 punches refunds **1 breath** (Build Spark) and keeps **+1 judge weight** on that sequence (scoring only) |
+| **Muay Thai** (Power/Grappling; bent rule: **held TIE-UP & inside position**) | **Clinch & Knees** - plum / inside tie-up, knees, elbows under Thai rules | **Collar Knee** (CD 2: 1 AP, 2 breath, CLINCH body, dmg 3); **Elbow Over the Top** (CD 3: CLOSE/CLINCH head, dmg 3, SLOW, cut track under ruleset); **Long Guard Frame** (CD 3 reaction: FRAME +1 vs clinch/punch) | **Inside Every Time:** once a round, entering or keeping TIE-UP from CLOSE sets inside position without contest if you landed a body strike last turn (still answerable on entry) | **Round-Kick Ringcraft** - body/head round kicks, teep, balance | **Body Kick Catch-bait** (CD 3 feint/setup); **Left Body Roundhouse** (CD 2: 2 AP, 3 breath, dmg 5 body); **Sweep the Post** (CD 3: CLINCH throw `control 2`, legal under Thai / MMA) | **Walk Him Down:** once a round, when he retreats from your kick, gain inside position / +1 CAGE_PRESSURE (cap 3) |
+| **Wrestling** (Grappling/Power; bent rule: **CONTROL ride & chain shots**) | **Shot Chain** - level changes, single/double, cage finishes | **Level Change** (CD 2 setup: next takedown +1 control); **Blast Double** (CD 3: 2 AP, 4 breath, MID, `control 3`, +1 if after a punch); **Mat Return** (CD 3: vs STANDUP contest +2 control once) | **Second Effort:** once a round, a failed takedown that was **not FULL-stopped** leaves `arm.chain = 1` **and** costs 1 less breath (replaces Grappling 8 / discounts) | **Ride & Return** - top control, cage pinning, ground-and-pound, stand-up denials | **Cage Clamp** (CD 2: CAGE `control 2`, +1 CAGE_PRESSURE on win); **Ride Clock** (CD 3 setup: next top turn without score keeps 1 stall credit, inside `ctlStall` cap); **Heavy Hip** (CD 3 reaction: SPRAWL +1, FULL adds +1 Control within cap 3) | **No Free Stand-up:** once a round, opponent's first successful escape removes **+1 extra Control** from you? No - invert: first time each round you would lose 2 Control to an escape, lose **1 more only if...** keep simple: your first **ground strike landed from top** each round resets stall count even for 1 damage **and** gives +1 judge control weight (no damage bonus; `standAfter` cap unchanged) |
+| **BJJ** (Grappling/Craft; bent rule: **GUARD is not losing; SUBMISSION THREAT**) | **Guard & Submissions** - closed/rubber guard, triangles, armbars, back takes | **Collar Clamp** (CD 2: CLOSED_GUARD_BOTTOM `control 2`, closes guard / +1 Threat within cap); **Triangle Trap** (CD 3: 2 AP, 3 breath, `control 3` sub, +1 control after a failed arm sub this bout); **Arm-drag** (CD 3: from guard/clinch `control 2` to back-side advance) | **One Grip Away:** once a round, a submission that lands but does not finish keeps **+1 Threat** (cap 3) **and** next pass/sub this turn gets +1 control (never raises `subMax 3`) | **Sweep & Pass** - scissor/hip sweeps, pressure passing, standing up smart | **Hip-bump Sweep** (CD 2: CLOSED_GUARD_BOTTOM `control 2` sweep); **Knee-slice** (CD 3: OPEN/CLOSED_GUARD_TOP pass `control 2`, -1 breath if after opponent whiffed escape); **Technical Get-up** (CD 3: STANDUP `control 2`, on success step MID) | **Half a Rung Ahead:** once a round, when your pass or sweep succeeds, opponent's first escape before your next turn gets **-1 reaction/escape score** (min clamp; sweep/stand-up still strips 1 Threat) |
+| **Judo** (Grappling/Speed; bent rule: **2 GRIPS to throw** under jacket rules; throw -> top in MMA) | **Grip & Kuzushi** - grip fighting, off-balance, foot sweeps | **Collar-Sleeve Snap** (CD 2: +1 Grip / `offBal`); **Deashi Foot Sweep** (CD 2: CLOSE `control 2`, +1 vs mover); **Grip Strip** (CD 3 reaction: CLINCH_DEFENSE +1, removes 1 Grip) | **Kuzushi First:** once a round, if you played a MOVE or feint before a throw, that throw needs **1 fewer Grip** (min 1; never free) | **Big Throws & Hold-downs** - hip/shoulder throws into osaekomi / top | **Uchi-mata Entry** (CD 3: CLINCH throw `control 3`, SLOW); **Drop Seoi** (CD 3: CLOSE `control 3`, on fail leaves you bottom open guard); **Scarf Hold** (CD 3: SIDE_CONTROL top `control 2` ride) | **Ippon Habit:** once a bout *(counts in 2-cap)*, a throw from 2 Grips that lands clean starts you at **HALF_GUARD_TOP** instead of OPEN_GUARD_TOP (never an instant MMA win) |
+| **Sambo** (Power/Grappling; bent rule: **throw-to-lock** chain) | **Throw-to-Lock** - pickups directly into knee/ankle entanglements | **Pickup to Heel** (CD 3: CLINCH throw `control 2`, on success arms +1 control on first leg sub); **Ankle Pick** (CD 2: MID `control 2`); **Heel Slip Defence** (CD 3 reaction: GROUND_ESCAPE +1 vs LEG_SUB) | **Tangle:** once a round, first leg submission after your own takedown this round gets **+1 control** (replaces within +2 cap); `subMax 3` unchanged | **Combat Top** - throws, strikes to open passes, ride | **Throw & Strike** (CD 3: after takedown, next `ground_pound` -1 breath); **Knee-on-Belly** (CD 2: SIDE_CONTROL advance `control 2`); **Standing Switch** (CD 3: clinch/cage `control 2` to back) | **Keep the Chain:** once a round, your first takedown -> pass / pass -> sub transition in one activation refunds **1 breath** (Build Spark) |
+| **Karate** (Craft/Speed; bent rule: **clean point & reset** under point rules; in-and-out in MMA) | **Blitz Line** | **Reverse Blitz** (CD 3), **Uraken Snap** (CD 2), **Sweep after Point** (CD 3) | **One Clean Touch:** first clean FAST strike each round scores +1 judge weight (never damage) | **Counter Distance** | **Gyaku Counter** (CD 3), **Mae Geri Stop** (CD 2), **Angle Reset** (CD 3) | **Out Before Two:** once a round, after a counter FULL, first retreat ignores +1 breath tax |
+| **Taekwondo** (Speed/Craft; bent rule: **CHAMBER track**, cap 3) | **Chamber & Spin** | **Back-kick Chamber** (CD 3), **Spinning Hook Kick** (CD 3), **Double Chamber Feint** (CD 2) | **Same Chamber:** spending 2 Chamber gives next kick +1 hit (not crit), once a round | **Cut Kick & Footwork** | **Cut Kick** (CD 2), **Slide-out Counter** (CD 3), **Question-mark Kick** (CD 3) | **Two Levels:** once a round, feint low -> high kick gets +1 hit within cap |
+| **Sanda** (Speed/Grappling; bent rule: **EDGE / platform & kick-catch**) | **Catch & Toss** | **Catch Low Kick** (CD 3 reaction), **Catch Body Kick** (CD 3 reaction), **Quick Toss** (CD 2) | **Two-second Tie-up:** once a round, after a catch, throw gets +1 control within cap | **Side-kick Edge** | **Side-kick Push** (CD 2), **Edge Herd** (CD 2), **Punch-Kick Rush** (CD 3) | **Ring General:** once a round, pushing him to EDGE adds +1 judge weight & +1 CAGE_PRESSURE (cap 3) |
+| **Lethwei** (Power/Speed; bent rule: **CUTS track** & clinch head position, WLC judged default) | **Clinch & Head Position** | **Collar Headbutt Feint** (CD 2, ruleset-tagged), **Short Elbow** (CD 2), **Turn & Dump** (CD 3) | **Hard Forehead:** once a round, winning inside clinch clears 1 `exposed` / `offBal` on you | **Walk-forward Cuts** | **Cutting Elbow** (CD 3), **Body-knee March** (CD 2), **No-step Hook** (CD 2) | **Still Coming:** once a bout *(2-cap)*, survive round break winded: +2 breath instead of +1? (probe against Rally; stamina only, never damage) |
+| **Catch Wrestling** (Grappling/Power; bent rule: **top ride drains breath**, inside Control caps) | **Pin & Ride** | **Cradle Clamp** (CD 3), **Crossface Pass** (CD 2), **Whizzer Kick** (CD 3 reaction) | **Heavy Crossface:** once a round, holding SIDE_CONTROL/MOUNT applies `ribPen 1` next turn (once, replaces itself) | **Catch-as-Catch-Can** | **Front-headlock Snap** (CD 2), **Neck-crank Threat** (CD 3 sub), **Double-wrist Sweep** (CD 3) | **Top or Nothing:** once a round, after opponent fails a sub against you, your next pass/escape gets +1 control within cap |
+| **Capoeira** *(add-on only, max 3 cards)* | **Ginga & Feints** *(rank cap 5, no ultimate)* | **Ginga Switch** (CD 3) | none | **Unorthodox Kicks** *(rank cap 5)* | **Meia-lua Feint** (CD 3), **Cartwheel Kick** (CD 4, once/bout) | none |
+
+*(Tree rows for Lethwei / Sanda / TKD / Karate / Catch are sketched at the same specificity bar and go through the same
+one-art probe before their 38 nodes are written in full; ARTS_SCOPE's ruling puts all fourteen after the 2-hour build.)*
+
+### 3.6 Tree loops, caps and smallest probe [proposal]
+
+- **Play art -> Art XP -> MP -> more / cheaper cards & actives -> play art more.** Caps: **19 MP per art**, rising rank XP,
+  four Grade Ranks gated by real belts/coach grade, second art at half XP & +1 breath / 3-card limit pre-grade, deck cap
+  (11 scale-up / 15–26 run, 2 copies), 3 shared active slots, one ultimate per art.
+- **Stamps & once-a-round passives -> reliable sequences -> bots/scripts lean on them.** Caps: same-kind replaces SP, Build
+  Spark +1 breath / +1 Momentum per round, no single-card +damage upgrades, no sure-crit nodes (`perfect_window` is never
+  amplified by a tree), U-P still breaks on FULL stop / second miss / bell, U-C expires after one punch and never stacks
+  with Read stakes.
+- **Smallest probe:** Boxing only first, on top of the winning SP arm: **Pressure pack (11 A / 8 B)** vs **Counter pack
+  (11 B / 8 A)** vs **No-ult hybrid (9 A / 10 B)** vs **unskilled equal-attr Boxer**, mirrored seats vs all four archetypes.
+  Bars: each Boxing pack **45–55%** vs the field and **40–60%** head-to-head; each pack vs unskilled same-attr Boxer
+  **52–58%** (ARTS_SCOPE signature bar; > 60% = over-tuned, < 51% = dead nodes); early endings **<= +5** over TEST 1.8;
+  best fixed plan **<= 55%** target / **<= 60%** hard cap (including `Swarm Wave -> 2 punches` and `feint -> straight`
+  scripts); Read premium **>= +8**; every node clicked in >= 5% of its tree's bouts or flagged for redesign.
+
+---
