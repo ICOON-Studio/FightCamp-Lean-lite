@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Puncher's Chance — Run Map (CAREERMAP1)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #14171c;
+    color: #e8e5dd;
+    font-family: "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── TOP BAR (76px) ── */
+  .topbar {
+    height: 76px;
+    background: #1b1f26;
+    border-bottom: 2px solid #2e3440;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .fighter-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .flag-box {
+    width: 44px;
+    height: 44px;
+    background: #272d37;
+    border: 2px solid #c9a24a;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: #e8e5dd;
+    letter-spacing: 1px;
+  }
+  .fighter-name {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #f3f0e8;
+  }
+  .fighter-meta {
+    font-size: 13px;
+    color: #a6aeb8;
+    margin-top: 3px;
+  }
+  .fighter-meta b { color: #e8e5dd; font-weight: 600; }
+
+  .run-strip {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .run-title {
+    text-align: right;
+    border-right: 1px solid #353c48;
+    padding-right: 18px;
+  }
+  .run-title .k {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: #c9a24a;
+  }
+  .run-title .v {
+    font-size: 16px;
+    font-weight: 700;
+    color: #f3f0e8;
+    margin-top: 2px;
+  }
+
+  .wear-wrap {
+    width: 210px;
+  }
+  .wear-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  .wear-labels .ok { color: #d9a752; }
+  .wear-labels .fl { color: #c96255; font-size: 11px; }
+  .wear-bar {
+    position: relative;
+    height: 14px;
+    background: #2b313c;
+    border: 1px solid #434b59;
+    border-radius: 2px;
+  }
+  .wear-fill {
+    height: 100%;
+    width: 88%;
+    background: #c9973e;
+  }
+  .wear-floor {
+    position: absolute;
+    left: 75%;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    background: #d65a4f;
+  }
+
+  .stat-pill {
+    background: #232831;
+    border: 1px solid #38404d;
+    border-radius: 4px;
+    padding: 6px 12px;
+    text-align: center;
+  }
+  .stat-pill .k {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #959fa9;
+  }
+  .stat-pill .v {
+    font-size: 15px;
+    font-weight: 700;
+    color: #f3f0e8;
+    margin-top: 1px;
+  }
+  .stat-pill .v.gold { color: #d9b45b; }
+
+  .top-btns {
+    display: flex;
+    gap: 10px;
+  }
+  .btn {
+    background: #272d37;
+    border: 2px solid #4c5666;
+    border-radius: 4px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #e8e5dd;
+    letter-spacing: 0.4px;
+  }
+  .btn.accent {
+    border-color: #c9a24a;
+    color: #f4d88c;
+  }
+
+  /* ── MAIN MAP CANVAS (1864 x 668) ── */
+  .map-stage {
+    position: relative;
+    width: 1864px;
+    height: 668px;
+    margin: 14px 28px 0 28px;
+  }
+
+  .venues-row {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    gap: 16px;
+    z-index: 1;
+  }
+  .venue {
+    width: 454px;
+    height: 668px;
+    background: #1a1e25;
+    border: 2px solid #2d3440;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+  }
+  .venue.cleared {
+    background: #171a20;
+    border-color: #363c46;
+  }
+  .venue.active {
+    background: #1e232b;
+    border-color: #c9a24a;
+  }
+  .venue.finale {
+    background: #1c1f26;
+    border-color: #7c683b;
+  }
+
+  .venue-head {
+    height: 108px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #2e3541;
+    background: #20252e;
+    border-radius: 4px 4px 0 0;
+  }
+  .venue.cleared .venue-head { background: #1c2027; }
+  .venue.active .venue-head { background: #262c36; border-bottom-color: #6b5a34; }
+
+  .vh-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .vh-name {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #f3f0e8;
+  }
+  .vh-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.8px;
+  }
+  .b-done { background: #2b332d; color: #8ec291; border: 1px solid #4c6b50; }
+  .b-now  { background: #3b321d; color: #f1d07e; border: 1px solid #c9a24a; }
+  .b-next { background: #282f3a; color: #a7b1be; border: 1px solid #444e5e; }
+  .b-boss { background: #382524; color: #e5938a; border: 1px solid #9c4a42; }
+
+  .nights {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .night {
+    flex: 1;
+    background: #161a20;
+    border: 1px solid #353d4a;
+    border-radius: 3px;
+    padding: 4px 7px;
+  }
+  .night.picked {
+    background: #2b271c;
+    border: 1px solid #c9a24a;
+  }
+  .night .nt {
+    font-size: 11px;
+    font-weight: 700;
+    color: #e8e5dd;
+    line-height: 1.15;
+  }
+  .night.picked .nt { color: #f4d88c; }
+  .night .nd {
+    font-size: 10px;
+    color: #9aa3ae;
+    margin-top: 1px;
+    line-height: 1.15;
+  }
+
+  .judges-line {
+    font-size: 11px;
+    color: #9ba5b0;
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .judges-line b { color: #d7d2c6; font-weight: 600; }
+
+  .venue-foot {
+    margin-top: auto;
+    height: 36px;
+    border-top: 1px solid #282e38;
+    display: flex;
+    padding: 0 16px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7d8794;
+    letter-spacing: 0.6px;
+  }
+  .venue-foot span { width: 126px; text-align: center; }
+  .venue.active .venue-foot span { color: #b9c1cc; }
+
+  /* ── SVG PATH LAYER ── */
+  .paths-svg {
+    position: absolute;
+    inset: 0;
+    width: 1864px;
+    height: 668px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  /* ── NODE LAYER ── */
+  .nodes-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
+  .node {
+    position: absolute;
+    width: 126px;
+    background: #232832;
+    border: 2px solid #454f5f;
+    border-radius: 5px;
+    padding: 7px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .node.tall { height: 170px; }
+  .node.camp { height: 128px; }
+  .node.boss { width: 128px; height: 288px; background: #261e1f; border: 2px solid #c9a24a; }
+
+  /* Node states */
+  .node.done {
+    background: #1f2429;
+    border-color: #7a693d;
+  }
+  .node.skipped {
+    background: #181b21;
+    border-color: #2d333d;
+    opacity: 0.45;
+  }
+  .node.current {
+    background: #2b261b;
+    border: 3px solid #c9a24a;
+  }
+  .node.selectable {
+    background: #272e3a;
+    border: 2px solid #e8e5dd;
+  }
+  .node.upcoming {
+    background: #20252f;
+    border-color: #3e4756;
+  }
+
+  /* Stop kind top accent strip (flat, no glow) */
+  .node-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid #343c49;
+    padding-bottom: 5px;
+  }
+  .node.current .node-top { border-bottom-color: #6b5a34; }
+  .node.boss .node-top { border-bottom-color: #6b5234; }
+
+  .n-kind {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+  }
+  .k-bout  { color: #d8dee6; }
+  .k-tough { color: #e27d72; }
+  .k-gym   { color: #e0a958; }
+  .k-coach { color: #7db4de; }
+  .k-spar  { color: #b59be0; }
+  .k-rest  { color: #82c487; }
+  .k-grade { color: #6ec4c4; }
+  .k-champ { color: #f2cf74; }
+
+  .n-head {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f3f0e8;
+    line-height: 1.2;
+    margin-top: 4px;
+  }
+  .n-sub {
+    font-size: 11px;
+    color: #a9b2bd;
+    line-height: 1.25;
+    margin-top: 2px;
+  }
+  .n-tags {
+    margin-top: auto;
+    padding-top: 5px;
+    border-top: 1px solid #303743;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .t-good { color: #91cc96; }
+  .t-gold { color: #ebd082; }
+  .t-warn { color: #e08277; }
+  .t-info { color: #8dbce0; }
+  .t-muted { color: #8b95a2; }
+
+  .here-pill {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #c9a24a;
+    color: #14171c;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 3px;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+  }
+  .next-pill {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #e8e5dd;
+    color: #14171c;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.7px;
+    white-space: nowrap;
+  }
+
+  /* ── BOTTOM PANEL (1864 x 292) ── */
+  .bottom-row {
+    width: 1864px;
+    height: 292px;
+    margin: 16px 28px 0 28px;
+    display: flex;
+    gap: 16px;
+  }
+  .panel {
+    background: #1b1f26;
+    border: 2px solid #2e3440;
+    border-radius: 6px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+  }
+  .panel-a { width: 640px; }
+  .panel-b { width: 620px; }
+  .panel-c { width: 572px; }
+
+  .p-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #c9a24a;
+    border-bottom: 1px solid #2f3643;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .p-title span { color: #949ea9; font-weight: 600; letter-spacing: 0.4px; }
+
+  /* Panel A: Preview comparison */
+  .preview-grid {
+    display: flex;
+    gap: 12px;
+    flex: 1;
+  }
+  .pcard {
+    flex: 1;
+    background: #232832;
+    border: 1px solid #3c4554;
+    border-radius: 4px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+  }
+  .pcard.risk { border-color: #8c4841; }
+  .pc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .pc-head b { font-size: 15px; color: #f3f0e8; }
+  .pc-head span { font-size: 11px; font-weight: 700; color: #a9b2bd; }
+  .pc-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    padding: 3px 0;
+    border-bottom: 1px solid #2d333f;
+  }
+  .pc-row:last-of-type { border-bottom: none; }
+  .pc-row .l { color: #959fa9; }
+  .pc-row .r { color: #e8e5dd; font-weight: 600; text-align: right; }
+  .pc-row .r.warn { color: #e28075; }
+  .pc-row .r.good { color: #8ec993; }
+  .pc-row .r.gold { color: #ecd082; }
+  .p-foot-note {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #b7c0ca;
+    background: #222730;
+    border-left: 3px solid #6ec4c4;
+    padding: 5px 9px;
+  }
+  .p-foot-note b { color: #88d8d8; }
+
+  /* Panel B: Stop Key (2x4) */
+  .key-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
+    flex: 1;
+  }
+  .key-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #222731;
+    border: 1px solid #323946;
+    border-radius: 4px;
+    padding: 6px 9px;
+  }
+  .ki-text .kn { font-size: 12.5px; font-weight: 700; color: #f3f0e8; }
+  .ki-text .kd { font-size: 11px; color: #a3acb7; margin-top: 1px; }
+
+  /* Panel C: National Ladder */
+  .ladder-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .ladder-table th {
+    text-align: left;
+    font-size: 10.5px;
+    letter-spacing: 0.8px;
+    color: #8f99a5;
+    padding: 0 6px 6px 6px;
+    border-bottom: 1px solid #313844;
+  }
+  .ladder-table td {
+    padding: 6px 6px;
+    border-bottom: 1px solid #282e38;
+    color: #d7d4cc;
+  }
+  .ladder-table tr.me td {
+    background: #2b271c;
+    color: #f4d88c;
+    font-weight: 700;
+  }
+  .ladder-table tr.champ td {
+    color: #f3f0e8;
+    font-weight: 600;
+  }
+  .tag-sm {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.4px;
+  }
+  .tg-c { background: #3d3219; color: #f2cf74; border: 1px solid #c9a24a; }
+  .tg-m { background: #3b2423; color: #e5938a; border: 1px solid #a14b43; }
+  .tg-e { background: #23303d; color: #8ec1e6; border: 1px solid #4d7899; }
+  .tg-r { background: #2d2638; color: #c5ace8; border: 1px solid #6b568a; }
+  .tg-y { background: #243628; color: #8fd196; border: 1px solid #4d8054; }
+
+  .ladder-foot {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 11.5px;
+    color: #9ba5b0;
+    border-top: 1px solid #2d3440;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ TOP BAR ═══════════════════════ -->
+<header class="topbar">
+  <div class="fighter-head">
+    <div class="flag-box">GB</div>
+    <div>
+      <div class="fighter-name">Alex Mercer</div>
+      <div class="fighter-meta">Manchester Boxing · 2nd: <b>Wrestling (White Belt)</b> · Age <b>24</b> · Record <b>14-2</b> (8 finishes) · National <b>#4</b> · Savings <b>$620</b></div>
+    </div>
+  </div>
+
+  <div class="run-strip">
+    <div class="run-title">
+      <div class="k">SEASON RUN 4 · 4 VENUES · 8 BOUTS</div>
+      <div class="v">Road to the National Belt</div>
+    </div>
+
+    <div class="wear-wrap">
+      <div class="wear-labels">
+        <span class="ok">WEAR: 88% HEALTH</span>
+        <span class="fl">75% FLOOR</span>
+      </div>
+      <div class="wear-bar">
+        <div class="wear-fill"></div>
+        <div class="wear-floor"></div>
+      </div>
+    </div>
+
+    <div class="stat-pill">
+      <div class="k">RUN PURSE</div>
+      <div class="v gold">$240</div>
+    </div>
+    <div class="stat-pill">
+      <div class="k">RUN DECK</div>
+      <div class="v">17 / 26</div>
+    </div>
+    <div class="stat-pill">
+      <div class="k">BUILD (32/34)</div>
+      <div class="v">P7 · S9 · G4 · IQ6 · C6</div>
+    </div>
+  </div>
+
+  <div class="top-btns">
+    <div class="btn accent">BUILD &amp; TREES · 1 PT</div>
+    <div class="btn">NATIONAL LADDER</div>
+  </div>
+</header>
+
+<!-- ═══════════════════════ MAIN MAP STAGE ═══════════════════════ -->
+<main class="map-stage">
+
+  <!-- 4 VENUE BACKGROUNDS -->
+  <section class="venues-row">
+    <!-- VENUE 1 -->
+    <div class="venue cleared">
+      <div class="venue-head">
+        <div class="vh-top">
+          <div class="vh-name">1 · LOCAL HALL</div>
+          <div class="vh-badge b-done">CLEARED 2-0</div>
+        </div>
+        <div class="nights">
+          <div class="night picked">
+            <div class="nt">TIGHT RING (PLAYED)</div>
+            <div class="nd">Cage edge 1 step sooner</div>
+          </div>
+          <div class="night">
+            <div class="nt">OPEN MAT</div>
+            <div class="nd">Standard unified rules</div>
+          </div>
+        </div>
+        <div class="judges-line">
+          <span>Judges: <b>Damage · Strikes · Control</b></span>
+          <span>Free respec here</span>
+        </div>
+      </div>
+      <div class="venue-foot">
+        <span>STOP 1 · BOUT 1</span>
+        <span>STOP 2 · CAMP</span>
+        <span>STOP 3 · BOUT 2</span>
+      </div>
+    </div>
+
+    <!-- VENUE 2 -->
+    <div class="venue active">
+      <div class="venue-head">
+        <div class="vh-top">
+          <div class="vh-name">2 · REGIONAL SHOW</div>
+          <div class="vh-badge b-now">PICK RULE NIGHT &amp; STOP</div>
+        </div>
+        <div class="nights">
+          <div class="night picked">
+            <div class="nt">STRIKERS' NIGHT (SELECTED)</div>
+            <div class="nd">2+ kicks/rd · 1-turn clinch</div>
+          </div>
+          <div class="night">
+            <div class="nt">GRAPPLERS' NIGHT</div>
+            <div class="nd">3-turn ground · Control wt</div>
+          </div>
+        </div>
+        <div class="judges-line">
+          <span>Judges: <b>Strikes · Strikes · Damage</b></span>
+          <span>Budget: 28-31 pts</span>
+        </div>
+      </div>
+      <div class="venue-foot">
+        <span>STOP 4 · BOUT 3</span>
+        <span>STOP 5 · CAMP</span>
+        <span>STOP 6 · BOUT 4</span>
+      </div>
+    </div>
+
+    <!-- VENUE 3 -->
+    <div class="venue">
+      <div class="venue-head">
+        <div class="vh-top">
+          <div class="vh-name">3 · NATIONAL TOURNAMENT</div>
+          <div class="vh-badge b-next">AHEAD</div>
+        </div>
+        <div class="nights">
+          <div class="night">
+            <div class="nt">KNOCKDOWN NIGHT</div>
+            <div class="nd">Full KD cost · Damage wt</div>
+          </div>
+          <div class="night">
+            <div class="nt">CLEAN-POINT BRACKET</div>
+            <div class="nd">Open cards · 2-clinch break</div>
+          </div>
+        </div>
+        <div class="judges-line">
+          <span>Judges: <b>Damage · Control · Strikes</b></span>
+          <span>Budget: 30-33 pts</span>
+        </div>
+      </div>
+      <div class="venue-foot">
+        <span>STOP 7 · BOUT 5</span>
+        <span>STOP 8 · CAMP</span>
+        <span>STOP 9 · BOUT 6</span>
+      </div>
+    </div>
+
+    <!-- VENUE 4 -->
+    <div class="venue finale">
+      <div class="venue-head">
+        <div class="vh-top">
+          <div class="vh-name">4 · OVERSEAS CARD</div>
+          <div class="vh-badge b-boss">TITLE FINALE</div>
+        </div>
+        <div class="nights">
+          <div class="night">
+            <div class="nt">BANGKOK / TOKYO</div>
+            <div class="nd">Held Thai clinch / clean pts</div>
+          </div>
+          <div class="night">
+            <div class="nt">RIO / CAUCASUS</div>
+            <div class="nd">Long ground · Cage control</div>
+          </div>
+        </div>
+        <div class="judges-line">
+          <span>Judges: <b>Damage · Damage · Control</b></span>
+          <span>Champion known Stop 1</span>
+        </div>
+      </div>
+      <div class="venue-foot">
+        <span>STOP 10 · BOUT 7</span>
+        <span>STOP 11 · CAMP</span>
+        <span>STOP 12 · BOUT 8</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANCHING CONNECTORS (EXACT NODE EDGE COORDINATES) -->
+  <svg class="paths-svg" viewBox="0 0 1864 668" xmlns="http://www.w3.org/2000/svg">
+    <!-- Unpicked Venue 1 branches (muted) -->
+    <g stroke="#333a45" stroke-width="1.6" fill="none">
+      <line x1="142" y1="251" x2="164" y2="368" />
+      <line x1="142" y1="491" x2="164" y2="368" />
+      <line x1="142" y1="491" x2="164" y2="536" />
+      <line x1="290" y1="200" x2="312" y2="491" />
+      <line x1="290" y1="368" x2="312" y2="251" />
+      <line x1="290" y1="368" x2="312" y2="491" />
+      <line x1="290" y1="536" x2="312" y2="491" />
+      <line x1="438" y1="491" x2="486" y2="251" />
+      <line x1="438" y1="491" x2="486" y2="491" />
+    </g>
+
+    <!-- Future branches Venue 2 -> Venue 3 -> Venue 4 -->
+    <g stroke="#566273" stroke-width="1.8" fill="none">
+      <!-- V2: C4 -> C5 -->
+      <line x1="612" y1="251" x2="634" y2="200" />
+      <line x1="612" y1="251" x2="634" y2="368" />
+      <line x1="612" y1="491" x2="634" y2="368" />
+      <line x1="612" y1="491" x2="634" y2="536" />
+      <!-- V2: C5 -> C6 -->
+      <line x1="760" y1="200" x2="782" y2="251" />
+      <line x1="760" y1="368" x2="782" y2="251" />
+      <line x1="760" y1="368" x2="782" y2="491" />
+      <line x1="760" y1="536" x2="782" y2="491" />
+      <!-- V2 -> V3: C6 -> C7 -->
+      <line x1="908" y1="251" x2="956" y2="251" />
+      <line x1="908" y1="251" x2="956" y2="491" />
+      <line x1="908" y1="491" x2="956" y2="251" />
+      <line x1="908" y1="491" x2="956" y2="491" />
+      <!-- V3: C7 -> C8 -->
+      <line x1="1082" y1="251" x2="1104" y2="200" />
+      <line x1="1082" y1="251" x2="1104" y2="368" />
+      <line x1="1082" y1="491" x2="1104" y2="368" />
+      <line x1="1082" y1="491" x2="1104" y2="536" />
+      <!-- V3: C8 -> C9 -->
+      <line x1="1230" y1="200" x2="1252" y2="251" />
+      <line x1="1230" y1="368" x2="1252" y2="251" />
+      <line x1="1230" y1="368" x2="1252" y2="491" />
+      <line x1="1230" y1="536" x2="1252" y2="491" />
+      <!-- V3 -> V4: C9 -> C10 -->
+      <line x1="1378" y1="251" x2="1426" y2="251" />
+      <line x1="1378" y1="251" x2="1426" y2="491" />
+      <line x1="1378" y1="491" x2="1426" y2="251" />
+      <line x1="1378" y1="491" x2="1426" y2="491" />
+      <!-- V4: C10 -> C11 -->
+      <line x1="1552" y1="251" x2="1574" y2="200" />
+      <line x1="1552" y1="251" x2="1574" y2="368" />
+      <line x1="1552" y1="491" x2="1574" y2="368" />
+      <line x1="1552" y1="491" x2="1574" y2="536" />
+      <!-- V4: C11 -> C12 Champion -->
+      <line x1="1700" y1="200" x2="1722" y2="372" />
+      <line x1="1700" y1="368" x2="1722" y2="372" />
+      <line x1="1700" y1="536" x2="1722" y2="372" />
+    </g>
+
+    <!-- Taken path (solid brass) -->
+    <g stroke="#c9a24a" stroke-width="3.5" fill="none">
+      <line x1="142" y1="251" x2="164" y2="200" />
+      <line x1="290" y1="200" x2="312" y2="251" />
+    </g>
+
+    <!-- Active next step options (crisp bone dashed) -->
+    <g stroke="#e8e5dd" stroke-width="2.6" stroke-dasharray="6 4" fill="none">
+      <line x1="438" y1="251" x2="486" y2="251" />
+      <line x1="438" y1="251" x2="486" y2="491" />
+    </g>
+  </svg>
+
+  <!-- ALL 12 COLUMNS OF STOP NODES -->
+  <section class="nodes-layer">
+
+    <!-- ═══ VENUE 1: LOCAL HALL (Cols 1-3) ═══ -->
+    <!-- Col 1 Top: Bout (DONE) -->
+    <div class="node tall done" style="left:16px; top:166px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#d8dee6" stroke-width="2"/></svg>
+        <span class="n-kind k-bout">BOUT</span>
+      </div>
+      <div class="n-head">Danny Roe [IE]</div>
+      <div class="n-sub">Boxing · 25 pts<br>Tight Ring</div>
+      <div class="n-tags t-good">WON (KO Rd 2)<br>+$100 · +1 Card</div>
+    </div>
+
+    <!-- Col 1 Bottom: Bout (SKIPPED) -->
+    <div class="node tall skipped" style="left:16px; top:406px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#8b95a2" stroke-width="2"/></svg>
+        <span class="n-kind t-muted">BOUT</span>
+      </div>
+      <div class="n-head">Tomas Kerr [GB]</div>
+      <div class="n-sub">Wrestling · 25 pts</div>
+      <div class="n-tags t-muted">Skipped</div>
+    </div>
+
+    <!-- Col 2 Top: Gym (DONE) -->
+    <div class="node camp done" style="left:164px; top:136px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="4" width="3" height="8" fill="#e0a958"/><rect x="11" y="4" width="3" height="8" fill="#e0a958"/><line x1="5" y1="8" x2="11" y2="8" stroke="#e0a958" stroke-width="2.5"/></svg>
+        <span class="n-kind k-gym">GYM</span>
+      </div>
+      <div class="n-head">Pad Drill</div>
+      <div class="n-tags t-good">DONE: +1 Mastery<br>(Boxing)</div>
+    </div>
+
+    <!-- Col 2 Mid: Sparring (SKIPPED) -->
+    <div class="node camp skipped" style="left:164px; top:304px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="6" cy="8" r="4.5" fill="none" stroke="#8b95a2" stroke-width="1.8"/><circle cx="10.5" cy="8" r="4.5" fill="none" stroke="#8b95a2" stroke-width="1.8"/></svg>
+        <span class="n-kind t-muted">SPARRING</span>
+      </div>
+      <div class="n-head">Judo Mat</div>
+      <div class="n-tags t-muted">Skipped</div>
+    </div>
+
+    <!-- Col 2 Bottom: Rest (SKIPPED) -->
+    <div class="node camp skipped" style="left:164px; top:472px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="6.5" y="2" width="3" height="12" fill="#8b95a2"/><rect x="2" y="6.5" width="12" height="3" fill="#8b95a2"/></svg>
+        <span class="n-kind t-muted">REST</span>
+      </div>
+      <div class="n-head">Corner Rest</div>
+      <div class="n-tags t-muted">Skipped</div>
+    </div>
+
+    <!-- Col 3 Top: Tough (CURRENT) -->
+    <div class="node tall current" style="left:312px; top:166px;">
+      <div class="here-pill">YOU ARE HERE</div>
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><polygon points="8,1 15,8 8,15 1,8" fill="none" stroke="#e27d72" stroke-width="2"/></svg>
+        <span class="n-kind k-tough">TOUGH</span>
+      </div>
+      <div class="n-head">Callum Briggs [US]</div>
+      <div class="n-sub">Rival #11 · Boxer<br>28 pts · High wear</div>
+      <div class="n-tags t-gold">WON (Pts 3-0)<br>+$150 · Wear -12%</div>
+    </div>
+
+    <!-- Col 3 Bottom: Bout (SKIPPED) -->
+    <div class="node tall skipped" style="left:312px; top:406px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#8b95a2" stroke-width="2"/></svg>
+        <span class="n-kind t-muted">BOUT</span>
+      </div>
+      <div class="n-head">Ivo Brandt [DE]</div>
+      <div class="n-sub">Boxing · 26 pts</div>
+      <div class="n-tags t-muted">Skipped</div>
+    </div>
+
+    <!-- ═══ VENUE 2: REGIONAL SHOW (Cols 4-6 · ACTIVE) ═══ -->
+    <!-- Col 4 Top: Bout (SELECTABLE) -->
+    <div class="node tall selectable" style="left:486px; top:166px;">
+      <div class="next-pill">NEXT PICK</div>
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#d8dee6" stroke-width="2"/></svg>
+        <span class="n-kind k-bout">BOUT</span>
+      </div>
+      <div class="n-head">Marco Vidal [ES]</div>
+      <div class="n-sub">Kickboxer · 28 pts<br>Sig: Split Shin</div>
+      <div class="n-tags t-good">Wear: Low (~5%)<br>+$100 · 1 of 3 cards</div>
+    </div>
+
+    <!-- Col 4 Bottom: Bout (SELECTABLE) -->
+    <div class="node tall selectable" style="left:486px; top:406px;">
+      <div class="next-pill">NEXT PICK</div>
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#d8dee6" stroke-width="2"/></svg>
+        <span class="n-kind k-bout">BOUT</span>
+      </div>
+      <div class="n-head">Sami Okoro [NG]</div>
+      <div class="n-sub">Muay Thai · 28 pts<br>Sig: Collar Knee</div>
+      <div class="n-tags t-gold">Wear: Med (~10%)<br>+$100 · Rare due</div>
+    </div>
+
+    <!-- Col 5 Top: Rest -->
+    <div class="node camp upcoming" style="left:634px; top:136px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="6.5" y="2" width="3" height="12" fill="#82c487"/><rect x="2" y="6.5" width="12" height="3" fill="#82c487"/></svg>
+        <span class="n-kind k-rest">REST</span>
+      </div>
+      <div class="n-head">Recovery / Film</div>
+      <div class="n-tags t-good">Wear -> 100%<br>or Champ habit</div>
+    </div>
+
+    <!-- Col 5 Mid: Coach -->
+    <div class="node camp upcoming" style="left:634px; top:304px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="1.5" fill="none" stroke="#7db4de" stroke-width="1.8"/><rect x="5" y="1" width="6" height="3" fill="#7db4de"/></svg>
+        <span class="n-kind k-coach">COACH</span>
+      </div>
+      <div class="n-head">Corner Table</div>
+      <div class="n-tags t-info">Cut $50 · Scout $30<br>Respec $200</div>
+    </div>
+
+    <!-- Col 5 Bottom: Gym -->
+    <div class="node camp upcoming" style="left:634px; top:472px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="4" width="3" height="8" fill="#e0a958"/><rect x="11" y="4" width="3" height="8" fill="#e0a958"/><line x1="5" y1="8" x2="11" y2="8" stroke="#e0a958" stroke-width="2.5"/></svg>
+        <span class="n-kind k-gym">GYM</span>
+      </div>
+      <div class="n-head">Training Camp</div>
+      <div class="n-tags t-gold">+1 Mastery or<br>Family Stamp</div>
+    </div>
+
+    <!-- Col 6 Top: Grading -->
+    <div class="node tall upcoming" style="left:782px; top:166px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="5.5" width="14" height="5" fill="#6ec4c4"/><rect x="10.5" y="5.5" width="2.5" height="5" fill="#14171c"/></svg>
+        <span class="n-kind k-grade">GRADING</span>
+      </div>
+      <div class="n-head">Blue Belt Exam</div>
+      <div class="n-sub">Wrestling rules<br>Examiner · 29 pts</div>
+      <div class="n-tags t-info">Unlocks Row 2 tree<br>+ 3rd Sig slot</div>
+    </div>
+
+    <!-- Col 6 Bottom: Tough -->
+    <div class="node tall upcoming" style="left:782px; top:406px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><polygon points="8,1 15,8 8,15 1,8" fill="none" stroke="#e27d72" stroke-width="2"/></svg>
+        <span class="n-kind k-tough">TOUGH</span>
+      </div>
+      <div class="n-head">Koji Sato [JP]</div>
+      <div class="n-sub">Rival #3 · Karate/KB<br>31 pts · High wear</div>
+      <div class="n-tags t-warn">+$150 · Rare card<br>Jump #4 -> #3</div>
+    </div>
+
+    <!-- ═══ VENUE 3: NATIONAL TOURNAMENT (Cols 7-9) ═══ -->
+    <!-- Col 7 Top: Bout -->
+    <div class="node tall upcoming" style="left:956px; top:166px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#d8dee6" stroke-width="2"/></svg>
+        <span class="n-kind k-bout">BOUT</span>
+      </div>
+      <div class="n-head">Lev Marsh [RU]</div>
+      <div class="n-sub">Sambo · 31 pts<br>Ranked #8</div>
+      <div class="n-tags t-muted">+$100 · Card<br>+1 Mastery</div>
+    </div>
+
+    <!-- Col 7 Bottom: Bout -->
+    <div class="node tall upcoming" style="left:956px; top:406px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#d8dee6" stroke-width="2"/></svg>
+        <span class="n-kind k-bout">BOUT</span>
+      </div>
+      <div class="n-head">Rui Castell [PT]</div>
+      <div class="n-sub">Boxing/BJJ · 31 pts<br>Ranked #6</div>
+      <div class="n-tags t-muted">+$100 · Card<br>+1 Mastery</div>
+    </div>
+
+    <!-- Col 8 Top: Rest -->
+    <div class="node camp upcoming" style="left:1104px; top:136px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="6.5" y="2" width="3" height="12" fill="#82c487"/><rect x="2" y="6.5" width="12" height="3" fill="#82c487"/></svg>
+        <span class="n-kind k-rest">REST</span>
+      </div>
+      <div class="n-head">Corner Rest</div>
+      <div class="n-tags t-good">Wear -> 100%<br>+1 Turn-1 breath</div>
+    </div>
+
+    <!-- Col 8 Mid: Coach -->
+    <div class="node camp upcoming" style="left:1104px; top:304px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="1.5" fill="none" stroke="#7db4de" stroke-width="1.8"/><rect x="5" y="1" width="6" height="3" fill="#7db4de"/></svg>
+        <span class="n-kind k-coach">COACH</span>
+      </div>
+      <div class="n-head">Corner Table</div>
+      <div class="n-tags t-info">Cut · Corner Card<br>Scout · Respec</div>
+    </div>
+
+    <!-- Col 8 Bottom: Sparring -->
+    <div class="node camp upcoming" style="left:1104px; top:472px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="6" cy="8" r="4.5" fill="none" stroke="#b59be0" stroke-width="1.8"/><circle cx="10.5" cy="8" r="4.5" fill="none" stroke="#b59be0" stroke-width="1.8"/></svg>
+        <span class="n-kind k-spar">SPARRING</span>
+      </div>
+      <div class="n-head">Thai Sparring</div>
+      <div class="n-tags t-info">Safe · No Wear<br>Move + 1 Read</div>
+    </div>
+
+    <!-- Col 9 Top: Grading -->
+    <div class="node tall upcoming" style="left:1252px; top:166px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="5.5" width="14" height="5" fill="#6ec4c4"/><rect x="10.5" y="5.5" width="2.5" height="5" fill="#14171c"/></svg>
+        <span class="n-kind k-grade">GRADING</span>
+      </div>
+      <div class="n-head">National Grade</div>
+      <div class="n-sub">Boxing rules<br>Examiner · 32 pts</div>
+      <div class="n-tags t-info">Unlocks Row 3 tree<br>+1 Attr (to 34)</div>
+    </div>
+
+    <!-- Col 9 Bottom: Tough (Eliminator) -->
+    <div class="node tall upcoming" style="left:1252px; top:406px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><polygon points="8,1 15,8 8,15 1,8" fill="none" stroke="#e27d72" stroke-width="2"/></svg>
+        <span class="n-kind k-tough">TOUGH</span>
+      </div>
+      <div class="n-head">Tarek Mansour [RU]</div>
+      <div class="n-sub">Rival #2 · Wres/Box<br>33 pts · ELIMINATOR</div>
+      <div class="n-tags t-warn">+$150 · Rare card<br>Win = #1 Mandatory</div>
+    </div>
+
+    <!-- ═══ VENUE 4: OVERSEAS CARD (Cols 10-12) ═══ -->
+    <!-- Col 10 Top: Bout -->
+    <div class="node tall upcoming" style="left:1426px; top:166px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#d8dee6" stroke-width="2"/></svg>
+        <span class="n-kind k-bout">BOUT</span>
+      </div>
+      <div class="n-head">Nadia Costa [BR]</div>
+      <div class="n-sub">Rival #1 · BJJ<br>33 pts · Co-Main</div>
+      <div class="n-tags t-gold">+$100 · Rare card<br>High ladder pts</div>
+    </div>
+
+    <!-- Col 10 Bottom: Bout -->
+    <div class="node tall upcoming" style="left:1426px; top:406px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#d8dee6" stroke-width="2"/></svg>
+        <span class="n-kind k-bout">BOUT</span>
+      </div>
+      <div class="n-head">Owen Hale [GB]</div>
+      <div class="n-sub">Kickboxing · 33 pts<br>Ranked #7</div>
+      <div class="n-tags t-muted">+$100 · Card<br>Lower wear risk</div>
+    </div>
+
+    <!-- Col 11 Top: Rest -->
+    <div class="node camp upcoming" style="left:1574px; top:136px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="6.5" y="2" width="3" height="12" fill="#82c487"/><rect x="2" y="6.5" width="12" height="3" fill="#82c487"/></svg>
+        <span class="n-kind k-rest">REST</span>
+      </div>
+      <div class="n-head">Final Recovery</div>
+      <div class="n-tags t-good">Wear -> 100%<br>Ready for Title</div>
+    </div>
+
+    <!-- Col 11 Mid: Coach -->
+    <div class="node camp upcoming" style="left:1574px; top:304px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="1.5" fill="none" stroke="#7db4de" stroke-width="1.8"/><rect x="5" y="1" width="6" height="3" fill="#7db4de"/></svg>
+        <span class="n-kind k-coach">COACH</span>
+      </div>
+      <div class="n-head">Final Tune-Up</div>
+      <div class="n-tags t-info">Cut · Corner Card<br>Boss Tape $30</div>
+    </div>
+
+    <!-- Col 11 Bottom: Gym -->
+    <div class="node camp upcoming" style="left:1574px; top:472px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="4" width="3" height="8" fill="#e0a958"/><rect x="11" y="4" width="3" height="8" fill="#e0a958"/><line x1="5" y1="8" x2="11" y2="8" stroke="#e0a958" stroke-width="2.5"/></svg>
+        <span class="n-kind k-gym">GYM</span>
+      </div>
+      <div class="n-head">Sharp Camp</div>
+      <div class="n-tags t-gold">+1 Mastery or<br>Family Stamp</div>
+    </div>
+
+    <!-- Col 12: CHAMPION (PINNED FROM STOP 1) -->
+    <div class="node boss" style="left:1722px; top:228px;">
+      <div class="node-top">
+        <svg width="16" height="16" viewBox="0 0 16 16"><polygon points="8,1 14,5 12,14 4,14 2,5" fill="#f2cf74"/></svg>
+        <span class="n-kind k-champ">CHAMPION</span>
+      </div>
+      <div>
+        <div class="n-head" style="font-size:14px; margin-top:6px;">Somchai Rattana</div>
+        <div class="n-sub" style="color:#d8c8a2;">[TH] Bangkok Camp<br>Muay Thai / Wrestling</div>
+        <div class="n-sub" style="margin-top:8px;">
+          Budget: <b style="color:#f3f0e8;">34 pts (Cap)</b><br>
+          Boost: <b style="color:#f3f0e8;">+1 Read</b><br>
+          Capstone:<br><b style="color:#f2cf74;">Plum Storm</b><br>
+          Habit: <b style="color:#91cc96;">Unscouted</b>
+        </div>
+      </div>
+      <div class="n-tags t-gold" style="border-top-color:#6b5234;">
+        +$250 · 50% bank<br>
+        NATIONAL BELT<br>
+        (Needs 5+ of 8 W)
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<!-- ═══════════════════════ BOTTOM STRIP (3 PANELS) ═══════════════════════ -->
+<footer class="bottom-row">
+
+  <!-- PANEL A: HOW THE PLAYER SEES THE CHOICE BEFORE PICKING -->
+  <section class="panel panel-a">
+    <div class="p-title">
+      NEXT ROUTE PREVIEW · SEEN BEFORE YOU PICK
+      <span>Venue 2 · Strikers' Night selected</span>
+    </div>
+    <div class="preview-grid">
+      <div class="pcard">
+        <div class="pc-head">
+          <b>Stop 4: Marco Vidal [ES]</b>
+          <span class="k-bout">BOUT</span>
+        </div>
+        <div class="pc-row"><span class="l">Art &amp; budget</span><span class="r">Kickboxing · 28 pts</span></div>
+        <div class="pc-row"><span class="l">Signatures</span><span class="r">Split Shin (cd 3)</span></div>
+        <div class="pc-row"><span class="l">Habit on file</span><span class="r good">Low kick after jab</span></div>
+        <div class="pc-row"><span class="l">Wear risk</span><span class="r good">Low (~5% health)</span></div>
+        <div class="pc-row"><span class="l">Reward</span><span class="r gold">+$100 · 1 of 3 cards</span></div>
+      </div>
+
+      <div class="pcard risk">
+        <div class="pc-head">
+          <b>Stop 6: Koji Sato [JP] #3</b>
+          <span class="k-tough">TOUGH RIVAL</span>
+        </div>
+        <div class="pc-row"><span class="l">Art &amp; budget</span><span class="r">Karate + KB · 31 pts</span></div>
+        <div class="pc-row"><span class="l">Signatures</span><span class="r">Check Hook · Blitz</span></div>
+        <div class="pc-row"><span class="l">Habit on file</span><span class="r">Hidden (Coach $30)</span></div>
+        <div class="pc-row"><span class="l">Wear risk</span><span class="r warn">High (~16% health)</span></div>
+        <div class="pc-row"><span class="l">Reward</span><span class="r gold">+$150 · Rare · Rank #3</span></div>
+      </div>
+    </div>
+    <div class="p-foot-note">
+      Safe upper branch reaches <b>Stop 6 GRADING (Blue Belt)</b> — Wrestling rules, unlocks Row 2 tree &amp; 3rd Signature slot, skips the Tough rival's high wear.
+    </div>
+  </section>
+
+  <!-- PANEL B: STOP KEY (ALL 8 STOP KINDS, SIMPLE SHAPES) -->
+  <section class="panel panel-b">
+    <div class="p-title">
+      STOP KEY · ALL 8 STOP KINDS
+      <span>12 stops · 8 scored bouts · 4 camp stops</span>
+    </div>
+    <div class="key-grid">
+      <div class="key-item">
+        <svg width="20" height="20" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#d8dee6" stroke-width="2"/></svg>
+        <div class="ki-text"><div class="kn">Bout</div><div class="kd">+$100 W / $40 L · 1 of 3 cards · +1 Mastery</div></div>
+      </div>
+      <div class="key-item">
+        <svg width="20" height="20" viewBox="0 0 16 16"><polygon points="8,1 15,8 8,15 1,8" fill="none" stroke="#e27d72" stroke-width="2"/></svg>
+        <div class="ki-text"><div class="kn">Tough Fighter</div><div class="kd">+3 pts rival · +$150 · Rare +2 Mastery · High wear</div></div>
+      </div>
+      <div class="key-item">
+        <svg width="20" height="20" viewBox="0 0 16 16"><rect x="2" y="4" width="3" height="8" fill="#e0a958"/><rect x="11" y="4" width="3" height="8" fill="#e0a958"/><line x1="5" y1="8" x2="11" y2="8" stroke="#e0a958" stroke-width="2.5"/></svg>
+        <div class="ki-text"><div class="kn">Gym</div><div class="kd">+1 Mastery, Family Stamp, or 2nd Art / gap</div></div>
+      </div>
+      <div class="key-item">
+        <svg width="20" height="20" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="1.5" fill="none" stroke="#7db4de" stroke-width="1.8"/><rect x="5" y="1" width="6" height="3" fill="#7db4de"/></svg>
+        <div class="ki-text"><div class="kn">Coach</div><div class="kd">Cut $50+ · Corner $40 · Scout $30 · Respec $200+</div></div>
+      </div>
+      <div class="key-item">
+        <svg width="20" height="20" viewBox="0 0 16 16"><circle cx="6" cy="8" r="4.5" fill="none" stroke="#b59be0" stroke-width="1.8"/><circle cx="10.5" cy="8" r="4.5" fill="none" stroke="#b59be0" stroke-width="1.8"/></svg>
+        <div class="ki-text"><div class="kn">Sparring</div><div class="kd">Safe 1-rd goal · No wear · Copy card + 1 Read</div></div>
+      </div>
+      <div class="key-item">
+        <svg width="20" height="20" viewBox="0 0 16 16"><rect x="6.5" y="2" width="3" height="12" fill="#82c487"/><rect x="2" y="6.5" width="12" height="3" fill="#82c487"/></svg>
+        <div class="ki-text"><div class="kn">Rest</div><div class="kd">Clear Wear to 100% or Film Study (Champ habit)</div></div>
+      </div>
+      <div class="key-item">
+        <svg width="20" height="20" viewBox="0 0 16 16"><rect x="1" y="5.5" width="14" height="5" fill="#6ec4c4"/><rect x="10.5" y="5.5" width="2.5" height="5" fill="#14171c"/></svg>
+        <div class="ki-text"><div class="kn">Grading</div><div class="kd">Art-rules belt test · Opens next tree row &amp; slot</div></div>
+      </div>
+      <div class="key-item">
+        <svg width="20" height="20" viewBox="0 0 16 16"><polygon points="8,1 14,5 12,14 4,14 2,5" fill="#f2cf74"/></svg>
+        <div class="ki-text"><div class="kn">Champion</div><div class="kd">Bout 8 · +$250 · Belt (5+ wins) · 50% banks</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL C: SMALL LIVING WORLD — NATIONAL LADDER -->
+  <section class="panel panel-c">
+    <div class="p-title">
+      NATIONAL LADDER · TOP 5 (OF 15)
+      <span>Rivals age, fight &amp; call out between runs</span>
+    </div>
+    <table class="ladder-table">
+      <thead>
+        <tr><th>RANK</th><th>FIGHTER</th><th>AGE</th><th>REC</th><th>STATUS</th></tr>
+      </thead>
+      <tbody>
+        <tr class="champ">
+          <td>C</td><td>Somchai Rattana [TH]</td><td>31</td><td>19-1</td>
+          <td><span class="tag-sm tg-c">CHAMP · 3 DEF</span></td>
+        </tr>
+        <tr>
+          <td>#1</td><td>Nadia Costa [BR]</td><td>25</td><td>16-2</td>
+          <td><span class="tag-sm tg-m">MANDATORY</span></td>
+        </tr>
+        <tr>
+          <td>#2</td><td>Tarek Mansour [RU]</td><td>27</td><td>15-3</td>
+          <td><span class="tag-sm tg-e">ELIMINATOR (V3)</span></td>
+        </tr>
+        <tr>
+          <td>#3</td><td>Koji Sato [JP]</td><td>26</td><td>14-3</td>
+          <td><span class="tag-sm tg-r">TOUGH (V2)</span></td>
+        </tr>
+        <tr class="me">
+          <td>#4</td><td>Alex Mercer [GB]</td><td>24</td><td>14-2</td>
+          <td><span class="tag-sm tg-y">YOU · +2 RUN</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="ladder-foot">
+      Build &amp; belts carry across runs (cap 34 pts) · Run deck &amp; purse reset · Wear floor 75% · No weigh-in
+    </div>
+  </section>
+
+</footer>
+</body>
+</html>
