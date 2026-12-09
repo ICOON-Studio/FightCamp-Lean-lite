@@ -530,7 +530,7 @@ Boxing scales **Power primary / Craft secondary**.
 
 | Attacker spread (Boxing-relevant bars) | SP -> Step | Attack score `A` vs `D = 3` | Hit % | Damage (HEAD / BODY) | Breath (in band / off-range LONG) |
 |---|---|---|---|---|---|
-| **Club:** Power 4 / Craft 4 / Speed 4 | `2*2 + 2 = 6` -> **0** | `1 + BAND(4)=2 + pmod(2)=-1 + 0 = 2` | `68 + 7*(2-3) =` **61%** | **3 / 3** (no Power 6 yet) | **2** / illegal from LONG if LONG->MID is one step: **3** breath, `A = 0` -> **54%** |
+| **Club:** Power 4 / Craft 4 / Speed 4 | `2*2 + 2 = 6` -> **0** | `1 + BAND(4)=2 + pmod(2)=-1 + 0 = 2` | `68 + 7*(2-3) =` **61%** | **3 / 3** (no Power 6 yet) | **2** / off-range LONG->MID (one step): **3** breath, `A = 2-2 = 0` -> **47%** |
 | **National:** Power 8 / Craft 7 / Speed 5 | `2*6 + 5 = 17` -> **+1** | `1 + BAND(7)=3 + pmod(2)=-1 + 0 = 3` | `68 + 7*(3-3) =` **68%** | HEAD `3+1 =` **4**; BODY `3+1 + 1(Power 6) =` **5** | **2** / off-range **3** breath, `A = 3-2 = 1` -> **54%** |
 | **Title:** Power 10 / Craft 8 / Speed 6 | `2*8 + 6 = 22` -> **+2** | `1 + BAND(8)=4 + pmod(3)=0 + 0 = 4` | `68 + 7*(4-3) =` **75%** | HEAD **4**; BODY **5** (crit adds +2 -> 6 / 7; base crit **8%** before Combo links) | `2-1 =` **1** / off-range `1+1 =` **2** breath; Speed 6 cuts penalty to -1: `A = 3` -> **68%** |
 
@@ -542,7 +542,7 @@ the exact pressure point the early-endings gate watches.
 
 | Attacker spread | SP -> Step | Attack score `A` vs `D = 3` | Hit % (vs `D = 3` / vs `D = 4`) | Damage | Breath (in band / off-range LONG) |
 |---|---|---|---|---|---|
-| **Club:** Power 4 / Craft 4 / Speed 4 | `6` -> **0** | `1 + 2 - 1 + 0 = 2` | **61%** / **54%** | **2** | **1** / off-range **2** breath, `A = 0` -> **54%** / **47%** |
+| **Club:** Power 4 / Craft 4 / Speed 4 | `6` -> **0** | `1 + 2 - 1 + 0 = 2` | **61%** / **54%** | **2** | **1** / off-range **2** breath, `A = 2-2 = 0` -> **47%** / **40%** |
 | **National:** Power 8 / Craft 7 / Speed 5 | `17` -> **+1** | `1 + 3 - 1 + 1 = 4` | **75%** / **68%** | **2** | **1** / off-range **2** breath, `A = 2` -> **61%** / **54%** |
 | **Title:** Power 10 / Craft 8 / Speed 6 | `22` -> **+2** | `1 + 4 + 0 + 2 = 7` | `96 ->` **90%** / **89%** | **2** | **1** / off-range **2** breath, `A = 7-1 = 6` -> **89%** / **82%** |
 | **Dual-max:** Power 10 / Craft 10 / Speed 6 | `2*8 + 8 = 24` -> **+3** | `1 + 5 + 0 + 2(cap) = 8` | **90%** / **90%** | `2+1 =` **3** | **1** / off-range **2** breath |
