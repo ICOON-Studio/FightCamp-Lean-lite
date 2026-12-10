@@ -60,30 +60,29 @@
    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
    "brief": "ops/research/TASK_DEFENCE7.md"
   },
-  "HUDCLEAN1": {
-   "id": "HUDCLEAN1",
+  "NWGREY3": {
+   "id": "NWGREY3",
    "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c6 of S610, worktree Lean/.claude/worktrees/judges1-830186)",
-   "worktree": "E:/FightCamp/Lean/.claude/worktrees/judges1-830186",
-   "branch": "hudclean1",
-   "started": "2026-12-09T20:14",
+   "agent": "Opus 5.5 console worker (PC, terminal tab of S612)",
+   "worktree": "E:/FightCamp/wt/nwgrey1",
+   "branch": "nwgrey3",
+   "started": "2026-12-10T16:57",
    "eta": "3-5 h",
-   "title": "The fight scene, not the menus: lower ropes, bigger men, panels to tooltips / log window, card hovers, a Guard meter",
-   "brief": "ops/research/TASK_HUDCLEAN1.md"
+   "title": "Builds, round 3: grapplers that grow, skill trees and signature moves, the cap read against the best 20",
+   "brief": "ops/research/TASK_NWGREY3.md"
   },
-  "GROUND3D1": {
-   "id": "GROUND3D1",
+  "GROUNDLADDER1": {
+   "id": "GROUNDLADDER1",
    "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 SDK worker on API credit (his 'Run it now', S611)",
+   "agent": "Opus 5.5 console worker (PC, terminal tab of S612)",
    "worktree": "E:/FightCamp/wt/cage3d1",
-   "branch": "ground3d1",
-   "started": "2026-12-10T16:00",
-   "eta": "1-4 h",
-   "title": "The ground fight in 3D inside the cage, three ground cameras for your pick, the ground ladder (display)",
-   "brief": "ops/research/TASK_GROUND3D1.md",
-   "note": "budget $15; log E:/FightCamp/tmp/ground3d1_sdk.log"
+   "branch": "groundladder1",
+   "started": "2026-12-10T17:01",
+   "eta": "3-5 h",
+   "title": "Ground: the STRIKE / PASS / SUBMIT word under his ATTACK (measured first) and the position ladder on the page",
+   "brief": "ops/research/TASK_GROUNDLADDER1.md"
   }
  },
  "codex_budget": {

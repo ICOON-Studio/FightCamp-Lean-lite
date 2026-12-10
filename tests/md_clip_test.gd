@@ -11,7 +11,12 @@ extends SceneTree
 ## Bar: 0 inside frames. CONTROLS: the kick as v0.609.18 played it (no kick range, from its 1.2 m step in: PC3DKick.hold off)
 ## and as b28463c88 played it (its fixed table PC3DKick.KICK_GAP_M: PC3DKick.fixed) must both read inside frames, or the ruler
 ## cannot see the fault it is for.
-## <godot> --headless --audio-driver Dummy --fixed-fps 60 --path . --script res://tests/md_clip_test.gd [-- quick]
+## GROUND3D1 (S611): THE GROUND TOO. Every distinct ground beat of the 64 fixture bouts (card, from, to, made or stopped, a tap)
+## is fired through PC3D's ground (PC3DGround: GrappleMap on the two men, from the position before it) and every frame read as
+## drawn: a head is INSIDE when its middle is within GHEAD_M of the other man's spine line (or of his head's middle), the trunks
+## when the spine lines come within GTRUNK_M (lying chest to chest they sit ~0.22 m apart). Bar: 0 frames. CONTROL: both men
+## drawn on one man's joints must read inside.
+## <godot> --headless --audio-driver Dummy --fixed-fps 60 --path . --script res://tests/md_clip_test.gd [-- quick] [ground]
 
 const PC3D := preload("res://scripts/ui/mmaduel/PC3D.gd")
 const Kick := preload("res://scripts/ui/mmaduel/PC3DKick.gd")
@@ -22,6 +27,9 @@ const TRUNK_M := 0.08
 const HEAD_M := 0.07
 const THIGH_M := 0.035
 const SPINES_M := 0.18
+const GHEAD_M := 0.10
+const GTRUNK_M := 0.12
+const MDGround := preload("res://scripts/fight3d/md/MDGround.gd")
 const LEGS := [["LeftUpperLeg", "LeftLowerLeg"], ["LeftLowerLeg", "LeftFoot"], ["LeftFoot", "LeftToes"],
 	["RightUpperLeg", "RightLowerLeg"], ["RightLowerLeg", "RightFoot"], ["RightFoot", "RightToes"]]
 const BONES := ["Hips", "Spine", "Chest", "Neck", "Head", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "LeftToes", "RightUpperLeg", "RightLowerLeg", "RightFoot", "RightToes"]
@@ -66,6 +74,11 @@ func _initialize() -> void:
 					d[BONES[k]] = sk.global_transform * sk.get_bone_global_pose(int(ids[k])).origin)
 	for i in 20:
 		await process_frame
+	if OS.get_cmdline_user_args().has("ground"):
+		await _ground_all()
+		print("MDCLIP failures=%d" % failures)
+		quit(0 if failures == 0 else 1)
+		return
 	print("MDCLIP %d distinct kicks of the 64 fixture bouts (%d kick beats)" % [kicks.list.size(), int(kicks.n)])
 	# CONTROL: v0.609.18's kick - no kick range of its own, thrown from the old step in (ChoreoRules.CREEP_M was 1.2 m)
 	Kick.hold = false
@@ -98,6 +111,7 @@ func _initialize() -> void:
 	CR.rest_m = CR.REST_M
 	print("MDCLIP by kick: ", JSON.stringify(by))
 	_check(total == 0, "CLIP no body inside the other on %d kicks fired from %s (%d frames inside)" % [n, "/".join(ranges), total])
+	await _ground_all()
 	print("MDCLIP failures=%d" % failures)
 	quit(0 if failures == 0 else 1)
 
@@ -208,3 +222,121 @@ static func _seg_seg(a: Vector3, b: Vector3, c: Vector3, d: Vector3) -> float:
 		best = minf(best, _to_seg(a.lerp(b, s / 8.0), c, d))
 		best = minf(best, _to_seg(c.lerp(d, s / 8.0), a, b))
 	return best
+
+
+# ---- GROUND3D1: the ground
+## every distinct ground beat of the fixture bouts, with who is on top before and after (the attacker after a takedown, under
+## after a guard pull, on top after a sweep; the rules' own snapshots give it on the screen)
+func _grounds() -> Array:
+	var idx: Dictionary = _json(DIR + "v19t21.json")
+	var seen := {}
+	var list: Array = []
+	for part in idx.get("parts", []):
+		for b in _json(DIR + str(part)).get("bouts", []):
+			var B: Dictionary = MDBeatList.build(b.log, 0, -1, ["A", "B"])
+			var top := 0
+			for x in B.beats:
+				if not (str(x.kind) in ["takedown", "ground", "standup"]):
+					continue
+				var top0 := top
+				if str(x.kind) == "takedown" and bool(x.get("ok", false)):
+					top = int(x.k) if str(x.card) != "pull_guard" else 1 - int(x.k)
+				elif bool(x.get("ok", false)) and str(x.card) in ["scissor_sweep", "bridge_escape"]:
+					top = int(x.k)
+				var key := "%s|%s|%s|%s|%s" % [x.card, x.from, x.to, x.get("ok", false), x.get("fin", false)]
+				var hk := "held|%s|%d" % [x.from, top0]   # each position held, with either man on top
+				if seen.has(key) or (x.ids as Array).is_empty() and seen.has(hk):
+					continue
+				seen[key] = true
+				if (x.ids as Array).is_empty():
+					seen[hk] = true
+				list.append(x.merged({"top0": top0, "top1": top}))
+	return list
+
+
+func _ground_all() -> void:
+	var list := _grounds()
+	print("MDCLIP GROUND %d distinct ground beats" % list.size())
+	# CONTROL: both men drawn on one man's joints (the trunks as one) must read inside
+	await _ground_from("MOUNT", 0)
+	var G = pc.ground
+	G.player.paused = true
+	inside = 0
+	worst = ""
+	for f in 20:
+		G.poses[1].joints = G.poses[0].joints
+		await process_frame
+		if _ground_inside():
+			inside += 1
+	G.player.paused = false
+	_check(inside > 0, "CONTROL GROUND both men on one man's joints read inside (%d frames): the ruler sees the fault" % inside)
+	var total := 0
+	var by := {}
+	var only := ""
+	for a in OS.get_cmdline_user_args():
+		if str(a).begins_with("only="):
+			only = str(a).substr(5)
+	for x in list:
+		if only != "" and not str(x.card).contains(only):
+			continue
+		var f := await _ground_beat(x)
+		total += f
+		if f > 0:
+			var key := "%s %s>%s ids %s" % [x.card, x.from, x.to, str(x.ids)]
+			by[key] = f
+			print("  inside: %s - %d frames (%s)" % [key, f, worst])
+	G.release()
+	print("MDCLIP GROUND by beat: ", JSON.stringify(by))
+	_check(total == 0, "CLIP GROUND no head or trunk inside the other on %d ground beats (%d frames inside)" % [list.size(), total])
+
+
+## the pair in a ground position (held), or standing in guard
+func _ground_from(pos: String, top: int) -> void:
+	var G = pc.ground
+	if not MDGround.POS.has(pos):
+		G.release()
+		await _frames(30)
+		return
+	G.fire({"kind": "ground", "card": "breathe_basic", "from": pos, "to": pos, "ids": [], "k": top, "dur": 0.9, "line": -1},
+		{"ground": {"pos": pos, "top": top}})
+	await _frames(int(1.4 * 60.0))
+	var n := 0
+	while not G.player.done() and n < 300:   # the setup (any pose -> this position) settles before the beat is read
+		await process_frame
+		n += 1
+
+
+func _ground_beat(x: Dictionary) -> int:
+	await _ground_from(str(x.from), int(x.top0))
+	var to := str(x.to)
+	var snap := {"ground": {"pos": to, "top": int(x.top1)} if MDGround.POS.has(to) else null}
+	inside = 0
+	worst = ""
+	fired_at = pc.t
+	pc.ground.fire(x, snap)
+	for f in int((float(x.get("dur", 0.9)) + 0.8) * 60.0):
+		await process_frame
+		if pc.ground.active and _ground_inside():
+			inside += 1
+	return inside
+
+
+func _ground_inside() -> bool:
+	if not shown[0].has("Head") or not shown[1].has("Head"):
+		return false
+	var heads: Array = []
+	for k in 2:
+		var h: Vector3 = shown[k].Head
+		heads.append(h + (h - (shown[k].Neck as Vector3)).normalized() * 0.08)
+	for k in 2:
+		var him: Dictionary = shown[1 - k]
+		var d := minf(_to_seg(heads[k], him.Hips, him.Spine), minf(_to_seg(heads[k], him.Spine, him.Chest), _to_seg(heads[k], him.Chest, him.Neck)))
+		if d < GHEAD_M:
+			return _hit("%s head in his trunk %.3f m from his spine; player t %.2f of %.2f, key u %.2f" % ["blue" if k == 0 else "red", d,
+				pc.ground.player.t(), pc.ground.player.length_s(), pc.ground.player._gap_u(pc.ground.player.t())])
+	if (heads[0] as Vector3).distance_to(heads[1]) < GHEAD_M:
+		return _hit("heads %.2f m apart" % (heads[0] as Vector3).distance_to(heads[1]))
+	var ds := _seg_seg(shown[0].Hips, shown[0].Chest, shown[1].Hips, shown[1].Chest)
+	if ds < GTRUNK_M:
+		return _hit("trunks %.2f m apart" % ds)
+	return false

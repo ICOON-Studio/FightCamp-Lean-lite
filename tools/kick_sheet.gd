@@ -86,7 +86,14 @@ func _initialize() -> void:
 	for take in takes:
 		var nm := str(take).get_file()
 		var path := "res://assets/anim/%s_mixamo.fbx" % take
-		var anim := _clip(a, path, "ks_" + nm)
+		var anim: Animation = null
+		if str(take).ends_with(".res"):   # a baked take on our rig (takes=E:/.../animo_lowcut-r.res), added the game's way
+			nm = nm.get_basename().replace("animo_", "").replace("-", "_")
+			var ap_a: AnimationPlayer = a["ap"]
+			if FightClips._add_baked(ap_a.get_animation_library(""), a["skel"], str(ap_a.get_node(ap_a.root_node).get_path_to(a["skel"])), "ks_" + nm, str(take)):
+				anim = ap_a.get_animation("ks_" + nm)
+		else:
+			anim = _clip(a, path, "ks_" + nm)
 		if anim == null:
 			print("KSHEET MISSING ", take)
 			continue
@@ -151,10 +158,12 @@ func _initialize() -> void:
 		if not pair:
 			centre = (Vector3(mid.x, 1.0, mid.z) + Vector3(node_b.global_position.x, 1.0, node_b.global_position.z)) * 0.5
 		# the kicker's open side (his chest to the camera), close enough to stay inside the ropes (the crowd blocked 5 m)
-		cam.global_position = centre - side * 3.9 + Vector3.UP * 0.95   # above the top rope (S596: at 1.2 m the rope hid every head)
+		# flip=1: the camera on the kicker's OTHER side (his back in a rear-leg round kick: what the game camera sees of YOUR man)
+		cam.global_position = centre - side * 3.9 * (-1.0 if _arg("flip", "0") == "1" else 1.0) + Vector3.UP * 0.95   # above the top rope (S596: at 1.2 m the rope hid every head)
 		cam.look_at(centre, Vector3.UP)
 		for m in MOMENTS:
-			var t := anim.length * float(m) / float(MOMENTS - 1)
+			# from= / to= (shares of the take, default the whole take): the 8 moments inside one window, to see a fast part
+			var t := anim.length * lerpf(float(_arg("from", "0")), float(_arg("to", "1")), float(m) / float(MOMENTS - 1))
 			_seek(a, "ks_" + nm, t)
 			if vic != null:
 				_seek(b, "ks_vic", minf(t, vic.length))

@@ -6,8 +6,11 @@ extends RefCounted
 ## correction layer in scripts/fight3d, the missing takes are listed, never faked.
 ## Beat keys (BeatFire's + ours): t, k, who "a"|"b", move, result lands|blocked|misses, def, big, knockback, caption, line, r,
 ## kind, card, zone, gap. Kinds BeatFire plays: punch, step, clinch, count, breath. Kinds PC3D plays itself: kick (an MD take,
-## MDTakes), rise (back in the guard after a knockdown), bell, end. Kinds shown by the 2D mat until scope phase 4: ground,
-## takedown, standup. Caption-only kinds: feint, setup, cage.
+## MDTakes), rise (back in the guard after a knockdown), bell, end. GROUND3D1: takedown, ground, standup are GrappleMap on our
+## men (PC3DGround; their sequences and gaps: MDGround) - each carries from / to (the duel positions), ok, fin.
+## Caption-only kinds: feint, setup, cage.
+
+const MDGround := preload("res://scripts/fight3d/md/MDGround.gd")
 
 ## every log event the rules write -> how the 3D shows it. beat: it makes a beat of its own; card: part of a card's beat (its
 ## answer, its result); quiet: a number / HUD line only (nothing for a body to do); gap: should move a body, no take yet.
@@ -18,7 +21,7 @@ const EVENTS := {"START": "quiet", "AVAIL": "quiet", "COMMIT": "beat", "SLOT": "
 	"CONTROL_OK": "card", "FAILED": "card", "ROUND_END": "beat", "MOM_SPENT": "quiet", "PROGRESS": "quiet",
 	"REF_STANDUP": "beat", "RESHUFFLE": "quiet", "DISENGAGE": "beat", "CLINCH_BREAK": "beat", "KD_RETREAT": "beat",
 	"EDGE_REPEAT": "quiet", "LIMPING": "gap", "RIDE_ADVANCE": "gap", "MISFIT_PUNISH": "quiet"}
-const EVENT_GAP := {"LIMPING": "no limping walk: caption only", "RIDE_ADVANCE": "a ground move: the 2D mat (scope phase 4)"}
+const EVENT_GAP := {"LIMPING": "no limping walk: caption only", "RIDE_ADVANCE": "no ride sequence: the position held"}
 
 ## card -> {kind, move (the fight3d move / MD take), gap (what is missing, in words; "" = its own take)}. Zone-split strikes
 ## carry a per-zone move: {"HEAD": ..., "BODY": ...}.
@@ -34,9 +37,9 @@ const CARDS := {
 	"roundhouse": {"kind": "kick", "move": {"HEAD": "md_head_kick", "BODY": "md_roundhouse"}, "gap": ""},
 	"spinning_back_kick": {"kind": "kick", "move": "md_spin_back_kick", "gap": ""},
 	"short_knee": {"kind": "kick", "move": "md_knee_short", "gap": ""},
-	"ground_pound": {"kind": "ground", "move": "", "gap": "a ground strike: the 2D mat (scope phase 4)"},
-	"ground_strike_basic": {"kind": "ground", "move": "", "gap": "a ground strike: the 2D mat (scope phase 4)"},
-	"basic_upkick": {"kind": "ground", "move": "", "gap": "a ground strike: the 2D mat (scope phase 4)"},
+	"ground_pound": {"kind": "ground", "move": "", "gap": "no ground-strike sequence in GrappleMap: the position held, the hit on the man"},
+	"ground_strike_basic": {"kind": "ground", "move": "", "gap": "no ground-strike sequence in GrappleMap: the position held, the hit on the man"},
+	"basic_upkick": {"kind": "ground", "move": "", "gap": "no upkick sequence in GrappleMap: the position held, the hit on the man"},
 	"shoulder_feint": {"kind": "feint", "move": "", "gap": "no feint take: caption only"},
 	"focus": {"kind": "setup", "move": "", "gap": ""},
 	"study_him": {"kind": "setup", "move": "", "gap": ""},
@@ -51,18 +54,18 @@ const CARDS := {
 	"pivot_out": {"kind": "step", "move": "step_out", "gap": "no pivot take: a step out"},
 	"cage_cut": {"kind": "step", "move": "step_in", "gap": "no cage in the ring yet (scope phase 3): a step in"},
 	"clinch_entry": {"kind": "clinch", "move": "clinch", "gap": "the v2 player holds no two-man take (FIGHTPLAYER2 8.8): they stay at range"},
-	"single_leg": {"kind": "takedown", "move": "", "gap": "no shot take: the 2D mat (scope phase 4)"},
-	"double_leg": {"kind": "takedown", "move": "", "gap": "no shot take: the 2D mat (scope phase 4)"},
-	"bodylock_throw": {"kind": "takedown", "move": "", "gap": "no throw take: the 2D mat (scope phase 4)"},
-	"pull_guard": {"kind": "takedown", "move": "", "gap": "no guard-pull take: the 2D mat (scope phase 4)"},
-	"follow_down_basic": {"kind": "ground", "move": "", "gap": "a ground move: the 2D mat (scope phase 4)"},
-	"technical_standup": {"kind": "standup", "move": "", "gap": "a stand-up from the ground: the 2D mat (scope phase 4)"},
-	"technical_standup_basic": {"kind": "standup", "move": "", "gap": "a stand-up from the ground: the 2D mat (scope phase 4)"},
-	"stand_away": {"kind": "standup", "move": "", "gap": "a stand-up from the ground: the 2D mat (scope phase 4)"},
+	"single_leg": {"kind": "takedown", "move": "grapplemap", "gap": ""},
+	"double_leg": {"kind": "takedown", "move": "grapplemap", "gap": ""},
+	"bodylock_throw": {"kind": "takedown", "move": "grapplemap", "gap": ""},
+	"pull_guard": {"kind": "takedown", "move": "grapplemap", "gap": ""},
+	"follow_down_basic": {"kind": "ground", "move": "", "gap": "no follow-down sequence: a cut to the position"},
+	"technical_standup": {"kind": "standup", "move": "grapplemap", "gap": ""},
+	"technical_standup_basic": {"kind": "standup", "move": "grapplemap", "gap": ""},
+	"stand_away": {"kind": "standup", "move": "grapplemap", "gap": ""},
 	"pressure_burst": {"kind": "setup", "move": "", "gap": ""},
 	"chain_drive": {"kind": "setup", "move": "", "gap": ""},
 }
-## every other card of the content: a ground move (the 2D mat) or a special (caption only) - kind_of() reads the family
+## every other card of the content: a ground move (GrappleMap, MDGround) or a special (caption only) - card_row reads the family
 const GROUND_KINDS := ["GROUND", "SUB", "ESCAPE", "FOLLOW"]
 ## answers -> BeatFire's defence: block, slip, weave, pull
 const ANSWER := {"guard": "block", "basic_cover": "block", "high_guard": "block", "body_shell": "block", "ground_cover": "block",
@@ -82,7 +85,11 @@ const KD_S := 6.5
 const RISE_S := 1.2
 const BELL_S := 1.5
 const END_S := 3.0
-const GROUND_S := 0.9
+const GROUND_S := 0.9   # a ground hold / strike / breath: the position held
+const TD_S := 3.0       # GROUND3D1: a takedown / guard pull (GrappleMap, played to fit)
+const GMOVE_S := 2.6    # a pass, sweep, escape, back take
+const SUB_S := 3.0      # a submission attempt (the tap or the escape after it)
+const UP_S := 2.4       # a stand-up back to the feet
 const SAY_S := 0.6
 
 
@@ -90,7 +97,7 @@ static func card_row(id: String, family: String = "", kind: String = "") -> Dict
 	if CARDS.has(id):
 		return CARDS[id]
 	if kind in GROUND_KINDS or family == "GRAPPLE" or family == "ESCAPE":
-		return {"kind": "ground", "move": "", "gap": "a ground move: the 2D mat (scope phase 4)"}
+		return {"kind": "ground", "move": "grapplemap" if MDGround.MOVES.has(id) else "", "gap": "" if MDGround.MOVES.has(id) else "no GrappleMap sequence: the position held"}
 	if family == "REACTION":
 		return {"kind": "answer", "move": str(ANSWER.get(id, "block")), "gap": str(ANSWER_GAP.get(id, ""))}
 	return {"kind": "setup", "move": "", "gap": ""}
@@ -171,12 +178,16 @@ static func build(L: Array, from: int = 0, to: int = -1, names: Array = ["", ""]
 				t = float(c2.t) + KD_S
 			"REF_STANDUP":
 				var su := _beat(t, int(e.get("top", 0)), "standup", "standup", i, r)
-				su["gap"] = str(CARDS.technical_standup.gap)
+				su["card"] = "ref_standup"
+				su["from"] = pos
+				su["to"] = "STANDING"
+				su["ok"] = true
+				su["ids"] = MDGround.steps_for("ref_standup", pos, "STANDING", true).ids
+				su["dur"] = UP_S
 				su["caption"] = "THE REFEREE STANDS THEM UP"
-				_gap(gaps, "standup")
 				beats.append(su)
 				pos = "STANDING"
-				t += GROUND_S
+				t += UP_S
 			"ROUND_END":
 				var bl := _beat(t, 0, "bell", "bell", i, r)
 				bl["caption"] = "END OF ROUND %d" % r
@@ -208,14 +219,8 @@ static func _slot(L: Array, i: int, to: int, names: Array, t: float, pos: String
 	var stand_in: bool = str(row.get("gap", "")) != "" and not (id == "cross" and str(zone) != "BODY")
 	# what happened to it
 	var o := _outcome(L, i, to, att)
-	if pos != "STANDING" and pos != "KNOCKDOWN":   # on the ground: the 2D mat shows it (scope phase 4)
-		var g := _beat(t, att, "ground", "ground", i, r)
-		g["card"] = id
-		g["gap"] = "on the ground: the 2D mat (scope phase 4)"
-		g["caption"] = "%s: %s" % [_n(names, att).to_upper(), id.to_upper().replace("_", " ")]
-		_gap(gaps, "on the ground (2D mat)")
-		out.append(g)
-		return {"beats": out, "t": t + GROUND_S, "pos": str(o.get("pos", pos))}
+	if MDGround.POS.has(pos):   # GROUND3D1: on the ground, GrappleMap on our men (MDGround); the clinch stands
+		return _ground(L, i, to, names, t, pos, gaps, id, att, r, o)
 	if pos == "KNOCKDOWN":   # the man down gets up (technical stand-up / breathe on the canvas): back in his guard
 		if kind == "standup" or str(o.get("pos", "")) == "STANDING":
 			var up := _beat(t, att, "rise", "rise", i, r)
@@ -223,7 +228,7 @@ static func _slot(L: Array, i: int, to: int, names: Array, t: float, pos: String
 			out.append(up)
 			return {"beats": out, "t": t + RISE_S, "pos": "STANDING"}
 		return {"beats": out, "t": t + SAY_S * 0.5, "pos": pos}
-	if stand_in:   # standing: a stand-in take or a caption (on the ground the 2D mat's gap is counted above)
+	if stand_in:   # standing: a stand-in take or a caption (the ground counts its own: _ground)
 		_gap(gaps, id)
 	match kind:
 		"punch", "kick":
@@ -274,14 +279,8 @@ static func _slot(L: Array, i: int, to: int, names: Array, t: float, pos: String
 			br["card"] = id
 			out.append(br)
 			return {"beats": out, "t": t + SAY_S, "pos": pos}
-		"takedown", "standup", "ground":
-			var g2 := _beat(t, att, kind, kind, i, r)
-			g2["card"] = id
-			g2["result"] = "lands" if bool(o.ok) else "misses"
-			g2["gap"] = str(row.gap)
-			g2["caption"] = "%s: %s - %s" % [_n(names, att).to_upper(), id.to_upper().replace("_", " "), "IN" if bool(o.ok) else "STOPPED"]
-			out.append(g2)
-			return {"beats": out, "t": t + GROUND_S, "pos": str(o.get("pos", pos))}
+		"takedown", "standup", "ground":   # from the feet: a shot / guard pull (a stopped one stays standing: MDGround gap)
+			return _ground(L, i, to, names, t, pos, gaps, id, att, r, o)
 	# feint, setup: a caption on the clock, no body move
 	var f := _beat(t, att, kind, kind, i, r)
 	f["card"] = id
@@ -289,6 +288,54 @@ static func _slot(L: Array, i: int, to: int, names: Array, t: float, pos: String
 	f["caption"] = "%s: %s" % [_n(names, att).to_upper(), id.to_upper().replace("_", " ")]
 	out.append(f)
 	return {"beats": out, "t": t + SAY_S, "pos": pos}
+
+
+## GROUND3D1: a card on the ground (or a shot / guard pull from the feet): one beat PC3DGround plays as the GrappleMap
+## sequence MDGround names for it (from -> to), or the position held where it names none (its gap counted, by card)
+static func _ground(L: Array, i: int, to: int, names: Array, t: float, pos: String, gaps: Dictionary, id: String, att: int,
+		r: int, o: Dictionary) -> Dictionary:
+	var dest: String = str(o.get("pos", "")) if bool(o.ok) and str(o.get("pos", "")) != "" else pos
+	var fin := _fin(L, i, to)
+	var row: Dictionary = MDGround.steps_for(id, pos, dest, bool(o.ok), fin)
+	var kind: String = "takedown" if not MDGround.POS.has(pos) else ("standup" if not MDGround.POS.has(dest) else "ground")
+	var g := _beat(t, att, kind, kind, i, r)
+	g["card"] = id
+	g["from"] = pos
+	g["to"] = dest
+	g["ok"] = bool(o.ok)
+	g["fin"] = fin
+	g["result"] = "lands" if bool(o.ok) or int(o.dmg) > 0 else "misses"
+	g["dmg"] = int(o.dmg)
+	g["ids"] = row.ids
+	var held: bool = (row.ids as Array).is_empty()
+	g["gap"] = str(row.gap)
+	if str(row.gap) != "":
+		_gap(gaps, "ground:" + id)
+	elif str(row.get("stand_in", "")) != "":
+		g["gap"] = "stand-in: " + str(row.stand_in)
+		_gap(gaps, "ground stand-in:" + id)
+	var said := "TAPS HIM" if fin else ("IN" if bool(o.ok) else ("LANDS" if int(o.dmg) > 0 else "STOPPED"))
+	g["caption"] = "%s: %s - %s" % [_n(names, att).to_upper(), id.to_upper().replace("_", " "), said]
+	var dt: float = GROUND_S
+	if not held:
+		dt = TD_S if kind == "takedown" else (UP_S if kind == "standup" else (SUB_S if bool(row.get("sub", false)) else GMOVE_S))
+	g["dur"] = dt
+	g["sub"] = bool(row.get("sub", false))
+	return {"beats": [g], "t": t + dt, "pos": dest}
+
+
+## a submission that ends the bout: an OVER by SUBMISSION before the next card
+static func _fin(L: Array, i: int, to: int) -> bool:
+	var j := i + 1
+	while j < mini(to, i + 14):
+		var x: Dictionary = L[j]
+		var ty := str(x.get("t", ""))
+		if ty == "OVER":
+			return str(x.get("method", "")) == "SUBMISSION"
+		if ty in ["SLOT", "COMMIT", "START", "ROUND_END"]:
+			return false
+		j += 1
+	return false
 
 
 ## the lines after a SLOT up to the next card: {result, def, answer, crit, dmg, counter, ok, pos}

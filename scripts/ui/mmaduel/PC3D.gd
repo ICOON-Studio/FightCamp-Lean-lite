@@ -1,14 +1,10 @@
 extends Control
-## FIGHT3D1 (S611, owner Q-S294-456 "Yes, go 3D"): Puncher's Chance's fight shown by our 3D ring. The stage band of the fight
-## screen shows a SubViewport with our FightStage (the v2 player, FIGHTPLAYER2) and the two men in their MMA kit (BoxerBuild /
-## FightKit, as MMAGEAR1D); each turn's settled log becomes beats (scripts/fight3d/md/MDBeatList) played in order on the 3D
-## clock (REPLAY3D1's pace: 0.48 s a punch, 1.3 s an exchange, a knockdown with its slow replay; SPEED drives it) and the next
-## turn's choices open when the beats end. The click targets (his head / body / legs, you, the floor) are the 3D men's own
-## bones projected to the screen every frame (Camera3D.unproject_position), the hover tint on them.
-## The 3D never decides: the rules (scripts/rules/mmaduel) settled every line first. Standing, the clinch and a knockdown
-## are 3D; the ground stays the 2D mat / ground pictures until scope phase 4 (FIGHT3D_SCOPE_S611). Headless (tests) and
-## SETTINGS > Fight view: PICTURES keep the 2D stage (PCStage + PCArt, the control arm). Nothing new in scripts/fight3d
-## outside md/ (METHOD FIGHTPLAYER2) - this only FEEDS the shipped stage and BeatFire a beat list.
+## FIGHT3D1 (S611, owner Q-S294-456 "Yes, go 3D"): Puncher's Chance's fight shown by our 3D ring: a SubViewport in the stage
+## band with our FightStage (the v2 player) and the two men in their MMA kit; each turn's settled log becomes beats (MDBeatList)
+## played on the 3D clock (REPLAY3D1's pace, SPEED drives it), the next choices open when the beats end. The click targets are the
+## 3D men's own bones projected every frame, the hover tint on them. The 3D never decides. GROUND3D1: the ground is 3D too
+## (PC3DGround: GrappleMap on our men, the ladder PCGroundLadder). Headless and Fight view: PICTURES keep the 2D stage (the
+## control arm). Nothing new in scripts/fight3d outside md/ (METHOD FIGHTPLAYER2): this only FEEDS the stage a beat list.
 
 const Stage := preload("res://scripts/fight3d/FightStage.gd")
 const BeatFire := preload("res://scripts/fight3d/BeatFire.gd")
@@ -27,6 +23,7 @@ const PCStage := preload("res://scripts/ui/mmaduel/PCStage.gd")
 const HF := preload("res://scripts/ui/mmaduel/PCHitFx.gd")
 const SHOW := preload("res://scripts/ui/mmaduel/PCShow.gd")
 const D := preload("res://scripts/ui/mmaduel/PCDecor.gd")
+const Ground := preload("res://scripts/ui/mmaduel/PC3DGround.gd")
 const BODIES := ["res://assets/models/metahuman/mh_boxer_01.glb", "res://assets/models/metahuman/mh_boxer_02.glb"]   # you (blue), him (red): the men the 2D pictures were rendered from (tools/pics2d_render.gd)
 const BAND := Vector2(1920, 640)   # the art's area: the ring painting's place (the HUD's panels sit over its top and bottom)
 const CLOSE_UP_S := 1.5
@@ -54,6 +51,7 @@ var round_n := 1
 var _banner := Label.new()   # KnockdownReplay writes REPLAY here while the slow replay plays
 # ---- ours
 var u = null
+var ground: Node = null      # GROUND3D1: GrappleMap on the men on the ground (+ the ladder strip, ground.ladder)
 var on := false              # the 3D shows the fight now (standing, clinch, a man down)
 var ticking := true          # the beat clock runs (held while a round card / slam plays)
 var _beat := BeatFire.new()
@@ -127,6 +125,7 @@ func build(host) -> void:
 	_tint.draw.connect(_draw_tint)
 	add_child(_tint)
 	stage.broadcast(true)
+	ground = Ground.make(self, host)
 
 
 func ready3d() -> bool:
@@ -142,8 +141,9 @@ func _exit_tree() -> void:
 func sync(s: Dictionary) -> void:
 	if u == null:
 		return
-	on = stage != null and s.ground == null
+	on = stage != null   # GROUND3D1: the ground is 3D too
 	visible = on
+	ground.sync(s)
 	u.stage.visible = not on
 	for n in ["RingBg", "Shade", "Cam"]:
 		var c: Control = u.art.get_node_or_null(n)
@@ -168,18 +168,15 @@ func _process(delta: float) -> void:
 		if _close_left <= 0.0:
 			stage.broadcast(true)
 	if on:
-		PC3DCam.place(stage, int(u.human), delta)   # S611 his camera pick (Q-458 "B low side-on, close")
+		if not ground.place_cam(delta, int(u.human)):   # GROUND3D1: the ground lens (his pick on the board, A until then)
+			PC3DCam.place(stage, int(u.human), delta)   # S611 his camera pick (Q-458 "B low side-on, close")
 		_project()
 		_tint.queue_redraw()
 
 
 # ---- the click targets, from the 3D men
 func _bone(i: int, bone: String) -> Vector3:
-	var skel: Skeleton3D = stage.boxers[i]["skel"]
-	var id := skel.find_bone(bone)
-	if id < 0:
-		return (stage.boxers[i]["node"] as Node3D).global_position + Vector3.UP * 1.0
-	return skel.global_transform * skel.get_bone_global_pose(id).origin
+	return ground.bone(i, bone)   # GROUND3D1: as drawn (on the ground GrapplePose moves them after the animation)
 
 
 func _px(w: Vector3) -> Vector2:
@@ -320,14 +317,12 @@ func run(_host = null) -> void:
 			if not u.skip:
 				await _until(float(b.t))
 			var ct := fire(b)
-			if ev.t == "SLOT" and str(b.kind) in ["punch", "kick"] and str(b.get("card", "")) != "counter":
+			if ev.t == "SLOT" and str(b.kind) in ["punch", "kick", "ground"] and str(b.get("card", "")) != "counter":
 				var hj: Dictionary = HF.slot_hit(log, i)
 				if not hj.is_empty() and not u.skip:
 					await _until(ct)
 					u.decor.fx_done[hj.j] = true
 					fx(hj)
-		if live and (s.ground != null or (i > 0 and u.snaps[i - 1].ground != null)):
-			await _art_quiet(2200)   # the 2D ground pictures play out (scope phase 4 brings the ground to 3D)
 		if ev.t == "ROUND_END" and live:
 			ticking = false
 			await SHOW.round_card(u, s, int(ev.r))
@@ -404,6 +399,8 @@ func _fire(b: Dictionary) -> float:
 				get_tree().create_timer(wait, false).timeout.connect(_kick_go.bind(b.duplicate(), k))
 				_last_ct[k] = t + wait + 0.45   # the kick's contact after the step in (the takes' own contact is ~0.4 s)
 			return float(_last_ct[k])
+		"takedown", "ground", "standup":
+			return ground.fire(b)
 		"count":
 			return _fall(k, str(b.get("stop", "")))
 		"rise":

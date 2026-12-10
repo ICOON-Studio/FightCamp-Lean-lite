@@ -106,7 +106,7 @@ func _bout(b: Dictionary) -> void:
 			"SLOT":
 				pos = str(e.get("at", pos))
 				var row: Dictionary = MDBeatList.card_row(str(e.card))
-				if pos == "STANDING" and str(row.kind) in ["punch", "kick"]:
+				if (pos == "STANDING" or pos == "CLINCH") and str(row.kind) in ["punch", "kick"]:   # GROUND3D1: the clinch stands
 					want.strike += 1
 	for k in want:
 		if int(want[k]) != int(n[k]):

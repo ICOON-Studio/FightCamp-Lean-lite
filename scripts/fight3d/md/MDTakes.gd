@@ -20,7 +20,7 @@ const PART := {"toe": ["LeftToes", "RightToes"], "knee": ["LeftLowerLeg", "Right
 const LEAD_IN_S := 0.45   # the take starts this long before its contact (the actor's own idle before it is skipped)
 const STEP := 1.0 / 30.0
 
-static var rows: Dictionary = {}   # take -> {contact_s, start_s, length_s}
+static var rows: Dictionary = {}   # take -> {contact_s, start_s, length_s, reach_m, side (the kicking leg: Left / Right)}
 
 
 ## the takes on both men; {} rows for a take that did not build (it stays listed: PC3D shows a caption only)
@@ -47,7 +47,29 @@ static func load_into(stage: Node) -> Dictionary:
 			ap.get_animation_library("").add_animation(name, anim)
 	if rows.is_empty() and not stage.boxers.is_empty():
 		rows = measure(stage.boxers[0])
+	_tell_player(stage)
 	return rows
+
+
+## KICKARM1 (S612, the owner's mark on the 3D low kick: "where are his hands ?"). A kick is played as a "punch" and it has no
+## row in the player's clip table, so the guard hold (v2/GuardHold) took the LEFT hand for the working one on every kick: on
+## a right-leg kick it pinned the kicking-side arm - the take's own swing - in front of the face and left the other hand at
+## the belly, and a man seen from behind had no arms. Each kick now says which side works (the kicking leg's, found in
+## measure): that arm is the take's own, the OTHER hand is the one held at the face. Only "hand" is given: no "kind", so the
+## punch finish (PunchAim) still does not aim a kick.
+static func _tell_player(stage: Node) -> void:
+	if stage.v2 == null or stage.boxers.is_empty():
+		return
+	var table: Dictionary = (stage.v2.db as Dictionary).get("rows", {})
+	var south0 := bool(stage.boxers[0].get("south", false))   # measured on boxer 0: a southpaw's take is the mirror
+	for name in rows:
+		var side := str(rows[name].get("side", ""))
+		if side == "" or table.has(name):
+			continue
+		if south0:
+			side = "Left" if side == "Right" else "Right"
+		table[name] = {"hand": side + "Hand"}
+	(stage.v2.db as Dictionary)["rows"] = table
 
 
 ## each take's contact: the frame its striking part is furthest forward of the hips (the body's own +z)
@@ -61,6 +83,7 @@ static func measure(bx: Dictionary) -> Dictionary:
 		var length: float = ap.get_animation(name).length
 		var best := -99.0
 		var at := 0.0
+		var side := ""
 		var t := 0.0
 		while t < length:
 			var hips: Vector3 = IdleMatch.pose_point(bx, name, t, "Hips")
@@ -69,8 +92,9 @@ static func measure(bx: Dictionary) -> Dictionary:
 				if reach > best:
 					best = reach
 					at = t
+					side = "Left" if str(bone).begins_with("Left") else "Right"
 			t += STEP
-		out[name] = {"contact_s": at, "start_s": maxf(0.0, at - LEAD_IN_S), "length_s": length, "reach_m": best}
+		out[name] = {"contact_s": at, "start_s": maxf(0.0, at - LEAD_IN_S), "length_s": length, "reach_m": best, "side": side}
 	if was != "" and ap.has_animation(was):
 		ap.play(was)
 	return out

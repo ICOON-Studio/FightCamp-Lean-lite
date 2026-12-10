@@ -11445,7 +11445,7 @@
       "answer": "Yes, ladder + words",
       "note": null,
       "answered_at": "2026-12-09T21:19:43Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": false
     },
     {
@@ -11519,6 +11519,24 @@
       "answered_at": "2026-12-10T11:05:41Z",
       "seen_by_claude": true,
       "comment_only": false
+    },
+    {
+      "id": "Q-S294-459",
+      "asked": "2026-12-10T14:26:06.774084+00:00",
+      "session": "S294",
+      "text": "Ground fight camera: which view do you want on the mat?",
+      "options": [
+        "A high top-down",
+        "B low side-on",
+        "C three-quarter high"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-459_0_cams_sheet.jpg"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

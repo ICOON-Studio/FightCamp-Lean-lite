@@ -6,13 +6,13 @@
   "id": "S611",
   "owner": "claude",
   "updated": "2026-12-10",
-  "summary": "S611: GO 3D (his Q-456): Puncher's Chance's fight plays in our 3D ring (FIGHT3D1), spaced and clipping-free (his 'fix the distance / clipping': FIGHT3D2, md_clip 0 frames), his camera B low side-on close (Q-458) - v0.609.20 .exe; TEST 2.1 (5-turn stand-up + breath floor + Breathe +2) online v0.609.17; HUDCLEAN1, FEETFIX1, ANSWERROW1, NWGREY1/2 (six bars, 70-81 fair builds, top still 68-75%), CAREERMAP1 (Antigravity) + Dola world look / critic merged; E: freed. CAGE3D1 merged (MMA cage, 3 ropes, banners under the men) v0.609.21; GROUND3D1 running on API credit.",
+  "summary": "S611: GO 3D (his Q-456): Puncher's Chance's fight plays in our 3D ring (FIGHT3D1), spaced and clipping-free (his 'fix the distance / clipping': FIGHT3D2, md_clip 0 frames), his camera B low side-on close (Q-458) - v0.609.20 .exe; TEST 2.1 (5-turn stand-up + breath floor + Breathe +2) online v0.609.17; HUDCLEAN1, FEETFIX1, ANSWERROW1, NWGREY1/2 (six bars, 70-81 fair builds, top still 68-75%), CAREERMAP1 (Antigravity) + Dola world look / critic merged; E: freed. CAGE3D1 merged (MMA cage, 3 ropes, banners under the men) v0.609.21; GROUND3D1 merged (the ground in 3D) v0.609.22.",
   "last_working_commit": "Lean 3440a9ba2",
   "verified_playable": "Builds/FightCamp.exe v0.609.21 10 Dec 15:39: cage_set / md_clip / md_beatlist / mmaduel_screen / fight4_replay3d PASS on main.",
-  "next_action": "Collect GROUND3D1 (wt/cage3d1, log E:/FightCamp/tmp/ground3d1_sdk.log): merge, test, export; wire his ground-camera pick. Then GROUNDLADDER1 step 2, NWGREY3, MENUFILM1.",
+  "next_action": "His ground camera (Q-S294-459) -> wire it; then GROUNDLADDER1 step 2, NWGREY3, MENUFILM1, the cage beat to the fence.",
   "next_acceptance": "The 3D fight in a cage he plays in the .exe (camera B), nobody inside the other man, feet on the canvas; his eye closes it.",
-  "incomplete_blocked": "GROUND3D1 running (SDK, API credit, wt/cage3d1): collect it. Leftovers: ARMSTRAIGHT 88 v 90, the cage beat still captions 'no cage yet', a near post can fill a frame edge.",
-  "awaiting_operator": "His eye on the cage stills (8787/review) and the ground camera pick GROUND3D1 will ask on the board."
+  "incomplete_blocked": "Ground poses: some GrappleMap picks read wrong (open guard dive, flat mount). ARMSTRAIGHT 88 v 90. Cage beat captions 'no cage yet'.",
+  "awaiting_operator": "Q-S294-459 ground camera; his eye on the cage and ground stills."
  },
  "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
  "assessment": {
@@ -2744,7 +2744,7 @@
    "id": "S611",
    "date": "2026-12-09/10",
    "model": "Opus 5.5",
-   "summary": "S611: GO 3D (his Q-456): Puncher's Chance's fight plays in our 3D ring (FIGHT3D1), spaced and clipping-free (his 'fix the distance / clipping': FIGHT3D2, md_clip 0 frames), his camera B low side-on close (Q-458) - v0.609.20 .exe; TEST 2.1 (5-turn stand-up + breath floor + Breathe +2) online v0.609.17; HUDCLEAN1, FEETFIX1, ANSWERROW1, NWGREY1/2 (six bars, 70-81 fair builds, top still 68-75%), CAREERMAP1 (Antigravity) + Dola world look / critic merged; E: freed. CAGE3D1 merged (MMA cage, 3 ropes, banners under the men) v0.609.21; GROUND3D1 running on API credit."
+   "summary": "S611: GO 3D (his Q-456): Puncher's Chance's fight plays in our 3D ring (FIGHT3D1), spaced and clipping-free (his 'fix the distance / clipping': FIGHT3D2, md_clip 0 frames), his camera B low side-on close (Q-458) - v0.609.20 .exe; TEST 2.1 (5-turn stand-up + breath floor + Breathe +2) online v0.609.17; HUDCLEAN1, FEETFIX1, ANSWERROW1, NWGREY1/2 (six bars, 70-81 fair builds, top still 68-75%), CAREERMAP1 (Antigravity) + Dola world look / critic merged; E: freed. CAGE3D1 merged (MMA cage, 3 ropes, banners under the men) v0.609.21; GROUND3D1 merged (the ground in 3D) v0.609.22."
   }
  ],
  "blocked_on_operator": [],
@@ -5663,7 +5663,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-10 15:40 board_sync",
+  "updated": "2026-12-10 16:10 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5949,6 +5949,12 @@
     "who": "Opus 5.5 console worker (PC, tab c6 of S610, worktree Lean/.claude/worktrees/judges1-830186)",
     "started": "2026-12-09T20:14",
     "run": "HUDCLEAN1"
+   },
+   {
+    "title": "The ground fight in 3D inside the cage, three ground cameras for your pick, the ground ladder (display)",
+    "who": "Opus 5.5 SDK worker on API credit (his 'Run it now', S611)",
+    "started": "2026-12-10T16:00",
+    "run": "GROUND3D1"
    }
   ],
   "next": [
@@ -6996,64 +7002,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "TEST 2.0 merged: KD first win 93%",
-     "who": "claude"
-    },
-    {
-     "text": "Strata installed (local AI)",
-     "who": "claude"
-    },
-    {
-     "text": "Waiting men in MMA kit: v0.609.11",
-     "who": "claude"
-    },
-    {
-     "text": "TEST 2.0 + PUSH tell",
-     "who": "claude"
-    },
-    {
-     "text": "Gauntlet intros (Strata)",
-     "who": "claude"
-    },
-    {
-     "text": "Fatigue meter, banners gone",
-     "who": "claude"
-    },
-    {
-     "text": "Fable's 10 bugs fixed v0.609.14",
-     "who": "claude"
-    },
-    {
-     "text": "Referee 5-turn rule passes",
-     "who": "claude"
-    },
-    {
-     "text": "Shaky legs fixed: v0.608.9",
-     "who": "claude"
-    },
-    {
-     "text": "Hidden card leaks fixed: v0.609.1",
-     "who": "claude"
-    },
-    {
-     "text": "TEST 1.8: no-attack 13.6 -> 9.4%",
-     "who": "claude"
-    },
-    {
-     "text": "MMA kit on every frame: v0.609.4",
-     "who": "claude"
-    },
-    {
-     "text": "Fighter panels readable: v0.609.3",
-     "who": "claude"
-    },
-    {
-     "text": "TEST 1.9 cage: v0.609.5",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "HUDCLEAN1 merged: scene cleared",
      "who": "agent"
     },
@@ -7110,6 +7058,20 @@
      "who": "agent"
     }
    ],
+   "done_session": [
+    {
+     "text": "Kick hands fixed (your markup)",
+     "who": "claude"
+    },
+    {
+     "text": "All cards Excel: ours + 6 games",
+     "who": "claude"
+    },
+    {
+     "text": "Ground fight in 3D (v0.609.22)",
+     "who": "agent"
+    }
+   ],
    "now": [
     {
      "text": "Defence 6: habits you can read",
@@ -7150,10 +7112,6 @@
     {
      "text": "ANSWERROW1: answers row probe",
      "who": "claude"
-    },
-    {
-     "text": "GROUND3D1: ground in 3D",
-     "who": "agent"
     }
    ],
    "next": [
@@ -7270,10 +7228,6 @@
      "who": "claude"
     },
     {
-     "text": "Ground ladder + words (Q-454)",
-     "who": "claude"
-    },
-    {
      "text": "Menu film of our fighters",
      "who": "claude"
     },
@@ -7286,11 +7240,15 @@
      "who": "claude"
     },
     {
-     "text": "NWGREY3: trees + signatures",
-     "who": "agent"
+     "text": "Your pick: ground camera (Q-459)",
+     "who": "operator"
+    },
+    {
+     "text": "Ground poses re-picked",
+     "who": "claude"
     }
    ],
-   "session": "S611",
+   "session": "S612",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [
@@ -7923,7 +7881,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "Lean 3440a9ba2",
- "next_action": "Collect GROUND3D1 (wt/cage3d1, log E:/FightCamp/tmp/ground3d1_sdk.log): merge, test, export; wire his ground-camera pick. Then GROUNDLADDER1 step 2, NWGREY3, MENUFILM1.",
+ "next_action": "His ground camera (Q-S294-459) -> wire it; then GROUNDLADDER1 step 2, NWGREY3, MENUFILM1, the cage beat to the fence.",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {

@@ -43,7 +43,7 @@ After purchase: FBX export, retarget through the Animo path onto our MetaHuman m
 ## Kicks, knees, elbows for kickboxing / MMA (his "it has also some nice kick and move we may need for mma", 6 Dec)
 | motion | slug | price | preview | our card |
 |---|---|---|---|---|
-| Lowcut R | lowcut-r | $1.50 | watched: real guard (the Jab L series), low kick | Low Kick |
+| Lowcut R | lowcut-r | $1.50 | watched: real guard (the Jab L series). CORRECTED S612: baked on our boxer it is a LOW RIGHT HAND (a ducking body shot), not a kick - the right foot rises 9 cm (tools/kick_sheet.gd) | a low body punch (NOT the Low Kick) |
 | G1-Attack-Push Kick | g1-attack-push-kick | $4.50 | watched: guard, knee up, push | Teep |
 | Powerful Front Kick R | powerful-front-kick-r | $1.50 | watched: guard, front kick | Teep (second take) |
 | F3-Attack-Roundhouse Kick | f3-attack-roundhouse-kick- | $2.25 | watched: upright, from the street pack | Body / Head Kick |
@@ -52,5 +52,5 @@ After purchase: FBX export, retarget through the Animo path onto our MetaHuman m
 | Elbow Strike R | elbow-strike-r | $1.50 | watched: from the guard (Jab L series) | Elbow |
 | Elbow Strike L | elbow-strike-l | $1.50 | the mirror (not watched; slug guessed) | Elbow |
 Total $15.75 (8). DROPPED after watching: the "Thai - ..." set (ceremonial, gamey), Side Kick Mid R (a taekwondo side kick, not
-in our deck). Not found: a left low kick, a real head-kick take from the guard. MMA comes after the 2-hour .exe in the approved
+in our deck). Not found: ANY low kick (S612: Lowcut R is a punch), a left low kick, a real head-kick take from the guard. MMA comes after the 2-hour .exe in the approved
 order: these wait in the library until then; the kickboxing deck can use them sooner.

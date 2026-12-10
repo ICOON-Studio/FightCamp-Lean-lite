@@ -1,0 +1,419 @@
+{
+  "A_armbar_guard": {
+    "in_band": true,
+    "men": [
+      {
+        "feet_y": 293,
+        "head": [
+          681,
+          256
+        ],
+        "hips": [
+          950,
+          285
+        ]
+      },
+      {
+        "feet_y": 481,
+        "head": [
+          937,
+          224
+        ],
+        "hips": [
+          1069,
+          404
+        ]
+      }
+    ],
+    "played": {
+      "card": "armbar",
+      "from": "CLOSED_GUARD",
+      "held": false,
+      "ids": [
+        693
+      ],
+      "len": 3.0,
+      "t": 44.9120556666672,
+      "to": "CLOSED_GUARD"
+    }
+  },
+  "A_back": {
+    "in_band": true,
+    "men": [
+      {
+        "feet_y": 382,
+        "head": [
+          762,
+          235
+        ],
+        "hips": [
+          1009,
+          305
+        ]
+      },
+      {
+        "feet_y": 451,
+        "head": [
+          806,
+          296
+        ],
+        "hips": [
+          1091,
+          305
+        ]
+      }
+    ],
+    "played": {
+      "card": "take_the_back",
+      "from": "MOUNT",
+      "held": false,
+      "ids": [
+        634
+      ],
+      "len": 2.6,
+      "t": 33.4999999999999,
+      "to": "BACK_CONTROL"
+    }
+  },
+  "A_closed_guard": {
+    "in_band": true,
+    "men": [
+      {
+        "feet_y": 384,
+        "head": [
+          837,
+          417
+        ],
+        "hips": [
+          1084,
+          262
+        ]
+      },
+      {
+        "feet_y": 236,
+        "head": [
+          769,
+          314
+        ],
+        "hips": [
+          1006,
+          326
+        ]
+      }
+    ],
+    "played": {
+      "card": "close_guard",
+      "from": "OPEN_GUARD",
+      "held": false,
+      "ids": [
+        624
+      ],
+      "len": 2.6,
+      "t": 12.107899025974,
+      "to": "CLOSED_GUARD"
+    }
+  },
+  "A_half_guard": {
+    "in_band": true,
+    "men": [
+      {
+        "feet_y": 356,
+        "head": [
+          1008,
+          371
+        ],
+        "hips": [
+          1055,
+          207
+        ]
+      },
+      {
+        "feet_y": 249,
+        "head": [
+          1024,
+          365
+        ],
+        "hips": [
+          866,
+          395
+        ]
+      }
+    ],
+    "played": {
+      "card": "guard_pass",
+      "from": "CLOSED_GUARD",
+      "held": false,
+      "ids": [
+        976
+      ],
+      "len": 2.6,
+      "t": 17.5302926666666,
+      "to": "HALF_GUARD"
+    }
+  },
+  "A_mount": {
+    "in_band": true,
+    "men": [
+      {
+        "feet_y": 374,
+        "head": [
+          701,
+          305
+        ],
+        "hips": [
+          1007,
+          306
+        ]
+      },
+      {
+        "feet_y": 385,
+        "head": [
+          834,
+          324
+        ],
+        "hips": [
+          1075,
+          322
+        ]
+      }
+    ],
+    "played": {
+      "card": "side_control_advance",
+      "from": "SIDE_CONTROL",
+      "held": false,
+      "ids": [
+        735
+      ],
+      "len": 2.74242249402133,
+      "t": 27.9861923333332,
+      "to": "MOUNT"
+    }
+  },
+  "A_open_guard": {
+    "in_band": true,
+    "men": [
+      {
+        "feet_y": 424,
+        "head": [
+          1116,
+          241
+        ],
+        "hips": [
+          898,
+          282
+        ]
+      },
+      {
+        "feet_y": 350,
+        "head": [
+          1105,
+          332
+        ],
+        "hips": [
+          869,
+          336
+        ]
+      }
+    ],
+    "played": {
+      "card": "breathe_basic",
+      "from": "OPEN_GUARD",
+      "held": true,
+      "ids": [],
+      "len": 0.327272740277377,
+      "t": 6.58164755555555,
+      "to": "OPEN_GUARD"
+    }
+  },
+  "A_rnc_tap": {
+    "in_band": true,
+    "men": [
+      {
+        "feet_y": 429,
+        "head": [
+          928,
+          209
+        ],
+        "hips": [
+          930,
+          319
+        ]
+      },
+      {
+        "feet_y": 519,
+        "head": [
+          969,
+          330
+        ],
+        "hips": [
+          1082,
+          388
+        ]
+      }
+    ],
+    "played": {
+      "card": "rear_naked_choke",
+      "from": "BACK_CONTROL",
+      "held": false,
+      "ids": [
+        1237
+      ],
+      "len": 3.0,
+      "t": 39.0330116666668,
+      "to": "BACK_CONTROL"
+    }
+  },
+  "A_side_control": {
+    "in_band": true,
+    "men": [
+      {
+        "feet_y": 151,
+        "head": [
+          1139,
+          438
+        ],
+        "hips": [
+          1014,
+          162
+        ]
+      },
+      {
+        "feet_y": 419,
+        "head": [
+          1073,
+          368
+        ],
+        "hips": [
+          830,
+          383
+        ]
+      }
+    ],
+    "played": {
+      "card": "half_guard_pass",
+      "from": "HALF_GUARD",
+      "held": false,
+      "ids": [
+        1008
+      ],
+      "len": 2.6,
+      "t": 22.5610394444443,
+      "to": "SIDE_CONTROL"
+    }
+  },
+  "A_standup": {
+    "in_band": true,
+    "men": [
+      {
+        "feet_y": 248,
+        "head": [
+          895,
+          105
+        ],
+        "hips": [
+          772,
+          107
+        ]
+      },
+      {
+        "feet_y": 515,
+        "head": [
+          920,
+          378
+        ],
+        "hips": [
+          1127,
+          385
+        ]
+      }
+    ],
+    "played": {
+      "card": "technical_standup_basic",
+      "from": "CLOSED_GUARD",
+      "held": false,
+      "ids": [
+        940
+      ],
+      "len": 2.4,
+      "t": 53.1533296666675,
+      "to": "STANDING"
+    }
+  },
+  "A_takedown": {
+    "in_band": true,
+    "men": [
+      {
+        "feet_y": 174,
+        "head": [
+          1104,
+          283
+        ],
+        "hips": [
+          853,
+          185
+        ]
+      },
+      {
+        "feet_y": 228,
+        "head": [
+          906,
+          447
+        ],
+        "hips": [
+          1140,
+          320
+        ]
+      }
+    ],
+    "played": {
+      "card": "double_leg",
+      "from": "STANDING",
+      "held": false,
+      "ids": [
+        2016,
+        1038
+      ],
+      "len": 3.78103386272084,
+      "t": 2.73882703703703,
+      "to": "OPEN_GUARD"
+    }
+  },
+  "A_triangle": {
+    "in_band": true,
+    "men": [
+      {
+        "feet_y": 303,
+        "head": [
+          665,
+          258
+        ],
+        "hips": [
+          942,
+          296
+        ]
+      },
+      {
+        "feet_y": 466,
+        "head": [
+          882,
+          298
+        ],
+        "hips": [
+          1125,
+          358
+        ]
+      }
+    ],
+    "played": {
+      "card": "triangle_choke",
+      "from": "CLOSED_GUARD",
+      "held": false,
+      "ids": [
+        1032
+      ],
+      "len": 3.0,
+      "t": 48.6557768787886,
+      "to": "CLOSED_GUARD"
+    }
+  }
+}

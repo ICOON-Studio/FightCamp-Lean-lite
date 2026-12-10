@@ -28688,6 +28688,19 @@
    "brief": "ops/research/TASK_CAGE3D1.md",
    "note": "budget $15; log E:/FightCamp/tmp/cage3d1_sdk.log | merged c8bf871a3, cost $8.17",
    "archived": "2026-12-10 15:40 board_sync"
+  },
+  {
+   "id": "HUDCLEAN1",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c6 of S610, worktree Lean/.claude/worktrees/judges1-830186)",
+   "worktree": "E:/FightCamp/Lean/.claude/worktrees/judges1-830186",
+   "branch": "hudclean1",
+   "started": "2026-12-09T20:14",
+   "eta": "3-5 h",
+   "title": "The fight scene, not the menus: lower ropes, bigger men, panels to tooltips / log window, card hovers, a Guard meter",
+   "brief": "ops/research/TASK_HUDCLEAN1.md",
+   "note": "merged S611 5a742cf13 (v0.609.15); row cleared S612"
   }
  ],
  "KNOWBUILD1": {
