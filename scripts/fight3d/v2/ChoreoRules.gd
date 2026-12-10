@@ -13,10 +13,10 @@ const ClipCensus := preload("res://scripts/fight3d/v2/ClipCensus.gd")
 ## lead gloves 30-50 cm apart, front feet 0.9-1.1 m = 1.32 m here, one 25 cm step from the longest jab.
 ## S531 FROZEN (the owner: "Yes, that scope"): four films of fresh critics pulled this number both ways (1.55 "nobody
 ## fights from there", 1.32 "gloves touching; stand 1.4-2.0 m"). It is 1.45 and is not tuned to a round's words again.
-const REST_M := 1.45          # rest: just out of reach
-const CREEP_M := 1.2          # the round script's own step in (pressure): still out of reach, a jab and half a step from landing
-const MIN_GAP_M := 0.45       # never closer than this
-const GAP_SPEED_MPS := 1.6    # max gap change rate (a step pair is 0.55-0.60 s)
+const REST_M := 1.75          # rest: out of reach. S611 owner: "you stand the fighters way too close , i do not carte what your research says, fi x the fcking distance for a game" (was 1.45)
+const CREEP_M := 1.35         # the step in before an exchange (S611 owner: was 1.2 - too close)
+const MIN_GAP_M := 0.45       # never closer than this (S611: 0.75 made the plan jump 2-3 m/s between bursts - the clipping he saw was the kick, fixed by PC3D KICK_GAP_M)
+const GAP_SPEED_MPS := 2.4    # max gap change rate (S611: 1.6 with the wider rest made the plan jump; a lunge step is 2-3 m/s)
 const BURST_GAP_S := 2.2      # contacts closer than this are one burst: the pair stays in range between them
 const OWN_GAP_S := 0.12        # one boxer's own contacts are at least this far apart (two hands, one body)
 const KNOCK_FREE_S := 0.5      # a reaction travels unless another punch is due within this (S525: was 1.0 - with the step out and the pocket planned, a follow-up half a second later steps back in)

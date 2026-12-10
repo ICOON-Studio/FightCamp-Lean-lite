@@ -60,19 +60,6 @@
    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
    "brief": "ops/research/TASK_DEFENCE7.md"
   },
-  "ANSWERROW1": {
-   "id": "ANSWERROW1",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c5 of S610, wt/answerrow1 sparse: no assets)",
-   "worktree": "E:/FightCamp/wt/answerrow1",
-   "branch": "answerrow1",
-   "started": "2026-12-09T19:10",
-   "eta": "3-6 h",
-   "title": "Answers row, card trade, basic per position, 2 answers, range odds, quiet-turn breath: measured -> TEST 2.1",
-   "brief": "ops/research/TASK_ANSWERROW1.md",
-   "note": " | queue finished S611 05:27, merged: answers row OUT, RB/BA covered by TEST 2.1, RS needs tuning"
-  },
   "HUDCLEAN1": {
    "id": "HUDCLEAN1",
    "status": "running",
@@ -95,6 +82,17 @@
    "title": "New World builds round 2: six bars, price Power/Speed, live Cardio, then the build search (how many builds can win)",
    "brief": "ops/research/TASK_NWGREY2.md",
    "note": "his 'start NWGREY2' (S611)"
+  },
+  "FIGHT3D2": {
+   "id": "FIGHT3D2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c4 of S611, wt/kd20, branch fight3d2)",
+   "started": "2026-12-10T10:03",
+   "eta": "4-6 h (renders wait while he plays; weekly resets 16:00)",
+   "title": "The 3D fight round 2: LONG / MID / CLOSE as real distances, the 3D rulers green at the new spacing, a kick clipping ruler, three camera mock-ups for your pick",
+   "brief": "ops/research/TASK_FIGHT3D2.md",
+   "note": "his 'fix the fcking distance for a game , and fix the fckin clipping' (S611)"
   }
  },
  "codex_budget": {

@@ -14,6 +14,9 @@ const Stage := preload("res://scripts/fight3d/FightStage.gd")
 const BeatFire := preload("res://scripts/fight3d/BeatFire.gd")
 const BeatClips := preload("res://scripts/fight3d/BeatClips.gd")
 const KnockdownReplay := preload("res://scripts/fight3d/KnockdownReplay.gd")
+const REPLAY_IN_FIGHT := false   # S611: see _fall
+## S611: hip-to-hip range a kick lands from (a game distance: the leg has room, nobody passes through the other man)
+const KICK_GAP_M := {"md_low_kick": 1.2, "md_roundhouse": 1.3, "md_head_kick": 1.35, "md_teep": 1.4, "md_spin_back_kick": 1.3, "md_knee_short": 0.75}
 const Player2 := preload("res://scripts/fight3d/v2/Player2.gd")
 const FightClips := preload("res://scripts/fight3d/FightClips.gd")
 const FightSfx := preload("res://scripts/audio/FightSfx.gd")
@@ -382,8 +385,17 @@ func _fire(b: Dictionary) -> float:
 				_close(1 - k, ct)
 			return ct
 		"kick":
-			var dt := MDTakes.play(stage, get_tree(), k, str(b.move), str(b.result), str(b.def), bool(b.big), _amb_rng.randf())
-			_last_ct[k] = t + (dt if dt >= 0.0 else 0.3)
+			var wait := 0.0
+			if stage.v2 != null:   # S611 (owner: "you stand the fighters way too close", "fix the fckin clipping"): the kick's own range first
+				var kg: float = float(KICK_GAP_M.get(str(b.move), 1.3))
+				wait = clampf(absf(float(stage.v2.pair.gap()) - kg) / 2.0, 0.0, 0.6)
+				(stage.v2.pair as RefCounted).call("hold", kg, float(stage.v2.t) + wait + 1.8)
+			if wait <= 0.0:
+				var dt0: float = _kick_go(b.duplicate(), k)
+				_last_ct[k] = t + (dt0 if dt0 >= 0.0 else 0.3)
+			else:   # a method, not a lambda: the timer is dropped with this view (a freed screen never fires it)
+				get_tree().create_timer(wait, false).timeout.connect(_kick_go.bind(b.duplicate(), k))
+				_last_ct[k] = t + wait + 0.45   # the kick's contact after the step in (the takes' own contact is ~0.4 s)
 			return float(_last_ct[k])
 		"count":
 			return _fall(k, str(b.get("stop", "")))
@@ -402,6 +414,13 @@ func _fire(b: Dictionary) -> float:
 	return t
 
 
+## S611: one kick take, once the pair stands at the kick's range
+func _kick_go(kb: Dictionary, k: int) -> float:
+	if not is_instance_valid(stage):
+		return -1.0
+	return MDTakes.play(stage, get_tree(), k, str(kb.move), str(kb.result), str(kb.def), bool(kb.big), _amb_rng.randf())
+
+
 ## the man down falls on the shot's own contact (BeatFire's count timed off its own punches; a kick and the v2 player's
 ## punches are not its own, so the fall is timed here - after the hit reaction starts, never before it)
 func _fall(down: int, stop: String) -> float:
@@ -413,7 +432,9 @@ func _fall(down: int, stop: String) -> float:
 		if is_instance_valid(stage):
 			stage.play(down, fall, 1.0, BeatFire.FALL_FROM_S)
 			FightSfx.knockdown(BeatFire.FALL_ON_CANVAS_S))
-	if replay != null and shot > 0.0:
+	# S611 (his "WTF IS THIS" on the knockdown in the fight): no slow replay inside the fight screen - its lenses are framed for the
+	# full-screen REPLAY A FIGHT view, not this band; the fall plays live. The replay stays on TITLE > REPLAY A FIGHT.
+	if REPLAY_IN_FIGHT and replay != null and shot > 0.0:
 		replay.knockdown(down, shot)
 	return at
 

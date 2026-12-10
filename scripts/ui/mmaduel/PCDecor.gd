@@ -192,7 +192,7 @@ static func apply(u, ev: Dictionary, s: Dictionary, quiet: bool) -> void:
 			if not quiet:
 				u.fx_ribbon("RODE TO " + W.pos_name(ev.pos).to_upper(), "slam", 0 if ev.p == H else 1)
 		"KNOCKDOWN":
-			if not quiet and not D.kdFx and u.has_method("reduced_motion"):   # MMAART2: the slow motion + push-in (once: the hit may have set it)
+			if not quiet and not D.kdFx and u.has_method("reduced_motion") and u.get("p3d") == null:   # S611: not over the 3D view (his "WTF IS THIS": the 2D push-in zoomed the whole 3D screen); MMAART2: the slow motion + push-in (once: the hit may have set it)
 				preload("res://scripts/ui/mmaduel/PCHitFx.gd").knockdown_moment(u, Vector2(960, 400))
 				u.arena.flash_crowd(10, 0.9)
 			D.kdFx = false

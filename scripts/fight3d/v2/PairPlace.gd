@@ -38,6 +38,15 @@ static var circle_on: bool = not OS.get_cmdline_user_args().has("fp2nocircle")
 
 var p: Node = null            # Player2
 var _want_was := 0.0          # the distance asked for last frame (how fast it changes is how fast the bodies may follow)
+## S611 (owner on a kick through the other man: "fix the fckin clipping"): a kick holds the pair at least at its own range
+const HOLD_MPS := 2.0   # S611: how fast the pair closes to a kick's range (a quick step in)
+var hold_g := 0.0
+var hold_until := -1.0
+
+
+func hold(g: float, until: float) -> void:
+	hold_g = g
+	hold_until = until
 
 
 func _init(player: Node) -> void:
@@ -52,6 +61,9 @@ func follow(delta: float) -> void:
 		return
 	var gap: Array = p.plan["gap"]
 	var want: float = p.walk.want(Gap.at(gap, p.t))   # a step under way goes by its take's own hips (StepPlay)
+	var held: bool = float(p.t) < hold_until
+	if held:
+		want = hold_g   # S611: a kick's own range (closed in fast below)
 	var a: Vector3 = stand(0)
 	var b: Vector3 = stand(1)
 	var line := Vector3(b.x - a.x, 0.0, b.z - a.z)
@@ -60,6 +72,8 @@ func follow(delta: float) -> void:
 		return
 	var axis := line / dist
 	var most := (maxf(absf(Gap.at(gap, p.t) - Gap.at(gap, p.t - delta)), absf(want - _want_was)) / delta + CATCH_MPS) * delta
+	if held:
+		most = maxf(most, HOLD_MPS * delta)
 	_want_was = want
 	var err := clampf(want - dist, -most, most)
 	if absf(err) < 0.0005:
