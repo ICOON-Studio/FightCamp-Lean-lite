@@ -11479,6 +11479,46 @@
       "note": "answered in chat S611",
       "answered_at": "2026-12-10T00:07:32Z",
       "seen_by_claude": true
+    },
+    {
+      "id": "Q-S294-457",
+      "asked": "2026-12-10T01:41:11.301003+00:00",
+      "session": "S294",
+      "text": "Your fight in 3D (picture): better than the old 2D pictures? Go on to camera, cage, ground?",
+      "options": [
+        "Yes, go on",
+        "Not yet, fix first"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-457_0_head_hit.png"
+      ],
+      "answer": "Yes, go on",
+      "note": null,
+      "answered_at": "2026-12-10T11:05:23Z",
+      "seen_by_claude": true,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-458",
+      "asked": "2026-12-10T09:12:03.443639+00:00",
+      "session": "S294",
+      "text": "Which camera should the 3D fight use? Sheet rows: A top, B middle, C bottom.",
+      "options": [
+        "A low 3/4",
+        "B low side-on, close",
+        "C over your shoulder"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-458_0_cams_sheet.png",
+        "AgentComms/board_attach/Q-S294-458_1_cam_a_mid.png",
+        "AgentComms/board_attach/Q-S294-458_2_cam_b_mid.png",
+        "AgentComms/board_attach/Q-S294-458_3_cam_c_mid.png"
+      ],
+      "answer": "B low side-on, close",
+      "note": null,
+      "answered_at": "2026-12-10T11:05:41Z",
+      "seen_by_claude": true,
+      "comment_only": false
     }
   ]
 }

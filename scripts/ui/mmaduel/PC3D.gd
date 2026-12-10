@@ -14,6 +14,7 @@ const Stage := preload("res://scripts/fight3d/FightStage.gd")
 const BeatFire := preload("res://scripts/fight3d/BeatFire.gd")
 const BeatClips := preload("res://scripts/fight3d/BeatClips.gd")
 const KnockdownReplay := preload("res://scripts/fight3d/KnockdownReplay.gd")
+const PC3DCam := preload("res://scripts/ui/mmaduel/PC3DCam.gd")
 const REPLAY_IN_FIGHT := false   # S611: see _fall
 const Player2 := preload("res://scripts/fight3d/v2/Player2.gd")
 const CR := preload("res://scripts/fight3d/v2/ChoreoRules.gd")
@@ -100,6 +101,7 @@ func build(host) -> void:
 	FightClips.untouched = true   # ... with the takes as the census measured them
 	stage = Stage.new()
 	_vp.add_child(stage)
+	process_priority = 10   # S611: after the stage's own camera each frame, so his camera (PC3DCam) is the one shown
 	stage.setup({"glb": BODIES[0], "corner": "blue", "game": "punchers_chance"}, {"glb": BODIES[1], "corner": "red", "game": "punchers_chance"})
 	Player2.force = was[0]
 	FightClips.untouched = was[1]
@@ -165,6 +167,7 @@ func _process(delta: float) -> void:
 		if _close_left <= 0.0:
 			stage.broadcast(true)
 	if on:
+		PC3DCam.place(stage, int(u.human), delta)   # S611 his camera pick (Q-458 "B low side-on, close")
 		_project()
 		_tint.queue_redraw()
 
