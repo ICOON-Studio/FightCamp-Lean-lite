@@ -1,5 +1,5 @@
-# S612 handover (written 2026-12-10 ~16:05 by S611, Opus 5.5). REWRITE this file at the next handover - never append.
-Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Digest: ops/research/S611_DIGEST.md.
+# S613 handover (written 2026-12-10 ~17:20 by S612, Fable 5.2). REWRITE this file at the next handover - never append.
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Digests: ops/research/S612_DIGEST.md, S611_DIGEST.md.
 
 ## METHOD (owner Q-S294-456 "Yes, go 3D", 10 Dec): the .exe's fight is shown by our 3D scene playing what the rules decided; NO new
 2D fight art (renders, re-renders, 2D stage art); the web page stays a rules bench with its pictures. Never build a view on a
@@ -8,33 +8,66 @@ correction layer in scripts/fight3d.)
 
 ## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
 
-## STATE: .exe v0.609.22 (Builds/, 10 Dec: 3D fight in a cage incl. the ground, camera B, banners under the men); online test v0.609.17 (the page; 3D is .exe only).
-- 3D fight in the fight screen (FIGHT3D1 + FIGHT3D2 + his camera B "low side-on, close", PC3DCam.gd): three real distances,
-  kicks thrown from their own range (md_clip_test 0 frames inside), no replay / zoom over a knockdown. SETTINGS > Fight view 3D /
-  PICTURES. Open: ARMSTRAIGHT 88% v 90% (player2_test), a faded rope can cross a face, the KNOCKDOWN banner over the band top.
-- RULES: LIVE 1.9; TEST 2.1 = TEST 2.0 + his 5-turn stand-up + breath floor on the feet + BREATHE +2 (9/10: finishes 60.2 v 60,
-  noise; docs/STANDUP_RESULT.md). LIVE only on his yes.
-- New World builds: NWGREY2 merged (six bars, today's four rebuilt exactly, 70-81 fair builds in 20-28 shapes; the top still
-  68-75%: strikers stack Speed/Power, grapplers saturate, the 4/7/10 rules are weak). Next NWGREY3 = trees + signatures with a
-  top-20 cap (docs/NWGREY2_RESULT.md section 7).
-- Career + paths to fights: docs/CAREERMAP1_DESIGN.md (Antigravity, depth 8) + Dola critic 8/9 (ops/research/CAREERCRIT1_DOLA.md:
-  map not readable in 10 s); world look ops/research/WORLDLOOK1_DOLA.md (no sources - flagged).
+## STATE: .exe v0.609.24 (Builds/, 10 Dec 17:18: 3D fight in a cage incl. the ground, camera B, hands on the kicks, the open
+guard and mount re-picked); online test v0.609.17 (the page; 3D is .exe only - the 3D lines .18-.24 were not published).
+- RULES: LIVE 1.9; TEST 2.1 on the rules row. LIVE only on his yes.
+- 3D fight: FIGHT3D1/2 + camera B + CAGE3D1 (cage) + GROUND3D1 (ground on our men, ladder strip, ground camera A by default).
+  Open: ARMSTRAIGHT 88% v 90% (player2_test); camera B on the ground cuts the sitting mount's head (fit the ground lens when
+  Q-459 is wired); a blocked low kick's foot stops ~10 cm short of his leg; cage beats are a caption only (CAGEWALK1).
 
-## DONE S611 end: CAGE3D1 merged (c8bf871a3, $8.17 API credit): the MMA cage in 3D, 3 lower ropes, banners under the men -
-.exe v0.609.21. His eye on the cage stills (8787/review) closes it. Leftovers: MDBeatList still captions "no cage yet" on a cage
-beat (walk the pair to the fence now), feet up to 1.3 cm into the canvas / 6 cm up once, a near post can fill a frame edge.
-## DONE S611 end: GROUND3D1 merged ($7.54 API credit): the ground fight in 3D (GrappleMap on our men in the cage), 0 head /
-trunk-inside frames on 49 ground beats, the ladder strip, ground camera A by default - .exe v0.609.22. Claude's eye: some poses
-read wrong (open guard: the top man dives head-first, legs up; mount drawn lying flat, not sitting) - GrappleMap sequence picks.
-## FIRST NEXT: his ground camera answer (Q-S294-459) -> wire it; his eye on the ground stills (8787/review). Then GROUNDLADDER1
-step 2 (the STRIKE / PASS / SUBMIT word, measured first); NWGREY3 (trees + signatures, top-20 cap); MENUFILM1; the cage beat should
-walk the pair to the fence. Workers: API credit only on his yes per run (S611: two yeses, $15.71 spent), or a terminal tab.
+## DONE S612
+- KICKARM1 (aedff440c), his markup C597 "where are his hands ?": MD kicks had no row in Player2's clip table, so GuardHold took
+  the LEFT hand as the working one on every kick and pinned the kicking-side arm at the face. `MDTakes._tell_player` gives each
+  kick its working side (found on the take). tests/md_kickarm_test.gd 26 pass + a control that reads the fault. Stills on
+  8787/review (low kick before / after; roundhouse + head kick). His eye closes it.
+- ALLCARDS1 (bb14416eb), his "make an excel with all our cards with their description and same for the other games we have
+  researched": docs/allcards/ALL_CARDS.xlsx + ALL_CARDS.html (5,163 cards: ours 75 of LIVE 1.9 + StS2, Breachway, MMC, Kungfu
+  Card, MMA Arena, Lonestar), rebuilt by `node docs/allcards/dump_ours.mjs > docs/allcards/ours.json && python
+  docs/allcards/build_all_cards.py`. THEN he asked "make it a google doc better ?": Google Drive / Sheets connectors exist but
+  are NOT connected (Connect buttons shown in chat). When `session_connectors_status` shows Google Drive connected: upload
+  ALL_CARDS.xlsx as a Google Sheet and give him the link. Do not use Claude-in-Chrome for it.
+- GROUNDPICK1 (8232f2625): open guard held on GrappleMap 591 (top man kneeling; 188 was tagged top_airborne), mount on 352
+  (sitting up; 150 lay flat). md_clip_test ground 0 frames on 49 beats, md_ground3d_test 0 failures. docs/groundpick/.
+- ActorCore "Lowcut R" is a low PUNCH, not a kick (foot rises 9 cm) - ops/research/ACTORCORE_S602.md corrected. There is no
+  bought low kick; the Mixamo take stays (its own arm swing is fine once the hold is off it).
+- Tools: tools/kick_sheet.gd (a baked .res take, from= / to= window, flip=1 back view), tools/fight3d1_stills.gd move=<take>
+  (YOUR man's first kick of that take), tools/ground3d1_stills.gd only=<moments>.
 
-## OPEN ON THE BOARD: Q-S294-459 ground camera (A top-down / B low side-on / C 3/4 high).
+## RUNNING (terminal tabs of S612; weekly quota, no API credit) - COLLECT WHEN THEY LAND
+- NWGREY3 (ops/research/TASK_NWGREY3.md): wt/nwgrey1, branch nwgrey3, tab "NWGREY3". Result docs/NWGREY3_RESULT.md, last line
+  NWGREY3 DONE. Checks: check_nwgrey3 / 2 / 1, check_kd20, check_web; picture docs/nwgrey3/field.png.
+- GROUNDLADDER1 (ops/research/TASK_GROUNDLADDER1.md): wt/cage3d1, branch groundladder1, tab "GROUNDLADDER1": step 2 (the
+  STRIKE / PASS / SUBMIT / TAKEDOWN word as rule key tellGround, measured first on TEST 2.1), the ladder on the page, the word
+  in the game if the gates hold. Collect: read the tab and the diff, check_workflow, merge by diff, tests (mmaduel_screen,
+  mmaduel_rules_match, check_web), stills opened, version line, export, publish_test_page.py (page work).
+A tab is closed only at its idle prompt (the DONE line comes before its commit).
+
+## NEXT (in order)
+1. His ground camera answer Q-S294-459 (A high top-down / B low side-on / C three-quarter high) -> wire it in PC3DGround
+   (`cam_mode`); for B fit the lens to an upright mount.
+2. CAGEWALK1 (ops/research/TASK_CAGEWALK1.md, written S612): a man on the fence stands on the fence. Its worktree is READY:
+   E:/FightCamp/wt/cagewalk1 (full, seeded, branch cagewalk1 from b006b9aa4; `git fetch` + rebase on origin/main before the
+   launch). NOT launched in S612: RAM read 85-86% once he started a game (ArcheAge 8.6 GB) beside two workers. Launch when the
+   watchdog reads RAM under 75%, with a live_runs row (worktree + branch) or the retire job takes the worktree.
+3. MENUFILM1 (ops/research/TASK_MENUFILM1.md): our 3D men behind the menus.
+4. Queue rows as on the board (TEST21, REVIEW609 Ziva, NWBUILD1 ...).
+
+## OPEN ON THE BOARD: Q-S294-459 ground camera. Waiting on him too: his eye on the kick and ground stills (8787/review);
+connecting Google Drive.
 
 ## SEATS / PC
-Weekly limit reset 10 Dec 16:00. API credit spent S611: CAGE3D1 $8.17, GROUND3D1 $7.54. Grok bots OUT. Antigravity: `agy -p "..." --mode auto --sandbox` in a docs-only sparse worktree
-(memory reference_agy_headless_s611). Dola: `cici.py read --visible-only` (the default read returned an older chat). E: 127 GB
-free (something outside S611 freed ~100 GB). The terminal-tab tool vanished mid-S611 - check it is back before planning tab workers.
-Worktrees: wt/cage3d1 (free, full, imported), wt/nwgrey1 (free, sparse node), wt/ZIVA_LEAN (Ziva's, protected). wt/kd20 was
-retired by the 30-min job at 13:42 (salvage E:/FightCamp/wt_salvage/kd20) - record a worker's worktree in live_runs.json.
+- Launch a console worker: write `launch_<id>.ps1` in its worktree (Set-Location, the prompt, `& ...\claude_cm.ps1 --model
+  claude-opus-5-5 $p`), then `run_in_terminal` with cwd E:\FightCamp\Lean and the command
+  `powershell -NoProfile -ExecutionPolicy Bypass -File <that file>` (a bare `& file.ps1` is refused by the execution policy; a
+  cwd under E:\FightCamp\wt is refused by the tool). Record worktree + branch in live_runs.json (the 30-min retire job).
+- API credit workers only on his yes per run (S611 spent $15.71 on two yeses). Grok bots OUT. Antigravity: `agy -p "..." --mode
+  auto --sandbox` in a docs-only sparse worktree. Dola: `cici.py read --visible-only`.
+- Two sessions shared this checkout for 40 minutes (S611 finishing, S612 starting): `ListAgents` + `SendMessage` settled who
+  owned what. Check `git log` and ListAgents before assuming the tree is yours; commit by pathspec.
+- Blender (5.2 is installed): never `read_factory_settings` in a background script - it switches his extensions off and Blender
+  deletes their installed packages (they came back on the next normal start). Add `--offline-mode`.
+- The hidden-desktop runner prints nothing of Godot's output unless `--log=<file>`; a headless run of a stills tool hangs on
+  its picture wait. `godot_slot.py run` of a hidden-desktop job can end "Segmentation fault" after the still is saved (rc
+  noise: check the file).
+- E: 124 GB free. Worktrees: wt/nwgrey1 (NWGREY3, busy), wt/cage3d1 (GROUNDLADDER1, busy), wt/cagewalk1 (ready, no run yet),
+  wt/ZIVA_LEAN (Ziva's, protected). The stage of S612 was shipped (`agent_comms.py ship`, 68f6c8a5ae09).

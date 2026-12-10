@@ -8,9 +8,9 @@ Updated 2026-12-10 by claude S294.
 
 ## Now
 
-**S611 — ?** *(claude)*
+**S612 — ?** *(claude)*
 
-S611: GO 3D (his Q-456): Puncher's Chance's fight plays in our 3D ring (FIGHT3D1), spaced and clipping-free (his 'fix the distance / clipping': FIGHT3D2, md_clip 0 frames), his camera B low side-on close (Q-458) - v0.609.20 .exe; TEST 2.1 (5-turn stand-up + breath floor + Breathe +2) online v0.609.17; HUDCLEAN1, FEETFIX1, ANSWERROW1, NWGREY1/2 (six bars, 70-81 fair builds, top still 68-75%), CAREERMAP1 (Antigravity) + Dola world look / critic merged; E: freed. CAGE3D1 merged (MMA cage, 3 ropes, banners under the men) v0.609.21; GROUND3D1 merged (the ground in 3D) v0.609.22.
+S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); .exe v0.609.24; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written.
 
 ## Next
 
@@ -500,3 +500,4 @@ LATER IN S500 (main 20f803461, after his two notes on the fight): (a) his "can y
 |  |  | **S608**  |  |  | *none yet* | Critics rated the build (5/6/6.5) and their defects were fixed; ground on our men + smooth camera; Read earns a second answer; TEST 1.6 -> LIVE (his yes); knockdowns worth more (TEST 1.6kd); critics' five fixes (TEST 1.7, 3.3 clicks a turn); livelier menu; BACK button; one version; 15 animation pieces; own MMA gloves stage 1; designer update doc + HTML. |
 |  |  | **S609**  |  |  | *none yet* | S609: shaky legs fixed; designer's reconciliation adopted; rules checked (2 hidden-card leaks fixed); TEST 1.8 off-range price; TEST 1.9 cage; RULES 1.9 LIVE (his yes); readable top panels + profile card; MMA kit on every move; practice keys follow the camera; five New World designs + his picks; PLAY bar + TRY TEST buttons on the board; Grok bots out; v0.609.7. |
 |  |  | **S611**  |  |  | *none yet* | S611: GO 3D (his Q-456): Puncher's Chance's fight plays in our 3D ring (FIGHT3D1), spaced and clipping-free (his 'fix the distance / clipping': FIGHT3D2, md_clip 0 frames), his camera B low side-on close (Q-458) - v0.609.20 .exe; TEST 2.1 (5-turn stand-up + breath floor + Breathe +2) online v0.609.17; HUDCLEAN1, FEETFIX1, ANSWERROW1, NWGREY1/2 (six bars, 70-81 fair builds, top still 68-75%), CAREERMAP1 (Antigravity) + Dola world look / critic merged; E: freed. CAGE3D1 merged (MMA cage, 3 ropes, banners under the men) v0.609.21; GROUND3D1 merged (the ground in 3D) v0.609.22. |
+|  |  | **S612**  |  |  | *none yet* | S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); .exe v0.609.24; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written. |

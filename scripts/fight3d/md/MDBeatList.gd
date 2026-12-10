@@ -52,7 +52,7 @@ const CARDS := {
 	"step_back": {"kind": "step", "move": "step_out", "gap": ""},
 	"reset_distance": {"kind": "step", "move": "step_out", "gap": ""},
 	"pivot_out": {"kind": "step", "move": "step_out", "gap": "no pivot take: a step out"},
-	"cage_cut": {"kind": "step", "move": "step_in", "gap": "no cage in the ring yet (scope phase 3): a step in"},
+	"cage_cut": {"kind": "step", "move": "step_in", "gap": "the pair does not walk to the fence yet (CAGEWALK1): a step in"},
 	"clinch_entry": {"kind": "clinch", "move": "clinch", "gap": "the v2 player holds no two-man take (FIGHTPLAYER2 8.8): they stay at range"},
 	"single_leg": {"kind": "takedown", "move": "grapplemap", "gap": ""},
 	"double_leg": {"kind": "takedown", "move": "grapplemap", "gap": ""},
@@ -151,7 +151,7 @@ static func build(L: Array, from: int = 0, to: int = -1, names: Array = ["", ""]
 				pos = str(res.pos)
 			"CAGE":
 				var c := _beat(t, 1 - int(e.get("on", 0)), "cage", "cage", i, r)
-				c["gap"] = "no cage in the ring yet (scope phase 3): caption only"
+				c["gap"] = "the pair does not walk to the fence yet (CAGEWALK1): caption only"
 				c["caption"] = "%s IS ON THE FENCE" % _n(names, int(e.get("on", 0))).to_upper()
 				_gap(gaps, "cage")
 				beats.append(c)

@@ -3,16 +3,16 @@
  "updated": "2026-12-10",
  "author": "claude S294",
  "now": {
-  "id": "S611",
+  "id": "S612",
   "owner": "claude",
   "updated": "2026-12-10",
-  "summary": "S611: GO 3D (his Q-456): Puncher's Chance's fight plays in our 3D ring (FIGHT3D1), spaced and clipping-free (his 'fix the distance / clipping': FIGHT3D2, md_clip 0 frames), his camera B low side-on close (Q-458) - v0.609.20 .exe; TEST 2.1 (5-turn stand-up + breath floor + Breathe +2) online v0.609.17; HUDCLEAN1, FEETFIX1, ANSWERROW1, NWGREY1/2 (six bars, 70-81 fair builds, top still 68-75%), CAREERMAP1 (Antigravity) + Dola world look / critic merged; E: freed. CAGE3D1 merged (MMA cage, 3 ropes, banners under the men) v0.609.21; GROUND3D1 merged (the ground in 3D) v0.609.22.",
-  "last_working_commit": "Lean 3440a9ba2",
-  "verified_playable": "Builds/FightCamp.exe v0.609.21 10 Dec 15:39: cage_set / md_clip / md_beatlist / mmaduel_screen / fight4_replay3d PASS on main.",
-  "next_action": "His ground camera (Q-S294-459) -> wire it; then GROUNDLADDER1 step 2, NWGREY3, MENUFILM1, the cage beat to the fence.",
-  "next_acceptance": "The 3D fight in a cage he plays in the .exe (camera B), nobody inside the other man, feet on the canvas; his eye closes it.",
-  "incomplete_blocked": "Ground poses: some GrappleMap picks read wrong (open guard dive, flat mount). ARMSTRAIGHT 88 v 90. Cage beat captions 'no cage yet'.",
-  "awaiting_operator": "Q-S294-459 ground camera; his eye on the cage and ground stills."
+  "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); .exe v0.609.24; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written.",
+  "last_working_commit": "Lean 4cd3b9fc9",
+  "verified_playable": "Builds/FightCamp.exe v0.609.24 10 Dec: md_kickarm / md_ground3d / md_clip ground / md_beatlist PASS on main.",
+  "next_action": "Collect NWGREY3 (wt/nwgrey1, tab NWGREY3) and GROUNDLADDER1 (wt/cage3d1, tab GROUNDLADDER1) when they land; his ground camera (Q-S294-459) -> wire it; his Google Sheet of ALL_CARDS once he connects Google Drive; then CAGEWALK1 (brief written) and MENUFILM1 in the first free full worktree.",
+  "next_acceptance": "The 3D fight he plays in the .exe: hands on the kicks, the ground poses read right, a man on the fence stands on the fence; his eye closes each.",
+  "incomplete_blocked": "Cage beats: caption only until CAGEWALK1. ARMSTRAIGHT 88 v 90. Camera B on the ground cuts the sitting mount's head (fit the ground lens when Q-459 is wired). The low kick's foot stops ~10 cm short of his leg on a blocked kick.",
+  "awaiting_operator": "Q-S294-459 ground camera; his eye on the kick stills (8787/review) and the ground stills; connect Google Drive for the cards sheet."
  },
  "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
  "assessment": {
@@ -2745,6 +2745,12 @@
    "date": "2026-12-09/10",
    "model": "Opus 5.5",
    "summary": "S611: GO 3D (his Q-456): Puncher's Chance's fight plays in our 3D ring (FIGHT3D1), spaced and clipping-free (his 'fix the distance / clipping': FIGHT3D2, md_clip 0 frames), his camera B low side-on close (Q-458) - v0.609.20 .exe; TEST 2.1 (5-turn stand-up + breath floor + Breathe +2) online v0.609.17; HUDCLEAN1, FEETFIX1, ANSWERROW1, NWGREY1/2 (six bars, 70-81 fair builds, top still 68-75%), CAREERMAP1 (Antigravity) + Dola world look / critic merged; E: freed. CAGE3D1 merged (MMA cage, 3 ropes, banners under the men) v0.609.21; GROUND3D1 merged (the ground in 3D) v0.609.22."
+  },
+  {
+   "id": "S612",
+   "date": "2026-12-10",
+   "model": "Fable 5.2",
+   "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); .exe v0.609.24; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written."
   }
  ],
  "blocked_on_operator": [],
@@ -5663,7 +5669,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-10 16:10 board_sync",
+  "updated": "2026-12-10",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5945,19 +5951,41 @@
   },
   "working_now": [
    {
-    "title": "The fight scene, not the menus: lower ropes, bigger men, panels to tooltips / log window, card hovers, a Guard meter",
-    "who": "Opus 5.5 console worker (PC, tab c6 of S610, worktree Lean/.claude/worktrees/judges1-830186)",
-    "started": "2026-12-09T20:14",
-    "run": "HUDCLEAN1"
+    "title": "Builds, round 3: grapplers that grow, skill trees and signature moves, the cap read against the best 20",
+    "who": "Opus 5.5 console worker (PC, terminal tab of S612)",
+    "started": "2026-12-10T16:57",
+    "run": "NWGREY3"
    },
    {
-    "title": "The ground fight in 3D inside the cage, three ground cameras for your pick, the ground ladder (display)",
-    "who": "Opus 5.5 SDK worker on API credit (his 'Run it now', S611)",
-    "started": "2026-12-10T16:00",
-    "run": "GROUND3D1"
+    "title": "Ground: the STRIKE / PASS / SUBMIT word under his ATTACK (measured first) and the position ladder on the page",
+    "who": "Opus 5.5 console worker (PC, terminal tab of S612)",
+    "started": "2026-12-10T17:01",
+    "run": "GROUNDLADDER1"
    }
   ],
   "next": [
+   {
+    "id": "CAGEWALK1",
+    "who": "console worker",
+    "title": "A man on the fence stands on the fence: the 3D pair walks there (brief written)",
+    "after": "a full worktree is free"
+   },
+   {
+    "id": "MENUFILM1",
+    "who": "console worker",
+    "title": "Our 3D fighters behind the menus (film)",
+    "after": "CAGEWALK1"
+   },
+   {
+    "id": "GROUNDCAM",
+    "who": "owner",
+    "title": "Your pick: the ground camera (A top-down / B low side-on / C three-quarter)"
+   },
+   {
+    "id": "CARDSHEET",
+    "who": "owner",
+    "title": "Connect Google Drive so the all-cards workbook becomes a Google Sheet"
+   },
    {
     "id": "TEST21",
     "who": "Claude",
@@ -6853,6 +6881,26 @@
   },
   "done_recently": [
    {
+    "title": "The 3D kicks show the hands (your markup)",
+    "who": "Claude",
+    "when": "2026-12-10"
+   },
+   {
+    "title": "All cards workbook: ours + six studied games (5,163 cards)",
+    "who": "Claude",
+    "when": "2026-12-10"
+   },
+   {
+    "title": "Open guard and mount read right in 3D",
+    "who": "Claude",
+    "when": "2026-12-10"
+   },
+   {
+    "title": "The ground fight in 3D on our men (v0.609.22)",
+    "who": "Opus 5.5 SDK worker on API credit (S611)",
+    "when": "2026-12-10"
+   },
+   {
     "title": "A real MMA cage in the 3D fight, 3 lower ropes for the ring, feet on the canvas",
     "who": "Opus 5.5 SDK worker on API credit (his 'Run it now', S611)",
     "when": "2026-12-10"
@@ -6901,18 +6949,6 @@
     "id": "REVIEWFIX2",
     "who": "Opus 5.5 console",
     "title": "Fable's 10 bugs fixed (v0.609.14)",
-    "when": "2026-12-09"
-   },
-   {
-    "id": "FATMETER",
-    "who": "Claude",
-    "title": "Fatigue meter says what it costs (v0.609.12)",
-    "when": "2026-12-09"
-   },
-   {
-    "id": "MMAGEAR1D",
-    "who": "Opus 5.5 console",
-    "title": "Waiting fighters in the MMA kit (v0.609.11)",
     "when": "2026-12-09"
    }
   ],
@@ -7070,6 +7106,10 @@
     {
      "text": "Ground fight in 3D (v0.609.22)",
      "who": "agent"
+    },
+    {
+     "text": "Open guard + mount poses fixed",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7244,8 +7284,12 @@
      "who": "operator"
     },
     {
-     "text": "Ground poses re-picked",
-     "who": "claude"
+     "text": "CAGEWALK1: walk to the fence",
+     "who": "agent"
+    },
+    {
+     "text": "Cards as a Google Sheet (connect)",
+     "who": "operator"
     }
    ],
    "session": "S612",
@@ -7880,8 +7924,8 @@
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
- "last_working_commit": "Lean 3440a9ba2",
- "next_action": "His ground camera (Q-S294-459) -> wire it; then GROUNDLADDER1 step 2, NWGREY3, MENUFILM1, the cage beat to the fence.",
+ "last_working_commit": "Lean 4cd3b9fc9",
+ "next_action": "Collect NWGREY3 (wt/nwgrey1, tab NWGREY3) and GROUNDLADDER1 (wt/cage3d1, tab GROUNDLADDER1) when they land; his ground camera (Q-S294-459) -> wire it; his Google Sheet of ALL_CARDS once he connects Google Drive; then CAGEWALK1 (brief written) and MENUFILM1 in the first free full worktree.",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {

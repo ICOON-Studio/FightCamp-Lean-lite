@@ -1,10 +1,10 @@
-S612 build (10 Dec, evening) - THE CAGE, THE GROUND IN 3D, HANDS ON THE KICKS (game v0.609.23; the 3D is in the .exe only)
+S612 build (10 Dec, evening) - THE CAGE, THE GROUND IN 3D, HANDS ON THE KICKS (game v0.609.24; the 3D is in the .exe only)
 N1. Throw a LOW KICK (Kickboxer) and look at your man: his kicking-side arm swings and his other hand guards his face (your
     "where are his hands ?"). The same on the roundhouse, head kick, spinning back kick and knee.
 N2. The MMA fight stands in a real CAGE (eight sides, chain-link, padded posts); the near fence fades for your camera.
 N3. THE GROUND IN 3D: take him down (Wrestler) or pull guard (BJJ) - takedowns, guards, side control, mount, the back, submissions
     and stand-ups play on the two men, with a ladder under them (Guard -> Half -> Side -> Mount -> Back).
-    Known: some ground poses read wrong (open guard: the top man dives head-first; mount lies flat) - being re-picked.
+    In the open guard the top man kneels over him, in the mount he sits up on him (both re-picked today).
     Your pick is waiting on the board: the ground camera (A high top-down / B low side-on / C three-quarter high).
 
 S611 build (10 Dec) - YOUR FIGHT IN 3D, TEST 2.1, A CLEAR RING, FEET ON THE FLOOR (game v0.609.18, page v0.609.18 without the 3D)
