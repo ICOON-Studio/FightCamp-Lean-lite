@@ -11460,10 +11460,25 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-455_0_compare.png"
       ],
-      "answer": null,
-      "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answer": "Yes, start now",
+      "note": "his words in chat S611: 'shouldnt we design those in parallel ?'",
+      "answered_at": "2026-12-10T00:07:32Z",
+      "seen_by_claude": true
+    },
+    {
+      "id": "Q-S294-456",
+      "asked": "2026-12-10T00:06:19.279913+00:00",
+      "session": "S294",
+      "text": "Stop 2D fight art; the .exe fight becomes the 3D scene playing each exchange (page stays a rules bench)?",
+      "options": [
+        "Yes, go 3D",
+        "Keep 2D for now"
+      ],
+      "attach": [],
+      "answer": "Yes, go 3D",
+      "note": "answered in chat S611",
+      "answered_at": "2026-12-10T00:07:32Z",
+      "seen_by_claude": true
     }
   ]
 }

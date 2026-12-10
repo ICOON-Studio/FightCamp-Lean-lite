@@ -1,4 +1,4 @@
-# TASK CAGEART1 - the fight stage: an arena CAGE for MMA, 3 lower ropes for the ring, men standing ON the floor (S611)
+# TASK CAGEART1 - RETARGETED TO 3D (S611, Q-S294-456 "Yes, go 3D": no new 2D art - do this in the 3D arena, phase 3 of ops/research/FIGHT3D_SCOPE_S611.md, after FIGHT3D1) - the fight stage: an arena CAGE for MMA, 3 lower ropes for the ring, men standing ON the floor (S611)
 
 Kind: art + front end (our own code-drawn / rendered art; page first, then the game). Model: Opus 5.5, high. Discipline: 2D stage
 art in SVG / canvas and its Godot port, side-view composition.

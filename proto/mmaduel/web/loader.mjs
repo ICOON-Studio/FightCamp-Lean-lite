@@ -64,7 +64,7 @@ export const RULESETS = [
   // KD20 (S609 owner "Yes, make TEST 2.0"): LIVE 1.9 + engine/kd_test.json (knockdowns worth more), measured on 1.9 (docs/KD20_RESULT.md);
   // label: the name the player and the board see (TEST 2.0), else the id ('v19' -> 1.9). TEST 1.6kd (its old base 1.6) left the list.
   // TEST21 (S611, his play-through of TEST 2.0): TEST 2.0 + engine/test21.json; TEST 2.0 left the list (kept loadable for the fixtures)
-  { v: 'v19t21', name: 'TEST', label: '2.1', line: 'TEST 2.0 + your play-through: the referee stands them up after 5 turns in a row with no damage, you always get at least 1 breath back a turn on your feet, and BREATHE is always in your hand (1 point, +1 breath, once a turn).' },
+  { v: 'v19t21', name: 'TEST', label: '2.1', line: 'TEST 2.0 + your play-through: the referee stands them up after 5 turns in a row with no damage, you always get at least 1 breath back a turn on your feet, and BREATHE is always in your hand (1 point, +2 breath, once a turn).' },
   { v: 'v19kd', name: 'TEST', label: '2.0', line: 'LIVE 1.9 + knockdowns worth more: the man knocked down gets up with 2 less breath, only 2 places on his next turn, takes +1 on every head hit until the bell and loses a Read; the man who dropped him gains 2 Momentum and a Read.' },
   { v: 'v15', name: 'OLD', line: 'v1.5: GUARD as a third answer and a style meter for each fighter, without the extra cards and the hint of 1.6.' },
   { v: 'v16', name: 'OLD', line: 'The rules before 1.9 (v1.6): the Guard and a style meter for each fighter, a strike from the bottom of a guard for everyone, a jab for the Wrestler and the BJJ man, and each ? says STRIKE or GRAPPLE.' },

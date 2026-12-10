@@ -62,7 +62,7 @@
   },
   "FEETFIX1": {
    "id": "FEETFIX1",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c4 of S610, wt/kd20)",
    "worktree": "E:/FightCamp/wt/kd20",
@@ -70,7 +70,8 @@
    "started": "2026-12-09T19:10",
    "eta": "3-5 h",
    "title": "The waiting fighters' bare feet point down like a dancer's: fix the take, re-render",
-   "brief": "ops/research/TASK_FEETFIX1.md"
+   "brief": "ops/research/TASK_FEETFIX1.md",
+   "note": " | merged S611 a8e09eabf (v0.609.17)"
   },
   "ANSWERROW1": {
    "id": "ANSWERROW1",
@@ -96,16 +97,16 @@
    "title": "The fight scene, not the menus: lower ropes, bigger men, panels to tooltips / log window, card hovers, a Guard meter",
    "brief": "ops/research/TASK_HUDCLEAN1.md"
   },
-  "NWGREY1": {
-   "id": "NWGREY1",
+  "NWGREY2": {
+   "id": "NWGREY2",
    "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c1 of S611, wt/nwgrey1 sparse: no assets)",
-   "started": "2026-12-09T23:55",
+   "agent": "Opus 5.5 console worker (PC, tab c2 of S611, wt/nwgrey1 sparse, branch nwgrey2)",
+   "started": "2026-12-10T02:07",
    "eta": "3-5 h",
-   "title": "New World builds greybox: today's four fighters as builds, then a search over every build (how many different builds can win)",
-   "brief": "ops/research/TASK_NWGREY1.md",
-   "note": "his 'shouldnt we design those in parallel ?' (S611); weekly 96% at launch"
+   "title": "New World builds round 2: six bars, price Power/Speed, live Cardio, then the build search (how many builds can win)",
+   "brief": "ops/research/TASK_NWGREY2.md",
+   "note": "his 'start NWGREY2' (S611)"
   }
  },
  "codex_budget": {

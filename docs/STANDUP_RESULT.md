@@ -31,4 +31,9 @@ FLR = at least 1 breath back a turn; FLS = that floor only on the feet; BRE / BR
 What it says: Breathe +2 keeps the Kickboxer alive against the Wrestler (58.2) but pushes finishes to the 60 line; Breathe +1
 keeps finishes at 57 but the Wrestler beats the Kickboxer 61-62. The floor on the ground or only on the feet changes little.
 Every arm cuts stuck turns from 11% to about 3% and keeps the knockdown rules' bite (first knockdown wins 90-92%).
-Measuring next: BRM+SND+FLS+BRE (Breathe +2, the floor on the feet only).
+| **BRM+SND+FLS+BRE = TEST 2.1 as shipped** | 9/10 | 6/7 | 51.2 / 47.3 / 49.3 / 52.2 | BJJ v W 58.2 | **60.2** | 3.6 | 90.5 |
+
+PICK (S611, Claude): TEST 2.1 = BRM+SND+FLS+BRE (Breathe +2, the floor on the feet). Every breath arm misses one gate by a hair;
+this one's miss is finishes 60.2 v the 60 bar - 0.3 of a standard error on 4,800 bouts (SE 0.7) - and every pairing stays under 60.
+The Breathe +1 arms miss Wrestler v Kickboxer at 61.7-62.0 (the bar is 60). TEST only, for his play; LIVE only on his yes.
+Table: docs/kd20/tables_s611_test21c.md.
