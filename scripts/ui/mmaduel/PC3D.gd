@@ -21,6 +21,7 @@ const MDTakes := preload("res://scripts/fight3d/md/MDTakes.gd")
 const Kick := preload("res://scripts/ui/mmaduel/PC3DKick.gd")   # FIGHT3D2: each kick's own range, the turn's range
 const PCStage := preload("res://scripts/ui/mmaduel/PCStage.gd")
 const HF := preload("res://scripts/ui/mmaduel/PCHitFx.gd")
+const Hit := preload("res://scripts/ui/mmaduel/PC3DHit.gd")
 const SHOW := preload("res://scripts/ui/mmaduel/PCShow.gd")
 const D := preload("res://scripts/ui/mmaduel/PCDecor.gd")
 const Ground := preload("res://scripts/ui/mmaduel/PC3DGround.gd")
@@ -467,30 +468,6 @@ func _close(hit: int, ct: float) -> void:
 			_close_left = CLOSE_UP_S)
 
 
-## the hit's show at the 3D man's own spot (PCHitFx.fire, its point from the 3D men instead of the pictures)
+## the hit's show: in the 3D scene, at the place it lands (PC3DHit, S612 - the pictures' 2D spark looked silly on the 3D men)
 func fx(hj: Dictionary) -> void:
-	var victim := int(hj.victim)
-	var crit := bool(hj.crit)
-	var d := int(hj.d)
-	var pt := contact_pt(victim, str(hj.zone))
-	var sz: String = HF.size_of(d, crit)
-	var im = HF._sprite(u, "impact_" + sz, pt, {"jab": 90.0, "power": 140.0, "crit": 190.0}[sz])
-	im.rotation = deg_to_rad(randf_range(-30.0, 30.0))
-	im.scale = Vector2(0.35, 0.35)
-	var dur: float = (0.22 if sz == "jab" else 0.32) / HF.spd(u)
-	var tw: Tween = im.create_tween()
-	tw.tween_property(im, "scale", Vector2(1.08, 1.08), dur * 0.45)
-	tw.tween_property(im, "scale", Vector2(1.2, 1.2), dur * 0.55)
-	tw.parallel().tween_property(im, "modulate:a", 0.0, dur * 0.55)
-	tw.tween_callback(im.queue_free)
-	if sz != "jab":
-		HF.frame(u, 0.62 if crit else 0.42)
-	HF.shake(u, minf(14.0, 2.0 + d * 1.6 + (4.0 if crit else 0.0)))
-	if crit:
-		HF.crit_number(u, victim, d)
-	if hj.kd:
-		u.decor.kdFx = true
-		HF.knockdown_moment(u, pt)
-		u.arena.flash_crowd(10, 0.9)
-	elif crit:
-		u.arena.flash_crowd(4, 0.5)
+	Hit.fire(self, hj)

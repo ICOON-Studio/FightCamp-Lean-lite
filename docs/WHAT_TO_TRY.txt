@@ -1,4 +1,6 @@
-S612 build (10 Dec, evening) - THE CAGE, THE GROUND IN 3D, HANDS ON THE KICKS (game v0.609.24; the 3D is in the .exe only)
+S612 build (10 Dec, evening) - THE CAGE, THE GROUND IN 3D, HANDS ON THE KICKS (game v0.609.25; the 3D is in the .exe only)
+N0. LAND A PUNCH OR A KICK: the hit is an impact in the 3D scene now - streaks thrown back off him, a ring on a power shot,
+    yellow and big on a crit, sweat off a head shot (your "that looks silly" / "improve the hit effect").
 N1. Throw a LOW KICK (Kickboxer) and look at your man: his kicking-side arm swings and his other hand guards his face (your
     "where are his hands ?"). The same on the roundhouse, head kick, spinning back kick and knee.
 N2. The MMA fight stands in a real CAGE (eight sides, chain-link, padded posts); the near fence fades for your camera.

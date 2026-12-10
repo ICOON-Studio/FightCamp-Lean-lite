@@ -22,6 +22,8 @@ var seeds: Array = []
 var only := ""
 var film_s := 20.0
 var move := ""   # move=md_low_kick: also shoot YOUR man's first kick of that take on its contact (still "kick_move")
+var res := ""
+var late := 0.0  # late=0.07: the kick_move / head_hit stills this much after the contact (the hit effect open)
 
 
 func _initialize() -> void:
@@ -35,6 +37,10 @@ func _initialize() -> void:
 		elif str(a).begins_with("move="):
 			move = str(a).get_slice("=", 1)
 			want["kick_move"] = ""
+		elif str(a).begins_with("res="):   # res=lands: the kick_move still only on a kick with that result
+			res = str(a).get_slice("=", 1)
+		elif str(a).begins_with("late="):
+			late = float(str(a).get_slice("=", 1))
 		elif str(a).begins_with("film="):
 			film_s = float(str(a).get_slice("=", 1))
 		elif not str(a).contains("="):
@@ -127,13 +133,13 @@ func _bout() -> void:
 				pending.append([ct - 0.05, rg])
 			if str(b.kind) == "punch" and str(b.result) == "lands" and str(b.get("zone", "HEAD")) == "HEAD" and str(b.get("card", "")) != "counter" and want.has("head_hit") and want.head_hit == "":
 				want.head_hit = "pending"
-				pending.append([ct + 0.04, "head_hit"])
+				pending.append([ct + maxf(0.04, late), "head_hit"])
 			if str(b.kind) == "kick" and str(b.result) == "blocked" and want.has("kick_blocked") and want.kick_blocked == "":
 				want.kick_blocked = "pending"
 				pending.append([ct, "kick_blocked"])
-			if move != "" and str(b.kind) == "kick" and str(b.get("move", "")) == move and int(b.get("k", 0)) == 0 and want.get("kick_move", "x") == "":
+			if move != "" and str(b.kind) == "kick" and str(b.get("move", "")) == move and int(b.get("k", 0)) == 0 and (res == "" or str(b.result) == res) and want.get("kick_move", "x") == "":
 				want.kick_move = "pending"
-				pending.append([ct, "kick_move"])
+				pending.append([ct + late, "kick_move"])
 			if str(b.kind) == "count" and want.has("knockdown") and want.knockdown == "":
 				want.knockdown = "pending"
 				pending.append([ct + 1.4, "knockdown"])

@@ -11537,6 +11537,24 @@
       "note": null,
       "answered_at": null,
       "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-460",
+      "asked": "2026-12-10T16:39:04.340578+00:00",
+      "session": "S294",
+      "text": "Knees and elbows are planned after the 2-hour game. Bring a small clinch pack forward now?",
+      "options": [
+        "Yes, add them now",
+        "After the fight lock",
+        "With the Muay Thai deck"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-460_0_note.md"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

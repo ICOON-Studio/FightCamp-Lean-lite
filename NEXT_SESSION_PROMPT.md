@@ -8,7 +8,7 @@ correction layer in scripts/fight3d.)
 
 ## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
 
-## STATE: .exe v0.609.24 (Builds/, 10 Dec 17:18: 3D fight in a cage incl. the ground, camera B, hands on the kicks, the open
+## STATE: .exe v0.609.25 (Builds/, 10 Dec ~18:50, check Builds/VERSION.txt; v0.609.24 was 17:18): 3D fight in a cage incl. the ground, camera B, hands on the kicks, the open
 guard and mount re-picked); online test v0.609.17 (the page; 3D is .exe only - the 3D lines .18-.24 were not published).
 - RULES: LIVE 1.9; TEST 2.1 on the rules row. LIVE only on his yes.
 - 3D fight: FIGHT3D1/2 + camera B + CAGE3D1 (cage) + GROUND3D1 (ground on our men, ladder strip, ground camera A by default).
@@ -34,6 +34,17 @@ guard and mount re-picked); online test v0.609.17 (the page; 3D is .exe only - t
   (update the existing sheet, or Drive create_file) instead of the Chrome route; a new upload makes a NEW sheet (new link).
 - GROUNDPICK1 (8232f2625): open guard held on GrappleMap 591 (top man kneeling; 188 was tagged top_airborne), mount on 352
   (sitting up; 150 lay flat). md_clip_test ground 0 frames on 49 beats, md_ground3d_test 0 failures. docs/groundpick/.
+- HITFX3D1 (bde6a9b67), his marks C600 "that looks silly" / C601 "improve the hit effect": the 2D star over the 3D men is
+  replaced by an impact in the scene (scripts/ui/mmaduel/PC3DHit.gd: streaks thrown back off the man from the glove / foot, a
+  ring on a power hit, yellow on a crit, sweat off a head shot; SOLID meshes - an alpha mesh is blurred to a blob by the
+  lens' depth of field). tests/md_hitfx_test.gd 32 pass. tools/hitfx_stills.gd shoots every size in 40 s. .exe v0.609.25.
+  His eye on docs/hitfx3d1/hit_effect_before_after.jpg (8787/review) closes it.
+- His board comments 10 Dec evening: "Looks fine" on the low kick before / after (KICKARM1 closed), on the ground poses
+  (GROUNDPICK1 closed) and on the first 3D film. C602 on the career map picture: "what do you think of it , can you improve it
+  more ?" - NOT done yet: redraw it (CAREERMAP2: a road through four venues as a scene, the next choice as two big cards, the
+  rest as small stops with hover text, the ladder in its own window; the current picture is 36 boxes of small text).
+- His question "when knees and elbows will be implemented?": answered + board Q-S294-460 (clinch pack now / after the fight
+  lock / with the Muay Thai deck); facts docs/kneeelbow/KNEES_ELBOWS_S612.md. Act on his answer.
 - ActorCore "Lowcut R" is a low PUNCH, not a kick (foot rises 9 cm) - ops/research/ACTORCORE_S602.md corrected. There is no
   bought low kick; the Mixamo take stays (its own arm swing is fine once the hold is off it).
 - Tools: tools/kick_sheet.gd (a baked .res take, from= / to= window, flip=1 back view), tools/fight3d1_stills.gd move=<take>
@@ -58,7 +69,7 @@ A tab is closed only at its idle prompt (the DONE line comes before its commit).
 3. MENUFILM1 (ops/research/TASK_MENUFILM1.md): our 3D men behind the menus.
 4. Queue rows as on the board (TEST21, REVIEW609 Ziva, NWBUILD1 ...).
 
-## OPEN ON THE BOARD: Q-S294-459 ground camera. Waiting on him too: his eye on the kick and ground stills (8787/review);
+## OPEN ON THE BOARD: Q-S294-459 ground camera; Q-S294-460 knees and elbows. Waiting on him too: his eye on the kick and ground stills (8787/review);
 the cards sheet is done.
 
 ## SEATS / PC
