@@ -64,6 +64,9 @@ guard and mount re-picked); online test: published v0.609.26 in S612 (check the 
   (YOUR man's first kick of that take), tools/ground3d1_stills.gd only=<moments>.
 
 ## RUNNING (terminal tabs of S612; weekly quota, no API credit) - COLLECT WHEN THEY LAND
+The three workers live in the Terminal panel of the S612 session: they keep running only while that session stays open
+(he was told not to close or archive it). S613 cannot read those tabs: read each worktree's result file, branch and diff;
+if a worktree has no new file for an hour and no DONE line, the tab died - relaunch from its launch_<id>.ps1.
 - NWGREY3 (ops/research/TASK_NWGREY3.md): wt/nwgrey1, branch nwgrey3, tab "NWGREY3". Result docs/NWGREY3_RESULT.md, last line
   NWGREY3 DONE. Checks: check_nwgrey3 / 2 / 1, check_kd20, check_web; picture docs/nwgrey3/field.png.
 - CLINCH1 (ops/research/TASK_CLINCH1.md + CLINCH_SCOPE_S612.md), his Q-S294-460 "add knees and elbows now i expect deep
@@ -84,6 +87,9 @@ A tab is closed only at its idle prompt (the DONE line comes before its commit).
 the cards sheet is done.
 
 ## SEATS / PC
+- S612 ran on Fable 5.2 with a 1M window and handed over at 77% (765k). Weekly limit 6% used (resets 17 Dec 14:00 UTC).
+- Watch for workers: a Monitor that greps each worktree's docs/<ID>_RESULT.md for its DONE line (agent_events.py did not
+  report a console worker landing); re-arm every 30 min.
 - Launch a console worker: write `launch_<id>.ps1` in its worktree (Set-Location, the prompt, `& ...\claude_cm.ps1 --model
   claude-opus-5-5 $p`), then `run_in_terminal` with cwd E:\FightCamp\Lean and the command
   `powershell -NoProfile -ExecutionPolicy Bypass -File <that file>` (a bare `& file.ps1` is refused by the execution policy; a
