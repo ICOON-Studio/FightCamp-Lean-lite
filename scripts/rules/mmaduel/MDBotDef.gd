@@ -149,7 +149,7 @@ static func belief(st: Dictionary, a: int, si: Dictionary, deck_ids: Array) -> A
 			continue
 		var kind_b: bool = typeof(st.rules.get("tellBand")) == TYPE_STRING and band != null and band != ""   # TOURNEY1 BANDK
 		if kind_b:
-			if V.kind_band(c) != band:
+			if V.kind_band(c, st.rules) != band:
 				continue
 		elif band != null and band != "":
 			var bo = band_of(c)

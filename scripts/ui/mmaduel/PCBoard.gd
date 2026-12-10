@@ -58,7 +58,7 @@ static func band_of(R: Dictionary, tell, card: Dictionary, zone) -> String:
 	if tell != "ATTACK" or tb == null or (typeof(tb) == TYPE_BOOL and not tb):
 		return ""
 	if typeof(tb) == TYPE_STRING and tb == "kind":
-		return VW.kind_band(card)
+		return VW.kind_band(card, R)
 	return zone if zone != null and str(zone) != "" else "GRAPPLE"
 
 

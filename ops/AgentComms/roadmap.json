@@ -6,10 +6,10 @@
   "id": "S612",
   "owner": "claude",
   "updated": "2026-12-10",
-  "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); the hit effect rebuilt in 3D (HITFX3D1, his 'that looks silly'); .exe v0.609.25; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written. His Q-460 'add knees and elbows now i expect deep implentation and more features': CLINCH_SCOPE_S612 + CLINCH1 launched (grips, knees, elbows, cuts with the doctor, ground elbows - measured first, two critics).",
+  "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); the hit effect rebuilt in 3D (HITFX3D1, his 'that looks silly'); .exe v0.609.25; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written. His Q-460 'add knees and elbows now i expect deep implentation and more features': CLINCH_SCOPE_S612 + CLINCH1 launched (grips, knees, elbows, cuts with the doctor, ground elbows - measured first, two critics). GROUNDLADDER1 merged (the ladder on the page, his ? says STRIKE / PASS / SUBMIT / TAKEDOWN in TEST 2.1, gates 10/10) v0.609.26.",
   "last_working_commit": "Lean 4cd3b9fc9",
-  "verified_playable": "Builds/FightCamp.exe v0.609.24 10 Dec: md_kickarm / md_ground3d / md_clip ground / md_beatlist PASS on main.",
-  "next_action": "Collect NWGREY3 (wt/nwgrey1), GROUNDLADDER1 (wt/cage3d1) and CLINCH1 (wt/clinch1) when they land; his ground camera (Q-S294-459) -> wire it; CAREERMAP2; then CLINCH2 (the page and the game for knees / elbows / cuts) on his yes to the map; CAGEWALK1 and MENUFILM1 when a full worktree and RAM are free.",
+  "verified_playable": "Builds/FightCamp.exe v0.609.26 10 Dec: mmaduel_screen 3894/0, md_ground3d, md_hitfx, md_kickarm, check_web / kd20 / groundladder1 PASS on main.",
+  "next_action": "Collect NWGREY3 (wt/nwgrey1) and CLINCH1 (wt/clinch1) when they land; his ground camera (Q-S294-459) -> wire it; CAREERMAP2; then CLINCH2 (the page and the game for knees / elbows / cuts) on his yes to the map; CAGEWALK1 and MENUFILM1 when a full worktree and RAM are free.",
   "next_acceptance": "The 3D fight he plays in the .exe: hands on the kicks, the ground poses read right, a man on the fence stands on the fence; his eye closes each.",
   "incomplete_blocked": "Cage beats: caption only until CAGEWALK1. ARMSTRAIGHT 88 v 90. Camera B on the ground cuts the sitting mount's head (fit the ground lens when Q-459 is wired). The low kick's foot stops ~10 cm short of his leg on a blocked kick.",
   "awaiting_operator": "Q-S294-459 ground camera; his eye on the hit effect sheet (8787/review)."
@@ -2750,7 +2750,7 @@
    "id": "S612",
    "date": "2026-12-10",
    "model": "Fable 5.2",
-   "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); the hit effect rebuilt in 3D (HITFX3D1, his 'that looks silly'); .exe v0.609.25; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written. His Q-460 'add knees and elbows now i expect deep implentation and more features': CLINCH_SCOPE_S612 + CLINCH1 launched (grips, knees, elbows, cuts with the doctor, ground elbows - measured first, two critics)."
+   "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); the hit effect rebuilt in 3D (HITFX3D1, his 'that looks silly'); .exe v0.609.25; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written. His Q-460 'add knees and elbows now i expect deep implentation and more features': CLINCH_SCOPE_S612 + CLINCH1 launched (grips, knees, elbows, cuts with the doctor, ground elbows - measured first, two critics). GROUNDLADDER1 merged (the ladder on the page, his ? says STRIKE / PASS / SUBMIT / TAKEDOWN in TEST 2.1, gates 10/10) v0.609.26."
   }
  ],
  "blocked_on_operator": [],
@@ -5669,7 +5669,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-10",
+  "updated": "2026-12-10 19:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5957,15 +5957,9 @@
     "run": "NWGREY3"
    },
    {
-    "title": "Ground: the STRIKE / PASS / SUBMIT word under his ATTACK (measured first) and the position ladder on the page",
-    "who": "Opus 5.5 console worker (PC, terminal tab of S612)",
-    "started": "2026-12-10T17:01",
-    "run": "GROUNDLADDER1"
-   },
-   {
     "title": "Knees, elbows and a real clinch: grips, cuts and the doctor, ground elbows - the design map, measured first, two critics",
     "who": "Opus 5.5 console worker (PC, terminal tab of S612)",
-    "started": "2026-12-10T19:00",
+    "started": "2026-12-10T18:50",
     "run": "CLINCH1"
    }
   ],
@@ -6893,6 +6887,11 @@
   },
   "done_recently": [
    {
+    "title": "On the ground his ? says STRIKE / PASS / SUBMIT / TAKEDOWN, the ladder on the page (TEST 2.1)",
+    "who": "Opus 5.5 console worker (S612)",
+    "when": "2026-12-10"
+   },
+   {
     "title": "The hit in 3D is a real impact (your two marks)",
     "who": "Claude",
     "when": "2026-12-10"
@@ -6945,11 +6944,6 @@
    {
     "title": "Your fight shown in 3D: the beat list + the 3D view inside the fight screen (his 'Yes, go 3D')",
     "who": "Opus 5.5 console worker (PC, tab c3 of S611, wt/kd20 full checkout, branch fight3d1)",
-    "when": "2026-12-10"
-   },
-   {
-    "title": "The waiting fighters' bare feet point down like a dancer's: fix the take, re-render",
-    "who": "Opus 5.5 console worker (PC, tab c4 of S610, wt/kd20)",
     "when": "2026-12-10"
    }
   ],
@@ -7119,6 +7113,10 @@
     {
      "text": "Hit effect rebuilt in 3D",
      "who": "claude"
+    },
+    {
+     "text": "Ground word + page ladder merged",
+     "who": "agent"
     }
    ],
    "now": [
@@ -7934,7 +7932,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "Lean 4cd3b9fc9",
- "next_action": "Collect NWGREY3 (wt/nwgrey1), GROUNDLADDER1 (wt/cage3d1) and CLINCH1 (wt/clinch1) when they land; his ground camera (Q-S294-459) -> wire it; CAREERMAP2; then CLINCH2 (the page and the game for knees / elbows / cuts) on his yes to the map; CAGEWALK1 and MENUFILM1 when a full worktree and RAM are free.",
+ "next_action": "Collect NWGREY3 (wt/nwgrey1) and CLINCH1 (wt/clinch1) when they land; his ground camera (Q-S294-459) -> wire it; CAREERMAP2; then CLINCH2 (the page and the game for knees / elbows / cuts) on his yes to the map; CAGEWALK1 and MENUFILM1 when a full worktree and RAM are free.",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {

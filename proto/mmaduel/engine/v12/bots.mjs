@@ -86,7 +86,7 @@ export function belief(st, a, slotInfo, deckIds) {
     const c = st.C[id];
     if (c.kind === 'REACTION' || c.tell !== slotInfo.tell || (slotInfo.timing != null && c.timing !== slotInfo.timing)) continue;
     const kindB = st.rules.tellBand === 'kind' && slotInfo.band; // TOURNEY1 BANDK: strike or grapple, no zone
-    if (kindB) { if (kindBand(c) !== slotInfo.band) continue; } else if (slotInfo.band && bandOf(c) !== 'ANY' && !bandOf(c).includes(slotInfo.band)) continue; // MMACORE4 TELLBAND
+    if (kindB) { if (kindBand(c, st.rules) !== slotInfo.band) continue; } else if (slotInfo.band && bandOf(c) !== 'ANY' && !bandOf(c).includes(slotInfo.band)) continue; // MMACORE4 TELLBAND
     const n = cnt[id] - (out[id] || 0);
     if (n <= 0 || !placeOK(st, a, c)) continue;
     const w0 = n * (1 + 1.5 * (hist[id] || 0));

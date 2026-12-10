@@ -72,18 +72,6 @@
    "title": "Builds, round 3: grapplers that grow, skill trees and signature moves, the cap read against the best 20",
    "brief": "ops/research/TASK_NWGREY3.md"
   },
-  "GROUNDLADDER1": {
-   "id": "GROUNDLADDER1",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, terminal tab of S612)",
-   "worktree": "E:/FightCamp/wt/cage3d1",
-   "branch": "groundladder1",
-   "started": "2026-12-10T17:01",
-   "eta": "3-5 h",
-   "title": "Ground: the STRIKE / PASS / SUBMIT word under his ATTACK (measured first) and the position ladder on the page",
-   "brief": "ops/research/TASK_GROUNDLADDER1.md"
-  },
   "CLINCH1": {
    "id": "CLINCH1",
    "status": "running",

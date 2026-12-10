@@ -8,10 +8,27 @@ const O := preload("res://scripts/rules/mmaduel/MDOdds.gd")
 
 ## the 4 strip slots: null or {tell, timing, resolved, card (id if revealed), zone (if revealed), head[, band]}
 ## TOURNEY1 BANDK (engine v12/view.mjs kindBand): a strike or a feint shows STRIKE, any other attack GRAPPLE
-static func kind_band(c: Dictionary) -> String:
+static func kind_band(c: Dictionary, rules = null) -> String:
 	if c.kind == "STRIKE" or c.kind == "FEINT":
 		return "STRIKE"
-	return "PUSH" if c.get("family", "") == "MOVEMENT" else "GRAPPLE"   # S610 BANDFIX: Cage Cut is a push, not a grapple
+	if c.get("family", "") == "MOVEMENT":
+		return "PUSH"   # S610 BANDFIX: Cage Cut is a push, not a grapple
+	if rules is Dictionary and rules.get("tellGround", 0):
+		return ground_word(c)
+	return "GRAPPLE"
+
+
+## GROUNDLADDER1 (owner Q-S294-454 "Yes, ladder + words"; rules.tellGround, off by default; engine v12/view.mjs groundWord):
+## a grapple attack names its kind - SUBMIT, PASS (a position climb), TAKEDOWN (a takedown, a throw, Pull Guard); the clinch
+## entry stays GRAPPLE. Read from the card (kind, attack_family).
+static func ground_word(c: Dictionary) -> String:
+	if c.kind == "SUB":
+		return "SUBMIT"
+	if str(c.get("attack_family", "")) == "POSITION_ADVANCE":
+		return "PASS"
+	if c.kind == "TAKEDOWN" or c.kind == "PULL_GUARD":
+		return "TAKEDOWN"
+	return "GRAPPLE"
 
 
 static func public_strip(st: Dictionary) -> Array:
@@ -30,7 +47,7 @@ static func public_strip(st: Dictionary) -> Array:
 			var e: Dictionary = {"tell": s.tell, "timing": s.timing, "resolved": s.get("resolved", false),
 				"card": st.inst[s.iid] if rev else null, "zone": s.zone if rev else null, "head": true if x == s.start and rev else null}
 			if band_kind and s.tell == "ATTACK":
-				e.band = kind_band(st.C[st.inst[s.iid]])
+				e.band = kind_band(st.C[st.inst[s.iid]], st.rules)
 			elif band_on and s.tell == "ATTACK":
 				e.band = s.zone if s.zone != null and s.zone != "" else "GRAPPLE"
 			if hide:

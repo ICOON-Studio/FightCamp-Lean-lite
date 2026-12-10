@@ -12,6 +12,7 @@ import { logLines } from './flog.mjs';
 import { rangeFacts } from './fivefix.mjs';
 import { oddsFor } from '../engine/v12/odds.mjs';
 import { toFrame } from './stage.mjs';
+import { renderLadder } from './groundladder.mjs';   // GROUNDLADDER1: the ground ladder at the stage's bottom
 const H = { frame: null, U: null, stage: null, open: false, duel: null };
 const $ = (s) => H.frame.querySelector(s);
 const strip = (t) => String(t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
@@ -54,6 +55,7 @@ export function renderClean(U, s, upto) {
   let t = ''; for (let i = L.length - 1; i >= 0 && !t; i--) if (!/^turn/.test(L[i].cls)) t = strip(L[i].html);
   $('#flast .ltxt').textContent = t;
   guardMeter(U, s, upto);
+  renderLadder(H.frame, U, s);
 }
 
 // ---- the slim position line (was the STANDING / range / reach box in the stage's corner)

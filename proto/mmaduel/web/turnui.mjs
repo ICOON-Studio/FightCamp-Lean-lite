@@ -65,10 +65,10 @@ export function cells(U, s, q) {
 }
 
 // TOURNEY1 (TEST 1.6, a hint on each ?): what the ? shows of his hidden card, the engine's own public strip rule (v12/view.mjs)
-const BANDW = { STRIKE: 'STRIKE', GRAPPLE: 'GRAPPLE', PUSH: 'PUSH', HEAD: 'HEAD', BODY: 'BODY', LEGS: 'LEGS' };
+const BANDW = { STRIKE: 'STRIKE', GRAPPLE: 'GRAPPLE', PUSH: 'PUSH', HEAD: 'HEAD', BODY: 'BODY', LEGS: 'LEGS', SUBMIT: 'SUBMIT', PASS: 'PASS', TAKEDOWN: 'TAKEDOWN' }; // GROUNDLADDER1: tellGround's words
 export function bandOf(R, x, card) {
   if (!R.tellBand || x.tell !== 'ATTACK') return null;
-  return BANDW[R.tellBand === 'kind' ? kindBand(card) : x.zone || 'GRAPPLE'];
+  return BANDW[R.tellBand === 'kind' ? kindBand(card, R) : x.zone || 'GRAPPLE'];
 }
 // ---- the left panel
 // A card that only works if an earlier strip card works says so (else it fizzles: no breath spent, the card is lost).

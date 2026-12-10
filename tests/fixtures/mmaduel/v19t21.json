@@ -271,7 +271,8 @@
   "standNoDmg": 5,
   "recFloor": 1,
   "recFloorStanding": 1,
-  "breathe": 2
+  "breathe": 2,
+  "tellGround": 1
  },
  "parts": [
   "v19t21_p00.json",

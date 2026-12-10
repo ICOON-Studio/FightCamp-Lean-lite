@@ -28701,6 +28701,19 @@
    "title": "The fight scene, not the menus: lower ropes, bigger men, panels to tooltips / log window, card hovers, a Guard meter",
    "brief": "ops/research/TASK_HUDCLEAN1.md",
    "note": "merged S611 5a742cf13 (v0.609.15); row cleared S612"
+  },
+  {
+   "id": "GROUNDLADDER1",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, terminal tab of S612)",
+   "worktree": "E:/FightCamp/wt/cage3d1",
+   "branch": "groundladder1",
+   "started": "2026-12-10T17:01",
+   "eta": "3-5 h",
+   "title": "Ground: the STRIKE / PASS / SUBMIT word under his ATTACK (measured first) and the position ladder on the page",
+   "brief": "ops/research/TASK_GROUNDLADDER1.md",
+   "note": "merged S612 d23992f07 (v0.609.26): tellGround in TEST 2.1, gates 10/10"
   }
  ],
  "KNOWBUILD1": {

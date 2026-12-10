@@ -1,4 +1,6 @@
-S612 build (10 Dec, evening) - THE CAGE, THE GROUND IN 3D, HANDS ON THE KICKS (game v0.609.25; the 3D is in the .exe only)
+S612 build (10 Dec, evening) - THE CAGE, THE GROUND IN 3D, HANDS ON THE KICKS (game v0.609.26; the 3D is in the .exe only; the ladder and the word are on the page too)
+N00. ON THE GROUND, pick RULES - TEST 2.1: his hidden ATTACK says STRIKE, PASS, SUBMIT or TAKEDOWN (your "Yes, ladder + words"),
+    and the ladder shows the road on top, the finishes, and the bottom man's ways out. All 10 balance checks pass with it.
 N0. LAND A PUNCH OR A KICK: the hit is an impact in the 3D scene now - streaks thrown back off him, a ring on a power shot,
     yellow and big on a crit, sweat off a head shot (your "that looks silly" / "improve the hit effect").
 N1. Throw a LOW KICK (Kickboxer) and look at your man: his kicking-side arm swings and his other hand guards his face (your

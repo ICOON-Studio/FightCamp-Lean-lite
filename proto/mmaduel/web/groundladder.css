@@ -1,0 +1,22 @@
+/* GROUNDLADDER1: the ground ladder at the stage's top, right of the position line, above the men (groundladder.mjs; at the
+   bottom it sat on the men's feet in the open guard). No plate under the strip: only the five small
+   boxes cover the stage; the words are outlined like the log's last line. No glow. */
+#gladder { position: absolute; left: 300px; top: 40px; height: 66px; display: flex; align-items: flex-start; z-index: 3; pointer-events: none;
+  color: #dfe6f1; paint-order: stroke fill; -webkit-text-stroke: 2px rgba(0, 0, 0, .8); }
+#gladder.hidden { display: none; }
+#gladder .glwho { width: 150px; display: flex; flex-direction: column; padding-top: 2px; }
+#gladder .glwho b { font: 19px Bebas, Impact, sans-serif; letter-spacing: 1px; color: var(--gold); }
+#gladder .glwho small { font: 12px Bebas, Impact, sans-serif; letter-spacing: 1px; color: #9aa6b8; }
+#gladder .glp { position: relative; width: 122px; pointer-events: auto; }
+#gladder .glb { display: block; height: 28px; line-height: 28px; text-align: center; font: 17px Bebas, Impact, sans-serif; letter-spacing: 1px; color: #9aa6b8;
+  background: rgba(7, 9, 14, .86); border: 1px solid #4d5768; -webkit-text-stroke: 0; }
+#gladder .glp.on .glb { color: #fff; background: rgba(40, 32, 8, .94); border: 2px solid var(--gold); line-height: 26px; }
+#gladder .glp:hover .glb { border-color: #dfe6f1; }
+#gladder .glf { position: absolute; left: -40px; right: -40px; top: 31px; text-align: center; font-size: 13px; color: #ff8c84; white-space: nowrap; }
+#gladder .glo { position: absolute; left: -120px; right: -120px; top: 47px; text-align: center; font-size: 13px; color: #a9c6ff; white-space: nowrap; }
+#gladder .glf, #gladder .glo { pointer-events: none; }   /* words over the arena, not panels: the hover is the place's box */
+#gladder .gla { width: 108px; height: 28px; position: relative; }
+#gladder .gla span { position: absolute; left: 0; right: 0; top: -3px; text-align: center; font-size: 13px; color: #c9d3e2; white-space: nowrap; }
+#gladder .gla i { position: absolute; left: 8px; right: 12px; top: 19px; height: 2px; background: #6b7588; }
+#gladder .gla i::after { content: ''; position: absolute; right: -8px; top: -4px; border: 5px solid transparent; border-left: 8px solid #6b7588; border-right: 0; }
+#gladder .gla.next span { color: var(--gold); } #gladder .gla.next i { background: var(--gold); } #gladder .gla.next i::after { border-left-color: var(--gold); }

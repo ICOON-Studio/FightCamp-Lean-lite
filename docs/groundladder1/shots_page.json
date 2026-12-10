@@ -1,0 +1,159 @@
+{
+ "open_guard": {
+  "seed": 400,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 4.3,
+   "by": {
+    "flast": 52,
+    "gladder": 30,
+    "badge": 12
+   },
+   "men": []
+  },
+  "cut": [],
+  "ladder": {
+   "shown": true,
+   "boxesPct": 1.95,
+   "stripPct": 8.99,
+   "rect": [
+    300,
+    190,
+    1492,
+    256
+   ],
+   "lit": "CLOSED GUARD\nARMBAR (BOTTOM) \u00b7 TRIANGLE (BOTTOM)\nHIS WAY OUT: Technical Stand-Up \u2192 FEET \u00b7 Hip Escape \u2192 GUARD",
+   "text": "YOU ON TOP THE ROAD ON TOP CLOSED GUARD ARMBAR (BOTTOM) \u00b7 TRIANGLE (BOTTOM) HIS WAY OUT: Technical Stand-Up \u2192 FEET \u00b7 Hip Escape \u2192 GUARD Guard Pass HALF GUARD Half-Guard Pass SIDE CONTROL Mount Advance MOUNT ARMBAR Take the Back BACK REAR NAKED"
+  }
+ },
+ "half_guard": {
+  "seed": 400,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 3.6,
+   "by": {
+    "flast": 38,
+    "gladder": 30,
+    "badge": 11
+   },
+   "men": []
+  },
+  "cut": [],
+  "ladder": {
+   "shown": true,
+   "boxesPct": 1.95,
+   "stripPct": 8.99,
+   "rect": [
+    300,
+    190,
+    1492,
+    256
+   ],
+   "lit": "HALF GUARD\nHIS WAY OUT: Hip Escape \u2192 GUARD \u00b7 Technical Stand-Up \u2192 FEET",
+   "text": "YOU ON TOP THE ROAD ON TOP GUARD ARMBAR (BOTTOM) \u00b7 TRIANGLE (BOTTOM) Guard Pass HALF GUARD HIS WAY OUT: Hip Escape \u2192 GUARD \u00b7 Technical Stand-Up \u2192 FEET Half-Guard Pass SIDE CONTROL Mount Advance MOUNT ARMBAR Take the Back BACK REAR NAKED"
+  }
+ },
+ "mount": {
+  "seed": 400,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 4.1,
+   "by": {
+    "flast": 52,
+    "gladder": 30,
+    "badge": 9
+   },
+   "men": []
+  },
+  "cut": [],
+  "ladder": {
+   "shown": true,
+   "boxesPct": 1.95,
+   "stripPct": 8.99,
+   "rect": [
+    300,
+    190,
+    1492,
+    256
+   ],
+   "lit": "MOUNT\nARMBAR\nYOUR WAY OUT: Hip Escape \u2192 HALF GUARD \u00b7 Bridge Escape \u2192 GUARD \u00b7 Technical Stand-Up \u2192 FEET",
+   "text": "HE IS ON TOP THE ROAD ON TOP GUARD ARMBAR (BOTTOM) \u00b7 TRIANGLE (BOTTOM) Guard Pass HALF GUARD Half-Guard Pass SIDE CONTROL Mount Advance MOUNT ARMBAR YOUR WAY OUT: Hip Escape \u2192 HALF GUARD \u00b7 Bridge Escape \u2192 GUARD \u00b7 Technical Stand-Up \u2192 FEET Take the Back BACK REAR NAKED"
+  }
+ },
+ "standing": {
+  "seed": 400,
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 1.3,
+   "by": {
+    "badge": 14,
+    "flast": 14
+   },
+   "men": [
+    [
+     "zones art you",
+     232,
+     606,
+     374
+    ],
+    [
+     "zones art him",
+     249,
+     603,
+     354
+    ]
+   ]
+  },
+  "cut": [],
+  "ladder": {
+   "shown": false
+  }
+ },
+ "word_tg": {
+  "seed": 400,
+  "tells": [
+   "ATTACK \u00b7 STRIKE",
+   "NO ATTACK",
+   "ATTACK \u00b7 PASS"
+  ],
+  "measure": {
+   "band": [
+    184,
+    640
+   ],
+   "coverPct": 2.6,
+   "by": {
+    "gladder": 30,
+    "flast": 16,
+    "badge": 11
+   },
+   "men": []
+  },
+  "cut": [],
+  "ladder": {
+   "shown": true,
+   "boxesPct": 1.95,
+   "stripPct": 8.99,
+   "rect": [
+    300,
+    190,
+    1492,
+    256
+   ],
+   "lit": "GUARD\nARMBAR (BOTTOM) \u00b7 TRIANGLE (BOTTOM)\nHIS WAY OUT: Technical Stand-Up \u2192 FEET \u00b7 Hip Escape \u2192 GUARD",
+   "text": "YOU ON TOP THE ROAD ON TOP GUARD ARMBAR (BOTTOM) \u00b7 TRIANGLE (BOTTOM) HIS WAY OUT: Technical Stand-Up \u2192 FEET \u00b7 Hip Escape \u2192 GUARD Guard Pass HALF GUARD Half-Guard Pass SIDE CONTROL Mount Advance MOUNT ARMBAR Take the Back BACK REAR NAKED"
+  }
+ }
+}

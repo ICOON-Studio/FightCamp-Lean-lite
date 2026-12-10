@@ -8,8 +8,8 @@ correction layer in scripts/fight3d.)
 
 ## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
 
-## STATE: .exe v0.609.25 (Builds/, 10 Dec ~18:50, check Builds/VERSION.txt; v0.609.24 was 17:18): 3D fight in a cage incl. the ground, camera B, hands on the kicks, the open
-guard and mount re-picked); online test v0.609.17 (the page; 3D is .exe only - the 3D lines .18-.24 were not published).
+## STATE: .exe v0.609.26 (Builds/, 10 Dec ~19:45, check Builds/VERSION.txt): 3D fight in a cage incl. the ground, camera B, hands on the kicks, the open
+guard and mount re-picked); online test: published v0.609.26 in S612 (check the PUBLISHED line of publish_test_page.py; 3D is .exe only).
 - RULES: LIVE 1.9; TEST 2.1 on the rules row. LIVE only on his yes.
 - 3D fight: FIGHT3D1/2 + camera B + CAGE3D1 (cage) + GROUND3D1 (ground on our men, ladder strip, ground camera A by default).
   Open: ARMSTRAIGHT 88% v 90% (player2_test); camera B on the ground cuts the sitting mount's head (fit the ground lens when
@@ -45,6 +45,12 @@ guard and mount re-picked); online test v0.609.17 (the page; 3D is .exe only - t
   rest as small stops with hover text, the ladder in its own window; the current picture is 36 boxes of small text).
 - His question "when knees and elbows will be implemented?": answered + board Q-S294-460 (clinch pack now / after the fight
   lock / with the Muay Thai deck); facts docs/kneeelbow/KNEES_ELBOWS_S612.md. Act on his answer.
+- GROUNDLADDER1 MERGED (d23992f07, v0.609.26): the ladder on the page and restyled in the game (the bottom man's ways out),
+  his ? on the ground says STRIKE / PASS / SUBMIT / TAKEDOWN (rule key tellGround, in TEST 2.1 only: gates 9/10 -> 10/10,
+  READCARD 7/7, Read premium 10.9 -> 11.4; BJJ now edges all three on this seed set - watch it). docs/GROUNDLADDER1_RESULT.md.
+  Left: no still of the word on the real 3D fight screen (the worker's windowed run crashed at start); the game ladder's small
+  outlined words under the boxes are hard to read (real_ground_godot.png) - a look pass. mmaduel_rules_match_test was run by the
+  worker (1088 bouts), not re-run after the merge. wt/cage3d1 is FREE (full, imported): use it for CAGEWALK1.
 - ActorCore "Lowcut R" is a low PUNCH, not a kick (foot rises 9 cm) - ops/research/ACTORCORE_S602.md corrected. There is no
   bought low kick; the Mixamo take stays (its own arm swing is fine once the hold is off it).
 - Tools: tools/kick_sheet.gd (a baked .res take, from= / to= window, flip=1 back view), tools/fight3d1_stills.gd move=<take>
@@ -53,10 +59,6 @@ guard and mount re-picked); online test v0.609.17 (the page; 3D is .exe only - t
 ## RUNNING (terminal tabs of S612; weekly quota, no API credit) - COLLECT WHEN THEY LAND
 - NWGREY3 (ops/research/TASK_NWGREY3.md): wt/nwgrey1, branch nwgrey3, tab "NWGREY3". Result docs/NWGREY3_RESULT.md, last line
   NWGREY3 DONE. Checks: check_nwgrey3 / 2 / 1, check_kd20, check_web; picture docs/nwgrey3/field.png.
-- GROUNDLADDER1 (ops/research/TASK_GROUNDLADDER1.md): wt/cage3d1, branch groundladder1, tab "GROUNDLADDER1": step 2 (the
-  STRIKE / PASS / SUBMIT / TAKEDOWN word as rule key tellGround, measured first on TEST 2.1), the ladder on the page, the word
-  in the game if the gates hold. Collect: read the tab and the diff, check_workflow, merge by diff, tests (mmaduel_screen,
-  mmaduel_rules_match, check_web), stills opened, version line, export, publish_test_page.py (page work).
 - CLINCH1 (ops/research/TASK_CLINCH1.md + CLINCH_SCOPE_S612.md), his Q-S294-460 "add knees and elbows now i expect deep
   implentation and more features": wt/clinch1 (sparse cone: proto ops docs tools tests scripts), branch clinch1, tab "CLINCH1".
   A design map + greybox probe + fixed-plan grid + two critics (depth 7). Result docs/CLINCH1_RESULT.md, map docs/CLINCH1_MAP.md.
@@ -90,5 +92,5 @@ the cards sheet is done.
 - The hidden-desktop runner prints nothing of Godot's output unless `--log=<file>`; a headless run of a stills tool hangs on
   its picture wait. `godot_slot.py run` of a hidden-desktop job can end "Segmentation fault" after the still is saved (rc
   noise: check the file).
-- E: 124 GB free. Worktrees: wt/nwgrey1 (NWGREY3, busy), wt/cage3d1 (GROUNDLADDER1, busy), wt/clinch1 (CLINCH1, busy, sparse),
+- E: 124 GB free. Worktrees: wt/nwgrey1 (NWGREY3, busy), wt/cage3d1 (FREE, full), wt/clinch1 (CLINCH1, busy, sparse),
   wt/ZIVA_LEAN (Ziva's, protected). The stage of S612 was shipped (`agent_comms.py ship`, 68f6c8a5ae09).
