@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Puncher's Chance - Layer 3: The World (WORLDMAP1)</title>
+<!-- WORLDMAP1 Layer 3 (S613): The World — painted atlas map drawn entirely by canvas code (no map tiles, no external art, no network).
+     Uses docs/careermap2/city.html's exact look, layout and canvas drawing helpers: simplified hand-written continents, 12 named fight
+     capitals (the homes of the arts), air and sea routes, open vs locked gates, and interactive hover panels. -->
+<style>
+@font-face { font-family: "Bebas"; src: url("../../proto/mmaduel/web/fonts/BebasNeue-Regular.ttf"); }
+@font-face { font-family: "Barlow"; src: url("../../proto/mmaduel/web/fonts/Barlow-SemiBold.ttf"); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; background: #12151a; color: #ece7da; font-family: "Barlow", "Segoe UI", Arial, sans-serif; position: relative; }
+.h { font-family: "Bebas", "Segoe UI", sans-serif; letter-spacing: 1px; font-weight: 400; }
+.top { position: absolute; left: 0; top: 0; width: 1920px; height: 70px; background: #181c23; border-bottom: 2px solid #2e3542; display: flex; align-items: center; padding: 0 28px; gap: 22px; }
+.me { display: flex; align-items: center; gap: 14px; }
+.me .face { width: 50px; height: 50px; border-radius: 50%; border: 2px solid #d2a84a; overflow: hidden; background: #2a3140; position: relative; }
+.me .face img { position: absolute; width: 150px; left: -44px; top: -27px; }
+.me .n { font-size: 30px; line-height: 1; }
+.me .s { font-size: 15px; color: #9aa3b0; margin-top: 2px; }
+.layers { display: flex; gap: 8px; margin-left: 16px; }
+.layers a { text-decoration: none; font-family: "Bebas"; letter-spacing: 1px; font-size: 21px; padding: 8px 15px 5px; border: 2px solid #3c4454; border-radius: 6px; color: #c5ccd6; background: #1b2028; }
+.layers a.on { border-color: #d2a84a; color: #15181d; background: #d2a84a; }
+.stats { margin-left: auto; display: flex; gap: 28px; align-items: center; }
+.stat .k { font-size: 13px; color: #9aa3b0; letter-spacing: 1px; }
+.stat .v { font-size: 28px; line-height: 1; }
+.hbar { width: 170px; height: 12px; background: #2a303b; border-radius: 6px; position: relative; margin-top: 7px; }
+.hbar i { position: absolute; left: 0; top: 0; bottom: 0; width: 92%; background: #6fbf73; border-radius: 6px; }
+.btn { font-family: "Bebas"; letter-spacing: 1px; font-size: 22px; padding: 9px 16px 6px; border: 2px solid #4a5364; border-radius: 6px; color: #ece7da; background: #20252e; }
+.btn b { color: #d2a84a; font-weight: 400; }
+
+#cv, #ov { position: absolute; left: 0; top: 70px; width: 1400px; height: 1010px; }
+.stop { cursor: pointer; }
+
+.col { position: absolute; left: 1400px; top: 70px; width: 520px; height: 1010px; background: #171b21; border-left: 2px solid #2e3542; padding: 14px 20px 0; }
+.col .hd { display: flex; align-items: baseline; gap: 12px; height: 44px; }
+.col .hd .h { font-size: 38px; color: #d2a84a; line-height: 1; }
+.col .hd span { font-size: 16px; color: #9aa3b0; }
+.card { width: 480px; height: 288px; background: #1b2028; border: 2px solid #343c4a; border-radius: 10px; overflow: hidden; display: flex; margin-bottom: 14px; }
+.card .pic { width: 168px; height: 100%; position: relative; overflow: hidden; background: #262c37; flex: none; }
+.card .pic .flagbg { position: absolute; inset: 0; opacity: .5; }
+.card .pic img { position: absolute; width: 380px; left: -100px; top: -34px; }
+.card .txt { padding: 14px 18px 16px; flex: 1; display: flex; flex-direction: column; }
+.card .name { font-size: 36px; line-height: .95; }
+.from { display: flex; align-items: center; gap: 9px; font-size: 17px; color: #c5ccd6; margin: 3px 0 8px; }
+.flag { width: 28px; height: 19px; border-radius: 2px; overflow: hidden; display: inline-flex; flex: none; border: 1px solid #0006; }
+.flag.h3 { flex-direction: column; }
+.flag i { flex: 1; display: block; }
+.fact { display: flex; align-items: baseline; padding: 6px 0; border-top: 1px solid #2c3340; }
+.fact .k { width: 92px; font-size: 13px; letter-spacing: 1px; color: #9aa3b0; flex: none; }
+.fact .v { font-size: 18px; }
+.low { color: #6fbf73; } .mid { color: #e0a23c; } .high { color: #e06553; } .gold { color: #d2a84a; } .dim { color: #9aa3b0; }
+.go { margin-top: auto; font-family: "Bebas"; font-size: 26px; letter-spacing: 1.5px; text-align: center; padding: 9px 0 5px; border-radius: 7px; background: #d2a84a; color: #15181d; }
+.end { width: 480px; height: 226px; background: #1b2028; border: 2px solid #6d5a2c; border-radius: 10px; overflow: hidden; display: flex; }
+.end .pic { width: 150px; position: relative; overflow: hidden; background: #262c37; flex: none; }
+.end .pic img { position: absolute; width: 330px; left: -88px; top: -26px; }
+.end .t { padding: 14px 16px 12px 16px; flex: 1; }
+.end .lab { font-size: 22px; color: #9aa3b0; line-height: 1; }
+.end .name { font-size: 34px; line-height: 1; margin-top: 4px; }
+.pips { display: flex; gap: 6px; margin: 10px 0 8px; }
+.pips i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #55607a; display: block; }
+.pips i.w { background: #d2a84a; border-color: #d2a84a; }
+.pips i.n { border-color: #d2a84a; border-style: dashed; }
+.pips i.c { border-radius: 6px; border-color: #d2a84a; }
+.end .say { font-size: 17px; line-height: 1.25; color: #c5ccd6; }
+.end .say b { color: #ece7da; font-weight: 600; }
+
+#tip { position: absolute; display: none; background: #0f1216; border: 2px solid #d2a84a; border-radius: 8px; padding: 12px 16px; width: 312px; z-index: 9; pointer-events: none; }
+#tip .tn { font-family: "Bebas"; font-size: 28px; line-height: 1; letter-spacing: 1px; }
+#tip .tk { font-size: 15px; color: #d2a84a; margin: 3px 0 7px; }
+#tip .tl { font-size: 17px; line-height: 1.32; color: #ece7da; }
+#tip .tc { font-size: 15px; line-height: 1.3; color: #9aa3b0; margin-top: 7px; padding-top: 6px; border-top: 1px solid #2c3340; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="me">
+    <div class="face"><img src="../../assets/ui/art/fullbody/mh_boxer_03.png" alt=""></div>
+    <div><div class="n h">ALEX MERCER</div><div class="s">World No. 6 &middot; National Champ &middot; 22 wins, 3 losses &middot; age 25</div></div>
+  </div>
+  <div class="layers">
+    <a href="city.html">1 CITY</a>
+    <a href="country.html">2 COUNTRY</a>
+    <a class="on" href="world.html">3 WORLD</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k">HEALTH 92%</div><div class="hbar"><i></i></div></div>
+    <div class="stat"><div class="k">PURSE</div><div class="v h">$410</div></div>
+    <div class="stat"><div class="k">DECK</div><div class="v h">18 CARDS</div></div>
+    <div class="btn">TRIPS <b>1 / 2</b></div>
+    <div class="btn">WORLD <b>NO. 6</b></div>
+  </div>
+</div>
+
+<canvas id="cv" width="1400" height="1010"></canvas>
+<svg id="ov" viewBox="0 0 1400 1010" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="c28"><circle r="27"/></clipPath></defs>
+  <g id="route"></g><g id="labels"></g><g id="stops"></g><g id="demo"></g>
+</svg>
+
+<div class="col">
+  <div class="hd"><div class="h">FLY ANYWHERE</div><span>From London &middot; 10 capitals open</span></div>
+  <div class="card">
+    <div class="pic"><div class="flagbg" style="background:linear-gradient(135deg,#009c3b 0 42%,#ffdf00 42% 62%,#002776 62%)"></div><img src="../../assets/ui/art/fullbody/mh_boxer_01.png" alt=""></div>
+    <div class="txt">
+      <div class="name h">RIO DE JANEIRO</div>
+      <div class="from"><span class="flag h3"><i style="background:#009c3b"></i><i style="background:#ffdf00"></i><i style="background:#002776"></i></span>Brazil &middot; Home of BJJ</div>
+      <div class="fact"><div class="k">FLIGHT</div><div class="v">$180 &middot; <span class="mid">-5% Wear</span></div></div>
+      <div class="fact"><div class="k">YOU GAIN</div><div class="v">BJJ Belt Exam + Guard Teacher</div></div>
+      <div class="fact"><div class="k">UNLOCKS</div><div class="v">Opens <span class="gold">Caucasus</span> Sambo Camp</div></div>
+      <div class="go">FLY TO RIO ($180)</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="pic"><div class="flagbg" style="background:linear-gradient(90deg,#008751 0 33.3%,#f4f4f0 33.3% 66.6%,#008751 66.6%)"></div><img src="../../assets/ui/art/fullbody/mh_boxer_07.png" alt=""></div>
+    <div class="txt">
+      <div class="name h">LAGOS</div>
+      <div class="from"><span class="flag"><i style="background:#008751"></i><i style="background:#f4f4f0"></i><i style="background:#008751"></i></span>Nigeria &middot; Short-Notice Main</div>
+      <div class="fact"><div class="k">FLIGHT</div><div class="v">$180 &middot; <span class="high">High danger</span></div></div>
+      <div class="fact"><div class="k">YOU WIN</div><div class="v">$240, <span class="gold">rare</span> card, World No. 4</div></div>
+      <div class="fact"><div class="k">UNLOCKS</div><div class="v">Opens <span class="gold">Tokyo</span> Dojo (Top 5)</div></div>
+      <div class="go">FLY TO LAGOS ($180)</div>
+    </div>
+  </div>
+  <div class="end">
+    <div class="pic"><div style="position:absolute;inset:0;opacity:.5;background:linear-gradient(#a51931 0 16.6%,#f4f5f8 16.6% 33.3%,#2d2a4a 33.3% 66.6%,#f4f5f8 66.6% 83.3%,#a51931 83.3%)"></div><img src="../../assets/ui/art/fullbody/mh_boxer_08.png" alt=""></div>
+    <div class="t">
+      <div class="lab h">WORLD CHAMPION &middot; BANGKOK</div>
+      <div class="name h">SOMCHAI RATTANA</div>
+      <div class="from"><span class="flag h3"><i style="background:#a51931"></i><i style="background:#f4f5f8"></i><i style="background:#2d2a4a;flex:2"></i><i style="background:#f4f5f8"></i><i style="background:#a51931"></i></span>Thailand &middot; Muay Thai</div>
+      <div class="pips"><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="n"></i><i></i><i class="c"></i></div>
+      <div class="say"><b>5 wins met.</b> Fly to Bangkok ($260) any time this season to fight for the World Belt.</div>
+    </div>
+  </div>
+</div>
+
+<div id="tip"><div class="tn"></div><div class="tk"></div><div class="tl"></div><div class="tc"></div></div>
+
+<script>
+// ------------------------------------------------------------------ painted world atlas (simplified hand-written continents, city.html helpers)
+const W = 1400, H = 1010, cv = document.getElementById('cv'), c = cv.getContext('2d');
+let seed = 823;
+const R = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const rr = (a, b) => a + (b - a) * R();
+const pick = (a) => a[Math.floor(R() * a.length)];
+function cat(p, seg, closed) {
+  const o = [], n = p.length, g = (i) => closed ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))];
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const a = g(i - 1), b = g(i), d = g(i + 1), e = g(i + 2);
+    for (let s = 0; s < seg; s++) {
+      const t = s / seg, t2 = t * t, t3 = t2 * t;
+      o.push([0.5 * (2 * b[0] + (-a[0] + d[0]) * t + (2 * a[0] - 5 * b[0] + 4 * d[0] - e[0]) * t2 + (-a[0] + 3 * b[0] - 3 * d[0] + e[0]) * t3),
+              0.5 * (2 * b[1] + (-a[1] + d[1]) * t + (2 * a[1] - 5 * b[1] + 4 * d[1] - e[1]) * t2 + (-a[1] + 3 * b[1] - 3 * d[1] + e[1]) * t3)]);
+    }
+  }
+  if (!closed) o.push(p[n - 1]);
+  return o;
+}
+const pathOf = (pts, close) => { const q = new Path2D(); pts.forEach((p, i) => i ? q.lineTo(p[0], p[1]) : q.moveTo(p[0], p[1])); if (close) q.closePath(); return q; };
+
+// hand-written simplified continent polygons (recognisable atlas silhouettes, zero external map data)
+const LAND_RAW = [
+  // North & Central America
+  [[52, 178], [118, 138], [192, 146], [268, 126], [358, 132], [422, 172], [468, 228], [442, 286], [392, 340], [362, 384], [344, 438], [322, 418], [286, 436], [298, 490], [346, 534], [392, 558], [380, 574], [326, 540], [250, 494], [198, 424], [170, 344], [142, 256], [80, 224]],
+  // Greenland
+  [[472, 92], [552, 74], [594, 122], [550, 186], [496, 174], [468, 126]],
+  // Cuba
+  [[338, 464], [388, 466], [394, 480], [342, 478]],
+  // South America
+  [[396, 562], [460, 566], [526, 614], [566, 670], [532, 740], [488, 808], [450, 876], [424, 868], [412, 774], [396, 686], [378, 616]],
+  // Great Britain & Ireland
+  [[614, 252], [644, 244], [654, 294], [622, 306], [608, 284]],
+  // Eurasia (Europe + Russia + Middle East + India + East & SE Asia)
+  [[608, 348], [650, 342], [670, 308], [696, 268], [728, 254], [716, 206], [750, 142], [814, 132], [808, 202], [776, 232], [838, 174], [948, 140], [1088, 136], [1230, 154], [1346, 188], [1324, 246], [1262, 268], [1212, 314], [1180, 342], [1188, 392], [1152, 438], [1110, 476], [1096, 516], [1068, 536], [1062, 578], [1042, 576], [1034, 520], [1010, 492], [982, 488], [956, 558], [932, 554], [910, 482], [868, 462], [882, 504], [830, 524], [792, 456], [812, 396], [766, 394], [735, 368], [708, 392], [696, 362], [662, 368], [632, 394], [606, 386]],
+  // Japan
+  [[1240, 326], [1266, 336], [1260, 378], [1228, 406], [1216, 392], [1236, 358]],
+  // Indonesia & New Guinea
+  [[1044, 608], [1124, 636], [1118, 650], [1036, 622]],
+  [[1132, 592], [1172, 596], [1168, 624], [1130, 618]],
+  [[1214, 622], [1286, 640], [1278, 656], [1210, 638]],
+  // Africa
+  [[608, 412], [676, 408], [750, 424], [792, 444], [826, 518], [862, 546], [832, 624], [808, 706], [766, 780], [734, 782], [706, 698], [696, 608], [648, 592], [594, 558], [580, 494], [598, 444]],
+  // Madagascar
+  [[834, 678], [852, 686], [844, 738], [826, 732]],
+  // Australia
+  [[1144, 706], [1218, 684], [1288, 718], [1302, 786], [1256, 824], [1186, 804], [1134, 786], [1128, 736]],
+  // New Zealand
+  [[1342, 816], [1362, 826], [1346, 874], [1328, 864]]
+];
+const landPaths = LAND_RAW.map((poly) => pathOf(cat(poly, 7, true).map((p) => [p[0] + rr(-1.4, 1.4), p[1] + rr(-1.4, 1.4)]), true));
+const allLand = new Path2D();
+landPaths.forEach((p) => allLand.addPath(p));
+const onLand = (x, y) => c.isPointInPath(allLand, x, y);
+
+// sea with subtle vintage atlas graticule + glowing shallows + wave arcs
+let g = c.createLinearGradient(0, 0, 1400, 1010); g.addColorStop(0, '#277290'); g.addColorStop(0.5, '#3b92a8'); g.addColorStop(1, '#297692'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+c.save(); c.filter = 'blur(18px)';
+for (let i = 0; i < 210; i++) { c.fillStyle = R() < 0.5 ? 'rgba(18,66,96,.13)' : 'rgba(150,220,222,.10)'; c.beginPath(); c.ellipse(rr(0, W), rr(0, H), rr(40, 140), rr(20, 72), rr(0, 3.1), 0, 6.3); c.fill(); }
+c.filter = 'blur(6px)'; c.lineJoin = 'round';
+for (const [w, col] of [[44, 'rgba(105,196,202,.32)'], [24, 'rgba(150,222,214,.42)'], [12, 'rgba(206,238,222,.54)']]) { c.lineWidth = w; c.strokeStyle = col; landPaths.forEach((p) => c.stroke(p)); }
+c.restore();
+
+// faint atlas latitude/longitude grid over the ocean
+c.save(); c.strokeStyle = 'rgba(244,236,210,.13)'; c.lineWidth = 1;
+for (let x = 140; x < W; x += 140) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+for (let y = 140; y < H; y += 140) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+c.strokeStyle = 'rgba(244,236,210,.22)'; c.setLineDash([6, 6]);
+c.beginPath(); c.moveTo(0, 565); c.lineTo(W, 565); c.stroke(); // equator
+c.restore();
+
+c.strokeStyle = 'rgba(255,255,255,.20)'; c.lineWidth = 1.1;
+for (let i = 0; i < 540; i++) { const x = rr(0, W), y = rr(0, H); if (onLand(x, y)) continue; c.beginPath(); c.arc(x, y, rr(3.5, 8), Math.PI * 1.15, Math.PI * 1.85); c.stroke(); }
+
+// continents painted with biome washes (Sahara/Arabia/Outback ochre, Amazon/SE Asia lush green, northern sage)
+c.save(); c.clip(allLand);
+c.fillStyle = '#88a15c'; c.fillRect(0, 0, W, H);
+c.filter = 'blur(20px)';
+for (let i = 0; i < 520; i++) {
+  const x = rr(40, 1360), y = rr(80, 880);
+  const desert = (x > 580 && x < 890 && y > 410 && y < 535) || (x > 1130 && x < 1290 && y > 700 && y < 815) || (x > 890 && x < 1120 && y > 315 && y < 410);
+  const jungle = (x > 390 && x < 545 && y > 575 && y < 685) || (x > 1015 && x < 1180 && y > 480 && y < 655) || (x > 645 && x < 800 && y > 545 && y < 640);
+  const north = y < 225;
+  c.fillStyle = desert
+    ? pick(['rgba(216,192,126,.65)', 'rgba(202,172,110,.58)', 'rgba(226,204,142,.55)'])
+    : jungle
+      ? pick(['rgba(72,116,58,.58)', 'rgba(84,132,64,.54)', 'rgba(64,106,52,.50)'])
+      : north
+        ? pick(['rgba(176,190,146,.52)', 'rgba(154,174,126,.48)'])
+        : pick(['rgba(104,142,74,.48)', 'rgba(152,174,98,.48)', 'rgba(184,184,114,.40)']);
+  c.beginPath(); c.ellipse(x, y, rr(26, 86), rr(18, 60), rr(0, 3.1), 0, 6.3); c.fill();
+}
+c.filter = 'none';
+
+// painted mountain chains (Rockies, Andes, Alps, Caucasus, Himalayas)
+function mtn(x, y, s) {
+  c.fillStyle = 'rgba(108,88,60,.30)';
+  c.beginPath(); c.moveTo(x - 12 * s, y + 5 * s); c.lineTo(x, y - 9 * s); c.lineTo(x + 13 * s, y + 5 * s); c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(60,48,30,.56)'; c.lineWidth = 1.3;
+  c.beginPath(); c.moveTo(x - 12 * s, y + 5 * s); c.lineTo(x, y - 9 * s); c.lineTo(x + 13 * s, y + 5 * s); c.stroke();
+}
+const RANGES = [
+  [185, 240, 235, 390, 12], // Rockies
+  [400, 620, 445, 835, 14], // Andes
+  [695, 330, 760, 345, 7],  // Alps
+  [828, 330, 882, 348, 7],  // Caucasus
+  [930, 402, 1058, 438, 16] // Himalayas
+];
+for (const [x1, y1, x2, y2, n] of RANGES) {
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1), x = x1 + (x2 - x1) * t + rr(-10, 10), y = y1 + (y2 - y1) * t + rr(-8, 8);
+    if (onLand(x, y)) mtn(x, y, rr(0.75, 1.15));
+  }
+}
+
+// tiny painted woods clusters across temperate & tropical zones
+for (let i = 0, made = 0; i < 900 && made < 95; i++) {
+  const x = rr(90, 1320), y = rr(150, 820);
+  if (!onLand(x, y) || (x > 580 && x < 880 && y > 415 && y < 525) || (x > 1140 && x < 1265 && y > 710 && y < 790)) continue;
+  made++;
+  for (let k = 0; k < 5; k++) {
+    const tx = x + rr(-12, 12), ty = y + rr(-9, 9), r = rr(2.2, 3.6);
+    c.fillStyle = '#3f6b3b'; c.beginPath(); c.arc(tx, ty, r, 0, 6.3); c.fill();
+    c.fillStyle = '#5f8f4c'; c.beginPath(); c.arc(tx - 0.6, ty - 0.8, r * 0.5, 0, 6.3); c.fill();
+  }
+}
+
+// sandy coastal edge clipped inside continents
+c.lineJoin = 'round'; c.lineWidth = 7; c.strokeStyle = 'rgba(230,216,168,.88)';
+landPaths.forEach((p) => c.stroke(p));
+c.restore();
+
+// crisp ink continent outlines
+c.lineWidth = 1.5; c.strokeStyle = 'rgba(46,68,60,.82)';
+landPaths.forEach((p) => c.stroke(p));
+
+// tiny ships along sea lanes
+function boat(x, y, a, s) {
+  c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s);
+  c.fillStyle = 'rgba(10,40,60,.3)'; c.beginPath(); c.ellipse(1.5, 2.5, 11, 4, 0, 0, 6.3); c.fill();
+  c.fillStyle = '#6b4a32'; c.beginPath(); c.moveTo(-11, 0); c.quadraticCurveTo(-4, -5, 11, 0); c.quadraticCurveTo(-4, 5, -11, 0); c.fill();
+  c.fillStyle = '#f4efe0'; c.strokeStyle = 'rgba(60,50,40,.6)'; c.lineWidth = 0.7; c.beginPath(); c.moveTo(-3, -1); c.quadraticCurveTo(2, -9, 6, -1); c.closePath(); c.fill(); c.stroke();
+  c.restore();
+}
+for (const [bx, by, ba, bs] of [[492, 415, 0.25, 1.35], [578, 520, 1.15, 1.15], [612, 720, 0.5, 1.2], [945, 675, -0.4, 1.3], [1165, 680, 0.9, 1.15], [160, 565, 2.6, 1.2], [248, 695, 0.4, 1.1]]) {
+  boat(bx, by, ba, bs);
+}
+
+// compass rose + title scroll
+const paper = (x, y, w, h) => { c.fillStyle = 'rgba(40,28,18,.3)'; c.fillRect(x + 4, y + 5, w, h); c.fillStyle = '#eadfbd'; c.fillRect(x, y, w, h); c.strokeStyle = '#3b2a1a'; c.lineWidth = 3; c.strokeRect(x, y, w, h); c.lineWidth = 1; c.strokeRect(x + 5, y + 5, w - 10, h - 10); };
+c.save(); c.translate(92, 748);
+c.fillStyle = 'rgba(234,223,189,.88)'; c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 38, 0, 6.3); c.fill(); c.stroke();
+for (let k = 0; k < 4; k++) { c.rotate(Math.PI / 2); c.fillStyle = k % 2 ? '#3b2a1a' : '#8f2f2a'; c.beginPath(); c.moveTo(0, -32); c.lineTo(7, 0); c.lineTo(-7, 0); c.closePath(); c.fill(); }
+c.restore();
+paper(24, 864, 560, 124);
+
+// paper grain, warm wash, radial vignette, frame
+for (let i = 0; i < 80000; i++) { c.fillStyle = R() < 0.5 ? 'rgba(0,0,0,.05)' : 'rgba(255,250,235,.05)'; c.fillRect(R() * W, R() * H, 1.6, 1.6); }
+c.fillStyle = 'rgba(240,222,176,.09)'; c.fillRect(0, 0, W, H);
+g = c.createRadialGradient(700, 505, 360, 700, 505, 980); g.addColorStop(0, 'rgba(50,34,10,0)'); g.addColorStop(1, 'rgba(50,34,10,.42)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+c.strokeStyle = '#2c2015'; c.lineWidth = 4; c.strokeRect(5, 5, W - 10, H - 10); c.lineWidth = 1; c.strokeRect(12, 12, W - 24, H - 24);
+
+// ------------------------------------------------------------------ air routes, sea lanes, 12 capitals, portraits and hover panel
+const NS = 'http://www.w3.org/2000/svg', ART = '../../assets/ui/art/fullbody/';
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const route = document.getElementById('route'), labels = document.getElementById('labels'), stops = document.getElementById('stops'), demo = document.getElementById('demo');
+
+function arc(x1, y1, x2, y2, lift) {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+  const cx = mx - (dy / len) * lift, cy = my + (dx / len) * lift;
+  return 'M' + x1 + ',' + y1 + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + x2 + ',' + y2;
+}
+function airRoute(d, kind) {
+  if (kind === 'done') {
+    el('path', { d, fill: 'none', stroke: '#2c2015', 'stroke-width': 8.5, 'stroke-linecap': 'round' }, route);
+    el('path', { d, fill: 'none', stroke: '#e0b548', 'stroke-width': 5, 'stroke-linecap': 'round' }, route);
+  } else if (kind === 'locked') {
+    el('path', { d, fill: 'none', stroke: '#2c2015', 'stroke-width': 4, 'stroke-dasharray': '4 8', opacity: 0.55 }, route);
+  } else if (kind === 'sea') {
+    el('path', { d, fill: 'none', stroke: '#16384a', 'stroke-width': 4.5, 'stroke-dasharray': '3 9', 'stroke-linecap': 'round' }, route);
+    el('path', { d, fill: 'none', stroke: '#b8e6e2', 'stroke-width': 2.2, 'stroke-dasharray': '3 9', 'stroke-linecap': 'round' }, route);
+  } else {
+    el('path', { d, fill: 'none', stroke: '#2c2015', 'stroke-width': 6.5, 'stroke-linecap': 'round', opacity: 0.85 }, route);
+    el('path', { d, fill: 'none', stroke: '#f4ecd2', 'stroke-width': 3.2, 'stroke-dasharray': '9 7', 'stroke-linecap': 'round' }, route);
+  }
+}
+
+// sea lanes (slower/cheaper maritime paths)
+airRoute('M368,342 Q495,520 522,692', 'sea');
+airRoute('M522,692 Q615,650 672,576', 'sea');
+airRoute('M672,576 Q815,875 1048,524', 'sea');
+airRoute('M1048,524 Q1150,665 1276,772', 'sea');
+
+// open air routes (travel anywhere)
+airRoute(arc(368, 342, 278, 482, -26), 'air');
+airRoute(arc(636, 286, 522, 692, 54), 'air');
+airRoute(arc(636, 286, 672, 576, 36), 'air');
+airRoute(arc(636, 286, 726, 264, -18), 'air');
+airRoute(arc(636, 286, 1048, 524, -76), 'air');
+airRoute(arc(1048, 524, 1162, 362, -28), 'air');
+airRoute(arc(1048, 524, 1276, 772, -32), 'air');
+airRoute('M1252,376 Q1330,365 1396,356', 'air');
+airRoute('M4,356 Q160,340 278,482', 'air');
+
+// locked routes into gated capitals
+airRoute(arc(726, 264, 856, 336, -24), 'locked');
+airRoute(arc(856, 336, 1048, 524, -30), 'locked');
+airRoute(arc(1162, 362, 1252, 376, -16), 'locked');
+
+// completed gold route this season: New York -> Havana -> London
+airRoute(arc(368, 342, 364, 472, 22), 'done');
+airRoute(arc(364, 472, 636, 286, -42), 'done');
+
+function capTag(x, y, city, art, locked) {
+  const sub = locked ? art + ' · LOCKED' : art;
+  const w = Math.max(city.length * 9.8, sub.length * 6.8) + 20, gq = el('g', {}, labels);
+  el('rect', { x: x - w / 2 + 2, y: y - 14, width: w, height: 37, fill: '#2c2015', opacity: 0.34 }, gq);
+  el('rect', { x: x - w / 2, y: y - 16, width: w, height: 37, fill: locked ? '#dad2ba' : '#f1e6c4', stroke: '#3b2a1a', 'stroke-width': 1.4 }, gq);
+  el('text', { x, y: y + 1, 'font-family': 'Bebas', 'font-size': 19, fill: locked ? '#5a5042' : '#3b2a1a', 'text-anchor': 'middle', 'letter-spacing': 1.2 }, gq).textContent = city;
+  el('text', { x, y: y + 15, 'font-family': 'Barlow', 'font-size': 12.5, fill: locked ? '#8f2f2a' : '#6b5a45', 'text-anchor': 'middle' }, gq).textContent = sub;
+}
+capTag(368, 298, 'NEW YORK', 'Home · Boxing & Wrestling', false);
+capTag(236, 526, 'MEXICO CITY', 'Pressure Boxing · $120', false);
+capTag(406, 514, 'HAVANA', 'Footwork · Visited', false);
+capTag(822, 222, 'AMSTERDAM', 'Dutch Kickboxing · $120', false);
+capTag(856, 290, 'CAUCASUS', 'Sambo', true);
+capTag(1048, 586, 'BANGKOK', 'Muay Thai · World Belt', false);
+capTag(1148, 316, 'SEOUL', 'Sports Clinic · $260', false);
+capTag(1264, 424, 'TOKYO', 'Judo & Karate', true);
+capTag(1276, 720, 'SYDNEY', 'Pacific Open · $260', false);
+
+// title scroll & legend
+el('text', { x: 44, y: 906, 'font-family': 'Bebas', 'font-size': 42, fill: '#3b2a1a', 'letter-spacing': 2 }, labels).textContent = 'LAYER 3 · THE WORLD';
+el('text', { x: 46, y: 928, 'font-family': 'Barlow', 'font-size': 16, fill: '#6b5a45' }, labels).textContent = 'Season 6 · 12 fight capitals · fly anywhere open · max 2 trips/season';
+const lg = el('g', { transform: 'translate(54,952)', 'font-family': 'Barlow', 'font-size': 14, fill: '#3b2a1a' }, labels);
+el('line', { x1: -6, y1: -5, x2: 14, y2: -5, stroke: '#e0b548', 'stroke-width': 4.5 }, lg); el('text', { x: 20, y: 0 }, lg).textContent = 'flown';
+el('line', { x1: 68, y1: -5, x2: 88, y2: -5, stroke: '#3b2a1a', 'stroke-width': 3, 'stroke-dasharray': '5 3' }, lg); el('text', { x: 94, y: 0 }, lg).textContent = 'air route';
+el('line', { x1: 162, y1: -5, x2: 182, y2: -5, stroke: '#2a7896', 'stroke-width': 3, 'stroke-dasharray': '2 4' }, lg); el('text', { x: 188, y: 0 }, lg).textContent = 'sea lane';
+el('path', { d: 'M256,-5 h14 M258,-9 v8 M268,-9 v8', stroke: '#3b2a1a', 'stroke-width': 2.2 }, lg); el('text', { x: 276, y: 0 }, lg).textContent = 'art camp';
+el('path', { d: 'M348,-11 v12 M342,-5 h12', stroke: '#2f7a34', 'stroke-width': 2.6 }, lg); el('text', { x: 360, y: 0 }, lg).textContent = 'clinic';
+el('polygon', { points: '412,-11 424,-11 421,-4 418,-4 418,0 422,0 422,2 414,2 414,0 418,0 418,-4 415,-4', fill: '#b98a1e' }, lg); el('text', { x: 430, y: 0 }, lg).textContent = 'grand prix';
+const lg2 = el('g', { transform: 'translate(54,974)', 'font-family': 'Barlow', 'font-size': 14, fill: '#3b2a1a' }, labels);
+el('polygon', { points: '0,-12 2,-7 7,-7 3,-4 5,1 0,-2 -5,1 -3,-4 -7,-7 -2,-7', fill: '#96600a' }, lg2); el('text', { x: 13, y: 0 }, lg2).textContent = 'teacher';
+el('rect', { x: 78, y: -9, width: 14, height: 7, rx: 2, fill: '#b98a1e' }, lg2); el('text', { x: 98, y: 0 }, lg2).textContent = 'belt exam';
+el('path', { d: 'M178,-11 l6,6 l-6,6 l-6,-6 z', fill: '#b5322c' }, lg2); el('text', { x: 190, y: 0 }, lg2).textContent = 'smoker';
+el('rect', { x: 254, y: -7, width: 11, height: 8, rx: 1.5, fill: '#3b2a1a' }, lg2); el('path', { d: 'M256.5,-7 v-3 a3,3 0 0 1 6,0 v3', fill: 'none', stroke: '#3b2a1a', 'stroke-width': 1.8 }, lg2);
+el('text', { x: 272, y: 0 }, lg2).textContent = 'locked hub (hover to see gate)';
+
+const S = [
+  { x: 368, y: 342, k: 'won', n: 'NEW YORK · HOME PORT (USA)', s: 'Home Layer · Always Open', l: 'Return home any time for National Belt defences, free Home Gym rest, or City shops.', c: 'Return flight: $120 · Layers 1 & 2 stay open behind you' },
+  { x: 278, y: 482, k: 'smoker', n: 'MEXICO CITY · ALTITUDE GYM', s: 'Open Capital · Pressure Boxing', l: 'Train high-altitude cardio or enter the 1-round body-punching smoker for fast cash.', c: 'Flight: $120 (from NY) / $180 (from London) · Gain: +1 Mastery or $110' },
+  { x: 364, y: 472, k: 'won', n: 'HAVANA · COUNTER SCHOOL (CUBA)', s: 'Teacher · Visited This Season', l: 'Passed the amateur footwork test for Signature Pull-Counter. No-Wear sparring still open.', c: 'Already taught once per career · Free Read sparring open' },
+  { x: 726, y: 264, k: 'gym', n: 'AMSTERDAM · DUTCH COMBO LAB', s: 'Open Capital · Dutch Kickboxing', l: 'Home of kickboxing combos + world-class Gear Workshop (Shin Pads, Pro Gloves).', c: 'Flight: $120 from London (0% Wear) · Cost: $140 gear / $75 drill' },
+  { x: 856, y: 336, k: 'locked', n: 'MAKHACHKALA · CAUCASUS CAMP', s: 'LOCKED · Home of Sambo & Wrestling', l: 'Mountain chain-wrestling camp and Sambo Belt Exam. Unlocks elite cage-control cards.', c: 'Unlock gate: Hold 1 Grappling Belt (Rio BJJ or US Wrestling)' },
+  { x: 1162, y: 362, k: 'doc', n: 'SEOUL · SPORTS RECOVERY CLINIC', s: 'Open Capital · Physio & Kicking', l: 'World-class sports clinic that can cure 1 Chronic Injury Mark, plus a distance-kicking coach.', c: 'Flight: $260 · Cure Chronic Mark: $300 Savings + 1 bout slot (1/career)' },
+  { x: 1252, y: 376, k: 'locked', n: 'TOKYO · KODOKAN MASTER DOJO', s: 'LOCKED · Home of Judo & Karate', l: 'Clean-point tournament and Grandmaster counter-throw teacher (one-time career signature).', c: 'Unlock gate: Reach World Top 5 Rank OR hold 2 Art Belts' },
+  { x: 1276, y: 772, k: 'tourney', n: 'SYDNEY · PACIFIC GRAND PRIX', s: 'Open Capital · 3-Fight Tournament', l: 'Mixed-art 3-bout bracket with Wear carried between rounds, plus Pacific Gear Outfitter.', c: 'Flight: $260 (-5% Wear) · Win: $280 + Rare + Trophy (1/run cap)', demo: 1 },
+];
+
+function sign(s) {
+  const q = el('g', { transform: 'translate(' + s.x + ',' + s.y + ')', class: 'stop' }, stops);
+  const big = (s.k === 'locked' || s.k === 'tourney') ? 19 : 16;
+  el('circle', { r: big + 3, fill: '#2c2015' }, q);
+  if (s.k === 'won') {
+    el('circle', { r: big, fill: '#e0b548' }, q);
+    el('path', { d: 'M-7,0 l5,5 l9,-10', fill: 'none', stroke: '#2c2015', 'stroke-width': 3.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, q);
+  } else if (s.k === 'locked') {
+    el('circle', { r: big, fill: '#473e34' }, q);
+    el('circle', { r: big - 2, fill: 'none', stroke: '#a89b84', 'stroke-width': 2, 'stroke-dasharray': '4 3' }, q);
+    el('rect', { x: -6.5, y: -1.5, width: 13, height: 10, rx: 2, fill: '#f4ecd2' }, q);
+    el('path', { d: 'M-4,-1.5 v-3.5 a4,4 0 0 1 8,0 v3.5', fill: 'none', stroke: '#f4ecd2', 'stroke-width': 2.4 }, q);
+  } else {
+    el('circle', { r: big, fill: '#f4ecd2' }, q);
+    if (s.k === 'doc') el('path', { d: 'M0,-8 v16 M-8,0 h16', stroke: '#2f7a34', 'stroke-width': 3.6 }, q);
+    if (s.k === 'gym') el('path', { d: 'M-9,0 h18 M-7,-6 v12 M7,-6 v12', stroke: '#2c2015', 'stroke-width': 2.8, 'stroke-linecap': 'round' }, q);
+    if (s.k === 'tourney') {
+      el('path', { d: 'M-8,-8 h16 v5 a8,7 0 0 1 -16,0 z', fill: '#b98a1e', stroke: '#2c2015', 'stroke-width': 1.4 }, q);
+      el('path', { d: 'M0,2 v6 M-5,8 h10', stroke: '#2c2015', 'stroke-width': 2.4 }, q);
+    }
+    if (s.k === 'smoker') el('path', { d: 'M0,-9 l8,9 l-8,9 l-8,-9 z', fill: '#b5322c' }, q);
+  }
+  q.dataset.n = s.n; q.dataset.s = s.s; q.dataset.l = s.l; q.dataset.c = s.c;
+}
+S.forEach(sign);
+
+// portraits also act as hoverable capital stops (London, Rio, Lagos, Bangkok)
+function face(x, y, file, name, ring, dx, dy, info) {
+  const q = el('g', { transform: 'translate(' + x + ',' + y + ')', class: 'stop' }, stops);
+  el('circle', { r: 33, fill: '#2c2015' }, q); el('circle', { r: 27, fill: '#39424f' }, q);
+  el('image', { href: ART + file, x: -80, y: -53, width: 143, height: 191 }, el('g', { 'clip-path': 'url(#c28)' }, q));
+  el('circle', { r: 29, fill: 'none', stroke: ring, 'stroke-width': 4 }, q);
+  const w = name.length * 10.2 + 18;
+  el('rect', { x: dx - w / 2, y: dy - 13, width: w, height: 25, rx: 4, fill: ring === '#e0b548' ? '#e0b548' : '#2c2015', stroke: '#2c2015', 'stroke-width': 1.5 }, q);
+  el('text', { x: dx, y: dy + 6, 'font-family': 'Bebas', 'font-size': 20, fill: ring === '#e0b548' ? '#2c2015' : '#f4ecd2', 'text-anchor': 'middle', 'letter-spacing': 1.5 }, q).textContent = name;
+  q.dataset.n = info.n; q.dataset.s = info.s; q.dataset.l = info.l; q.dataset.c = info.c;
+}
+face(636, 286, 'mh_boxer_03.png', 'YOU · LONDON', '#e0b548', 0, -46, {
+  n: 'LONDON · PROMOTERS & CUTMEN (UK)', s: 'Current Stop · Open Hub',
+  l: 'Sign 1 seasonal Sponsor contract or hire the Film Analyst to scout 2 Champion habits.',
+  c: 'Trips used: 1/2 this season · Fly to any open capital from here'
+});
+face(522, 692, 'mh_boxer_01.png', 'RIO · BJJ', '#f4ecd2', 0, 47, {
+  n: 'RIO DE JANEIRO · COPACABANA BJJ', s: 'Open Capital · Home of BJJ',
+  l: 'Guard Master teacher + No-Gi Belt Exam. Earning a Grappling Belt unlocks Caucasus.',
+  c: 'Flight: $180 (-5% Wear, floor 75%) · Gain: BJJ Belt + Guard sig'
+});
+face(672, 576, 'mh_boxer_07.png', 'LAGOS · SAMI', '#f4ecd2', 0, 47, {
+  n: 'LAGOS · SHORT-NOTICE MAIN CARD', s: 'Open Capital · High Danger',
+  l: 'Step in tomorrow against Sami Okoro (World #4) with no scouting for double purse.',
+  c: 'Flight: $180 · Win: $240 + Rare + Top 5 (unlocks Tokyo Dojo)'
+});
+face(1048, 524, 'mh_boxer_08.png', 'WORLD CHAMP', '#e0b548', 0, -46, {
+  n: 'BANGKOK · WORLD BELT CARD', s: 'Open Finale · Home of Muay Thai',
+  l: 'Thai clinch camp + World Championship bout vs Somchai Rattana (Muay Thai + Wrestling).',
+  c: 'Flight: $260 (-5% Wear) · Win: $250 + World Belt (5 wins met)'
+});
+
+const tip = document.getElementById('tip');
+function show(q, x, y) {
+  tip.querySelector('.tn').textContent = q.dataset.n;
+  tip.querySelector('.tk').textContent = q.dataset.s;
+  tip.querySelector('.tl').textContent = q.dataset.l;
+  tip.querySelector('.tc').textContent = q.dataset.c;
+  tip.style.display = 'block';
+  tip.style.left = (x + 350 > 1390 ? x - 344 : x + 34) + 'px';
+  tip.style.top = Math.max(80, Math.min(1080 - tip.offsetHeight - 12, y + 70 - 22)) + 'px';
+}
+document.querySelectorAll('.stop').forEach((q) => {
+  const m = /translate\(([\d.]+),([\d.]+)\)/.exec(q.getAttribute('transform'));
+  q.addEventListener('mouseenter', () => { demo.innerHTML = ''; show(q, +m[1], +m[2]); });
+  q.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+});
+const dm = S.find((s) => s.demo), dq = [...document.querySelectorAll('.stop')].find((q) => q.dataset.n === dm.n);
+show(dq, dm.x, dm.y);
+el('path', { d: 'M0,0 l0,20 l5,-5 l4,9 l4,-2 l-4,-9 l7,0 z', transform: 'translate(' + (dm.x + 5) + ',' + (dm.y + 3) + ')', fill: '#f4ecd2', stroke: '#15181d', 'stroke-width': 1.5 }, demo);
+</script>
+</body>
+</html>

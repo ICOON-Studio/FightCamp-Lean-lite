@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Puncher's Chance - Layer 2: The Country (WORLDMAP1)</title>
+<!-- WORLDMAP1 Layer 2 (S613): United States — painted top-down map drawn entirely by canvas code (no external art or network).
+     Uses docs/careermap2/city.html's exact look, layout and canvas drawing helpers: 8 cities, between-city road stops, route
+     travelled so far, next reachable routes, and the gate to Layer 3 (The World). -->
+<style>
+@font-face { font-family: "Bebas"; src: url("../../proto/mmaduel/web/fonts/BebasNeue-Regular.ttf"); }
+@font-face { font-family: "Barlow"; src: url("../../proto/mmaduel/web/fonts/Barlow-SemiBold.ttf"); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; background: #12151a; color: #ece7da; font-family: "Barlow", "Segoe UI", Arial, sans-serif; position: relative; }
+.h { font-family: "Bebas", "Segoe UI", sans-serif; letter-spacing: 1px; font-weight: 400; }
+.top { position: absolute; left: 0; top: 0; width: 1920px; height: 70px; background: #181c23; border-bottom: 2px solid #2e3542; display: flex; align-items: center; padding: 0 28px; gap: 22px; }
+.me { display: flex; align-items: center; gap: 14px; }
+.me .face { width: 50px; height: 50px; border-radius: 50%; border: 2px solid #d2a84a; overflow: hidden; background: #2a3140; position: relative; }
+.me .face img { position: absolute; width: 150px; left: -44px; top: -27px; }
+.me .n { font-size: 30px; line-height: 1; }
+.me .s { font-size: 15px; color: #9aa3b0; margin-top: 2px; }
+.layers { display: flex; gap: 8px; margin-left: 16px; }
+.layers a { text-decoration: none; font-family: "Bebas"; letter-spacing: 1px; font-size: 21px; padding: 8px 15px 5px; border: 2px solid #3c4454; border-radius: 6px; color: #c5ccd6; background: #1b2028; }
+.layers a.on { border-color: #d2a84a; color: #15181d; background: #d2a84a; }
+.layers a.lock { color: #6c7482; border-style: dashed; }
+.stats { margin-left: auto; display: flex; gap: 28px; align-items: center; }
+.stat .k { font-size: 13px; color: #9aa3b0; letter-spacing: 1px; }
+.stat .v { font-size: 28px; line-height: 1; }
+.hbar { width: 170px; height: 12px; background: #2a303b; border-radius: 6px; position: relative; margin-top: 7px; }
+.hbar i { position: absolute; left: 0; top: 0; bottom: 0; width: 86%; background: #6fbf73; border-radius: 6px; }
+.btn { font-family: "Bebas"; letter-spacing: 1px; font-size: 22px; padding: 9px 16px 6px; border: 2px solid #4a5364; border-radius: 6px; color: #ece7da; background: #20252e; }
+.btn b { color: #d2a84a; font-weight: 400; }
+
+#cv, #ov { position: absolute; left: 0; top: 70px; width: 1400px; height: 1010px; }
+.stop { cursor: pointer; }
+
+.col { position: absolute; left: 1400px; top: 70px; width: 520px; height: 1010px; background: #171b21; border-left: 2px solid #2e3542; padding: 14px 20px 0; }
+.col .hd { display: flex; align-items: baseline; gap: 12px; height: 44px; }
+.col .hd .h { font-size: 38px; color: #d2a84a; line-height: 1; }
+.col .hd span { font-size: 16px; color: #9aa3b0; }
+.card { width: 480px; height: 288px; background: #1b2028; border: 2px solid #343c4a; border-radius: 10px; overflow: hidden; display: flex; margin-bottom: 14px; }
+.card .pic { width: 168px; height: 100%; position: relative; overflow: hidden; background: #262c37; flex: none; }
+.card .pic .flagbg { position: absolute; inset: 0; opacity: .5; }
+.card .pic img { position: absolute; width: 380px; left: -100px; top: -34px; }
+.card .txt { padding: 14px 18px 16px; flex: 1; display: flex; flex-direction: column; }
+.card .name { font-size: 38px; line-height: .95; }
+.from { display: flex; align-items: center; gap: 9px; font-size: 17px; color: #c5ccd6; margin: 3px 0 8px; }
+.flag { width: 28px; height: 19px; border-radius: 2px; overflow: hidden; display: inline-flex; flex: none; border: 1px solid #0006; }
+.flag.h3 { flex-direction: column; }
+.flag i { flex: 1; display: block; }
+.fact { display: flex; align-items: baseline; padding: 6px 0; border-top: 1px solid #2c3340; }
+.fact .k { width: 92px; font-size: 13px; letter-spacing: 1px; color: #9aa3b0; flex: none; }
+.fact .v { font-size: 18px; }
+.low { color: #6fbf73; } .mid { color: #e0a23c; } .gold { color: #d2a84a; } .dim { color: #9aa3b0; }
+.go { margin-top: auto; font-family: "Bebas"; font-size: 26px; letter-spacing: 1.5px; text-align: center; padding: 9px 0 5px; border-radius: 7px; background: #d2a84a; color: #15181d; }
+.end { width: 480px; height: 226px; background: #1b2028; border: 2px solid #6d5a2c; border-radius: 10px; overflow: hidden; display: flex; }
+.end .pic { width: 150px; position: relative; overflow: hidden; background: #262c37; flex: none; }
+.end .pic img { position: absolute; width: 330px; left: -88px; top: -26px; }
+.end .t { padding: 14px 16px 12px 16px; flex: 1; }
+.end .lab { font-size: 22px; color: #9aa3b0; line-height: 1; }
+.end .name { font-size: 34px; line-height: 1; margin-top: 4px; }
+.pips { display: flex; gap: 6px; margin: 10px 0 8px; }
+.pips i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #55607a; display: block; }
+.pips i.w { background: #d2a84a; border-color: #d2a84a; }
+.pips i.n { border-color: #d2a84a; border-style: dashed; }
+.pips i.c { border-radius: 6px; border-color: #d2a84a; }
+.end .say { font-size: 17px; line-height: 1.25; color: #c5ccd6; }
+.end .say b { color: #ece7da; font-weight: 600; }
+
+#tip { position: absolute; display: none; background: #0f1216; border: 2px solid #d2a84a; border-radius: 8px; padding: 12px 16px; width: 312px; z-index: 9; pointer-events: none; }
+#tip .tn { font-family: "Bebas"; font-size: 28px; line-height: 1; letter-spacing: 1px; }
+#tip .tk { font-size: 15px; color: #d2a84a; margin: 3px 0 7px; }
+#tip .tl { font-size: 17px; line-height: 1.32; color: #ece7da; }
+#tip .tc { font-size: 15px; line-height: 1.3; color: #9aa3b0; margin-top: 7px; padding-top: 6px; border-top: 1px solid #2c3340; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="me">
+    <div class="face"><img src="../../assets/ui/art/fullbody/mh_boxer_03.png" alt=""></div>
+    <div><div class="n h">ALEX MERCER</div><div class="s">National No. 4 &middot; 14 wins, 2 losses &middot; age 23 &middot; 1 belt</div></div>
+  </div>
+  <div class="layers">
+    <a href="city.html">1 CITY</a>
+    <a class="on" href="country.html">2 COUNTRY</a>
+    <a class="lock" href="world.html">3 WORLD</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k">HEALTH 86%</div><div class="hbar"><i></i></div></div>
+    <div class="stat"><div class="k">PURSE</div><div class="v h">$260</div></div>
+    <div class="stat"><div class="k">DECK</div><div class="v h">17 CARDS</div></div>
+    <div class="btn">BELTS <b>1 / 2</b></div>
+    <div class="btn">LADDER <b>NO. 4</b></div>
+  </div>
+</div>
+
+<canvas id="cv" width="1400" height="1010"></canvas>
+<svg id="ov" viewBox="0 0 1400 1010" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="c28"><circle r="27"/></clipPath></defs>
+  <g id="route"></g><g id="labels"></g><g id="stops"></g><g id="demo"></g>
+</svg>
+
+<div class="col">
+  <div class="hd"><div class="h">YOUR NEXT CITY</div><span>From Chicago &middot; pick a route</span></div>
+  <div class="card">
+    <div class="pic"><div class="flagbg" style="background:linear-gradient(#1f3c88 0 33%,#f4f5f8 33% 66%,#b5322c 66%)"></div><img src="../../assets/ui/art/fullbody/mh_boxer_01.png" alt=""></div>
+    <div class="txt">
+      <div class="name h">PHILADELPHIA</div>
+      <div class="from"><span class="flag h3"><i style="background:#1f3c88"></i><i style="background:#f4f5f8"></i><i style="background:#b5322c"></i></span>Callum Briggs &middot; Pressure Boxer</div>
+      <div class="fact"><div class="k">TRAVEL</div><div class="v">$35 bus &middot; <span class="low">0% Wear</span></div></div>
+      <div class="fact"><div class="k">YOU WIN</div><div class="v">$150, <span class="gold">rare</span> card, No. 2</div></div>
+      <div class="fact"><div class="k">ALSO THERE</div><div class="v">Old Hand Boxing Teacher</div></div>
+      <div class="go">GO TO PHILADELPHIA</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="pic"><div class="flagbg" style="background:linear-gradient(90deg,#008751 0 33.3%,#f4f4f0 33.3% 66.6%,#008751 66.6%)"></div><img src="../../assets/ui/art/fullbody/mh_boxer_07.png" alt=""></div>
+    <div class="txt">
+      <div class="name h">MIAMI</div>
+      <div class="from"><span class="flag"><i style="background:#008751"></i><i style="background:#f4f4f0"></i><i style="background:#008751"></i></span>Sami Okoro &middot; Grapplers' Night</div>
+      <div class="fact"><div class="k">TRAVEL</div><div class="v">$45 flight &middot; <span class="mid">-4% Wear</span></div></div>
+      <div class="fact"><div class="k">YOU WIN</div><div class="v">$120 and BJJ Belt Exam</div></div>
+      <div class="fact"><div class="k">ALSO THERE</div><div class="v">Bayfront BJJ Academy</div></div>
+      <div class="go">GO TO MIAMI</div>
+    </div>
+  </div>
+  <div class="end">
+    <div class="pic"><div style="position:absolute;inset:0;opacity:.5;background:linear-gradient(#f4f5f8 0 33%,#1f4b99 33% 66%,#b5322c 66%)"></div><img src="../../assets/ui/art/fullbody/mh_boxer_08.png" alt=""></div>
+    <div class="t">
+      <div class="lab h">NATIONAL FINALE &middot; NEW YORK</div>
+      <div class="name h">TAREK MANSOUR</div>
+      <div class="from"><span class="flag h3"><i style="background:#f4f5f8"></i><i style="background:#1f4b99"></i><i style="background:#b5322c"></i></span>Caucasus &middot; Wrestler + Boxer</div>
+      <div class="pips"><i class="w"></i><i class="w"></i><i class="w"></i><i class="w"></i><i class="n"></i><i></i><i></i><i class="c"></i></div>
+      <div class="say"><b>Reach Top 3 + 2 Belts + $300</b> to open Layer 3: The World.</div>
+    </div>
+  </div>
+</div>
+
+<div id="tip"><div class="tn"></div><div class="tk"></div><div class="tl"></div><div class="tc"></div></div>
+
+<script>
+// ------------------------------------------------------------------ painted country map (United States, same canvas helpers as city.html)
+const W = 1400, H = 1010, cv = document.getElementById('cv'), c = cv.getContext('2d');
+let seed = 719;
+const R = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const rr = (a, b) => a + (b - a) * R();
+const pick = (a) => a[Math.floor(R() * a.length)];
+function cat(p, seg, closed) {
+  const o = [], n = p.length, g = (i) => closed ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))];
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const a = g(i - 1), b = g(i), d = g(i + 1), e = g(i + 2);
+    for (let s = 0; s < seg; s++) {
+      const t = s / seg, t2 = t * t, t3 = t2 * t;
+      o.push([0.5 * (2 * b[0] + (-a[0] + d[0]) * t + (2 * a[0] - 5 * b[0] + 4 * d[0] - e[0]) * t2 + (-a[0] + 3 * b[0] - 3 * d[0] + e[0]) * t3),
+              0.5 * (2 * b[1] + (-a[1] + d[1]) * t + (2 * a[1] - 5 * b[1] + 4 * d[1] - e[1]) * t2 + (-a[1] + 3 * b[1] - 3 * d[1] + e[1]) * t3)]);
+    }
+  }
+  if (!closed) o.push(p[n - 1]);
+  return o;
+}
+const pathOf = (pts, close) => { const q = new Path2D(); pts.forEach((p, i) => i ? q.lineTo(p[0], p[1]) : q.moveTo(p[0], p[1])); if (close) q.closePath(); return q; };
+const inPoly = (pt, poly) => { let ins = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) ins = !ins; } return ins; };
+
+// simplified hand-written US coastline + muted Canada & Mexico context
+const USA_RAW = [
+  [162, 198], [280, 196], [440, 196], [620, 200], [728, 222], [790, 265], [855, 295], [950, 286],
+  [1075, 240], [1165, 212], [1238, 165], [1282, 205], [1252, 275], [1232, 338], [1192, 412], [1168, 488],
+  [1178, 558], [1118, 636], [1102, 704], [1148, 804], [1122, 845], [1082, 800], [1052, 712], [964, 696],
+  [876, 732], [772, 720], [678, 774], [638, 830], [566, 766], [486, 698], [362, 678], [222, 646],
+  [168, 588], [126, 486], [118, 376], [132, 278], [148, 218]
+];
+const usaS = cat(USA_RAW, 10, true).map((p) => [p[0] + rr(-1.8, 1.8), p[1] + rr(-1.8, 1.8)]);
+const usaPath = pathOf(usaS, true);
+const CANADA = pathOf([[80, 0], [1350, 0], [1340, 120], [1248, 162], [1165, 212], [1075, 240], [950, 286], [855, 295], [790, 265], [728, 222], [620, 200], [162, 198], [105, 130]], true);
+const MEXICO = pathOf([[222, 646], [362, 678], [486, 698], [566, 766], [638, 830], [676, 940], [690, 1010], [340, 1010], [285, 860], [218, 750]], true);
+const LAKES = [
+  [[682, 200], [748, 184], [796, 206], [764, 226], [704, 224]],
+  [[788, 240], [820, 242], [822, 326], [794, 328], [784, 275]],
+  [[842, 232], [892, 244], [912, 286], [866, 294], [840, 264]],
+  [[912, 294], [974, 274], [984, 294], [924, 314]]
+];
+
+const CITIES = [
+  { name: 'LOS ANGELES', x: 185, y: 575, r: 28 },
+  { name: 'LAS VEGAS', x: 310, y: 490, r: 26 },
+  { name: 'DENVER', x: 495, y: 415, r: 26 },
+  { name: 'DALLAS', x: 660, y: 655, r: 28 },
+  { name: 'CHICAGO', x: 825, y: 365, r: 30 },
+  { name: 'PHILADELPHIA', x: 1130, y: 465, r: 28 },
+  { name: 'MIAMI', x: 1115, y: 780, r: 26 },
+  { name: 'NEW YORK', x: 1228, y: 315, r: 32 },
+];
+const onUSA = (x, y) => c.isPointInPath(usaPath, x, y);
+const nearCity = (x, y, m) => CITIES.some((k) => Math.hypot(x - k.x, y - k.y) < k.r + m);
+const openUSA = (x, y, m) => onUSA(x, y) && onUSA(x - m, y) && onUSA(x + m, y) && onUSA(x, y - m) && onUSA(x, y + m) && !nearCity(x, y, m);
+
+// sea
+let g = c.createLinearGradient(0, 0, 1400, 1010); g.addColorStop(0, '#2a7896'); g.addColorStop(0.55, '#3b92a8'); g.addColorStop(1, '#2f809b'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+c.save(); c.filter = 'blur(16px)';
+for (let i = 0; i < 190; i++) { c.fillStyle = R() < 0.5 ? 'rgba(18,66,96,.12)' : 'rgba(150,220,222,.10)'; c.beginPath(); c.ellipse(rr(0, W), rr(0, H), rr(34, 130), rr(18, 64), rr(0, 3.1), 0, 6.3); c.fill(); }
+c.filter = 'blur(7px)'; c.lineJoin = 'round';
+for (const [w, col] of [[96, 'rgba(105,196,202,.32)'], [54, 'rgba(150,222,214,.42)'], [26, 'rgba(206,238,222,.54)']]) { c.lineWidth = w; c.strokeStyle = col; c.stroke(usaPath); }
+c.restore();
+c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 1.2;
+for (let i = 0; i < 520; i++) { const x = rr(0, W), y = rr(0, H); if (onUSA(x, y)) continue; c.beginPath(); c.arc(x, y, rr(4, 9), Math.PI * 1.15, Math.PI * 1.85); c.stroke(); }
+
+// neighbouring Canada and Mexico (muted parchment-olive so USA reads immediately)
+c.save();
+c.fillStyle = '#9ea883'; c.fill(CANADA); c.fill(MEXICO);
+c.strokeStyle = 'rgba(58,72,56,.45)'; c.lineWidth = 1.4; c.stroke(CANADA); c.stroke(MEXICO);
+c.restore();
+
+// United States terrain: green east, ochre southwest, Midwest fields, Rockies & Appalachians, woods
+c.save(); c.clip(usaPath);
+c.fillStyle = '#86a05a'; c.fillRect(0, 0, W, H);
+c.filter = 'blur(22px)';
+for (let i = 0; i < 420; i++) {
+  const x = rr(110, 1290), y = rr(160, 850);
+  const arid = x > 210 && x < 580 && y > 430 && y < 780;
+  c.fillStyle = arid
+    ? pick(['rgba(204,174,114,.55)', 'rgba(192,158,104,.52)', 'rgba(218,194,132,.48)', 'rgba(164,148,96,.44)'])
+    : pick(['rgba(100,138,72,.5)', 'rgba(152,174,98,.5)', 'rgba(180,180,110,.4)', 'rgba(88,124,66,.46)', 'rgba(198,188,122,.32)']);
+  c.beginPath(); c.ellipse(x, y, rr(34, 110), rr(22, 76), rr(0, 3.1), 0, 6.3); c.fill();
+}
+c.filter = 'none';
+
+// Midwest & Plains patchwork fields
+for (let i = 0, made = 0; i < 900 && made < 95; i++) {
+  const x = rr(500, 960), y = rr(230, 680); if (!openUSA(x, y, 36)) continue; made++;
+  const w = rr(34, 72), h = rr(22, 46);
+  c.save(); c.translate(x, y); c.rotate(rr(-0.35, 0.35));
+  c.fillStyle = pick(['rgba(203,186,104,.75)', 'rgba(170,190,100,.75)', 'rgba(146,166,82,.75)', 'rgba(216,200,124,.75)', 'rgba(184,198,110,.72)']);
+  c.fillRect(-w / 2, -h / 2, w, h); c.strokeStyle = 'rgba(70,84,40,.35)'; c.lineWidth = 0.9; c.strokeRect(-w / 2, -h / 2, w, h);
+  c.strokeStyle = 'rgba(70,84,40,.16)'; for (let k = -h / 2 + 5; k < h / 2; k += 5) { c.beginPath(); c.moveTo(-w / 2 + 2, k); c.lineTo(w / 2 - 2, k); c.stroke(); }
+  c.restore();
+}
+
+// Rockies & Appalachian mountain chains (ink arcs + soft hill shade)
+function ridge(x, y, s) {
+  c.fillStyle = 'rgba(116,96,68,.28)';
+  c.beginPath(); c.moveTo(x - 16 * s, y + 6 * s); c.lineTo(x, y - 12 * s); c.lineTo(x + 18 * s, y + 6 * s); c.closePath(); c.fill();
+  c.strokeStyle = 'rgba(64,52,34,.58)'; c.lineWidth = 1.6;
+  c.beginPath(); c.moveTo(x - 16 * s, y + 6 * s); c.quadraticCurveTo(x - 5 * s, y - 5 * s, x, y - 12 * s); c.quadraticCurveTo(x + 6 * s, y - 4 * s, x + 18 * s, y + 6 * s); c.stroke();
+}
+for (let i = 0; i < 42; i++) { const x = rr(340, 465), y = rr(225, 625); if (openUSA(x, y, 22)) ridge(x, y, rr(0.85, 1.35)); }
+for (let i = 0; i < 24; i++) { const x = rr(965, 1110), y = rr(360, 620); if (openUSA(x, y, 20)) ridge(x, y, rr(0.7, 1.05)); }
+
+// Woods clusters (Pacific NW, East, South)
+for (let i = 0, made = 0; i < 1100 && made < 110; i++) {
+  const x = rr(130, 1250), y = rr(200, 770);
+  if ((x > 250 && x < 550 && y > 440) || !openUSA(x, y, 22)) continue; made++;
+  const n = Math.floor(rr(4, 12));
+  for (let k = 0; k < n; k++) {
+    const tx = x + rr(-18, 18), ty = y + rr(-13, 13), r = rr(2.8, 4.8);
+    c.fillStyle = 'rgba(20,40,20,.26)'; c.beginPath(); c.arc(tx + 1.8, ty + 2, r, 0, 6.3); c.fill();
+    c.fillStyle = '#3f6b3b'; c.beginPath(); c.arc(tx, ty, r, 0, 6.3); c.fill();
+    c.fillStyle = '#5f8f4c'; c.beginPath(); c.arc(tx - 0.8, ty - 1, r * 0.55, 0, 6.3); c.fill();
+  }
+}
+
+// Sandy shoreline inside USA
+c.lineJoin = 'round'; c.lineWidth = 14; c.strokeStyle = 'rgba(230,216,168,.92)'; c.stroke(usaPath);
+
+// Rivers: Mississippi, Missouri, Ohio, Rio Grande
+const line = (pts, w, col, dash) => { c.save(); c.lineJoin = c.lineCap = 'round'; c.lineWidth = w; c.strokeStyle = col; if (dash) c.setLineDash(dash); c.stroke(pathOf(cat(pts, 10), false)); c.restore(); };
+const MISS = [[715, 225], [755, 345], [785, 455], [790, 565], [845, 660], [876, 732]];
+const MISO = [[370, 235], [520, 290], [640, 395], [785, 455]];
+const OHIO = [[1055, 395], [945, 455], [845, 490], [785, 475]];
+for (const rv of [MISS, MISO, OHIO]) { line(rv, 10, '#3c8aa2'); line(rv, 5.5, '#62b2c2'); }
+c.restore();
+
+// Coastline ink + Great Lakes
+c.lineWidth = 1.8; c.strokeStyle = 'rgba(50,74,66,.78)'; c.stroke(usaPath);
+for (const lk of LAKES) {
+  const lp = pathOf(cat(lk, 8, true), true);
+  c.fillStyle = '#3c8aa2'; c.fill(lp);
+  c.strokeStyle = 'rgba(230,216,168,.8)'; c.lineWidth = 2.4; c.stroke(lp);
+  c.strokeStyle = 'rgba(50,74,66,.75)'; c.lineWidth = 1.2; c.stroke(lp);
+}
+
+// painted country highways under the SVG route
+const DONE = [[185, 575], [310, 490], [495, 565], [660, 655], [760, 515], [825, 365]];
+const NEXT_N = [[825, 365], [980, 415], [1130, 465], [1228, 315]];
+const NEXT_S = [[825, 365], [880, 555], [995, 675], [1115, 780], [1135, 625], [1130, 465]];
+const ALT_1 = [[310, 490], [405, 452], [495, 415], [665, 385], [825, 365]];
+const ALT_2 = [[660, 655], [880, 555]];
+const ALT_3 = [[495, 415], [585, 545], [660, 655]];
+for (const r of [DONE, NEXT_N, NEXT_S, ALT_1, ALT_2, ALT_3]) { line(r, 7.5, 'rgba(84,64,36,.48)'); line(r, 4.2, '#dccb9c'); }
+
+// painted miniature roof-clusters for each of the 8 cities (same roof() helper as city.html)
+function roof(x, y, w, h, a, col) {
+  c.save(); c.translate(x, y); c.rotate(a);
+  c.fillStyle = 'rgba(40,28,18,.34)'; c.fillRect(-w / 2 + 1.5, -h / 2 + 2, w, h);
+  c.fillStyle = col; c.fillRect(-w / 2, -h / 2, w, h);
+  c.fillStyle = 'rgba(255,240,210,.22)'; c.fillRect(-w / 2, -h / 2, w, h / 2);
+  c.strokeStyle = 'rgba(60,34,20,.6)'; c.lineWidth = 0.7; c.strokeRect(-w / 2, -h / 2, w, h);
+  c.restore();
+}
+const TILE = ['#b96b4b', '#c47c57', '#a95a41', '#cf8a5f'], SLATE = ['#7f8a94', '#8d959c', '#6f7a86'], SAND = ['#d2be90', '#c9b07c'];
+for (const ct of CITIES) {
+  c.fillStyle = 'rgba(88,72,54,.38)'; c.beginPath(); c.arc(ct.x + 2, ct.y + 3, ct.r + 3, 0, 6.3); c.fill();
+  c.fillStyle = '#d6c8a2'; c.strokeStyle = '#584836'; c.lineWidth = 3; c.beginPath(); c.arc(ct.x, ct.y, ct.r, 0, 6.3); c.fill(); c.stroke();
+  for (let k = 0; k < 14; k++) {
+    const a = k * 0.45 + rr(-0.2, 0.2), dist = rr(5, ct.r - 8);
+    roof(ct.x + Math.cos(a) * dist, ct.y + Math.sin(a) * dist, rr(8, 13), rr(6, 9), rr(-0.5, 0.5), pick(TILE.concat(SLATE, SAND)));
+  }
+}
+
+// tiny coastal boats in Pacific, Atlantic, Gulf
+function boat(x, y, a, s) {
+  c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s);
+  c.fillStyle = 'rgba(10,40,60,.3)'; c.beginPath(); c.ellipse(1.5, 2.5, 11, 4, 0, 0, 6.3); c.fill();
+  c.fillStyle = '#6b4a32'; c.beginPath(); c.moveTo(-11, 0); c.quadraticCurveTo(-4, -5, 11, 0); c.quadraticCurveTo(-4, 5, -11, 0); c.fill();
+  c.fillStyle = '#f4efe0'; c.strokeStyle = 'rgba(60,50,40,.6)'; c.lineWidth = 0.7; c.beginPath(); c.moveTo(-3, -1); c.quadraticCurveTo(2, -9, 6, -1); c.closePath(); c.fill(); c.stroke();
+  c.restore();
+}
+for (const [bx, by, ba, bs] of [[78, 390, 1.3, 1.2], [95, 520, -0.8, 1.1], [1285, 480, 2.2, 1.3], [1310, 620, 0.6, 1.15], [1220, 740, 2.7, 1.1], [860, 885, 0.3, 1.25], [985, 840, 2.5, 1.1], [1325, 290, 0.15, 1.8]]) {
+  boat(bx, by, ba, bs);
+}
+
+// top-left inset (Home City stays open) + compass + title scroll
+const paper = (x, y, w, h) => { c.fillStyle = 'rgba(40,28,18,.3)'; c.fillRect(x + 4, y + 5, w, h); c.fillStyle = '#eadfbd'; c.fillRect(x, y, w, h); c.strokeStyle = '#3b2a1a'; c.lineWidth = 3; c.strokeRect(x, y, w, h); c.lineWidth = 1; c.strokeRect(x + 5, y + 5, w - 10, h - 10); };
+paper(24, 24, 304, 112);
+c.save(); c.translate(92, 748);
+c.fillStyle = 'rgba(234,223,189,.88)'; c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 38, 0, 6.3); c.fill(); c.stroke();
+for (let k = 0; k < 4; k++) { c.rotate(Math.PI / 2); c.fillStyle = k % 2 ? '#3b2a1a' : '#8f2f2a'; c.beginPath(); c.moveTo(0, -32); c.lineTo(7, 0); c.lineTo(-7, 0); c.closePath(); c.fill(); }
+c.restore();
+paper(24, 864, 560, 124);
+
+// paper grain, warm wash, vignette, frame (exact city.html finish)
+for (let i = 0; i < 80000; i++) { c.fillStyle = R() < 0.5 ? 'rgba(0,0,0,.05)' : 'rgba(255,250,235,.05)'; c.fillRect(R() * W, R() * H, 1.6, 1.6); }
+c.fillStyle = 'rgba(240,222,176,.09)'; c.fillRect(0, 0, W, H);
+g = c.createRadialGradient(700, 505, 340, 700, 505, 960); g.addColorStop(0, 'rgba(50,34,10,0)'); g.addColorStop(1, 'rgba(50,34,10,.42)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+c.strokeStyle = '#2c2015'; c.lineWidth = 4; c.strokeRect(5, 5, W - 10, H - 10); c.lineWidth = 1; c.strokeRect(12, 12, W - 24, H - 24);
+
+// ------------------------------------------------------------------ routes, banners, signs, faces and hover panel
+const NS = 'http://www.w3.org/2000/svg', ART = '../../assets/ui/art/fullbody/';
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const dOf = (pts) => 'M' + cat(pts, 10).map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L');
+const route = document.getElementById('route'), labels = document.getElementById('labels'), stops = document.getElementById('stops'), demo = document.getElementById('demo');
+
+// side routes (muted dashed), next main routes (cream dashed), travelled route (solid gold), overseas gate arc
+for (const r of [ALT_1, ALT_2, ALT_3]) {
+  el('path', { d: dOf(r), fill: 'none', stroke: '#2c2015', 'stroke-width': 7, 'stroke-linecap': 'round', opacity: 0.65 }, route);
+  el('path', { d: dOf(r), fill: 'none', stroke: '#dfd5b4', 'stroke-width': 3.5, 'stroke-dasharray': '8 8', opacity: 0.85 }, route);
+}
+for (const r of [NEXT_N, NEXT_S]) {
+  el('path', { d: dOf(r), fill: 'none', stroke: '#2c2015', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, route);
+  el('path', { d: dOf(r), fill: 'none', stroke: '#f4ecd2', 'stroke-width': 4.5, 'stroke-dasharray': '11 8', 'stroke-linejoin': 'round' }, route);
+}
+el('path', { d: dOf(DONE), fill: 'none', stroke: '#2c2015', 'stroke-width': 10, 'stroke-linecap': 'round' }, route);
+el('path', { d: dOf(DONE), fill: 'none', stroke: '#e0b548', 'stroke-width': 6, 'stroke-linecap': 'round' }, route);
+const OVERSEAS = 'M1228,315 Q1315,280 1396,248';
+el('path', { d: OVERSEAS, fill: 'none', stroke: '#16384a', 'stroke-width': 5, 'stroke-dasharray': '4 10', 'stroke-linecap': 'round' }, route);
+el('path', { d: OVERSEAS, fill: 'none', stroke: '#f4ecd2', 'stroke-width': 2.5, 'stroke-dasharray': '4 10', 'stroke-linecap': 'round' }, route);
+
+function tag(x, y, t, sub, col) {
+  const w = Math.max(t.length * 10.5, (sub || '').length * 7.2) + 24, gq = el('g', {}, labels);
+  el('rect', { x: x - w / 2 + 2.5, y: y - 15, width: w, height: sub ? 40 : 25, fill: '#2c2015', opacity: 0.34 }, gq);
+  el('rect', { x: x - w / 2, y: y - 17, width: w, height: sub ? 40 : 25, fill: '#f1e6c4', stroke: '#3b2a1a', 'stroke-width': 1.5 }, gq);
+  el('text', { x, y: y + 1, 'font-family': 'Bebas', 'font-size': 21, fill: '#3b2a1a', 'text-anchor': 'middle', 'letter-spacing': 1.3 }, gq).textContent = t;
+  if (sub) el('text', { x, y: y + 17, 'font-family': 'Barlow', 'font-size': 13, fill: col || '#6b5a45', 'text-anchor': 'middle' }, gq).textContent = sub;
+}
+tag(185, 628, 'LOS ANGELES', 'Home · always open', '#2f7a34');
+tag(310, 444, 'LAS VEGAS', 'Grand Prix & Sponsors', '#96600a');
+tag(495, 368, 'DENVER', 'Altitude Wrestling', '#6b5a45');
+tag(652, 608, 'DALLAS', 'Clinic & Tough Win', '#2f7a34');
+tag(825, 290, 'CHICAGO', 'Gear & Wrestling Mat', '#96600a');
+tag(1130, 522, 'PHILADELPHIA', 'Next A · $35 bus', '#96600a');
+tag(1115, 868, 'MIAMI', 'Next B · $45 flight', '#96600a');
+tag(1228, 224, 'NEW YORK', 'National Belt · Port', '#8f2f2a');
+
+// top-left box text & bottom-left title scroll
+el('text', { x: 42, y: 60, 'font-family': 'Bebas', 'font-size': 28, fill: '#3b2a1a', 'letter-spacing': 1.5 }, labels).textContent = 'HOME CITY STAYS OPEN';
+el('text', { x: 42, y: 84, 'font-family': 'Barlow', 'font-size': 15, fill: '#584836' }, labels).textContent = 'Return to Harbour City any time:';
+el('text', { x: 42, y: 105, 'font-family': 'Barlow', 'font-size': 15, fill: '#2f7a34' }, labels).textContent = '$30 bus · free Home Gym rest · 0 rank';
+el('text', { x: 42, y: 122, 'font-family': 'Barlow', 'font-size': 13, fill: '#6b5a45' }, labels).textContent = 'Lower bouts cap at $60 purse';
+
+el('text', { x: 44, y: 906, 'font-family': 'Bebas', 'font-size': 42, fill: '#3b2a1a', 'letter-spacing': 2 }, labels).textContent = 'LAYER 2 · UNITED STATES';
+el('text', { x: 46, y: 928, 'font-family': 'Barlow', 'font-size': 16, fill: '#6b5a45' }, labels).textContent = 'Season 4 · 8 cities · gold road travelled · dashed routes open next';
+const lg = el('g', { transform: 'translate(54,952)', 'font-family': 'Barlow', 'font-size': 14, fill: '#3b2a1a' }, labels);
+el('line', { x1: -6, y1: -5, x2: 14, y2: -5, stroke: '#e0b548', 'stroke-width': 4.5 }, lg); el('text', { x: 20, y: 0 }, lg).textContent = 'travelled';
+el('line', { x1: 92, y1: -5, x2: 112, y2: -5, stroke: '#3b2a1a', 'stroke-width': 3, 'stroke-dasharray': '5 3' }, lg); el('text', { x: 118, y: 0 }, lg).textContent = 'next route';
+el('path', { d: 'M198,-5 h14 M200,-9 v8 M210,-9 v8', stroke: '#3b2a1a', 'stroke-width': 2.2 }, lg); el('text', { x: 218, y: 0 }, lg).textContent = 'gym';
+el('polygon', { points: '266,-12 268,-7 273,-7 269,-4 271,1 266,-2 261,1 263,-4 259,-7 264,-7', fill: '#96600a' }, lg); el('text', { x: 279, y: 0 }, lg).textContent = 'teacher';
+el('path', { d: 'M348,-11 v12 M342,-5 h12', stroke: '#2f7a34', 'stroke-width': 2.6 }, lg); el('text', { x: 360, y: 0 }, lg).textContent = 'clinic';
+el('polygon', { points: '412,-11 424,-11 421,-4 418,-4 418,0 422,0 422,2 414,2 414,0 418,0 418,-4 415,-4', fill: '#b98a1e' }, lg); el('text', { x: 430, y: 0 }, lg).textContent = 'grand prix';
+const lg2 = el('g', { transform: 'translate(54,974)', 'font-family': 'Barlow', 'font-size': 14, fill: '#3b2a1a' }, labels);
+el('rect', { x: -7, y: -9, width: 15, height: 7, rx: 2, fill: '#b98a1e' }, lg2); el('text', { x: 14, y: 0 }, lg2).textContent = 'belt exam';
+el('path', { d: 'M98,-11 l6,6 l-6,6 l-6,-6 z', fill: '#b5322c' }, lg2); el('text', { x: 110, y: 0 }, lg2).textContent = 'rival / smoker';
+el('rect', { x: 214, y: -10, width: 12, height: 10, rx: 2, fill: '#3b2a1a' }, lg2); el('text', { x: 232, y: 0 }, lg2).textContent = 'gear shop';
+el('text', { x: 314, y: 1, 'font-family': 'Bebas', 'font-size': 18 }, lg2).textContent = '?'; el('text', { x: 327, y: 0 }, lg2).textContent = 'road event';
+el('path', { d: 'M408,-5 h14 M417,-10 l5,5 l-5,5', fill: 'none', stroke: '#96600a', 'stroke-width': 2.4 }, lg2); el('text', { x: 428, y: 0 }, lg2).textContent = 'to World';
+
+const S = [
+  { x: 185, y: 575, k: 'won', n: 'LOS ANGELES · HOME CITY', s: 'Layer 1 · Always Open', l: 'Your starting city stays open behind you: free Home Gym rest, cheap clinic and local gear.', c: 'Return bus: $30 · Local bouts cap at $60, 0 Nat. rank' },
+  { x: 310, y: 490, k: 'tourney', n: 'LAS VEGAS · DESERT GRAND PRIX', s: 'Tournament & Sponsor House', l: '3-bout bracket (no rest between fights) or sign 1 seasonal Sponsor contract with a KO demand.', c: 'Travel: $35 · Gain: $240 + Rare + Trophy (1 tourney/run)' },
+  { x: 405, y: 452, k: 'smoker', n: 'ROCKY PASS · RIVAL CALLOUT', s: 'Road Rival · Mateo Delgado', l: 'Young Cuban counter-boxer calls you out on the road. Answer for a grudge bonus or pass.', c: 'Cost: Fight Wear · Gain: +$100 grudge + Rival File' },
+  { x: 495, y: 415, k: 'gym', n: 'DENVER · ALTITUDE WRESTLING', s: 'Regional Gym · Wrestling', l: 'High-altitude mat room: drill +1 Wrestling mastery or add a takedown-defence card.', c: 'Travel: $40 · Cost: $65 purse (1 stop)' },
+  { x: 660, y: 655, k: 'doc', n: 'DALLAS · LONE STAR CLINIC', s: 'Doctor / Physio · Visited', l: 'Patch bout swelling without losing a Rest stop, or buy a corner card before heading north.', c: 'Cost: $50 purse · Gain: +15% Wear (cap +20%/run)', demo: 1 },
+  { x: 745, y: 342, k: 'shop', n: 'CHICAGO · MIDWEST FIGHT GEAR', s: 'Mid-Tier Gear Shop · 1/2 slots', l: 'Trade up to Shin Guards (+2 leg-check block) or Wrestling Shoes (+1 mat control).', c: 'Cost: $120 purse · Cap: 2 gear slots (3rd replaces 1)' },
+  { x: 980, y: 415, k: 'ev', n: 'OHIO VALLEY · HOT STREAK PRESS', s: 'Highway Event (?) · 1/3 used', l: 'Press wants a live spot on your climb: take cash + rank, or stay quiet to scout the Champ.', c: 'Choice A: Foe +1 Read -> +$90 +1 Rank · Choice C: Scout' },
+  { x: 880, y: 555, k: 'smoker', n: 'MEMPHIS · BACKROOM SMOKER', s: 'Highway Smoker · Unscored', l: '1-round bare-knuckle-pace exhibition between Chicago and Miami. High cash, no ladder points.', c: 'Cost: Wear risk (floor 75%) · Gain: $110 + Rare card' },
+  { x: 1055, y: 455, k: 'teacher', n: 'BROAD STREET · JACK BYRNE', s: 'Regional Teacher · Boxing', l: 'Old Philly trainer tests your pocket defence for 1 round to teach Signature Shoulder Roll.', c: 'Travel: $35 · Cost: 1 stop · Taught once per career' },
+  { x: 1135, y: 625, k: 'exam', n: 'CAROLINA · PURPLE BELT EXAM', s: 'Belt Exam · BJJ / Wrestling', l: 'Pass a pure grappling-rules match to earn Belt #2 and unlock Row 2 of your second art.', c: 'Cost: Fight Wear · Gain: Belt #2 (meets World gate!)' },
+  { x: 1300, y: 368, k: 'gate', n: 'NEW YORK PORT · TO THE WORLD', s: 'Layer 3 Gate · Locked', l: 'Opens 12 world fight capitals (Bangkok, Rio, Tokyo, Caucasus, London...) with free travel.', c: 'Needs: National Top 3 + 2 Belts + $300 ticket' },
+];
+
+function sign(s) {
+  const q = el('g', { transform: 'translate(' + s.x + ',' + s.y + ')', class: 'stop' }, stops);
+  const big = (s.k === 'exam' || s.k === 'tourney' || s.k === 'gate') ? 19 : 16;
+  el('circle', { r: big + 3, fill: '#2c2015' }, q);
+  if (s.k === 'won') {
+    el('circle', { r: big, fill: '#e0b548' }, q);
+    el('path', { d: 'M-7,0 l5,5 l9,-10', fill: 'none', stroke: '#2c2015', 'stroke-width': 3.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, q);
+  } else if (s.k === 'gate') {
+    el('circle', { r: big, fill: '#3b2a1a' }, q);
+    el('circle', { r: big - 2, fill: 'none', stroke: '#d2a84a', 'stroke-width': 2.2 }, q);
+    el('path', { d: 'M-8,0 h15 M2,-6 l6,6 l-6,6', fill: 'none', stroke: '#f4ecd2', 'stroke-width': 2.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, q);
+  } else {
+    el('circle', { r: big, fill: '#f4ecd2' }, q);
+    if (s.k === 'doc') el('path', { d: 'M0,-8 v16 M-8,0 h16', stroke: '#2f7a34', 'stroke-width': 3.6 }, q);
+    if (s.k === 'gym') el('path', { d: 'M-9,0 h18 M-7,-6 v12 M7,-6 v12', stroke: '#2c2015', 'stroke-width': 2.8, 'stroke-linecap': 'round' }, q);
+    if (s.k === 'teacher') el('polygon', { points: '0,-10 2.8,-3.5 9.8,-3 4.4,1.6 6,8.6 0,4.8 -6,8.6 -4.4,1.6 -9.8,-3 -2.8,-3.5', fill: '#96600a' }, q);
+    if (s.k === 'shop') {
+      el('rect', { x: -7, y: -4, width: 14, height: 11, rx: 2, fill: '#2c2015' }, q);
+      el('path', { d: 'M-4,-4 v-3 a4,4 0 0 1 8,0 v3', fill: 'none', stroke: '#2c2015', 'stroke-width': 2.4 }, q);
+    }
+    if (s.k === 'tourney') {
+      el('path', { d: 'M-8,-8 h16 v5 a8,7 0 0 1 -16,0 z', fill: '#b98a1e', stroke: '#2c2015', 'stroke-width': 1.4 }, q);
+      el('path', { d: 'M0,2 v6 M-5,8 h10', stroke: '#2c2015', 'stroke-width': 2.4 }, q);
+    }
+    if (s.k === 'exam') {
+      el('rect', { x: -15, y: -4, width: 13, height: 8, rx: 2, fill: '#b98a1e' }, q);
+      el('path', { d: 'M8,-8 l8,8 l-8,8 l-8,-8 z', fill: '#b5322c' }, q);
+    }
+    if (s.k === 'smoker') el('path', { d: 'M0,-9 l8,9 l-8,9 l-8,-9 z', fill: '#b5322c' }, q);
+    if (s.k === 'ev') el('text', { x: 0, y: 8, 'font-family': 'Bebas', 'font-size': 24, fill: '#2c2015', 'text-anchor': 'middle' }, q).textContent = '?';
+  }
+  q.dataset.n = s.n; q.dataset.s = s.s; q.dataset.l = s.l; q.dataset.c = s.c;
+}
+S.forEach(sign);
+
+function face(x, y, file, name, ring, dx, dy) {
+  const q = el('g', { transform: 'translate(' + x + ',' + y + ')' }, stops);
+  el('circle', { r: 33, fill: '#2c2015' }, q); el('circle', { r: 27, fill: '#39424f' }, q);
+  el('image', { href: ART + file, x: -80, y: -53, width: 143, height: 191 }, el('g', { 'clip-path': 'url(#c28)' }, q));
+  el('circle', { r: 29, fill: 'none', stroke: ring, 'stroke-width': 4 }, q);
+  const w = name.length * 10.5 + 18;
+  el('rect', { x: dx - w / 2, y: dy - 13, width: w, height: 25, rx: 4, fill: ring === '#e0b548' ? '#e0b548' : '#2c2015', stroke: '#2c2015', 'stroke-width': 1.5 }, q);
+  el('text', { x: dx, y: dy + 6, 'font-family': 'Bebas', 'font-size': 20, fill: ring === '#e0b548' ? '#2c2015' : '#f4ecd2', 'text-anchor': 'middle', 'letter-spacing': 1.5 }, q).textContent = name;
+}
+face(825, 365, 'mh_boxer_03.png', 'YOU', '#e0b548', 0, 47);
+face(1130, 465, 'mh_boxer_01.png', 'CALLUM', '#f4ecd2', 0, -46);
+face(1115, 780, 'mh_boxer_07.png', 'SAMI', '#f4ecd2', 0, 47);
+face(1228, 315, 'mh_boxer_08.png', 'NAT. CHAMP', '#e0b548', 0, -46);
+
+const tip = document.getElementById('tip');
+function show(q, x, y) {
+  tip.querySelector('.tn').textContent = q.dataset.n;
+  tip.querySelector('.tk').textContent = q.dataset.s;
+  tip.querySelector('.tl').textContent = q.dataset.l;
+  tip.querySelector('.tc').textContent = q.dataset.c;
+  tip.style.display = 'block';
+  tip.style.left = (x + 350 > 1390 ? x - 344 : x + 34) + 'px';
+  tip.style.top = Math.max(80, Math.min(1080 - tip.offsetHeight - 12, y + 70 - 22)) + 'px';
+}
+document.querySelectorAll('.stop').forEach((q) => {
+  const m = /translate\(([\d.]+),([\d.]+)\)/.exec(q.getAttribute('transform'));
+  q.addEventListener('mouseenter', () => { demo.innerHTML = ''; show(q, +m[1], +m[2]); });
+  q.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+});
+const dm = S.find((s) => s.demo), dq = [...document.querySelectorAll('.stop')].find((q) => q.dataset.n === dm.n);
+show(dq, dm.x, dm.y);
+el('path', { d: 'M0,0 l0,20 l5,-5 l4,9 l4,-2 l-4,-9 l7,0 z', transform: 'translate(' + (dm.x + 5) + ',' + (dm.y + 3) + ')', fill: '#f4ecd2', stroke: '#15181d', 'stroke-width': 1.5 }, demo);
+</script>
+</body>
+</html>

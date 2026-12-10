@@ -902,6 +902,16 @@
       "docs/careermap2/map.png",
       "docs/careermap2/city.png"
      ]
+    },
+    {
+     "id": "worldmap1",
+     "title": "Open world: city, country, world (WORLDMAP1)",
+     "kind": "gallery",
+     "globs": [
+      "docs/worldmap1/city.png",
+      "docs/worldmap1/country.png",
+      "docs/worldmap1/world.png"
+     ]
     }
    ]
   }

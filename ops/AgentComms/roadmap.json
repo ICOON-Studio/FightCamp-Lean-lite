@@ -5675,7 +5675,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-10",
+  "updated": "2026-12-10 22:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5973,6 +5973,12 @@
     "who": "Opus 5.5 console worker (PC, terminal tab of S612)",
     "started": "2026-12-10T20:03",
     "run": "CAGEWALK1"
+   },
+   {
+    "title": "Three layers of map: a big city, then the country, then the whole world (your open-world ask) - design and three pictures",
+    "who": "Antigravity (agy headless, background of S613)",
+    "started": "2026-12-10T22:02",
+    "run": "WORLDMAP1"
    }
   ],
   "next": [
@@ -6888,6 +6894,11 @@
   },
   "done_recently": [
    {
+    "title": "Open world in three layers: a city, the country, the world - design and three pictures (your ask)",
+    "who": "Antigravity + Claude",
+    "when": "2026-12-10"
+   },
+   {
     "title": "The run compared with 13 run games + a first set of 28 road events (your \"we need events with variety\")",
     "who": "Antigravity",
     "when": "2026-12-10"
@@ -6940,11 +6951,6 @@
    {
     "title": "The ground fight in 3D on our men (v0.609.22)",
     "who": "Opus 5.5 SDK worker on API credit (S611)",
-    "when": "2026-12-10"
-   },
-   {
-    "title": "A real MMA cage in the 3D fight, 3 lower ropes for the ring, feet on the canvas",
-    "who": "Opus 5.5 SDK worker on API credit (his 'Run it now', S611)",
     "when": "2026-12-10"
    }
   ],

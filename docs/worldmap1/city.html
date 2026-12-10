@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Puncher's Chance - Layer 1: The City (WORLDMAP1)</title>
+<!-- WORLDMAP1 Layer 1 (S613): Harbour City — painted top-down map drawn entirely by canvas code (no external art or network).
+     Reuses docs/careermap2/city.html's look, layout and canvas helpers, expanded with gyms, teacher, tournament, gear shop, clinic,
+     smoker and the gate to Layer 2 (The Country). Fonts and fighter renders use the exact local relative paths. -->
+<style>
+@font-face { font-family: "Bebas"; src: url("../../proto/mmaduel/web/fonts/BebasNeue-Regular.ttf"); }
+@font-face { font-family: "Barlow"; src: url("../../proto/mmaduel/web/fonts/Barlow-SemiBold.ttf"); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; background: #12151a; color: #ece7da; font-family: "Barlow", "Segoe UI", Arial, sans-serif; position: relative; }
+.h { font-family: "Bebas", "Segoe UI", sans-serif; letter-spacing: 1px; font-weight: 400; }
+.top { position: absolute; left: 0; top: 0; width: 1920px; height: 70px; background: #181c23; border-bottom: 2px solid #2e3542; display: flex; align-items: center; padding: 0 28px; gap: 22px; }
+.me { display: flex; align-items: center; gap: 14px; }
+.me .face { width: 50px; height: 50px; border-radius: 50%; border: 2px solid #d2a84a; overflow: hidden; background: #2a3140; position: relative; }
+.me .face img { position: absolute; width: 150px; left: -44px; top: -27px; }
+.me .n { font-size: 30px; line-height: 1; }
+.me .s { font-size: 15px; color: #9aa3b0; margin-top: 2px; }
+.layers { display: flex; gap: 8px; margin-left: 16px; }
+.layers a { text-decoration: none; font-family: "Bebas"; letter-spacing: 1px; font-size: 21px; padding: 8px 15px 5px; border: 2px solid #3c4454; border-radius: 6px; color: #9aa3b0; background: #1b2028; }
+.layers a.on { border-color: #d2a84a; color: #15181d; background: #d2a84a; }
+.layers a.lock { color: #6c7482; border-style: dashed; }
+.stats { margin-left: auto; display: flex; gap: 28px; align-items: center; }
+.stat .k { font-size: 13px; color: #9aa3b0; letter-spacing: 1px; }
+.stat .v { font-size: 28px; line-height: 1; }
+.hbar { width: 170px; height: 12px; background: #2a303b; border-radius: 6px; position: relative; margin-top: 7px; }
+.hbar i { position: absolute; left: 0; top: 0; bottom: 0; width: 90%; background: #6fbf73; border-radius: 6px; }
+.btn { font-family: "Bebas"; letter-spacing: 1px; font-size: 22px; padding: 9px 16px 6px; border: 2px solid #4a5364; border-radius: 6px; color: #ece7da; background: #20252e; }
+.btn b { color: #d2a84a; font-weight: 400; }
+
+#cv, #ov { position: absolute; left: 0; top: 70px; width: 1400px; height: 1010px; }
+.stop { cursor: pointer; }
+
+.col { position: absolute; left: 1400px; top: 70px; width: 520px; height: 1010px; background: #171b21; border-left: 2px solid #2e3542; padding: 14px 20px 0; }
+.col .hd { display: flex; align-items: baseline; gap: 12px; height: 44px; }
+.col .hd .h { font-size: 38px; color: #d2a84a; line-height: 1; }
+.col .hd span { font-size: 16px; color: #9aa3b0; }
+.card { width: 480px; height: 288px; background: #1b2028; border: 2px solid #343c4a; border-radius: 10px; overflow: hidden; display: flex; margin-bottom: 14px; }
+.card .pic { width: 168px; height: 100%; position: relative; overflow: hidden; background: #262c37; flex: none; }
+.card .pic .flagbg { position: absolute; inset: 0; opacity: .5; }
+.card .pic img { position: absolute; width: 380px; left: -100px; top: -34px; }
+.card .txt { padding: 14px 18px 16px; flex: 1; display: flex; flex-direction: column; }
+.card .name { font-size: 40px; line-height: .95; }
+.from { display: flex; align-items: center; gap: 9px; font-size: 17px; color: #c5ccd6; margin: 3px 0 8px; }
+.flag { width: 28px; height: 19px; border-radius: 2px; overflow: hidden; display: inline-flex; flex: none; border: 1px solid #0006; }
+.flag.h3 { flex-direction: column; }
+.flag i { flex: 1; display: block; }
+.fact { display: flex; align-items: baseline; padding: 6px 0; border-top: 1px solid #2c3340; }
+.fact .k { width: 92px; font-size: 13px; letter-spacing: 1px; color: #9aa3b0; flex: none; }
+.fact .v { font-size: 19px; }
+.low { color: #6fbf73; } .mid { color: #e0a23c; } .gold { color: #d2a84a; } .dim { color: #9aa3b0; }
+.go { margin-top: auto; font-family: "Bebas"; font-size: 26px; letter-spacing: 1.5px; text-align: center; padding: 9px 0 5px; border-radius: 7px; background: #d2a84a; color: #15181d; }
+.end { width: 480px; height: 226px; background: #1b2028; border: 2px solid #6d5a2c; border-radius: 10px; overflow: hidden; display: flex; }
+.end .pic { width: 150px; position: relative; overflow: hidden; background: #262c37; flex: none; }
+.end .pic img { position: absolute; width: 330px; left: -88px; top: -26px; }
+.end .t { padding: 14px 16px 12px 16px; flex: 1; }
+.end .lab { font-size: 22px; color: #9aa3b0; line-height: 1; }
+.end .name { font-size: 34px; line-height: 1; margin-top: 4px; }
+.pips { display: flex; gap: 6px; margin: 10px 0 8px; }
+.pips i { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #55607a; display: block; }
+.pips i.w { background: #d2a84a; border-color: #d2a84a; }
+.pips i.n { border-color: #d2a84a; border-style: dashed; }
+.pips i.c { border-radius: 6px; border-color: #d2a84a; }
+.end .say { font-size: 17px; line-height: 1.25; color: #c5ccd6; }
+.end .say b { color: #ece7da; font-weight: 600; }
+
+#tip { position: absolute; display: none; background: #0f1216; border: 2px solid #d2a84a; border-radius: 8px; padding: 12px 16px; width: 312px; z-index: 9; pointer-events: none; }
+#tip .tn { font-family: "Bebas"; font-size: 28px; line-height: 1; letter-spacing: 1px; }
+#tip .tk { font-size: 15px; color: #d2a84a; margin: 3px 0 7px; }
+#tip .tl { font-size: 17px; line-height: 1.32; color: #ece7da; }
+#tip .tc { font-size: 15px; line-height: 1.3; color: #9aa3b0; margin-top: 7px; padding-top: 6px; border-top: 1px solid #2c3340; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="me">
+    <div class="face"><img src="../../assets/ui/art/fullbody/mh_boxer_03.png" alt=""></div>
+    <div><div class="n h">ALEX MERCER</div><div class="s">City No. 3 &middot; 6 wins, 1 loss &middot; age 21 &middot; 0 belts</div></div>
+  </div>
+  <div class="layers">
+    <a class="on" href="city.html">1 CITY</a>
+    <a class="lock" href="country.html">2 COUNTRY</a>
+    <a class="lock" href="world.html">3 WORLD</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k">HEALTH 90%</div><div class="hbar"><i></i></div></div>
+    <div class="stat"><div class="k">PURSE</div><div class="v h">$165</div></div>
+    <div class="stat"><div class="k">DECK</div><div class="v h">16 CARDS</div></div>
+    <div class="btn">GEAR <b>1/2</b></div>
+    <div class="btn">CITY <b>NO. 3</b></div>
+  </div>
+</div>
+
+<canvas id="cv" width="1400" height="1010"></canvas>
+<svg id="ov" viewBox="0 0 1400 1010" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="c28"><circle r="27"/></clipPath></defs>
+  <g id="route"></g><g id="labels"></g><g id="stops"></g><g id="demo"></g>
+</svg>
+
+<div class="col">
+  <div class="hd"><div class="h">YOUR NEXT STOP</div><span>Pick one &middot; $0 city travel</span></div>
+  <div class="card">
+    <div class="pic"><div class="flagbg" style="background:linear-gradient(#aa151b 0 25%,#f1bf00 25% 75%,#aa151b 75%)"></div><img src="../../assets/ui/art/fullbody/mh_boxer_01.png" alt=""></div>
+    <div class="txt">
+      <div class="name h">MARCO VIDAL</div>
+      <div class="from"><span class="flag h3"><i style="background:#aa151b"></i><i style="background:#f1bf00;flex:2"></i><i style="background:#aa151b"></i></span>Spain &middot; Kickboxer</div>
+      <div class="fact"><div class="k">DANGER</div><div class="v low">Low</div></div>
+      <div class="fact"><div class="k">YOU WIN</div><div class="v">$100 and a card</div></div>
+      <div class="fact"><div class="k">HIS HABIT</div><div class="v">Low kick after the jab</div></div>
+      <div class="go">FIGHT AT MIDTOWN</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="pic"><div class="flagbg" style="background:linear-gradient(90deg,#008751 0 33.3%,#f4f4f0 33.3% 66.6%,#008751 66.6%)"></div><img src="../../assets/ui/art/fullbody/mh_boxer_07.png" alt=""></div>
+    <div class="txt">
+      <div class="name h">SAMI OKORO</div>
+      <div class="from"><span class="flag"><i style="background:#008751"></i><i style="background:#f4f4f0"></i><i style="background:#008751"></i></span>Nigeria &middot; Muay Thai</div>
+      <div class="fact"><div class="k">DANGER</div><div class="v mid">Medium</div></div>
+      <div class="fact"><div class="k">YOU WIN</div><div class="v">$100 and a <span class="gold">rare</span> card</div></div>
+      <div class="fact"><div class="k">HIS HABIT</div><div class="v dim">Not scouted</div></div>
+      <div class="go">FIGHT AT CLINIC ROAD</div>
+    </div>
+  </div>
+  <div class="end">
+    <div class="pic"><div style="position:absolute;inset:0;opacity:.5;background:linear-gradient(#1f3c88 0 33%,#f4f5f8 33% 66%,#b5322c 66%)"></div><img src="../../assets/ui/art/fullbody/mh_boxer_08.png" alt=""></div>
+    <div class="t">
+      <div class="lab h">CITY CHAMPION &middot; UNLOCKS COUNTRY</div>
+      <div class="name h">TOMAS KERR</div>
+      <div class="from"><span class="flag h3"><i style="background:#1f3c88"></i><i style="background:#f4f5f8"></i><i style="background:#b5322c"></i></span>USA &middot; Boxer-Wrestler</div>
+      <div class="pips"><i class="w"></i><i class="w"></i><i class="n"></i><i></i><i></i><i></i><i></i><i class="c"></i></div>
+      <div class="say"><b>Win the City Belt + 1 Art Belt + $150</b> to open Layer 2: United States.</div>
+    </div>
+  </div>
+</div>
+
+<div id="tip"><div class="tn"></div><div class="tk"></div><div class="tl"></div><div class="tc"></div></div>
+
+<script>
+// ------------------------------------------------------------------ the painted map (copied & extended from careermap2/city.html)
+const W = 1400, H = 1010, cv = document.getElementById('cv'), c = cv.getContext('2d');
+let seed = 613;
+const R = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const rr = (a, b) => a + (b - a) * R();
+const pick = (a) => a[Math.floor(R() * a.length)];
+function cat(p, seg, closed) {
+  const o = [], n = p.length, g = (i) => closed ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))];
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const a = g(i - 1), b = g(i), d = g(i + 1), e = g(i + 2);
+    for (let s = 0; s < seg; s++) {
+      const t = s / seg, t2 = t * t, t3 = t2 * t;
+      o.push([0.5 * (2 * b[0] + (-a[0] + d[0]) * t + (2 * a[0] - 5 * b[0] + 4 * d[0] - e[0]) * t2 + (-a[0] + 3 * b[0] - 3 * d[0] + e[0]) * t3),
+              0.5 * (2 * b[1] + (-a[1] + d[1]) * t + (2 * a[1] - 5 * b[1] + 4 * d[1] - e[1]) * t2 + (-a[1] + 3 * b[1] - 3 * d[1] + e[1]) * t3)]);
+    }
+  }
+  if (!closed) o.push(p[n - 1]);
+  return o;
+}
+const pathOf = (pts, close) => { const q = new Path2D(); pts.forEach((p, i) => i ? q.lineTo(p[0], p[1]) : q.moveTo(p[0], p[1])); if (close) q.closePath(); return q; };
+const inPoly = (pt, poly) => { let ins = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) ins = !ins; } return ins; };
+const centroid = (p) => [p.reduce((s, q) => s + q[0], 0) / p.length, p.reduce((s, q) => s + q[1], 0) / p.length];
+const scaled = (p, k) => { const m = centroid(p); return p.map((q) => [m[0] + (q[0] - m[0]) * k, m[1] + (q[1] - m[1]) * k]); };
+
+const COAST = [[600, 0], [588, 60], [520, 110], [470, 190], [500, 280], [590, 320], [650, 390], [640, 470], [570, 520], [470, 505], [390, 455], [300, 440], [220, 490], [185, 580], [230, 670], [190, 760], [110, 830], [40, 850], [0, 880]];
+const coastS = cat(COAST, 12).map((p, i, a) => (i === 0 || i === a.length - 1) ? p : [p[0] + rr(-2.5, 2.5), p[1] + rr(-2.5, 2.5)]);
+const coastPath = pathOf(coastS, false), landPath = pathOf(coastS.concat([[0, H], [W, H], [W, 0]]), true);
+const D = [
+  { n: 1, poly: [[250, 520], [380, 490], [480, 540], [500, 640], [430, 730], [300, 740], [240, 650]], ang: 0.42, cell: [20, 13], clear: [[318, 585, 30]] },
+  { n: 2, poly: [[700, 400], [860, 360], [980, 430], [990, 560], [880, 640], [730, 620], [670, 520]], ang: -0.22, cell: [21, 13], clear: [[890, 575, 34]] },
+  { n: 3, poly: [[740, 90], [900, 60], [1100, 110], [1180, 250], [1100, 340], [900, 330], [770, 285], [725, 185]], ang: 0.12, cell: [22, 14], clear: [[930, 235, 72]] },
+  { n: 4, poly: [[614, 40], [680, 60], [690, 170], [640, 250], [540, 270], [506, 200], [550, 120]], ang: -0.5, cell: [26, 14], clear: [] },
+];
+D.forEach((d) => { d.inner = scaled(d.poly, 0.93); d.outer = scaled(d.poly, 1.3); });
+const onLand = (x, y) => c.isPointInPath(landPath, x, y);
+const inTown = (x, y) => D.some((d) => inPoly([x, y], d.outer));
+const openLand = (x, y, m) => onLand(x, y) && onLand(x - m, y) && onLand(x + m, y) && onLand(x, y - m) && onLand(x, y + m) && !inTown(x, y);
+
+// sea
+let g = c.createLinearGradient(0, 0, 520, 760); g.addColorStop(0, '#2a7896'); g.addColorStop(1, '#4199ad'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+c.save(); c.filter = 'blur(16px)';
+for (let i = 0; i < 170; i++) { c.fillStyle = R() < 0.5 ? 'rgba(18,66,96,.12)' : 'rgba(150,220,222,.10)'; c.beginPath(); c.ellipse(rr(0, 800), rr(0, 920), rr(30, 120), rr(16, 60), rr(0, 3.1), 0, 6.3); c.fill(); }
+c.filter = 'blur(7px)'; c.lineJoin = 'round';
+for (const [w, col] of [[120, 'rgba(105,196,202,.34)'], [70, 'rgba(150,222,214,.44)'], [34, 'rgba(206,238,222,.55)']]) { c.lineWidth = w; c.strokeStyle = col; c.stroke(coastPath); }
+c.restore();
+c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 1.2;
+for (let i = 0; i < 460; i++) { c.beginPath(); c.arc(rr(0, 800), rr(0, 900), rr(4, 9), Math.PI * 1.15, Math.PI * 1.85); c.stroke(); }
+
+// land: washes of green, fields, woods, hills
+c.save(); c.clip(landPath);
+c.fillStyle = '#86a05a'; c.fillRect(0, 0, W, H);
+c.filter = 'blur(18px)';
+for (let i = 0; i < 460; i++) { c.fillStyle = pick(['rgba(100,138,72,.5)', 'rgba(152,174,98,.5)', 'rgba(180,180,110,.42)', 'rgba(90,126,68,.45)', 'rgba(200,190,124,.32)']); c.beginPath(); c.ellipse(rr(0, W), rr(0, H), rr(30, 110), rr(20, 80), rr(0, 3.1), 0, 6.3); c.fill(); }
+c.filter = 'none';
+for (let i = 0, made = 0; i < 900 && made < 120; i++) {
+  const x = rr(0, W), y = rr(0, H); if (!openLand(x, y, 46)) continue; made++;
+  const w = rr(44, 96), h = rr(28, 60);
+  c.save(); c.translate(x, y); c.rotate(rr(-0.7, 0.7));
+  c.fillStyle = pick(['rgba(203,186,104,.85)', 'rgba(170,190,100,.85)', 'rgba(146,166,82,.85)', 'rgba(216,200,124,.85)', 'rgba(184,198,110,.85)', 'rgba(126,152,78,.8)']);
+  c.fillRect(-w / 2, -h / 2, w, h); c.strokeStyle = 'rgba(70,84,40,.4)'; c.lineWidth = 1; c.strokeRect(-w / 2, -h / 2, w, h);
+  c.strokeStyle = 'rgba(70,84,40,.18)'; for (let k = -h / 2 + 5; k < h / 2; k += 5) { c.beginPath(); c.moveTo(-w / 2 + 2, k); c.lineTo(w / 2 - 2, k); c.stroke(); }
+  c.restore();
+}
+for (let i = 0, made = 0; i < 700 && made < 46; i++) {
+  const x = rr(0, W), y = rr(0, H); if (!openLand(x, y, 30)) continue; made++;
+  c.strokeStyle = 'rgba(58,84,44,.5)'; c.lineWidth = 1.6;
+  for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(x + k * 13 + rr(-3, 3), y + rr(-6, 6), rr(12, 22), Math.PI * 1.12, Math.PI * 1.88); c.stroke(); }
+}
+for (let i = 0, made = 0; i < 1200 && made < 120; i++) {
+  const x = rr(0, W), y = rr(0, H); if (!openLand(x, y, 22)) continue; made++;
+  const n = Math.floor(rr(5, 16));
+  for (let k = 0; k < n; k++) {
+    const tx = x + rr(-22, 22), ty = y + rr(-16, 16), r = rr(3.2, 5.6);
+    c.fillStyle = 'rgba(20,40,20,.28)'; c.beginPath(); c.arc(tx + 2, ty + 2.5, r, 0, 6.3); c.fill();
+    c.fillStyle = '#3f6b3b'; c.beginPath(); c.arc(tx, ty, r, 0, 6.3); c.fill();
+    c.fillStyle = '#5f8f4c'; c.beginPath(); c.arc(tx - 1, ty - 1.2, r * 0.55, 0, 6.3); c.fill();
+  }
+}
+c.lineJoin = 'round'; c.lineWidth = 20; c.strokeStyle = 'rgba(230,216,168,.95)'; c.stroke(coastPath);
+c.restore();
+c.lineWidth = 1.6; c.strokeStyle = 'rgba(50,74,66,.75)'; c.stroke(coastPath);
+
+// river and city roads
+const line = (pts, w, col, dash) => { c.save(); c.lineJoin = c.lineCap = 'round'; c.lineWidth = w; c.strokeStyle = col; if (dash) c.setLineDash(dash); c.stroke(pathOf(cat(pts, 10), false)); c.restore(); };
+const RIVER = [[1400, 880], [1150, 850], [900, 900], [700, 850], [520, 805], [400, 815], [250, 800], [110, 830]];
+line(RIVER, 17, '#3c8aa2'); line(RIVER, 10, '#62b2c2');
+const ROUTE = [[560, 1010], [500, 920], [410, 822], [362, 748], [330, 690], [318, 585], [455, 555], [520, 566], [580, 572], [640, 558], [690, 522], [745, 455], [850, 505], [960, 455], [1005, 405], [1038, 372], [1085, 333], [1075, 270], [1030, 150], [810, 165], [722, 205], [625, 180], [545, 205], [482, 200]];
+const ROADS = [ROUTE, [[690, 522], [755, 575], [890, 575], [960, 455]], [[330, 690], [430, 668], [455, 555]], [[990, 520], [1150, 560], [1400, 600]], [[900, 60], [940, 0]], [[1180, 250], [1290, 235], [1400, 215]], [[880, 640], [900, 760], [1010, 870], [1060, 1010]], [[300, 740], [250, 860], [240, 1010]]];
+for (const r of ROADS) line(r, 9, 'rgba(84,64,36,.55)');
+for (const r of ROADS) line(r, 5.5, '#dccb9c');
+c.save(); c.translate(408, 818); c.rotate(-0.95); c.fillStyle = '#5a4a37'; c.fillRect(-21, -9, 42, 18); c.fillStyle = '#cfc2a2'; c.fillRect(-19, -7, 38, 14); c.restore();
+
+// the four walled districts
+function roof(x, y, w, h, a, col) {
+  c.save(); c.translate(x, y); c.rotate(a);
+  c.fillStyle = 'rgba(40,28,18,.36)'; c.fillRect(-w / 2 + 2, -h / 2 + 2.6, w, h);
+  c.fillStyle = col; c.fillRect(-w / 2, -h / 2, w, h);
+  c.fillStyle = 'rgba(255,240,210,.22)'; c.fillRect(-w / 2, -h / 2, w, h / 2);
+  c.strokeStyle = 'rgba(60,34,20,.6)'; c.lineWidth = 0.8; c.strokeRect(-w / 2, -h / 2, w, h);
+  c.restore();
+}
+const TILE = ['#b96b4b', '#c47c57', '#a95a41', '#cf8a5f', '#b0604a', '#be7350'], SLATE = ['#7f8a94', '#8d959c', '#6f7a86'], SAND = ['#d2be90', '#c9b07c', '#dccaa0'];
+for (const d of D) {
+  const P = pathOf(d.poly, true), m = centroid(d.poly), ca = Math.cos(d.ang), sa = Math.sin(d.ang), [bw, bh] = d.cell, gap = 3;
+  c.save(); c.clip(P); c.fillStyle = '#cfc19c'; c.fillRect(0, 0, W, H);
+  for (let i = -30; i <= 30; i++) for (let j = -30; j <= 30; j++) {
+    if (i % 6 === 0 || j % 5 === 0) continue;
+    const u = i * (bw + gap), v = j * (bh + gap), x = m[0] + u * ca - v * sa, y = m[1] + u * sa + v * ca;
+    if (!inPoly([x, y], d.inner) || d.clear.some((k) => Math.hypot(x - k[0], y - k[1]) < k[2])) continue;
+    if (R() < 0.06) { c.fillStyle = '#93ad62'; c.save(); c.translate(x, y); c.rotate(d.ang); c.fillRect(-bw / 2, -bh / 2, bw, bh); c.restore(); c.fillStyle = '#3f6b3b'; for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(x + rr(-7, 7), y + rr(-4, 4), 3, 0, 6.3); c.fill(); } continue; }
+    const parts = R() < 0.45 ? 2 : (R() < 0.3 ? 3 : 1), pw = bw / parts;
+    for (let k = 0; k < parts; k++) {
+      const ox = -bw / 2 + pw * k + pw / 2, t = R();
+      roof(x + ox * ca, y + ox * sa, pw - 1.5, bh * rr(0.72, 1), d.ang, d.n === 4 ? (t < 0.5 ? pick(SLATE) : t < 0.8 ? pick(SAND) : pick(TILE)) : (t < 0.72 ? pick(TILE) : t < 0.84 ? pick(SLATE) : pick(SAND)));
+    }
+  }
+  for (const k of d.clear) { c.fillStyle = '#dccfa8'; c.beginPath(); c.arc(k[0], k[1], k[2], 0, 6.3); c.fill(); }
+  c.restore();
+  c.lineJoin = 'round'; c.lineWidth = 9; c.strokeStyle = '#584836'; c.stroke(P); c.lineWidth = 5.5; c.strokeStyle = '#dbcba6'; c.stroke(P);
+  for (const q of d.poly) { c.fillStyle = '#dbcba6'; c.strokeStyle = '#584836'; c.lineWidth = 2; c.beginPath(); c.arc(q[0], q[1], 7, 0, 6.3); c.fill(); c.stroke(); }
+}
+
+// landmarks: boxing hall, theatre/teacher gym, city arena
+roof(318, 585, 44, 28, 0.42, '#8f2f2a'); roof(318, 585, 16, 16, 0.42, '#d9c58f');
+roof(890, 575, 52, 36, -0.22, '#c9a24a'); c.fillStyle = '#e9cf7c'; c.strokeStyle = '#6b5320'; c.lineWidth = 1.5; c.beginPath(); c.arc(890, 575, 11, 0, 6.3); c.fill(); c.stroke();
+c.save(); c.translate(930, 235); c.rotate(0.12);
+c.fillStyle = 'rgba(40,28,18,.35)'; c.beginPath(); c.ellipse(3, 4, 66, 48, 0, 0, 6.3); c.fill();
+for (const [rx, ry, col] of [[66, 48, '#d9cfb6'], [58, 41, '#8c7c68'], [50, 34, '#a6957d'], [40, 26, '#6f6a62'], [30, 18, '#4f5b68']]) { c.fillStyle = col; c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, 6.3); c.fill(); }
+c.strokeStyle = 'rgba(50,36,24,.6)'; c.lineWidth = 1; for (let a = 0; a < 6.28; a += 0.262) { c.beginPath(); c.moveTo(Math.cos(a) * 40, Math.sin(a) * 26); c.lineTo(Math.cos(a) * 66, Math.sin(a) * 48); c.stroke(); }
+c.fillStyle = '#efe7d2'; c.fillRect(-12, -12, 24, 24); c.strokeStyle = '#3b2a1a'; c.lineWidth = 1.5; c.strokeRect(-12, -12, 24, 24);
+c.fillStyle = '#c0392b'; c.fillRect(-12, -12, 5, 5); c.fillStyle = '#2f6fbf'; c.fillRect(7, 7, 5, 5);
+c.restore();
+
+// harbour: piers, ships, lighthouse
+for (const [y, x0] of [[165, 482], [200, 474], [235, 480]]) { c.fillStyle = '#5a4630'; c.fillRect(x0 - 62, y - 6, 66, 12); c.fillStyle = '#9a7b55'; c.fillRect(x0 - 60, y - 4, 62, 8); c.strokeStyle = 'rgba(60,40,20,.5)'; c.lineWidth = 1; for (let x = x0 - 54; x < x0; x += 7) { c.beginPath(); c.moveTo(x, y - 4); c.lineTo(x, y + 4); c.stroke(); } }
+function boat(x, y, a, s) {
+  c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s);
+  c.fillStyle = 'rgba(10,40,60,.3)'; c.beginPath(); c.ellipse(1.5, 2.5, 11, 4, 0, 0, 6.3); c.fill();
+  c.fillStyle = '#6b4a32'; c.beginPath(); c.moveTo(-11, 0); c.quadraticCurveTo(-4, -5, 11, 0); c.quadraticCurveTo(-4, 5, -11, 0); c.fill();
+  c.fillStyle = '#f4efe0'; c.strokeStyle = 'rgba(60,50,40,.6)'; c.lineWidth = 0.7; c.beginPath(); c.moveTo(-3, -1); c.quadraticCurveTo(2, -9, 6, -1); c.closePath(); c.fill(); c.stroke();
+  c.restore();
+}
+boat(404, 200, 3.14, 2.6);
+for (let i = 0, made = 0; i < 400 && made < 20; i++) { const x = rr(30, 640), y = rr(250, 850); if (onLand(x, y) || onLand(x + 26, y) || onLand(x - 26, y) || onLand(x, y + 26) || onLand(x, y - 26) || (x < 330 && y < 250)) continue; made++; boat(x, y, rr(0, 6.28), rr(0.8, 1.25)); }
+c.fillStyle = 'rgba(40,28,18,.35)'; c.beginPath(); c.arc(240, 507, 9, 0, 6.3); c.fill(); c.fillStyle = '#f4efe0'; c.strokeStyle = '#3b2a1a'; c.lineWidth = 1.5; c.beginPath(); c.arc(238, 505, 8, 0, 6.3); c.fill(); c.stroke(); c.fillStyle = '#c0392b'; c.beginPath(); c.arc(238, 505, 3.5, 0, 6.3); c.fill();
+
+// top-left inset: Bayside Island Arena (where the City Champion waits)
+const paper = (x, y, w, h) => { c.fillStyle = 'rgba(40,28,18,.3)'; c.fillRect(x + 4, y + 5, w, h); c.fillStyle = '#eadfbd'; c.fillRect(x, y, w, h); c.strokeStyle = '#3b2a1a'; c.lineWidth = 3; c.strokeRect(x, y, w, h); c.lineWidth = 1; c.strokeRect(x + 5, y + 5, w - 10, h - 10); };
+paper(24, 24, 292, 210);
+c.save(); c.beginPath(); c.rect(31, 31, 278, 196); c.clip();
+c.fillStyle = '#8fc4cc'; c.fillRect(31, 31, 278, 196);
+c.fillStyle = '#e6d8a8'; c.beginPath(); c.ellipse(170, 142, 150, 86, -0.15, 0, 6.3); c.fill();
+c.fillStyle = '#8fae62'; c.beginPath(); c.ellipse(172, 144, 140, 76, -0.15, 0, 6.3); c.fill();
+for (let i = 0; i < 44; i++) { const x = rr(50, 290), y = rr(84, 200); if (Math.hypot((x - 172) / 128, (y - 144) / 64) > 1 || Math.hypot(x - 112, y - 140) < 46 || Math.hypot(x - 222, y - 142) < 36) continue; roof(x, y, rr(10, 16), rr(8, 11), 0.3, pick(TILE.concat(SAND))); }
+c.save(); c.translate(112, 140); c.rotate(0.3);
+for (const [s, col] of [[70, '#7c2a28'], [60, '#a23a35'], [42, '#7c2a28'], [34, '#b8483f'], [18, '#d2a84a']]) { c.fillStyle = col; c.fillRect(-s / 2, -s / 2, s, s); }
+c.strokeStyle = 'rgba(40,10,10,.5)'; c.lineWidth = 1; c.beginPath(); c.moveTo(-35, -35); c.lineTo(35, 35); c.moveTo(35, -35); c.lineTo(-35, 35); c.stroke();
+c.restore(); c.restore();
+
+// compass and title scroll
+c.save(); c.translate(96, 685);
+c.fillStyle = 'rgba(234,223,189,.88)'; c.strokeStyle = '#3b2a1a'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 40, 0, 6.3); c.fill(); c.stroke();
+for (let k = 0; k < 4; k++) { c.rotate(Math.PI / 2); c.fillStyle = k % 2 ? '#3b2a1a' : '#8f2f2a'; c.beginPath(); c.moveTo(0, -34); c.lineTo(7, 0); c.lineTo(-7, 0); c.closePath(); c.fill(); }
+c.restore();
+paper(24, 864, 488, 124);
+
+// paper grain, warm wash, dark edges, frame
+for (let i = 0; i < 80000; i++) { c.fillStyle = R() < 0.5 ? 'rgba(0,0,0,.05)' : 'rgba(255,250,235,.05)'; c.fillRect(R() * W, R() * H, 1.6, 1.6); }
+c.fillStyle = 'rgba(240,222,176,.09)'; c.fillRect(0, 0, W, H);
+g = c.createRadialGradient(700, 505, 320, 700, 505, 940); g.addColorStop(0, 'rgba(50,34,10,0)'); g.addColorStop(1, 'rgba(50,34,10,.42)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+c.strokeStyle = '#2c2015'; c.lineWidth = 4; c.strokeRect(5, 5, W - 10, H - 10); c.lineWidth = 1; c.strokeRect(12, 12, W - 24, H - 24);
+
+// ------------------------------------------------------------------ routes, signs, portraits and hover panel
+const NS = 'http://www.w3.org/2000/svg', ART = '../../assets/ui/art/fullbody/';
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const dOf = (pts) => 'M' + cat(pts, 10).map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' L');
+const route = document.getElementById('route'), labels = document.getElementById('labels'), stops = document.getElementById('stops'), demo = document.getElementById('demo');
+
+const B1 = [[690, 522], [755, 575], [890, 575], [960, 455]];
+const B2 = [[330, 690], [430, 668], [455, 555]];
+const DONE = ROUTE.slice(0, 7), LANE = 'M420,200 Q372,150 318,150';
+for (const d of [dOf(ROUTE), dOf(B1), dOf(B2)]) el('path', { d, fill: 'none', stroke: '#2c2015', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, route);
+for (const d of [dOf(ROUTE), dOf(B1), dOf(B2)]) el('path', { d, fill: 'none', stroke: '#f4ecd2', 'stroke-width': 4.5, 'stroke-dasharray': '11 8', 'stroke-linejoin': 'round' }, route);
+el('path', { d: dOf(DONE), fill: 'none', stroke: '#2c2015', 'stroke-width': 10, 'stroke-linecap': 'round' }, route);
+el('path', { d: dOf(DONE), fill: 'none', stroke: '#e0b548', 'stroke-width': 6, 'stroke-linecap': 'round' }, route);
+el('path', { d: LANE, fill: 'none', stroke: '#16384a', 'stroke-width': 5, 'stroke-dasharray': '3 10', 'stroke-linecap': 'round' }, route);
+el('path', { d: LANE, fill: 'none', stroke: '#f4ecd2', 'stroke-width': 2.5, 'stroke-dasharray': '3 10', 'stroke-linecap': 'round' }, route);
+
+function banner(x, y, t, s, col) {
+  const w = Math.max(t.length * 11.5, (s || '').length * 7.8) + 32, gq = el('g', {}, labels);
+  el('rect', { x: x - w / 2 + 3, y: y - 19, width: w, height: s ? 48 : 30, fill: '#2c2015', opacity: 0.35 }, gq);
+  el('rect', { x: x - w / 2, y: y - 22, width: w, height: s ? 48 : 30, fill: '#f1e6c4', stroke: '#3b2a1a', 'stroke-width': 1.6 }, gq);
+  el('text', { x, y: y + 1, 'font-family': 'Bebas', 'font-size': 25, fill: '#3b2a1a', 'text-anchor': 'middle', 'letter-spacing': 1.5 }, gq).textContent = t;
+  if (s) el('text', { x, y: y + 19, 'font-family': 'Barlow', 'font-size': 15, fill: col, 'text-anchor': 'middle' }, gq).textContent = s;
+}
+banner(372, 774, '1  HARBOUR DISTRICT', 'Home gym & starter shops', '#2f7a34');
+banner(795, 676, '2  MIDTOWN SHOW', 'You fight here next', '#96600a');
+banner(1236, 372, '3  CITY ARENA', '4-man open & title', '#6b5a45');
+banner(344, 318, '4  THE DOCKS', 'Smoker & exit to Country', '#6b5a45');
+el('text', { x: 300, y: 222, 'font-family': 'Bebas', 'font-size': 22, fill: '#3b2a1a', 'text-anchor': 'end', 'letter-spacing': 2 }, labels).textContent = 'BAYSIDE ARENA';
+
+// title scroll and 2-row icon legend
+el('text', { x: 44, y: 906, 'font-family': 'Bebas', 'font-size': 42, fill: '#3b2a1a', 'letter-spacing': 2 }, labels).textContent = 'LAYER 1 · HARBOUR CITY';
+el('text', { x: 46, y: 928, 'font-family': 'Barlow', 'font-size': 16, fill: '#6b5a45' }, labels).textContent = 'Season 2 · $0 local travel · beat City Champ to open Country';
+const lg = el('g', { transform: 'translate(54,952)', 'font-family': 'Barlow', 'font-size': 14, fill: '#3b2a1a' }, labels);
+el('circle', { cx: 0, cy: -5, r: 5.5, fill: 'none', stroke: '#3b2a1a', 'stroke-width': 2.2 }, lg); el('text', { x: 11, y: 0 }, lg).textContent = 'fight';
+el('path', { d: 'M62,-5 h14 M64,-9 v8 M74,-9 v8', stroke: '#3b2a1a', 'stroke-width': 2.2 }, lg); el('text', { x: 82, y: 0 }, lg).textContent = 'gym';
+el('polygon', { points: '132,-12 134,-7 139,-7 135,-4 137,1 132,-2 127,1 129,-4 125,-7 130,-7', fill: '#96600a' }, lg); el('text', { x: 145, y: 0 }, lg).textContent = 'teacher';
+el('rect', { x: 214, y: -10, width: 12, height: 10, rx: 2, fill: '#3b2a1a' }, lg); el('text', { x: 232, y: 0 }, lg).textContent = 'gear shop';
+el('path', { d: 'M316,-11 v12 M310,-5 h12', stroke: '#2f7a34', 'stroke-width': 2.6 }, lg); el('text', { x: 328, y: 0 }, lg).textContent = 'clinic';
+el('polygon', { points: '386,-11 398,-11 395,-4 392,-4 392,0 396,0 396,2 388,2 388,0 392,0 392,-4 389,-4', fill: '#b98a1e' }, lg); el('text', { x: 404, y: 0 }, lg).textContent = 'open';
+const lg2 = el('g', { transform: 'translate(54,974)', 'font-family': 'Barlow', 'font-size': 14, fill: '#3b2a1a' }, labels);
+el('rect', { x: -7, y: -9, width: 15, height: 7, rx: 2, fill: '#b98a1e' }, lg2); el('text', { x: 14, y: 0 }, lg2).textContent = 'belt exam';
+el('path', { d: 'M98,-11 l6,6 l-6,6 l-6,-6 z', fill: '#b5322c' }, lg2); el('text', { x: 110, y: 0 }, lg2).textContent = 'hard / smoker';
+el('text', { x: 216, y: 1, 'font-family': 'Bebas', 'font-size': 18 }, lg2).textContent = '?'; el('text', { x: 229, y: 0 }, lg2).textContent = 'event';
+el('path', { d: 'M284,-5 h14 M293,-10 l5,5 l-5,5', fill: 'none', stroke: '#96600a', 'stroke-width': 2.4 }, lg2); el('text', { x: 304, y: 0 }, lg2).textContent = 'to Layer 2 (Country)';
+
+const S = [
+  { x: 330, y: 690, k: 'won', n: 'DANNY ROE · LOCAL HALL', s: 'Fight 1 · Done', l: 'Won by knockout in round 2. Home gym stays open behind you all career.', c: 'Gained: $100 and left body hook' },
+  { x: 318, y: 585, k: 'gym', n: 'IRONWORK BOXING GYM', s: 'Art Gym · Boxing', l: 'Drill boxing mastery, take a family stamp, or use your free Home Gym rest.', c: 'Cost: $60 purse (1 stop) · Gain: +1 Boxing Mastery' },
+  { x: 430, y: 668, k: 'shop', n: 'DOCKS FIGHT GEAR', s: 'Gear Shop · 1/2 slots used', l: 'Pick ONE item for the season: Horsehair Gloves (+1 punch dmg) or Iron Mouthguard.', c: 'Cost: $90–$120 purse · Cap: 2 gear slots max' },
+  { x: 580, y: 572, k: 'ev', n: 'ON THE ROAD · BACKROOM', s: 'Road Event (?) · 0/3 used', l: 'A local promoter or sparring mate offers a priced trade between districts.', c: 'Cost & gain shown on arrival · Wear floor 75%' },
+  { x: 850, y: 505, k: 'doc', n: 'BAYVIEW CLINIC', s: 'Doctor / Physio', l: 'Tape swelling without spending a full Rest stop. Keeps your aggressive route alive.', c: 'Cost: $50 purse · Gain: +15% Wear (cap +20%/run)' },
+  { x: 890, y: 575, k: 'teacher', n: 'OLD COACH ALVAREZ', s: 'Teacher · Boxing Specialist', l: 'Sparring test: land 3 clean body shots in 1 round to learn signature Liver Hook.', c: 'Cost: 1 stop, 0 Wear · Gain: Signature (once/career)', demo: 1 },
+  { x: 960, y: 455, k: 'exam', n: 'BLUE BELT EXAM, OR KOJI SATO', s: 'Belt Exam / Hard Fight', l: 'Pass boxing-rules exam for Belt #1 (needed for Country), or beat ranked Koji Sato.', c: 'Cost: Fight Wear · Gain: Belt #1 OR $150 + Rare' },
+  { x: 1038, y: 372, k: 'gym', n: 'HARBOUR BJJ MAT', s: 'Art Gym · Second Art', l: 'Unlock BJJ as your second art (3 defence-first cards) or add +1 BJJ mastery.', c: 'Cost: $70 purse (1 stop) · +1 breath tax until Belt' },
+  { x: 1075, y: 270, k: 'tourney', n: 'HARBOUR 4-MAN OPEN', s: 'City Tournament · 1/run cap', l: 'Enter a 2-fight single-night bracket with Wear carried between bouts, or walk past.', c: 'Cost: No rest between bouts · Gain: $180 + Rare + Rank' },
+  { x: 1030, y: 150, k: 'camp', n: 'ARENA CAMP', s: 'Camp · Rest or Coach', l: 'Full Rest to 100% Wear (+1 Turn-1 Breath) or pay Coach to cut a card ($50).', c: 'Cost: 1 stop ($50 cut) · Gain: 100% Wear or tight deck' },
+  { x: 810, y: 165, k: 'bout', n: 'LEV MARSH OR RUI CASTELL', s: 'City Contender Bout', l: 'Beat a top city contender to lock your shot at the City Champion.', c: 'Cost: Fight Wear · Gain: $100 + Rare card + City #1' },
+  { x: 625, y: 180, k: 'smoker', n: 'PIER 9 SMOKER', s: 'Back-room Smoker · Unscored', l: '1-round tight-ring stand-up brawl for cash. Does not affect ladder or pity.', c: 'Cost: High Wear risk (floor 75%) · Gain: $110 + Rare' },
+  { x: 538, y: 205, k: 'gate', n: 'INTERSTATE DEPOT · TO COUNTRY', s: 'Layer 2 Gate · Locked', l: 'Opens United States (8 cities). Harbour City stays open whenever you return.', c: 'Needs: City Belt + 1 Art Belt + $150 licence' },
+];
+
+function sign(s) {
+  const q = el('g', { transform: 'translate(' + s.x + ',' + s.y + ')', class: 'stop' }, stops);
+  const big = (s.k === 'exam' || s.k === 'tourney' || s.k === 'gate') ? 19 : 16;
+  el('circle', { r: big + 3, fill: '#2c2015' }, q);
+  if (s.k === 'won') {
+    el('circle', { r: big, fill: '#e0b548' }, q);
+    el('path', { d: 'M-7,0 l5,5 l9,-10', fill: 'none', stroke: '#2c2015', 'stroke-width': 3.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, q);
+  } else if (s.k === 'gate') {
+    el('circle', { r: big, fill: '#3b2a1a' }, q);
+    el('circle', { r: big - 2, fill: 'none', stroke: '#d2a84a', 'stroke-width': 2.2 }, q);
+    el('path', { d: 'M-8,0 h15 M2,-6 l6,6 l-6,6', fill: 'none', stroke: '#f4ecd2', 'stroke-width': 2.8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, q);
+  } else {
+    el('circle', { r: big, fill: '#f4ecd2' }, q);
+    if (s.k === 'bout') el('circle', { r: 6.5, fill: 'none', stroke: '#2c2015', 'stroke-width': 2.8 }, q);
+    if (s.k === 'camp') el('path', { d: 'M0,-8 v16 M-8,0 h16', stroke: '#2c2015', 'stroke-width': 3.2 }, q);
+    if (s.k === 'doc') el('path', { d: 'M0,-8 v16 M-8,0 h16', stroke: '#2f7a34', 'stroke-width': 3.6 }, q);
+    if (s.k === 'gym') el('path', { d: 'M-9,0 h18 M-7,-6 v12 M7,-6 v12', stroke: '#2c2015', 'stroke-width': 2.8, 'stroke-linecap': 'round' }, q);
+    if (s.k === 'teacher') el('polygon', { points: '0,-10 2.8,-3.5 9.8,-3 4.4,1.6 6,8.6 0,4.8 -6,8.6 -4.4,1.6 -9.8,-3 -2.8,-3.5', fill: '#96600a' }, q);
+    if (s.k === 'shop') {
+      el('rect', { x: -7, y: -4, width: 14, height: 11, rx: 2, fill: '#2c2015' }, q);
+      el('path', { d: 'M-4,-4 v-3 a4,4 0 0 1 8,0 v3', fill: 'none', stroke: '#2c2015', 'stroke-width': 2.4 }, q);
+    }
+    if (s.k === 'tourney') {
+      el('path', { d: 'M-8,-8 h16 v5 a8,7 0 0 1 -16,0 z', fill: '#b98a1e', stroke: '#2c2015', 'stroke-width': 1.4 }, q);
+      el('path', { d: 'M0,2 v6 M-5,8 h10', stroke: '#2c2015', 'stroke-width': 2.4 }, q);
+    }
+    if (s.k === 'exam') {
+      el('rect', { x: -15, y: -4, width: 13, height: 8, rx: 2, fill: '#b98a1e' }, q);
+      el('path', { d: 'M8,-8 l8,8 l-8,8 l-8,-8 z', fill: '#b5322c' }, q);
+    }
+    if (s.k === 'smoker') el('path', { d: 'M0,-9 l8,9 l-8,9 l-8,-9 z', fill: '#b5322c' }, q);
+    if (s.k === 'ev') el('text', { x: 0, y: 8, 'font-family': 'Bebas', 'font-size': 24, fill: '#2c2015', 'text-anchor': 'middle' }, q).textContent = '?';
+  }
+  q.dataset.n = s.n; q.dataset.s = s.s; q.dataset.l = s.l; q.dataset.c = s.c;
+}
+S.forEach(sign);
+
+function face(x, y, file, name, ring, dx, dy) {
+  const q = el('g', { transform: 'translate(' + x + ',' + y + ')' }, stops);
+  el('circle', { r: 33, fill: '#2c2015' }, q); el('circle', { r: 27, fill: '#39424f' }, q);
+  el('image', { href: ART + file, x: -80, y: -53, width: 143, height: 191 }, el('g', { 'clip-path': 'url(#c28)' }, q));
+  el('circle', { r: 29, fill: 'none', stroke: ring, 'stroke-width': 4 }, q);
+  const w = name.length * 10.5 + 18;
+  el('rect', { x: dx - w / 2, y: dy - 13, width: w, height: 25, rx: 4, fill: ring === '#e0b548' ? '#e0b548' : '#2c2015', stroke: '#2c2015', 'stroke-width': 1.5 }, q);
+  el('text', { x: dx, y: dy + 6, 'font-family': 'Bebas', 'font-size': 20, fill: ring === '#e0b548' ? '#2c2015' : '#f4ecd2', 'text-anchor': 'middle', 'letter-spacing': 1.5 }, q).textContent = name;
+}
+face(745, 455, 'mh_boxer_01.png', 'MARCO', '#f4ecd2', 0, -46);
+face(755, 575, 'mh_boxer_07.png', 'SAMI', '#f4ecd2', 0, 47);
+face(455, 553, 'mh_boxer_03.png', 'YOU', '#e0b548', 0, -46);
+face(222, 142, 'mh_boxer_08.png', 'CITY CHAMP', '#e0b548', 0, -46);
+
+const tip = document.getElementById('tip');
+function show(q, x, y) {
+  tip.querySelector('.tn').textContent = q.dataset.n;
+  tip.querySelector('.tk').textContent = q.dataset.s;
+  tip.querySelector('.tl').textContent = q.dataset.l;
+  tip.querySelector('.tc').textContent = q.dataset.c;
+  tip.style.display = 'block';
+  tip.style.left = (x + 350 > 1390 ? x - 344 : x + 34) + 'px';
+  tip.style.top = Math.max(80, Math.min(1080 - tip.offsetHeight - 12, y + 70 - 22)) + 'px';
+}
+document.querySelectorAll('.stop').forEach((q) => {
+  const m = /translate\(([\d.]+),([\d.]+)\)/.exec(q.getAttribute('transform'));
+  q.addEventListener('mouseenter', () => { demo.innerHTML = ''; show(q, +m[1], +m[2]); });
+  q.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+});
+const dm = S.find((s) => s.demo), dq = [...document.querySelectorAll('.stop')].find((q) => q.dataset.n === dm.n);
+show(dq, dm.x, dm.y);
+el('path', { d: 'M0,0 l0,20 l5,-5 l4,9 l4,-2 l-4,-9 l7,0 z', transform: 'translate(' + (dm.x + 5) + ',' + (dm.y + 3) + ')', fill: '#f4ecd2', stroke: '#15181d', 'stroke-width': 1.5 }, demo);
+</script>
+</body>
+</html>
