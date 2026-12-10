@@ -27,7 +27,9 @@ builds layers (nw keys).
   lands; write launch_runprobe1.ps1 like the others, name the worktree and branch `runprobe1` in the prompt).
 - His chat ask "can you add a rulebook for each game we researched on the google sheet": DONE - six gold "<game> rules" tabs in
   ALL_CARDS (https://docs.google.com/spreadsheets/d/1rcPqoFPFzqGs-m6Z0W95-B1HSI6_hHiha5t7H8wiVRI), docs/allcards/build_rulebooks.py.
-  Not done: a rulebook for OUR game, and for the 13 run games of RUNEVENTS1 (no per-game notes exist for those) - offered to him.
+  OUR game has one too ("Yes, add ours"): "Puncher's Chance rules", docs/allcards/rulebook_ours.py - REBUILD AND RE-UPLOAD that tab
+  when LIVE changes (it reads rules_v19.json; a new LIVE set needs the file names in rulebook_ours.py changed). Not done: the 13
+  run games of RUNEVENTS1 (no per-game notes exist).
 - Still unanswered from chat (10 Dec): which game's map he pictures; is the country layer the fighter's home country.
 
 ## RUNNING (console workers in the Terminal panel of the S614 session, tabs c1-c3; that session must stay open) - COLLECT WHEN THEY LAND

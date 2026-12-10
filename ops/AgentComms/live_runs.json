@@ -84,17 +84,17 @@
    "title": "The clinch's one untested fix: inside the clinch the ? no longer says STRIKE or GRAPPLE - measured, then two fresh critics",
    "brief": "ops/research/TASK_CLINCH1B.md"
   },
-  "MENUFILM1": {
-   "id": "MENUFILM1",
+  "RUNPROBE1": {
+   "id": "RUNPROBE1",
    "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, terminal tab c3 of S614)",
-   "worktree": "E:/FightCamp/wt/cage3d1",
-   "branch": "menufilm1",
-   "started": "2026-12-11T00:27",
-   "eta": "3-5 h",
-   "title": "Our 3D fighters behind the menus: a looping film in the cage, on the page and in the game",
-   "brief": "ops/research/TASK_MENUFILM1.md"
+   "agent": "Opus 5.5 console worker (PC, terminal tab c4 of S614)",
+   "worktree": "E:/FightCamp/wt/runprobe1",
+   "branch": "runprobe1",
+   "started": "2026-12-11T01:26",
+   "eta": "5-8 h",
+   "title": "The branched run measured on route bots: do the forks matter, do places, gear and events hold their caps - then two fresh critics",
+   "brief": "ops/research/TASK_RUNPROBE1.md"
   }
  },
  "codex_budget": {

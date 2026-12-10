@@ -55,6 +55,7 @@ func _ready() -> void:
 	wipe_l = _wipe_half(false)
 	wipe_r = _wipe_half(true)
 	bg.reduced = reduced()
+	bg.mode = str(host.setting("menubg", "film")) if host != null else "film"   # MENUFILM1: SETTINGS > Menu background
 
 
 func reduced() -> bool:
@@ -359,6 +360,9 @@ func set_opt(key: String, v: String) -> void:
 			if v != host.rules_key:
 				host.set_rules(v)
 				host.save_settings()
+		"menubg":   # MENUFILM1: FILM / PAINTED, or STILL = reduced motion (the row took the Motion row's place)
+			host.save_settings({"motion": "reduced"} if v == "still" else {"menubg": v, "motion": "full"})
+			bg.pick(v, reduced(), screen != "")
 		"intro", "motion", "sound", "diff", "view3d", "groundcam":
 			host.save_settings({key: v})
 			if key == "view3d":

@@ -195,7 +195,8 @@ static func settings(f, body: Control) -> void:
 		["Screen", [["Intro", rows.get("Intro", ""), "seg", "intro", [["on", "PLAY"], ["off", "SKIP"]], str(u.setting("intro", "on"))],   # REVIEWFIX2 7: in the Screen column, inside 1080
 		["Fight screen layout", rows.get("Fight screen layout", ""), "btn", "edithud", "EDIT LAYOUT"],
 		["Reset layout", rows.get("Reset layout", ""), "btn", "resethud", "SURE? RESET" if f._reset_armed else "RESET"],
-		["Motion", rows.get("Motion", ""), "seg", "motion", [["full", "FULL"], ["reduced", "REDUCED"]], str(u.setting("motion", "full"))]]],
+		["Menu background", rows.get("Menu background", ""), "seg", "menubg", [["film", "FILM"], ["painted", "PAINTED"], ["still", "STILL"]],   # MENUFILM1: took the Motion row's place
+			"still" if str(u.setting("motion", "full")) == "reduced" else str(u.setting("menubg", "film"))]]],
 		["View and sound", [["Fight view", "3D: our men in the ring play every exchange. Pictures: the drawn men.", "seg", "view3d", [["3d", "3D"], ["pictures", "PICTURES"]], str(u.setting("view3d", "3d"))],   # FIGHT3D1
 		["Ground camera", "The view on the mat: from above, low from the side, or three-quarter high.", "seg", "groundcam", [["A", "ABOVE"], ["B", "LOW SIDE"], ["C", "3/4"]], str(u.setting("groundcam", "B"))],   # S612: his Q-459 pick B + C598 "add option to select camera"
 		["Sound", rows.get("Sound", ""), "seg", "sound", [["on", "ON"], ["off", "OFF"]], str(u.setting("sound", "on"))],

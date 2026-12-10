@@ -12,6 +12,11 @@
 // of the menu words' column (x < 900), so the words keep their contrast on the brightest frame. Nothing here draws over them (they sit on
 // their own layer above this canvas). Stops drawing when the menu is closed or the tab is hidden; with reduced motion it paints one
 // still frame (t = 0: the fighters at rest, no flash). The numbers are shared with scripts/ui/mmaduel/PCFrontBg.gd: change both.
+// MENUFILM1 (S614, his "try our 3d fighters first then we see if free footqage is better"): a second MODE, FILM (the default) - a
+// 20 s looping film of OUR two 3D men in MMA kit in the cage, trading the beats a real bout decided (tools/menufilm1_film.gd; graded
+// dark and soft for the words; img/menufilm1.webm, mp4 fallback) plays in a <video> UNDER this canvas, and the canvas then draws only
+// the air over it on a clear frame: the haze, the dust, the grain and the vignette (no paintings, corner washes, beams, flashes or
+// impact washes - the film has its own light). PAINTED is the fight night above. Reduced motion = the painted still.
 const W = 1920, H = 1080, CX = W / 2, CY = H * 0.45, TAU = Math.PI * 2;
 export const BG = {
   BEAT: 2.0, THROW_AT: 0.4, PAIR: 8.0, FADE: 0.75, LUNGE: 115, LUNGE_CLASH: 75, LUNGE_SCALE: 0.07,
@@ -21,6 +26,18 @@ export const BG = {
 const ROSTER = ['img/boxing.webp', 'img/bjj.webp', 'img/kickboxing.webp', 'img/wrestling.webp'];
 let cv = null, cx = null, run = false, raf = 0, t0 = 0, reduced = false;
 let grain = null, mouse = [0, 0], ease = [0, 0], pairs = [], cache = new Map(), lastClash = -1, cost = [0, 0];
+let film = null, mode = 'film';   // MENUFILM1: the <video> layer and the mode ('film' | 'painted')
+const filmOn = () => !!film && mode === 'film' && !reduced;
+export function initFilm(video) { film = video; film.muted = true; applyMode(); }
+export function setMode(m) { mode = m === 'painted' ? 'painted' : 'film'; applyMode(); }
+export const bgMode = () => (filmOn() ? 'film' : 'painted');
+function applyMode() {
+  if (!film) return;
+  const on = filmOn();
+  film.style.display = on ? '' : 'none';
+  if (on && run) film.play().catch(() => {}); else film.pause();
+  if (!run) frame(performance.now());
+}
 const haze = Array.from({ length: 12 }, (_, i) => ({ x: (i * 211) % W, y: 300 + ((i * 397) % 700), r: 260 + ((i * 73) % 220), v: 18 + (i % 5) * 9, a: 0.025 + (i % 3) * 0.012 }));
 const dust = Array.from({ length: 150 }, (_, i) => ({ x: 560 + ((i * 137) % 800), y: (i * 229) % H, s: 0.6 + ((i * 7) % 10) / 6, v: 6 + (i % 7) * 3.3, p: (i * 0.37) % 6.28 }));
 const BEAMS = [[0.46, 0.18, 7.1, 0.0], [0.55, 0.22, 5.3, 1.7], [0.70, 0.26, 6.4, 3.1], [0.88, 0.32, 8.3, 4.4]];   // x, swing (rad), period, phase
@@ -53,9 +70,9 @@ export async function setFighters(srcBlue, srcRed) {
   pairs = list.map((_, i) => [ims[i * 2], ims[i * 2 + 1]]);
   if (!run) frame(performance.now());
 }
-export function setReduced(v) { reduced = v; if (v) { stop(); frame(performance.now()); } }
-export function start() { if (!cv) return; cv.dataset.on = '1'; if (reduced) return frame(performance.now()); if (run) return; run = true; t0 = t0 || performance.now(); raf = requestAnimationFrame(loop); }
-export function stop() { run = false; cancelAnimationFrame(raf); if (cv) cv.dataset.on = cv.dataset.on === '1' && document.hidden ? '1' : '0'; }
+export function setReduced(v) { reduced = v; if (v) { stop(); frame(performance.now()); } applyMode(); }
+export function start() { if (!cv) return; cv.dataset.on = '1'; if (reduced) return frame(performance.now()); if (run) return; run = true; t0 = t0 || performance.now(); applyMode(); raf = requestAnimationFrame(loop); }
+export function stop() { run = false; cancelAnimationFrame(raf); if (film) film.pause(); if (cv) cv.dataset.on = cv.dataset.on === '1' && document.hidden ? '1' : '0'; }
 function loop(now) { if (!run) return; const a = performance.now(); frame(now); cost[0] += performance.now() - a; cost[1]++; raf = requestAnimationFrame(loop); }
 
 // ---- the timeline (seconds): pure, shared with PCFrontBg.gd
@@ -121,6 +138,7 @@ function clashSound(S) {
 function frame(now) {
   const t = reduced ? 0 : (now - (t0 || now)) / 1000, S = state(t);
   ease[0] += (mouse[0] - ease[0]) * 0.04; ease[1] += (mouse[1] - ease[1]) * 0.04;
+  if (filmOn()) { cx.clearRect(0, 0, W, H); return air(t, S); }   // MENUFILM1: the film plays under; only the air over it
   const sky = cx.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#0b1424'); sky.addColorStop(1, '#05080f');
   cx.fillStyle = sky; cx.fillRect(0, 0, W, H);
   // the corner lights breathing with the beat (back layer), the thrower's corner a touch brighter
@@ -153,7 +171,10 @@ function frame(now) {
   // the impact: the arena lights wash white at the contact point
   if (S.I > 0) { const [hx, hy] = cam(S, 1, S.hitX, H * 0.38); wash(hx, hy, 900, '255,255,255', (S.kind === 2 ? 0.30 : 0.20) * S.I); }
   clashSound(S);
-  // haze rolling across, dust in the light (the front layer)
+  air(t, S);
+}
+// haze rolling across, dust in the light, the grain and the vignette: the front layers, over the painting or the film
+function air(t, S) {
   const zs = camS(S, BG.F_AIR);
   for (const b of haze) {
     const [x, y] = cam(S, BG.F_AIR, ((b.x + t * b.v) % (W + 2 * b.r)) - b.r, b.y + Math.sin(t / 7 + b.r) * 30);
@@ -164,8 +185,8 @@ function frame(now) {
     const inLight = Math.max(0, 1 - Math.abs(x0 - W / 2) / 520) * Math.max(0, 1 - y0 / 900);
     cx.fillStyle = `rgba(255,240,210,${0.08 + inLight * 0.45})`; cx.fillRect(x, y, d.s, d.s);
   }
-  // the canvas floor line of the ring, far away
-  cx.fillStyle = 'rgba(232,237,245,.05)'; cx.fillRect(0, cam(S, BG.F_BACK, 0, H * 0.78)[1], W, 2);
+  // the canvas floor line of the ring, far away (the painting's; the film has its own floor)
+  if (!filmOn()) { cx.fillStyle = 'rgba(232,237,245,.05)'; cx.fillRect(0, cam(S, BG.F_BACK, 0, H * 0.78)[1], W, 2); }
   // grain + vignette
   if (grain) { const ox = (Math.random() * 256) | 0, oy = (Math.random() * 256) | 0; cx.save(); cx.translate(-ox, -oy); cx.fillStyle = cx.createPattern(grain, 'repeat'); cx.fillRect(0, 0, W + 256, H + 256); cx.restore(); }
   const v = cx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.95);

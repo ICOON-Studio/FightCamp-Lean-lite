@@ -1,3 +1,8 @@
+S614 build 2 (11 Dec) - OUR FIGHTERS BEHIND THE MENUS (game and page v0.609.29)
+P1. OPEN THE MAIN MENU: behind it plays a 20 s film of our two men in the cage (your "try our 3d fighters first then we see if
+    free footqage is better"). SETTINGS > Menu background: FILM / PAINTED (the old fight night) / STILL. Tell me which you keep,
+    or whether free footage should be tried next.
+
 S614 build (11 Dec) - THE MEN WALK TO THE FENCE (game v0.609.28; the 3D is in the .exe only)
 O1. IN THE CAGE, get put on the fence (or put him there: Cage Cut, pressure): the HUD says ON THE CAGE and now the two men WALK
     there - he steps you back to the wire, you fight there, and you walk back to the middle when you get off it (Pivot Out).

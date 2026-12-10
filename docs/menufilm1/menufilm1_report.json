@@ -1,0 +1,127 @@
+{
+  "bout": 35,
+  "fired": [
+    {
+      "k": 1,
+      "kind": "punch",
+      "move": "jab",
+      "result": "lands",
+      "t": 0.95
+    },
+    {
+      "k": 1,
+      "kind": "step",
+      "move": "step_in",
+      "result": "misses",
+      "t": 2.33
+    },
+    {
+      "k": 1,
+      "kind": "setup",
+      "move": "setup",
+      "result": "misses",
+      "t": 3.03
+    },
+    {
+      "k": 0,
+      "kind": "kick",
+      "move": "md_teep",
+      "result": "blocked",
+      "t": 5.43
+    },
+    {
+      "k": 0,
+      "kind": "kick",
+      "move": "md_knee_short",
+      "result": "blocked",
+      "t": 6.38
+    },
+    {
+      "k": 0,
+      "kind": "breath",
+      "move": "tired",
+      "result": "misses",
+      "t": 7.33
+    },
+    {
+      "k": 1,
+      "kind": "breath",
+      "move": "tired",
+      "result": "misses",
+      "t": 9.73
+    },
+    {
+      "k": 1,
+      "kind": "punch",
+      "move": "lead_hook",
+      "result": "misses",
+      "t": 10.33
+    },
+    {
+      "k": 1,
+      "kind": "kick",
+      "move": "md_teep",
+      "result": "misses",
+      "t": 10.81
+    },
+    {
+      "k": 0,
+      "kind": "kick",
+      "move": "md_head_kick",
+      "result": "blocked",
+      "t": 13.56
+    },
+    {
+      "k": 0,
+      "kind": "breath",
+      "move": "tired",
+      "result": "misses",
+      "t": 14.51
+    },
+    {
+      "k": 1,
+      "kind": "punch",
+      "move": "cross",
+      "result": "misses",
+      "t": 16.91
+    },
+    {
+      "k": 1,
+      "kind": "punch",
+      "move": "cross",
+      "result": "lands",
+      "t": 17.39
+    },
+    {
+      "k": 1,
+      "kind": "punch",
+      "move": "jab",
+      "result": "blocked",
+      "t": 17.87
+    },
+    {
+      "k": 0,
+      "kind": "kick",
+      "move": "md_spin_back_kick",
+      "result": "blocked",
+      "t": 20.15
+    }
+  ],
+  "fixture": "res://tests/fixtures/mmaduel/v19t21.json",
+  "fps": 30,
+  "frames": 630,
+  "from": 0,
+  "loop_s": 20.0,
+  "moves": [
+    "jab",
+    "md_teep",
+    "md_knee_short",
+    "lead_hook",
+    "md_head_kick",
+    "cross",
+    "md_spin_back_kick"
+  ],
+  "to": 100,
+  "window_s": 2.5,
+  "xfade_s": 1.0
+}

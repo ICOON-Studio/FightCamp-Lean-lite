@@ -17,6 +17,9 @@
   Google Sheet, each beside its game's cards (Slay the Spire 2, Breachway, Mixed Martial Cards, Kungfu Card, MMA Arena, Lonestar;
   60-129 rules a game in ten sections), built by docs/allcards/build_rulebooks.py from our own notes; the README tab says so.
   Uploaded with a Drive file reference + copy_sheet (no rows through the chat); the staging file is in his Drive trash.
+- Asked "a rulebook tab for Puncher's Chance itself as well?": "Yes, add ours" -> "Puncher's Chance rules" next to Our cards
+  (115 rules, the same ten sections), built by docs/allcards/rulebook_ours.py from rules_v19.json + rulings.json,
+  content_v19.json, run_rules.json and PCText.gd's own words (LIVE 1.9; TEST 2.1 and the designs marked as not live).
 
 ## Collected
 - CAGEWALK1 MERGED (bf90468c5): the pair walks to the fence and back (PC3DCage + PairPlace walk), a takedown from the fence lands

@@ -3,8 +3,10 @@
 // me"). Screens: INTRO (ropes from both corners, the title punched in) -> MAIN MENU (fight, the gauntlet, how to play, settings,
 // what's new; career shown locked until it exists) -> SETTINGS (gameplay / screen / sound) and WHAT'S NEW; in a fight, Esc opens
 // the PAUSE menu over the blurred fight. Between screens: the corner wipe (blue from the left, red from the right, meet, split).
-// Settings live in localStorage (pc_*): pc_hints, pc_rules, pc_intro, pc_motion, pc_sound, pc_volume.
-import { initBg, setFighters, start as bgStart, stop as bgStop, setReduced } from './menubg.mjs';
+// Settings live in localStorage (pc_*): pc_hints, pc_rules, pc_intro, pc_motion, pc_menubg, pc_sound, pc_volume.
+// MENUFILM1 (S614): the Menu background row (FILM / PAINTED / STILL) took the Motion row's place (the Screen column is full to the
+// 1080 edge): FILM = our 3D men in the cage (menubg.mjs film mode), PAINTED = the fight-night painting, STILL = reduced motion.
+import { initBg, initFilm, setMode, setFighters, start as bgStart, stop as bgStop, setReduced } from './menubg.mjs';
 import { STYLE } from './words.mjs';
 import { VERSION, CHANGES } from './version.mjs';
 import { RULESETS, currentRules, rulesName, rulesTag } from './loader.mjs';
@@ -17,6 +19,7 @@ const ls = { get: (k, d) => { try { const v = localStorage.getItem(k); return v 
 let F = null, A = null, root = null, screen = '', back = 'main', focus = 0, fromPause = false;
 const QS = new URLSearchParams(location.search);
 const reducedMotion = () => ls.get('pc_motion', '') === 'reduced' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+const menuBg = () => (ls.get('pc_motion', '') === 'reduced' ? 'still' : ls.get('pc_menubg', 'film'));   // MENUFILM1: the row's value
 
 // ---- sound (menu only; the fight's sounds are the fight's own)
 const SND = {};
@@ -38,13 +41,16 @@ const MAIN = [
 export function initMenu(frame, api) {
   F = frame; A = api;
   root = document.createElement('div'); root.id = 'menu';
-  root.innerHTML = '<canvas id="mbg"></canvas><div id="mshade"></div><div id="mbody"></div>'
+  root.innerHTML = '<video id="mfilm" muted loop playsinline autoplay preload="auto"><source src="img/menufilm1.webm" type="video/webm"><source src="img/menufilm1.mp4" type="video/mp4"></video>'
+    + '<canvas id="mbg"></canvas><div id="mshade"></div><div id="mbody"></div>'
     + '<div id="mwipe"><i class="wl"></i><i class="wr"></i></div><div id="mflash"></div>';
   frame.appendChild(root);
   const pause = document.createElement('div'); pause.id = 'pause'; pause.className = 'hidden'; frame.appendChild(pause);
   const toMenu = document.createElement('div'); toMenu.id = 'toMenu'; toMenu.innerHTML = '<b></b>MENU'; toMenu.className = 'hidden'; frame.appendChild(toMenu);
   toMenu.addEventListener('click', (e) => { e.stopPropagation(); sfx('menu_back_1', 0.7); wipe(() => open('main')); });
   initBg(root.querySelector('#mbg'));
+  setMode(ls.get('pc_menubg', 'film'));
+  initFilm(root.querySelector('#mfilm'));
   setReduced(reducedMotion());
   root.addEventListener('click', onClick); pause.addEventListener('click', onPauseClick);
   root.addEventListener('mouseover', (e) => { const it = e.target.closest('.mi:not(.locked)'); if (it && it.dataset.i != null && +it.dataset.i !== focus) { focus = +it.dataset.i; mark(); sfx('ui_click_2', 0.25); } });
@@ -113,7 +119,7 @@ function settingsHTML() {
     + row('Intro', 'The title sequence when the game opens.', seg('pc_intro', [['on', 'PLAY'], ['off', 'SKIP']], ls.get('pc_intro', 'on')))   // REVIEWFIX2 7: in the Screen column, inside 1080
     + row('Fight screen layout', 'Move, resize, scale or hide any part of the fight screen. Opens a practice bout to edit on. Shortcut in a fight: E.', '<span class="mbtn" data-go="edithud">EDIT LAYOUT</span>')
     + row('Reset layout', 'Put every part of the fight screen back where it started.', '<span class="mbtn ghost" data-go="resethud">RESET</span>')
-    + row('Motion', 'Reduced keeps the menus still: no drifting background, no intro moves.', seg('pc_motion', [['full', 'FULL'], ['reduced', 'REDUCED']], ls.get('pc_motion', 'full')))
+    + row('Menu background', 'Film: our two fighters in the cage. Painted: the fight-night painting. Still: no motion in the menus.', seg('pc_menubg', [['film', 'FILM'], ['painted', 'PAINTED'], ['still', 'STILL']], menuBg()))
     + '</section><section><h3>Sound</h3>'
     + row('Sound', 'Menu and fight sounds.', seg('pc_sound', [['on', 'ON'], ['off', 'OFF']], ls.get('pc_sound', 'on')))
     + row('Volume', '', '<input class="vol" type="range" min="0" max="100" value="' + ls.get('pc_volume', '80') + '" data-vol="1">')
@@ -159,6 +165,7 @@ function set(key, v) {
   ls.set(key, v); sfx('ui_click_2', 0.5);
   if (key === 'pc_hints') { A.U.hints = v === '1'; A.rerender(); }
   if (key === 'pc_motion') setReduced(reducedMotion());
+  if (key === 'pc_menubg') { if (v === 'still') ls.set('pc_motion', 'reduced'); else { ls.set('pc_motion', 'full'); setMode(v); } setReduced(reducedMotion()); }
   if (key === 'pc_rules') { A.setRules(v).then(() => { if (screen === 'settings') root.querySelector('#mbody').innerHTML = settingsHTML(); }); return; }   // REVIEWFIX2 6: in place, no reload
   root.querySelector('#mbody').innerHTML = settingsHTML();
 }

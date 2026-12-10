@@ -4,11 +4,15 @@ Owner, 11 Dec 2026: "can you add a rulebook for each game we researched on the g
 Built only from our own research notes (docs/deckref/<game>/REPORT.md, mechanics.csv, progression.csv, enemies.csv - DECKREF1 /
 ALLCARDS1: read from the installed files, every effect in our own words, nothing played). No text of theirs is copied here.
     python docs/allcards/build_rulebooks.py      -> docs/allcards/RULEBOOKS.xlsx (one tab a game) + docs/allcards/rulebooks/<game>.md
+OUR game's rulebook (the first tab) comes from rulebook_ours.py: the live rules files and the words the game shows.
 """
 import csv, re, collections
 from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font, Alignment, PatternFill
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rulebook_ours
 
 ROOT = Path(__file__).resolve().parents[1] / "deckref"
 OUT = Path(__file__).resolve().parent
@@ -156,13 +160,13 @@ def main():
     wb = Workbook(); wb.remove(wb.active)
     (OUT / "rulebooks").mkdir(exist_ok=True)
     head_fill, sec_fill = PatternFill("solid", fgColor="1F2937"), PatternFill("solid", fgColor="E8DDBD")
-    for g, title in GAMES:
-        book = rulebook(g, title)
+    for g, title in [("ours", "Puncher's Chance")] + GAMES:
+        book = rulebook_ours.sections() if g == "ours" else rulebook(g, title)
         ws = wb.create_sheet(title + " rules")
         ws.append(["Section", "Rule", "How it works", "Numbers"])
         for c in ws[1]:
             c.font = Font(bold=True, color="FFFFFF"); c.fill = head_fill
-        md = ["# %s - rulebook (our own words, from our research notes)\n" % title]
+        md = ["# %s - rulebook (%s)\n" % (title, "from our own rules files and the words the game shows" if g == "ours" else "our own words, from our research notes")]
         n = 0
         for s, rows in book:
             ws.append([s]); r = ws.max_row

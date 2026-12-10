@@ -9,10 +9,11 @@
 #menu.closed.wiping { opacity: 1; background: transparent; }
 #menu.closed.wiping > :not(#mwipe) { opacity: 0; }
 #menu.instant, #menu.instant * { transition: none !important; }
-#mbg { position: absolute; inset: 0; width: 1920px; height: 1080px; transition: filter .9s ease, opacity .9s ease, transform .9s ease; }
-#menu[data-screen="intro"] #mbg { filter: blur(16px) brightness(.55); transform: scale(1.06); animation: bgIn 1.6s 1.1s both; }
-#menu[data-screen="main"] #mbg { filter: blur(1.5px) brightness(.95); }
-#menu[data-screen="settings"] #mbg, #menu[data-screen="news"] #mbg { filter: blur(14px) brightness(.5); transform: scale(1.04); }
+#mbg, #mfilm { position: absolute; inset: 0; width: 1920px; height: 1080px; transition: filter .9s ease, opacity .9s ease, transform .9s ease; }
+#mfilm { object-fit: cover; background: #05080f; }   /* MENUFILM1: the film of our men, under the canvas (which then draws only the air) */
+#menu[data-screen="intro"] #mbg, #menu[data-screen="intro"] #mfilm { filter: blur(16px) brightness(.55); transform: scale(1.06); animation: bgIn 1.6s 1.1s both; }
+#menu[data-screen="main"] #mbg, #menu[data-screen="main"] #mfilm { filter: blur(1.5px) brightness(.95); }
+#menu[data-screen="settings"] #mbg, #menu[data-screen="news"] #mbg, #menu[data-screen="settings"] #mfilm, #menu[data-screen="news"] #mfilm { filter: blur(14px) brightness(.5); transform: scale(1.04); }
 @keyframes bgIn { from { opacity: 0; } }
 #mshade { position: absolute; inset: 0; pointer-events: none; transition: opacity .6s; background: linear-gradient(90deg, rgba(5, 8, 15, .9) 0, rgba(5, 8, 15, .55) 26%, rgba(5, 8, 15, 0) 40%); opacity: 0; }
 #menu[data-screen="main"] #mshade { opacity: 1; }

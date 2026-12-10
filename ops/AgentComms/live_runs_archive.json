@@ -28740,6 +28740,19 @@
    "title": "A man on the fence stands on the fence: the 3D pair walks there; the near fence cleared for the ground camera",
    "brief": "ops/research/TASK_CAGEWALK1.md",
    "note": "merged S614 bf90468c5: the pair walks to the fence and back, takedown inside the cage, ground camera B clear; md_cagewalk FENCE 185/185"
+  },
+  {
+   "id": "MENUFILM1",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, terminal tab c3 of S614)",
+   "worktree": "E:/FightCamp/wt/cage3d1",
+   "branch": "menufilm1",
+   "started": "2026-12-11T00:27",
+   "eta": "3-5 h",
+   "title": "Our 3D fighters behind the menus: a looping film in the cage, on the page and in the game",
+   "brief": "ops/research/TASK_MENUFILM1.md",
+   "note": "merged S614 (v0.609.29): a 20 s looping film of our men in the cage behind the menus, page + game; SETTINGS > Menu background FILM / PAINTED / STILL"
   }
  ],
  "KNOWBUILD1": {

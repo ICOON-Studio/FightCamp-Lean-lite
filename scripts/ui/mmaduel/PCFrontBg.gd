@@ -8,6 +8,11 @@ extends Control
 ## crowd, the red / blue corner lights breathe with the beat. The paintings go through pc_paint.gdshader (greyed, tinted, faded at
 ## both sides; the fade moves with the painting). blur 0..1 blurs it all (pc_blur.gdshader). No glow: light is a wash on the
 ## picture. Reduced motion: one still frame (t = 0).
+## MENUFILM1 (S614, his "try our 3d fighters first then we see if free footqage is better"): a second mode, FILM (the default) - a
+## 20 s looping film of OUR two 3D men in MMA kit in the cage (tools/menufilm1_film.gd, assets/video/menufilm1.ogv, graded dark
+## and soft for the words) plays in a VideoStreamPlayer UNDER the haze, dust, grain and blur layers; the paintings, the corner
+## washes, the beams, the flashes and the impact washes are off while it plays (the film has its own light). mode "painted" = the
+## fight night above; reduced motion = the painted still. The page does the same (menubg.mjs film mode).
 
 const W := 1920.0
 const H := 1080.0
@@ -18,6 +23,7 @@ const BLUR := preload("res://assets/ui/mmaduel/pc_blur.gdshader")
 const GRAIN := preload("res://assets/ui/mmaduel/pc_grain.gdshader")
 const Pics := preload("res://scripts/ui/decks/DeckPics.gd")
 const ROSTER := ["boxing", "bjj", "kickboxing", "wrestling"]
+const FILM := "res://assets/video/menufilm1.ogv"
 # the page's BG numbers (menubg.mjs)
 const BEAT := 2.0
 const THROW_AT := 0.4
@@ -40,6 +46,8 @@ const BEAMS := [[0.46, 0.18, 7.1, 0.0], [0.55, 0.22, 5.3, 1.7], [0.70, 0.26, 6.4
 
 var reduced := false
 var running := false
+var mode := "film"                   # MENUFILM1: "film" | "painted" (PCFront sets it from SETTINGS > Menu background)
+var film: VideoStreamPlayer = null
 var t := 0.0
 var pics: Array = []                 # [slot][side] TextureRect: slot 0 this pair, slot 1 the pair fading out
 var pairs: Array = []                # [[blue tex, red tex], ...]
@@ -68,6 +76,7 @@ func _ready() -> void:
 	for j in 60:
 		flashes.append({"per": 1.3 + hsh(j) * 2.7, "off": hsh(j + 99) * 4.0})
 	_white = _radial(Color(1, 1, 1, 1), Color(1, 1, 1, 0))
+	_film_layer()
 	_back = _layer(_draw_back)
 	for slot in 2:
 		var row: Array = []
@@ -101,6 +110,54 @@ func _ready() -> void:
 	_blur.visible = false
 	add_child(_blur)
 	_step(0.0)
+
+
+## MENUFILM1: the film under every other layer (a looping Theora video; no sound track)
+func _film_layer() -> void:
+	var st = load(FILM) if ResourceLoader.exists(FILM) else null
+	if st == null:
+		return
+	film = VideoStreamPlayer.new()
+	film.name = "Film"
+	film.stream = st
+	film.loop = true
+	film.expand = true
+	film.volume_db = -80.0
+	film.size = Vector2(W, H)
+	film.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(film)
+
+
+func film_on() -> bool:
+	return film != null and mode == "film" and not reduced
+
+
+func set_mode(m: String) -> void:
+	mode = "painted" if m == "painted" else "film"
+	_film_play()
+	_step(t)
+	queue_redraw()
+
+
+## SETTINGS > Menu background picked (PCFront.set_opt): FILM / PAINTED set the mode; STILL is reduced motion (the painted still)
+func pick(v: String, is_reduced: bool, run: bool) -> void:
+	if v != "still":
+		set_mode(v)
+	reduced = is_reduced
+	set_running(run)
+
+
+func _film_play() -> void:
+	if film == null:
+		return
+	var on: bool = film_on()
+	film.visible = on
+	if on and running:
+		if not film.is_playing():
+			film.play()
+		film.paused = false
+	elif film.is_playing():
+		film.paused = true
 
 
 func _layer(fn: Callable) -> Control:
@@ -171,6 +228,7 @@ func _apply_blur(v: float) -> void:
 func set_running(on: bool) -> void:
 	running = on and not reduced
 	set_process(running)
+	_film_play()
 	_step(t)
 	queue_redraw()
 
@@ -237,11 +295,12 @@ func _step(tt: float) -> void:
 		for side in [0, 1]:
 			var r: TextureRect = pics[slot][side]
 			r.texture = pr[side] if pr != null else null
-			r.visible = r.texture != null
+			r.visible = r.texture != null and not film_on()
 			if r.visible:
 				r.modulate.a = float(S.fade) if slot == 0 else 1.0 - float(S.fade)
 				_place(r, side)
 	_clash_sound()
+	_back.visible = not film_on()
 	_back.queue_redraw()
 	_fx.queue_redraw()
 
@@ -270,7 +329,7 @@ func _place(r: TextureRect, side: int) -> void:
 
 
 func _clash_sound() -> void:
-	if int(S.kind) != 2 or float(S.I) <= 0.0 or _last_clash == int(S.n) or reduced or not running:
+	if int(S.kind) != 2 or float(S.I) <= 0.0 or _last_clash == int(S.n) or reduced or not running or film_on():
 		return
 	_last_clash = int(S.n)
 	var p = get_parent()
@@ -299,6 +358,9 @@ func _draw_back(c: Control) -> void:
 ## over the paintings: the light from above, the beams, the camera flashes, the impact wash, the haze, the dust, the floor line
 func _draw_air(c: Control) -> void:
 	var tt: float = 0.0 if reduced else t
+	if film_on():   # MENUFILM1: over the film only the haze and the dust
+		_draw_haze(c, tt)
+		return
 	var I: float = float(S.I)
 	var kp: Vector2 = _cam(F_BACK, Vector2(W / 2.0, -120.0))
 	_wash(c, kp + Vector2(0, 500), 900.0, Color(1, 0.925, 0.745), 0.16 + 0.12 * I)
@@ -323,6 +385,12 @@ func _draw_air(c: Control) -> void:
 			c.draw_rect(Rect2(fp.x - 2.5, fp.y - 2.5, 5, 5), Color(1, 1, 1, 0.9 * al))
 	if I > 0.0:
 		_wash(c, _cam(1.0, Vector2(float(S.hit_x), H * 0.38)), 900.0, Color.WHITE, (0.30 if int(S.kind) == 2 else 0.20) * I)
+	_draw_haze(c, tt)
+	c.draw_rect(Rect2(0, _cam(F_BACK, Vector2(0, H * 0.78)).y, W, 2), Color(0.91, 0.93, 0.96, 0.05))
+
+
+## the haze rolling across and the dust in the light (over the painting or the film)
+func _draw_haze(c: Control, tt: float) -> void:
 	var zs: float = _cs(F_AIR)
 	for b in haze:
 		var r: float = b.r
@@ -334,4 +402,3 @@ func _draw_air(c: Control) -> void:
 		var dp: Vector2 = _cam(F_AIR, Vector2(x0, y0))
 		var inl: float = maxf(0.0, 1.0 - absf(x0 - W / 2.0) / 520.0) * maxf(0.0, 1.0 - y0 / 900.0)
 		c.draw_rect(Rect2(dp.x, dp.y, d.s, d.s), Color(1, 0.94, 0.82, 0.08 + inl * 0.45))
-	c.draw_rect(Rect2(0, _cam(F_BACK, Vector2(0, H * 0.78)).y, W, 2), Color(0.91, 0.93, 0.96, 0.05))
