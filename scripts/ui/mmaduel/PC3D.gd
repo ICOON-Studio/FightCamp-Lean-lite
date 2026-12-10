@@ -25,6 +25,7 @@ const Hit := preload("res://scripts/ui/mmaduel/PC3DHit.gd")
 const SHOW := preload("res://scripts/ui/mmaduel/PCShow.gd")
 const D := preload("res://scripts/ui/mmaduel/PCDecor.gd")
 const Ground := preload("res://scripts/ui/mmaduel/PC3DGround.gd")
+const Cage := preload("res://scripts/ui/mmaduel/PC3DCage.gd")   # CAGEWALK1: the pair walks where the rules put them (the fence)
 const BODIES := ["res://assets/models/metahuman/mh_boxer_01.glb", "res://assets/models/metahuman/mh_boxer_02.glb"]   # you (blue), him (red): the men the 2D pictures were rendered from (tools/pics2d_render.gd)
 const BAND := Vector2(1920, 640)   # the art's area: the ring painting's place (the HUD's panels sit over its top and bottom)
 const CLOSE_UP_S := 1.5
@@ -52,6 +53,7 @@ var round_n := 1
 var _banner := Label.new()   # KnockdownReplay writes REPLAY here while the slow replay plays
 # ---- ours
 var u = null
+var cage := Cage.new()       # CAGEWALK1
 var ground: Node = null      # GROUND3D1: GrappleMap on the men on the ground (+ the ladder strip, ground.ladder)
 var on := false              # the 3D shows the fight now (standing, clinch, a man down)
 var ticking := true          # the beat clock runs (held while a round card / slam plays)
@@ -129,6 +131,7 @@ func build(host) -> void:
 	add_child(_tint)
 	stage.broadcast(true)
 	ground = Ground.make(self, host)
+	cage.setup(self)
 
 
 func ready3d() -> bool:
@@ -147,6 +150,7 @@ func sync(s: Dictionary) -> void:
 	on = stage != null   # GROUND3D1: the ground is 3D too
 	visible = on
 	ground.sync(s)
+	cage.see(s)
 	u.stage.visible = not on
 	for n in ["RingBg", "Shade", "Cam"]:
 		var c: Control = u.art.get_node_or_null(n)
@@ -166,6 +170,7 @@ func _process(delta: float) -> void:
 		t += delta
 	if stage.v2 != null:
 		stage.v2.clock(t, ticking)
+		cage.tick(delta)
 	if _close_left > 0.0:
 		_close_left -= delta
 		if _close_left <= 0.0:

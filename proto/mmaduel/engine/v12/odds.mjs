@@ -7,6 +7,7 @@ import * as CG from '../cage1/bite.mjs'; // CAGE1 (off unless rules.cageBite)
 import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rules.nwThr)
 import { atkMod } from '../answerrow1/ar1.mjs'; // ANSWERROW1 RS / BA tie-up (off unless a key is set)
 import { blocked as nwSigBlocked } from '../nwgrey3/sig3.mjs'; // NWGREY3 signatures (off unless rules.nwSig)
+import * as CL from '../clinch1/cl.mjs'; // CLINCH1 (off unless rules.clinch1)
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const cardOf = (st, iid) => st.C[st.inst[iid]];
@@ -16,13 +17,14 @@ export const isBasic = (st, pi, iid) => st.f[pi].basics.includes(iid);
 
 // Exact legality (patch 2): the fighter-relative position must be in source_positions; ranges apply standing (the
 // clinch is CLOSE); a retreat is illegal at CAGE_PRESSURE 3 (patch 7); requires_status is checked.
-export function placeOK(st, pi, c) {
+export function placeOK(st, pi, c, noGrip = false) { // CLINCH1 noGrip: the blind bot's belief ignores the grip a card needs
   const p = posOf(st, pi);
   if (!c.source_positions.includes(p)) return false;
   if (c.ranges.length && (p === 'STANDING' || p === 'CLINCH') && !c.ranges.includes(p === 'CLINCH' ? 'CLOSE' : st.range)
     && !(st.rules.rangeCost && rcStretch(c, p === 'CLINCH' ? 'CLOSE' : st.range))) return false; // DEADTURN2: a strike one range out, at a price
   if (c.retreat && pinned(st, pi) && !(c.clinch_break && st.clinch)) return false;
   if ((c.requires_status || []).includes('CAGE_PRESSURE') && !pressured(st, pi)) return false;
+  if (st.rules.clinch1 && !noGrip && !CL.gripOK(st, pi, c)) return false; // CLINCH1: Knee to the Head needs HIS head control
   return true;
 }
 // The destination a card would take the actor to from where he is now (string; 'no_change' if none).
@@ -76,6 +78,7 @@ export function attackScore(st, pi, c, consume) {
   if (st.rules.cageBite) a += CG.hitPlus(st, 1 - pi) - CG.crampMinus(st, pi); // CAGE1: his back is on the cage, he is easier to hit / has no room to throw
   if (st.rules.nwThr) a += NW.hitPlus(st, pi, c); // NWGREY1 SPD4 / IQ10
   if (st.rules.rangeSweet || f.tied) a += atkMod(st, pi, c); // ANSWERROW1 RS: the best range; BA: tied up
+  if (st.rules.clinch1) a += CL.hitMod(st, pi, c); // CLINCH1: the grip, the fence, his back
   if (consume) {
     f.focus = 0; f.exposed = false; f.arm.burst = 0;
     if (f.arm.pwReady && c.family === 'PUNCH') f.arm.pwReady = false;
@@ -99,12 +102,14 @@ export function ctrlAtt(st, pi, c, consume = false) {
     : c.control + (wrestle(c) ? f.s.wrestling + pmod(f.s.power) : f.s.grappling + pmod(f.s.composure));
   if (f.arm.chain && ['TAKEDOWN', 'GROUND', 'FOLLOW'].includes(c.kind)) { a += f.arm.chain; if (consume) f.arm.chain = 0; }
   if (st.rules.nwThr) a += NW.ctrlPlus(st, pi, c); // NWGREY1 GRP10
+  if (st.rules.clinch1) { if (CL.usesClinch(c)) a += CL.clinchStat(f) - f.s.wrestling; a += CL.ctrlMod(st, pi, c); } // CLINCH1: grips and breaks read Clinch
   return a;
 }
 export function ctrlDef(st, di, c) {
   const d = st.f[di];
   if (c.kind === 'STANDUP' && st.kd) return 2; // the count (DEFINED): a knockdown stand-up is contested against 2
   if (c.kind === 'CAGE') return d.s.speed + pmod(d.s.defense);
+  if (st.rules.clinch1 && CL.usesClinch(c)) return CL.clinchStat(d) + pmod(d.s.defense); // CLINCH1
   return (wrestle(c) || c.kind === 'PULL_GUARD' ? d.s.wrestling : d.s.grappling) + pmod(d.s.defense);
 }
 export function ctrlChance(st, pi, c, att, def) {
@@ -153,6 +158,7 @@ export function reactionScore(st, di, rc, c, zone) {
   if (st.rules.specBonus && !rc.basic && Object.keys(R.answers)[0] === familyOf(c, zone)) s += st.rules.specBonus;
   // MMACORE4 lever COVERWEAK (rule coverMinus, default 0): Basic Cover contests weaker.
   if (st.rules.coverMinus && rc.basic) s -= st.rules.coverMinus;
+  if (st.rules.clinch1) s -= CL.sightMinus(st, di, zone); // CLINCH1: a cut man answers head shots worse
   return s;
 }
 // MMACORE4 lever COVERCAP (rule coverCap, default false): Basic Cover is PARTIAL at best (its FULL share moves to PARTIAL).

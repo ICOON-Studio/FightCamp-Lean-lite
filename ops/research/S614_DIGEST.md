@@ -1,0 +1,50 @@
+# S614 digest (11 Dec 2026, Fable 5.2)
+
+## His words this session (board answers read at the start)
+- Q-S294-461, the career map look (a comment, no option picked): "painted map but i do not see any brances for choices"
+  -> the painted map is the look; redrawn WITH BRANCHES: docs/careermap3/city.png (tools/careermap3_make.py writes the page from
+  docs/careermap2/city.html: the road is a graph of stops and roads; three lit, numbered roads leave YOU, each a card on the
+  right - COSTS / GIVES / THEN; roads not taken stay faint). Asked again as Q-S294-464 with the picture.
+- Q-S294-462, which mode first: "Roguelike run first" -> docs/CAREERMODES1_DESIGN.md, ONE design out of CAREERMAP1 / RUNEVENTS1 /
+  WORLDMAP1 / the IDEAS page: 8 fights + 4 stops over three maps (city, country, world), the fork rule (2-3 stops a step, a
+  stop leads to 1-2 of the next, bosses where roads meet, a fresh draw with guarantees), eight kinds of place (gear is new: 2
+  slots), the events as a stop on a fork, every menu, nine loops with caps, the probe's seven bars. UNMEASURED.
+
+## Collected
+- CAGEWALK1 MERGED (bf90468c5): the pair walks to the fence and back (PC3DCage + PairPlace walk), a takedown from the fence lands
+  inside the cage, ground camera B's near fence fades. Gate: parse + 8 tests in the worktree; on main md_ground3d 0 failures,
+  mmaduel_screen 3894/0, md_cagewalk failures=0 (FENCE 185/185, WIRE 0/144613). Outside its OWNS list and accepted after reading
+  the diff: StepPlay.gd (+3 guarded lines), PC3DGround.gd (the launch prompt's fence-fade item + the lay-down turned inside).
+  Stills opened: on_fence, takedown_fence, film_sheet, ground_after/B_side_control. Left (its own list): no lean on the wire, no
+  clinch-push take on the Cage Cut, later ground moves near the fence are not re-checked. His eye closes it.
+- CLINCH1 MERGED OFF (cf074693a; rules.clinch1, off = byte-identical): grips, knees, elbows, the break, cuts and the doctor,
+  ground elbows. Used (12.4% of turns, own cards 41-63%, TKO - CUT 2.2%, best fixed plan 38%) but four critics 5-5.5 DEPTH (bar 7),
+  thinking premium 1.2 (bar 5), 6/10 release gates (TEST 2.1 itself 8/9). Two import-line conflicts beside NWGREY3's, both kept.
+  check_clinch1 38/38, check_kd20 19/19, check_web 15174/15174. -> board Q-S294-463 "keep it or cut it" (map + a 4-line note).
+
+## Launched (console workers, Opus 5.5, terminal tabs c1-c3 of THIS session - it must stay open)
+- NWGREY4 (c1, wt/nwgrey1, branch nwgrey4): builds on ONE budget (ops/research/TASK_NWGREY4.md).
+- CLINCH1B (c2, wt/clinch1, branch clinch1b): the critics' first fix - in the clinch the ? no longer says STRIKE / GRAPPLE
+  (v12/view.mjs behind rules.clinchBand), measured on the thinking premium, then two fresh critics; if the premium stays under 5
+  it measures a cards-only clinch so his "keep knees, elbows, cuts" option has numbers (ops/research/TASK_CLINCH1B.md).
+- MENUFILM1 (c3, wt/cage3d1, branch menufilm1): the looping film of our 3D fighters behind the menus - this session's animation item.
+- Queued for the next free PC slot: RUNPROBE1 (ops/research/TASK_RUNPROBE1.md) - the branched run on route bots, then two critics.
+
+## Build
+- v0.609.28: the change line, PCText regenerated, WHAT_TO_TRY (O1-O3). The export and the online publish: see NEXT_SESSION_PROMPT.
+
+## Decisions (Claude's, as the developer)
+- Both landed branches merged although the branch gate printed NOT MERGEABLE: its only defects were OWNS-list paths (CAGEWALK1's
+  two files above; CLINCH1's brief wrote `v12/resolve.mjs` short, which the gate does not resolve). Tests and diffs were read.
+- CLINCH1B was launched before his answer to Q-463: it is the measurement that "keep" needs and his ask was "add knees and elbows
+  now i expect deep implentation". If he answers "Cut it all", stop the tab (c2) and leave the layer off.
+- REVIEW609 (Ziva plays the .exe) is stale: its brief judges v0.609.9 and the tournament's other judges are done. A fresh critic
+  round belongs on the 3D .exe once the fence walk and the clinch are in; not started.
+
+## Traps
+- live_runs.json `runs` is a DICT by id; live_runs_archive.json `runs` is a LIST.
+- A board question: at most 20 words, an option at most 5 words, a text attachment at most 4 lines of 120 characters (write a
+  short note file and attach it + a picture).
+- `check_workflow.py branch` runs the branch's tests in its worktree and takes ~6 minutes for a fight3d branch: run it in the
+  background and do other work.
+- A `cd` inside a Bash call moves the session's directory: start every command with `cd /e/FightCamp/Lean &&`.

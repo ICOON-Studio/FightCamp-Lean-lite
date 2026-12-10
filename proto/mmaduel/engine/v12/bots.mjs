@@ -14,6 +14,8 @@ import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hooks (off unless a v15g
 import * as A2 from '../answer2/a2.mjs'; // ANSWER2 hooks (off unless rules.answersPerTurn > 1)
 import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 hooks (off unless rules.comeback)
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
+import * as CL from '../clinch1/cl.mjs'; // CLINCH1 (off unless rules.clinch1)
+import { simulateCL } from '../clinch1/sim_cl.mjs'; // CLINCH1: the simulation with the clinch values
 
 // ---------------- defence: belief and values ----------------
 const CARD_COST = 0.7;
@@ -25,6 +27,8 @@ export function harm(st, a, c, zone) {
     const dm = Math.max(0, c.dmg + pmod(f.s.power));
     const zw = zone === 'HEAD' ? 1.3 : zone === 'BODY' ? 1.0 : 0.9;
     if (c.cb && CB.on(st)) { const kv = CB.kdValue(st, c, hit); if (kv) return { hit, dm, cr, kv, v: hit * (dm + 2 * cr) * zw + kv }; } // COMEBACK1: unanswered = a sure knockdown
+    const cx = st.rules.clinch1 && !st.clBlind ? CL.cutHarm(st, a, c, zone, hit) : 0; // CLINCH1: a head strike on a cut man
+    if (cx) return { hit, dm, cr, v: cx + hit * (dm + 2 * cr) * zw + (zone === 'HEAD' && !st.ground && dm + 2 >= st.rules.kdDamage ? (st.rules.kd2 ? hit * (dm >= st.rules.kdDamage ? 1 : cr) * KD2.kdW(st) : hit * (dm >= st.rules.kdDamage ? 4 : 4 * cr)) : 0) };
     return { hit, dm, cr, v: hit * (dm + 2 * cr) * zw + (zone === 'HEAD' && !st.ground && dm + 2 >= st.rules.kdDamage ? (st.rules.kd2 ? hit * (dm >= st.rules.kdDamage ? 1 : cr) * KD2.kdW(st) : hit * (dm >= st.rules.kdDamage ? 4 : 4 * cr)) : 0) }; // COMEBACK2: a knockdown worth more
   }
   if (c.kind === 'FEINT' || c.tell !== 'ATTACK') return { v: 0 };
@@ -88,7 +92,7 @@ export function belief(st, a, slotInfo, deckIds) {
     const kindB = st.rules.tellBand === 'kind' && slotInfo.band; // TOURNEY1 BANDK: strike or grapple, no zone
     if (kindB) { if (kindBand(c, st.rules) !== slotInfo.band) continue; } else if (slotInfo.band && bandOf(c) !== 'ANY' && !bandOf(c).includes(slotInfo.band)) continue; // MMACORE4 TELLBAND
     const n = cnt[id] - (out[id] || 0);
-    if (n <= 0 || !placeOK(st, a, c)) continue;
+    if (n <= 0 || !placeOK(st, a, c, !!st.clBlind)) continue; // CLINCH1: the blind bot fears grip cards without the grip
     const w0 = n * (1 + 1.5 * (hist[id] || 0));
     const zs = c.zones.length ? c.zones : [null];
     let zt = 0; for (const z of zs) zt += 1 + (hist[id + ':' + z] || 0);
@@ -124,8 +128,9 @@ function voi(st, a, B, opts) {
   return informed - Math.max(0, bestReaction(st, a, B, opts).v);
 }
 
-export function makeDefender({ reads = true, oracle = false } = {}) {
+export function makeDefender({ reads = true, oracle = false, clBlind = false } = {}) {
   const cache = { key: null };
+  const blind = (fn) => (clBlind ? (st, ...x) => { const o = st.clBlind; st.clBlind = 1; try { return fn(st, ...x); } finally { st.clBlind = o; } } : fn); // CLINCH1 control arm
   const reactOpts = (st, d) => st.f[d].hand.filter((i) => cardOf(st, i).kind === 'REACTION').concat(st.f[d].basics.filter((i) => cardOf(st, i).kind === 'REACTION' && coverLeft(st, d)));
   function slotBelief(st, a, t, k) {
     if (oracle) { // CONTROL ARM ONLY: peeks at the hidden card (the most perfect information could buy)
@@ -138,7 +143,7 @@ export function makeDefender({ reads = true, oracle = false } = {}) {
     if (s.card) return [{ c: st.C[s.card], z: s.zone, w: 1 }];
     return belief(st, a, s, deckOf(st, a));
   }
-  return {
+  const D = {
     read(st, d, k) {
       // ORACLE (control arm): when a Read itself pays (arm readStakes), it spends its real Read tokens on the slot it is
       // about to answer, so the ceiling includes the Read payoff; with no stakes it never Reads (it already sees).
@@ -187,28 +192,30 @@ export function makeDefender({ reads = true, oracle = false } = {}) {
       return now.v > Math.max(0.25, later) ? now.iid : null;
     },
   };
+  return clBlind ? { read: blind(D.read), react: blind(D.react) } : D; // CLINCH1
 }
 
 // ---------------- the bots ----------------
-export function makeLookahead(seed, { k1 = 3, k2 = 8, top = 6, reads = true, oracle = false, react = true, readW } = {}) {
-  const rng = makeRng(seed), def = makeDefender({ reads: reads && !oracle, oracle });
+export function makeLookahead(seed, { k1 = 3, k2 = 8, top = 6, reads = true, oracle = false, react = true, readW, clBlind = false } = {}) {
+  const rng = makeRng(seed), def = makeDefender({ reads: reads && !oracle, oracle, clBlind });
+  const sim = (st, ...x) => (st.rules.clinch1 ? simulateCL(st, ...x, clBlind) : simulate(st, ...x)); // CLINCH1: the clinch values (none for the blind arm)
   const simDef = tellDefender();
   return {
-    name: oracle ? 'LOOKAHEAD_ORACLE' : reads ? 'LOOKAHEAD' : 'LOOKAHEAD_NOREAD',
+    name: clBlind ? 'LOOKAHEAD_CLBLIND' : oracle ? 'LOOKAHEAD_ORACLE' : reads ? 'LOOKAHEAD' : 'LOOKAHEAD_NOREAD',
     commit(st, pi) {
       const plans = enumeratePlans(st, pi);
       if (plans.length === 1) return [];
       const seeds1 = Array.from({ length: k1 }, () => rng.u32());
       const scored = plans.map((p) => {
         const sp = stripPlan(p);
-        let v = 0; for (const s of seeds1) v += simulate(st, pi, sp, makeRng(s), simDef, readW);
+        let v = 0; for (const s of seeds1) v += sim(st, pi, sp, makeRng(s), simDef, readW);
         return { sp, v: v / k1 };
       });
       scored.sort((x, y) => y.v - x.v);
       const seeds2 = Array.from({ length: k2 }, () => rng.u32());
       let best = scored[0], bv = -Infinity;
       for (const s of scored.slice(0, top)) {
-        let v = s.v * k1; for (const x of seeds2) v += simulate(st, pi, s.sp, makeRng(x), simDef, readW);
+        let v = s.v * k1; for (const x of seeds2) v += sim(st, pi, s.sp, makeRng(x), simDef, readW);
         v /= k1 + k2;
         if (v > bv) { bv = v; best = s; }
       }

@@ -1,0 +1,98 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;background:#f3eee6;font-family:"Segoe UI",Arial,sans-serif;color:#222;position:relative;overflow:hidden}
+.top{position:absolute;left:40px;right:40px;top:24px;height:84px;display:flex;justify-content:space-between;align-items:center}
+.man{display:flex;gap:18px;align-items:center}
+.who{font-size:30px;font-weight:800}
+.bar{width:260px;height:18px;background:#ddd;border:2px solid #222;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#c0392b}
+.bar.g i{background:#3d9a5b}
+.cut{width:56px;height:56px;border-radius:50%;border:3px solid #222;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:26px}
+.round{font-size:24px;font-weight:700;color:#555}
+.strip{position:absolute;left:560px;top:130px;width:800px;display:flex;gap:16px}
+.slot{flex:1;height:150px;border:3px solid #222;border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.slot .q{font-size:54px;font-weight:800}
+.slot .b{font-size:18px;font-weight:700;padding:3px 10px;border-radius:6px;background:#eee}
+.lbl{position:absolute;font-size:20px;font-weight:700;color:#666;letter-spacing:1px}
+.grip{position:absolute;left:560px;top:330px;width:800px;height:360px;border:4px solid #222;border-radius:16px;background:#f4c95d;padding:22px 28px}
+.grip h1{font-size:40px;font-weight:900}
+.pips{position:absolute;right:28px;top:26px;display:flex;gap:12px}
+.pip{width:34px;height:34px;border-radius:50%;border:3px solid #222;background:#222}
+.pip.off{background:#f4c95d}
+.threats{display:flex;gap:24px;margin-top:26px}
+.th{flex:1;height:170px;background:#fff;border:3px solid #222;border-radius:12px;padding:14px 18px;position:relative}
+.th .k{font-size:16px;font-weight:800;color:#fff;display:inline-block;padding:3px 10px;border-radius:5px}
+.th .n{font-size:30px;font-weight:800;margin-top:10px}
+.th .f{font-size:20px;color:#444;margin-top:8px}
+.th .a{position:absolute;bottom:12px;left:18px;font-size:18px;color:#a33;font-weight:700}
+.st{background:#c0392b}.gr{background:#2e6fa8}
+.hand{position:absolute;left:300px;right:300px;bottom:40px;display:flex;gap:18px;justify-content:center}
+.card{width:190px;height:250px;background:#fff;border:3px solid #222;border-radius:14px;padding:12px;position:relative}
+.card .t{font-size:15px;font-weight:800;color:#fff;display:inline-block;padding:2px 8px;border-radius:5px}
+.card .n{font-size:24px;font-weight:800;margin-top:10px;line-height:1.1}
+.card .f{position:absolute;bottom:12px;left:12px;right:12px;font-size:18px;color:#333}
+.card.grey{opacity:.45}
+.an{background:#3d7a4f}.mv{background:#666}
+.side{position:absolute;right:40px;top:150px;width:300px}
+.ladder{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.step{display:flex;align-items:center;gap:14px;font-size:20px}
+.dot{width:50px;height:50px;border-radius:50%;border:3px solid #222;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px}
+.now{outline:4px solid #222;outline-offset:4px}
+.corner{margin-top:30px;border:3px solid #222;border-radius:12px;background:#fff;padding:14px;font-size:20px}
+.left{position:absolute;left:40px;top:150px;width:470px}
+.exit{border:3px solid #222;border-radius:12px;background:#fff;padding:14px 16px;margin-top:14px;font-size:20px}
+.exit b{font-size:24px}
+.facedown{background:#5a4a3a;color:#fff}
+</style></head><body>
+<div class="top">
+  <div class="man"><div class="who">YOU</div><div class="bar g"><i style="width:72%"></i></div><div class="cut" style="background:#fff">0</div></div>
+  <div class="round">ROUND 2 - THE CLINCH - ON THE FENCE (HIM)</div>
+  <div class="man"><div class="cut" style="background:#e07a62">2</div><div class="bar"><i style="width:55%"></i></div><div class="who">HIM</div></div>
+</div>
+
+<div class="lbl" style="left:560px;top:104px">HIS NEXT TURN</div>
+<div class="strip">
+  <div class="slot"><div class="q">?</div><div class="b" style="background:#f6d3cc">STRIKE</div></div>
+  <div class="slot"><div class="q">?</div><div class="b" style="background:#cfe0f0">GRAPPLE</div></div>
+  <div class="slot facedown"><div class="q">?</div><div class="b" style="background:#8a7660;color:#fff">NO ATTACK - trap or fake</div></div>
+  <div class="slot"><div class="q">?</div><div class="b">MOVE</div></div>
+</div>
+
+<div class="grip">
+  <h1>HEAD CONTROL - YOURS</h1>
+  <div class="pips"><div class="pip"></div><div class="pip"></div><div class="pip off"></div></div>
+  <div style="font-size:20px;margin-top:6px">+2 to hit, he breaks at -1, -2 on the fence. Each threat spends a pip. Kept to your next turn: +1.</div>
+  <div class="threats">
+    <div class="th"><span class="k st">STRIKE</span><div class="n">Knee to the Head</div><div class="f">4 dmg, crit = knockdown</div><div class="a">his answer: Cross-Face Frame</div></div>
+    <div class="th"><span class="k gr">GRAPPLE</span><div class="n">Plum Dump</div><div class="f">to the ground, you on top</div><div class="a">his answer: Whizzer / Sprawl</div></div>
+  </div>
+</div>
+
+<div class="left">
+  <div class="lbl" style="position:static">HIS WAYS OUT</div>
+  <div class="exit"><b>Push Off</b> - 1 breath, to kick range. Eats the elbow if you set the trap.</div>
+  <div class="exit"><b>Frame and Break</b> - 2 breath, safe, stays close.</div>
+  <div class="exit"><b>Pummel</b> - takes a pip; at 0 the grip is gone.</div>
+  <div class="exit"><b>The referee</b> - 3 turns with no work.</div>
+</div>
+
+<div class="side">
+  <div class="lbl" style="position:static">HIS CUT</div>
+  <div class="ladder">
+    <div class="step"><div class="dot" style="background:#fff">0</div>clean</div>
+    <div class="step"><div class="dot" style="background:#f4c4b8">1</div>head answers -1</div>
+    <div class="step"><div class="dot now" style="background:#e07a62">2</div><b>Reads cost 2</b></div>
+    <div class="step"><div class="dot" style="background:#b03a2e;color:#fff">3</div>doctor at any bell</div>
+  </div>
+  <div class="corner"><b>His corner, next bell</b><br>close one grade<br>OR +1 breath</div>
+</div>
+
+<div class="hand">
+  <div class="card"><span class="t st">STRIKE</span><div class="n">Knee to the Head</div><div class="f">2 pts, 1 pip</div></div>
+  <div class="card"><span class="t gr">GRAPPLE</span><div class="n">Plum Dump</div><div class="f">1 pt, 1 pip</div></div>
+  <div class="card"><span class="t st">STRIKE</span><div class="n">Body Knee</div><div class="f">2 dmg, -1 breath him</div></div>
+  <div class="card"><span class="t mv" style="background:#5a4a3a">NO ATTACK</span><div class="n">Elbow on the Break</div><div class="f">face down</div></div>
+  <div class="card"><span class="t mv" style="background:#5a4a3a">NO ATTACK</span><div class="n">Frame Fake</div><div class="f">face down, nothing</div></div>
+  <div class="card"><span class="t an">ANSWER</span><div class="n">Cross-Face Frame</div><div class="f">stops a knee, takes a pip</div></div>
+</div>
+</body></html>

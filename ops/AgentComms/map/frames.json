@@ -912,6 +912,14 @@
       "docs/worldmap1/country.png",
       "docs/worldmap1/world.png"
      ]
+    },
+    {
+     "id": "careermap3",
+     "title": "Career map with branches (S614)",
+     "kind": "gallery",
+     "globs": [
+      "docs/careermap3/city.png"
+     ]
     }
    ]
   }

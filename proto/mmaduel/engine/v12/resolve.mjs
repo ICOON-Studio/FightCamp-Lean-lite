@@ -8,6 +8,7 @@ import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hooks (off unless a v15g
 import * as A2 from '../answer2/a2.mjs'; // ANSWER2 hooks (off unless rules.answersPerTurn > 1)
 import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 hooks (off unless rules.comeback)
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 hooks (off unless a kd2 key is set)
+import * as CL from '../clinch1/cl.mjs'; // CLINCH1 hooks (off unless rules.clinch1)
 import { tieUp } from '../answerrow1/ar1.mjs'; // ANSWERROW1 BA (content only in its arms)
 import { sigDmg, sigStrike, sigOpts, sigReacted, sigPaid, sigControl, sigSubGain, sigSubSpent } from '../v15s/sig.mjs'; // SIGNATURE1 hooks (off unless rules.sigStyle)
 import { cardOf, placeOK, staCost, attackScore, defenseScore, hitChance, critChance, ctrlAtt, ctrlDef, ctrlChance,
@@ -88,6 +89,8 @@ function strike(st, a, c, zone, rc, sure0) {
   let mit = 0, res = null;
   if (rc) {
     res = contestRx(st, d, rc, c, zone, A, sure);
+    if (st.rules.clinch1 && res === 'FULL') { CL.answered(st, a, rc, c); CL.missed(st, a, c); } // CLINCH1: a right answer breaks his grip; a stopped Spinning Elbow gives his back
+    if (st.rules.clinch1 && rc.tieUp && res !== 'FAIL' && CL.canTie(st)) { goTo(st, d, 'CLINCH'); CL.tiedCost(st, d); } // CLINCH1: Smother - the punch is smothered, he is tied up
     if (sure && res === 'FULL') applyDamage(st, d, a, 'HEAD', st.rules.readStakes);
     else if (specCounters(st, rc, c, zone, res)) applyDamage(st, d, a, 'HEAD', st.rules.specCounter);
     if (st.over) return { res };
@@ -97,7 +100,7 @@ function strike(st, a, c, zone, rc, sure0) {
   }
   const hit = hitChance(A, D);
   if (st.log) logEv(st, 'ODDS', { p: a, card: c.id, hit, crit: f.sureCrit ? 100 : critChance(st, a, c) });
-  if (!roll(st, hit, 'hit')) { logEv(st, 'MISS', { p: a, card: c.id, hit }); f.lastFamily = c.family; if (st.rules.sigStyle) sigStrike(st, a, c, zone, 0, res, true); return { res, miss: true }; }
+  if (!roll(st, hit, 'hit')) { logEv(st, 'MISS', { p: a, card: c.id, hit }); if (st.rules.clinch1) CL.missed(st, a, c); f.lastFamily = c.family; if (st.rules.sigStyle) sigStrike(st, a, c, zone, 0, res, true); return { res, miss: true }; }
   let crit;
   if (f.sureCrit) { crit = true; f.sureCrit = 0; } else crit = roll(st, critChance(st, a, c), 'crit');
   let dmg = c.dmg + pmod(f.s.power) + (crit ? 2 : 0) + (c.combo_bonus && f.combo >= 1 ? c.combo_bonus : 0);
@@ -110,6 +113,7 @@ function strike(st, a, c, zone, rc, sure0) {
   if (KD2.on(st)) dmg = KD2.headDmg(st, d, zone, dmg); // COMEBACK2 KDR: a rattled head takes more
   if (crit) logEv(st, 'CRIT', { p: a, card: c.id });
   applyDamage(st, a, d, zone, dmg);
+  if (st.rules.clinch1 && !st.over && dmg > 0 && res !== 'FULL') CL.landed(st, a, c, zone, dmg, crit); // CLINCH1: knee breath, cuts, posture, space
   if (st.rules.nwThr && !st.over) NW.landed(st, a, zone, dmg); // NWGREY1 POW7
   if (c.cb && CB.on(st)) { const kd0 = st.kd; CB.landed(st, a, c, res); if (!kd0 && st.kd && KD2.on(st) && KD2.knockdown(st, a, d)) stop(st, a, 'TKO_KD'); } // COMEBACK1: the chance landed on an opening = a knockdown (COMEBACK2: its cost)
   // READCARD1 readEarnLand: 1 = a landed FAST strike (jab, body jab, teep: finding the range) earns a Read, 2 = any landed strike
@@ -157,6 +161,7 @@ function control(st, a, c, rc, sure0) {
     else if (specCounters(st, rc, c, null, res)) applyDamage(st, d, a, 'HEAD', st.rules.specCounter);
     if (st.over) return { res };
     if (res === 'FULL') {
+      if (st.rules.clinch1) CL.answered(st, a, rc, c); // CLINCH1: Pummel takes the underhook; a right answer breaks his grip
       if (st.rules.sigStyle) { sigSubSpent(st, a, c); sigControl(st, a, c, posOf(st, a), false); } // SIGNATURE1
       if (c.kind === 'SUB' && st.sub && st.sub.att === a) { st.sub.progress -= 1; if (st.sub.progress <= 0) st.sub = null; }
       if (rc.reaction.away && !st.ground && !st.kd) changeRange(st, 'AWAY');
@@ -204,6 +209,7 @@ function control(st, a, c, rc, sure0) {
     case 'STANDUP': goTo(st, a, 'STANDING', 'CLOSE'); st.stall = [0, 0]; break;
     case 'CAGE': if (st.range === 'MID') st.range = 'CLOSE'; addCage(st, d, st.rules.cageBite ? CG.cutPts(st) : 1); combo(f); break; // CAGE1 cut: a harder push
   }
+  if (st.rules.clinch1) CL.ctlOK(st, a, c); // CLINCH1: a grip card sets its grip; the judges count it once
   if (st.rules.sigStyle) sigControl(st, a, c, from, true); // SIGNATURE1: THREAT / CONTROL
   logEv(st, 'CONTROL_OK', { p: a, card: c.id, pos: here(st), sub: st.sub ? st.sub.progress : 0, ch });
   return { res, ok: true };
@@ -248,7 +254,8 @@ function special(st, a, c) {
     case 'CHAIN_DRIVE': f.mom -= c.mom; f.momSpent += c.mom; f.arm.chain = c.amount; logEv(st, 'MOM_SPENT', { p: a, card: c.id }); break;
     case 'PIVOT_OUT': st.cage = { on: -1, n: 0 }; logEv(st, 'PIVOT_OUT', { p: a }); break;
     case 'TIE_UP': tieUp(st, a); break; // ANSWERROW1 BA: Tie Him Up (a basic only in its arms)
-    case 'STUDY': earnRead(st, a, 'study', c.amount || 1); break; // READCARD1: the Read card (content_v14 only)
+    case 'STUDY': earnRead(st, a, 'study', c.amount || 1); break;
+    case 'BREAK_ELBOW': CL.armTrap(st, a); break; // CLINCH1: Elbow on the Break (content_clinch1 only) // READCARD1: the Read card (content_v14 only)
   }
 }
 
@@ -256,11 +263,22 @@ function move(st, a, c) {
   if (c.effect_id) { special(st, a, c); return; }
   if (c.clinch_break && st.clinch) { // Step Back from the clinch: a contested break (H5)
     const ch = ctrlChance(st, a, c, ctrlAtt(st, a, c), ctrlDef(st, opp(a), c));
-    if (roll(st, ch, 'ctrl')) { st.clinch = false; st.range = 'CLOSE'; logEv(st, 'CLINCH_BREAK', { p: a, ch }); } else logEv(st, 'FAILED', { p: a, card: c.id, ch });
+    if (roll(st, ch, 'ctrl')) { st.clinch = false; st.range = 'CLOSE'; logEv(st, 'CLINCH_BREAK', { p: a, ch }); if (st.rules.clinch1) trapShot(st, a, CL.broke(st, a, c, true)); } // CLINCH1: Push Off to MID; the trap
+    else { logEv(st, 'FAILED', { p: a, card: c.id, ch }); if (st.rules.clinch1) CL.broke(st, a, c, false); } // CLINCH1: +1 to his next break
     return;
   }
   changeRange(st, c.dir || null);
   if (c.dir === 'AWAY' && st.cage.on === a && st.cage.n > 0) st.cage.n--; // stepping off the cage eases it
+}
+
+// CLINCH1: the Elbow on the Break fires on a man leaving by Step Back / Push Off (t from CL.broke; null = no trap)
+function trapShot(st, a, t) {
+  if (!t) return;
+  const d = opp(a);
+  logEv(st, 'TRAP_HIT', { p: d, hit: t.hit });
+  if (!roll(st, t.hit, 'hit')) { logEv(st, 'MISS', { p: d, card: 'break_elbow', hit: t.hit }); return; }
+  applyDamage(st, d, a, 'HEAD', t.dmg);
+  if (!st.over && t.dmg > 0) CL.landed(st, d, t.card, 'HEAD', t.dmg, false);
 }
 
 // Resolve the k-th committed card (3.6) with the defender's Read / reaction window. Basic actions never leave the
@@ -286,16 +304,17 @@ export function resolveSlot(st, ctl, k) {
   logEv(st, 'SLOT', { p: a, k, card: c.id, zone: s.zone, sta: f.sta, at, basic });
   let rc = null, readHere = !!s.readBy;
   if (ctl && !st.force) {
-    for (let n = 0; n < 2 && o.reads > 0 && ctl[d].read; n++) {
+    for (let n = 0; n < 2 && o.reads > 0 && (!st.rules.clinch1 || o.reads >= CL.readCost(st, d)) && ctl[d].read; n++) { // CLINCH1: a bleeding cut makes a Read cost 2
       const sl = ctl[d].read(st, d, k);
       const j = sl == null ? -1 : P.cards.findIndex((x) => sl >= x.start && sl < x.start + x.width);
       if (j < k || P.cards[j].revealed) break;
-      o.reads--; if (A2.on(st)) A2.readSpent(st, d); P.cards[j].revealed = true; P.cards[j].readBy = true; if (j === k) readHere = true;
+      o.reads -= st.rules.clinch1 ? CL.readCost(st, d) : 1; if (A2.on(st)) A2.readSpent(st, d); P.cards[j].revealed = true; P.cards[j].readBy = true; if (j === k) readHere = true;
       logEv(st, 'READ', { p: d, k: j, card: st.inst[P.cards[j].iid], zone: P.cards[j].zone });
     }
     if (s.tell === 'ATTACK') {
       let opts = o.token > 0 ? sigOpts(st, d, c, reactOptions(st, d)) : []; // SIGNATURE1: sigOpts returns opts unchanged unless sigStyle
       if (A2.on(st) && opts.length) opts = A2.filter(st, d, opts, c); // ANSWER2: the second answer's limits (ANSWER3: c for the chain rule)
+      if (st.rules.clinch1 && opts.length) opts = CL.gripOpts(st, d, opts, c); // CLINCH1: a grip's own threat is met only by the right specialist card
       if (st.log) { const fits = opts.filter((i) => reactionFits(st, cardOf(st, i), c, s.zone) != null); logEv(st, 'RXOPP', { p: d, token: o.token > 0 && (!A2.on(st) || !A2.used(st, d) || opts.length > 0), fit: fits.length > 0, spec: fits.some((i) => !cardOf(st, i).basic) }); }
       if (opts.length) {
         const pick = ctl[d].react(st, d, k, opts);

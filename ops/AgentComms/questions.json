@@ -11573,7 +11573,7 @@
       "answer": "painted map but i do not see any brances for choices",
       "note": null,
       "answered_at": "2026-12-10T20:41:25Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": true
     },
     {
@@ -11592,8 +11592,45 @@
       "answer": "Roguelike run first",
       "note": null,
       "answered_at": "2026-12-10T20:39:59Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": false
+    },
+    {
+      "id": "Q-S294-463",
+      "asked": "2026-12-10T22:16:13.869811+00:00",
+      "session": "S294",
+      "text": "The clinch is built but critics score its depth 5 of 10 (bar 7): keep it or cut it?",
+      "options": [
+        "Keep, try one fix",
+        "Keep knees, elbows, cuts",
+        "Cut it all"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-463_0_board_note.md",
+        "AgentComms/board_attach/Q-S294-463_1_map.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
+    },
+    {
+      "id": "Q-S294-464",
+      "asked": "2026-12-10T22:24:58.223731+00:00",
+      "session": "S294",
+      "text": "Painted map, now with branches - three roads at every stop: is this the look?",
+      "options": [
+        "Yes, this look",
+        "More branches",
+        "Not this"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-464_0_city.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;background:#1d1f22;font-family:Segoe UI,Arial,sans-serif;color:#eee;overflow:hidden;position:relative}
+.top{position:absolute;left:0;right:0;top:0;height:120px;background:#2a2d31;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:2px solid #3a3e44}
+.man{display:flex;gap:18px;align-items:center}.nm{font-size:30px;font-weight:700}.sub{font-size:18px;color:#aab}
+.bars{display:flex;flex-direction:column;gap:6px}.bar{width:300px;height:14px;background:#444;position:relative}.bar i{position:absolute;left:0;top:0;bottom:0}
+.cut{display:flex;gap:6px;align-items:center;font-size:18px}.dot{width:28px;height:28px;border-radius:50%;border:2px solid #777;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.d1{background:#e9a3a3;color:#222;border-color:#e9a3a3}.d2{background:#d0554f;border-color:#d0554f}.d3{background:#8e1c1c;border-color:#8e1c1c}
+.stage{position:absolute;left:40px;top:150px;width:1180px;height:520px;background:#26292d;border:2px solid #3a3e44}
+.fig{position:absolute;bottom:40px;width:140px;height:360px;border-radius:70px 70px 10px 10px}
+.grip{position:absolute;left:330px;top:30px;width:520px;background:#f2c95b;color:#222;padding:14px 20px;border-radius:8px}
+.grip h2{font-size:28px}.grip .t{font-size:18px;margin-top:4px}
+.pips{display:flex;gap:8px;margin-top:8px}.pips span{width:40px;height:10px;background:#7a6320}.pips span.on{background:#222}
+.lad{position:absolute;right:20px;top:20px;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.lad div{padding:6px 12px;border:2px solid #555;border-radius:6px;color:#999;width:210px}.lad .now{border-color:#f2c95b;color:#f2c95b}
+.strip{position:absolute;left:40px;top:700px;width:1180px;height:170px;display:flex;gap:18px;align-items:center}
+.slot{width:150px;height:160px;border-radius:10px;background:#3a3e44;border:3px solid #555;display:flex;align-items:center;justify-content:center;font-size:70px;font-weight:800;color:#c9ccd2;position:relative}
+.slot small{position:absolute;bottom:8px;font-size:15px;font-weight:600;color:#aab}
+.lbl{font-size:18px;color:#aab;width:130px}
+.hand{position:absolute;left:40px;top:890px;width:1840px;height:170px;display:flex;gap:16px}
+.card{width:170px;height:170px;border-radius:10px;background:#ece6d8;color:#222;padding:10px;display:flex;flex-direction:column;justify-content:space-between;border:3px solid #ece6d8}
+.card b{font-size:19px}.card .k{font-size:14px;color:#555}.card .o{font-size:22px;font-weight:800}
+.card.ans{background:#cfe0ea;border-color:#cfe0ea}.card.grey{opacity:.35}
+.side{position:absolute;left:1250px;top:150px;width:630px;height:720px;display:flex;flex-direction:column;gap:18px}
+.box{background:#2a2d31;border:2px solid #3a3e44;padding:18px 22px}
+.box h3{font-size:22px;margin-bottom:10px;color:#f2c95b}
+.row{display:flex;justify-content:space-between;font-size:19px;padding:5px 0;border-bottom:1px solid #3a3e44}
+.row:last-child{border:0}.g{color:#8fd18f}.r{color:#e98080}
+</style></head><body>
+<div class="top">
+ <div class="man"><div><div class="nm">YOU</div><div class="sub">Boxer - Clinch 3</div></div>
+  <div class="bars"><div class="bar"><i style="width:62%;background:#d0554f"></i></div><div class="bar"><i style="width:70%;background:#d9a441"></i></div><div class="bar"><i style="width:45%;background:#5aa35a"></i></div></div>
+  <div class="cut">CUT <span class="dot d1">1</span><span class="dot">2</span><span class="dot">3</span></div></div>
+ <div style="font-size:26px;font-weight:700">ROUND 2 &nbsp; HIS TURN</div>
+ <div class="man"><div class="cut">CUT <span class="dot d1">1</span><span class="dot d2">2</span><span class="dot">3</span></div>
+  <div class="bars"><div class="bar"><i style="width:55%;background:#d0554f"></i></div><div class="bar"><i style="width:80%;background:#d9a441"></i></div><div class="bar"><i style="width:30%;background:#5aa35a"></i></div></div>
+  <div style="text-align:right"><div class="nm">HIM</div><div class="sub">Kickboxer - Clinch 5</div></div></div>
+</div>
+<div class="stage">
+ <div class="fig" style="left:470px;background:#4a6fa5"></div><div class="fig" style="left:570px;background:#a54a4a"></div>
+ <div style="position:absolute;left:0;top:0;bottom:0;width:18px;background:#6a6f78"></div>
+ <div style="position:absolute;left:24px;bottom:12px;font-size:16px;color:#aab">CAGE - you are pinned: his clinch +1, your break -2</div>
+ <div class="grip"><h2>HIS HEAD CONTROL (PLUM)</h2><div class="t">his knees and dumps +2 &nbsp; your break -1</div>
+  <div class="pips">held <span class="on"></span><span class="on"></span><span></span> slips after 3</div></div>
+ <div class="lad"><div>OPEN TIE</div><div class="now">HEAD CONTROL</div><div>FRONT HEADLOCK</div><div>BACK / GROUND</div></div>
+</div>
+<div class="strip"><div class="lbl">HIS STRIP<br><span style="font-size:15px">clinch: ATTACK only</span></div>
+ <div class="slot">?<small>attack</small></div><div class="slot">?<small>attack</small></div><div class="slot">?<small>no attack</small></div><div class="slot" style="border-style:dashed">?<small>face down</small></div>
+ <div style="margin-left:24px;font-size:19px;color:#aab;line-height:1.6">from the plum he has<br><b style="color:#eee">KNEE</b> &nbsp;or&nbsp; <b style="color:#eee">DUMP</b> &nbsp;or&nbsp; <b style="color:#eee">ELBOW</b><br>Read 1 left - costs 1 (his cut makes HIS cost 2)</div>
+</div>
+<div class="side">
+ <div class="box"><h3>YOUR ANSWER (one for his turn)</h3>
+  <div class="row"><span>Cross-Face Frame</span><span>stops KNEE <span class="g">FULL 78%</span> - grip breaks</span></div>
+  <div class="row"><span>Hips Back</span><span>stops DUMP <span class="g">FULL 71%</span></span></div>
+  <div class="row"><span>Tight Guard</span><span>stops ELBOW <span class="g">FULL 74%</span> - protects cut</span></div>
+  <div class="row"><span>Basic Cover</span><span class="r">nothing v the grip's own threats</span></div></div>
+ <div class="box"><h3>THE WAY OUT (your next turn)</h3>
+  <div class="row"><span>Push Off - 1 breath</span><span>to MID, 41% &nbsp; <span class="r">a hidden elbow may wait</span></span></div>
+  <div class="row"><span>Frame and Break - 2 breath</span><span>to CLOSE, 58%, safe</span></div>
+  <div class="row"><span>Pummel</span><span>take the underhook, 36%</span></div></div>
+ <div class="box"><h3>HIS CUT - 2 BLEEDING</h3>
+  <div class="row"><span>his Reads cost 2, answers to head -1</span><span></span></div>
+  <div class="row"><span>one more clean head hit</span><span class="r">grade 3: the doctor at the bell</span></div>
+  <div class="row"><span>his corner</span><span>close it 1 grade OR buy breath</span></div></div>
+</div>
+<div class="hand">
+ <div class="card ans"><b>Cross-Face Frame</b><div class="k">answer v knee</div><div class="o">78%</div></div>
+ <div class="card ans"><b>Hips Back</b><div class="k">answer v dump / trip</div><div class="o">71%</div></div>
+ <div class="card ans"><b>Tight Guard</b><div class="k">answer v elbow</div><div class="o">74%</div></div>
+ <div class="card"><b>Short Elbow</b><div class="k">1 pt - cuts 60%</div><div class="o">72%</div></div>
+ <div class="card"><b>Collar Tie</b><div class="k">1 pt - win the head</div><div class="o">44%</div></div>
+ <div class="card"><b>Elbow on the Break</b><div class="k">face down trap</div><div class="o">3 dmg</div></div>
+ <div class="card grey"><b>Smother</b><div class="k">not in the clinch</div><div class="o">-</div></div>
+ <div class="card grey"><b>Jab</b><div class="k">smothered -1</div><div class="o">51%</div></div>
+</div>
+</body></html>

@@ -221,6 +221,9 @@ func _ring(e: Dictionary) -> Vector3:
 	var id := int(e["drift"])
 	if _vec.has(id):
 		return _vec[id]
+	if p.pair.walking():   # CAGEWALK1: the pair is walked to the fence / the middle, or pinned on it: only the walk's own step
+		_vec[id] = p.pair.walk_step
+		return _vec[id]
 	var a: Vector3 = p._home[0]
 	var b: Vector3 = p._home[1]
 	var line := Vector3(b.x - a.x, 0.0, b.z - a.z)

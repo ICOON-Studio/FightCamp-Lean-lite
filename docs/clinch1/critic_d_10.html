@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;background:#1d2126;font-family:"Segoe UI",Arial,sans-serif;color:#e9e6df;overflow:hidden;position:relative}
+.top{position:absolute;left:40px;top:28px;right:40px;display:flex;justify-content:space-between;align-items:center}
+.man{display:flex;gap:16px;align-items:center}
+.bar{width:300px;height:16px;background:#3a3f46;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%}
+.lbl{font-size:15px;color:#a9a59c;width:56px}
+.name{font-size:26px;font-weight:700}
+.ring{position:absolute;left:40px;top:120px;width:1150px;height:560px;background:#2a2f36;border-radius:10px;border:2px solid #3c424b}
+.node{position:absolute;width:190px;height:86px;border-radius:8px;border:2px solid #555;background:#343a42;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:19px}
+.node small{font-weight:400;font-size:14px;color:#c9c4b8;margin-top:4px}
+.node.now{background:#e2b64a;color:#1d2126;border-color:#e2b64a}.node.now small{color:#1d2126}
+.node.his{background:#5c3b3b;border-color:#9a5b5b}
+.arr{position:absolute;height:3px;background:#6d747e;transform-origin:0 50%}
+.arr.red{background:#c0503f}
+.tag{position:absolute;font-size:14px;color:#c9c4b8}
+.cut{position:absolute;left:1220px;top:120px;width:300px;height:560px;background:#2a2f36;border-radius:10px;border:2px solid #3c424b;padding:24px}
+.cut h3,.side h3{font-size:20px;letter-spacing:1px;margin-bottom:18px}
+.drop{display:flex;align-items:center;gap:14px;margin:14px 0;font-size:16px}
+.drop b{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;border:2px solid #777}
+.side{position:absolute;left:1550px;top:120px;width:330px;height:560px;background:#2a2f36;border-radius:10px;border:2px solid #3c424b;padding:24px}
+.strip{position:absolute;left:40px;top:705px;display:flex;gap:12px;align-items:center}
+.slot{width:150px;height:96px;border-radius:8px;background:#3a3f46;border:2px dashed #6d747e;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:40px;font-weight:700}
+.slot small{font-size:13px;font-weight:400;color:#c9c4b8}
+.hand{position:absolute;left:40px;top:830px;display:flex;gap:14px}
+.card{width:170px;height:220px;border-radius:10px;background:#efe9dc;color:#1d2126;padding:12px;display:flex;flex-direction:column;justify-content:space-between;border:3px solid #efe9dc}
+.card h4{font-size:18px}.card .k{font-size:13px;color:#5a554c}.card .n{font-size:15px;font-weight:600}
+.card.grip{border-color:#e2b64a}.card.ans{border-color:#6aa0c8}.card.gray{opacity:.45}
+.cost{display:flex;gap:6px}.cost span{font-size:13px;background:#1d2126;color:#efe9dc;border-radius:3px;padding:2px 6px}
+.lab{position:absolute;font-size:15px;color:#a9a59c;letter-spacing:1px}
+</style></head><body>
+<div class="top">
+ <div class="man"><div class="name">YOU</div><div><div style="display:flex;gap:8px;align-items:center"><span class="lbl">head</span><div class="bar"><i style="width:62%;background:#c9c4b8"></i></div></div><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><span class="lbl">breath</span><div class="bar"><i style="width:55%;background:#6fae6a"></i></div></div></div></div>
+ <div style="font-size:22px;font-weight:700">ROUND 2 &middot; THE CLINCH &middot; ON THE FENCE</div>
+ <div class="man"><div><div style="display:flex;gap:8px;align-items:center"><span class="lbl">head</span><div class="bar"><i style="width:48%;background:#c9c4b8"></i></div><b style="background:#c0503f;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px">2</b></div><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><span class="lbl">breath</span><div class="bar"><i style="width:35%;background:#6fae6a"></i></div></div></div><div class="name">HIM</div></div>
+</div>
+
+<div class="ring">
+ <div class="lab" style="left:20px;top:14px">THE GRIP</div>
+ <div class="node" style="left:40px;top:237px">STANDING<small>close</small></div>
+ <div class="node" style="left:330px;top:237px">OPEN TIE<small>punches -1</small></div>
+ <div class="node now" style="left:640px;top:70px;text-align:center">YOUR HEAD CONTROL<small>held 1 of 3 &middot; SET UP +1</small></div>
+ <div class="node his" style="left:640px;top:404px">HIS UNDERHOOK<small>trip / lift</small></div>
+ <div class="node" style="left:920px;top:70px;width:200px">FRONT HEADLOCK<small>guillotine / go behind</small></div>
+ <div class="node" style="left:920px;top:404px;width:200px">OVERHOOK<small>whizzer: hip toss</small></div>
+ <div class="node" style="left:920px;top:237px;width:200px">THE GROUND</div>
+ <div class="arr" style="left:230px;top:280px;width:100px"></div>
+ <div class="arr" style="left:520px;top:280px;width:206px;transform:rotate(-54deg)"></div>
+ <div class="arr" style="left:520px;top:280px;width:206px;transform:rotate(54deg)"></div>
+ <div class="arr" style="left:830px;top:112px;width:90px"></div>
+ <div class="arr red" style="left:830px;top:447px;width:90px"></div>
+ <div class="tag" style="left:920px;top:500px;color:#e08a7b">your Whizzer answers his underhook</div>
+ <div class="arr" style="left:1020px;top:156px;width:81px;transform:rotate(90deg)"></div>
+ <div class="tag" style="left:40px;top:340px;width:230px">Push Off = trap risk<br>Frame and Break = 2 breath</div>
+ <div class="tag" style="left:330px;top:340px;width:240px">referee: 3 quiet turns</div>
+</div>
+
+<div class="cut">
+ <h3>HIS CUT</h3>
+ <div class="drop"><b>1</b>open &middot; his head answers -1</div>
+ <div class="drop"><b style="background:#c0503f;border-color:#c0503f">2</b>bleeding &middot; Reads cost 2</div>
+ <div class="drop"><b>3</b>the doctor</div>
+ <div style="margin-top:26px;font-size:16px;color:#c9c4b8;line-height:1.5">elbow on it: grows<br>punch on it: 50%<br><br>his corner: CUTMAN<br>(2 &rarr; 1, once, costs his breath buy)</div>
+</div>
+
+<div class="side">
+ <h3>HIS NEXT TURN</h3>
+ <div style="font-size:16px;line-height:1.7;color:#c9c4b8">his ? in the clinch shows<br><b style="color:#e9e6df">ATTACK</b> only &mdash; no band<br><br>trap armed? <b style="color:#e9e6df">hidden</b><br>(any NO ATTACK may be it)<br><br>your grip slips after<br>his 3rd turn</div>
+</div>
+
+<div class="lab" style="left:40px;top:686px">YOUR STRIP</div>
+<div class="strip">
+ <div class="slot" style="border-style:solid;border-color:#e2b64a">KNEE<small>head &middot; +2 +1</small></div>
+ <div class="slot" style="border-style:solid;border-color:#e2b64a">KNEE<small>(2 AP)</small></div>
+ <div class="slot">?</div>
+ <div class="slot">?</div>
+ <div style="margin-left:24px;font-size:17px;color:#c9c4b8">hit 74% &middot; 4 dmg &middot; crit 21% &middot; cut 30%</div>
+</div>
+
+<div class="hand">
+ <div class="card grip"><div><h4>Knee to the Head</h4><div class="k">needs your head grip</div></div><div class="n">4 head &middot; crit +3</div><div class="cost"><span>2 AP</span><span>2 br</span></div></div>
+ <div class="card grip"><div><h4>Plum Dump</h4><div class="k">needs your head grip</div></div><div class="n">he hits the floor &middot; -2 br</div><div class="cost"><span>1 AP</span><span>1 br</span></div></div>
+ <div class="card grip"><div><h4>Elbow from the Plum</h4><div class="k">needs your head grip</div></div><div class="n">1 head &middot; cut 60%</div><div class="cost"><span>1 AP</span><span>1 br</span></div></div>
+ <div class="card"><div><h4>Elbow on the Break</h4><div class="k">hidden trap</div></div><div class="n">he leaves by Push Off: 3 head</div><div class="cost"><span>1 AP</span><span>0 br</span></div></div>
+ <div class="card ans"><div><h4>Whizzer</h4><div class="k">answer v underhook</div></div><div class="n">stops it &middot; FULL: your overhook</div><div class="cost"><span>answer</span></div></div>
+ <div class="card ans"><div><h4>Posture Up</h4><div class="k">answer v head grip</div></div><div class="n">FULL: grip gone, +1 your knee</div><div class="cost"><span>answer</span></div></div>
+ <div class="card gray"><div><h4>Go Behind</h4><div class="k">needs front headlock</div></div><div class="n">his back</div><div class="cost"><span>1 AP</span><span>2 br</span></div></div>
+ <div class="card"><div><h4>Frame and Break</h4><div class="k">safe exit</div></div><div class="n">to close</div><div class="cost"><span>1 AP</span><span>2 br</span></div></div>
+</div>
+</body></html>

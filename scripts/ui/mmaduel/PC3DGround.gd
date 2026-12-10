@@ -16,6 +16,8 @@ const Player := preload("res://scripts/grapple/GrapplePlayer.gd")
 const MDGround := preload("res://scripts/fight3d/md/MDGround.gd")
 const RopeFade := preload("res://scripts/fight3d/RopeFade.gd")
 const Ladder := preload("res://scripts/ui/mmaduel/PCGroundLadder.gd")
+const Cage := preload("res://scripts/ui/mmaduel/PC3DCage.gd")
+const FENCE_KEEP_M := 0.2   # CAGEWALK1: a takedown from the fence keeps every joint of its sequence this far in from the wire
 
 static var cam_mode := "B"   # his pick (Q-S294-459, 10 Dec: "B low side-on"); SETTINGS > Ground camera changes it (his C598: "add option to select camera")
 const CAMS := {
@@ -24,6 +26,7 @@ const CAMS := {
 	"C": {"fov": 34.0, "up": 2.3, "back": 2.2, "look_y": 0.25},       # three-quarter high
 }
 const YAW_C_DEG := 35.0
+static var fade_span: bool = not OS.get_cmdline_user_args().has("gfade0")   # CAGEWALK1: the fence fade gets the men end to end (false = S612's two points toward the lens: the stills' "before")
 const EASE_S := 0.35
 const SPEED_MIN := 0.55
 const SPEED_MAX := 2.2
@@ -138,7 +141,7 @@ func fire(b: Dictionary, s: Dictionary = {}) -> float:
 	var dur: float = maxf(0.3, float(b.get("dur", _dur(b))))
 	_enter(b)
 	if player.seq.is_empty() or shown.is_empty():
-		player.play({"frames": frames}, poses, player.scale, _at())
+		player.play({"frames": frames}, poses, player.scale, _inside(frames, _at()))
 	else:
 		player.blend_frames(frames)
 	var L: float = float(player.length_s())
@@ -199,6 +202,52 @@ func _at() -> Transform3D:
 	var c: Vector3 = (pc.stage.boxers[1]["node"] as Node3D).global_position
 	var mid := (a + c) * 0.5
 	return Transform3D(Basis.IDENTITY, Vector3(mid.x, a.y, mid.z))
+
+
+## CAGEWALK1 (task item 5: a takedown from the fence lands where they stand): the data's mat is laid at the pair's middle with
+## the data's own facing (_at: no turn), so a throw near the fence laid the men across the wire (docs/cagewalk1 first try:
+## legs over the cage's edge). The mat is turned about the pair's middle to the yaw that keeps every joint of the sequence
+## FENCE_KEEP_M in from the fence (the nearest yaw to the data's own when several fit); only when none fits is it slid in by
+## what is missing. Only the first lay-down from the feet (later beats are laid on the pose on screen).
+func _inside(frames: Array, at0: Transform3D) -> Transform3D:
+	if str(pc.stage.get("arena")) != "cage" or frames.is_empty():
+		return at0
+	var f0: Array = (Graph.steady(frames) as Array)[0]   # the centre GrapplePlayer.play takes (its first frame's cores)
+	var cc: Vector3 = ((f0[0] as PackedVector3Array)[DB.joint("Core")] + (f0[1] as PackedVector3Array)[DB.joint("Core")]) * 0.5
+	var c := Vector3(cc.x, 0.0, cc.z)
+	var best := {"room": -INF, "yaw": 0.0}
+	for k in 12:
+		var yaw: float = (k + 1) / 2 * (PI / 6.0) * (1.0 if k % 2 == 1 else -1.0)   # 0, +30, -30, +60 ... degrees
+		var r := _worst(frames, Transform3D(Basis(Vector3.UP, yaw), at0.origin), c)
+		if float(r[0]) >= FENCE_KEEP_M:
+			return Transform3D(Basis(Vector3.UP, yaw), at0.origin)   # this yaw fits (the nearest to the data's own)
+		if float(r[0]) > float(best.room):
+			best = {"room": float(r[0]), "yaw": yaw}
+	var at := Transform3D(Basis(Vector3.UP, float(best.yaw)), at0.origin)
+	for it in 4:
+		var w := _worst(frames, at, c)
+		if float(w[0]) >= FENCE_KEEP_M:
+			break
+		var flat := Vector3((w[1] as Vector3).x, 0.0, (w[1] as Vector3).z)
+		if flat.length() < 0.01:
+			break
+		at.origin -= flat.normalized() * (FENCE_KEEP_M - float(w[0]) + 0.01)
+	return at
+
+
+## the least room from the fence of any joint of the frames laid with `at` about the centre `c`: [metres, the joint]
+func _worst(frames: Array, at: Transform3D, c: Vector3) -> Array:
+	var lo := INF
+	var at_p := Vector3.ZERO
+	for f in frames:
+		for man in f:
+			for v in (man as PackedVector3Array):
+				var w: Vector3 = at * ((v - c) * player.scale)
+				var r := Cage.fence_room(w)
+				if r < lo:
+					lo = r
+					at_p = w
+	return [lo, at_p]
 
 
 ## GrappleMap takes the men: the standing layers (reach, clearance, weight ...) off while it drives them
@@ -328,5 +377,25 @@ func place_cam(delta: float, human: int = 0) -> bool:
 	cam.set_meta("pc3d_glook", lk)
 	cam.fov = float(spec.fov)
 	cam.call("_place_lens", p, lk)
-	RopeFade.clear(p, pc.stage._ring_side, mid + side * 0.4, mid - side * 0.4, delta)
+	var ends := _span(ax, mid) if fade_span else [mid + side * 0.4, mid - side * 0.4]
+	# CAGEWALK1: the stage's own fade (FightStage: RingCamera.clear_view, every frame BEFORE this) reads the men's standing places,
+	# which on the ground are not where they lie - the two pulled a side's alpha opposite ways each frame and it stayed near solid
+	# (docs/groundpick/camera_b.jpg). This lens runs after it: its fade steps at twice the rate, so the ground lens's view wins.
+	RopeFade.clear(p, pc.stage._ring_side, ends[0], ends[1], delta * 2.0 if fade_span else delta)
 	return true
+
+
+## CAGEWALK1 (owner on camera B, docs/groundpick/camera_b.jpg: the chain-link across the men in side control and on the back): the
+## fence fade is handed the men as the lens sees them - both bodies' joints along the bottom man's line, end to end (RopeFade adds
+## its CAGE_HALF_M past each end). It was handed two points on the line TOWARD the lens (mid +- side * 0.4), so every line of
+## sight ran through the pair's middle and a near side that crossed the men's heads or feet stayed solid.
+func _span(ax: Vector3, mid: Vector3) -> Array:
+	var lo := 0.0
+	var hi := 0.0
+	for gp in poses:
+		for j in (gp.joints as PackedVector3Array):
+			var d: float = (j - mid).dot(ax)
+			lo = minf(lo, d)
+			hi = maxf(hi, d)
+	var half := RopeFade.CAGE_HALF_M
+	return [mid + ax * maxf(hi - half, 0.05), mid + ax * minf(lo + half, -0.05)]

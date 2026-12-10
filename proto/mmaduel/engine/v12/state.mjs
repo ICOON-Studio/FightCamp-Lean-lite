@@ -5,6 +5,7 @@ import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 (off unless rules.comeba
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
 import * as CG from '../cage1/bite.mjs'; // CAGE1 (off unless rules.cageBite)
 import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rules.nwThr)
+import * as CL from '../clinch1/cl.mjs'; // CLINCH1 (off unless rules.clinch1)
 
 export const GROUND = ['OPEN_GUARD', 'CLOSED_GUARD', 'HALF_GUARD', 'SIDE_CONTROL', 'MOUNT', 'BACK_CONTROL'];
 // Dominance of the top man's node (patch 2.1 progression; the closed guard is the worst place to be on top).
@@ -56,6 +57,7 @@ export function createMatch(content, fA, fB, seed, over = {}) {
     cage: { on: -1, n: 0 }, gseq: [], score: null, hist: [], log: [],
   };
   st.f = [newFighter(content, fA, R, 0, st), newFighter(content, fB, R, 1, st)];
+  if (R.clinch1) CL.init(st); // CLINCH1: grips, cuts
   st.decks = [content.decks[fA].slice(), content.decks[fB].slice()]; // the public decklists
   st.basicIds = R.basics ? content.basics.slice() : [];
   if (R.comeback) CB.setup(st); // COMEBACK1: the chance card, one instance a fighter, outside the deck
@@ -89,6 +91,7 @@ export function cloneState(st) {
     sub: st.sub && { ...st.sub }, over: st.over && { ...st.over }, stall: st.stall.slice(), cage: { ...st.cage }, gseq: st.gseq.slice(),
     score: st.score.map((r) => r.map((s) => ({ ...s, dmg: { ...s.dmg } }))),
     plan: st.plan && { ...st.plan, cards: st.plan.cards.map((c) => ({ ...c })) }, hist: st.hist.slice(), log: null,
+    ...(st.cl ? { cl: CL.clone(st.cl) } : {}), // CLINCH1
   };
 }
 
@@ -118,7 +121,7 @@ export function goTo(st, a, dest, range = 'CLOSE') {
   if (!dest || dest === 'no_change') return;
   st.kd = null;
   if (dest === 'STANDING') { st.ground = null; st.clinch = false; st.sub = null; st.range = range; st.gseq = []; return; }
-  if (dest === 'CLINCH') { st.ground = null; st.clinch = true; st.range = 'CLOSE'; return; }
+  if (dest === 'CLINCH') { const was = st.clinch; st.ground = null; st.clinch = true; st.range = 'CLOSE'; if (st.rules.clinch1 && !was) CL.enter(st, a); return; } // CLINCH1: every clinch starts at OPEN TIE
   const top = dest.endsWith('_TOP');
   st.clinch = false;
   st.ground = { pos: dest.slice(0, dest.lastIndexOf('_')), top: top ? a : 1 - a };

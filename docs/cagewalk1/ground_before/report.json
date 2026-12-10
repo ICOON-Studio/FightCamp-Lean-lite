@@ -1,0 +1,78 @@
+{
+  "B_back": {
+    "in_band": true,
+    "men": [
+      {
+        "feet_y": 401,
+        "head": [
+          1129,
+          371
+        ],
+        "hips": [
+          910,
+          469
+        ]
+      },
+      {
+        "feet_y": 396,
+        "head": [
+          1090,
+          281
+        ],
+        "hips": [
+          852,
+          316
+        ]
+      }
+    ],
+    "played": {
+      "card": "take_the_back",
+      "from": "MOUNT",
+      "held": false,
+      "ids": [
+        634
+      ],
+      "len": 2.6,
+      "t": 9.28720033333333,
+      "to": "BACK_CONTROL"
+    }
+  },
+  "B_side_control": {
+    "in_band": true,
+    "men": [
+      {
+        "feet_y": 395,
+        "head": [
+          1135,
+          394
+        ],
+        "hips": [
+          1003,
+          333
+        ]
+      },
+      {
+        "feet_y": 478,
+        "head": [
+          1075,
+          473
+        ],
+        "hips": [
+          825,
+          478
+        ]
+      }
+    ],
+    "played": {
+      "card": "half_guard_pass",
+      "from": "HALF_GUARD",
+      "held": false,
+      "ids": [
+        1008
+      ],
+      "len": 2.6,
+      "t": 3.829292,
+      "to": "SIDE_CONTROL"
+    }
+  }
+}

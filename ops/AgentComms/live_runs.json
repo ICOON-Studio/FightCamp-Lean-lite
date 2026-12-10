@@ -60,29 +60,41 @@
    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
    "brief": "ops/research/TASK_DEFENCE7.md"
   },
-  "CLINCH1": {
-   "id": "CLINCH1",
+  "NWGREY4": {
+   "id": "NWGREY4",
    "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, terminal tab of S612)",
-   "worktree": "E:/FightCamp/wt/clinch1",
-   "branch": "clinch1",
-   "started": "2026-12-10T18:50",
-   "eta": "4-8 h",
-   "title": "Knees, elbows and a real clinch: grips, cuts and the doctor, ground elbows - the design map, measured first, two critics",
-   "brief": "ops/research/TASK_CLINCH1.md"
+   "agent": "Opus 5.5 console worker (PC, terminal tab c1 of S614)",
+   "worktree": "E:/FightCamp/wt/nwgrey1",
+   "branch": "nwgrey4",
+   "started": "2026-12-11T00:10",
+   "eta": "5-8 h",
+   "title": "Builds round 4: one budget - a tree point costs a bar point, signatures as weaker copies, a tree for every art",
+   "brief": "ops/research/TASK_NWGREY4.md"
   },
-  "CAGEWALK1": {
-   "id": "CAGEWALK1",
+  "CLINCH1B": {
+   "id": "CLINCH1B",
    "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, terminal tab of S612)",
+   "agent": "Opus 5.5 console worker (PC, terminal tab c2 of S614)",
+   "worktree": "E:/FightCamp/wt/clinch1",
+   "branch": "clinch1b",
+   "started": "2026-12-11T00:18",
+   "eta": "4-7 h",
+   "title": "The clinch's one untested fix: inside the clinch the ? no longer says STRIKE or GRAPPLE - measured, then two fresh critics",
+   "brief": "ops/research/TASK_CLINCH1B.md"
+  },
+  "MENUFILM1": {
+   "id": "MENUFILM1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, terminal tab c3 of S614)",
    "worktree": "E:/FightCamp/wt/cage3d1",
-   "branch": "cagewalk1",
-   "started": "2026-12-10T20:03",
-   "eta": "4-6 h",
-   "title": "A man on the fence stands on the fence: the 3D pair walks there; the near fence cleared for the ground camera",
-   "brief": "ops/research/TASK_CAGEWALK1.md"
+   "branch": "menufilm1",
+   "started": "2026-12-11T00:27",
+   "eta": "3-5 h",
+   "title": "Our 3D fighters behind the menus: a looping film in the cage, on the page and in the game",
+   "brief": "ops/research/TASK_MENUFILM1.md"
   }
  },
  "codex_budget": {

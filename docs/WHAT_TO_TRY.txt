@@ -1,3 +1,10 @@
+S614 build (11 Dec) - THE MEN WALK TO THE FENCE (game v0.609.28; the 3D is in the .exe only)
+O1. IN THE CAGE, get put on the fence (or put him there: Cage Cut, pressure): the HUD says ON THE CAGE and now the two men WALK
+    there - he steps you back to the wire, you fight there, and you walk back to the middle when you get off it (Pivot Out).
+O2. A TAKEDOWN FROM THE FENCE lands inside the cage (no legs through the wire).
+O3. ON THE GROUND with the low side camera: the fence in front of the lens fades, the men are clear in side control and on the back.
+    Not yet: no lean on the wire, no clinch push on the Cage Cut (a plain step in).
+
 S612 build (10 Dec, evening) - THE CAGE, THE GROUND IN 3D, HANDS ON THE KICKS (game v0.609.27; the 3D is in the .exe only; the ladder and the word are on the page too)
 N000. THE GROUND CAMERA is your pick B (low from the side). SETTINGS > Ground camera switches it: ABOVE / LOW SIDE / 3/4.
 N00. ON THE GROUND, pick RULES - TEST 2.1: his hidden ATTACK says STRIKE, PASS, SUBMIT or TAKEDOWN (your "Yes, ladder + words"),

@@ -16,6 +16,7 @@ import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key 
 import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rules.nwThr)
 import * as AR1 from '../answerrow1/ar1.mjs'; // ANSWERROW1 (off unless an ar1 key is set)
 import { turnStart as nwSigTurn } from '../nwgrey3/sig3.mjs'; // NWGREY3 signatures (off unless rules.nwSig)
+import * as CL from '../clinch1/cl.mjs'; // CLINCH1 (off unless rules.clinch1)
 
 export const width = (c) => Math.max(1, c.ap);
 const hpSum = (st) => st.f[0].head + st.f[0].body + st.f[0].legs + st.f[1].head + st.f[1].body + st.f[1].legs; // S610 STANDNODMG
@@ -29,6 +30,7 @@ export function startActivation(st) {
   if (st.rules.nwCar) f.nwCarN = (f.nwCarN || 0) + 1; // NWGREY2 live Cardio: his turns
   if (st.rules.nwSig) nwSigTurn(st, f); // NWGREY3 signatures: cooldowns tick on his own turn (before usedBasics is cleared)
   f.ribPen = 0;
+  if (st.rules.clinch1) CL.turnStart(st, a); // CLINCH1: his trap expires, the turn's health
   if (st.rules.sigStyle) sigStart(st, a); // SIGNATURE1: chain reset, Rhythm, Control drain
   if (CB.on(st)) CB.turnStart(st, a); // COMEBACK1: the chance arms while he is behind, disarms when he is not
   for (let i = 0; i < st.rules.drawPerAct; i++) drawOne(st, f);
@@ -137,6 +139,7 @@ export function endActivation(st, ctl) {
     }
   } else st.stall[a] = 0;
   if (R.nwThr) NW.endTurn(st, a); // NWGREY1 GRP7 / CAR10
+  if (R.clinch1) CL.endTurn(st, a); // CLINCH1: grips age, the referee's clinch break
   logEv(st, 'END', { p: a, sta: f.sta, fat: f.fat, at: here(st) });
 }
 export function defaultDiscard(st, pi) {
@@ -162,6 +165,7 @@ export function advance(st) {
   const R = st.rules;
   logEv(st, 'ROUND_END', { sta: st.f.map((f) => f.sta), fat: st.f.map((f) => f.fat), hp: st.f.map((f) => [f.head, f.body, f.legs]), at: here(st) });
   if (R.mustScore) st.score[st.round - 1].forEach((s, p) => { s.mom = st.f[p].mom; }); // MMACORE4: momentum at the bell
+  if (R.clinch1 && CL.bell(st)) return; // CLINCH1: the doctor (grade 3 = TKO - CUT) at the end of rounds 1..R-1, the corner closes 2 -> 1
   if (st.round >= R.rounds) { if (R.mustScore || R.boutTiebreak) decideBout13(st); else decideBout(st); return; }
   if (R.readEarnRound) { // READCARD1: the round's winner on the balanced card (must-score tiebreak) earns readEarnRound Reads at the bell
     const e = roundEdge({ ...R, mustScore: true }, st.score[st.round - 1], PROFILES.BALANCED);

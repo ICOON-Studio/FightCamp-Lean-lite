@@ -28714,6 +28714,32 @@
    "title": "Ground: the STRIKE / PASS / SUBMIT word under his ATTACK (measured first) and the position ladder on the page",
    "brief": "ops/research/TASK_GROUNDLADDER1.md",
    "note": "merged S612 d23992f07 (v0.609.26): tellGround in TEST 2.1, gates 10/10"
+  },
+  {
+   "id": "CLINCH1",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, terminal tab of S612)",
+   "worktree": "E:/FightCamp/wt/clinch1",
+   "branch": "clinch1",
+   "started": "2026-12-10T18:50",
+   "eta": "4-8 h",
+   "title": "Knees, elbows and a real clinch: grips, cuts and the doctor, ground elbows - the design map, measured first, two critics",
+   "brief": "ops/research/TASK_CLINCH1.md",
+   "note": "merged S614 cf074693a (off by default): critics 5-5.5 under the bar 7 -> board Q-S294-463 keep it or cut it; CLINCH1B measures the one untested fix"
+  },
+  {
+   "id": "CAGEWALK1",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, terminal tab of S612)",
+   "worktree": "E:/FightCamp/wt/cage3d1",
+   "branch": "cagewalk1",
+   "started": "2026-12-10T20:03",
+   "eta": "4-6 h",
+   "title": "A man on the fence stands on the fence: the 3D pair walks there; the near fence cleared for the ground camera",
+   "brief": "ops/research/TASK_CAGEWALK1.md",
+   "note": "merged S614 bf90468c5: the pair walks to the fence and back, takedown inside the cage, ground camera B clear; md_cagewalk FENCE 185/185"
   }
  ],
  "KNOWBUILD1": {

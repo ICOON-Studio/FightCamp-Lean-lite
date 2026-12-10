@@ -8,7 +8,7 @@ extends RefCounted
 ## kind, card, zone, gap. Kinds BeatFire plays: punch, step, clinch, count, breath. Kinds PC3D plays itself: kick (an MD take,
 ## MDTakes), rise (back in the guard after a knockdown), bell, end. GROUND3D1: takedown, ground, standup are GrappleMap on our
 ## men (PC3DGround; their sequences and gaps: MDGround) - each carries from / to (the duel positions), ok, fin.
-## Caption-only kinds: feint, setup, cage.
+## Caption-only kinds: feint, setup. A cage beat captions; the pair walks to the fence on the CAGE line itself (CAGEWALK1, PC3DCage).
 
 const MDGround := preload("res://scripts/fight3d/md/MDGround.gd")
 
@@ -52,7 +52,7 @@ const CARDS := {
 	"step_back": {"kind": "step", "move": "step_out", "gap": ""},
 	"reset_distance": {"kind": "step", "move": "step_out", "gap": ""},
 	"pivot_out": {"kind": "step", "move": "step_out", "gap": "no pivot take: a step out"},
-	"cage_cut": {"kind": "step", "move": "step_in", "gap": "the pair does not walk to the fence yet (CAGEWALK1): a step in"},
+	"cage_cut": {"kind": "step", "move": "step_in", "gap": ""},   # CAGEWALK1: his step in is the push; the CAGE line walks the pair to the fence (PC3DCage)
 	"clinch_entry": {"kind": "clinch", "move": "clinch", "gap": "the v2 player holds no two-man take (FIGHTPLAYER2 8.8): they stay at range"},
 	"single_leg": {"kind": "takedown", "move": "grapplemap", "gap": ""},
 	"double_leg": {"kind": "takedown", "move": "grapplemap", "gap": ""},
@@ -151,9 +151,7 @@ static func build(L: Array, from: int = 0, to: int = -1, names: Array = ["", ""]
 				pos = str(res.pos)
 			"CAGE":
 				var c := _beat(t, 1 - int(e.get("on", 0)), "cage", "cage", i, r)
-				c["gap"] = "the pair does not walk to the fence yet (CAGEWALK1): caption only"
-				c["caption"] = "%s IS ON THE FENCE" % _n(names, int(e.get("on", 0))).to_upper()
-				_gap(gaps, "cage")
+				c["caption"] = "%s IS ON THE FENCE" % _n(names, int(e.get("on", 0))).to_upper()   # CAGEWALK1: the pair walks there (PC3DCage)
 				beats.append(c)
 			"PIVOT_OUT":
 				beats.append(_beat(t, int(e.get("p", 0)), "step_out", "step", i, r))

@@ -42,6 +42,107 @@ var _want_was := 0.0          # the distance asked for last frame (how fast it c
 const HOLD_MPS := 2.0   # S611: how fast the pair closes to a kick's range (a quick step in)
 var hold_g := 0.0
 var hold_until := -1.0
+## CAGEWALK1 (S612, owner Q-456 "Yes, go 3D": the 3D plays what the rules decided): the PAIR WALKED to a place on the canvas -
+## the man the rules put on the fence backed onto it, the pair back to the middle when the pressure clears (PC3DCage says
+## where to; this only moves them). Both bodies move by the same amount (the rules' range is held). The walk is the player's own
+## STEPS: a chain of StepPlay ring steps (the captured step takes: the leader steps, the other answers; the leader's take's hips
+## carry the pair), each up to StepPlay.ALONG_M long, played a little quicker than captured. While a punch, a reaction or a
+## defence take has either man no step take can start: the pair then drifts slowly and the leg layer steps the feet after the
+## bodies (FootCarry reads ahead(), so the last step lands on the spot). The distance plan's own ring steps and the side-on
+## turn wait while the pair is walked or pinned on the fence.
+const WALK_BUSY_MPS := 0.95   # the drift under a take (the leg layer keeps up with this)
+const WALK_RATE := 2.3        # a walk step's take plays this much quicker than captured (a man driven back: a step in ~0.35 s)
+const WALK_ACC := 2.0         # m/s/s: the drift eases in and out
+const WALK_STEP_S := 0.15     # a walk step's window: its take plays at StepPlay's quickest rate (RATE.y)
+const WALK_ID0 := 700000      # the walk's own ring step ids (StepPlay reads the vector from _vec)
+var walk_by := Vector3.ZERO   # how far the pair still has to walk (flat)
+var walk_v := 0.0             # the drift's speed now
+var walk_lead := -1           # who leads the walk's steps (the pusher); -1 = either
+var pin := false              # a man is on the fence: the pair holds its place (no ring step, no side-on turn)
+var pin_in := EDGE_IN_M       # ... and the distance plan backs nobody closer to the fence than his place there (PC3DCage)
+var moving := false           # the pair is being walked this frame (a step take or the drift)
+var walk_steps := 0           # walk steps started (probes)
+var walk_step := Vector3.ZERO # the ring step StepPlay hands out while the pair is walked (set only inside _step)
+var _walk_id := WALK_ID0
+var _walk_seg: Dictionary = {}   # the walk's step under way: the StepPlay segment it added
+var _kick_left: Array = [0.0, 0.0]   # metres each man has drifted under a take since his feet last stepped
+const KICK_EVERY_M := 0.12   # StepPlay.KICK_M: a drift this long under a take gets the leg layer's step at once
+
+
+func walk_to(by: Vector3) -> void:
+	walk_by = Vector3(by.x, 0.0, by.z)
+
+
+func walking() -> bool:
+	return pin or walk_by.length() > 0.02 or moving
+
+
+## The pair's walk this frame (PC3DCage, every frame after the player's tick).
+func drift(delta: float) -> void:
+	moving = false
+	var against: bool = not _walk_seg.is_empty() and (_walk_seg["vec"] as Vector3).dot(walk_by) < 0.0   # the rules turned the walk round
+	if not _walk_seg.is_empty() and (p.walk._seg as Array).has(_walk_seg) and not against:
+		moving = true   # a walk step under way: its take carries the pair
+		walk_v = 0.0
+		return
+	_walk_seg = {}
+	var left := walk_by.length()
+	if delta <= 0.0 or left < 0.004:
+		walk_v = 0.0
+		return
+	var ld := walk_lead if walk_lead >= 0 else 0
+	if not (str(p._take[ld].get("kind", "")) in p.WAITING):
+		ld = 1 - ld   # the pusher is in a take: the man walked back leads the step (either man's step take carries the pair)
+	var busy: bool = not (str(p._take[ld].get("kind", "")) in p.WAITING)   # only the leader's take carries the pair
+	if not busy and left >= p.walk.MIN_M + 0.02 and p.live and _step(left, ld):
+		moving = true
+		walk_v = 0.0
+		return
+	moving = true
+	walk_v = minf(minf(walk_v + WALK_ACC * delta, WALK_BUSY_MPS), sqrt(2.0 * WALK_ACC * left))
+	var by := walk_by / left * minf(walk_v * delta, left)
+	_shift(0, by)
+	_shift(1, by)
+	walk_by -= by
+	for i in 2:   # the step under a take (StepPlay's S529 rule): the foot that leads the way steps now, not once it is left behind
+		_kick_left[i] = float(_kick_left[i]) + by.length()
+		if float(_kick_left[i]) >= KICK_EVERY_M and p._ft[i] != null:
+			_kick_left[i] = 0.0
+			var to: Vector3 = (p._home[1 - i] as Vector3) - (p._home[i] as Vector3)
+			var lead := 1 if bool(p.st.boxers[i].get("south", false)) else 0
+			p._ft[i].kick(lead if by.dot(to) > 0.0 else 1 - lead)
+
+
+## One walk step: both men play their step take for the way the pair goes; true when the leader's take started.
+func _step(left: float, lead: int) -> bool:
+	var v := walk_by / left * minf(left, float(p.walk.ALONG_M.y))
+	_walk_id += 1
+	var e := {"drift": _walk_id, "end_t": float(p.t) + WALK_STEP_S, "roll": 0.0}
+	var n: int = (p.walk._seg as Array).size()
+	walk_step = v   # StepPlay._ring reads it for this id (the first man to start decides it)
+	p.walk.start(lead, e)
+	walk_step = Vector3.ZERO
+	if (p.walk._seg as Array).size() == n:
+		return false
+	_walk_seg = p.walk._seg.back()
+	p.walk.start(1 - lead, e)
+	if not (str(p._take[1 - lead].get("kind", "")) in p.WAITING) and p._ft[1 - lead] != null:   # he is in a take: his feet step under it
+		var to: Vector3 = (p._home[lead] as Vector3) - (p._home[1 - lead] as Vector3)
+		var lf := 1 if bool(p.st.boxers[1 - lead].get("south", false)) else 0
+		p._ft[1 - lead].kick(lf if v.dot(to) > 0.0 else 1 - lf)
+	for i in 2:
+		if str(p._take[i].get("kind", "")) == "step":
+			(p.st.boxers[i]["ap"] as AnimationPlayer).speed_scale = WALK_RATE
+	walk_steps += 1
+	return true
+
+
+## How far in from the cage's fence (or the ring's ropes) a flat point stands: the octagon's flats face the axes.
+static func room(v: Vector3, half: float, cage: bool) -> float:
+	var n := maxf(absf(v.x), absf(v.z))
+	if cage:
+		n = maxf(n, (absf(v.x) + absf(v.z)) * 0.70710678)
+	return half - n
 
 
 func hold(g: float, until: float) -> void:
@@ -84,11 +185,10 @@ func follow(delta: float) -> void:
 		share = [1.0, 0.0]
 	elif mover == "b":
 		share = [0.0, 1.0]
-	var edge: float = float(p.st.RING_M) * 0.5 - EDGE_IN_M
 	for i in 2:
 		var back: Vector3 = axis * (-1.0 if i == 0 else 1.0) * err * float(share[i])
 		var to: Vector3 = (p._home[i] as Vector3) + back
-		if err > 0.0 and maxf(absf(to.x), absf(to.z)) > edge and float(share[1 - i]) < 1.0:
+		if err > 0.0 and room(to, float(p.st.RING_M) * 0.5, _cage()) < (maxf(EDGE_IN_M, pin_in) if pin else EDGE_IN_M) and float(share[1 - i]) < 1.0:
 			share[1 - i] = float(share[1 - i]) + float(share[i])   # his back is on the ropes: the other man gives the room
 			share[i] = 0.0
 	for i in 2:
@@ -98,6 +198,8 @@ func follow(delta: float) -> void:
 ## The pair turns about its own middle toward side-on to the fixed camera. The feet step after it.
 func square(delta: float) -> void:
 	var cam: Variant = p.st.get("camera")
+	if pin:
+		return   # CAGEWALK1: his back stays on the fence
 	if delta <= 0.0 or not FixedCam.on or not FixedCam.square_on or not (cam is Node) or not (cam as Node).has_meta("fixed_pos"):
 		return
 	var a: Vector3 = p._home[0]
@@ -146,6 +248,10 @@ func turn_pair(ang: float) -> void:
 	_shift(1, mid + (b - mid).rotated(Vector3.UP, ang) - b)
 
 
+func _cage() -> bool:
+	return str(p.st.get("arena")) == "cage"
+
+
 func _shift(i: int, by: Vector3) -> void:
 	p._home[i] = (p._home[i] as Vector3) + by
 	p._moved[i] = Transform3D(Basis.IDENTITY, by) * (p._moved[i] as Transform3D)
@@ -160,18 +266,20 @@ func take_moved(i: int) -> Transform3D:
 
 ## FootCarry: where the plan carries boxer i's body in the next `secs` (a step lands there).
 func ahead(secs: float, i: int) -> Vector3:
+	var w := walk_by.length()
+	var walked := walk_by / w * minf(maxf(walk_v, WALK_BUSY_MPS * 0.5) * secs, w) if w > 0.004 and walk_v > 0.0 else Vector3.ZERO   # CAGEWALK1: the drift under way
 	if not p.live or p.plan.is_empty() or p._scene:
-		return Vector3.ZERO
+		return walked
 	var line: Vector3 = stand(1) - stand(0)
 	line.y = 0.0
 	var dist := line.length()
 	if dist < 0.01:
-		return Vector3.ZERO
+		return walked
 	var most := (R.GAP_SPEED_MPS + CATCH_MPS) * secs
 	var err := clampf(Gap.at(p.plan["gap"], p.t + secs) - dist, -most, most)
 	var mover := Gap.who(p.plan["gap"], p.t + secs * 0.5)
 	var share := 0.5 if mover in ["both", ""] else (1.0 if mover == "ab"[i] else 0.0)
-	return line / dist * (-1.0 if i == 0 else 1.0) * err * share
+	return line / dist * (-1.0 if i == 0 else 1.0) * err * share + walked
 
 
 ## Where boxer i stands for the DISTANCE: his place, plus a reaction's or a defence's travel so far (a punch's own
