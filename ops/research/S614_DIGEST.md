@@ -10,6 +10,14 @@
   stop leads to 1-2 of the next, bosses where roads meet, a fresh draw with guarantees), eight kinds of place (gear is new: 2
   slots), the events as a stop on a fork, every menu, nine loops with caps, the probe's seven bars. UNMEASURED.
 
+- In chat, to "The clinch: keep it and try the one fix, keep only knees, elbows and cuts, or cut it all?": "Keep, try one fix"
+  -> Q-S294-463 answered; route CLINCH in route_decisions.json; CLINCH1B (already running) is that fix.
+
+- "can you add a rulebook for each game we researched on the google sheet" -> six gold "<game> rules" tabs in the ALL_CARDS
+  Google Sheet, each beside its game's cards (Slay the Spire 2, Breachway, Mixed Martial Cards, Kungfu Card, MMA Arena, Lonestar;
+  60-129 rules a game in ten sections), built by docs/allcards/build_rulebooks.py from our own notes; the README tab says so.
+  Uploaded with a Drive file reference + copy_sheet (no rows through the chat); the staging file is in his Drive trash.
+
 ## Collected
 - CAGEWALK1 MERGED (bf90468c5): the pair walks to the fence and back (PC3DCage + PairPlace walk), a takedown from the fence lands
   inside the cage, ground camera B's near fence fades. Gate: parse + 8 tests in the worktree; on main md_ground3d 0 failures,
@@ -37,7 +45,7 @@
 - Both landed branches merged although the branch gate printed NOT MERGEABLE: its only defects were OWNS-list paths (CAGEWALK1's
   two files above; CLINCH1's brief wrote `v12/resolve.mjs` short, which the gate does not resolve). Tests and diffs were read.
 - CLINCH1B was launched before his answer to Q-463: it is the measurement that "keep" needs and his ask was "add knees and elbows
-  now i expect deep implentation". If he answers "Cut it all", stop the tab (c2) and leave the layer off.
+  now i expect deep implentation". He then answered "Keep, try one fix", so it stands.
 - REVIEW609 (Ziva plays the .exe) is stale: its brief judges v0.609.9 and the tournament's other judges are done. A fresh critic
   round belongs on the 3D .exe once the fence walk and the clinch are in; not started.
 

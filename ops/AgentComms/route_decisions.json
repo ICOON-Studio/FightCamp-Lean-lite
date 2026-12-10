@@ -397,7 +397,15 @@
    "decided": "2026-12-06 S604 (his Q-416 'proper design for each mechanism first', Q-417 'yes')",
    "name": "The career as a roguelike deckbuilder run - DESIGN ONLY until he approves",
    "why": "His ask; nine mechanism pages merged (RUN_*_S604.md); the card fight deals no hand -> a ring cap of 8 replaces removal.",
-   "next": "Two fresh critics (RUNCRIT1A/B, DEPTH 7+), his taste answers Q-424..426, then mock-ups; probes after LEVERS."
+   "next": "S614: superseded on the Puncher's Chance core by docs/CAREERMODES1_DESIGN.md (his Q-S294-462 'Roguelike run first', Q-S294-461 'painted map but i do not see any brances for choices'): RUNPROBE1 (route bots, seven bars) -> two critics at 7 -> his board -> RUNMAP1 (the run map screen in the game). No screen before that."
+  },
+  "CLINCH": {
+   "status": "ACTIVE",
+   "owner": "claude",
+   "decided": "2026-12-11 S614 (his Q-S294-463, asked 'keep it or cut it?': 'Keep, try one fix')",
+   "name": "The clinch (knees, elbows, grips, cuts, the doctor) - KEPT, off by default until its read measures",
+   "why": "CLINCH1: used (12.4% of turns, TKO - CUT 2.2%, best fixed plan 38%) but four critics 5-5.5 depth (bar 7) and a thinking premium of 1.2 (bar 5): the ? says STRIKE / GRAPPLE and the grip is public, so nothing is read.",
+   "next": "CLINCH1B (running): in the clinch the ? hides STRIKE / GRAPPLE (rules.clinchBand), the premium to 5, two fresh critics at 7; PASS -> the map and numbers to his board, then CLINCH2 (page + 3D). If the premium stays under 5: the cards-only run's numbers go to him as a new keep / cut."
   }
  },
  "_s208": "S208: the OFF-switch census these routes were 'carried_by' is DONE (SWITCHALL1, 174f3a23): every shipped switch ON in the game through Godot/scripts/GameSwitches.gd (bench1 + debug overlays stay OFF). Strike-motion routes are now carried by ANIMSOURCE1 (Cascadeur authoring on the MetaHuman skeleton; 1A motion rejected on the sheets, 1B running with shape gates)."

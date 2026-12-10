@@ -922,6 +922,21 @@
      ]
     }
    ]
+  },
+  {
+   "title": "3D fight",
+   "frames": [
+    {
+     "id": "cagewalk1",
+     "title": "The men walk to the fence (S614)",
+     "kind": "gallery",
+     "globs": [
+      "docs/cagewalk1/on_fence.png",
+      "docs/cagewalk1/takedown_fence.png",
+      "docs/cagewalk1/ground_after/B_side_control.png"
+     ]
+    }
+   ]
   }
  ]
 }

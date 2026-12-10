@@ -1,21 +1,21 @@
 {
  "_note": "SINGLE SOURCE OF TRUTH for the roadmap. The ops board reads this file directly and ROADMAP.md is GENERATED from it by Tools/render_roadmap.py. Do not hand-maintain a second copy anywhere - that is the defect R136/U62 named and it has cost this project eight times.",
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "author": "claude S294",
  "now": {
-  "id": "S613",
+  "id": "S614",
   "owner": "claude",
-  "updated": "2026-12-10",
-  "summary": "S613: his career-map asks - 'can you improve it more ?' -> the map as a night road (A), then his painted top-down reference 'how about something like this' -> look B (docs/careermap2/city.png, code-drawn); 'we need events with variety , compare the run to other similar games' -> RUNEVENTS1 (13 games compared, 28 road events, caps); 'gyms,tournaments,teachers ... a mode for career mode and andother for roguelike run' -> CAREERMODES1_IDEAS; 'make it feel like open world ... big city , then in the country and then the whole world' -> WORLDMAP1 (design + three pictures). All design, nothing measured. NWGREY3 collected and merged (off by default): grapplers now grow (thin pass), trees + signatures fail at the top (run-end Boxer 86% v the field) and were stopped; next lever one budget (NWGREY4). The ground ladder's words are readable (not in an .exe yet); nightly's one new red re-baselined; the mockup tool no longer cuts the last 63 px. Online copy published v0.609.27.",
-  "last_working_commit": "Lean 300ce378e",
-  "verified_playable": "Builds/FightCamp.exe v0.609.27 (10 Dec ~20:15, unchanged in S613); on main after it: md_ground3d 0 failures, mmaduel_screen 3894/0, check_kd20 19/19, check_web 15174/15174.",
-  "next_action": "Collect CLINCH1 (wt/clinch1) and CAGEWALK1 (wt/cage3d1) when they land; his answers Q-S294-461 (map look) / Q-S294-462 (mode first) and the country-layer question, then CAREERMODES1 (the design) and RUNEVENTS2 (probe + critics); NWGREY4 brief from docs/NWGREY3_RESULT.md section 7; MENUFILM1 when a full worktree is free.",
-  "next_acceptance": "The 3D fight he plays in the .exe: hands on the kicks, the ground poses read right, a man on the fence stands on the fence; his eye closes each.",
-  "incomplete_blocked": "Cage beats: caption only until CAGEWALK1. ARMSTRAIGHT 88 v 90. Ground camera B looks through the near fence on side control / back (the chain-link is across the men): the fence fade needs the ground lens' own line. The game ladder's small outlined words are hard to read. The low kick's foot stops ~10 cm short of his leg on a blocked kick.",
+  "updated": "2026-12-11",
+  "summary": "S614: his two board answers acted on - Q-461 'painted map but i do not see any brances for choices' -> the painted career map redrawn WITH BRANCHES (docs/careermap3/city.png, three lit roads from every stop, each a card; asked again as Q-464); Q-462 'Roguelike run first' -> docs/CAREERMODES1_DESIGN.md, ONE unmeasured design (8 fights + 4 stops over city / country / world, the fork rule, eight kinds of place, gear, events, menus, loops and caps) + its probe brief RUNPROBE1. Collected and merged: CAGEWALK1 (the 3D pair walks to the fence and back, takedown inside the cage, ground camera B clear; v0.609.28) and CLINCH1 (off by default; four critics 5-5.5 under the bar 7 -> board Q-463 keep it or cut it). Launched: NWGREY4 (builds on one budget), CLINCH1B (the critics' first fix measured, then two critics), MENUFILM1 (our 3D fighters behind the menus). His answer in chat to Q-463: 'Keep, try one fix' - the clinch stays; CLINCH1B is that fix.",
+  "last_working_commit": "Lean e672317ef",
+  "verified_playable": "Builds/FightCamp.exe v0.609.28 (11 Dec ~00:41: the 3D pair walks to the fence); on main before it: md_ground3d 0 failures, mmaduel_screen 3894/0, md_cagewalk failures=0, check_clinch1 38/38, check_kd20 19/19, check_web 15174/15174.",
+  "next_action": "Collect NWGREY4 (wt/nwgrey1), CLINCH1B (wt/clinch1) and MENUFILM1 (wt/cage3d1) when they land (console tabs c1-c3 of the S614 session); launch RUNPROBE1 (ops/research/TASK_RUNPROBE1.md) in the first free PC slot; act on his board answers Q-S294-463 (the clinch: keep / cut) and Q-S294-464 (the branched map look); after RUNPROBE1 passes, the run design goes to his board, then the run map screen in the game.",
+  "next_acceptance": "The 3D fight he plays in the .exe: a man on the fence stands on the fence (v0.609.28); his eye closes it. The run: forks that measure as decisions before any screen.",
+  "incomplete_blocked": "The fence: no lean on the wire, no clinch-push take on the Cage Cut, later ground moves near the fence not re-checked. ARMSTRAIGHT 88 v 90 (pre-existing). The clinch is OFF: depth 5-5.5, thinking premium 1.2 (bar 5). The run design is unmeasured. The low kick's foot stops ~10 cm short of his leg on a blocked kick.",
   "awaiting_operator": [
-   "Q-S294-461 the career map look (painted map B / night road A / change it more)",
-   "Q-S294-462 which mode first (roguelike run / career / both)",
-   "in chat: which game's map he pictures; is the country layer the fighter's home country"
+   "Q-S294-464 the painted career map with branches: is this the look",
+   "in chat (10 Dec): which game's map he pictures; is the country layer the fighter's home country",
+   "his eye at 8787/review: the fence stills and walk film (docs/cagewalk1), the branched map"
   ]
  },
  "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
@@ -2761,6 +2761,12 @@
    "date": "2026-12-10",
    "model": "Fable 5.2",
    "summary": "S613: his career-map asks - 'can you improve it more ?' -> the map as a night road (A), then his painted top-down reference 'how about something like this' -> look B (docs/careermap2/city.png, code-drawn); 'we need events with variety , compare the run to other similar games' -> RUNEVENTS1 (13 games compared, 28 road events, caps); 'gyms,tournaments,teachers ... a mode for career mode and andother for roguelike run' -> CAREERMODES1_IDEAS; 'make it feel like open world ... big city , then in the country and then the whole world' -> WORLDMAP1 (design + three pictures). All design, nothing measured. NWGREY3 collected and merged (off by default): grapplers now grow (thin pass), trees + signatures fail at the top (run-end Boxer 86% v the field) and were stopped; next lever one budget (NWGREY4). The ground ladder's words are readable (not in an .exe yet); nightly's one new red re-baselined; the mockup tool no longer cuts the last 63 px. Online copy published v0.609.27."
+  },
+  {
+   "id": "S614",
+   "date": "2026-12-11",
+   "model": "Fable 5.2",
+   "summary": "S614: his two board answers acted on - Q-461 'painted map but i do not see any brances for choices' -> the painted career map redrawn WITH BRANCHES (docs/careermap3/city.png, three lit roads from every stop, each a card; asked again as Q-464); Q-462 'Roguelike run first' -> docs/CAREERMODES1_DESIGN.md, ONE unmeasured design (8 fights + 4 stops over city / country / world, the fork rule, eight kinds of place, gear, events, menus, loops and caps) + its probe brief RUNPROBE1. Collected and merged: CAGEWALK1 (the 3D pair walks to the fence and back, takedown inside the cage, ground camera B clear; v0.609.28) and CLINCH1 (off by default; four critics 5-5.5 under the bar 7 -> board Q-463 keep it or cut it). Launched: NWGREY4 (builds on one budget), CLINCH1B (the critics' first fix measured, then two critics), MENUFILM1 (our 3D fighters behind the menus). His answer in chat to Q-463: 'Keep, try one fix' - the clinch stays; CLINCH1B is that fix."
   }
  ],
  "blocked_on_operator": [],
@@ -5679,7 +5685,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-10 22:41 board_sync",
+  "updated": "2026-12-11 00:42 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5957,55 +5963,55 @@
    "RESOLVE4B": "Beat screen, the rest: live round count in the score boxes, damage chips on the ring in the .exe, his answers as counts; then a fresh critic",
    "READSTRIP1": "The \"?\" strip: research on how reading the opponent stays a puzzle (John), three designs with numbers (Kalli); then a probe and a mock-up",
    "BGGMECH": "The mechanics list read for the whole game: training, progression, traits (Kalli) and the fight (John)",
-   "GROUNDFIX1": "Ground, next: clean ONE move by hand (the shrimp escape) and time it - that number sizes the whole job"
+   "GROUNDFIX1": "Ground, next: clean ONE move by hand (the shrimp escape) and time it - that number sizes the whole job",
+   "RUNPROBE1": "The branched run measured on route bots, then two critics",
+   "CLINCH1B": "The clinch's one untested fix, measured, then two critics",
+   "RUNMAP1": "The run map screen in the game"
   },
   "working_now": [
    {
-    "title": "Knees, elbows and a real clinch: grips, cuts and the doctor, ground elbows - the design map, measured first, two critics",
-    "who": "Opus 5.5 console worker (PC, terminal tab of S612)",
-    "started": "2026-12-10T18:50",
-    "run": "CLINCH1"
+    "title": "Builds round 4: one budget - a tree point costs a bar point, signatures as weaker copies, a tree for every art",
+    "who": "Opus 5.5 console worker (PC, terminal tab c1 of S614)",
+    "started": "2026-12-11T00:10",
+    "run": "NWGREY4"
    },
    {
-    "title": "A man on the fence stands on the fence: the 3D pair walks there; the near fence cleared for the ground camera",
-    "who": "Opus 5.5 console worker (PC, terminal tab of S612)",
-    "started": "2026-12-10T20:03",
-    "run": "CAGEWALK1"
+    "title": "The clinch's one untested fix: inside the clinch the ? no longer says STRIKE or GRAPPLE - measured, then two fresh critics",
+    "who": "Opus 5.5 console worker (PC, terminal tab c2 of S614)",
+    "started": "2026-12-11T00:18",
+    "run": "CLINCH1B"
+   },
+   {
+    "title": "Our 3D fighters behind the menus: a looping film in the cage, on the page and in the game",
+    "who": "Opus 5.5 console worker (PC, terminal tab c3 of S614)",
+    "started": "2026-12-11T00:27",
+    "run": "MENUFILM1"
    }
   ],
   "next": [
    {
-    "id": "NWGREY4",
-    "who": "console worker",
-    "title": "Builds round 4: one budget - a tree point costs a bar point, signatures as weaker copies, a tree for every art"
-   },
-   {
-    "id": "RUNEVENTS2",
+    "id": "RUNPROBE1",
     "who": "console worker + two critics",
-    "title": "The road events measured on the bots (no button picked over 75%, caps hold), then two fresh critics - after your pick of the mode"
+    "title": "The branched run measured on route bots: do the forks matter, do places, gear and events hold their caps - then two fresh critics",
+    "after": "a free PC slot (brief ready)"
    },
    {
-    "id": "CAREERMODES1",
-    "who": "Claude",
-    "title": "Gyms, teachers, tournaments, gear and events on the map; a roguelike run and a career - the design, after your answers (Q-461, Q-462)"
+    "id": "RUNMAP1",
+    "who": "console worker",
+    "title": "The run map screen in the game: the painted map with branches, the three roads as cards (after RUNPROBE1 passes and your yes)",
+    "after": "RUNPROBE1 + Q-S294-464"
    },
    {
     "id": "CLINCH2",
     "who": "console worker",
-    "title": "Knees, elbows, grips and cuts on the page and in the 3D game (after the map passes and your yes)",
-    "after": "CLINCH1"
-   },
-   {
-    "id": "MENUFILM1",
-    "who": "console worker",
-    "title": "Our 3D fighters behind the menus (film)",
-    "after": "CAGEWALK1"
+    "title": "Knees, elbows, grips and cuts on the page and in the 3D game (your \"Keep, try one fix\": after CLINCH1B's read measures and two critics give 7)",
+    "after": "CLINCH1B"
    },
    {
     "id": "REVIEW609",
     "who": "Ziva (the fixed .exe)",
-    "title": "Last judge of the tournament: Ziva plays the .exe after REVIEWFIX2; then the summary (Fable 6, Dola 8)",
-    "after": "REVIEWFIX2"
+    "title": "A fresh critic round on the 3D .exe (Ziva plays it) once the fence walk and the clinch are in - the old brief judged v0.609.9",
+    "after": "CLINCH2"
    },
    {
     "id": "NWBUILD1",
@@ -6891,6 +6897,26 @@
   },
   "done_recently": [
    {
+    "title": "The 3D pair walks to the fence and back; a takedown from the fence lands inside; ground camera B clear of the chain-link (v0.609.28)",
+    "who": "Opus 5.5 console worker + Claude (merge)",
+    "when": "2026-12-11"
+   },
+   {
+    "title": "The clinch built and measured, off for now: used 12% of turns, but four critics score its depth 5 of 10 - your call (Q-463)",
+    "who": "Opus 5.5 console worker + Claude (merge)",
+    "when": "2026-12-11"
+   },
+   {
+    "title": "The painted career map WITH BRANCHES: three roads from every stop, each a card (your \"i do not see any brances for choices\")",
+    "who": "Claude",
+    "when": "2026-12-11"
+   },
+   {
+    "title": "The run as ONE design (your \"Roguelike run first\"): forks, places, gear, events, city / country / world - unmeasured, probe briefed",
+    "who": "Claude",
+    "when": "2026-12-11"
+   },
+   {
     "title": "Builds round 3 measured: grapplers now grow; trees + signatures too strong for Boxing (best 86%), stopped - next lever named",
     "who": "Opus 5.5 console worker (S612)",
     "when": "2026-12-10"
@@ -6927,26 +6953,6 @@
    },
    {
     "title": "The hit in 3D is a real impact (your two marks)",
-    "who": "Claude",
-    "when": "2026-12-10"
-   },
-   {
-    "title": "All cards as a Google Sheet in your Drive",
-    "who": "Claude",
-    "when": "2026-12-10"
-   },
-   {
-    "title": "The 3D kicks show the hands (your markup)",
-    "who": "Claude",
-    "when": "2026-12-10"
-   },
-   {
-    "title": "All cards workbook: ours + six studied games (5,163 cards)",
-    "who": "Claude",
-    "when": "2026-12-10"
-   },
-   {
-    "title": "Open guard and mount read right in 3D",
     "who": "Claude",
     "when": "2026-12-10"
    }
@@ -6996,7 +7002,7 @@
    "_codex_out": "Operator S227: 'codex out of the rotation when it finishes the current tasks' - OFFBAKE1B, GYMLOOK3B, ROOMS3B finish and are collected; then rooms (ROOMS3C office, ROOMS3D physio) and gym floor (GYMPLAY1) move to cloud Cursor, animation items are re-seated by Claude.",
    "_codex_replaced": "Operator S228: 'you take the tasks of codex from now on ? use more ludo for code and if possible ludo replace codex ?' -> LUDO writes the code (every round asks for complete paste-ready GDScript, part E); CLAUDE integrates on the PC (wires it in, tests, game-camera stills, Cascadeur, merges) - Ludo cannot run Godot/tests/Cascadeur. Cloud Cursor = UI builds, Arena = pure modules + tests. Codex: NO tasks."
   },
-  "session_started": "S595",
+  "session_started": "S614",
   "maps": [
    {
     "title": "The map: where we are, who works on what, every screen, the approved menus",
@@ -7037,6 +7043,34 @@
   "map": {
    "done_earlier": [
     {
+     "text": "Career map redrawn (CAREERMAP2)",
+     "who": "claude"
+    },
+    {
+     "text": "Career map as a road (A)",
+     "who": "claude"
+    },
+    {
+     "text": "Career map painted (your pic, B)",
+     "who": "claude"
+    },
+    {
+     "text": "Run v 13 games + 28 events",
+     "who": "claude"
+    },
+    {
+     "text": "Open world: city/country/world",
+     "who": "claude"
+    },
+    {
+     "text": "Ground ladder words readable",
+     "who": "claude"
+    },
+    {
+     "text": "Builds round 3: fails at the top",
+     "who": "claude"
+    },
+    {
      "text": "Kick hands fixed (your markup)",
      "who": "claude"
     },
@@ -7063,63 +7097,19 @@
     {
      "text": "Ground word + page ladder merged",
      "who": "agent"
-    },
-    {
-     "text": "Ground camera B + a camera option",
-     "who": "claude"
-    },
-    {
-     "text": "HUDCLEAN1 merged: scene cleared",
-     "who": "agent"
-    },
-    {
-     "text": "Profile: meter off, signature",
-     "who": "claude"
-    },
-    {
-     "text": "READ / MOMENTUM as meters",
-     "who": "claude"
-    },
-    {
-     "text": "Ground ladder picture (Q-451)",
-     "who": "claude"
-    },
-    {
-     "text": "Career + fight paths design",
-     "who": "agent"
-    },
-    {
-     "text": "World look research (Dola)",
-     "who": "agent"
     }
    ],
    "done_session": [
     {
-     "text": "Career map redrawn (CAREERMAP2)",
-     "who": "claude"
+     "text": "Men walk to the fence (merged)",
+     "who": "agent"
     },
     {
-     "text": "Career map as a road (A)",
-     "who": "claude"
+     "text": "Clinch built: critics 5, your call",
+     "who": "agent"
     },
     {
-     "text": "Career map painted (your pic, B)",
-     "who": "claude"
-    },
-    {
-     "text": "Run v 13 games + 28 events",
-     "who": "claude"
-    },
-    {
-     "text": "Open world: city/country/world",
-     "who": "claude"
-    },
-    {
-     "text": "Ground ladder words readable",
-     "who": "claude"
-    },
-    {
-     "text": "Builds round 3: fails at the top",
+     "text": "Career map with branches",
      "who": "claude"
     }
    ],
@@ -7162,6 +7152,10 @@
     },
     {
      "text": "ANSWERROW1: answers row probe",
+     "who": "claude"
+    },
+    {
+     "text": "Career run design (run first)",
      "who": "claude"
     }
    ],
@@ -7279,10 +7273,6 @@
      "who": "claude"
     },
     {
-     "text": "Menu film of our fighters",
-     "who": "claude"
-    },
-    {
      "text": "Critics on the career design",
      "who": "agent"
     },
@@ -7293,13 +7283,9 @@
     {
      "text": "Career modes design (Q-461/462)",
      "who": "claude"
-    },
-    {
-     "text": "Builds round 4: one budget",
-     "who": "claude"
     }
    ],
-   "session": "S613",
+   "session": "S614",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [
@@ -7931,8 +7917,8 @@
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
- "last_working_commit": "Lean 121443b1f",
- "next_action": "Collect NWGREY3 (wt/nwgrey1), CLINCH1 (wt/clinch1) and CAGEWALK1 (wt/cage3d1) when they land; CAREERMAP2; then CLINCH2 (the page and the game for knees / elbows / cuts) on his yes to the map; MENUFILM1 when a full worktree is free.",
+ "last_working_commit": "Lean e672317ef",
+ "next_action": "Collect NWGREY4 (wt/nwgrey1), CLINCH1B (wt/clinch1) and MENUFILM1 (wt/cage3d1) when they land (console tabs c1-c3 of the S614 session); launch RUNPROBE1 (ops/research/TASK_RUNPROBE1.md) in the first free PC slot; act on his board answers Q-S294-463 (the clinch: keep / cut) and Q-S294-464 (the branched map look); after RUNPROBE1 passes, the run design goes to his board, then the run map screen in the game.",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {
