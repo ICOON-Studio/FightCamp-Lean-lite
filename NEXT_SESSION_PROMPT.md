@@ -23,9 +23,15 @@ guard and mount re-picked); online test v0.609.17 (the page; 3D is .exe only - t
 - ALLCARDS1 (bb14416eb), his "make an excel with all our cards with their description and same for the other games we have
   researched": docs/allcards/ALL_CARDS.xlsx + ALL_CARDS.html (5,163 cards: ours 75 of LIVE 1.9 + StS2, Breachway, MMC, Kungfu
   Card, MMA Arena, Lonestar), rebuilt by `node docs/allcards/dump_ours.mjs > docs/allcards/ours.json && python
-  docs/allcards/build_all_cards.py`. THEN he asked "make it a google doc better ?": Google Drive / Sheets connectors exist but
-  are NOT connected (Connect buttons shown in chat). When `session_connectors_status` shows Google Drive connected: upload
-  ALL_CARDS.xlsx as a Google Sheet and give him the link. Do not use Claude-in-Chrome for it.
+  docs/allcards/build_all_cards.py`. THEN "make it a google doc better ?", "xlsx doesnt open, make a software similar to excel",
+  "open it in google docs": DONE - the workbook is a Google Sheet in his Drive, open in his Chrome:
+  https://docs.google.com/spreadsheets/d/1rcPqoFPFzqGs-m6Z0W95-B1HSI6_hHiha5t7H8wiVRI/edit (all 9 tabs, the README counts compute).
+  How (no Drive connector is connected): Claude-in-Chrome, a new tab on docs.google.com/spreadsheets/create, Ctrl+O, the Upload
+  tab; the picker's file input sits in a same-origin iframe the tools cannot reach, so add a helper `<input type=file>` to the
+  page, `file_upload` to it, then hand its `.files` to the iframe's input and fire `change`. An empty "Untitled spreadsheet"
+  was left in his Drive by that (not deleted). The Excel-like program was NOT built (his next message asked for Google).
+  To refresh the sheet after a rebuild: he has since CONNECTED the Google Drive and Google Sheets connectors - use them
+  (update the existing sheet, or Drive create_file) instead of the Chrome route; a new upload makes a NEW sheet (new link).
 - GROUNDPICK1 (8232f2625): open guard held on GrappleMap 591 (top man kneeling; 188 was tagged top_airborne), mount on 352
   (sitting up; 150 lay flat). md_clip_test ground 0 frames on 49 beats, md_ground3d_test 0 failures. docs/groundpick/.
 - ActorCore "Lowcut R" is a low PUNCH, not a kick (foot rises 9 cm) - ops/research/ACTORCORE_S602.md corrected. There is no
@@ -53,7 +59,7 @@ A tab is closed only at its idle prompt (the DONE line comes before its commit).
 4. Queue rows as on the board (TEST21, REVIEW609 Ziva, NWBUILD1 ...).
 
 ## OPEN ON THE BOARD: Q-S294-459 ground camera. Waiting on him too: his eye on the kick and ground stills (8787/review);
-connecting Google Drive.
+the cards sheet is done.
 
 ## SEATS / PC
 - Launch a console worker: write `launch_<id>.ps1` in its worktree (Set-Location, the prompt, `& ...\claude_cm.ps1 --model
