@@ -1,56 +1,37 @@
-# S611 handover (written 2026-12-09 ~20:20 by S610, Opus 5.5). REWRITE this file at the next handover - never append.
-Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Digest: ops/research/S610_DIGEST.md.
+# S612 handover (written 2026-12-10 ~14:10 by S611, Opus 5.5). REWRITE this file at the next handover - never append.
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Digest: ops/research/S611_DIGEST.md.
+
+## METHOD (owner Q-S294-456 "Yes, go 3D", 10 Dec): the .exe's fight is shown by our 3D scene playing what the rules decided; NO new
+2D fight art (renders, re-renders, 2D stage art); the web page stays a rules bench with its pictures. Never build a view on a
+source with known faults - fix the source. Plan: ops/research/FIGHT3D_SCOPE_S611.md. (FIGHTPLAYER2's METHOD still holds: no new
+correction layer in scripts/fight3d.)
 
 ## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
 
-## STATE: page + .exe v0.609.14 (publish + export started 20:12 - check Builds/VERSION.txt + public_site.json say 0.609.14).
-RULES 1.9 LIVE; TEST 2.0 (= 1.9 + knockdowns worth more). S610 shipped: KD20, BANDFIX (PUSH tell), GAUNTLETBIO, MMAGEAR1D,
-FATMETER, banners removed, REVIEWFIX2 (Fable's 10 bugs). Details: the digest.
+## STATE: .exe v0.609.20 (Builds/, 10 Dec 13:53); online test v0.609.17 (the page; 3D is .exe only).
+- 3D fight in the fight screen (FIGHT3D1 + FIGHT3D2 + his camera B "low side-on, close", PC3DCam.gd): three real distances,
+  kicks thrown from their own range (md_clip_test 0 frames inside), no replay / zoom over a knockdown. SETTINGS > Fight view 3D /
+  PICTURES. Open: ARMSTRAIGHT 88% v 90% (player2_test), a faded rope can cross a face, the KNOCKDOWN banner over the band top.
+- RULES: LIVE 1.9; TEST 2.1 = TEST 2.0 + his 5-turn stand-up + breath floor on the feet + BREATHE +2 (9/10: finishes 60.2 v 60,
+  noise; docs/STANDUP_RESULT.md). LIVE only on his yes.
+- New World builds: NWGREY2 merged (six bars, today's four rebuilt exactly, 70-81 fair builds in 20-28 shapes; the top still
+  68-75%: strikers stack Speed/Power, grapplers saturate, the 4/7/10 rules are weak). Next NWGREY3 = trees + signatures with a
+  top-20 cap (docs/NWGREY2_RESULT.md section 7).
+- Career + paths to fights: docs/CAREERMAP1_DESIGN.md (Antigravity, depth 8) + Dola critic 8/9 (ops/research/CAREERCRIT1_DOLA.md:
+  map not readable in 10 s); world look ops/research/WORLDLOOK1_DOLA.md (no sources - flagged).
 
-## FIRST: COLLECT THE MEASUREMENT (his play-through asks; rows E:/FightCamp/wt_tmp/BANDFIX/rows, KD20's instrument)
-Rules keys (off by default, page + game: v12/turn.mjs, v12/state.mjs, MDTurn.gd, MDState.gd; arms in kd20/arms_k20.mjs):
-- SND {standNoDmg 5} = HIS rule ("stands them up after 5 rounds that did not do damage"). SNDDMG (3 turns, damage only) failed:
-  BJJ 33%, subs 12 -> 4.6%, gates 8/10. SNP3 (3 turns + progress) rows kept for the record.
-- NOS {standAfter 999}: his other option ("or you can remove the standup rule completely") - no referee stand-up; measuring on 1.9
-  (chain b62atvubn). Pick SND or NOS by the gates (watch the Wrestler riding on top and decisions).
-- FLR {recFloor 1}: at least 1 breath back a turn (WINDED + the cage made it 0, two turns running - his screenshot).
-- BRE: a BREATHE basic for everyone (1 point, +2 breath, once a turn; content added in kd20/load_k20.mjs only - the page / game
-  content need it too if it ships). One-rep: Boxer v Kickboxer no-attack 11.8 -> 5.1%.
-Running: background chain bz8vro715 of S610 (SND on 1.9, then BRM+SND+FLR+BRE) and bl7us6518 (FLR+BRE after FLR) - if gone, rerun
-`sh kd20/measure_k20.sh a|b <ARM>` from proto/mmaduel/engine with MMA_ROWS set, then `node kd20/tables_k20.mjs k20_CTL,k20_SND,
-k20_FLR,k20_FLR-BRE,k20_BRM,k20_BRM-SND-FLR-BRE`. What passes all 10 gates + READCARD1 7/7 with fighters 45-55 -> TEST 2.1 in both
-homes (rules file / kd_test-like set + loader RULESETS + MDContent + fixtures + data sync, as KD20 did) for HIS play; FLR + BRE to
-LIVE only on his yes.
+## FIRST: COLLECT CAGE3D1 (ops/research/TASK_CAGE3D1.md) - his "Yes, go on" (Q-457) and "Run it now" (API credit, S611 14:30).
+Running as an SDK worker (budget $15) in E:/FightCamp/wt/cage3d1, branch cage3d1; log E:/FightCamp/tmp/cage3d1_sdk.log
+(SDK_RUN_DONE line at the end; ops/AgentComms/credit_runs/CAGE3D1.json in the worktree). Read docs/CAGE3D1_RESULT.md, open its
+stills (docs/cage3d1/), check_workflow, merge, test, export, stills to his board.
+Then: the ground in 3D (scope phase 4) + TASK_GROUNDLADDER1 (his Q-454 "Yes, ladder + words"); NWGREY3; TASK_MENUFILM1 (3D men
+behind the menus, his Q-452).
 
-## MEASURED SO FAR (docs/STANDUP_RESULT.md): his 5-turn rule SND 9/10 (only first-activator 53.4) - GOES IN; no stand-up NOS 7/10 - out.
-Breath on 1.9: FLR 8/10 (W v K 63.3, strikers 45.3), FLR+BRE 7/10 (finishes 60.8, BJJ v W 65.5, BJJ beats all) but stuck turns
-11.0 -> 4.2% and no-attack 10 -> 4.5% - grapplers stop gassing. Tuning measuring (chain br1wldl96): FLS (floor only standing) +
-BRE1 (Breathe +1), alone and with SND. Pick the first arm with all gates (or 9/10 on first-activator only) -> TEST 2.1.
-STRONG CANDIDATE ALREADY: BRM+SND+FLR+BRE (TEST 2.0 + his 5-turn rule + floor + Breathe +2) = 9/10, fighters 50.9 / 47.0 / 49.8 /
-52.4, nobody beats all three, worst pairing W v K 58.2, finishes 60.0 (the likely miss - bar 45-60). TUNED ARMS DONE (1.9 base): FLS+BRE1 8/10 (BJJ v W 64.5, Boxer beats all), SND+FLS+BRE1 9/10 (W v K 61.3, Boxer beats all) -
-not better. PICK for TEST 2.1 = BRM+SND+FLR+BRE (on TEST 2.0's knockdown costs). Build it in both homes (kd_test-like key set
-{standNoDmg 5, recFloor 1} + the Breathe basic card in content_v19 / the game's content + loader RULESETS 'TEST 2.1' + fixtures).
-
-## RUNNING (yours - collect; merge by diff after check_workflow; open stills; publish + export)
-- FEETFIX1 - terminal c4, wt/kd20 branch feetfix1 (TASK_FEETFIX1.md): bare feet point down like a dancer's; fix the take, re-render.
-- ANSWERROW1 - terminal c5, wt/answerrow1 (SPARSE: no assets/, node only) branch answerrow1 (TASK_ANSWERROW1.md): answers row, card
-  trade, basic per position, D2 two answers, RS range odds, RB quiet-turn breath -> TEST 2.1 candidates. Coordinate with the above.
-- HUDCLEAN1 - terminal c6, Lean/.claude/worktrees/judges1-830186 branch hudclean1 (TASK_HUDCLEAN1.md): lower ropes, bigger men,
-  panels to tooltips / a log window, the stray white box, every card's hover (Guard Pass), a Guard meter.
-
-## THE TOURNAMENT (REVIEW609) - finish it
-Fable 6 (docs/review609/fable/), Dola 8 from stills (docs/review609/REVIEW609_DOLA.md, fact-checked), players (LLMPLAY_RESULT.md).
-ZIVA not started: after HUDCLEAN1 / FEETFIX1 windowed renders end (never two windowed Godots); `ops/Tools/godot_hidden.ps1 -e --path
-E:/FightCamp/wt/ZIVA_LEAN` (fresh branch from origin/main first), chat 127.0.0.1:7012 in the built-in pane, paste
-E:/FightCamp/tmp/ziva_review609_prompt.txt (say the current version). Then docs/review609/SUMMARY.md + the designer doc.
-Gemma has 4 of 8 bouts - the rest ALONE (12 GB): `node llmplay/run_llm.mjs --seat gemma --n 4`, then `ollama stop gemma4:12b`.
-
-## OPEN ON THE BOARD
-Q-S294-451 Pull Guard shows ATTACK - keep or "MOVE"? Q-S294-452 menu background footage: free stock / his clips / our 3D film?
-His defend-twice / range-% / quiet-turn-breath asks are ANSWERROW1 arms. His filming clip (IMG_4443.MOV) judged: reshoot side-on,
-fitted clothes, closer, landscape (ANIM30C list).
+## OPEN ON THE BOARD: none unanswered. His still comments S611 all read.
 
 ## SEATS / PC
-Claude weekly limit ~95%+, resets Thu 10 Dec 16:00 (three workers running on his "Start now"). E: ~12 GB free (AMBER; RED < 10):
-retire wt/answerrow1 and the kd20 worktree when their runs land. Strata quit (he plays); restart it from the Start menu when needed
-(API :47831). Grok bots OUT. Traps: memory reference_s610_traps + reference_strata_install_s610.
+Weekly limit resets 10 Dec 16:00. Grok bots OUT. Antigravity: `agy -p "..." --mode auto --sandbox` in a docs-only sparse worktree
+(memory reference_agy_headless_s611). Dola: `cici.py read --visible-only` (the default read returned an older chat). E: 127 GB
+free (something outside S611 freed ~100 GB). The terminal-tab tool vanished mid-S611 - check it is back before planning tab workers.
+Worktrees: wt/cage3d1 (CAGE3D1, busy), wt/nwgrey1 (free, sparse node), wt/ZIVA_LEAN (Ziva's, protected). wt/kd20 was
+retired by the 30-min job at 13:42 (salvage E:/FightCamp/wt_salvage/kd20) - record a worker's worktree in live_runs.json.

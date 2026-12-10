@@ -72,27 +72,18 @@
    "title": "The fight scene, not the menus: lower ropes, bigger men, panels to tooltips / log window, card hovers, a Guard meter",
    "brief": "ops/research/TASK_HUDCLEAN1.md"
   },
-  "NWGREY2": {
-   "id": "NWGREY2",
-   "status": "done",
+  "CAGE3D1": {
+   "id": "CAGE3D1",
+   "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c2 of S611, wt/nwgrey1 sparse, branch nwgrey2)",
-   "started": "2026-12-10T02:07",
-   "eta": "3-5 h",
-   "title": "New World builds round 2: six bars, price Power/Speed, live Cardio, then the build search (how many builds can win)",
-   "brief": "ops/research/TASK_NWGREY2.md",
-   "note": "his 'start NWGREY2' (S611) | merged S611: 6 bars refit exact, 70-81 fair builds, top still 68-75% - trees + signatures next"
-  },
-  "FIGHT3D2": {
-   "id": "FIGHT3D2",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c4 of S611, wt/kd20, branch fight3d2)",
-   "started": "2026-12-10T10:03",
-   "eta": "4-6 h (renders wait while he plays; weekly resets 16:00)",
-   "title": "The 3D fight round 2: LONG / MID / CLOSE as real distances, the 3D rulers green at the new spacing, a kick clipping ruler, three camera mock-ups for your pick",
-   "brief": "ops/research/TASK_FIGHT3D2.md",
-   "note": "his 'fix the fcking distance for a game , and fix the fckin clipping' (S611) | merged S611: 3 ranges, no clipping (0 frames on 63 kicks), cams Q-458"
+   "agent": "Opus 5.5 SDK worker on API credit (his 'Run it now', S611)",
+   "worktree": "E:/FightCamp/wt/cage3d1",
+   "branch": "cage3d1",
+   "started": "2026-12-10T14:30",
+   "eta": "3-6 h",
+   "title": "A real MMA cage in the 3D fight, 3 lower ropes for the ring, feet on the canvas",
+   "brief": "ops/research/TASK_CAGE3D1.md",
+   "note": "budget $15; log E:/FightCamp/tmp/cage3d1_sdk.log"
   }
  },
  "codex_budget": {
