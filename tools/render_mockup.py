@@ -17,28 +17,52 @@ EDGE = next(p for p in (r"C:\Program Files (x86)\Microsoft\Edge\Application\msed
 MIN_COMMIT_GB = 2.5
 
 
+MODES = ("--headless", "--headless=new")
+
+
+def _shoot(mode: str, uri: str, out: pathlib.Path, height: int) -> str:
+    """One headless Edge screenshot of uri into out in that mode; '' when the file exists, else the error."""
+    out.unlink(missing_ok=True)
+    profile = tempfile.mkdtemp(prefix="edge_mockup_")
+    try:
+        r = subprocess.run([EDGE, mode, "--disable-gpu", "--no-first-run", "--hide-scrollbars", "--force-device-scale-factor=1", "--allow-file-access-from-files",
+                            f"--user-data-dir={profile}", f"--window-size=1920,{height}", "--virtual-time-budget=3000", f"--screenshot={out}", uri],
+                           timeout=120, capture_output=True, text=True)
+        # Edge's launcher exits 0 while its child is still writing the file.
+        for _ in range(60):
+            if out.exists() and out.stat().st_size > 0:
+                time.sleep(1.0)
+                return ""
+            time.sleep(1.0)
+        return f"rc {r.returncode} {r.stderr[-300:]}"
+    finally:
+        shutil.rmtree(profile, ignore_errors=True)
+
+
 def render(html: pathlib.Path) -> pathlib.Path:
+    """S613: headless Edge sometimes lays the page out 1017 px tall in a 1080 window (the picture stays 1080 tall, so a
+    mockup silently lost its last 63 px). The mockup is now shot inside a fixed 1920x1080 frame of a taller window and the
+    picture cut back to 1080: the page always sees exactly 1920x1080, whatever the window does."""
+    from PIL import Image
     html = html.resolve()
     png = html.with_suffix(".png")
     tmp = html.with_suffix(".rendering.png")   # the old picture stays until the new one exists
-    tmp.unlink(missing_ok=True)
+    wrap = pathlib.Path(tempfile.mkdtemp(prefix="edge_wrap_")) / "wrap.html"
+    wrap.write_text('<!doctype html><body style="margin:0;background:#000;overflow:hidden">'
+                    f'<iframe src="{html.as_uri()}" style="width:1920px;height:1080px;border:0;display:block"></iframe></body>', encoding="utf-8")
     err = ""
-    for mode in ("--headless", "--headless=new"):
-        profile = tempfile.mkdtemp(prefix="edge_mockup_")
-        try:
-            r = subprocess.run([EDGE, mode, "--disable-gpu", "--no-first-run", "--hide-scrollbars", "--force-device-scale-factor=1", "--allow-file-access-from-files",
-                                f"--user-data-dir={profile}", "--window-size=1920,1080", "--virtual-time-budget=3000", f"--screenshot={tmp}", html.as_uri()],
-                               timeout=120, capture_output=True, text=True)
-            err = f"rc {r.returncode} {r.stderr[-300:]}"
-            # Edge's launcher exits 0 while its child is still writing the file.
-            for _ in range(60):
-                if tmp.exists() and tmp.stat().st_size > 0:
-                    time.sleep(1.0)
-                    tmp.replace(png)
-                    return png
-                time.sleep(1.0)
-        finally:
-            shutil.rmtree(profile, ignore_errors=True)
+    try:
+        for mode in MODES:
+            err = _shoot(mode, wrap.as_uri(), tmp, 1280)
+            if err:
+                continue
+            im = Image.open(tmp)
+            if im.size != (1920, 1080):
+                im.crop((0, 0, 1920, 1080)).save(tmp)
+            tmp.replace(png)
+            return png
+    finally:
+        shutil.rmtree(wrap.parent, ignore_errors=True)
     raise SystemExit(f"no PNG for {html}: {err}")
 
 

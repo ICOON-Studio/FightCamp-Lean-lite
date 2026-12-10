@@ -3,13 +3,13 @@
  "updated": "2026-12-10",
  "author": "claude S294",
  "now": {
-  "id": "S612",
+  "id": "S613",
   "owner": "claude",
   "updated": "2026-12-10",
-  "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); the hit effect rebuilt in 3D (HITFX3D1, his 'that looks silly'); .exe v0.609.25; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written. His Q-460 'add knees and elbows now i expect deep implentation and more features': CLINCH_SCOPE_S612 + CLINCH1 launched (grips, knees, elbows, cuts with the doctor, ground elbows - measured first, two critics). GROUNDLADDER1 merged (the ladder on the page, his ? says STRIKE / PASS / SUBMIT / TAKEDOWN in TEST 2.1, gates 10/10) v0.609.26. His Q-459 'B low side-on' + C598 'add option to select camera': SETTINGS > Ground camera, default B, v0.609.27; the board's PLAY bar is one row (his 'noneed to have these 2 times').",
+  "summary": "S613: his C602 on the career map ('what do you think of it , can you improve it more ?') - CAREERMAP2: the 36-box map redrawn as a road (docs/careermap2/map.png: where you are, the next fight as two cards, the champion at the end; same design and numbers); the ground ladder's words are readable (each on a small dark chip, 15 px; md_ground3d 0 failures, mmaduel_screen 3894/0); nightly 10 Dec: one new red (palette_guard, the fight screen's files) re-baselined; tools/render_mockup.py shoots the page in a fixed 1920x1080 frame (Edge sometimes cut the last 63 px). His question 'how the build variation going ?': NWGREY3 step 1 of 4 passed (smaller packages: BJJ's last 11 points buy +16.5 v +2.4 before; factor 1.50, a thin pass), step 2 (trees + signatures) measuring.",
   "last_working_commit": "Lean 121443b1f",
   "verified_playable": "Builds/FightCamp.exe v0.609.27 10 Dec ~20:00: mmaduel_screen 3894/0, md_ground3d, md_hitfx, md_kickarm, check_web / kd20 / groundladder1 PASS on main.",
-  "next_action": "Collect NWGREY3 (wt/nwgrey1), CLINCH1 (wt/clinch1) and CAGEWALK1 (wt/cage3d1) when they land; CAREERMAP2; then CLINCH2 (the page and the game for knees / elbows / cuts) on his yes to the map; MENUFILM1 when a full worktree is free.",
+  "next_action": "Collect NWGREY3 (wt/nwgrey1), CLINCH1 (wt/clinch1) and CAGEWALK1 (wt/cage3d1) when they land; his eye on the career road (8787/review) then the other career screens in the same look; CLINCH2 on his yes to the clinch map; MENUFILM1 when a full worktree is free.",
   "next_acceptance": "The 3D fight he plays in the .exe: hands on the kicks, the ground poses read right, a man on the fence stands on the fence; his eye closes each.",
   "incomplete_blocked": "Cage beats: caption only until CAGEWALK1. ARMSTRAIGHT 88 v 90. Ground camera B looks through the near fence on side control / back (the chain-link is across the men): the fence fade needs the ground lens' own line. The game ladder's small outlined words are hard to read. The low kick's foot stops ~10 cm short of his leg on a blocked kick.",
   "awaiting_operator": "His eye on the hit effect sheet and the camera B ground sheet (8787/review)."
@@ -2751,6 +2751,12 @@
    "date": "2026-12-10",
    "model": "Fable 5.2",
    "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); the hit effect rebuilt in 3D (HITFX3D1, his 'that looks silly'); .exe v0.609.25; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written. His Q-460 'add knees and elbows now i expect deep implentation and more features': CLINCH_SCOPE_S612 + CLINCH1 launched (grips, knees, elbows, cuts with the doctor, ground elbows - measured first, two critics). GROUNDLADDER1 merged (the ladder on the page, his ? says STRIKE / PASS / SUBMIT / TAKEDOWN in TEST 2.1, gates 10/10) v0.609.26. His Q-459 'B low side-on' + C598 'add option to select camera': SETTINGS > Ground camera, default B, v0.609.27; the board's PLAY bar is one row (his 'noneed to have these 2 times')."
+  },
+  {
+   "id": "S613",
+   "date": "2026-12-10",
+   "model": "Fable 5.2",
+   "summary": "S613: his C602 on the career map ('what do you think of it , can you improve it more ?') - CAREERMAP2: the 36-box map redrawn as a road (docs/careermap2/map.png: where you are, the next fight as two cards, the champion at the end; same design and numbers); the ground ladder's words are readable (each on a small dark chip, 15 px; md_ground3d 0 failures, mmaduel_screen 3894/0); nightly 10 Dec: one new red (palette_guard, the fight screen's files) re-baselined; tools/render_mockup.py shoots the page in a fixed 1920x1080 frame (Edge sometimes cut the last 63 px). His question 'how the build variation going ?': NWGREY3 step 1 of 4 passed (smaller packages: BJJ's last 11 points buy +16.5 v +2.4 before; factor 1.50, a thin pass), step 2 (trees + signatures) measuring."
   }
  ],
  "blocked_on_operator": [],
@@ -5669,7 +5675,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-10 19:11 board_sync",
+  "updated": "2026-12-10",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5971,11 +5977,6 @@
   ],
   "next": [
    {
-    "id": "CAREERMAP2",
-    "who": "Claude",
-    "title": "The career map redrawn as a road you can read in 10 seconds (your \"can you improve it more ?\")"
-   },
-   {
     "id": "CLINCH2",
     "who": "console worker",
     "title": "Knees, elbows, grips and cuts on the page and in the 3D game (after the map passes and your yes)",
@@ -5986,11 +5987,6 @@
     "who": "console worker",
     "title": "Our 3D fighters behind the menus (film)",
     "after": "CAGEWALK1"
-   },
-   {
-    "id": "TEST21",
-    "who": "Claude",
-    "title": "TEST 2.1: your referee rule (5 turns no damage) + breath floor + Breathe move - if the numbers pass"
    },
    {
     "id": "REVIEW609",
@@ -6882,6 +6878,16 @@
   },
   "done_recently": [
    {
+    "title": "The career map redrawn as a road you read in 10 seconds (your \"can you improve it more ?\")",
+    "who": "Claude",
+    "when": "2026-12-10"
+   },
+   {
+    "title": "The ground ladder's words are readable (dark chips, bigger)",
+    "who": "Claude",
+    "when": "2026-12-10"
+   },
+   {
     "title": "On the ground his ? says STRIKE / PASS / SUBMIT / TAKEDOWN, the ladder on the page (TEST 2.1)",
     "who": "Opus 5.5 console worker (S612)",
     "when": "2026-12-10"
@@ -6929,16 +6935,6 @@
    {
     "title": "New World builds round 2: six bars, price Power/Speed, live Cardio, then the build search (how many builds can win)",
     "who": "Opus 5.5 console worker (PC, tab c2 of S611, wt/nwgrey1 sparse, branch nwgrey2)",
-    "when": "2026-12-10"
-   },
-   {
-    "title": "Answers row, card trade, basic per position, 2 answers, range odds, quiet-turn breath: measured -> TEST 2.1",
-    "who": "Opus 5.5 console worker (PC, tab c5 of S610, wt/answerrow1 sparse: no assets)",
-    "when": "2026-12-10"
-   },
-   {
-    "title": "Your fight shown in 3D: the beat list + the 3D view inside the fight screen (his 'Yes, go 3D')",
-    "who": "Opus 5.5 console worker (PC, tab c3 of S611, wt/kd20 full checkout, branch fight3d1)",
     "when": "2026-12-10"
    }
   ],
@@ -7028,64 +7024,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "HUDCLEAN1 merged: scene cleared",
-     "who": "agent"
-    },
-    {
-     "text": "Profile: meter off, signature",
-     "who": "claude"
-    },
-    {
-     "text": "READ / MOMENTUM as meters",
-     "who": "claude"
-    },
-    {
-     "text": "Ground ladder picture (Q-451)",
-     "who": "claude"
-    },
-    {
-     "text": "Career + fight paths design",
-     "who": "agent"
-    },
-    {
-     "text": "World look research (Dola)",
-     "who": "agent"
-    },
-    {
-     "text": "TEST 2.1 picked + online",
-     "who": "claude"
-    },
-    {
-     "text": "FEETFIX1 merged: feet flat",
-     "who": "agent"
-    },
-    {
-     "text": "Go 3D: scope + first brief",
-     "who": "claude"
-    },
-    {
-     "text": "3D fight in the game",
-     "who": "agent"
-    },
-    {
-     "text": "Distance + clipping fixed",
-     "who": "agent"
-    },
-    {
-     "text": "Camera B (your pick)",
-     "who": "claude"
-    },
-    {
-     "text": "NWGREY2: six bars",
-     "who": "agent"
-    },
-    {
-     "text": "MMA cage + 3 ropes in 3D",
-     "who": "agent"
-    }
-   ],
-   "done_session": [
-    {
      "text": "Kick hands fixed (your markup)",
      "who": "claude"
     },
@@ -7115,6 +7053,36 @@
     },
     {
      "text": "Ground camera B + a camera option",
+     "who": "claude"
+    },
+    {
+     "text": "HUDCLEAN1 merged: scene cleared",
+     "who": "agent"
+    },
+    {
+     "text": "Profile: meter off, signature",
+     "who": "claude"
+    },
+    {
+     "text": "READ / MOMENTUM as meters",
+     "who": "claude"
+    },
+    {
+     "text": "Ground ladder picture (Q-451)",
+     "who": "claude"
+    },
+    {
+     "text": "Career + fight paths design",
+     "who": "agent"
+    },
+    {
+     "text": "World look research (Dola)",
+     "who": "agent"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "Career map redrawn (CAREERMAP2)",
      "who": "claude"
     }
    ],
@@ -7284,13 +7252,9 @@
     {
      "text": "3D cage + 3 ropes (CAGEART1)",
      "who": "claude"
-    },
-    {
-     "text": "Career map redrawn (CAREERMAP2)",
-     "who": "claude"
     }
    ],
-   "session": "S612",
+   "session": "S613",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [

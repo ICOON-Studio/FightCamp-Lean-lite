@@ -5,7 +5,7 @@ extends Control
 ## small red words under their place, and the bottom man's ways out of the place he is in. Read from the content
 ## (MDGround.ladder: each card's source / destination positions; ways_out: the escapes and stand-ups that start there) - display
 ## only, no rule. GROUNDLADDER1: no plate under the strip (only the five small boxes cover the stage; GROUND3D1's 1556 x 66
-## plate was 8% of it), the words outlined, the ways out added - the web page's proto/mmaduel/web/groundladder.mjs / .css draws
+## plate was 8% of it), each word on its own small dark chip (S613; outlined before), the ways out added - the web page's proto/mmaduel/web/groundladder.mjs / .css draws
 ## the same (at the top of its stage: its men stand lower; in the 3D band the men fill the top, so here it stays at the bottom).
 ##   setup(host) / show_state(snap, human)
 
@@ -15,9 +15,9 @@ const K := preload("res://scripts/ui/mmaduel/PCKit.gd")
 const TX := preload("res://scripts/ui/mmaduel/PCText.gd")
 
 const BAND := Vector2(1920, 640)
-const TOP := 568.0         # the strip's top in the band (under the men; the band is 640 high)
+const TOP := 562.0         # the strip's top in the band (under the men; the band is 640 high)
 const LEFT := 690.0        # right of the LOG line (PCClean: 24 + 660)
-const H := 66.0            # the strip's height (boxes 28, the finishes and the ways out under them)
+const H := 76.0            # the strip's height (boxes 28, the finishes and the ways out under them)
 const WHO_W := 150.0
 const BOX := Vector2(122, 28)
 const GAP_W := 108.0       # an arrow and its move name between two places
@@ -26,7 +26,7 @@ const DIM := Color(0.6, 0.65, 0.72)
 const TXT := Color(0.79, 0.83, 0.89)
 const RED := Color(1.0, 0.55, 0.52)
 const BLUE := Color(0.66, 0.78, 1.0)
-const INK := Color(0, 0, 0, 0.8)
+const PLATE := Color(0.03, 0.035, 0.055, 0.86)   # behind every word (S613: outlined 12-13 px words were lost on the mat)
 
 var road: Dictionary = {}
 var cards: Array = []
@@ -112,22 +112,24 @@ func boxes() -> Array:
 	return out
 
 
+## a word on its own small dark chip (no plate under the strip: only the words and the boxes cover the stage)
 func _txt(p: Vector2, s: String, align: int, w: float, fs: int, col: Color) -> void:
-	draw_string_outline(_font, p, s, align, w, fs, 4, INK)
-	draw_string(_font, p, s, align, w, fs, col)
+	var tw: float = _font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var x: float = p.x if align == HORIZONTAL_ALIGNMENT_LEFT else p.x + (w - tw) / 2.0
+	draw_rect(Rect2(x - 5.0, p.y - fs + 1.0, tw + 10.0, fs + 6.0), PLATE)
+	draw_string(_font, Vector2(x, p.y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 
 
 func _draw() -> void:
 	if road.is_empty():
 		return
 	var bx := boxes()
-	_txt(Vector2(0, 19), who, HORIZONTAL_ALIGNMENT_LEFT, WHO_W, 19, GOLD)
-	_txt(Vector2(0, 34), "THE ROAD ON TOP", HORIZONTAL_ALIGNMENT_LEFT, WHO_W, 12, DIM)
+	_txt(Vector2(6, 21), who, HORIZONTAL_ALIGNMENT_LEFT, WHO_W, 20, GOLD)
 	var places: Array = road.places
 	for i in places.size():
 		var r: Rect2 = bx[i]
 		var on := i == lit
-		draw_rect(r, Color(0.16, 0.13, 0.03, 0.94) if on else Color(0.03, 0.035, 0.055, 0.86))
+		draw_rect(r, Color(0.16, 0.13, 0.03, 0.94) if on else PLATE)
 		draw_rect(r, GOLD if on else Color(0.3, 0.34, 0.41), false, 2.0 if on else 1.0)
 		var word: String = str(places[i].word)
 		if on and pos == "CLOSED_GUARD":
@@ -139,8 +141,8 @@ func _draw() -> void:
 				tags.append(str(f.name).to_upper().replace(" CHOKE", "") + ("" if str(f.side) == "TOP" else " (BOTTOM)"))
 		if not tags.is_empty():
 			var tl: String = " · ".join(tags)
-			var tw: float = _font.get_string_size(tl, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 8.0
-			_txt(Vector2(clampf(r.get_center().x - tw / 2.0, WHO_W - 6.0, size.x - tw), r.end.y + 15), tl, HORIZONTAL_ALIGNMENT_LEFT, tw, 13, RED)
+			var tw: float = _font.get_string_size(tl, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 10.0
+			_txt(Vector2(clampf(r.get_center().x - tw / 2.0, 6.0, size.x - tw), r.end.y + 19), tl, HORIZONTAL_ALIGNMENT_LEFT, tw, 15, RED)
 		if on:
 			var outs := ways_out(cards, pos)
 			if not outs.is_empty():
@@ -148,9 +150,9 @@ func _draw() -> void:
 				for o in outs:
 					ws.append(str(o.name) + " -> " + str(o.to))
 				var line: String = ("HIS" if top else "YOUR") + " WAY OUT: " + " · ".join(ws)
-				var w: float = _font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 8.0
-				var x: float = clampf(r.get_center().x - w / 2.0, 0.0, size.x - w)   # never cut at the strip's ends
-				_txt(Vector2(x, r.end.y + 31), line, HORIZONTAL_ALIGNMENT_LEFT, w, 13, BLUE)
+				var w: float = _font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 10.0
+				var x: float = clampf(r.get_center().x - w / 2.0, 6.0, size.x - w)   # never cut at the strip's ends
+				_txt(Vector2(x, r.end.y + 41), line, HORIZONTAL_ALIGNMENT_LEFT, w, 15, BLUE)
 	for a in road.get("arrows", []):
 		var i: int = (road.places as Array).map(func(p): return p.pos).find(str(a.from))
 		if i < 0 or i + 1 >= bx.size():
@@ -158,7 +160,7 @@ func _draw() -> void:
 		var x0: float = (bx[i] as Rect2).end.x + 8.0
 		var x1: float = (bx[i + 1] as Rect2).position.x - 8.0
 		var y: float = 21.0
-		var col := GOLD if i == lit else Color(0.42, 0.46, 0.53)
-		draw_line(Vector2(x0, y), Vector2(x1, y), col, 2.0, true)
+		var col := GOLD if i == lit else Color(0.12, 0.14, 0.19)   # dark: the mat under it is light
+		draw_line(Vector2(x0, y), Vector2(x1, y), col, 3.0, true)
 		draw_colored_polygon(PackedVector2Array([Vector2(x1, y), Vector2(x1 - 9, y - 5), Vector2(x1 - 9, y + 5)]), col)
 		_txt(Vector2(x0 - 10, y - 9), str(a.name), HORIZONTAL_ALIGNMENT_CENTER, x1 - x0 + 20, 13, GOLD if i == lit else TXT)

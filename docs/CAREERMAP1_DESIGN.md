@@ -3,6 +3,7 @@
 Design map for Puncher's Chance (S611). Plain words, no code, no fun score before play (owner S596).
 Built on the agreed S609 backbone (`docs/NWBUILD1_COMPARE.md`), `docs/ARTS_SCOPE_S601.md`, today's 8-bout Gauntlet (`proto/mmaduel/engine/run/run_rules.json`), and the small living world rule (`CLAUDE.md` S425 / S428).
 Picture: [docs/careermap1/map.html](careermap1/map.html) (renders to `docs/careermap1/map.png`).
+Redrawn in S613 as a road (owner C602 "can you improve it more ?"; same design and numbers, only the picture): [docs/careermap2/map.html](careermap2/map.html) -> `docs/careermap2/map.png`.
 
 ---
 

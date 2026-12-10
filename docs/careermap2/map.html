@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Puncher's Chance - the road to the belt (CAREERMAP2)</title>
+<!-- CAREERMAP2 (S613): the CAREERMAP1 run map redrawn as a road (owner C602: "can you improve it more ?").
+     Same design and numbers as docs/CAREERMAP1_DESIGN.md; only the picture changes. Men: our own renders
+     (assets/ui/art/fullbody), venues and flags drawn in code. No glow. Hover panels are our own. -->
+<style>
+@font-face { font-family: "Bebas"; src: url("../../proto/mmaduel/web/fonts/BebasNeue-Regular.ttf"); }
+@font-face { font-family: "Barlow"; src: url("../../proto/mmaduel/web/fonts/Barlow-SemiBold.ttf"); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; background: #12151a; color: #ece7da;
+  font-family: "Barlow", "Segoe UI", Arial, sans-serif; position: relative; }
+.h { font-family: "Bebas", "Segoe UI", sans-serif; letter-spacing: 1px; font-weight: 400; }
+.dim { color: #9aa3b0; }
+.gold { color: #d2a84a; }
+
+/* top bar */
+.top { position: absolute; left: 0; top: 0; width: 1920px; height: 70px; background: #181c23; border-bottom: 2px solid #2e3542;
+  display: flex; align-items: center; padding: 0 28px; gap: 26px; }
+.me { display: flex; align-items: center; gap: 14px; }
+.me .face { width: 50px; height: 50px; border-radius: 50%; border: 2px solid #d2a84a; overflow: hidden; background: #2a3140; position: relative; }
+.me .face img { position: absolute; width: 150px; left: -44px; top: -27px; }
+.me .n { font-size: 30px; line-height: 1; }
+.me .s { font-size: 15px; color: #9aa3b0; margin-top: 2px; }
+.stats { margin-left: auto; display: flex; gap: 34px; align-items: center; }
+.stat .k { font-size: 13px; color: #9aa3b0; letter-spacing: 1px; }
+.stat .v { font-size: 28px; line-height: 1; }
+.hbar { width: 190px; height: 12px; background: #2a303b; border-radius: 6px; position: relative; margin-top: 7px; }
+.hbar i { position: absolute; left: 0; top: 0; bottom: 0; width: 88%; background: #6fbf73; border-radius: 6px; }
+.btn { font-family: "Bebas"; letter-spacing: 1px; font-size: 22px; padding: 9px 18px 6px; border: 2px solid #4a5364; border-radius: 6px; color: #ece7da; background: #20252e; }
+.btn b { color: #d2a84a; font-weight: 400; }
+
+/* the road */
+.scene { position: absolute; left: 0; top: 70px; width: 1920px; height: 490px; }
+.scene svg { display: block; }
+
+/* bottom */
+.bottom { position: absolute; left: 28px; top: 574px; width: 1864px; height: 492px; display: flex; gap: 22px; }
+.pick { width: 1254px; }
+.pick .hd { display: flex; align-items: baseline; gap: 14px; height: 46px; }
+.pick .hd .h { font-size: 40px; color: #d2a84a; line-height: 1; }
+.pick .hd span { font-size: 17px; color: #9aa3b0; }
+.cards { display: flex; gap: 22px; }
+.card { width: 616px; height: 432px; background: #1b2028; border: 2px solid #343c4a; border-radius: 10px; overflow: hidden; display: flex; position: relative; }
+.card .pic { width: 236px; height: 100%; position: relative; overflow: hidden; background: #262c37; flex: none; }
+.card .pic .flagbg { position: absolute; inset: 0; opacity: .5; }
+.card .pic img { position: absolute; width: 470px; left: -117px; top: -32px; }
+.card .pic .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(#1b202800, #1b2028); }
+.card .txt { padding: 20px 24px 22px; flex: 1; display: flex; flex-direction: column; }
+.card .name { font-size: 50px; line-height: .95; }
+.card .from { display: flex; align-items: center; gap: 10px; font-size: 19px; color: #c5ccd6; margin: 4px 0 14px; }
+.flag { width: 30px; height: 20px; border-radius: 2px; overflow: hidden; display: inline-flex; flex: none; border: 1px solid #0006; }
+.flag.h3 { flex-direction: column; }
+.flag i { flex: 1; display: block; }
+.fact { display: flex; align-items: baseline; padding: 9px 0; border-top: 1px solid #2c3340; }
+.fact .k { width: 112px; font-size: 14px; letter-spacing: 1px; color: #9aa3b0; flex: none; }
+.fact .v { font-size: 22px; }
+.low { color: #6fbf73; } .mid { color: #e0a23c; } .high { color: #e0655f; }
+.go { margin-top: auto; font-family: "Bebas"; font-size: 30px; letter-spacing: 1.5px; text-align: center; padding: 12px 0 8px; border-radius: 7px;
+  background: #d2a84a; color: #15181d; }
+
+.side { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.box { background: #1b2028; border: 2px solid #2e3542; border-radius: 10px; padding: 16px 20px; }
+.box .h { font-size: 26px; color: #9aa3b0; line-height: 1; margin-bottom: 10px; }
+.then .row { display: flex; align-items: center; gap: 14px; padding: 9px 0; font-size: 21px; border-top: 1px solid #2c3340; }
+.then .row:first-of-type { border-top: 0; }
+.ico { width: 34px; height: 34px; border-radius: 50%; background: #262c37; border: 2px solid #55607a; display: flex; align-items: center; justify-content: center; flex: none; }
+.then .row em { font-style: normal; color: #9aa3b0; font-size: 17px; margin-left: auto; }
+.end { flex: 1; display: flex; gap: 18px; padding: 0; overflow: hidden; border-color: #6d5a2c; }
+.end .pic { width: 170px; position: relative; overflow: hidden; background: #262c37; flex: none; }
+.end .pic img { position: absolute; width: 360px; left: -95px; top: -28px; }
+.end .t { padding: 16px 18px 14px 0; flex: 1; display: flex; flex-direction: column; }
+.end .name { font-size: 38px; line-height: 1; }
+.pips { display: flex; gap: 8px; margin: 12px 0 8px; }
+.pips i { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #55607a; display: block; position: relative; }
+.pips i.w { background: #d2a84a; border-color: #d2a84a; }
+.pips i.n { border-color: #d2a84a; border-style: dashed; }
+.pips i.c { border-radius: 6px; border-color: #d2a84a; }
+.end .say { font-size: 19px; line-height: 1.25; color: #c5ccd6; }
+.end .say b { color: #ece7da; font-weight: 600; }
+
+/* our own hover panel */
+#tip { position: absolute; display: none; background: #0f1216; border: 2px solid #d2a84a; border-radius: 8px; padding: 12px 16px; width: 300px; z-index: 9; pointer-events: none; }
+#tip .tn { font-family: "Bebas"; font-size: 28px; line-height: 1; letter-spacing: 1px; }
+#tip .tk { font-size: 15px; color: #9aa3b0; margin: 2px 0 8px; }
+#tip .tl { font-size: 18px; line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="me">
+    <div class="face"><img src="../../assets/ui/art/fullbody/mh_boxer_03.png" alt=""></div>
+    <div><div class="n h">ALEX MERCER</div><div class="s">No. 4 in the country &middot; 14 wins, 2 losses &middot; age 24</div></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="k">HEALTH 88%</div><div class="hbar"><i></i></div></div>
+    <div class="stat"><div class="k">PURSE</div><div class="v h">$240</div></div>
+    <div class="stat"><div class="k">DECK</div><div class="v h">17 CARDS</div></div>
+    <div class="btn">YOUR FIGHTER</div>
+    <div class="btn">LADDER <b>NO. 4</b></div>
+  </div>
+</div>
+
+<div class="scene"><svg id="sv" width="1920" height="490" viewBox="0 0 1920 490" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131822"/><stop offset="1" stop-color="#2b3446"/></linearGradient>
+    <clipPath id="cA"><circle cx="0" cy="0" r="31"/></clipPath>
+  </defs>
+  <rect width="1920" height="490" fill="url(#sky)"/>
+  <!-- stars -->
+  <g fill="#cfd6e2" opacity=".55">
+    <circle cx="90" cy="60" r="1.5"/><circle cx="240" cy="120" r="1.2"/><circle cx="470" cy="46" r="1.5"/><circle cx="560" cy="150" r="1.2"/>
+    <circle cx="700" cy="70" r="1.4"/><circle cx="930" cy="40" r="1.4"/><circle cx="1010" cy="130" r="1.2"/><circle cx="1150" cy="60" r="1.5"/>
+    <circle cx="1420" cy="50" r="1.4"/><circle cx="1560" cy="100" r="1.2"/><circle cx="1700" cy="40" r="1.5"/><circle cx="1860" cy="110" r="1.3"/>
+  </g>
+  <!-- far hills, then the ground the road runs on -->
+  <path d="M0,318 C200,268 420,300 660,282 S1100,236 1320,262 S1700,214 1920,236 L1920,490 L0,490 Z" fill="#202735"/>
+  <path d="M0,392 C300,360 620,372 960,350 S1500,318 1920,286 L1920,490 L0,490 Z" fill="#181d26"/>
+
+  <!-- 1 LOCAL HALL: a brick hall on a terraced street -->
+  <g>
+    <path d="M60,372 v-46 l22,-16 l22,16 v46 z M104,372 v-52 l24,-18 l24,18 v52 z M392,366 v-50 l24,-18 l24,18 v50 z M440,364 v-40 l20,-15 l20,15 v40 z" fill="#262e3c"/>
+    <rect x="76" y="340" width="10" height="12" fill="#e9c46a" opacity=".7"/><rect x="120" y="334" width="10" height="12" fill="#e9c46a" opacity=".5"/><rect x="410" y="330" width="10" height="12" fill="#e9c46a" opacity=".6"/>
+    <rect x="170" y="282" width="204" height="90" fill="#6d5140"/>
+    <g stroke="#5c4435" stroke-width="2"><path d="M170,300 h204 M170,318 h204 M170,336 h204 M170,354 h204"/></g>
+    <polygon points="154,284 272,220 390,284" fill="#3a2d27"/>
+    <polygon points="172,284 272,230 372,284" fill="#4a3930"/>
+    <circle cx="272" cy="258" r="11" fill="#e9c46a"/>
+    <rect x="188" y="302" width="28" height="34" fill="#f0c766"/><rect x="328" y="302" width="28" height="34" fill="#f0c766"/>
+    <path d="M202,302 v34 M188,319 h28 M342,302 v34 M328,319 h28" stroke="#6d5140" stroke-width="3"/>
+    <rect x="252" y="326" width="40" height="46" fill="#2b211b"/><rect x="256" y="330" width="15" height="42" fill="#f0c766" opacity=".85"/>
+    <rect x="232" y="296" width="80" height="22" rx="3" fill="#1b2028"/>
+    <text x="272" y="313" font-family="Bebas" font-size="17" fill="#ece7da" text-anchor="middle" letter-spacing="2">BOXING</text>
+    <path d="M132,372 v-70" stroke="#39414f" stroke-width="4"/><rect x="122" y="294" width="20" height="9" rx="3" fill="#f0c766"/>
+  </g>
+
+  <!-- 2 REGIONAL SHOW: a theatre with a lit sign -->
+  <g>
+    <rect x="612" y="226" width="262" height="130" fill="#3f4d68"/>
+    <rect x="602" y="216" width="282" height="14" fill="#56678a"/>
+    <g fill="#2c3750"><rect x="630" y="246" width="34" height="36"/><rect x="678" y="246" width="34" height="36"/><rect x="774" y="246" width="34" height="36"/><rect x="822" y="246" width="34" height="36"/></g>
+    <rect x="726" y="240" width="34" height="46" fill="#e9c46a"/>
+    <rect x="596" y="292" width="294" height="30" rx="3" fill="#d2a84a"/>
+    <text x="743" y="315" font-family="Bebas" font-size="24" fill="#191c22" text-anchor="middle" letter-spacing="3">FIGHT NIGHT</text>
+    <g fill="#fff3c4" id="bulbs"></g>
+    <g fill="#f0c766"><rect x="640" y="328" width="26" height="28"/><rect x="700" y="328" width="26" height="28"/><rect x="760" y="328" width="26" height="28"/><rect x="820" y="328" width="26" height="28"/></g>
+    <rect x="884" y="176" width="26" height="112" rx="3" fill="#a8423f"/>
+    <g font-family="Bebas" font-size="21" fill="#ffe9c2" text-anchor="middle"><text x="897" y="202">S</text><text x="897" y="226">H</text><text x="897" y="250">O</text><text x="897" y="274">W</text></g>
+  </g>
+
+  <!-- 3 NATIONAL TOURNAMENT: a stadium with floodlights -->
+  <g>
+    <path d="M1064,338 v-176 M1336,338 v-176" stroke="#56678a" stroke-width="6"/>
+    <rect x="1040" y="146" width="48" height="20" rx="3" fill="#f5e7b0"/><rect x="1312" y="146" width="48" height="20" rx="3" fill="#f5e7b0"/>
+    <path d="M1052,146 v20 M1064,146 v20 M1076,146 v20 M1324,146 v20 M1336,146 v20 M1348,146 v20" stroke="#8d8460" stroke-width="2"/>
+    <path d="M1042,340 L1066,250 Q1200,208 1334,250 L1358,340 Z" fill="#485873"/>
+    <path d="M1066,250 Q1200,208 1334,250 Q1200,290 1066,250 Z" fill="#273042" stroke="#7587a8" stroke-width="3"/>
+    <g stroke="#3b4962" stroke-width="3"><path d="M1090,276 l-12,62 M1130,286 l-6,54 M1175,290 l-3,50 M1225,290 l3,50 M1270,286 l6,54 M1310,276 l12,62"/></g>
+    <g><path d="M1110,236 v-26" stroke="#9aa3b0" stroke-width="2"/><polygon points="1110,210 1132,217 1110,224" fill="#d9534f"/>
+       <path d="M1200,226 v-28" stroke="#9aa3b0" stroke-width="2"/><polygon points="1200,198 1224,205 1200,212" fill="#d2a84a"/>
+       <path d="M1290,236 v-26" stroke="#9aa3b0" stroke-width="2"/><polygon points="1290,210 1312,217 1290,224" fill="#4f8fd6"/></g>
+    <rect x="1172" y="306" width="56" height="34" fill="#f0c766"/>
+  </g>
+
+  <!-- the flight overseas -->
+  <path d="M1380,150 Q1450,84 1530,112" fill="none" stroke="#9aa3b0" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+  <g transform="translate(1540,114) rotate(18)" fill="#cfd6e2"><path d="M-20,0 L10,-3 L18,0 L10,3 Z"/><path d="M-4,0 L-12,-13 L-6,-13 L4,0 Z"/><path d="M-4,0 L-12,13 L-6,13 L4,0 Z"/><path d="M-18,0 L-23,-6 L-20,-6 L-15,0 Z"/></g>
+
+  <!-- 4 OVERSEAS CARD: a tiered hall and palms -->
+  <g>
+    <g stroke="#1f3a31" stroke-width="7" fill="none" stroke-linecap="round"><path d="M1466,318 Q1458,268 1470,226"/></g>
+    <g stroke="#2c5244" stroke-width="6" fill="none" stroke-linecap="round"><path d="M1470,226 Q1440,214 1424,232 M1470,226 Q1452,198 1430,202 M1470,226 Q1474,196 1496,194 M1470,226 Q1498,214 1512,234 M1470,226 Q1488,230 1494,250"/></g>
+    <rect x="1508" y="258" width="216" height="56" fill="#5c3b3b"/>
+    <g fill="#f0c766"><rect x="1530" y="274" width="20" height="26"/><rect x="1566" y="274" width="20" height="26"/><rect x="1646" y="274" width="20" height="26"/><rect x="1682" y="274" width="20" height="26"/></g>
+    <rect x="1600" y="270" width="32" height="44" fill="#2a1d1d"/>
+    <path d="M1478,262 Q1492,250 1504,246 Q1616,226 1728,246 Q1740,250 1754,262 Q1736,260 1724,262 L1508,262 Q1496,260 1478,262 Z" fill="#9c3432"/>
+    <rect x="1548" y="210" width="136" height="38" fill="#6a4444"/>
+    <g fill="#f0c766"><rect x="1570" y="220" width="16" height="18"/><rect x="1608" y="220" width="16" height="18"/><rect x="1646" y="220" width="16" height="18"/></g>
+    <path d="M1522,214 Q1536,203 1546,200 Q1616,184 1686,200 Q1696,203 1710,214 Q1694,212 1684,214 L1548,214 Q1538,212 1522,214 Z" fill="#9c3432"/>
+    <rect x="1584" y="170" width="64" height="32" fill="#6a4444"/>
+    <path d="M1562,174 Q1574,164 1582,162 Q1616,150 1650,162 Q1658,164 1670,174 Q1656,172 1648,174 L1584,174 Q1576,172 1562,174 Z" fill="#9c3432"/>
+    <path d="M1616,152 v-26" stroke="#d2a84a" stroke-width="4"/><circle cx="1616" cy="124" r="5" fill="#d2a84a"/>
+  </g>
+
+  <!-- title in the sky -->
+  <text x="34" y="64" font-family="Bebas" font-size="52" fill="#ece7da" letter-spacing="2">THE ROAD TO THE BELT</text>
+  <text x="36" y="92" font-family="Barlow" font-size="19" fill="#9aa3b0">Season 4 &#183; 8 fights &#183; you have won 2</text>
+
+  <!-- road, stops, men: drawn below from the data -->
+  <g id="road"></g>
+  <g id="labels"></g>
+  <g id="stops"></g>
+  <g id="men"></g>
+  <g id="demo"></g>
+
+  <!-- what the small signs mean -->
+  <g transform="translate(44,122)" font-family="Barlow" font-size="15" fill="#9aa3b0">
+    <circle cx="0" cy="-5" r="6" fill="none" stroke="#c5ccd6" stroke-width="2"/><text x="12" y="0">fight</text>
+    <path d="M70,-11 v12 M64,-5 h12" stroke="#c5ccd6" stroke-width="2.5"/><text x="84" y="0">camp</text>
+    <path d="M146,-12 l7,7 l-7,7 l-7,-7 z" fill="#e0655f"/><text x="160" y="0">hard fight</text>
+    <rect x="246" y="-9" width="16" height="8" rx="2" fill="#d2a84a"/><text x="270" y="0">belt exam</text>
+  </g>
+</svg></div>
+
+<div class="bottom">
+  <div class="pick">
+    <div class="hd"><div class="h">YOUR NEXT FIGHT</div><span>Pick one. Regional Show, Strikers' Night.</span></div>
+    <div class="cards">
+      <div class="card">
+        <div class="pic">
+          <div class="flagbg" style="background:linear-gradient(#aa151b 0 25%,#f1bf00 25% 75%,#aa151b 75%)"></div>
+          <img src="../../assets/ui/art/fullbody/mh_boxer_01.png" alt=""><div class="shade"></div>
+        </div>
+        <div class="txt">
+          <div class="name h">MARCO VIDAL</div>
+          <div class="from"><span class="flag h3"><i style="background:#aa151b"></i><i style="background:#f1bf00;flex:2"></i><i style="background:#aa151b"></i></span>Spain &middot; Kickboxer</div>
+          <div class="fact"><div class="k">DANGER</div><div class="v low">Low</div></div>
+          <div class="fact"><div class="k">YOU WIN</div><div class="v">$100 and a card</div></div>
+          <div class="fact"><div class="k">HIS MOVE</div><div class="v">Split Shin</div></div>
+          <div class="fact"><div class="k">HIS HABIT</div><div class="v">Low kick after the jab</div></div>
+          <div class="go">FIGHT MARCO</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="pic">
+          <div class="flagbg" style="background:linear-gradient(90deg,#008751 0 33.3%,#f4f4f0 33.3% 66.6%,#008751 66.6%)"></div>
+          <img src="../../assets/ui/art/fullbody/mh_boxer_07.png" alt=""><div class="shade"></div>
+        </div>
+        <div class="txt">
+          <div class="name h">SAMI OKORO</div>
+          <div class="from"><span class="flag"><i style="background:#008751"></i><i style="background:#f4f4f0"></i><i style="background:#008751"></i></span>Nigeria &middot; Muay Thai</div>
+          <div class="fact"><div class="k">DANGER</div><div class="v mid">Medium</div></div>
+          <div class="fact"><div class="k">YOU WIN</div><div class="v">$100 and a <span class="gold">rare</span> card</div></div>
+          <div class="fact"><div class="k">HIS MOVE</div><div class="v">Collar Knee</div></div>
+          <div class="fact"><div class="k">HIS HABIT</div><div class="v dim">Not scouted</div></div>
+          <div class="go">FIGHT SAMI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="box then">
+      <div class="h">AFTER THE FIGHT</div>
+      <div class="row"><div class="ico"><svg width="18" height="18"><path d="M9,2 v14 M2,9 h14" stroke="#c5ccd6" stroke-width="3"/></svg></div>Camp: rest, coach or gym<em>pick one</em></div>
+      <div class="row"><div class="ico"><svg width="18" height="18"><rect x="1" y="5" width="16" height="8" rx="2" fill="#d2a84a"/></svg></div>Blue belt exam<em>or</em>
+        <div class="ico" style="margin-left:0"><svg width="18" height="18"><path d="M9,1 l8,8 l-8,8 l-8,-8 z" fill="#e0655f"/></svg></div>Koji Sato, No. 3</div>
+    </div>
+    <div class="box end">
+      <div class="pic">
+        <div style="position:absolute;inset:0;opacity:.5;background:linear-gradient(#a51931 0 16.6%,#f4f5f8 16.6% 33.3%,#2d2a4a 33.3% 66.6%,#f4f5f8 66.6% 83.3%,#a51931 83.3%)"></div>
+        <img src="../../assets/ui/art/fullbody/mh_boxer_08.png" alt="">
+      </div>
+      <div class="t">
+        <div class="h" style="margin-bottom:4px">AT THE END &middot; THE CHAMPION</div>
+        <div class="name h">SOMCHAI RATTANA</div>
+        <div class="from" style="display:flex;align-items:center;gap:10px;font-size:18px;color:#c5ccd6;margin-top:4px"><span class="flag h3"><i style="background:#a51931"></i><i style="background:#f4f5f8"></i><i style="background:#2d2a4a;flex:2"></i><i style="background:#f4f5f8"></i><i style="background:#a51931"></i></span>Thailand &middot; Muay Thai</div>
+        <div class="pips"><i class="w"></i><i class="w"></i><i class="n"></i><i></i><i></i><i></i><i></i><i class="c"></i></div>
+        <div class="say"><b>Win 5 of your 8 fights</b> and beat him: the belt is yours.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="tip"><div class="tn"></div><div class="tk"></div><div class="tl"></div></div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const ART = '../../assets/ui/art/fullbody/';
+
+// bulbs on the theatre sign
+for (let x = 602; x <= 886; x += 14) { el('circle', { cx: x, cy: 292, r: 2.6 }, bulbs); el('circle', { cx: x, cy: 322, r: 2.6 }, bulbs); }
+
+// the 12 stops (CAREERMAP1_DESIGN section 2): kind, where on the road, hover words
+const S = [
+  { x: 130, y: 418, k: 'won', n: 'Danny Roe', s: 'Fight 1', l: 'Won by knockout in round 2. $100 and a card.' },
+  { x: 268, y: 404, k: 'done', n: 'Pad drill', s: 'Camp', l: 'Done. Boxing mastery +1.' },
+  { x: 410, y: 410, k: 'won', n: 'Callum Briggs', s: 'Fight 2, a hard one', l: 'Won on points. $150. It cost you 12% health.' },
+  { x: 590, y: 0, k: 'fork' },
+  { x: 748, y: 388, k: 'camp', n: 'Camp', s: 'Pick one', l: 'Rest: health back to 100%. Coach: cut a card for $50. Gym: mastery +1.' },
+  { x: 890, y: 392, k: 'exam', n: 'Blue belt exam, or Koji Sato', s: 'Fight 4', l: 'Exam: wrestling rules, opens the next row of your tree. Koji, No. 3: $150, a rare card, you take his rank.' },
+  { x: 1056, y: 374, k: 'bout', n: 'Lev Marsh or Rui Castell', s: 'Fight 5', l: '$100 and a card. Both are ranked.' },
+  { x: 1196, y: 360, k: 'camp', n: 'Camp', s: 'Pick one', l: 'Rest, coach or Thai sparring (a card and a free read).' },
+  { x: 1336, y: 366, k: 'exam', n: 'TAREK MANSOUR, NO. 2', s: 'Fight 6 - the hard road', l: 'Win and you are next in line for the belt. $150 and a rare card. High danger.', demo: 1 },
+  { x: 1500, y: 346, k: 'bout', n: 'Nadia Costa or Owen Hale', s: 'Fight 7', l: '$100 and a rare card.' },
+  { x: 1640, y: 330, k: 'camp', n: 'Last camp', s: 'Pick one', l: 'Rest to 100%, a last tune-up with the coach, or the gym.' },
+  { x: 1790, y: 304, k: 'champ' },
+];
+const FA = { x: 582, y: 366 }, FB = { x: 606, y: 432 };
+
+// a smooth line through points
+function smooth(p) {
+  let d = 'M' + p[0].x + ',' + p[0].y;
+  for (let i = 0; i < p.length - 1; i++) {
+    const a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], e = p[Math.min(p.length - 1, i + 2)];
+    d += ' C' + (b.x + (c.x - a.x) / 6) + ',' + (b.y + (c.y - a.y) / 6) + ' ' + (c.x - (e.x - b.x) / 6) + ',' + (c.y - (e.y - b.y) / 6) + ' ' + c.x + ',' + c.y;
+  }
+  return d;
+}
+const start = { x: -30, y: 440 };
+const dA = smooth([start, S[0], S[1], S[2], FA, S[4], S[5], S[6], S[7], S[8], S[9], S[10], S[11], { x: 1850, y: 300 }]);
+const dB = smooth([S[2], FB, S[4]]);
+const dDone = smooth([start, S[0], S[1], S[2]]);
+for (const d of [dA, dB]) el('path', { d, fill: 'none', stroke: '#0e1116', 'stroke-width': 34, 'stroke-linecap': 'round' }, road);
+for (const d of [dA, dB]) el('path', { d, fill: 'none', stroke: '#3b4250', 'stroke-width': 26, 'stroke-linecap': 'round' }, road);
+for (const d of [dA, dB]) el('path', { d, fill: 'none', stroke: '#8f97a5', 'stroke-width': 2.5, 'stroke-dasharray': '12 12' }, road);
+el('path', { d: dDone, fill: 'none', stroke: '#d2a84a', 'stroke-width': 8, 'stroke-linecap': 'round' }, road);
+
+// venue names under the road
+const V = [
+  { x: 270, n: '1  LOCAL HALL', s: 'Won 2 of 2', c: '#6fbf73' },
+  { x: 822, n: '2  REGIONAL SHOW', s: 'You are here', c: '#d2a84a' },
+  { x: 1196, n: '3  NATIONAL TOURNAMENT', s: 'Ahead', c: '#9aa3b0' },
+  { x: 1640, n: '4  OVERSEAS CARD', s: 'The belt fight', c: '#9aa3b0' },
+];
+for (const v of V) {
+  const t = el('text', { x: v.x, y: 458, 'font-family': 'Bebas', 'font-size': 30, fill: v.c === '#9aa3b0' ? '#c5ccd6' : '#ece7da', 'text-anchor': 'middle', 'letter-spacing': 2 }, labels); t.textContent = v.n;
+  const u = el('text', { x: v.x, y: 479, 'font-family': 'Barlow', 'font-size': 17, fill: v.c, 'text-anchor': 'middle' }, labels); u.textContent = v.s;
+}
+
+
+// stop signs
+function sign(s) {
+  const g = el('g', { transform: 'translate(' + s.x + ',' + s.y + ')' }, stops);
+  if (s.k === 'won' || s.k === 'done') {
+    el('circle', { r: 15, fill: '#d2a84a', stroke: '#15181d', 'stroke-width': 3 }, g);
+    el('path', { d: 'M-7,0 l5,5 l9,-10', fill: 'none', stroke: '#15181d', 'stroke-width': 3.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  } else {
+    el('circle', { r: 15, fill: '#20252e', stroke: '#6a7690', 'stroke-width': 2.5 }, g);
+    if (s.k === 'bout') el('circle', { r: 6, fill: 'none', stroke: '#c5ccd6', 'stroke-width': 2.5 }, g);
+    if (s.k === 'camp') el('path', { d: 'M0,-7 v14 M-7,0 h14', stroke: '#c5ccd6', 'stroke-width': 3 }, g);
+    if (s.k === 'exam') { el('circle', { r: 19, fill: '#20252e', stroke: '#6a7690', 'stroke-width': 2.5 }, g); el('rect', { x: -15, y: -4, width: 13, height: 8, rx: 2, fill: '#d2a84a' }, g); el('path', { d: 'M8,-8 l8,8 l-8,8 l-8,-8 z', fill: '#e0655f' }, g); }
+  }
+  g.dataset.n = s.n; g.dataset.s = s.s; g.dataset.l = s.l; g.classList.add('stop');
+}
+S.forEach((s) => { if (s.k !== 'fork' && s.k !== 'champ') sign(s); });
+
+// the fork: the two men you can fight next
+function face(p, file, name, up) {
+  const g = el('g', { transform: 'translate(' + p.x + ',' + p.y + ')' }, stops);
+  el('circle', { r: 35, fill: '#15181d' }, g);
+  el('circle', { r: 31, fill: '#2a3140' }, g);
+  const c = el('g', { 'clip-path': 'url(#cA)' }, g);
+  el('image', { href: ART + file, x: -92, y: -61, width: 165, height: 220 }, c);
+  el('circle', { r: 33, fill: 'none', stroke: '#d2a84a', 'stroke-width': 4 }, g);
+  const w = name.length * 11 + 18;
+  el('rect', { x: 42, y: up ? -30 : 4, width: w, height: 26, rx: 4, fill: '#15181d', stroke: '#d2a84a', 'stroke-width': 1.5 }, g);
+  const t = el('text', { x: 42 + w / 2, y: up ? -10 : 24, 'font-family': 'Bebas', 'font-size': 21, fill: '#ece7da', 'text-anchor': 'middle', 'letter-spacing': 1.5 }, g); t.textContent = name;
+}
+face(FA, 'mh_boxer_01.png', 'MARCO', true);
+face(FB, 'mh_boxer_07.png', 'SAMI', false);
+
+// you, standing where you are; the champion at the end with the belt
+function man(file, cx, feet, h) { const k = h / 614; el('image', { href: ART + file, x: cx - 300 * k, y: feet - 732 * k, width: 600 * k, height: 800 * k }, men); return k; }
+man('mh_boxer_03.png', S[2].x + 6, S[2].y - 4, 112);
+const yg = el('g', { transform: 'translate(' + (S[2].x + 2) + ',' + (S[2].y - 136) + ')' }, men);
+el('rect', { x: -26, y: -14, width: 52, height: 26, rx: 4, fill: '#d2a84a' }, yg); el('path', { d: 'M-6,12 l6,8 l6,-8 z', fill: '#d2a84a' }, yg);
+el('text', { x: 0, y: 6, 'font-family': 'Bebas', 'font-size': 21, fill: '#15181d', 'text-anchor': 'middle', 'letter-spacing': 1.5 }, yg).textContent = 'YOU';
+
+const C = S[11];
+el('rect', { x: C.x - 62, y: C.y - 2, width: 124, height: 14, fill: '#6d5a2c' }, men);
+el('rect', { x: C.x - 46, y: C.y - 14, width: 92, height: 13, fill: '#8f7636' }, men);
+man('mh_boxer_08.png', C.x + 4, C.y - 12, 138);
+const bg = el('g', { transform: 'translate(' + C.x + ',' + (C.y - 196) + ')' }, men);
+el('rect', { x: -44, y: -9, width: 88, height: 18, rx: 4, fill: '#7a2f2c' }, bg);
+el('rect', { x: -19, y: -15, width: 38, height: 30, rx: 6, fill: '#d2a84a', stroke: '#15181d', 'stroke-width': 2 }, bg);
+el('circle', { r: 7, fill: '#15181d' }, bg);
+el('text', { x: 0, y: -24, 'font-family': 'Bebas', 'font-size': 22, fill: '#d2a84a', 'text-anchor': 'middle', 'letter-spacing': 2 }, bg).textContent = 'CHAMPION';
+
+// our own hover panel (no browser tooltip); one is shown open in the still
+const tip = document.getElementById('tip');
+function show(g, px, py) {
+  tip.querySelector('.tn').textContent = g.dataset.n; tip.querySelector('.tk').textContent = g.dataset.s; tip.querySelector('.tl').textContent = g.dataset.l;
+  tip.style.display = 'block'; tip.style.left = Math.min(1600, Math.max(10, px - 150)) + 'px'; tip.style.top = Math.max(80, py - tip.offsetHeight - 120) + 'px';
+}
+document.querySelectorAll('.stop').forEach((g) => {
+  const m = /translate\(([\d.]+),([\d.]+)\)/.exec(g.getAttribute('transform'));
+  g.addEventListener('mouseenter', () => { demo.innerHTML = ''; show(g, +m[1], +m[2] + 70); });
+  g.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+});
+const d8 = [...document.querySelectorAll('.stop')].find((g) => g.dataset.n === S[8].n);
+show(d8, S[8].x, S[8].y + 70);
+// the pointer over the stop, so the still says "this opens on hover"
+el('path', { d: 'M' + S[8].x + ',' + (S[8].y - 22) + ' v-' + 76, stroke: '#d2a84a', 'stroke-width': 2, fill: 'none' }, demo);
+el('path', { d: 'M0,0 l0,20 l5,-5 l4,9 l4,-2 l-4,-9 l7,0 z', transform: 'translate(' + (S[8].x + 4) + ',' + (S[8].y + 2) + ')', fill: '#ece7da', stroke: '#15181d', 'stroke-width': 1.5 }, demo);
+</script>
+</body>
+</html>
