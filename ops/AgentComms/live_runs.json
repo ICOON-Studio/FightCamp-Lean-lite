@@ -74,7 +74,7 @@
   },
   "CAGE3D1": {
    "id": "CAGE3D1",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 SDK worker on API credit (his 'Run it now', S611)",
    "worktree": "E:/FightCamp/wt/cage3d1",
@@ -83,7 +83,7 @@
    "eta": "3-6 h",
    "title": "A real MMA cage in the 3D fight, 3 lower ropes for the ring, feet on the canvas",
    "brief": "ops/research/TASK_CAGE3D1.md",
-   "note": "budget $15; log E:/FightCamp/tmp/cage3d1_sdk.log"
+   "note": "budget $15; log E:/FightCamp/tmp/cage3d1_sdk.log | merged c8bf871a3, cost $8.17"
   }
  },
  "codex_budget": {

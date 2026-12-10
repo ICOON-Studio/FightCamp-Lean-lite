@@ -1,0 +1,37 @@
+{
+ "film_frames": 0,
+ "frames_dir": "C:/Users/user/AppData/Roaming/Godot/app_userdata/FightCamp/fight3d1_frames",
+ "seeds": [
+  "616",
+  "614",
+  "615"
+ ],
+ "shots": {
+  "knockdown": {
+   "in_band": true,
+   "men": [
+    {
+     "feet_y": 594,
+     "head": [
+      775,
+      199
+     ],
+     "ppm": 246.6
+    },
+    {
+     "feet_y": 574,
+     "head": [
+      1136,
+      234
+     ],
+     "ppm": 199.1
+    }
+   ],
+   "range": "MID",
+   "t": 13.23
+  }
+ },
+ "want": {
+  "knockdown": "done"
+ }
+}

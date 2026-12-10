@@ -100,6 +100,7 @@ func build(host) -> void:
 	Player2.force = true          # FIGHTPLAYER2: the v2 player is this view's default (`-- fightplayer2` path)
 	FightClips.untouched = true   # ... with the takes as the census measured them
 	stage = Stage.new()
+	stage.arena = "cage"   # CAGE3D1: the MMA fight stands in the cage
 	_vp.add_child(stage)
 	process_priority = 10   # S611: after the stage's own camera each frame, so his camera (PC3DCam) is the one shown
 	stage.setup({"glb": BODIES[0], "corner": "blue", "game": "punchers_chance"}, {"glb": BODIES[1], "corner": "red", "game": "punchers_chance"})

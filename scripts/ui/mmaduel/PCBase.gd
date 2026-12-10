@@ -155,7 +155,7 @@ func on_target(t: String) -> void:
 
 
 func fx_ribbon(text: String, kind: String = "flat", side: int = -1, sub: String = "", ms: int = 1400) -> void:
-	fx.ribbon(text, kind, side, sub, ms, 196.0 if v15 else 160.0)
+	fx.ribbon(text, kind, side, sub, ms, 540.0 if get("p3d") != null else (196.0 if v15 else 160.0))   # S611: under the 3D men's feet, not over their heads (FIGHT3D2 / CAGE3D1 stills)
 
 
 func stage_hit(victim: int, zone: String, big: bool) -> void:

@@ -31,7 +31,7 @@ func ribbon(text: String, kind: String = "flat", side: int = -1, sub: String = "
 	K.lab(r, word, Vector2(0, 6 if sub != "" else 16), Vector2(800, 56), "b", 52, col, 1)
 	if sub != "":
 		K.lab(r, sub, Vector2(0, 62), Vector2(800, 20), "r", 15, Color("#3a2e00") if bell else K.MUT, 1)
-	ribbons.append({"node": r, "t": _now(), "ms": maxf(250.0, ms / speed), "kind": kind})
+	ribbons.append({"top": top, "node": r, "t": _now(), "ms": maxf(250.0, ms / speed), "kind": kind})
 	return r
 
 
@@ -61,7 +61,7 @@ func _process(_d: float) -> void:
 		var age: float = t - r.t
 		match r.kind:
 			"drop":
-				n.position.y = 160.0 - 80.0 * maxf(0.0, 1.0 - age / 600.0)
+				n.position.y = float(r.get("top", 160.0)) - 80.0 * maxf(0.0, 1.0 - age / 600.0)   # S611: its own height (under the 3D men)
 			"slam":
 				n.position.x = 560.0 - 420.0 * maxf(0.0, 1.0 - age / 320.0)
 			"bell":

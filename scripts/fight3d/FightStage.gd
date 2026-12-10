@@ -66,7 +66,8 @@ var camera: Camera3D        # RingCamera
 var gap_m := 1.0            # pelvis to pelvis, set from the jab's reach
 var feet := Footwork.new()   # S311: steps, circles and the range that breathes (RangeBreath)
 var _ropes: Node3D = null     # S311 RingRopes: they bow where a boxer leans on them
-var _ring_side: Array = []    # ropes and posts: see-through while they stand between the camera and the boxers
+var _ring_side: Array = []    # ropes and posts (or the cage's sides): see-through while they stand between the lens and the boxers
+var arena := "ring"           # CAGE3D1: "cage" (set before setup) = the MMA cage (CageSet) instead of the ring
 var _cut: Array = [{}, {}]    # per boxer, the Pro clip playing: {clip, contact, back, fast} (S301 recovery cut)
 var _hold_left := 0.0         # S302 hit-stop: both bodies still while > 0
 var _held_speed := [1.0, 1.0]
@@ -89,7 +90,7 @@ func setup(a: Dictionary, b: Dictionary) -> void:
 	var ring := RingSet.new()
 	ring.name = "RingSet"
 	add_child(ring)
-	ring.build(RING_M, APRON_M)
+	ring.build(RING_M, APRON_M, arena)
 	_ring_side = ring.ring_side
 	_ropes = ring.ropes
 	for spec in [a, b]:

@@ -1,0 +1,159 @@
+{
+ "film_frames": 0,
+ "frames_dir": "C:/Users/user/AppData/Roaming/Godot/app_userdata/FightCamp/fight3d1_frames",
+ "seeds": [
+  "611",
+  "612",
+  "613"
+ ],
+ "shots": {
+  "close": {
+   "in_band": true,
+   "men": [
+    {
+     "feet_y": 597,
+     "head": [
+      730,
+      213
+     ],
+     "ppm": 253.5
+    },
+    {
+     "feet_y": 584,
+     "head": [
+      1035,
+      254
+     ],
+     "ppm": 204.4
+    }
+   ],
+   "range": "CLOSE",
+   "t": 32.42
+  },
+  "head_hit": {
+   "in_band": true,
+   "men": [
+    {
+     "feet_y": 591,
+     "head": [
+      834,
+      206
+     ],
+     "ppm": 246.1
+    },
+    {
+     "feet_y": 581,
+     "head": [
+      1015,
+      236
+     ],
+     "ppm": 202.5
+    }
+   ],
+   "range": "LONG",
+   "t": 19.43
+  },
+  "hover_head": {
+   "head_target": "head",
+   "hover": "head",
+   "in_band": true,
+   "men": [
+    {
+     "feet_y": 592,
+     "head": [
+      791,
+      195
+     ],
+     "ppm": 248.5
+    },
+    {
+     "feet_y": 576,
+     "head": [
+      1109,
+      237
+     ],
+     "ppm": 198.4
+    }
+   ],
+   "range": "MID",
+   "t": 0.86
+  },
+  "kick_blocked": {
+   "in_band": true,
+   "men": [
+    {
+     "feet_y": 588,
+     "head": [
+      724,
+      208
+     ],
+     "ppm": 248.1
+    },
+    {
+     "feet_y": 578,
+     "head": [
+      1059,
+      238
+     ],
+     "ppm": 199.5
+    }
+   ],
+   "range": "LONG",
+   "t": 10.76
+  },
+  "long": {
+   "in_band": true,
+   "men": [
+    {
+     "feet_y": 588,
+     "head": [
+      735,
+      204
+     ],
+     "ppm": 247.3
+    },
+    {
+     "feet_y": 578,
+     "head": [
+      1057,
+      237
+     ],
+     "ppm": 200.0
+    }
+   ],
+   "range": "LONG",
+   "t": 10.61
+  },
+  "mid": {
+   "in_band": true,
+   "men": [
+    {
+     "feet_y": 583,
+     "head": [
+      769,
+      316
+     ],
+     "ppm": 170.1
+    },
+    {
+     "feet_y": 581,
+     "head": [
+      1137,
+      241
+     ],
+     "ppm": 200.8
+    }
+   ],
+   "range": "MID",
+   "t": 2.63
+  }
+ },
+ "want": {
+  "close": "done",
+  "head_hit": "done",
+  "kick_blocked": "done",
+  "knockdown": "",
+  "long": "done",
+  "mid": "done"
+ }
+}

@@ -4,12 +4,18 @@ extends Node3D
 ## between the camera and the boxers.
 
 const RingRopes := preload("res://scripts/fight3d/RingRopes.gd")
+const CageSet := preload("res://scripts/fight3d/CageSet.gd")
 const CrowdFlashes := preload("res://scripts/fight3d/CrowdFlashes.gd")
 
 var RING_M := 5.5
 var APRON_M := 0.6
 var ring_side: Array = []
-var ropes: Node3D = null    # RingRopes (S311)
+var ropes: Node3D = null    # RingRopes (S311); null in the cage
+var cage: Node3D = null     # CageSet (CAGE3D1): the MMA fight's cage instead of the ring
+## CAGE3D1 (owner on the S610 still: "the ropes on the ring are way to high,use 3 ropes not 4"): three ropes, the top one at
+## a man's chest (was 0.45 / 0.85 / 1.25 on 1.45 m posts). A 3-rope pro ring's ropes stood about 2, 3 and 4 ft up.
+const ROPE_H := [0.40, 0.78, 1.16]
+const POST_H := 1.30
 var flashes: Node3D = null  # CrowdFlashes (S447): camera flashes on the crowd's seats
 ## S536 GLOVEFACE1 (owner C456 on the body stills: "this black fighters do not look good on dark background it is so dark i
 ## cant tell the difference in the pictures"). Measured on the broadcast camera (tools/gloveface_probe.gd LUMA, the same
@@ -24,11 +30,19 @@ const RIM_COLOUR := Color(0.78, 0.87, 1.0)
 static var old_lights: bool = OS.get_cmdline_user_args().has("oldlights")
 
 
-func build(ring_m: float, apron_m: float) -> void:
+## `arena` "ring" (boxing: posts and 3 ropes) or "cage" (MMA: CageSet, its flats where the ropes stood).
+func build(ring_m: float, apron_m: float, arena: String = "ring") -> void:
 	RING_M = ring_m
 	APRON_M = apron_m
-	_build_ring()
-	_build_lights()
+	if arena == "cage":
+		cage = CageSet.new()
+		cage.name = "Cage"
+		add_child(cage)
+		cage.build(RING_M * 0.5, APRON_M)
+		ring_side = cage.side_nodes
+	else:
+		_build_ring()
+	_build_lights(arena == "cage")
 
 
 func _build_ring() -> void:
@@ -45,18 +59,18 @@ func _build_ring() -> void:
 	var posts := [Vector3(-half, 0, -half), Vector3(half, 0, -half), Vector3(half, 0, half), Vector3(-half, 0, half)]
 	var post_cols := [Color(0.6, 0.06, 0.06), Color(0.9, 0.9, 0.9), Color(0.06, 0.16, 0.6), Color(0.9, 0.9, 0.9)]
 	for i in 4:
-		ring_side.append(_cyl(0.05, 1.45, posts[i] + Vector3(0, 0.725, 0), post_cols[i]))
+		ring_side.append(_cyl(0.05, POST_H, posts[i] + Vector3(0, POST_H * 0.5, 0), post_cols[i]))
 	# S311: the ropes are springy chains that bow where a body leans on them (RingRopes); each piece fades on its own.
 	ropes = RingRopes.new()
 	ropes.name = "Ropes"
 	add_child(ropes)
-	ropes.build(half, [0.45, 0.85, 1.25], _rope_mat)
+	ropes.build(half, ROPE_H, _rope_mat)
 	ring_side.append_array(ropes.segments)
 
 
 ## A rope piece's own material (the middle rope red): its own, so the camera can fade one piece.
 func _rope_mat(h: float) -> StandardMaterial3D:
-	return _mat(Color(0.85, 0.08, 0.08) if h == 0.85 else Color(0.92, 0.92, 0.92), 0.5)
+	return _mat(Color(0.85, 0.08, 0.08) if is_equal_approx(h, ROPE_H[1]) else Color(0.92, 0.92, 0.92), 0.5)
 
 
 ## Fight-night lighting: the ring bright under an overhead rig, the hall dark around it, the crowd just readable.
@@ -64,7 +78,7 @@ func _rope_mat(h: float) -> StandardMaterial3D:
 ## is a hard bright top rig with soft bounce on the skin, contact shadow where bodies meet, glow on the lights and a soft
 ## dark background. Here: AgX tonemapping, screen-space bounce light (SSIL) beside the AO, soft spot shadows from every
 ## bank, a darker hall (less ambient, thicker haze) so the ring pops, a stronger glow.
-func _build_lights() -> void:
+func _build_lights(no_glow: bool = false) -> void:
 	var env := WorldEnvironment.new()
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
@@ -80,7 +94,7 @@ func _build_lights() -> void:
 	e.ssil_enabled = true
 	e.ssil_intensity = 1.2
 	e.ssil_radius = 2.0
-	e.glow_enabled = true
+	e.glow_enabled = not no_glow   # CAGE3D1: no glow in the cage (owner: no glow)
 	e.glow_intensity = 0.55
 	e.glow_bloom = 0.04
 	e.glow_hdr_threshold = 1.0
