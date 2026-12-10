@@ -5,6 +5,7 @@ import { sigCost } from '../v15s/sig.mjs'; // SIGNATURE1 (off unless rules.sigSt
 import { stretch as rcStretch, staExtra as rcSta, hitMinus as rcHit } from '../deadturn2/rc.mjs'; // DEADTURN2 arm 3 (off unless rules.rangeCost)
 import * as CG from '../cage1/bite.mjs'; // CAGE1 (off unless rules.cageBite)
 import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rules.nwThr)
+import { atkMod } from '../answerrow1/ar1.mjs'; // ANSWERROW1 RS / BA tie-up (off unless a key is set)
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const cardOf = (st, iid) => st.C[st.inst[iid]];
@@ -72,6 +73,7 @@ export function attackScore(st, pi, c, consume) {
   if (st.rules.rangeCost) a -= rcHit(st, pi, c); // DEADTURN2: the off-range hit penalty
   if (st.rules.cageBite) a += CG.hitPlus(st, 1 - pi) - CG.crampMinus(st, pi); // CAGE1: his back is on the cage, he is easier to hit / has no room to throw
   if (st.rules.nwThr) a += NW.hitPlus(st, pi, c); // NWGREY1 SPD4 / IQ10
+  if (st.rules.rangeSweet || f.tied) a += atkMod(st, pi, c); // ANSWERROW1 RS: the best range; BA: tied up
   if (consume) {
     f.focus = 0; f.exposed = false; f.arm.burst = 0;
     if (f.arm.pwReady && c.family === 'PUNCH') f.arm.pwReady = false;

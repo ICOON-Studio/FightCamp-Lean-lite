@@ -8,6 +8,7 @@ import * as G15 from '../v15g/guard.mjs'; // GUARDPOOL1 hooks (off unless a v15g
 import * as A2 from '../answer2/a2.mjs'; // ANSWER2 hooks (off unless rules.answersPerTurn > 1)
 import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 hooks (off unless rules.comeback)
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 hooks (off unless a kd2 key is set)
+import { tieUp } from '../answerrow1/ar1.mjs'; // ANSWERROW1 BA (content only in its arms)
 import { sigDmg, sigStrike, sigOpts, sigReacted, sigPaid, sigControl, sigSubGain, sigSubSpent } from '../v15s/sig.mjs'; // SIGNATURE1 hooks (off unless rules.sigStyle)
 import { cardOf, placeOK, staCost, attackScore, defenseScore, hitChance, critChance, ctrlAtt, ctrlDef, ctrlChance,
   reactionLegal, reactionFits, reactionScore, contestOdds, destOf, blockFull, isBlock, familyOf, legalNow, rxOdds, misfitPunished } from './odds.mjs';
@@ -246,6 +247,7 @@ function special(st, a, c) {
     case 'PRESSURE_BURST': f.mom -= c.mom; f.momSpent += c.mom; f.arm.burst = c.amount; logEv(st, 'MOM_SPENT', { p: a, card: c.id }); break;
     case 'CHAIN_DRIVE': f.mom -= c.mom; f.momSpent += c.mom; f.arm.chain = c.amount; logEv(st, 'MOM_SPENT', { p: a, card: c.id }); break;
     case 'PIVOT_OUT': st.cage = { on: -1, n: 0 }; logEv(st, 'PIVOT_OUT', { p: a }); break;
+    case 'TIE_UP': tieUp(st, a); break; // ANSWERROW1 BA: Tie Him Up (a basic only in its arms)
     case 'STUDY': earnRead(st, a, 'study', c.amount || 1); break; // READCARD1: the Read card (content_v14 only)
   }
 }

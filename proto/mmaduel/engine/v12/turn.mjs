@@ -14,6 +14,7 @@ import * as A2 from '../answer2/a2.mjs'; // ANSWER2 (off unless rules.answersPer
 import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 (off unless rules.comeback)
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
 import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rules.nwThr)
+import * as AR1 from '../answerrow1/ar1.mjs'; // ANSWERROW1 (off unless an ar1 key is set)
 
 export const width = (c) => Math.max(1, c.ap);
 const hpSum = (st) => st.f[0].head + st.f[0].body + st.f[0].legs + st.f[1].head + st.f[1].body + st.f[1].legs; // S610 STANDNODMG
@@ -57,7 +58,7 @@ export function checkPlan(st, pi, plan) {
     const c = cardOf(st, x.iid);
     ap += c.ap; slots += width(c);
   }
-  if (ap > R.ap + sigAp(st, pi)) return 'AP cap'; // SIGNATURE1: sigAp is 0 unless sigStyle (Rhythm)
+  if (ap > R.ap + sigAp(st, pi) - AR1.apMinus(st, pi)) return 'AP cap'; // ANSWERROW1 TR: a trade costs its points // SIGNATURE1: sigAp is 0 unless sigStyle (Rhythm)
   if (slots > (KD2.on(st) ? KD2.slotsOf(st, pi) : R.slots)) return 'slots'; // COMEBACK2 KDB: fewer places after a knockdown
   const P = ['success', 'fail'].map((force) => { const p = cloneState(st); p.force = force; p.plan = { pi, cards: [] }; return p; });
   for (let i = 0; i < plan.length; i++) {
@@ -98,12 +99,14 @@ export function endActivation(st, ctl) {
   const a = st.active, f = st.f[a], o = st.f[opp(a)], R = st.rules;
   o.token = 0;
   if (R.sigStyle) sigEnd(st, a); // SIGNATURE1: Control +1, the full chain for Rhythm
-  while (f.hand.length > R.handLimit + (R.nwThr ? NW.freeHand(st, a) : 0)) { // NWGREY1 IQ7
+  if (R.ansRow) AR1.handLimit(st, a, ctl); // ANSWERROW1 AR: the answers row, the hand limit never drops an answer
+  else while (f.hand.length > R.handLimit + (R.nwThr ? NW.freeHand(st, a) : 0)) { // NWGREY1 IQ7
     const pick = ctl && ctl[a].discard ? ctl[a].discard(st, a) : defaultDiscard(st, a);
     const k = f.hand.indexOf(pick);
     f.discard.push(f.hand.splice(k >= 0 ? k : 0, 1)[0]);
   }
   if (f.sta === 0 && f.spent) f.fat = Math.min(R.fatMax, f.fat + 1);
+  if (AR1.on(st)) AR1.endTurn(st, a); // ANSWERROW1 RB: a quiet turn gives breath back; BA: the tie-up wears off
   if (f.sureCrit) f.sureCrit--;
   f.chop = 0; o.offBal = false; f.exposed = false; f.focus = 0;
   if (st.kd && st.kd.down === a) { st.kd = null; st.range = 'MID'; logEv(st, 'KD_RETREAT', { p: a }); }

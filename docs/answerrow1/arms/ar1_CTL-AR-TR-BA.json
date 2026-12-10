@@ -1,0 +1,210 @@
+{
+ "nm": "ar1_CTL-AR-TR-BA",
+ "gates": "7/10",
+ "gatesFail": [
+  "KO+TKO+SUB 45-60% 61.5",
+  "Striker-first v grappler-first 47-53% strikers 37.4",
+  "No pairing side > 60% BJJ v Boxer 71.5",
+  "Each fighter 45-55% Boxer 40.1, Kickboxer 47.2, Wrestler 54.9, BJJ 57.7",
+  "No fighter beats all three BJJ",
+  "Finish rate 25-60% 61.5"
+ ],
+ "bar": 4,
+ "barFail": [
+  "each fighter 45-55 40.1 / 47.2 / 54.9 / 57.7",
+  "strikers v grapplers 47-53 37.4",
+  "finishes 45-60 61.5"
+ ],
+ "fighters": [
+  0.40125,
+  0.47229166666666667,
+  0.549375,
+  0.5770833333333333
+ ],
+ "beatsAll": [
+  "BJJ"
+ ],
+ "worstPair": "BJJ v Boxer 71.5",
+ "bestPlan": "SETUP/FIRST/rec4/READ Wrestler 55.0",
+ "farm": 0.5,
+ "passive": 0.055,
+ "premium": 20.875,
+ "oracle": 0.7125,
+ "lg": 0.8425,
+ "finish": 0.6145833333333334,
+ "es": 0.01768520112469157,
+ "noatk": 0.08714064382854192,
+ "strictS": 0.032168474206690764,
+ "oldDead": 0.29215585011763356,
+ "split": [
+  0.006541573420554312,
+  0.08059907040798761,
+  0.011143627704137259,
+  0.014483273081999197,
+  0.17938830550295518,
+  0.7078441498823664
+ ],
+ "fsplit": {
+  "pressure_boxer": [
+   0.014056939501779359,
+   0.1361803084223013
+  ],
+  "kickboxer": [
+   0.008237473191655293,
+   0.1497367907974264
+  ],
+  "chain_wrestler": [
+   0.012170545698818508,
+   0.05543920654364405
+  ],
+  "bjj_technician": [
+   0.03382136430557828,
+   0.033616882054637656
+  ]
+ },
+ "kdPerBout": 0.211875,
+ "firstKd": 0.8285714285714286,
+ "svg": 0.37354166666666666,
+ "svgGate": 0.37354166666666666,
+ "mirror": 0.1836584714056654,
+ "method": {
+  "KO": 0.4864583333333333,
+  "TKO_BODY": 0.0375,
+  "DECISION": 0.38395833333333335,
+  "TKO_LEGS": 0.00020833333333333335,
+  "DRAW": 0.0014583333333333334,
+  "SUBMISSION": 0.09041666666666667
+ },
+ "drop": 0,
+ "dropAll": 8.650416666666667,
+ "rowGo": 6.066458333333333,
+ "trades": 6.055,
+ "put": 0.9791150564271952,
+ "trRun": 12,
+ "rest": 0,
+ "tie": 0,
+ "ba": {
+  "step_off_basic": 0.05125,
+  "pass_basic": 2.033541666666667
+ },
+ "a1": 13.704375,
+ "a2": 3.2327083333333335,
+ "a2spec": 0.25217503383385964,
+ "a2cards": {
+  "guard": 3638,
+  "parry": 444,
+  "basic_cover": 7966,
+  "slip": 556,
+  "high_guard": 944,
+  "body_shell": 70,
+  "step_out": 71,
+  "ground_cover": 1111,
+  "hip_escape_reaction": 621,
+  "check_kick": 42,
+  "sprawl": 30,
+  "arm_defence": 24
+ },
+ "perF": {
+  "pressure_boxer": {
+   "trades": 2.8429166666666665,
+   "drop": 0,
+   "rowGo": 1.0745833333333332,
+   "rest": 0
+  },
+  "kickboxer": {
+   "trades": 3.2204166666666665,
+   "drop": 0,
+   "rowGo": 3.7675,
+   "rest": 0
+  },
+  "chain_wrestler": {
+   "trades": 2.5616666666666665,
+   "drop": 0,
+   "rowGo": 4.21375,
+   "rest": 0
+  },
+  "bjj_technician": {
+   "trades": 3.485,
+   "drop": 0,
+   "rowGo": 3.0770833333333334,
+   "rest": 0
+  }
+ },
+ "place": {
+  "STANDING_MID": [
+   206,
+   1651,
+   15,
+   84,
+   2126,
+   21159
+  ],
+  "STANDING_CLOSE": [
+   73,
+   660,
+   9,
+   141,
+   997,
+   18208
+  ],
+  "STANDING_LONG": [
+   50,
+   598,
+   0,
+   29,
+   1145,
+   1947
+  ],
+  "KNOCKDOWN": [
+   15,
+   715,
+   0,
+   0,
+   0,
+   0
+  ],
+  "GROUND_BOTTOM": [
+   130,
+   3066,
+   0,
+   143,
+   10794,
+   5319
+  ],
+  "GROUND_TOP": [
+   92,
+   176,
+   946,
+   818,
+   305,
+   14386
+  ],
+  "CLINCH": [
+   4,
+   157,
+   1,
+   47,
+   264,
+   659
+  ]
+ },
+ "cage": {
+  "nm": "ar1_CTL-AR-TR-BA",
+  "bouts": 4800,
+  "cage events / bout": "1.53",
+  "turns starting under pressure": "8.6",
+  "turns pinned (3)": "0.3",
+  "Pivot Outs / bout": "0.14",
+  "episodes / bout": "1.23",
+  "escaped (pivot or step)": "30.2",
+  "reached the pin": "3.5",
+  "ends": "bell 25.8, step 18.9, ground 17.8, flip 13.8, pivot 11.3, end 8.5, kd 3.9",
+  "longest pressured run (max / mean)": "7 / 1.14",
+  "breath the cage took / bout": "0.00",
+  "pressured man wins": "47.1 (2723)",
+  "kickboxer v pressure_boxer": "54.7",
+  "kickboxer v chain_wrestler": "39.0",
+  "striker mirror no-attack": "18.1"
+ },
+ "n": 4800
+}

@@ -1,0 +1,202 @@
+{
+ "nm": "ar1_CTL-AR",
+ "gates": "7/10",
+ "gatesFail": [
+  "First-activator decisive share <= 53% 53.5",
+  "Striker-first v grappler-first 47-53% strikers 41.3",
+  "No pairing side > 60% BJJ v Boxer 71.8",
+  "Each fighter 45-55% Boxer 40.0, Kickboxer 51.3, Wrestler 53.9, BJJ 54.8",
+  "First activator 47-53% (score) 53.5"
+ ],
+ "bar": 5,
+ "barFail": [
+  "each fighter 45-55 40.0 / 51.3 / 53.9 / 54.8",
+  "strikers v grapplers 47-53 41.3"
+ ],
+ "fighters": [
+  0.40020833333333333,
+  0.513125,
+  0.5391666666666667,
+  0.5475
+ ],
+ "beatsAll": [],
+ "worstPair": "BJJ v Boxer 71.8",
+ "bestPlan": "SETUP/FIRST/rec4/READ Wrestler 55.5",
+ "farm": 0.48,
+ "passive": 0.045,
+ "premium": 18.625,
+ "oracle": 0.729375,
+ "lg": 0.8225,
+ "finish": 0.5808333333333333,
+ "es": 0.08225312279047843,
+ "noatk": 0.09391378516997183,
+ "strictS": 0.14991638889824135,
+ "oldDead": 0.43286982480949016,
+ "split": [
+  0.0181587600866413,
+  0.07575502508333053,
+  0.06409436270383713,
+  0.06766326610776292,
+  0.20719841082791826,
+  0.5671301751905099
+ ],
+ "fsplit": {
+  "pressure_boxer": [
+   0.07076958340496246,
+   0.14016388745630623
+  ],
+  "kickboxer": [
+   0.058913720206290945,
+   0.15671607117966826
+  ],
+  "chain_wrestler": [
+   0.10097147984862082,
+   0.05469938746049705
+  ],
+  "bjj_technician": [
+   0.09135439627724712,
+   0.04682014858355784
+  ]
+ },
+ "kdPerBout": 0.21020833333333333,
+ "firstKd": 0.8463251670378619,
+ "svg": 0.41333333333333333,
+ "svgGate": 0.41333333333333333,
+ "mirror": 0.2125163786110938,
+ "method": {
+  "KO": 0.44125,
+  "TKO_BODY": 0.037083333333333336,
+  "DECISION": 0.41854166666666665,
+  "SUBMISSION": 0.1025,
+  "DRAW": 0.000625
+ },
+ "drop": 0,
+ "dropAll": 5.59625,
+ "rowGo": 4.2785416666666665,
+ "trades": 0,
+ "put": 0,
+ "trRun": 0,
+ "rest": 0,
+ "tie": 0,
+ "ba": {},
+ "a1": 14.230833333333333,
+ "a2": 2.1841666666666666,
+ "a2spec": 0.2722243418542541,
+ "a2cards": {
+  "guard": 3264,
+  "high_guard": 874,
+  "parry": 514,
+  "basic_cover": 4366,
+  "slip": 626,
+  "body_shell": 81,
+  "step_out": 68,
+  "ground_cover": 333,
+  "check_kick": 51,
+  "sprawl": 18,
+  "hip_escape_reaction": 242,
+  "arm_defence": 47
+ },
+ "perF": {
+  "pressure_boxer": {
+   "trades": 0,
+   "drop": 0,
+   "rowGo": 0.6258333333333334,
+   "rest": 0
+  },
+  "kickboxer": {
+   "trades": 0,
+   "drop": 0,
+   "rowGo": 2.8529166666666668,
+   "rest": 0
+  },
+  "chain_wrestler": {
+   "trades": 0,
+   "drop": 0,
+   "rowGo": 3.085,
+   "rest": 0
+  },
+  "bjj_technician": {
+   "trades": 0,
+   "drop": 0,
+   "rowGo": 1.9933333333333334,
+   "rest": 0
+  }
+ },
+ "place": {
+  "STANDING_MID": [
+   667,
+   2273,
+   76,
+   515,
+   4285,
+   21656
+  ],
+  "STANDING_CLOSE": [
+   174,
+   907,
+   18,
+   465,
+   2741,
+   17621
+  ],
+  "STANDING_LONG": [
+   71,
+   471,
+   1,
+   27,
+   1283,
+   1178
+  ],
+  "KNOCKDOWN": [
+   21,
+   727,
+   0,
+   0,
+   0,
+   0
+  ],
+  "GROUND_BOTTOM": [
+   517,
+   2003,
+   751,
+   737,
+   8213,
+   5096
+  ],
+  "GROUND_TOP": [
+   161,
+   115,
+   4864,
+   4165,
+   1578,
+   4391
+  ],
+  "CLINCH": [
+   7,
+   254,
+   1,
+   120,
+   362,
+   591
+  ]
+ },
+ "cage": {
+  "nm": "ar1_CTL-AR",
+  "bouts": 4800,
+  "cage events / bout": "1.67",
+  "turns starting under pressure": "9.3",
+  "turns pinned (3)": "0.2",
+  "Pivot Outs / bout": "0.20",
+  "episodes / bout": "1.38",
+  "escaped (pivot or step)": "38.1",
+  "reached the pin": "3.0",
+  "ends": "bell 24.2, step 23.4, ground 15.7, pivot 14.7, flip 12.2, end 6.6, kd 3.2",
+  "longest pressured run (max / mean)": "7 / 1.20",
+  "breath the cage took / bout": "0.00",
+  "pressured man wins": "47.1 (2903)",
+  "kickboxer v pressure_boxer": "58.8",
+  "kickboxer v chain_wrestler": "42.3",
+  "striker mirror no-attack": "21.9"
+ },
+ "n": 4800
+}

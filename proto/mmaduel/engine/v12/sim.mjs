@@ -10,6 +10,7 @@ import { shuffle } from '../rng.mjs';
 import { sigAp, sigValue } from '../v15s/sig.mjs'; // SIGNATURE1 (off unless rules.sigStyle)
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
 import { weight as cageW } from '../cage1/bite.mjs'; // CAGE1: the bots' value of a cage point
+import { apMinus } from '../answerrow1/ar1.mjs'; // ANSWERROW1 TR
 
 // Every legal plan (ordered card list with targets) up to 3 AP, built on the success projection (the commit rule).
 export function enumeratePlans(st, pi, cap = 180) {
@@ -31,7 +32,7 @@ export function enumeratePlans(st, pi, cap = 180) {
     const seen = new Set();
     for (const iid of live[0].f[pi].hand.concat(live[0].f[pi].basics)) {
       const c = cardOf(st, iid);
-      if (seen.has(c.id) || c.kind === 'REACTION' || ap + c.ap > st.rules.ap + sigAp(st, pi) || sl + width(c) > (st.rules.kd2 ? KD2.slotsOf(st, pi) : st.rules.slots)) continue; // COMEBACK2 KDB
+      if (seen.has(c.id) || c.kind === 'REACTION' || ap + c.ap > st.rules.ap + sigAp(st, pi) - apMinus(st, pi) || sl + width(c) > (st.rules.kd2 ? KD2.slotsOf(st, pi) : st.rules.slots)) continue; // COMEBACK2 KDB
       seen.add(c.id);
       const okS = !ps[0].over && canPlay(ps[0], pi, c), okF = !ps[1].over && canPlay(ps[1], pi, c);
       if (!okS && !okF) continue;
