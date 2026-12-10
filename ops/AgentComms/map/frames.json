@@ -896,10 +896,11 @@
    "frames": [
     {
      "id": "careermap2",
-     "title": "Career map as a road (CAREERMAP2)",
+     "title": "Career map: road (A) and painted map (B)",
      "kind": "gallery",
      "globs": [
-      "docs/careermap2/map.png"
+      "docs/careermap2/map.png",
+      "docs/careermap2/city.png"
      ]
     }
    ]

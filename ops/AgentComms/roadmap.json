@@ -5977,6 +5977,16 @@
   ],
   "next": [
    {
+    "id": "RUNEVENTS2",
+    "who": "console worker + two critics",
+    "title": "The road events measured on the bots (no button picked over 75%, caps hold), then two fresh critics - after your pick of the mode"
+   },
+   {
+    "id": "CAREERMODES1",
+    "who": "Claude",
+    "title": "Gyms, teachers, tournaments, gear and events on the map; a roguelike run and a career - the design, after your answers (Q-461, Q-462)"
+   },
+   {
     "id": "CLINCH2",
     "who": "console worker",
     "title": "Knees, elbows, grips and cuts on the page and in the 3D game (after the map passes and your yes)",
@@ -6878,6 +6888,16 @@
   },
   "done_recently": [
    {
+    "title": "The run compared with 13 run games + a first set of 28 road events (your \"we need events with variety\")",
+    "who": "Antigravity",
+    "when": "2026-12-10"
+   },
+   {
+    "title": "The career map as a painted top-down map (your picture) + the ideas page: gyms, teachers, tournaments, two modes",
+    "who": "Claude",
+    "when": "2026-12-10"
+   },
+   {
     "title": "The career map redrawn as a road you read in 10 seconds (your \"can you improve it more ?\")",
     "who": "Claude",
     "when": "2026-12-10"
@@ -6925,16 +6945,6 @@
    {
     "title": "A real MMA cage in the 3D fight, 3 lower ropes for the ring, feet on the canvas",
     "who": "Opus 5.5 SDK worker on API credit (his 'Run it now', S611)",
-    "when": "2026-12-10"
-   },
-   {
-    "title": "The 3D fight round 2: LONG / MID / CLOSE as real distances, the 3D rulers green at the new spacing, a kick clipping ruler, three camera mock-ups for your pick",
-    "who": "Opus 5.5 console worker (PC, tab c4 of S611, wt/kd20, branch fight3d2)",
-    "when": "2026-12-10"
-   },
-   {
-    "title": "New World builds round 2: six bars, price Power/Speed, live Cardio, then the build search (how many builds can win)",
-    "who": "Opus 5.5 console worker (PC, tab c2 of S611, wt/nwgrey1 sparse, branch nwgrey2)",
     "when": "2026-12-10"
    }
   ],
