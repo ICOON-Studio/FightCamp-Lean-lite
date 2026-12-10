@@ -359,10 +359,12 @@ func set_opt(key: String, v: String) -> void:
 			if v != host.rules_key:
 				host.set_rules(v)
 				host.save_settings()
-		"intro", "motion", "sound", "diff", "view3d":
+		"intro", "motion", "sound", "diff", "view3d", "groundcam":
 			host.save_settings({key: v})
 			if key == "view3d":
 				host.apply_view()   # FIGHT3D1
+			if key == "groundcam":
+				preload("res://scripts/ui/mmaduel/PC3DGround.gd").cam_mode = v   # S612: the ground lens, read every frame
 			if key == "motion":
 				bg.reduced = reduced()
 				bg.set_running(screen != "")

@@ -17,10 +17,10 @@ const MDGround := preload("res://scripts/fight3d/md/MDGround.gd")
 const RopeFade := preload("res://scripts/fight3d/RopeFade.gd")
 const Ladder := preload("res://scripts/ui/mmaduel/PCGroundLadder.gd")
 
-static var cam_mode := "A"   # his pick on the board (Q GROUND3D1); A until he answers
+static var cam_mode := "B"   # his pick (Q-S294-459, 10 Dec: "B low side-on"); SETTINGS > Ground camera changes it (his C598: "add option to select camera")
 const CAMS := {
 	"A": {"fov": 40.0, "up": 2.75, "back": 0.55, "look_y": 0.2},      # high top-down on the mat (S601 "top-down camera on the mat")
-	"B": {"fov": 34.0, "up": 0.9, "back": 2.7, "look_y": 0.3},       # low side-on, like the standing lens
+	"B": {"fov": 34.0, "up": 1.0, "back": 3.1, "look_y": 0.6},       # low side-on, like the standing lens (S612: back and up a little - a man sitting in the mount had his head out of the band)
 	"C": {"fov": 34.0, "up": 2.3, "back": 2.2, "look_y": 0.25},       # three-quarter high
 }
 const YAW_C_DEG := 35.0

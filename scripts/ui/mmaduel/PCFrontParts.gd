@@ -197,6 +197,7 @@ static func settings(f, body: Control) -> void:
 		["Reset layout", rows.get("Reset layout", ""), "btn", "resethud", "SURE? RESET" if f._reset_armed else "RESET"],
 		["Motion", rows.get("Motion", ""), "seg", "motion", [["full", "FULL"], ["reduced", "REDUCED"]], str(u.setting("motion", "full"))]]],
 		["View and sound", [["Fight view", "3D: our men in the ring play every exchange. Pictures: the drawn men.", "seg", "view3d", [["3d", "3D"], ["pictures", "PICTURES"]], str(u.setting("view3d", "3d"))],   # FIGHT3D1
+		["Ground camera", "The view on the mat: from above, low from the side, or three-quarter high.", "seg", "groundcam", [["A", "ABOVE"], ["B", "LOW SIDE"], ["C", "3/4"]], str(u.setting("groundcam", "B"))],   # S612: his Q-459 pick B + C598 "add option to select camera"
 		["Sound", rows.get("Sound", ""), "seg", "sound", [["on", "ON"], ["off", "OFF"]], str(u.setting("sound", "on"))],
 		["Volume", "", "vol"]]]]
 	for ci in cols.size():

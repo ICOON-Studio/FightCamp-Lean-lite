@@ -6,13 +6,13 @@
   "id": "S612",
   "owner": "claude",
   "updated": "2026-12-10",
-  "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); the hit effect rebuilt in 3D (HITFX3D1, his 'that looks silly'); .exe v0.609.25; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written. His Q-460 'add knees and elbows now i expect deep implentation and more features': CLINCH_SCOPE_S612 + CLINCH1 launched (grips, knees, elbows, cuts with the doctor, ground elbows - measured first, two critics). GROUNDLADDER1 merged (the ladder on the page, his ? says STRIKE / PASS / SUBMIT / TAKEDOWN in TEST 2.1, gates 10/10) v0.609.26.",
+  "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); the hit effect rebuilt in 3D (HITFX3D1, his 'that looks silly'); .exe v0.609.25; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written. His Q-460 'add knees and elbows now i expect deep implentation and more features': CLINCH_SCOPE_S612 + CLINCH1 launched (grips, knees, elbows, cuts with the doctor, ground elbows - measured first, two critics). GROUNDLADDER1 merged (the ladder on the page, his ? says STRIKE / PASS / SUBMIT / TAKEDOWN in TEST 2.1, gates 10/10) v0.609.26. His Q-459 'B low side-on' + C598 'add option to select camera': SETTINGS > Ground camera, default B, v0.609.27; the board's PLAY bar is one row (his 'noneed to have these 2 times').",
   "last_working_commit": "Lean 4cd3b9fc9",
-  "verified_playable": "Builds/FightCamp.exe v0.609.26 10 Dec: mmaduel_screen 3894/0, md_ground3d, md_hitfx, md_kickarm, check_web / kd20 / groundladder1 PASS on main.",
-  "next_action": "Collect NWGREY3 (wt/nwgrey1) and CLINCH1 (wt/clinch1) when they land; his ground camera (Q-S294-459) -> wire it; CAREERMAP2; then CLINCH2 (the page and the game for knees / elbows / cuts) on his yes to the map; CAGEWALK1 and MENUFILM1 when a full worktree and RAM are free.",
+  "verified_playable": "Builds/FightCamp.exe v0.609.27 10 Dec ~20:00: mmaduel_screen 3894/0, md_ground3d, md_hitfx, md_kickarm, check_web / kd20 / groundladder1 PASS on main.",
+  "next_action": "Collect NWGREY3 (wt/nwgrey1), CLINCH1 (wt/clinch1) and CAGEWALK1 (wt/cage3d1) when they land; CAREERMAP2; then CLINCH2 (the page and the game for knees / elbows / cuts) on his yes to the map; MENUFILM1 when a full worktree is free.",
   "next_acceptance": "The 3D fight he plays in the .exe: hands on the kicks, the ground poses read right, a man on the fence stands on the fence; his eye closes each.",
-  "incomplete_blocked": "Cage beats: caption only until CAGEWALK1. ARMSTRAIGHT 88 v 90. Camera B on the ground cuts the sitting mount's head (fit the ground lens when Q-459 is wired). The low kick's foot stops ~10 cm short of his leg on a blocked kick.",
-  "awaiting_operator": "Q-S294-459 ground camera; his eye on the hit effect sheet (8787/review)."
+  "incomplete_blocked": "Cage beats: caption only until CAGEWALK1. ARMSTRAIGHT 88 v 90. Ground camera B looks through the near fence on side control / back (the chain-link is across the men): the fence fade needs the ground lens' own line. The game ladder's small outlined words are hard to read. The low kick's foot stops ~10 cm short of his leg on a blocked kick.",
+  "awaiting_operator": "His eye on the hit effect sheet and the camera B ground sheet (8787/review)."
  },
  "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
  "assessment": {
@@ -2750,7 +2750,7 @@
    "id": "S612",
    "date": "2026-12-10",
    "model": "Fable 5.2",
-   "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); the hit effect rebuilt in 3D (HITFX3D1, his 'that looks silly'); .exe v0.609.25; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written. His Q-460 'add knees and elbows now i expect deep implentation and more features': CLINCH_SCOPE_S612 + CLINCH1 launched (grips, knees, elbows, cuts with the doctor, ground elbows - measured first, two critics). GROUNDLADDER1 merged (the ladder on the page, his ? says STRIKE / PASS / SUBMIT / TAKEDOWN in TEST 2.1, gates 10/10) v0.609.26."
+   "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); the hit effect rebuilt in 3D (HITFX3D1, his 'that looks silly'); .exe v0.609.25; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written. His Q-460 'add knees and elbows now i expect deep implentation and more features': CLINCH_SCOPE_S612 + CLINCH1 launched (grips, knees, elbows, cuts with the doctor, ground elbows - measured first, two critics). GROUNDLADDER1 merged (the ladder on the page, his ? says STRIKE / PASS / SUBMIT / TAKEDOWN in TEST 2.1, gates 10/10) v0.609.26. His Q-459 'B low side-on' + C598 'add option to select camera': SETTINGS > Ground camera, default B, v0.609.27; the board's PLAY bar is one row (his 'noneed to have these 2 times')."
   }
  ],
  "blocked_on_operator": [],
@@ -5961,6 +5961,12 @@
     "who": "Opus 5.5 console worker (PC, terminal tab of S612)",
     "started": "2026-12-10T18:50",
     "run": "CLINCH1"
+   },
+   {
+    "title": "A man on the fence stands on the fence: the 3D pair walks there; the near fence cleared for the ground camera",
+    "who": "Opus 5.5 console worker (PC, terminal tab of S612)",
+    "started": "2026-12-10T20:03",
+    "run": "CAGEWALK1"
    }
   ],
   "next": [
@@ -5976,21 +5982,10 @@
     "after": "CLINCH1"
    },
    {
-    "id": "CAGEWALK1",
-    "who": "console worker",
-    "title": "A man on the fence stands on the fence: the 3D pair walks there (brief written)",
-    "after": "a full worktree is free"
-   },
-   {
     "id": "MENUFILM1",
     "who": "console worker",
     "title": "Our 3D fighters behind the menus (film)",
     "after": "CAGEWALK1"
-   },
-   {
-    "id": "GROUNDCAM",
-    "who": "owner",
-    "title": "Your pick: the ground camera (A top-down / B low side-on / C three-quarter)"
    },
    {
     "id": "TEST21",
@@ -7117,6 +7112,10 @@
     {
      "text": "Ground word + page ladder merged",
      "who": "agent"
+    },
+    {
+     "text": "Ground camera B + a camera option",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7285,14 +7284,6 @@
     {
      "text": "3D cage + 3 ropes (CAGEART1)",
      "who": "claude"
-    },
-    {
-     "text": "Your pick: ground camera (Q-459)",
-     "who": "operator"
-    },
-    {
-     "text": "CAGEWALK1: walk to the fence",
-     "who": "agent"
     },
     {
      "text": "Career map redrawn (CAREERMAP2)",
@@ -7932,7 +7923,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "Lean 4cd3b9fc9",
- "next_action": "Collect NWGREY3 (wt/nwgrey1) and CLINCH1 (wt/clinch1) when they land; his ground camera (Q-S294-459) -> wire it; CAREERMAP2; then CLINCH2 (the page and the game for knees / elbows / cuts) on his yes to the map; CAGEWALK1 and MENUFILM1 when a full worktree and RAM are free.",
+ "next_action": "Collect NWGREY3 (wt/nwgrey1), CLINCH1 (wt/clinch1) and CAGEWALK1 (wt/cage3d1) when they land; CAREERMAP2; then CLINCH2 (the page and the game for knees / elbows / cuts) on his yes to the map; MENUFILM1 when a full worktree is free.",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {

@@ -8,7 +8,7 @@ correction layer in scripts/fight3d.)
 
 ## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
 
-## STATE: .exe v0.609.26 (Builds/, 10 Dec ~19:45, check Builds/VERSION.txt): 3D fight in a cage incl. the ground, camera B, hands on the kicks, the open
+## STATE: .exe v0.609.27 (Builds/, 10 Dec ~20:15, check Builds/VERSION.txt): 3D fight in a cage incl. the ground, camera B, hands on the kicks, the open
 guard and mount re-picked); online test: published v0.609.26 in S612 (check the PUBLISHED line of publish_test_page.py; 3D is .exe only).
 - RULES: LIVE 1.9; TEST 2.1 on the rules row. LIVE only on his yes.
 - 3D fight: FIGHT3D1/2 + camera B + CAGE3D1 (cage) + GROUND3D1 (ground on our men, ladder strip, ground camera A by default).
@@ -50,7 +50,14 @@ guard and mount re-picked); online test: published v0.609.26 in S612 (check the 
   READCARD 7/7, Read premium 10.9 -> 11.4; BJJ now edges all three on this seed set - watch it). docs/GROUNDLADDER1_RESULT.md.
   Left: no still of the word on the real 3D fight screen (the worker's windowed run crashed at start); the game ladder's small
   outlined words under the boxes are hard to read (real_ground_godot.png) - a look pass. mmaduel_rules_match_test was run by the
-  worker (1088 bouts), not re-run after the merge. wt/cage3d1 is FREE (full, imported): use it for CAGEWALK1.
+  worker (1088 bouts), not re-run after the merge.
+- GROUND CAMERA (92b2e2833, v0.609.27): his Q-S294-459 "B low side-on" + C598 "add option to select camera make A default"
+  (C598 came first; his later board answer picked B, so B is the default): SETTINGS > Ground camera ABOVE / LOW SIDE / 3/4
+  (setting key groundcam, PC3DGround.cam_mode). Lens B stands back (the sitting mount keeps its head). OPEN: from B the lens
+  looks THROUGH the near fence on side control / back - the chain-link crosses the men (docs/groundpick/camera_b.jpg); the
+  fence fade (RopeFade.clear in PC3DGround.place_cam) must clear every side between the lens and the pair.
+- The ops board's PLAY bar is ONE row (his "noneed to have these 2 times on the board"): the TRY TEST buttons are removed
+  (ops/Tools/opsboard/roadmap.html). Do not add them back.
 - ActorCore "Lowcut R" is a low PUNCH, not a kick (foot rises 9 cm) - ops/research/ACTORCORE_S602.md corrected. There is no
   bought low kick; the Mixamo take stays (its own arm swing is fine once the hold is off it).
 - Tools: tools/kick_sheet.gd (a baked .res take, from= / to= window, flip=1 back view), tools/fight3d1_stills.gd move=<take>
@@ -63,19 +70,17 @@ guard and mount re-picked); online test: published v0.609.26 in S612 (check the 
   implentation and more features": wt/clinch1 (sparse cone: proto ops docs tools tests scripts), branch clinch1, tab "CLINCH1".
   A design map + greybox probe + fixed-plan grid + two critics (depth 7). Result docs/CLINCH1_RESULT.md, map docs/CLINCH1_MAP.md.
   When it passes: show him the map and numbers on the board, then brief CLINCH2 (page + 3D game: takes, clinch stance, cuts).
+- CAGEWALK1 (ops/research/TASK_CAGEWALK1.md): wt/cage3d1 (full), branch cagewalk1, tab "CAGEWALK1", launched 20:03. Also owns
+  the near-fence fade for ground cameras B / C (PC3DGround.place_cam). Result docs/CAGEWALK1_RESULT.md.
 A tab is closed only at its idle prompt (the DONE line comes before its commit).
 
 ## NEXT (in order)
-1. His ground camera answer Q-S294-459 (A high top-down / B low side-on / C three-quarter high) -> wire it in PC3DGround
-   (`cam_mode`); for B fit the lens to an upright mount.
-2. CAGEWALK1 (ops/research/TASK_CAGEWALK1.md, written S612): a man on the fence stands on the fence. Its worktree is READY:
-   GONE - the retire job took wt/cagewalk1 at 18:42 (no live_runs row; nothing lost). Make a new full worktree + seed it
-   when it is launched. NOT launched in S612: RAM read 85-86% once he started a game (ArcheAge 8.6 GB) beside two workers. Launch when the
-   watchdog reads RAM under 75%, with a live_runs row (worktree + branch) or the retire job takes the worktree.
+1. The fence in front of ground camera B (see DONE: GROUND CAMERA) and the ladder's small words: a look pass.
+2. (CAGEWALK1 is running - see RUNNING.)
 3. MENUFILM1 (ops/research/TASK_MENUFILM1.md): our 3D men behind the menus.
 4. Queue rows as on the board (TEST21, REVIEW609 Ziva, NWBUILD1 ...).
 
-## OPEN ON THE BOARD: Q-S294-459 ground camera. (Q-S294-460 answered: knees and elbows NOW, deep.) Waiting on him too: his eye on the kick and ground stills (8787/review);
+## OPEN ON THE BOARD: nothing unanswered (Q-459 B, Q-460 knees and elbows NOW, deep). Waiting on him too: his eye on the kick and ground stills (8787/review);
 the cards sheet is done.
 
 ## SEATS / PC
@@ -92,5 +97,5 @@ the cards sheet is done.
 - The hidden-desktop runner prints nothing of Godot's output unless `--log=<file>`; a headless run of a stills tool hangs on
   its picture wait. `godot_slot.py run` of a hidden-desktop job can end "Segmentation fault" after the still is saved (rc
   noise: check the file).
-- E: 124 GB free. Worktrees: wt/nwgrey1 (NWGREY3, busy), wt/cage3d1 (FREE, full), wt/clinch1 (CLINCH1, busy, sparse),
+- E: 124 GB free. Worktrees: wt/nwgrey1 (NWGREY3, busy), wt/cage3d1 (CAGEWALK1, busy, full), wt/clinch1 (CLINCH1, busy, sparse),
   wt/ZIVA_LEAN (Ziva's, protected). The stage of S612 was shipped (`agent_comms.py ship`, 68f6c8a5ae09).

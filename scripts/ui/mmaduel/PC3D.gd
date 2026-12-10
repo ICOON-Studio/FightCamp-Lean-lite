@@ -80,6 +80,8 @@ func _init() -> void:
 
 ## the ring, as Replay3D builds it: our own viewport, the stage (the v2 player on), the MD takes, the knockdown replay
 func build(host) -> void:
+	if host != null and host.has_method("setting"):
+		Ground.cam_mode = str(host.setting("groundcam", "B"))   # S612: his ground camera (SETTINGS > Ground camera)
 	u = host
 	if stage != null:
 		return

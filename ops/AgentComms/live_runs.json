@@ -83,6 +83,18 @@
    "eta": "4-8 h",
    "title": "Knees, elbows and a real clinch: grips, cuts and the doctor, ground elbows - the design map, measured first, two critics",
    "brief": "ops/research/TASK_CLINCH1.md"
+  },
+  "CAGEWALK1": {
+   "id": "CAGEWALK1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, terminal tab of S612)",
+   "worktree": "E:/FightCamp/wt/cage3d1",
+   "branch": "cagewalk1",
+   "started": "2026-12-10T20:03",
+   "eta": "4-6 h",
+   "title": "A man on the fence stands on the fence: the 3D pair walks there; the near fence cleared for the ground camera",
+   "brief": "ops/research/TASK_CAGEWALK1.md"
   }
  },
  "codex_budget": {

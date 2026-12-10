@@ -1,4 +1,5 @@
-S612 build (10 Dec, evening) - THE CAGE, THE GROUND IN 3D, HANDS ON THE KICKS (game v0.609.26; the 3D is in the .exe only; the ladder and the word are on the page too)
+S612 build (10 Dec, evening) - THE CAGE, THE GROUND IN 3D, HANDS ON THE KICKS (game v0.609.27; the 3D is in the .exe only; the ladder and the word are on the page too)
+N000. THE GROUND CAMERA is your pick B (low from the side). SETTINGS > Ground camera switches it: ABOVE / LOW SIDE / 3/4.
 N00. ON THE GROUND, pick RULES - TEST 2.1: his hidden ATTACK says STRIKE, PASS, SUBMIT or TAKEDOWN (your "Yes, ladder + words"),
     and the ladder shows the road on top, the finishes, and the bottom man's ways out. All 10 balance checks pass with it.
 N0. LAND A PUNCH OR A KICK: the hit is an impact in the 3D scene now - streaks thrown back off him, a ring on a power shot,
@@ -9,7 +10,6 @@ N2. The MMA fight stands in a real CAGE (eight sides, chain-link, padded posts);
 N3. THE GROUND IN 3D: take him down (Wrestler) or pull guard (BJJ) - takedowns, guards, side control, mount, the back, submissions
     and stand-ups play on the two men, with a ladder under them (Guard -> Half -> Side -> Mount -> Back).
     In the open guard the top man kneels over him, in the mount he sits up on him (both re-picked today).
-    Your pick is waiting on the board: the ground camera (A high top-down / B low side-on / C three-quarter high).
 
 S611 build (10 Dec) - YOUR FIGHT IN 3D, TEST 2.1, A CLEAR RING, FEET ON THE FLOOR (game v0.609.18, page v0.609.18 without the 3D)
 M1. YOUR FIGHT IN 3D (your "Yes, go 3D"): pick your cards as before - our 3D men play what they decided (jabs on the glove, kicks on
