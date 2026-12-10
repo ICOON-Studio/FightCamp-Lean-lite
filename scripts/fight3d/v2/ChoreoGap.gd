@@ -2,7 +2,7 @@ extends RefCounted
 ## FIGHTPLAYER2 (S512, scope 3b): the DISTANCE PLAN of one exchange, pure. The choreographer hands it the marks it has
 ## decided (each punch's contact time and the gap its take is for, a hit man knocked back, the round script's step in /
 ## step out) and this lays the feet's work between them the way a coach counts it:
-##   REST out of reach (R.REST_M) whenever no punch is near;
+##   REST out of reach (R.rest_m) whenever no punch is near;
 ##   a CREEP before an attack when there is time for it (both edge in to one step from the punch's distance);
 ##   the STEP IN that ends as the punch lands (the puncher's own, STEP_IN_M: one step a viewer can count);
 ##   inside a burst the pair shifts between one take's distance and the next only for a quick follow-up; with
@@ -43,6 +43,7 @@ const EASE_OUT_MPS := 0.8     # ... this fast
 const POCKET_M := 1.25         # past the jab and the other man's glove: where the pair waits between the punches of one burst
 const POCKET_WAIT_S := 1.0    # (0.55 left no time to step back in: the plan missed the next punch's distance on 6 of 40 seeds) a wait this long inside a burst is spent at the pocket, not chest to chest
 const POCKET_MIN_M := 0.10    # a step out to the pocket shorter than this is not worth taking
+const RANGE_LEAD_S := 0.15     # FIGHT3D2: a turn's change of range starts this long after the turn's beats begin
 const MIN_RAMP_S := 0.12      # no move is shorter than this
 ## S528 (C434: "why the fighter do not walk ?"): a move a viewer counts as a step is played as a captured step take
 ## (StepPlay), and a boxing step takes its time: the foot leaves, travels, lands. The step out and the ease back to
@@ -56,6 +57,19 @@ static func build(marks: Array, t0: float, t1: float, gap0: float, log: Array) -
 	var cur_t := t0
 	var cur_g := gap0
 	var n := marks.size()
+	# FIGHT3D2 (S611): the pair stood at the last turn's range; this turn's is rest_m - a whole step (or two) there first,
+	# when nothing of this turn's comes before it (a punch, a step card, a knock makes the distance itself)
+	var d0 := R.rest_m - gap0
+	if absf(d0) >= STEP_COUNT_M:
+		var first := t1
+		for m0 in marks:
+			first = minf(first, float((m0 as Dictionary)["t"]))
+		var dur := maxf(absf(d0) / EASE_OUT_MPS, STEP_S)
+		if first - t0 >= RANGE_LEAD_S + dur + 0.5:
+			_to(out, t0 + RANGE_LEAD_S, gap0, "")
+			_to(out, t0 + RANGE_LEAD_S + dur, R.rest_m, "both")
+			cur_t = t0 + RANGE_LEAD_S + dur
+			cur_g = R.rest_m
 	for i in n:
 		var m: Dictionary = marks[i]
 		var kind := str(m.get("kind", "contact"))
@@ -69,10 +83,10 @@ static func build(marks: Array, t0: float, t1: float, gap0: float, log: Array) -
 			cur_g = mg
 		elif kind == "step_in" or kind == "step_out":
 			var next_c := _next_contact(marks, i)
-			if cur_g < R.CREEP_M - 0.05 or (next_c >= 0.0 and next_c - mt < 1.0) or mt - STEP_S < cur_t:
+			if cur_g < R.creep_m() - 0.05 or (next_c >= 0.0 and next_c - mt < 1.0) or mt - STEP_S < cur_t:
 				continue   # in range already, or a punch is about to make the distance itself
 			_to(out, mt - STEP_S, cur_g, "")
-			_to(out, mt, R.CREEP_M if kind == "step_in" else R.REST_M, mover)
+			_to(out, mt, R.creep_m() if kind == "step_in" else R.rest_m, mover)
 			cur_t = mt
 			cur_g = float(out[-1][1])
 		else:
@@ -90,8 +104,19 @@ static func build(marks: Array, t0: float, t1: float, gap0: float, log: Array) -
 					cur_g = line
 					cur_t = c_end
 				else:
-					a_dur = maxf((cur_g - mg) / R.GAP_SPEED_MPS, MIN_RAMP_S)
+					# FIGHT3D2 (S611): no room for the creep - the step in takes all the time there is (up to the creep's own
+					# pace), never the quickest by default: from the LONG rest (2.1 m) the quickest lunge moved the head
+					# 12-14 cm a picture through the punch's take (player2_test JUMPS 23 v 7 at MID)
+					a_dur = maxf((cur_g - mg) / R.GAP_SPEED_MPS, minf(end - cur_t - 0.12, (cur_g - mg) / CREEP_MPS))
+					a_dur = maxf(a_dur, MIN_RAMP_S)
 					a_start = end - a_dur
+				if a_start < cur_t and _turn_back(out, end, mg):
+					# FIGHT3D2 (S611): the step out before it was going further than this punch's step in can undo (the
+					# wider rest: seed 16 asked 0.69 m in 0.20 s) - it turns back where the step in still makes the punch
+					cur_t = float(out[-1][0])
+					cur_g = float(out[-1][1])
+					a_dur = maxf((cur_g - mg) / R.GAP_SPEED_MPS, MIN_RAMP_S)
+					a_start = maxf(end - a_dur, cur_t)
 				if a_start < cur_t:
 					log.append("gap: late step in at %.2f (%.2f m in %.2f s)" % [mt, cur_g - mg, maxf(end - cur_t, 0.0)])
 					a_start = cur_t
@@ -154,11 +179,11 @@ static func _after(out: Array, marks: Array, i: int, mt: float, t1: float) -> vo
 	var wait := INF if nxt.is_empty() else float(nxt["t"]) - mt
 	var ls := maxf(mt + (HURT_S if hurt != "" else HOLD_S), float(out[-1][0]))
 	if wait >= R.BURST_GAP_S:
-		if g >= R.REST_M - 0.05:
+		if g >= R.rest_m - 0.05:
 			return
-		var s1 := g if knocked and hurt == "" else maxf(minf(from + (HURT_OUT_M if hurt != "" else STEP_OUT_M), R.REST_M), g)
+		var s1 := g if knocked and hurt == "" else maxf(minf(from + (HURT_OUT_M if hurt != "" else STEP_OUT_M), R.rest_m), g)
 		var d1 := maxf((s1 - g) / LEAVE_MPS, _whole(s1 - g)) if s1 > g + 0.005 else 0.0
-		var d2 := maxf((R.REST_M - s1) / EASE_OUT_MPS, _whole(R.REST_M - s1)) if s1 < R.REST_M - 0.005 else 0.0
+		var d2 := maxf((R.rest_m - s1) / EASE_OUT_MPS, _whole(R.rest_m - s1)) if s1 < R.rest_m - 0.005 else 0.0
 		if ls + d1 + EASE_OUT_WAIT_S + d2 > t1:
 			return
 		_to(out, ls, g, "")
@@ -167,7 +192,7 @@ static func _after(out: Array, marks: Array, i: int, mt: float, t1: float) -> vo
 		if d2 > 0.0:
 			_to(out, ls + d1 + EASE_OUT_WAIT_S, s1, "")
 			# S531: the OTHER man opens the rest of the distance (film 9: 90 steps a minute; two men each shuffling 5-10 cm)
-			_to(out, ls + d1 + EASE_OUT_WAIT_S + d2, R.REST_M, "b" if hitter == "a" else ("a" if hitter == "b" else "both"))
+			_to(out, ls + d1 + EASE_OUT_WAIT_S + d2, R.rest_m, "b" if hitter == "a" else ("a" if hitter == "b" else "both"))
 		return
 	var gn := maxf(float(nxt["gap"]), R.MIN_GAP_M)
 	if wait >= POCKET_WAIT_S and g < POCKET_M - 0.08:
@@ -183,6 +208,35 @@ static func _after(out: Array, marks: Array, i: int, mt: float, t1: float) -> vo
 	var hold_end := clampf(float(nxt["t"]) - LEAD_S - need, mt, mt + HOLD_S)
 	if hold_end > mt + 0.03:
 		_to(out, hold_end, g, "")
+
+
+## FIGHT3D2: the plan's last move opens the gap (a leave, an ease to rest) and the step in to `mg` by `end` cannot follow
+## it at R.GAP_SPEED_MPS: cut that move where it turns back in time (its end point moved earlier and nearer). False when
+## the last move is not a move out, or even its start leaves no time.
+static func _turn_back(out: Array, end: float, mg: float) -> bool:
+	if out.size() < 2:
+		return false
+	var a: Array = out[-2]
+	var b: Array = out[-1]
+	var ta := float(a[0])
+	var tb := float(b[0])
+	var ga := float(a[1])
+	var gb := float(b[1])
+	if gb <= ga + 0.005 or tb <= ta:
+		return false
+	var room := func(x: float) -> float: return end - x - (lerpf(ga, gb, (x - ta) / (tb - ta)) - mg) / R.GAP_SPEED_MPS - MIN_RAMP_S * 0.5
+	if room.call(ta + MIN_RAMP_S) < 0.0:
+		return false
+	var lo := ta + MIN_RAMP_S
+	var hi := tb
+	for k in 24:
+		var mid := (lo + hi) * 0.5
+		if room.call(mid) >= 0.0:
+			lo = mid
+		else:
+			hi = mid
+	out[-1] = [lo, lerpf(ga, gb, (lo - ta) / (tb - ta)), b[2]]
+	return true
 
 
 ## The shortest a move of `m` metres may take: a whole step when a viewer can count it as one.
@@ -209,7 +263,7 @@ static func _to(out: Array, t: float, g: float, who: String) -> void:
 
 static func at(plan: Array, t: float) -> float:
 	if plan.is_empty():
-		return R.REST_M
+		return R.rest_m
 	if t <= float(plan[0][0]):
 		return float(plan[0][1])
 	for i in range(1, plan.size()):
@@ -260,7 +314,7 @@ static func faults(plan: Array, contacts: Array, t1: float) -> Array:
 			if absf(float(c) - t) < 1.5 + R.BURST_GAP_S * 0.5:
 				near = true
 		var g := at(plan, t)
-		if not near and (g < R.REST_M - 0.36 or g > R.REST_M + 0.3):
+		if not near and (g < R.rest_m - 0.36 or g > R.rest_m + 0.3):
 			bad.append("not at rest at %.2f (%.2f m)" % [t, g])
 		t += 0.25
 	return bad

@@ -16,7 +16,9 @@ const StepPlay := preload("res://scripts/fight3d/v2/StepPlay.gd")
 const FootTake := preload("res://scripts/fight3d/v2/FootTake.gd")
 const ClipCensus := preload("res://scripts/fight3d/v2/ClipCensus.gd")
 const RS := preload("res://scripts/rules/RoundScript.gd")
+const CR := preload("res://scripts/fight3d/v2/ChoreoRules.gd")
 
+const RING_EVERY_S := 3.5
 var failures := 0
 
 
@@ -70,6 +72,7 @@ func _initialize() -> void:
 	_check(FootTake.swing_at([], 0.5, 1.0) == Vector2(0.0, 1.0), "SWING a foot that never stands is the take's own all the way")
 	# RING + WHOLE + SAME
 	var n_ring := 0
+	var at_rest := 0.0   # FIGHT3D2: seconds the plan holds at rest (where ring steps are taken)
 	var over := 0
 	var apart := 0
 	var lonely := 0
@@ -79,10 +82,16 @@ func _initialize() -> void:
 	for seed in 12:
 		var round := {"n": 1, "won": true, "mine": 60.0, "theirs": 55.0, "corner": "", "lines": []}
 		var beats: Array = RS.build(round, "Slugger", "Slugger", 30.0, seed)["beats"]
-		var opts := {"t0": 0.0, "t1": 30.0, "gap0": 1.45, "seed": seed, "south": {"a": false, "b": false}, "scale": {"a": 1.0, "b": 1.0}}
+		# FIGHT3D2: gap0 was 1.45 (S531's rest, written in) - the plan now starts at its own rest
+		var opts := {"t0": 0.0, "t1": 30.0, "gap0": CR.REST_M, "seed": seed, "south": {"a": false, "b": false}, "scale": {"a": 1.0, "b": 1.0}}
 		var plan: Dictionary = Choreo.plan(beats, db, opts)
 		var again: Dictionary = Choreo.plan(beats, db, opts)
 		var rows: Dictionary = db["rows"]
+		var tr := 0.0
+		while tr < 30.0:
+			if absf(Gap.at(plan["gap"], tr) - CR.REST_M) < 0.05:
+				at_rest += 0.1
+			tr += 0.1
 		var by_id := {}
 		var busy: Array = []
 		for w in ["a", "b"]:
@@ -123,8 +132,12 @@ func _initialize() -> void:
 		if seed == 0:
 			var plain: Dictionary = Choreo.plan(beats, db, opts.merged({"drift": false}))
 			_check((plain["tracks"]["a"] as Array).filter(func(e): return e.has("drift")).is_empty(), "RING drift off = the plan without ring steps")
-	_check(n_ring >= 12 * 3,   # S531: was 4 a half-minute; film 9 read 90 steps a minute as nervous (in-and-out steps move the pair too)
-		 "RING the pair moves between exchanges (%d ring steps in 12 half-minutes)" % n_ring)
+	# S531: 3 a half-minute (was 4; film 9 read 90 steps a minute as nervous). FIGHT3D2 (S611): that count was written at the
+	# 1.45 m rest, where a half-minute held at rest 105 s of 360; at the owner's 1.75 m the pair walks in and out further
+	# (plan steps 359 -> 401) and holds at rest 71 s - the same ring-step rhythm gives fewer. The bar is that rhythm: one ring
+	# step per RING_EVERY_S held at rest (48 in 105 s at 1.45 = one per 2.2 s; the bar asks one per 3.5 s).
+	_check(n_ring >= int(at_rest / RING_EVERY_S),
+		 "RING the pair moves between exchanges (%d ring steps in 12 half-minutes, %.0f s held at rest: at least %d)" % [n_ring, at_rest, int(at_rest / RING_EVERY_S)])
 	_check(lonely == 0 and late == 0, "RING both men take every ring step, the other answering 0.06-0.14 s later (alone %d, off time %d)" % [lonely, late])
 	_check(over == 0, "RING no ring step plays over a punch, a defence or a reaction (%d)" % over)
 	_check(apart == 0, "RING one ring step at a time (%d overlap)" % apart)

@@ -98,6 +98,7 @@ export function recovery(st, f) {
   r -= (f.fat >= 3 ? 1 : 0) + (f.fat >= 5 ? 1 : 0) + (winded(f) ? 1 : 0) + f.ribPen;
   if (R.cageBite) r -= CG.recMinus(st, f.idx); // CAGE1: less breath back on the cage
   if (R.nwThr) r += NW.recPlus(st, f); // NWGREY1 CAR7
+  if (R.nwCar) r += NW.carPlus(st, f); // NWGREY2 live Cardio
   return Math.max(R.recFloor && !(R.recFloorStanding && st.ground) ? R.recFloor : 0, r); // recFloorStanding: the floor only on the feet // S610 RECFLOOR (owner: "second turn in a row without breath, this not balanced"): penalties slow, never freeze
 }
 export const gassed = (f) => f.fat >= 3;

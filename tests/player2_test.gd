@@ -8,7 +8,8 @@ extends SceneTree
 ##   SLIDE    a standing foot travels under 1 m in a 30 s exchange
 ##   FLOOR    no ball or ankle goes more than SINK_M under where it stands in his guard (S540 MOTIONRULERS1: human_feet_test's
 ##            bar, carried here when that ruler of the old player left the nightly list)
-##   REST     with no punch within 1.5 s the pelvises are at the edge of range (ChoreoRules.REST_M - 0.22 .. + 0.3: past the longest jab's 1.04 m)
+##   REST     with no punch within 1.5 s the pelvises are out of reach (REACH_EDGE_M: past the longest jab's 1.04 m) and no
+##            further than the plan's rest + 0.3 (ChoreoRules.rest_m; `-- rest=2.1` plays a rules range's distance)
 ##   APART    no head inside the other man's head or chest
 ##   COUNTS   the plan lands what the round landed
 ##   HANDS    while a man is hit his wrists stay near their guard distance to his head (the guard goes with the head)
@@ -44,6 +45,7 @@ const HZ := 60.0
 const ON_M := 0.12
 const SINK_M := 0.03
 const SINK_BONES := ["LeftToes", "RightToes", "LeftFoot", "RightFoot"]
+const REACH_EDGE_M := 1.10   # FIGHT3D2: past the longest jab's 1.04 m (pelvis to pelvis), the REST floor
 const HANDS_M := 0.12        # a hit man's wrist may be this much further from his head than in his guard
 ## FP2POSE1 (owner C454: "where the fuck is he looking at"): a boxer's eyes stay on the target through a cross, the chin
 ## behind the punching shoulder - the face a few degrees off the other man, not riding the shoulders (the raw take: 76).
@@ -264,6 +266,8 @@ func _initialize() -> void:
 			sd = int(str(a).substr(5))
 		if str(a).begins_with("rounds="):
 			rounds = int(str(a).substr(7))
+		if str(a).begins_with("rest="):   # FIGHT3D2: the plan's rest (ChoreoRules.rest_m: a rules range's distance), e.g. rest=2.1
+			R.rest_m = float(str(a).substr(5))
 	Player2.force = true
 	FightClips.untouched = true
 	st = Stage.new()
@@ -360,6 +364,8 @@ func _initialize() -> void:
 				pd[0] = int(pd[0]) - 1
 				if int(pd[0]) == 2 and str(pd[1]["result"]) == "lands" and R.is_straight(str(pd[1]["move"])):
 					straight.append(Match.straight(self, int(pd[2]), str(pd[3])))   # the picture of the contact
+					if show:
+						print("  straight %6.2f %s %s %s gap %.2f aim %.2f: %.0f%%" % [float(pd[1]["t"]), pd[1]["who"], pd[1]["move"], pd[1]["take"], float(pd[1]["gap"]), float(p2._aim[int(pd[2])].last_m), float(straight[-1]) * 100.0])
 				var tg: Vector3 = _target(1 - int(pd[2]), bool(pd[4]))
 				var g1: Vector3 = st.glove_front(int(pd[2]), str(pd[3]))
 				var g0: Vector3 = glove_at[int(pd[2])][str(pd[3])]
@@ -467,7 +473,11 @@ func _initialize() -> void:
 	_debt(jumps == 0, jumps <= 6 * rounds, "JUMPS no head moves over 12 cm in 1/30 s outside a contact (%d; guard %d)" % [jumps, 6 * rounds])
 	_debt(float(slide[0]) <= 1.0 * rounds and float(slide[1]) <= 1.0 * rounds, maxf(float(slide[0]), float(slide[1])) <= 6.0 * rounds, "SLIDE a standing foot travels under 1 m an exchange (%.2f / %.2f over %d; guard 6 m: 5 until S537 KNEEROOT1 gave a punch its own feet back, docs/KNEEROOT1_RESULT.md)" % [float(slide[0]), float(slide[1]), rounds])
 	_check(float(deep[0]) <= SINK_M, "FLOOR no ball or ankle goes more than %.0f cm under where it stands in his guard (deepest %.1f cm, %s; %d frames over)" % [SINK_M * 100.0, float(deep[0]) * 100.0, deep[1], int(deep[2])])
-	_check(not rest.is_empty() and float(rest[0]) >= R.REST_M - 0.35 and float(rest[-1]) <= R.REST_M + 0.3, "REST out of reach between bursts (%.2f..%.2f m)" % [float(rest[0]) if not rest.is_empty() else 0.0, float(rest[-1]) if not rest.is_empty() else 0.0])
+	# FIGHT3D2 (S611): the floor was REST_M - 0.35 = 1.10 m with the 1.45 m rest - the longest jab's 1.04 m and 6 cm; at the
+	# owner's 1.75 m it asked 1.40, and the walk in from the wider rest (its creep starts more than 1.5 s before the punch)
+	# reads 1.31 there - out of reach all the same. The floor is the reach it was written for, the ceiling the plan's own rest
+	# (or REST_M, where Player2 stands the pair before the first plan: `rest=1.4` walks in from there).
+	_check(not rest.is_empty() and float(rest[0]) >= REACH_EDGE_M and float(rest[-1]) <= maxf(R.rest_m, R.REST_M) + 0.3, "REST out of reach between bursts (%.2f..%.2f m; out of reach %.2f, rest %.2f)" % [float(rest[0]) if not rest.is_empty() else 0.0, float(rest[-1]) if not rest.is_empty() else 0.0, REACH_EDGE_M, R.rest_m])
 	_check(not react_d.is_empty() and away_n == 0, "HANDS a hit man's wrists stay within %.2f m of their guard distance to his head (%d of %d frames over, worst %+.2f m)" % [HANDS_M, away_n, react_d.size(), away_worst])
 	_check(inside == 0, "APART no head inside the other man (%d frames)" % inside)
 	print("PLAYER2 failures=%d" % failures)

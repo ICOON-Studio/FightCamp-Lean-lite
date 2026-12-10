@@ -15,13 +15,13 @@ const BeatFire := preload("res://scripts/fight3d/BeatFire.gd")
 const BeatClips := preload("res://scripts/fight3d/BeatClips.gd")
 const KnockdownReplay := preload("res://scripts/fight3d/KnockdownReplay.gd")
 const REPLAY_IN_FIGHT := false   # S611: see _fall
-## S611: hip-to-hip range a kick lands from (a game distance: the leg has room, nobody passes through the other man)
-const KICK_GAP_M := {"md_low_kick": 1.2, "md_roundhouse": 1.3, "md_head_kick": 1.35, "md_teep": 1.4, "md_spin_back_kick": 1.3, "md_knee_short": 0.75}
 const Player2 := preload("res://scripts/fight3d/v2/Player2.gd")
+const CR := preload("res://scripts/fight3d/v2/ChoreoRules.gd")
 const FightClips := preload("res://scripts/fight3d/FightClips.gd")
 const FightSfx := preload("res://scripts/audio/FightSfx.gd")
 const MDBeatList := preload("res://scripts/fight3d/md/MDBeatList.gd")
 const MDTakes := preload("res://scripts/fight3d/md/MDTakes.gd")
+const Kick := preload("res://scripts/ui/mmaduel/PC3DKick.gd")   # FIGHT3D2: each kick's own range, the turn's range
 const PCStage := preload("res://scripts/ui/mmaduel/PCStage.gd")
 const HF := preload("res://scripts/ui/mmaduel/PCHitFx.gd")
 const SHOW := preload("res://scripts/ui/mmaduel/PCShow.gd")
@@ -132,6 +132,7 @@ func ready3d() -> bool:
 
 func _exit_tree() -> void:
 	Engine.time_scale = 1.0
+	CR.rest_m = CR.REST_M   # the boxing replay and the tests rest at the plain distance
 
 
 ## u.render's last step: 3D while they stand (or one is down), the 2D ground pictures / mat on the ground
@@ -286,6 +287,8 @@ func run(_host = null) -> void:
 			by[int(b.line)] = []
 		by[int(b.line)].append(b)
 	if stage.v2 != null:
+		var rg: String = Kick.turn_range(u.snaps, from, log.size())   # FIGHT3D2: the pair rests at the rules' range
+		CR.rest_m = CR.rest_for(rg) if rg != "" else CR.rest_m
 		stage.v2.queue(B.beats.filter(func(b): return str(b.kind) in ["punch", "step"]), t, float(B.seconds))
 	while u.shown < log.size():
 		await _hold()
@@ -386,9 +389,9 @@ func _fire(b: Dictionary) -> float:
 			return ct
 		"kick":
 			var wait := 0.0
-			if stage.v2 != null:   # S611 (owner: "you stand the fighters way too close", "fix the fckin clipping"): the kick's own range first
-				var kg: float = float(KICK_GAP_M.get(str(b.move), 1.3))
-				wait = clampf(absf(float(stage.v2.pair.gap()) - kg) / 2.0, 0.0, 0.6)
+			if stage.v2 != null and Kick.hold:   # S611 (owner: "you stand the fighters way too close", "fix the fckin clipping"): the kick's own range first
+				var kg: float = Kick.range_for(stage, k, b)
+				wait = clampf(absf(float(stage.v2.pair.gap()) - kg) / 2.0 * 1.3, 0.0, 0.6)   # FIGHT3D2: x1.3 - the pair's 2 m/s close is eased (a low kick from CLOSE started 5 cm short of its room)
 				(stage.v2.pair as RefCounted).call("hold", kg, float(stage.v2.t) + wait + 1.8)
 			if wait <= 0.0:
 				var dt0: float = _kick_go(b.duplicate(), k)

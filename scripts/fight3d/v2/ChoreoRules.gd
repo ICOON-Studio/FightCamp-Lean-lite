@@ -15,6 +15,27 @@ const ClipCensus := preload("res://scripts/fight3d/v2/ClipCensus.gd")
 ## fights from there", 1.32 "gloves touching; stand 1.4-2.0 m"). It is 1.45 and is not tuned to a round's words again.
 const REST_M := 1.75          # rest: out of reach. S611 owner: "you stand the fighters way too close , i do not carte what your research says, fi x the fcking distance for a game" (was 1.45)
 const CREEP_M := 1.35         # the step in before an exchange (S611 owner: was 1.2 - too close)
+## FIGHT3D2 (S611, TASK_FIGHT3D2 item 1): THE RULES' RANGE ON SCREEN. The MMA duel's settled range (LONG / MID / CLOSE) is where
+## the pair rests between exchanges - a GAME distance (the owner: "fix the fcking distance for a game"), three distances a
+## viewer tells apart, nobody inside the other man's body at any of them (CLOSE: heads about 1.25 m apart in the guard).
+## REST_M is MID; rest_m is the rest the plan being built uses (PC3D sets it to the turn's range before it queues the beats;
+## the boxing replay and every test leave it at REST_M).
+## LONG 2.0, not 2.1: from 2.1 the walk in before a punch did not fit the beat pace (tests/player2_test.gd -- rest=2.1: feet
+## slide 12.6 m a minute over the 12 m guard; at 2.0: 11.7, every ruler held).
+const RANGE_REST_M := {"LONG": 2.00, "MID": 1.75, "CLOSE": 1.40}
+static var rest_m: float = REST_M
+
+
+## The rest distance (hips to hips) for a rules range; an unknown range is MID.
+static func rest_for(range_name: String) -> float:
+	return float(RANGE_REST_M.get(range_name, REST_M))
+
+
+## The step in before an exchange, never further out than the rest itself (at CLOSE the pair is there already).
+static func creep_m() -> float:
+	return minf(CREEP_M, rest_m)
+
+
 const MIN_GAP_M := 0.45       # never closer than this (S611: 0.75 made the plan jump 2-3 m/s between bursts - the clipping he saw was the kick, fixed by PC3D KICK_GAP_M)
 const GAP_SPEED_MPS := 2.4    # max gap change rate (S611: 1.6 with the wider rest made the plan jump; a lunge step is 2-3 m/s)
 const BURST_GAP_S := 2.2      # contacts closer than this are one burst: the pair stays in range between them

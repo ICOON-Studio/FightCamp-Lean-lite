@@ -25,6 +25,7 @@ export function startActivation(st) {
   for (const cd of f.cooldown) { cd.rem -= 1; if (cd.rem <= 0) f.discard.push(cd.iid); else still.push(cd); }
   f.cooldown = still;
   f.sta = Math.min(st.rules.maxSta, f.sta + recovery(st, f));
+  if (st.rules.nwCar) f.nwCarN = (f.nwCarN || 0) + 1; // NWGREY2 live Cardio: his turns
   f.ribPen = 0;
   if (st.rules.sigStyle) sigStart(st, a); // SIGNATURE1: chain reset, Rhythm, Control drain
   if (CB.on(st)) CB.turnStart(st, a); // COMEBACK1: the chance arms while he is behind, disarms when he is not
