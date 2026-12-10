@@ -6,13 +6,13 @@
   "id": "S612",
   "owner": "claude",
   "updated": "2026-12-10",
-  "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); the hit effect rebuilt in 3D (HITFX3D1, his 'that looks silly'); .exe v0.609.25; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written.",
+  "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); the hit effect rebuilt in 3D (HITFX3D1, his 'that looks silly'); .exe v0.609.25; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written. His Q-460 'add knees and elbows now i expect deep implentation and more features': CLINCH_SCOPE_S612 + CLINCH1 launched (grips, knees, elbows, cuts with the doctor, ground elbows - measured first, two critics).",
   "last_working_commit": "Lean 4cd3b9fc9",
   "verified_playable": "Builds/FightCamp.exe v0.609.24 10 Dec: md_kickarm / md_ground3d / md_clip ground / md_beatlist PASS on main.",
-  "next_action": "Collect NWGREY3 (wt/nwgrey1, tab NWGREY3) and GROUNDLADDER1 (wt/cage3d1, tab GROUNDLADDER1) when they land; his ground camera (Q-S294-459) -> wire it; CAREERMAP2 (his 'can you improve it more ?' on the career map picture); his answer on knees and elbows (Q-460); then CAGEWALK1 (brief written) and MENUFILM1 in the first free full worktree.",
+  "next_action": "Collect NWGREY3 (wt/nwgrey1), GROUNDLADDER1 (wt/cage3d1) and CLINCH1 (wt/clinch1) when they land; his ground camera (Q-S294-459) -> wire it; CAREERMAP2; then CLINCH2 (the page and the game for knees / elbows / cuts) on his yes to the map; CAGEWALK1 and MENUFILM1 when a full worktree and RAM are free.",
   "next_acceptance": "The 3D fight he plays in the .exe: hands on the kicks, the ground poses read right, a man on the fence stands on the fence; his eye closes each.",
   "incomplete_blocked": "Cage beats: caption only until CAGEWALK1. ARMSTRAIGHT 88 v 90. Camera B on the ground cuts the sitting mount's head (fit the ground lens when Q-459 is wired). The low kick's foot stops ~10 cm short of his leg on a blocked kick.",
-  "awaiting_operator": "Q-S294-459 ground camera; Q-S294-460 knees and elbows now or later; his eye on the hit effect sheet (8787/review)."
+  "awaiting_operator": "Q-S294-459 ground camera; his eye on the hit effect sheet (8787/review)."
  },
  "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
  "assessment": {
@@ -2750,7 +2750,7 @@
    "id": "S612",
    "date": "2026-12-10",
    "model": "Fable 5.2",
-   "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); the hit effect rebuilt in 3D (HITFX3D1, his 'that looks silly'); .exe v0.609.25; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written."
+   "summary": "S612: his markup 'where are his hands ?' fixed - the 3D kicks show the hands (KICKARM1: the guard hold pinned the kicking-side arm on every right-leg kick; md_kickarm_test 26 pass); his ask 'an excel with all our cards ... and the other games' - docs/allcards/ALL_CARDS.xlsx + .html (5,163 cards, ours + 6 games); the ground poses that read wrong re-picked (GROUNDPICK1: open guard 591, mount 352, 0 frames inside); the hit effect rebuilt in 3D (HITFX3D1, his 'that looks silly'); .exe v0.609.25; NWGREY3 and GROUNDLADDER1 (step 2 + the page ladder) running in terminal tabs; TASK_CAGEWALK1 written. His Q-460 'add knees and elbows now i expect deep implentation and more features': CLINCH_SCOPE_S612 + CLINCH1 launched (grips, knees, elbows, cuts with the doctor, ground elbows - measured first, two critics)."
   }
  ],
  "blocked_on_operator": [],
@@ -5961,6 +5961,12 @@
     "who": "Opus 5.5 console worker (PC, terminal tab of S612)",
     "started": "2026-12-10T17:01",
     "run": "GROUNDLADDER1"
+   },
+   {
+    "title": "Knees, elbows and a real clinch: grips, cuts and the doctor, ground elbows - the design map, measured first, two critics",
+    "who": "Opus 5.5 console worker (PC, terminal tab of S612)",
+    "started": "2026-12-10T19:00",
+    "run": "CLINCH1"
    }
   ],
   "next": [
@@ -5970,9 +5976,10 @@
     "title": "The career map redrawn as a road you can read in 10 seconds (your \"can you improve it more ?\")"
    },
    {
-    "id": "KNEEELBOW",
-    "who": "owner",
-    "title": "Your pick: knees and elbows now, after the fight lock, or with the Muay Thai deck"
+    "id": "CLINCH2",
+    "who": "console worker",
+    "title": "Knees, elbows, grips and cuts on the page and in the 3D game (after the map passes and your yes)",
+    "after": "CLINCH1"
    },
    {
     "id": "CAGEWALK1",
@@ -7292,10 +7299,6 @@
     {
      "text": "Career map redrawn (CAREERMAP2)",
      "who": "claude"
-    },
-    {
-     "text": "Your pick: knees + elbows (Q-460)",
-     "who": "operator"
     }
    ],
    "session": "S612",
@@ -7931,7 +7934,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "Lean 4cd3b9fc9",
- "next_action": "Collect NWGREY3 (wt/nwgrey1, tab NWGREY3) and GROUNDLADDER1 (wt/cage3d1, tab GROUNDLADDER1) when they land; his ground camera (Q-S294-459) -> wire it; CAREERMAP2 (his 'can you improve it more ?' on the career map picture); his answer on knees and elbows (Q-460); then CAGEWALK1 (brief written) and MENUFILM1 in the first free full worktree.",
+ "next_action": "Collect NWGREY3 (wt/nwgrey1), GROUNDLADDER1 (wt/cage3d1) and CLINCH1 (wt/clinch1) when they land; his ground camera (Q-S294-459) -> wire it; CAREERMAP2; then CLINCH2 (the page and the game for knees / elbows / cuts) on his yes to the map; CAGEWALK1 and MENUFILM1 when a full worktree and RAM are free.",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {

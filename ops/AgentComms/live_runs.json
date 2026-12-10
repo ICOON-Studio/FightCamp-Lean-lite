@@ -83,6 +83,18 @@
    "eta": "3-5 h",
    "title": "Ground: the STRIKE / PASS / SUBMIT word under his ATTACK (measured first) and the position ladder on the page",
    "brief": "ops/research/TASK_GROUNDLADDER1.md"
+  },
+  "CLINCH1": {
+   "id": "CLINCH1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, terminal tab of S612)",
+   "worktree": "E:/FightCamp/wt/clinch1",
+   "branch": "clinch1",
+   "started": "2026-12-10T18:50",
+   "eta": "4-8 h",
+   "title": "Knees, elbows and a real clinch: grips, cuts and the doctor, ground elbows - the design map, measured first, two critics",
+   "brief": "ops/research/TASK_CLINCH1.md"
   }
  },
  "codex_budget": {

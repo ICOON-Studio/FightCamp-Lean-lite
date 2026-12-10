@@ -57,19 +57,23 @@ guard and mount re-picked); online test v0.609.17 (the page; 3D is .exe only - t
   STRIKE / PASS / SUBMIT / TAKEDOWN word as rule key tellGround, measured first on TEST 2.1), the ladder on the page, the word
   in the game if the gates hold. Collect: read the tab and the diff, check_workflow, merge by diff, tests (mmaduel_screen,
   mmaduel_rules_match, check_web), stills opened, version line, export, publish_test_page.py (page work).
+- CLINCH1 (ops/research/TASK_CLINCH1.md + CLINCH_SCOPE_S612.md), his Q-S294-460 "add knees and elbows now i expect deep
+  implentation and more features": wt/clinch1 (sparse cone: proto ops docs tools tests scripts), branch clinch1, tab "CLINCH1".
+  A design map + greybox probe + fixed-plan grid + two critics (depth 7). Result docs/CLINCH1_RESULT.md, map docs/CLINCH1_MAP.md.
+  When it passes: show him the map and numbers on the board, then brief CLINCH2 (page + 3D game: takes, clinch stance, cuts).
 A tab is closed only at its idle prompt (the DONE line comes before its commit).
 
 ## NEXT (in order)
 1. His ground camera answer Q-S294-459 (A high top-down / B low side-on / C three-quarter high) -> wire it in PC3DGround
    (`cam_mode`); for B fit the lens to an upright mount.
 2. CAGEWALK1 (ops/research/TASK_CAGEWALK1.md, written S612): a man on the fence stands on the fence. Its worktree is READY:
-   E:/FightCamp/wt/cagewalk1 (full, seeded, branch cagewalk1 from b006b9aa4; `git fetch` + rebase on origin/main before the
-   launch). NOT launched in S612: RAM read 85-86% once he started a game (ArcheAge 8.6 GB) beside two workers. Launch when the
+   GONE - the retire job took wt/cagewalk1 at 18:42 (no live_runs row; nothing lost). Make a new full worktree + seed it
+   when it is launched. NOT launched in S612: RAM read 85-86% once he started a game (ArcheAge 8.6 GB) beside two workers. Launch when the
    watchdog reads RAM under 75%, with a live_runs row (worktree + branch) or the retire job takes the worktree.
 3. MENUFILM1 (ops/research/TASK_MENUFILM1.md): our 3D men behind the menus.
 4. Queue rows as on the board (TEST21, REVIEW609 Ziva, NWBUILD1 ...).
 
-## OPEN ON THE BOARD: Q-S294-459 ground camera; Q-S294-460 knees and elbows. Waiting on him too: his eye on the kick and ground stills (8787/review);
+## OPEN ON THE BOARD: Q-S294-459 ground camera. (Q-S294-460 answered: knees and elbows NOW, deep.) Waiting on him too: his eye on the kick and ground stills (8787/review);
 the cards sheet is done.
 
 ## SEATS / PC
@@ -86,5 +90,5 @@ the cards sheet is done.
 - The hidden-desktop runner prints nothing of Godot's output unless `--log=<file>`; a headless run of a stills tool hangs on
   its picture wait. `godot_slot.py run` of a hidden-desktop job can end "Segmentation fault" after the still is saved (rc
   noise: check the file).
-- E: 124 GB free. Worktrees: wt/nwgrey1 (NWGREY3, busy), wt/cage3d1 (GROUNDLADDER1, busy), wt/cagewalk1 (ready, no run yet),
+- E: 124 GB free. Worktrees: wt/nwgrey1 (NWGREY3, busy), wt/cage3d1 (GROUNDLADDER1, busy), wt/clinch1 (CLINCH1, busy, sparse),
   wt/ZIVA_LEAN (Ziva's, protected). The stage of S612 was shipped (`agent_comms.py ship`, 68f6c8a5ae09).
