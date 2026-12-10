@@ -4568,7 +4568,7 @@
       "path": "_sent/2026-12-10_1547_cage3d1_the_mma_cage_in_the_3d_fight_cam/fence.png",
       "text": "Looks fine",
       "at": "2026-12-10T13:48:51Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "id": "C596"
     },
     {
@@ -4576,7 +4576,65 @@
       "path": "media:_sent/2026-12-10_0340_fight3d1_your_fight_in_our_3d_ring_head_/kick_blocked.png",
       "text": "MARKUP: 1 marks -> Feedback/2026-12-10-01/README.md",
       "at": "2026-12-10T13:49:18Z",
-      "seen_by_claude": false
+      "seen_by_claude": true
+    },
+    {
+      "path": "_sent/2026-12-10_1656_ground3d1_the_ground_fight_in_3d_three_c/cams_sheet.jpg",
+      "text": "add option to select camera make A default",
+      "at": "2026-12-10T14:59:52Z",
+      "seen_by_claude": true,
+      "id": "C598",
+      "addressed": "cited by 92b2e2833 2026-12-10"
+    },
+    {
+      "path": "_sent/2026-12-10_1654_roundhouse_and_head_kick_after_the_hands/roundhouse_head_kick_after.png",
+      "text": "Looks fine",
+      "at": "2026-12-10T15:00:16Z",
+      "seen_by_claude": true,
+      "id": "C599"
+    },
+    {
+      "id": "C600",
+      "path": "media:_sent/2026-12-10_0340_fight3d1_your_fight_in_our_3d_ring_head_/head_hit.png",
+      "text": "MARKUP: 1 marks -> Feedback/2026-12-10-02/README.md",
+      "at": "2026-12-10T15:01:44Z",
+      "seen_by_claude": true
+    },
+    {
+      "id": "C601",
+      "path": "media:_sent/2026-12-10_0340_fight3d1_your_fight_in_our_3d_ring_head_/kick_blocked.png",
+      "text": "MARKUP: 1 marks -> Feedback/2026-12-10-03/README.md",
+      "at": "2026-12-10T15:02:18Z",
+      "seen_by_claude": true
+    },
+    {
+      "path": "_sent/2026-12-10_0004_careermap1_the_career_mode_and_the_paths/map.png",
+      "text": "what do you think of it , can you improve it more ?",
+      "at": "2026-12-10T15:17:25Z",
+      "seen_by_claude": true,
+      "id": "C602",
+      "addressed": "cited by aebc680ed 2026-12-10"
+    },
+    {
+      "path": "_sent/2026-12-10_1649_low_kick_where_are_his_hands_before_afte/low_kick_before_after.png",
+      "text": "Looks fine",
+      "at": "2026-12-10T15:17:57Z",
+      "seen_by_claude": true,
+      "id": "C603"
+    },
+    {
+      "path": "_sent/2026-12-10_1713_ground_open_guard_top_man_kneeling_and_m/after.jpg",
+      "text": "Looks fine",
+      "at": "2026-12-10T15:18:23Z",
+      "seen_by_claude": true,
+      "id": "C604"
+    },
+    {
+      "path": "_sent/2026-12-10_0340_fight3d1_your_fight_in_our_3d_ring_head_/film_two_turns_20s.mp4",
+      "text": "Looks fine",
+      "at": "2026-12-10T15:19:12Z",
+      "seen_by_claude": true,
+      "id": "C605"
     }
   ]
 }

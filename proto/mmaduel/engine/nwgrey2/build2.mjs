@@ -52,6 +52,17 @@ VARIANTS.ECBF = { ...VARIANTS.ECB, fold: true, map: { ...VARIANTS.ECB.map, cardi
 // ECB2: ECB after its search (art means at 10 placed, all rules on: Boxing 49, BJJ 50, Wrestling 40, Kickboxing 38; one package point
 // moved an art 8-10 points from EC to ECB): Kickboxing gets its +1 Speed back, Wrestling +1 Speed.
 VARIANTS.ECB2 = { ...VARIANTS.ECB, fix: { ...VARIANTS.ECB.fix, KICKBOXING: { POW: 3, SPD: 1 }, WRESTLING: { WRS: 7, POW: 4, GND: 3, SPD: 1 } } };
+// NWGREY3 step 1 (grapplers that grow). G: today's four at the RUN-END level (todayAt 20 placed): each art's package is the one that
+// fits today's fighter engine-equivalently at 20 placed (the bars' equivalence ranges, nwgrey3/RESULT: Boxer max 36 = 10/10/4/2/6/4,
+// Kickboxer max 33 with accuracy held at 3, Cardio at 4 or less: live past 4) - +3 primary / +1 secondary, Kickboxing +1 Power only - so a
+// fresh fighter (9 placed) starts 11 below today.
+VARIANTS.G = { ...VARIANTS.ECB2, todayAt: 20, fix: { BOXING: { SPD: 3, POW: 1 }, KICKBOXING: { POW: 1 }, WRESTLING: { WRS: 3, POW: 1 }, BJJ: { GND: 3, IQ: 1 } } };
+// T6: ECB2's packages, plus a sixth tier for the grappler's own art bar: Wrestling (Wrestling art) / Ground (BJJ) run to 12 and read
+// stat 6 at 11-12, so a grappler's run-end points have somewhere to go.
+const half6 = (x) => Math.max(1, Math.min(6, Math.ceil(x / 2)));
+VARIANTS.T6 = { ...VARIANTS.ECB2, caps: { 'WRESTLING:WRS': 12, 'BJJ:GND': 12 }, map: { ...VARIANTS.ECB2.map, wrestling: (b) => half6(b.WRS), grappling: (b) => half6(b.GND) } };
+// GT6: both levers - G's packages (today's four at the run end) + T6's sixth tier for the grappler's own art bar
+VARIANTS.GT6 = { ...VARIANTS.G, caps: VARIANTS.T6.caps, map: VARIANTS.T6.map };
 // the pick (NWGREY2_RESULT.md): the default for every NWGREY2 tool and the check
 export const PICK = 'ECB2';
 export const START = () => VARIANTS[variant()].start;
@@ -60,7 +71,7 @@ export function statsOf(b) { const m = VARIANTS[variant()].map, s = {}; for (con
 export const fixedOf = (art, k) => { const f = VARIANTS[variant()].fix[art]; return Array.isArray(f) ? (k === ARTS[art].p ? f[0] : 0) + (k === ARTS[art].s ? f[1] : 0) : f[k] || 0; };
 export const floorOf = (art, k) => START() + fixedOf(art, k);
 // fold (step 3 arm CF): Cardio folded into Ring IQ - the Cardio bar takes no points, the engine's cardio reads Ring IQ
-export const capOf = (art, k) => (VARIANTS[variant()].fold && k === 'CAR' ? floorOf(art, k) : CAP);
+export const capOf = (art, k) => (VARIANTS[variant()].fold && k === 'CAR' ? floorOf(art, k) : (VARIANTS[variant()].caps && VARIANTS[variant()].caps[art + ':' + k]) || CAP);
 export const placedOf = (b, art) => BARS.reduce((n, k) => n + b[k] - floorOf(art, k), 0);   // the points the player placed
 // a build: { art, placed: { POW.. } } (points placed by the player); or { art, bars: {..} } (whole bars, e.g. today's four)
 export function bars(build) {

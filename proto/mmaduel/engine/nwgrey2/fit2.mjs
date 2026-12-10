@@ -2,12 +2,13 @@
 // and cap. todayBuilds(variant): the four at ONE placed count (the least placed count all four reach), each the least squared stat
 // error, ties to the lower Cardio. node nwgrey2/fit2.mjs [variant]   (run from proto/mmaduel/engine)
 import { readFileSync } from 'node:fs';
-import { BARS, ARTS, STATS, statsOf, floorOf, capOf, engineKey, placedOf, setVariant, variant, barsLine } from './build2.mjs';
+import { BARS, ARTS, STATS, statsOf, floorOf, capOf, engineKey, placedOf, setVariant, variant, barsLine, VARIANTS } from './build2.mjs';
 const C = JSON.parse(readFileSync(new URL('../content_v19.json', import.meta.url), 'utf8'));
 export function fits(art) {
   const t = C.fighters[ARTS[art].base].stats, key = engineKey(t), out = [];
   const rec = (i, b) => {
-    if (i === BARS.length) { const s = statsOf(b); if (engineKey(s) === key) out.push({ b: { ...b }, placed: placedOf(b, art), sq: STATS.reduce((n, k) => n + (s[k] - t[k]) ** 2, 0) }); return; }
+    if (i === BARS.length) { const s = statsOf(b); if (engineKey(s) === key && !(VARIANTS[variant()].todayAt != null && b.CAR > 4)) // NWGREY3 G: Cardio past 4 is live (a breath rate), so today's fit keeps it at 4 or less
+      out.push({ b: { ...b }, placed: placedOf(b, art), sq: STATS.reduce((n, k) => n + (s[k] - t[k]) ** 2, 0) }); return; }
     const k = BARS[i];
     for (let v = floorOf(art, k); v <= capOf(art, k); v++) { b[k] = v; rec(i + 1, b); }
   };
@@ -19,7 +20,9 @@ export function todayBuilds(v = variant()) {
   if (cache[v]) return cache[v];
   const F = Object.fromEntries(Object.keys(ARTS).map((a) => [a, fits(a)]));
   let P = null;
-  for (let p = 0; p <= 60 && P === null; p++) if (Object.values(F).every((l) => l.some((x) => x.placed === p))) P = p;
+  const at = VARIANTS[v].todayAt; // NWGREY3 G: today's four at a set placed count (the run end), not the least
+  if (at != null) P = Object.values(F).every((l) => l.some((x) => x.placed === at)) ? at : null;
+  for (let p = 0; p <= 60 && P === null && at == null; p++) if (Object.values(F).every((l) => l.some((x) => x.placed === p))) P = p;
   if (P === null) return (cache[v] = null);
   const out = {};
   for (const [a, l] of Object.entries(F)) {

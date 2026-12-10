@@ -11533,10 +11533,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-459_0_cams_sheet.jpg"
       ],
-      "answer": null,
+      "answer": "B low side-on",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-10T17:40:41Z",
+      "seen_by_claude": true,
+      "comment_only": false
     },
     {
       "id": "Q-S294-460",
@@ -11555,6 +11556,44 @@
       "note": "answered in chat S612: 'add knees and elbows now i expect deep implentation and more features'",
       "answered_at": "2026-12-10T16:48:02Z",
       "seen_by_claude": true
+    },
+    {
+      "id": "Q-S294-461",
+      "asked": "2026-12-10T19:57:35.917407+00:00",
+      "session": "S294",
+      "text": "Career map look: the painted top-down map (B), after your picture?",
+      "options": [
+        "Yes, the painted map",
+        "Keep the night road (A)",
+        "Change it more"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-461_0_city.png"
+      ],
+      "answer": "painted map but i do not see any brances for choices",
+      "note": null,
+      "answered_at": "2026-12-10T20:41:25Z",
+      "seen_by_claude": false,
+      "comment_only": true
+    },
+    {
+      "id": "Q-S294-462",
+      "asked": "2026-12-10T19:57:43.395002+00:00",
+      "session": "S294",
+      "text": "Two modes on the map (gyms, teachers, tournaments, events): which do we build first?",
+      "options": [
+        "Roguelike run first",
+        "Career first",
+        "Both together"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-462_0_q_modes_note.md"
+      ],
+      "answer": "Roguelike run first",
+      "note": null,
+      "answered_at": "2026-12-10T20:39:59Z",
+      "seen_by_claude": false,
+      "comment_only": false
     }
   ]
 }

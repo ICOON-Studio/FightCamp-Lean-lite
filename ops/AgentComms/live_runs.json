@@ -60,18 +60,6 @@
    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
    "brief": "ops/research/TASK_DEFENCE7.md"
   },
-  "NWGREY3": {
-   "id": "NWGREY3",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, terminal tab of S612)",
-   "worktree": "E:/FightCamp/wt/nwgrey1",
-   "branch": "nwgrey3",
-   "started": "2026-12-10T16:57",
-   "eta": "3-5 h",
-   "title": "Builds, round 3: grapplers that grow, skill trees and signature moves, the cap read against the best 20",
-   "brief": "ops/research/TASK_NWGREY3.md"
-  },
   "CLINCH1": {
    "id": "CLINCH1",
    "status": "running",

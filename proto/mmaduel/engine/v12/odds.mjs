@@ -6,6 +6,7 @@ import { stretch as rcStretch, staExtra as rcSta, hitMinus as rcHit } from '../d
 import * as CG from '../cage1/bite.mjs'; // CAGE1 (off unless rules.cageBite)
 import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rules.nwThr)
 import { atkMod } from '../answerrow1/ar1.mjs'; // ANSWERROW1 RS / BA tie-up (off unless a key is set)
+import { blocked as nwSigBlocked } from '../nwgrey3/sig3.mjs'; // NWGREY3 signatures (off unless rules.nwSig)
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const cardOf = (st, iid) => st.C[st.inst[iid]];
@@ -49,6 +50,7 @@ export function canPlay(st, pi, c) {
   if (c.once_act && f.onceAct.includes(c.id)) return false;
   if (c.once_round && f.onceRound.includes(c.id)) return false;
   if (c.once_fight && f.onceFight.includes(c.id)) return false;
+  if (c.nwSig && st.rules.nwSig && nwSigBlocked(st, pi, c)) return false; // NWGREY3 signature: cooldown, one a turn
   return legalNow(st, pi, c);
 }
 // Legal where the fight is now (checked again when a committed slot resolves; illegal = it fizzles).

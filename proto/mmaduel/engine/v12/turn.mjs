@@ -15,6 +15,7 @@ import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 (off unless rules.comeba
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
 import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rules.nwThr)
 import * as AR1 from '../answerrow1/ar1.mjs'; // ANSWERROW1 (off unless an ar1 key is set)
+import { turnStart as nwSigTurn } from '../nwgrey3/sig3.mjs'; // NWGREY3 signatures (off unless rules.nwSig)
 
 export const width = (c) => Math.max(1, c.ap);
 const hpSum = (st) => st.f[0].head + st.f[0].body + st.f[0].legs + st.f[1].head + st.f[1].body + st.f[1].legs; // S610 STANDNODMG
@@ -26,6 +27,7 @@ export function startActivation(st) {
   f.cooldown = still;
   f.sta = Math.min(st.rules.maxSta, f.sta + recovery(st, f));
   if (st.rules.nwCar) f.nwCarN = (f.nwCarN || 0) + 1; // NWGREY2 live Cardio: his turns
+  if (st.rules.nwSig) nwSigTurn(st, f); // NWGREY3 signatures: cooldowns tick on his own turn (before usedBasics is cleared)
   f.ribPen = 0;
   if (st.rules.sigStyle) sigStart(st, a); // SIGNATURE1: chain reset, Rhythm, Control drain
   if (CB.on(st)) CB.turnStart(st, a); // COMEBACK1: the chance arms while he is behind, disarms when he is not
