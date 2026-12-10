@@ -1,0 +1,471 @@
+extends Control
+## FIGHT3D1 (S611, owner Q-S294-456 "Yes, go 3D"): Puncher's Chance's fight shown by our 3D ring. The stage band of the fight
+## screen shows a SubViewport with our FightStage (the v2 player, FIGHTPLAYER2) and the two men in their MMA kit (BoxerBuild /
+## FightKit, as MMAGEAR1D); each turn's settled log becomes beats (scripts/fight3d/md/MDBeatList) played in order on the 3D
+## clock (REPLAY3D1's pace: 0.48 s a punch, 1.3 s an exchange, a knockdown with its slow replay; SPEED drives it) and the next
+## turn's choices open when the beats end. The click targets (his head / body / legs, you, the floor) are the 3D men's own
+## bones projected to the screen every frame (Camera3D.unproject_position), the hover tint on them.
+## The 3D never decides: the rules (scripts/rules/mmaduel) settled every line first. Standing, the clinch and a knockdown
+## are 3D; the ground stays the 2D mat / ground pictures until scope phase 4 (FIGHT3D_SCOPE_S611). Headless (tests) and
+## SETTINGS > Fight view: PICTURES keep the 2D stage (PCStage + PCArt, the control arm). Nothing new in scripts/fight3d
+## outside md/ (METHOD FIGHTPLAYER2) - this only FEEDS the shipped stage and BeatFire a beat list.
+
+const Stage := preload("res://scripts/fight3d/FightStage.gd")
+const BeatFire := preload("res://scripts/fight3d/BeatFire.gd")
+const BeatClips := preload("res://scripts/fight3d/BeatClips.gd")
+const KnockdownReplay := preload("res://scripts/fight3d/KnockdownReplay.gd")
+const Player2 := preload("res://scripts/fight3d/v2/Player2.gd")
+const FightClips := preload("res://scripts/fight3d/FightClips.gd")
+const FightSfx := preload("res://scripts/audio/FightSfx.gd")
+const MDBeatList := preload("res://scripts/fight3d/md/MDBeatList.gd")
+const MDTakes := preload("res://scripts/fight3d/md/MDTakes.gd")
+const PCStage := preload("res://scripts/ui/mmaduel/PCStage.gd")
+const HF := preload("res://scripts/ui/mmaduel/PCHitFx.gd")
+const SHOW := preload("res://scripts/ui/mmaduel/PCShow.gd")
+const D := preload("res://scripts/ui/mmaduel/PCDecor.gd")
+const BODIES := ["res://assets/models/metahuman/mh_boxer_01.glb", "res://assets/models/metahuman/mh_boxer_02.glb"]   # you (blue), him (red): the men the 2D pictures were rendered from (tools/pics2d_render.gd)
+const BAND := Vector2(1920, 640)   # the art's area: the ring painting's place (the HUD's panels sit over its top and bottom)
+const CLOSE_UP_S := 1.5
+const FLOOR_H := 70.0
+
+
+## what BeatFire reads off its view (FightView's names): the body map is told when a punch starts
+class NoBody extends RefCounted:
+	func land(_b: Dictionary, _at: float) -> void:
+		pass
+
+
+# ---- what BeatFire / KnockdownReplay read (FightView's names)
+var stage: Node3D = null
+var _vp: SubViewport
+var _amb_rng := RandomNumberGenerator.new()
+var t := 0.0
+var _profiles := {}
+var _stop := ""
+var main: Node = null
+var body := NoBody.new()
+var replay: Node = null
+var kd: Node = null
+var round_n := 1
+var _banner := Label.new()   # KnockdownReplay writes REPLAY here while the slow replay plays
+# ---- ours
+var u = null
+var on := false              # the 3D shows the fight now (standing, clinch, a man down)
+var ticking := true          # the beat clock runs (held while a round card / slam plays)
+var _beat := BeatFire.new()
+var fired: Array = []        # every beat handed on, in order (stills, probes)
+var shapes := {}             # head / body / legs on him, self on you: PCStage's shape lists, screen px
+var hover := ""
+var _tint: Control
+var _close_left := 0.0
+var _feet_y := 600.0
+var _last_ct := [-9.0, -9.0]   # each man's last strike contact on the clock (a knockdown falls on it)
+
+
+static func wanted(host) -> bool:
+	return DisplayServer.get_name() != "headless" and not host.instant and str(host.setting("view3d", "3d")) == "3d"
+
+
+func _init() -> void:
+	name = "Stage3D"
+	position = Vector2.ZERO
+	size = BAND
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	visible = false
+	_amb_rng.seed = 7
+
+
+## the ring, as Replay3D builds it: our own viewport, the stage (the v2 player on), the MD takes, the knockdown replay
+func build(host) -> void:
+	u = host
+	if stage != null:
+		return
+	if not is_inside_tree():
+		await tree_entered
+	var holder := SubViewportContainer.new()
+	holder.name = "View"
+	holder.stretch = true
+	holder.size = BAND
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(holder)
+	_vp = SubViewport.new()
+	_vp.own_world_3d = true
+	_vp.msaa_3d = Viewport.MSAA_4X
+	holder.add_child(_vp)
+	var was: Array = [Player2.force, FightClips.untouched]
+	Player2.force = true          # FIGHTPLAYER2: the v2 player is this view's default (`-- fightplayer2` path)
+	FightClips.untouched = true   # ... with the takes as the census measured them
+	stage = Stage.new()
+	_vp.add_child(stage)
+	stage.setup({"glb": BODIES[0], "corner": "blue", "game": "punchers_chance"}, {"glb": BODIES[1], "corner": "red", "game": "punchers_chance"})
+	Player2.force = was[0]
+	FightClips.untouched = was[1]
+	MDTakes.load_into(stage)
+	_banner.name = "Replay"
+	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_banner.position = Vector2(0, 250)
+	_banner.size = Vector2(BAND.x, 60)
+	_banner.add_theme_font_size_override("font_size", 44)
+	_banner.add_theme_color_override("font_outline_color", Color.BLACK)
+	_banner.add_theme_constant_override("outline_size", 10)
+	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_banner)
+	replay = KnockdownReplay.new()
+	replay.name = "KnockdownReplay"
+	add_child(replay)
+	replay.setup(self)
+	_tint = Control.new()
+	_tint.name = "Tint"
+	_tint.size = BAND
+	_tint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tint.draw.connect(_draw_tint)
+	add_child(_tint)
+	stage.broadcast(true)
+
+
+func ready3d() -> bool:
+	return stage != null and u != null
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+
+
+## u.render's last step: 3D while they stand (or one is down), the 2D ground pictures / mat on the ground
+func sync(s: Dictionary) -> void:
+	if u == null:
+		return
+	on = stage != null and s.ground == null
+	visible = on
+	u.stage.visible = not on
+	for n in ["RingBg", "Shade", "Cam"]:
+		var c: Control = u.art.get_node_or_null(n)
+		if c != null:
+			c.visible = not on
+	if on and u.arena != null:
+		u.arena.visible = false
+	mouse_filter = Control.MOUSE_FILTER_STOP if on and u.stage.armed else Control.MOUSE_FILTER_IGNORE
+	if not u.stage.armed:
+		hover = ""
+
+
+func _process(delta: float) -> void:
+	if stage == null:
+		return
+	if ticking:
+		t += delta
+	if stage.v2 != null:
+		stage.v2.clock(t, ticking)
+	if _close_left > 0.0:
+		_close_left -= delta
+		if _close_left <= 0.0:
+			stage.broadcast(true)
+	if on:
+		_project()
+		_tint.queue_redraw()
+
+
+# ---- the click targets, from the 3D men
+func _bone(i: int, bone: String) -> Vector3:
+	var skel: Skeleton3D = stage.boxers[i]["skel"]
+	var id := skel.find_bone(bone)
+	if id < 0:
+		return (stage.boxers[i]["node"] as Node3D).global_position + Vector3.UP * 1.0
+	return skel.global_transform * skel.get_bone_global_pose(id).origin
+
+
+func _px(w: Vector3) -> Vector2:
+	return stage.camera.unproject_position(w)
+
+
+## a man on the screen: his face, chest, hips, knees, feet (px) and how big he is drawn (px a metre)
+func man(i: int) -> Dictionary:
+	var head := _bone(i, "Head")
+	var neck := _bone(i, "Neck")
+	var face := head + (head - neck) * 0.7
+	var m := {"head": _px(face), "neck": _px(neck), "chest": _px(_bone(i, "Chest")), "hips": _px(_bone(i, "Hips")),
+		"kl": _px(_bone(i, "LeftLowerLeg")), "kr": _px(_bone(i, "RightLowerLeg")), "fl": _px(_bone(i, "LeftFoot")), "fr": _px(_bone(i, "RightFoot"))}
+	var ppm: float = (m.hips as Vector2).distance_to(m.neck) / 0.62
+	m["ppm"] = ppm
+	return m
+
+
+func _project() -> void:
+	var me: int = u.human
+	var H := man(1 - me)
+	var Y := man(me)
+	var hp: float = H.ppm
+	var yp: float = Y.ppm
+	shapes = {"head": [["c", H.head, maxf(16.0, 0.15 * hp)]], "body": [["l", H.neck.lerp(H.hips, 0.15), H.hips, maxf(30.0, 0.36 * hp)]],
+		"legs": [["l", H.hips, H.kl, maxf(18.0, 0.2 * hp)], ["l", H.kl, H.fl, maxf(14.0, 0.16 * hp)], ["l", H.hips, H.kr, maxf(18.0, 0.2 * hp)], ["l", H.kr, H.fr, maxf(14.0, 0.16 * hp)]],
+		"self": [["c", Y.head, maxf(16.0, 0.15 * yp)], ["l", Y.neck, Y.hips, maxf(30.0, 0.36 * yp)], ["l", Y.hips, Y.kl, maxf(18.0, 0.2 * yp)], ["l", Y.kl, Y.fl, maxf(14.0, 0.16 * yp)],
+			["l", Y.hips, Y.kr, maxf(18.0, 0.2 * yp)], ["l", Y.kr, Y.fr, maxf(14.0, 0.16 * yp)]]}
+	_feet_y = maxf(maxf(H.fl.y, H.fr.y), maxf(Y.fl.y, Y.fr.y))
+
+
+## the target under the mouse, in the page's layering: his head, body, legs, then you, then the floor
+func target_at(m: Vector2) -> String:
+	if shapes.is_empty():
+		return ""
+	for k in ["head", "body", "legs"]:
+		for sh in shapes[k]:
+			if PCStage._in(sh, m):
+				return k
+	for sh in shapes.self:
+		if PCStage._in(sh, m):
+			return "self"
+	if m.y > _feet_y - FLOOR_H and m.y < _feet_y + FLOOR_H:
+		return "floor"
+	return ""
+
+
+func _gui_input(e: InputEvent) -> void:
+	if u == null or not on:
+		return
+	var armed: bool = u.stage.armed
+	if e is InputEventMouseMotion:
+		var h: String = target_at(e.position) if armed else ""
+		if h != hover:
+			hover = h
+			mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if h != "" and (h == "self" or u.stage.enabled.has(h)) else Control.CURSOR_ARROW
+	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and armed:
+		var tg: String = target_at(e.position)
+		if tg != "":
+			accept_event()
+			u.on_target(tg)
+
+
+## HUDCLEAN1's soft tint ON the man under the mouse (gold on him, blue on you)
+func _draw_tint() -> void:
+	if not on or hover == "" or hover == "floor" or u == null or not u.stage.armed:
+		return
+	if hover == "self":
+		for sh in shapes.get("self", []):
+			_shape(sh, Color(0.24, 0.5, 0.88, 0.14), Color(0.55, 0.72, 1.0, 0.5))
+		return
+	if not u.stage.enabled.has(hover):
+		return
+	for sh in shapes.get(hover, []):
+		_shape(sh, Color(1.0, 0.82, 0.0, 0.16), Color(1.0, 0.82, 0.0, 0.6))
+
+
+func _shape(sh: Array, col: Color, edge: Color) -> void:
+	if sh[0] == "c":
+		_tint.draw_circle(sh[1], sh[2], col)
+		_tint.draw_arc(sh[1], sh[2], 0, TAU, 40, edge, 2.0, true)
+	else:
+		_tint.draw_line(sh[1], sh[2], col, sh[3], true)
+
+
+## where a hit lands on the man (px): his face, his ribs, his lead thigh
+func contact_pt(victim: int, zone: String) -> Vector2:
+	var m := man(victim)
+	if zone == "BODY":
+		return (m.chest as Vector2).lerp(m.hips, 0.45)
+	if zone == "LEGS":
+		return (m.hips as Vector2).lerp(m.kl, 0.6)
+	return m.head
+
+
+# ---- one turn: the settled lines played on the 3D clock (PCPlay.run's steps, the clip queue replaced by the beats)
+func run(_host = null) -> void:
+	var gen: int = u.play_gen
+	var log: Array = u.st.log
+	var from: int = u.shown
+	var s0: Dictionary = u.snaps[from] if from < u.snaps.size() else {}
+	var pos0: String = "STANDING" if s0.is_empty() or (s0.ground == null and s0.kd == null) else (str(s0.ground.pos) if s0.ground != null else "KNOCKDOWN")
+	ticking = true
+	Engine.time_scale = float(u.speed)
+	var B: Dictionary = MDBeatList.build(log, from, log.size(), u.names, t + 0.15, pos0)
+	var by: Dictionary = {}
+	for b in B.beats:
+		if not by.has(int(b.line)):
+			by[int(b.line)] = []
+		by[int(b.line)].append(b)
+	if stage.v2 != null:
+		stage.v2.queue(B.beats.filter(func(b): return str(b.kind) in ["punch", "step"]), t, float(B.seconds))
+	while u.shown < log.size():
+		await _hold()
+		if not is_instance_valid(u) or gen != u.play_gen or not is_inside_tree():
+			return
+		var i: int = u.shown
+		var ev: Dictionary = log[i]
+		var s: Dictionary = u.snaps[i]
+		var live: bool = not u.skip
+		if ev.t == "START" and u.bell and live:
+			u.render(s, null)
+			ticking = false
+			if u.opening:
+				await SHOW.opening(u)
+			await SHOW.round_slam(u, int(s.round))
+			ticking = true
+			u.bell = false
+		if ev.t == "START":
+			u.opening = false
+		if live:
+			await _until(float(B.at.get(i, t)))
+		D.apply(u, ev, s, false)
+		u.render(s, null)
+		for b in by.get(i, []):
+			if not u.skip:
+				await _until(float(b.t))
+			var ct := fire(b)
+			if ev.t == "SLOT" and str(b.kind) in ["punch", "kick"] and str(b.get("card", "")) != "counter":
+				var hj: Dictionary = HF.slot_hit(log, i)
+				if not hj.is_empty() and not u.skip:
+					await _until(ct)
+					u.decor.fx_done[hj.j] = true
+					fx(hj)
+		if live and (s.ground != null or (i > 0 and u.snaps[i - 1].ground != null)):
+			await _art_quiet(2200)   # the 2D ground pictures play out (scope phase 4 brings the ground to 3D)
+		if ev.t == "ROUND_END" and live:
+			ticking = false
+			await SHOW.round_card(u, s, int(ev.r))
+			ticking = true
+		if ev.t == "OVER" and live:
+			await _until(t + 1.2)
+			ticking = false
+			await SHOW.finish(u, u.st)
+			ticking = true
+		if gen != u.play_gen:
+			return
+		u.shown += 1
+	if not u.skip:
+		await _until(float(B.seconds))   # the next turn's choices open when the beats end
+		await _art_quiet(3000)
+	Engine.time_scale = 1.0
+	u.skip = false
+	if gen == u.play_gen:
+		u._done_playing()
+
+
+func _hold() -> void:
+	if not is_instance_valid(u):
+		return
+	while is_instance_valid(u) and u.paused and is_inside_tree():
+		Engine.time_scale = 0.0
+		await get_tree().process_frame
+	if is_instance_valid(u):
+		Engine.time_scale = float(u.speed)
+
+
+func _until(at: float) -> void:
+	while is_instance_valid(u) and t < at - 0.001 and not u.skip and is_inside_tree():
+		await get_tree().process_frame
+		await _hold()
+
+
+func _art_quiet(ms: int) -> void:
+	var t0: int = Time.get_ticks_msec()
+	while not u.art.quiet() and Time.get_ticks_msec() - t0 < ms and is_inside_tree() and not u.skip:
+		await get_tree().process_frame
+
+
+## one beat on the ring; the clock time of its contact (strikes, a fall) or now
+func fire(b: Dictionary) -> float:
+	var ct := _fire(b)
+	fired.append(b.merged({"ct": ct, "at": t}))
+	return ct
+
+
+func _fire(b: Dictionary) -> float:
+	var k := int(b.k)
+	match str(b.kind):
+		"punch", "step", "clinch", "breath":
+			var bf: Dictionary = b.duplicate()   # BeatFire writes contact_t / clip on it: the list stays the log's
+			_beat.fire(self, bf)
+			if str(b.kind) != "punch":
+				return t
+			var ct: float = float(bf.get("contact_t", _v2_contact(b)))
+			_last_ct[k] = ct
+			if bool(b.big) and str(b.result) == "lands":
+				_close(1 - k, ct)
+			return ct
+		"kick":
+			var dt := MDTakes.play(stage, get_tree(), k, str(b.move), str(b.result), str(b.def), bool(b.big), _amb_rng.randf())
+			_last_ct[k] = t + (dt if dt >= 0.0 else 0.3)
+			return float(_last_ct[k])
+		"count":
+			return _fall(k, str(b.get("stop", "")))
+		"rise":
+			stage.guard(k)
+		"bell":
+			for i in 2:
+				stage.guard(i)
+			stage.broadcast(true)
+			FightSfx.bell(false)
+		"end":
+			var win := BeatClips.pick(BeatClips.WIN, stage.has_move, _amb_rng.randf())
+			get_tree().create_timer(0.8, false).timeout.connect(func():
+				if is_instance_valid(stage) and not _down(k):
+					stage.play(k, win))
+	return t
+
+
+## the man down falls on the shot's own contact (BeatFire's count timed off its own punches; a kick and the v2 player's
+## punches are not its own, so the fall is timed here - after the hit reaction starts, never before it)
+func _fall(down: int, stop: String) -> float:
+	_stop = stop
+	var shot: float = float(_last_ct[1 - down])
+	var at: float = maxf(t, shot) + BeatFire.FALL_AFTER_S
+	var fall := BeatClips.pick(BeatClips.OUT if stop == "KO" else BeatClips.DOWN, stage.has_move, _amb_rng.randf())
+	get_tree().create_timer(at - t, false).timeout.connect(func():
+		if is_instance_valid(stage):
+			stage.play(down, fall, 1.0, BeatFire.FALL_FROM_S)
+			FightSfx.knockdown(BeatFire.FALL_ON_CANVAS_S))
+	if replay != null and shot > 0.0:
+		replay.knockdown(down, shot)
+	return at
+
+
+func _down(i: int) -> bool:
+	var clip := str((stage.boxers[i]["ap"] as AnimationPlayer).current_animation)
+	return clip.contains("knockout") or clip.contains("countdown")
+
+
+## the v2 player's own contact for a punch beat (its plan may slide a punch: ChoreoRules)
+func _v2_contact(b: Dictionary) -> float:
+	if stage.v2 == null or (stage.v2.plan as Dictionary).is_empty():
+		return float(b.t) + 0.35
+	var best := INF
+	for e in stage.v2.plan["tracks"][str(b.who)]:
+		if str(e.get("kind", "")) == "punch" and e.has("contact_t") and float(e.contact_t) >= float(b.t) - 0.05 and float(e.contact_t) < best:
+			best = float(e.contact_t)
+	return best if best < INF else float(b.t) + 0.35
+
+
+## a crit's close-up: the side lens on the hit man's head from its contact, CLOSE_UP_S long
+func _close(hit: int, ct: float) -> void:
+	get_tree().create_timer(maxf(0.0, ct - t - 0.15), false).timeout.connect(func():
+		if is_instance_valid(stage) and (replay == null or not replay.active()):
+			stage.close_up(hit)
+			_close_left = CLOSE_UP_S)
+
+
+## the hit's show at the 3D man's own spot (PCHitFx.fire, its point from the 3D men instead of the pictures)
+func fx(hj: Dictionary) -> void:
+	var victim := int(hj.victim)
+	var crit := bool(hj.crit)
+	var d := int(hj.d)
+	var pt := contact_pt(victim, str(hj.zone))
+	var sz: String = HF.size_of(d, crit)
+	var im = HF._sprite(u, "impact_" + sz, pt, {"jab": 90.0, "power": 140.0, "crit": 190.0}[sz])
+	im.rotation = deg_to_rad(randf_range(-30.0, 30.0))
+	im.scale = Vector2(0.35, 0.35)
+	var dur: float = (0.22 if sz == "jab" else 0.32) / HF.spd(u)
+	var tw: Tween = im.create_tween()
+	tw.tween_property(im, "scale", Vector2(1.08, 1.08), dur * 0.45)
+	tw.tween_property(im, "scale", Vector2(1.2, 1.2), dur * 0.55)
+	tw.parallel().tween_property(im, "modulate:a", 0.0, dur * 0.55)
+	tw.tween_callback(im.queue_free)
+	if sz != "jab":
+		HF.frame(u, 0.62 if crit else 0.42)
+	HF.shake(u, minf(14.0, 2.0 + d * 1.6 + (4.0 if crit else 0.0)))
+	if crit:
+		HF.crit_number(u, victim, d)
+	if hj.kd:
+		u.decor.kdFx = true
+		HF.knockdown_moment(u, pt)
+		u.arena.flash_crowd(10, 0.9)
+	elif crit:
+		u.arena.flash_crowd(4, 0.5)

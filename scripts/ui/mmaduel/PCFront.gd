@@ -359,8 +359,10 @@ func set_opt(key: String, v: String) -> void:
 			if v != host.rules_key:
 				host.set_rules(v)
 				host.save_settings()
-		"intro", "motion", "sound", "diff":
+		"intro", "motion", "sound", "diff", "view3d":
 			host.save_settings({key: v})
+			if key == "view3d":
+				host.apply_view()   # FIGHT3D1
 			if key == "motion":
 				bg.reduced = reduced()
 				bg.set_running(screen != "")

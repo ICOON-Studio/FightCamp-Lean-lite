@@ -196,7 +196,8 @@ static func settings(f, body: Control) -> void:
 		["Fight screen layout", rows.get("Fight screen layout", ""), "btn", "edithud", "EDIT LAYOUT"],
 		["Reset layout", rows.get("Reset layout", ""), "btn", "resethud", "SURE? RESET" if f._reset_armed else "RESET"],
 		["Motion", rows.get("Motion", ""), "seg", "motion", [["full", "FULL"], ["reduced", "REDUCED"]], str(u.setting("motion", "full"))]]],
-		["Sound", [["Sound", rows.get("Sound", ""), "seg", "sound", [["on", "ON"], ["off", "OFF"]], str(u.setting("sound", "on"))],
+		["View and sound", [["Fight view", "3D: our men in the ring play every exchange. Pictures: the drawn men.", "seg", "view3d", [["3d", "3D"], ["pictures", "PICTURES"]], str(u.setting("view3d", "3d"))],   # FIGHT3D1
+		["Sound", rows.get("Sound", ""), "seg", "sound", [["on", "ON"], ["off", "OFF"]], str(u.setting("sound", "on"))],
 		["Volume", "", "vol"]]]]
 	for ci in cols.size():
 		var x: float = 52.0 + ci * 515.0

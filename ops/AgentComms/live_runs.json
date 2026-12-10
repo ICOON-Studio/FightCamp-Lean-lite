@@ -60,19 +60,6 @@
    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
    "brief": "ops/research/TASK_DEFENCE7.md"
   },
-  "FEETFIX1": {
-   "id": "FEETFIX1",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c4 of S610, wt/kd20)",
-   "worktree": "E:/FightCamp/wt/kd20",
-   "branch": "feetfix1",
-   "started": "2026-12-09T19:10",
-   "eta": "3-5 h",
-   "title": "The waiting fighters' bare feet point down like a dancer's: fix the take, re-render",
-   "brief": "ops/research/TASK_FEETFIX1.md",
-   "note": " | merged S611 a8e09eabf (v0.609.17)"
-  },
   "ANSWERROW1": {
    "id": "ANSWERROW1",
    "status": "running",
@@ -110,14 +97,14 @@
   },
   "FIGHT3D1": {
    "id": "FIGHT3D1",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c3 of S611, wt/kd20 full checkout, branch fight3d1)",
    "started": "2026-12-10T02:12",
    "eta": "4-8 h (may pause at the weekly limit, resets 16:00)",
    "title": "Your fight shown in 3D: the beat list + the 3D view inside the fight screen (his 'Yes, go 3D')",
    "brief": "ops/research/TASK_FIGHT3D1.md",
-   "note": "Q-S294-456; scope ops/research/FIGHT3D_SCOPE_S611.md"
+   "note": "Q-S294-456; scope ops/research/FIGHT3D_SCOPE_S611.md | merged S611; gate = his eye"
   }
  },
  "codex_budget": {

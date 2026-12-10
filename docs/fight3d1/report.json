@@ -1,0 +1,184 @@
+{
+ "film_frames": 199,
+ "frames_dir": "C:/Users/user/AppData/Roaming/Godot/app_userdata/FightCamp/fight3d1_frames",
+ "seeds": [
+  "616",
+  "611",
+  "612",
+  "613",
+  "614"
+ ],
+ "shots": {
+  "close": {
+   "in_band": true,
+   "men": [
+    {
+     "feet_y": 488,
+     "head": [
+      788,
+      200
+     ],
+     "ppm": 195.1
+    },
+    {
+     "feet_y": 522,
+     "head": [
+      971,
+      250
+     ],
+     "ppm": 174.8
+    }
+   ],
+   "range": "CLOSE",
+   "t": 32.7
+  },
+  "head_hit": {
+   "in_band": true,
+   "men": [
+    {
+     "feet_y": 479,
+     "head": [
+      860,
+      196
+     ],
+     "ppm": 185.4
+    },
+    {
+     "feet_y": 481,
+     "head": [
+      1021,
+      204
+     ],
+     "ppm": 166.1
+    }
+   ],
+   "range": "LONG",
+   "t": 19.58
+  },
+  "hover_head": {
+   "head_target": "head",
+   "hover": "head",
+   "in_band": true,
+   "men": [
+    {
+     "feet_y": 482,
+     "head": [
+      895,
+      183
+     ],
+     "ppm": 187.6
+    },
+    {
+     "feet_y": 481,
+     "head": [
+      1021,
+      206
+     ],
+     "ppm": 165.5
+    }
+   ],
+   "range": "CLOSE",
+   "t": 3.71
+  },
+  "kick_blocked": {
+   "in_band": true,
+   "men": [
+    {
+     "feet_y": 471,
+     "head": [
+      909,
+      239
+     ],
+     "ppm": 130.8
+    },
+    {
+     "feet_y": 494,
+     "head": [
+      1059,
+      205
+     ],
+     "ppm": 174.4
+    }
+   ],
+   "range": "MID",
+   "t": 41.65
+  },
+  "knockdown": {
+   "in_band": true,
+   "men": [
+    {
+     "feet_y": 488,
+     "head": [
+      898,
+      184
+     ],
+     "ppm": 190.4
+    },
+    {
+     "feet_y": 470,
+     "head": [
+      1229,
+      468
+     ],
+     "ppm": 130.3
+    }
+   ],
+   "range": "MID",
+   "t": 13.57
+  },
+  "long": {
+   "in_band": true,
+   "men": [
+    {
+     "feet_y": 479,
+     "head": [
+      804,
+      194
+     ],
+     "ppm": 193.5
+    },
+    {
+     "feet_y": 477,
+     "head": [
+      1042,
+      204
+     ],
+     "ppm": 160.9
+    }
+   ],
+   "range": "LONG",
+   "t": 10.48
+  },
+  "mid": {
+   "in_band": true,
+   "men": [
+    {
+     "feet_y": 480,
+     "head": [
+      869,
+      185
+     ],
+     "ppm": 186.7
+    },
+    {
+     "feet_y": 488,
+     "head": [
+      1082,
+      201
+     ],
+     "ppm": 167.3
+    }
+   ],
+   "range": "MID",
+   "t": 3.14
+  }
+ },
+ "want": {
+  "close": "done",
+  "head_hit": "done",
+  "kick_blocked": "done",
+  "knockdown": "done",
+  "long": "done",
+  "mid": "done"
+ }
+}

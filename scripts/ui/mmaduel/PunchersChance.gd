@@ -17,6 +17,8 @@ const PCFront := preload("res://scripts/ui/mmaduel/PCFront.gd")
 const PLAY := preload("res://scripts/ui/mmaduel/PCPlay.gd")
 const A3 := preload("res://scripts/ui/mmaduel/PCAnswer3.gd")   # ANSWER3: the answer shields
 const RF := preload("res://scripts/ui/mmaduel/PCRuleFix.gd")   # RULEFIX1 B: an answer his hidden card forbade
+const P3D := preload("res://scripts/ui/mmaduel/PC3D.gd")   # FIGHT3D1: the fight in our 3D ring (the 2D stage stays for headless / PICTURES)
+var p3d = null
 
 const PCStage := preload("res://scripts/ui/mmaduel/PCStage.gd")
 const CLEAN := preload("res://scripts/ui/mmaduel/PCClean.gd")   # HUDCLEAN1: the stage cleared
@@ -42,6 +44,7 @@ func _ready() -> void:
 	art.add_child(arena)
 	art.move_child(arena, 2)   # over the ring picture, under the men (the page's #arena)
 	arena.build()
+	apply_view()
 	stage = PCStage.new()
 	stage.position = Vector2(0, 150)
 	stage.size = Vector2(1920, 490)
@@ -177,6 +180,8 @@ func start(you: String, him: String, seed_s: String, g: Dictionary = {}) -> void
 		c.queue_free()
 	if not instant:
 		snd.start()
+	if p3d != null:
+		p3d.build(self)   # FIGHT3D1: the ring is built once, when the first bout starts
 	_bots_until_human()
 	_play()
 
@@ -234,6 +239,9 @@ func _play() -> void:
 			D.apply(self, st.log[shown], snaps[shown], true)
 			shown += 1
 		_done_playing()
+		return
+	if p3d != null and p3d.ready3d():
+		p3d.run()   # FIGHT3D1: the turn's beats on the 3D clock
 		return
 	PLAY.run(self)
 
@@ -330,6 +338,26 @@ func render(s: Dictionary, qq) -> void:
 		_log_upto = upto
 		LOG.render(holders.flog, st.log, upto, self)
 	CLEAN.render(self, s, upto)
+	if p3d != null:
+		p3d.sync(s)
+
+
+## FIGHT3D1: SETTINGS > Fight view - 3D (default; the game needs a picture) or PICTURES (the 2D stage)
+func apply_view() -> void:
+	var want: bool = P3D.wanted(self)
+	if want and p3d == null:
+		p3d = P3D.new()
+		add_child(p3d)
+		move_child(p3d, art.get_index() + 1)   # over the ring painting, under every HUD part
+		if st != null:
+			p3d.build(self)
+	elif not want and p3d != null:
+		p3d.queue_free()
+		p3d = null
+		stage.visible = true
+		for n in ["RingBg", "Shade", "Cam"]:
+			if art.get_node_or_null(n) != null:
+				art.get_node(n).visible = true
 
 
 func rerender() -> void:

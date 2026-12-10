@@ -1,3 +1,14 @@
+S611 build (10 Dec) - YOUR FIGHT IN 3D, TEST 2.1, A CLEAR RING, FEET ON THE FLOOR (game v0.609.18, page v0.609.18 without the 3D)
+M1. YOUR FIGHT IN 3D (your "Yes, go 3D"): pick your cards as before - our 3D men play what they decided (jabs on the glove, kicks on
+    the leg, a knockdown falls). Click his head / body / legs on the 3D men. SETTINGS > Fight view: 3D or PICTURES.
+    Not yet: a closer camera, the distance you stand at, the cage, the ground in 3D (it shows the mat). Tell me if quitting crashes.
+M2. Pick RULES - TEST 2.1 (your play-through of TEST 2.0): the referee stands you up only after 5 turns in a row with no damage
+    (your rule); on your feet at least 1 breath back a turn; BREATHE is always in your hand (1 point, +2 breath, once a turn).
+    Stuck turns fall from 11% to under 4%. 9 of 10 balance checks (finishes 60.2 v the 60 cap, inside the noise). LIVE stays 1.9.
+M3. The fight screen is clear: the panels left the ring, the fight log is a window (LOG button or L).
+M4. The waiting men's bare feet stand on the balls, toes flat (the picture view).
+M5. The profile card: no style meter (it lives under the bars), SIGNATURE MOVE instead of OWN CARD; READ and MOMENTUM are meters.
+
 S608 build 6 (8 Dec, afternoon) - FASTER TURNS, WHY YOU LOST, A GENTLER START, TWO NEW TEST RULES (page v0.608.8, the same in the game)
 K1. Your hand is on screen: one click on a card puts it on your strip (a turn takes about 3 clicks, was 6.5). Cards you cannot play
     now sit under NOT NOW with the reason. An 8th card drops itself (the log says which).
