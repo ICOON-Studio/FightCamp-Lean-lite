@@ -72,18 +72,18 @@
    "title": "The fight scene, not the menus: lower ropes, bigger men, panels to tooltips / log window, card hovers, a Guard meter",
    "brief": "ops/research/TASK_HUDCLEAN1.md"
   },
-  "CAGE3D1": {
-   "id": "CAGE3D1",
-   "status": "done",
+  "GROUND3D1": {
+   "id": "GROUND3D1",
+   "status": "running",
    "seat": "claude",
    "agent": "Opus 5.5 SDK worker on API credit (his 'Run it now', S611)",
    "worktree": "E:/FightCamp/wt/cage3d1",
-   "branch": "cage3d1",
-   "started": "2026-12-10T14:30",
-   "eta": "3-6 h",
-   "title": "A real MMA cage in the 3D fight, 3 lower ropes for the ring, feet on the canvas",
-   "brief": "ops/research/TASK_CAGE3D1.md",
-   "note": "budget $15; log E:/FightCamp/tmp/cage3d1_sdk.log | merged c8bf871a3, cost $8.17"
+   "branch": "ground3d1",
+   "started": "2026-12-10T16:00",
+   "eta": "1-4 h",
+   "title": "The ground fight in 3D inside the cage, three ground cameras for your pick, the ground ladder (display)",
+   "brief": "ops/research/TASK_GROUND3D1.md",
+   "note": "budget $15; log E:/FightCamp/tmp/ground3d1_sdk.log"
   }
  },
  "codex_budget": {
