@@ -18,7 +18,7 @@
 - **Three points, three places** Every card costs action points and breath. A 2-point card takes two places, so a turn is one big card and a small one, or three small ones. Breath spent to 0 gives fatigue, and fatigue takes breath away for the rest of the fight.
 - **Where you stand decides what reaches** LONG, MID and CLOSE on the feet, then the clinch and the ground. Each strike reaches only some ranges. A step costs a place on the strip, so closing the distance and hitting in the same turn is a choice. (a strike one range out: +1 breath, -2 to hit (about 14%))
 - **The turn, in order** 1. Your breath comes back (1 a turn, +1 at Cardio 5, less when fatigued or your body is hurt). 2. You draw two cards. 3. You fill the strip and press GO: the points are taken as you lay the cards down. 4. GO plays your strip left to right; each card is decided before the next comes up, and it pays its breath as it plays. 5. At the end of the turn the hand drops back to seven, fatigue is charged once if your breath ended at 0 and you spent some, and focus, an opening, the chop tax, off balance and the Guard pool go. The ? strip tells you how many attacks are coming and of which kind, not which cards. (3 points, 3 places; draw 2, keep 7)
-- **His turn and your answers** On his turn you hold 2 answer for the whole turn: an answer card, Basic Cover or the Guard, against one of his attacks. Answer the first and the second attack usually comes in free. Read one of his ? and you earn a second answer for that same turn. (1 a turn, 2 with a Read spent)
+- **His turn and your answers** On his turn you hold one answer for the whole turn: an answer card, Basic Cover or the Guard, against one of his attacks. Answer the first and the second attack usually comes in free. Read one of his ? and a second answer opens for that same turn (2 at most). (1 a turn, 2 with a Read spent)
 - **Spend a Read or keep it** A Read turns a guess into a sure stop and a second answer, but you hold few of them and earning one costs a point of your own turn (Study Him). (start 1, 3 at most)
 - **Which bar to race** His head ends the fight and makes him miss; his body takes his breath; his legs take his steps and slips. Or take him down and climb the positions to a submission.
 
@@ -32,8 +32,8 @@
 ## 4. Resources
 
 - **Action Points** A turn holds 3 points of cards on 3 slots; a 2-point card takes 2 slots. How you get it: Every turn. (3 points, 3 places)
-- **Breath** Every card costs breath (the green number on it). A card you cannot pay is greyed out: TOO TIRED. Spend down to 0 and you gain 1 fatigue. How you get it: +1 at the start of each of your turns (+2 at Cardio 5), less when fatigued or your body is hurt. Recover Breath (click yourself on the stage) fills it faster and takes 1 fatigue off. (cap 10, start 8; +3 at the round break)
-- **Fatigue** Takes recovery away: 3+ = -1 breath a turn, 5+ = -2. How you get it: Comes from running out of breath; 1 off at each round break and with Recover Breath. (cap 6; -1 at the round break)
+- **Breath** Every card costs breath (the green number on it). A card you cannot pay is greyed out: TOO TIRED. End a turn at 0 after spending breath and you gain 1 fatigue. How you get it: +1 at the start of each of your turns (+2 at Cardio 5), less when fatigued or your body is hurt. Recover Breath (click yourself on the stage) fills it faster and takes 1 fatigue off. (cap 10, start 8; +3 at the round break)
+- **Fatigue** Takes recovery away: 3+ = -1 breath a turn, 5+ = -2. How you get it: +1 when you end a turn at 0 breath after spending some; 1 off at each round break and with Recover Breath. (cap 6; -1 at the round break)
 - **Momentum** Pays for the power cards (Pressure Burst, Chain Drive). How you get it: +1 when he answers your feint, +1 when the referee stands you up from the bottom; -1 at each round break; 3 at most. (cap 3; -1 at the round break)
 - **Read** Uncovers one ? of his turn: you see the exact card. A fitting answer card after a Read is a sure stop and hits him back 3. How you get it: Play Study Him (1 point, no breath, click yourself): +1 Read. You start with 1; 3 at most. (start 1, 3 at most)
 - **Answer** One answer for each of his turns: an answer card, Basic Cover or the Guard, against one of his attacks. A Read spent on that turn earns a second answer. (1, or 2 after a Read)
@@ -113,7 +113,7 @@
 - **Rattled** -1 to hit with every strike. How you get it: At HEAD 6 or less (the mark on the head bar). Stays: head does not heal in the fight.
 - **Winded** -1 breath back at the start of each turn. How you get it: At BODY 10 or less (the mark on the body bar).
 - **Limping** Steps back cost +1 breath; slips and step-outs -1. How you get it: At LEGS half or less (the mark on the legs bar).
-- **Gassed** -1 breath back a turn; at fatigue 5, -2. How you get it: At FATIGUE 3 (the fatigue meter then says -1 BREATH A TURN). Fatigue comes from spending your breath to 0.
+- **Gassed** -1 breath back a turn; at fatigue 5, -2. How you get it: At FATIGUE 3 (the fatigue meter then says -1 BREATH A TURN). Fatigue comes from ending a turn at 0 breath after spending some.
 - **Focus** Your next strike: + this much to hit. How you get it: From set-up cards (Focus). Gone after that strike or at the end of the turn.
 - **Opening** Your next strike: +1 to hit. How you get it: He did not answer your feint. Gone after that strike or at the end of the turn.
 - **Combo** Each landed strike this turn: +2% crit on the next, and combo cards hit harder. How you get it: Land strikes in a row in one turn. Back to 0 at your next turn.
@@ -160,7 +160,7 @@
 - **b2 Fatigue** Fatigue is charged once, at the end of a turn, and only when your breath ended at 0 and you spent breath that turn. Spent through three cards, it is still one fatigue. (cap 6, -1 at the bell)
 - **b3 What fatigue costs** Fatigue does not make cards dearer: it takes your breath back. At 3 an extra 1 a turn, at 5 another 1, and a winded body another 1, never below 0. (1 a turn, -1 at fatigue 3, -1 more at 5)
 - **c1 The fizzle** A card fizzles when the fight has moved out of its reach or its breath ran out behind it. Its points stay spent (they went at the strip), its breath is never taken, and it says why.
-- **d1 Answers** You hold 2 answer for each of his turns: an answer card, Basic Cover or the Guard. Answer once and a later attack is only offered after you spend a Read on that turn; there is never a third. (2 tokens a turn)
+- **d1 Answers** You hold up to 2 answers for each of his turns: an answer card, Basic Cover or the Guard. Answer once and a later attack is only offered after you spend a Read on that turn; there is never a third. (2 tokens a turn)
 - **d2 TAKE IT** Pass an attack and your answer is still there for a later attack of the same turn. Take the first and answer the second.
 - **d3 No attack, no question** A slot with no attack on it asks you nothing: no answer window opens.
 - **d4 The feint** Answered, a feint spends his answer and pays you 1 Momentum; unanswered, it leaves him open (+1 for your next strike to hit). (+1 Momentum or +1 to hit)

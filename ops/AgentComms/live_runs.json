@@ -101,14 +101,53 @@
   "GUARDCOST1": {
    "id": "GUARDCOST1",
    "status": "running",
-   "seat": "arena",
-   "agent": "Arena agent (cloud, free; chat 01a26507-997e-7de7-84d2-595da10501ed)",
+   "seat": "claude",
+   "agent": "Claude (S616) - node lane in terminal tab c4 of the S616 session (Arena part merged, PR 493)",
    "branch": "arena/a10501ed-fightcamp-lean-lite (public mirror)",
    "started": "2026-12-11T14:50",
    "eta": "1-2 h",
    "title": "The free Guard against a Guard that costs 1 breath (your \"yes measure the guard at 1 breath on arena\")",
    "brief": "ops/research/TASK_GUARDCOST1.md",
-   "note": "https://arena.ai/agent/01a26507-997e-7de7-84d2-595da10501ed . Collect: relay, read the diff, re-run its check here, re-measure on the full instrument before a number reaches him."
+   "note": "S616: Arena stopped on the 8% stuck line; the control showed it was LIVE 1.9s own 12.6% (free Guard) - merged, full pairs n=300 x 3 arms x 2 rule sets in E:/FightCamp/wt_tmp/GUARDCOST1 (lane1.log). Tables: node guardcost1/tables_gc1.mjs. https://arena.ai/agent/01a26507-997e-7de7-84d2-595da10501ed . Collect: relay, read the diff, re-run its check here, re-measure on the full instrument before a number reaches him."
+  },
+  "RUNPROBE2": {
+   "id": "RUNPROBE2",
+   "status": "running",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, free; chat 01a2651e-2d7b-7d5e-9089-e035a66a4262)",
+   "worktree": "",
+   "branch": "arena/a66a4262-fightcamp-lean-lite",
+   "started": "2026-12-11T14:45",
+   "eta": "1-3 h",
+   "title": "The run, round 2: a hard road skips healing, a tournament price, places with stakes, mouthguard +1 - the seven bars again",
+   "brief": "ops/research/TASK_RUNPROBE2.md",
+   "note": "https://arena.ai/agent/01a2651e-2d7b-7d5e-9089-e035a66a4262 . Collect: relay, read the diff and CI yourself, re-run its checks and the full-sample bars on the PC; two fresh critics (Dola / Antigravity) only if bars 1-5 pass."
+  },
+  "FENCE2": {
+   "id": "FENCE2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, terminal tab c1 of the S616 session)",
+   "worktree": "E:/FightCamp/wt/fence2",
+   "branch": "fence2",
+   "started": "2026-12-11T14:47",
+   "eta": "4-8 h",
+   "title": "On the fence: ground stays inside, a lean on the wire, a push on the Cage Cut, more step variations with lean and head movement (your C609)",
+   "brief": "ops/research/TASK_FENCE2.md",
+   "note": "S616 launch; MENUFILM2 waits for it (one filmer of the fight screen at a time). Collect: branch diff, md_fence2_test red-then-green, stills + films opened, then his eye."
+  },
+  "WRESTLE0B": {
+   "id": "WRESTLE0B",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Claude (S616) - two node lanes in terminal tabs c2 / c3 of the S616 session",
+   "worktree": "E:/FightCamp/Lean (proto/mmaduel/engine/wrestle0b)",
+   "branch": "main",
+   "started": "2026-12-11T14:57",
+   "eta": "3-6 h",
+   "title": "The guard pull on the full instrument: 4,800 bouts an arm (CTL, A grip, ABC, ABC2) + the fixed-plan grid on CTL and ABC2",
+   "brief": "docs/WRESTLE0_RESULT.md (owed: the full sample)",
+   "note": "Rows E:/FightCamp/wt_tmp/WRESTLE0B/rows, logs lane1.log / lane2.log; tables with MMA_ROWS=... node kd20/tables_k20.mjs w0b_CTL,w0b_A,... ; 3 GB free-RAM rule in the lane."
   }
  },
  "codex_budget": {

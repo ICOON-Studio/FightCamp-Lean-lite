@@ -99,8 +99,8 @@ export const RES = {
   READ: { name: 'READ', does: 'Uncovers one ? of his turn: you see the exact card. A fitting answer card after a Read is a sure stop and hits him back 3.', get: 'Play Study Him (1 point, no breath, click yourself): +1 Read. You start with 1; 3 at most.' },
   ANSWER: { name: 'ANSWER', does: 'One answer a turn of his: an answer card (or Basic Cover) against one of his attacks.', get: 'Back at the start of each of his turns.' },
   MOM: { name: 'MOMENTUM', does: 'Pays for the power cards (Pressure Burst, Chain Drive).', get: '+1 when he answers your feint, +1 when the referee stands you up from the bottom; -1 at each round break; 3 at most.' },
-  STA: { name: 'BREATH', does: 'Every card costs breath (the green number on it). A card you cannot pay is greyed out: TOO TIRED. Spend down to 0 and you gain 1 fatigue.', get: '+1 at the start of each of your turns (+2 at Cardio 5), less when fatigued or your body is hurt. Recover Breath (click yourself on the stage) fills it faster and takes 1 fatigue off.' },
-  FAT: { name: 'FATIGUE', does: 'Takes recovery away: 3+ = -1 breath a turn, 5+ = -2.', get: 'Comes from running out of breath; 1 off at each round break and with Recover Breath.' },
+  STA: { name: 'BREATH', does: 'Every card costs breath (the green number on it). A card you cannot pay is greyed out: TOO TIRED. End a turn at 0 after spending breath and you gain 1 fatigue.', get: '+1 at the start of each of your turns (+2 at Cardio 5), less when fatigued or your body is hurt. Recover Breath (click yourself on the stage) fills it faster and takes 1 fatigue off.' },
+  FAT: { name: 'FATIGUE', does: 'Takes recovery away: 3+ = -1 breath a turn, 5+ = -2.', get: '+1 when you end a turn at 0 breath after spending some; 1 off at each round break and with Recover Breath.' },
   // S606 (owner: "where can i see power ? 2+power = how can i calculate that ?"): the fighter's stats, shown in his panel.
   // BONUS: the engine's pmod - 1-2 gives -1, 3-4 gives +0, 5-6 gives +1, 7 gives +2.
   POWER: { name: 'POWER', does: 'Strike damage: power 1-2 = -1, 3-4 = +0, 5-6 = +1. Also takedowns and the cage push.', get: 'His own stat.' },
@@ -114,7 +114,7 @@ export const RES = {
   RATTLED: { name: 'RATTLED', does: '-1 to hit with every strike.', get: 'At HEAD 6 or less (the mark on the head bar). Stays: head does not heal in the fight.' },
   WINDED: { name: 'WINDED', does: '-1 breath back at the start of each turn.', get: 'At BODY 10 or less (the mark on the body bar).' },
   LIMPING: { name: 'LIMPING', does: 'Steps back cost +1 breath; slips and step-outs -1.', get: 'At LEGS half or less (the mark on the legs bar).' },
-  GASSED: { name: 'GASSED', does: '-1 breath back a turn; at fatigue 5, -2.', get: 'At FATIGUE 3 (the fatigue meter then says -1 BREATH A TURN). Fatigue comes from spending your breath to 0.' },
+  GASSED: { name: 'GASSED', does: '-1 breath back a turn; at fatigue 5, -2.', get: 'At FATIGUE 3 (the fatigue meter then says -1 BREATH A TURN). Fatigue comes from ending a turn at 0 breath after spending some.' },
   FOCUS: { name: 'FOCUS', does: 'Your next strike: + this much to hit.', get: 'From set-up cards (Focus). Gone after that strike or at the end of the turn.' },
   OPENING: { name: 'OPENING', does: 'Your next strike: +1 to hit.', get: 'He did not answer your feint. Gone after that strike or at the end of the turn.' },
   COMBO: { name: 'COMBO', does: 'Each landed strike this turn: +2% crit on the next, and combo cards hit harder.', get: 'Land strikes in a row in one turn. Back to 0 at your next turn.' },

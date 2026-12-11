@@ -11,6 +11,13 @@ CAGEWALK1 (S614, merged, v0.609.28) walks the 3D pair to the fence when the rule
 3. the Cage Cut (the card) is still a plain step in by the pusher - no push.
 Owner METHOD (Q-S294-456 "Yes, go 3D"): the 3D scene plays what the rules decided; fix the source, never a layer on top.
 
+## His words on CAGEWALK1's film and stills (S616, 8787/review) - part of this task
+- C609 on walk.mp4: **"looks better , the forward and backward lunges look good , nbeed more variations of that and add
+  leaning in and head movement simultaneously too."** -> Part 4 below.
+- C608 on takedown_fence.png: "they are flying ?" - FIXED by Claude in S616 (5820a7938, PC3DGround.fire: a fall from the feet
+  now plays GrappleTiming.key_times_shape at LANDS_S, real speed; it played the data's even spacing stretched to 3 s and the
+  thrown man hung in the air). Keep it: part 1's re-place must not undo it; docs/s616_fall/ has the after stills.
+
 ## Do - in this order; commit and push after each part
 ### Part 1 - the ground near the fence stays inside (code only, no new take)
 Every ground beat (a pass, a sweep, a reversal, a submission try, the stand-up), not just the first lay-down, keeps every joint
@@ -42,6 +49,16 @@ price). Do NOT buy or download anything. Open every still yourself before you pi
   as his first back step starts (the walk is still CAGEWALK1's). No hand inside the other man's body (md_clip's ruler).
 Each is a row in the card -> take table / the cage place, not a new layer. If a pick cannot be wired without bending the take,
 stop that item and report it as a gap.
+
+### Part 4 - his C609: more step variations, with a lean in and head movement in the same step
+The forward and backward lunges (the steps CAGEWALK1 chains) are what he liked. In part 2's census also pick, from takes we
+OWN, (a) up to four more step variations (a longer lunge in, a half step, a step out on the angle, a pivot step) and (b) steps
+that already CARRY a lean in and head movement (a step in behind a slip / bob / weave, a step back with the head off the
+line) - a take that moves feet, trunk and head together, never a head or trunk layer added over a plain step (METHOD
+FIGHTPLAYER2: no new correction layer). Wire them as more rows of the step pick so the walk to and from the fence and the
+middle-ring steps vary (never the same step twice in a row when another fits the distance). Stills of each + 12 s of the
+walk again, beside CAGEWALK1's walk.mp4. A variation with no owned source is a named gap (name, where, licence, price), not a
+bent take.
 
 ## Feedback loops
 None in the rules: a view of a settled log. View loops: (a) the lean moves the man's place toward the wire -> the wire guards
@@ -87,7 +104,7 @@ Commit by explicit paths, push the branch, never merge. Read ops/research/GDSCRI
 - REGRESSION: tests/md_cagewalk_test.gd, tests/md_clip_test.gd, tests/md_beatlist_test.gd, tests/md_kickarm_test.gd,
   tests/md_ground3d_test.gd, tests/mmaduel_screen_test.gd, tests/cage_set_test.gd, tests/player2_test.gd (ARMSTRAIGHT 88%
   is red on main already - report it unchanged, do not chase it)
-- VISUAL: docs/fence2/*.png + the film and its contact sheet (opened)
+- VISUAL: docs/fence2/*.png + the film and its contact sheet + the step-variation walk film (opened)
 
 ## Result
 docs/FENCE2_RESULT.md, opening with ONE plain line for the owner; then what was built per part, docs/fence2/SOURCES.md's

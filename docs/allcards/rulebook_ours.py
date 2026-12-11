@@ -92,9 +92,9 @@ def sections():
              "charged once if your breath ended at 0 and you spent some, and focus, an opening, the chop tax, off balance and the Guard pool go. The ? strip "
              "tells you how many attacks are coming and of which kind, not which cards.",
              "%d points, %d places; draw %d, keep %d" % (R["ap"], R["slots"], R["drawPerAct"], R["handLimit"])),
-            ("His turn and your answers", "On his turn you hold %d answer for the whole turn: an answer card, Basic Cover or the Guard, against one of his "
-             "attacks. Answer the first and the second attack usually comes in free. Read one of his ? and you earn a second answer for that same turn."
-             % R["answersPerTurn"], "%d a turn, %d with a Read spent" % (1, R["answersPerTurn"])),
+            ("His turn and your answers", "On his turn you hold one answer for the whole turn: an answer card, Basic Cover or the Guard, against one of his "
+             "attacks. Answer the first and the second attack usually comes in free. Read one of his ? and a second answer opens for that "
+             "same turn (%d at most)." % R["answersPerTurn"], "%d a turn, %d with a Read spent" % (1, R["answersPerTurn"])),
             ("Spend a Read or keep it", "A Read turns a guess into a sure stop and a second answer, but you hold few of them and earning one costs a point of "
              "your own turn (Study Him).", "start %d, %d at most" % (R["reads0"], R["readsMax"])),
             ("Which bar to race", "His head ends the fight and makes him miss; his body takes his breath; his legs take his steps and slips. Or take him "
@@ -225,7 +225,7 @@ def sections():
          "body another 1, never below 0.", "%d a turn, -1 at fatigue 3, -1 more at 5" % R["recBase"]),
         ("c1 The fizzle", "A card fizzles when the fight has moved out of its reach or its breath ran out behind it. Its points stay spent (they went "
          "at the strip), its breath is never taken, and it says why.", ""),
-        ("d1 Answers", "You hold %d answer for each of his turns: an answer card, Basic Cover or the Guard. Answer once and a later attack is only "
+        ("d1 Answers", "You hold up to %d answers for each of his turns: an answer card, Basic Cover or the Guard. Answer once and a later attack is only "
          "offered after you spend a Read on that turn; there is never a third." % R["answersPerTurn"], "%d tokens a turn" % R["answersPerTurn"]),
         ("d2 TAKE IT", "Pass an attack and your answer is still there for a later attack of the same turn. Take the first and answer the second.", ""),
         ("d3 No attack, no question", "A slot with no attack on it asks you nothing: no answer window opens.", ""),
