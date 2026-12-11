@@ -63,8 +63,7 @@ VISUAL: docs/clinchtool1/tool.png - the tool's readings on the two mutants, on t
 ## Not allowed
 No change to LIVE / TEST files; every key off = byte-identical bout logs (a check proves it). No page / game screen / 3D
 (CLINCH2 is later, on the owner's yes). No grip design. No fun words. Never `git add -A`, `reset --hard`, `checkout .`,
-`clean`, a bare stash. Node at idle priority, at most 2 node lanes and NONE while the watchdog reads RAM above 80% (the owner
-plays games on this PC; pause your own node processes above 80% with ops/Tools/proc_pause.ps1); the watchdog before each
+`clean`, a bare stash. Node at idle priority, at most 2 node lanes while the watchdog reads GREEN or AMBER and FREE physical RAM is 3 GB or more - pause them under 3 GB free, resume at 4 GB (S615: the PC rests at 78-90% RAM with no game running, so the old 80% line never cleared and stalled RULEIDEAS1); the watchdog before each
 batch: `powershell -NoProfile -ExecutionPolicy Bypass -File ops\Tools\pc_watchdog.ps1 -Once` (RED = wait 5 min). Other workers
 edit v12/*.mjs behind their own keys (NWGREY4, RULEIDEAS1): touch only your guarded lines. Never pipe into grep inside a
 chained shell line (a hook makes it hang). COMMIT AND PUSH a WIP after every finished step (an app restart killed three

@@ -6007,6 +6007,18 @@
     "after": "the second free PC slot"
    },
    {
+    "id": "RULEBOOK2",
+    "who": "console worker",
+    "title": "Our rulebook says exactly what the game does (the turn in order, answers, Read, the ground, the judges), each line with a check - from the audit in your proposal workbook",
+    "after": "the third free PC slot"
+   },
+   {
+    "id": "PROPCARDS1",
+    "who": "console worker + two critics",
+    "title": "Four cards and three answer additions from your proposal workbook, measured one at a time at our numbers (your \"yes queue them after ruleideas1\"): Check Hook, Double Jab, Angle Step, Feint to Level Change; Slip, Sprawl and the stand-up that pay",
+    "after": "RULEIDEAS1 collected"
+   },
+   {
     "id": "FENCE2",
     "who": "console worker",
     "title": "On the fence, next: a lean on the wire, a clinch push on the Cage Cut, ground moves near the fence kept inside",

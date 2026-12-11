@@ -97,7 +97,7 @@
    "eta": "5-8 h",
    "title": "Four of your rule ideas measured one at a time: kept counters, pair returns, the corner at the bell, Seen it",
    "brief": "ops/research/TASK_RULEIDEAS1.md",
-   "note": "the first worker was cut off ~03:00 by an app restart; resumed from its worktree and saved rows (resume_ruleideas1.ps1)"
+   "note": "S615 08:37: RESTARTED on the owner's word typed in its console (tab c8 of the S614 session) after a low-memory stop at ~08:00; lanes resume from the kept rows, guard3 pauses under 3 GB free RAM. Estimate: 6-8 h of runs, then the critics."
   }
  },
  "codex_budget": {
