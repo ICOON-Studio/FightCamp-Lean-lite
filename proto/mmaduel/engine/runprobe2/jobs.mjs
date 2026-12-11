@@ -22,6 +22,8 @@ const run = (j) => new Promise((res) => {
   if (j.without) a.push('--without', j.without);
   if (j.give) a.push('--give', j.give);
   if (j.finals) a.push('--finals', String(j.finals));
+  if (j.tourney) a.push('--tourney', j.tourney);
+  if (j.reader) a.push('--reader', JSON.stringify(j.reader));
   const from = existsSync(f) ? readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).length : 0;
   if (from) a.push('--from', String(from));
   const t0 = Date.now();

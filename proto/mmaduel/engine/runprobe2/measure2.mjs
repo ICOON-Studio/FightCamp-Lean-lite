@@ -1,7 +1,7 @@
 // RUNPROBE2 measurement (node). Modes:
 //   node runprobe2/measure2.mjs trial [--bot READER] [--seed 7] [--fighter 0] [--arm kept]   ONE run walked step by step
 //   node runprobe2/measure2.mjs runs --bot READER [--n 40] [--arm kept|off|...] [--without gym] [--give gloves,guard]
-//        [--steps 14] [--finals 4] [--label x] --out f                      one JSON line a run
+//        [--steps 14] [--finals 4] [--label x] [--tourney take|avoid] [--reader '{"r1WinShort":1.5}'] --out f   one JSON line a run
 //   node runprobe2/measure2.mjs plain [--n 40] --out f                      run.mjs playRun (THIN): the plain gauntlet's cuts
 // Seeds: run k plays fighter k % 4 with seed hashSeed('rp1', k) - the same k for every bot and every arm (paired).
 // Arms: off (every lever off: RUNPROBE1), kept (rp2_rules.json as committed), and any --levers '{"hardSkipsHeal":true}'.
@@ -56,10 +56,11 @@ if (mode === 'trial') {
 if (mode === 'runs') {
   const n = +opt('n', 40), out = opt('out'), botK = opt('bot', 'READER'), RP = arm(opt('arm', 'kept'));
   if (!RP.levers || !RP.steps) throw new Error('no arm');
-  const steps = opt('steps') === '14' ? RP.steps14 : RP.steps, without = opt('without', null), give = opt('give', null) ? opt('give').split(',') : null, finals = +opt('finals', RP.finals), label = opt('label', botK), from = +opt('from', 0);
+  const steps = opt('steps') === '14' ? RP.steps14 : RP.steps, without = opt('without', null), give = opt('give', null) ? opt('give').split(',') : null, finals = +opt('finals', RP.finals), label = opt('label', botK), from = +opt('from', 0), tourney = opt('tourney', null);
   for (let k = from; k < n; k++) {
-    const fid = FIGHTERS[k % 4], run = play(RP, fid, runSeed(k), makeRouteBot2(botK, RP, k), { steps, without, finals, give });
-    appendFileSync(out, JSON.stringify(row(run, { k, bot: botK, label, without, give, arm: opt('arm', 'kept') })) + '\n');
+    const red = opt('reader', null) ? JSON.parse(opt('reader')) : null;
+    const fid = FIGHTERS[k % 4], run = play(RP, fid, runSeed(k), makeRouteBot2(botK, RP, k, { tourney, reader: red }), { steps, without, finals, give });
+    appendFileSync(out, JSON.stringify(row(run, { k, bot: botK, label, without, give, arm: opt('arm', 'kept'), tourney, reader: opt('reader', null) })) + '\n');
   }
 }
 if (mode === 'plain') {

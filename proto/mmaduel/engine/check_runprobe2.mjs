@@ -19,7 +19,9 @@ import { makeRouteBot as makeBot1 } from './runprobe1/bots.mjs';
 import { modsOf, newRP } from './runprobe1/world.mjs';
 import { drawMap2, checkMap2 } from './runprobe2/map2.mjs';
 import { playRP2, mods2 } from './runprobe2/play2.mjs';
-import { makeRouteBot2, ROUTE_BOTS } from './runprobe2/bots2.mjs';
+import { boutWith } from './runprobe1/bout.mjs';
+import { makeRouteBot2, ROUTE_BOTS, worth2 } from './runprobe2/bots2.mjs';
+import { makeLookahead } from './v12/bots.mjs';
 
 const J = (u) => JSON.parse(readFileSync(new URL(u, import.meta.url), 'utf8'));
 const RR = J('./run/run_rules.json'), W = J('./run/worth_v14.json').worth, RP1 = J('./runprobe1/rp_rules.json'), RP2 = J('./runprobe2/rp2_rules.json');
@@ -82,11 +84,20 @@ T('Q4', 'every rule key and every lever is described', () => {
   return { ok: !und.length && !unl.length, msg: und.concat(unl).join(',') };
 });
 T('Q5', 'placeCarry: what a place gave is in the bout content of every later bout, champion included', () => {
+  // the ENGINE: three art points and a teacher's perk are in the mods of an early bout and of the champion bout alike
   const run = newRP(C, RR, RP1, F[1], 11);
-  run.art = 3; run.perks = { IQ4: 1 }; run.h = 0.9;           // three art points from places, one teacher's perk
+  run.art = 3; run.perks = { IQ4: 1 }; run.h = 0.9;
   const early = modsOf(RP1, run, false), champ = modsOf(RP1, run, true);
-  const ok = early.art === 3 && champ.art === 3 && early.thr.IQ4 === 1 && champ.thr.IQ4 === 1;
-  return { ok, msg: 'art ' + early.art + '/' + champ.art + ' perk ' + early.thr.IQ4 + '/' + champ.thr.IQ4 };
+  const engine = early.art === 3 && champ.art === 3 && early.thr.IQ4 === 1 && champ.thr.IQ4 === 1;
+  // and the BOUT: the same seed with and without the carried art gives a different log (art is really spent in the bout)
+  const opp = { fid: F[0], boosters: { health: 0, breath: 0, reads: 0 } }, sd = hashSeed('q5', 1);
+  const rNo = { ...newRP(C, RR, RP1, F[1], 11), h: 0.9 };
+  const a = boutWith(C, run, opp, makeLookahead(hashSeed(sd, 'a')), makeLookahead(hashSeed(sd, 'b')), sd, early).log;
+  const b = boutWith(C, rNo, opp, makeLookahead(hashSeed(sd, 'a')), makeLookahead(hashSeed(sd, 'b')), sd, modsOf(RP1, rNo, false)).log;
+  // the READER's key: placeCarry 3 multiplies the plan's edge by 3, placeCarry 0 is RUNPROBE1's model
+  const r0 = { ...newRP(C, RR, RP1, F[1], 11), art: 2, cash: 100, h: 0.9 };
+  const w0 = worth2({ ...OFF, levers: { ...OFF.levers, placeCarry: 0 } }, r0, 5), w3 = worth2({ ...OFF, levers: { ...OFF.levers, placeCarry: 3 } }, r0, 5);
+  return { ok: engine && JSON.stringify(a) !== JSON.stringify(b) && w3 > w0, msg: 'art ' + early.art + '/' + champ.art + ' perk ' + early.thr.IQ4 + '/' + champ.thr.IQ4 + '; the bout log changes with art; reader worth ' + Math.round(w0) + ' -> ' + Math.round(w3) };
 });
 T('Q6', 'mouthguardHead: the guard is +2 head off, +1 head on', () => {
   const mk = (RP) => { const run = newRP(C, RR, RP, F[0], 12); run.items = ['guard']; return mods2(RP, run, false).zones.head; };

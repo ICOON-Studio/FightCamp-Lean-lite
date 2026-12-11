@@ -4,9 +4,10 @@
 //     non-final win's edge reaches the champion bout, so the reader overvalued the earlier one (measured in this round: see
 //     docs/RUNPROBE2_RESULT.md). Long = the LAST non-final win of the tournament night (its edge can still reach the
 //     champion), short = the one before it.
-//   carryFactor: what the reader BELIEVES a lasting edge (art points, perks) is worth for the fights still to come, as a
-//     multiple of the calibration's edgeCarry. 1 = RUNPROBE1's model; the placeCarry lever re-reads it at 3 (an art point is
-//     a stat point every round for the rest of the run, not a one-bout card).
+//   carryFactor / placeCarry: what the READER BELIEVES a lasting edge (art points, perks) is worth for the fights still to
+//     come, as a multiple of the calibration's edgeCarry. RUNPROBE1's model has 1 (placeCarry 0); the lever's value 3 is the
+//     reading that an art point is a stat point every round for the rest of the run, not a one-bout card. The ENGINE already
+//     carries art and perks into every later bout (check Q5) - this key moves only the reader's plan.
 // Every other bot: runprobe1's own (HARD, SAFE, RANDOM, BLIND, CASHMAX) with its route/climb rules; only the reader's model
 // and the shop's guard rule (mouthguardHead) are different, and both are byte-identical when their key is off.
 import { makeRng, hashSeed } from '../rng.mjs';
@@ -22,14 +23,15 @@ const oppB = (RP, RR, run, stop, n, seen, extra = {}) => {
 };
 // the state's worth (points). Identical to runprobe1's while carryFactor is 1 and the trophy reads at perRead.
 export function worth2(RP, run, fightsLeft) {
-  const m = RP.reader, cf = m.carryFactor ?? 1;
+  // the reader's multiplier: RUNPROBE1's edgeCarry x the lever (placeCarry 3 = an art point worth three times the one-bout card)
+  const m = RP.reader, cf = (m.carryFactor ?? 1) * (RP.levers?.placeCarry ? 3 : 1);
   const edge = m.perArt * run.art + Object.keys(run.perks).reduce((a, k) => a + (m.thr[k] || 0), 0) + run.items.reduce((a, k) => a + (m.item[k] || 0), 0)
     + (run.trophy ? m.perRead : 0) + m.perRead * run.vsChamp.reads + m.perBreath * run.vsChamp.breath;
   return edge * (1 + cf * m.edgeCarry * fightsLeft) + m.cash * run.cash + m.health * run.h * Math.min(1, fightsLeft / 2) + m.perRead * run.next.reads * 0.5 + m.perBreath * run.next.breath * 0.5;
 }
 // predicted state after a stop. Identical to runprobe1's predict while the three reader keys are at their round-1 values.
 export function predict2(RP, RR, ctx, run, stop, s) {
-  const r = clone(run), m = RP.reader, st = ctx.steps, n = fightNo(st, s), last = ctx.M.length - 1, map = ctx.M[s].map, cf = m.carryFactor ?? 1;
+  const r = clone(run), m = RP.reader, st = ctx.steps, n = fightNo(st, s), last = ctx.M.length - 1, map = ctx.M[s].map, cf = (m.carryFactor ?? 1) * (RP.levers?.placeCarry ? 3 : 1);
   let pts = 0;
   const fight = (b, { hard = false, champ = false, winPts = m.win } = {}) => {
     const p = winP(RP, r, b, champ) / 100;
@@ -107,7 +109,21 @@ function sampleEvent2(RP, score) {
 }
 const rank = (order) => (run, id, ops) => { for (const kind of order) { const o = ops.find((q) => q.kind === kind); if (o) return o.k; } return ops[0].k; };
 // the same six bots as runprobe1/bots.mjs (its route and climb rules, verbatim), the reader on its round-2 model
-export function makeRouteBot2(kind, RP, seed = 1) {
+// o.tourney (measurement only, never a rule key): 'take' = enter the tournament whenever its stop is open, 'avoid' = never
+// (the best other road); undefined = the bot's own pick. It is how the tournament's measured worth is read (bar 5).
+export function makeRouteBot2(kind, RP, seed = 1, o = {}) {
+  // an optional copy of a bot's model (the reader-key experiments): { reader } overrides RP.reader for THIS bot only
+  const bot = makeBot(kind, o.reader ? { ...RP, reader: { ...RP.reader, ...o.reader } } : RP, seed);
+  if (!o.tourney) return bot;
+  const inner = bot.route;
+  return { ...bot, route: (run, ctx) => {
+    const t = ctx.open.filter((i) => ctx.M[ctx.s].stops[i].kind === 'tourney');
+    if (o.tourney === 'take' && t.length) return t[0];
+    if (t.length) { const rest2 = ctx.open.filter((i) => !t.includes(i)); if (rest2.length) return inner(run, { ...ctx, open: rest2 }); }
+    return inner(run, ctx);
+  } };
+}
+function makeBot(kind, RP, seed = 1) {
   const rng = makeRng(hashSeed(seed, 'routebot', kind));
   const left = (run) => 8 - run.bouts;
   const readerEvent = sampleEvent2(RP, (r) => worth2(RP, r, left(r)));
