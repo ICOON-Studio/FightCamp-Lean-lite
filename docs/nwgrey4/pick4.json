@@ -1,0 +1,13 @@
+{
+ "sigs": "A3",
+ "cut": [
+  "JG2",
+  "BPX",
+  "KP7",
+  "WC7",
+  "JB6",
+  "JG4"
+ ],
+ "tol": "a node is inside when its bar is within one standard error of its swing (512 bouts, SE 0.9-2.2)",
+ "budget": "ONE"
+}

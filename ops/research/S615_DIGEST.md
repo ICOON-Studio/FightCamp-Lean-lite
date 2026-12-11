@@ -51,3 +51,11 @@
 ## Running / queued at the end of this stage
 NWGREY4, RUNPROBE1, RULEIDEAS1 (6-8 h of runs each from 08:37 for RULEIDEAS1). Free-slot order: ARMSTRAIGHT1, WRESTLE0,
 CLINCHTOOL1, RULEBOOK2; PROPCARDS1 after RULEIDEAS1; FENCE2 after ARMSTRAIGHT1; PRACTICE2's rebuild after his camera pick.
+
+## After the handover (same session, 10:30-12:00)
+- RULEIDEAS1 stopped for memory a second time (09:10, unseen 80 min) -> he restarted it 10:35; a STALL watch now runs beside the DONE watch.
+- "why dont you use the free agents , you need to save your tokens" -> RULEBOOK2, WRESTLE0, CLINCHTOOL1 sent to Arena (three chats, links in live_runs.json).
+- "use ziva for the punch fix" -> ARMSTRAIGHT1 on Ziva: hidden editor in wt/armstraight1 (terminal tab c2 of this session), plugin copied from wt/ZIVA_LEAN; he logged in; its v3.4.0 update cannot apply under the hidden editor (never click Restart to apply).
+- "we can t we have both angles for the camera ?" -> both cameras in PRACTICE2, V switches (Q-S294-467).
+- A cloud GPU: not recommended monthly (the GPU is not the bottleneck); numbers given; his money call.
+- NWGREY4 landed and is MERGED (b1be2b8c7, off): trees fixed, the cap fails on the bars (79.2 v 70).

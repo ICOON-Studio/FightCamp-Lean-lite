@@ -60,19 +60,6 @@
    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
    "brief": "ops/research/TASK_DEFENCE7.md"
   },
-  "NWGREY4": {
-   "id": "NWGREY4",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, terminal tab c6 of S614, RESUMED 11 Dec 07:40)",
-   "worktree": "E:/FightCamp/wt/nwgrey1",
-   "branch": "nwgrey4",
-   "started": "2026-12-11T00:10",
-   "eta": "5-8 h",
-   "title": "Builds round 4: one budget - a tree point costs a bar point, signatures as weaker copies, a tree for every art",
-   "brief": "ops/research/TASK_NWGREY4.md",
-   "note": "the first worker was cut off ~03:00 by an app restart; resumed from its worktree and saved rows (resume_nwgrey4.ps1)"
-  },
   "RUNPROBE1": {
    "id": "RUNPROBE1",
    "status": "running",

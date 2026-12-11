@@ -1,0 +1,54 @@
+{
+ "note": "NWGREY3 tree path (nwTree 1) before the NWGREY4 dispatch line in nwgrey1/thr.mjs: 4 bouts, sha256 of the logs",
+ "builds": [
+  {
+   "art": "BOXING",
+   "bars": {
+    "POW": 6,
+    "SPD": 9,
+    "WRS": 2,
+    "GND": 2,
+    "IQ": 5,
+    "CAR": 2
+   },
+   "tree": [
+    "BO1",
+    "BO2",
+    "BO3",
+    "BO4",
+    "BO5",
+    "BP1",
+    "BP2",
+    "BP4",
+    "BP7",
+    "BP9"
+   ],
+   "id": "nw2_boxing_6.9.2.2.5.2~BO1BO2BO3BO4BO5BP1BP2BP4BP7BP9"
+  },
+  {
+   "art": "WRESTLING",
+   "bars": {
+    "POW": 6,
+    "SPD": 6,
+    "WRS": 9,
+    "GND": 5,
+    "IQ": 8,
+    "CAR": 2
+   },
+   "tree": [
+    "WC1",
+    "WC2",
+    "WC3",
+    "WC5",
+    "WC6",
+    "WC7",
+    "WG1",
+    "WG2",
+    "WG4",
+    "WG7"
+   ],
+   "id": "nw2_wrestling_6.6.9.5.8.2~WC1WC2WC3WC5WC6WC7WG1WG2WG4WG7"
+  }
+ ],
+ "hash": "b48afc0ab1e38d0e6bcc02036f6b0390cf20a948d36dfd4794d6718cc9846661"
+}

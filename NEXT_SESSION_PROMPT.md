@@ -12,7 +12,8 @@ ops/research/PRACTICE2_SCOPE_S615.md, study docs/PRACTICE2_CONTROLS_STUDY.md, th
 miss (his "how is it possible to pull guard from standing ? you havent broken down the clinch,takedown,wrestling aspect ?").
 No new standing-grappling card or number outside ops/research/WRESTLE_SCOPE_S615.md (P0 the guard pull = WRESTLE0, P1
 CLINCHTOOL1, P2 the takedown chain).
-## METHOD (builds, NWGREY3): trees + signatures ON TOP of the attribute bars failed. ONE BUDGET - NWGREY4, running.
+## METHOD (builds, NWGREY4 merged 11 Dec): one budget fixed the trees; the cap still fails on the BARS (79.2 v 70). No further
+builds round before his answer on the lever + his own mapping (docs/NWGREY4_RESULT.md section 7, docs/NWMAP1_OWNER_MAPPING.md).
 ## METHOD (the run, S614): docs/CAREERMODES1_DESIGN.md is UNMEASURED. No run / map screen before RUNPROBE1's bars pass, two critics
 give depth 7 and he says yes on the board. (The LOOK is approved: Q-S294-464 "Yes, this look".)
 ## METHOD (the clinch, CLINCH1B): no clinch design round before CLINCHTOOL1's tool is built and proved on mutants. The clinch is
@@ -27,8 +28,12 @@ on the rules row. LIVE only on his yes. OFF by default on main: the clinch, the 
 
 ## RUNNING - three console workers in the Terminal panel of the S614 session (local_4c24f370-5802-47d7-9e86-6c44137f8eb9,
 "Agent communications startup", tabs c6 / c7 / c8). NEVER close or archive that session while they run.
-- NWGREY4 (c6; wt/nwgrey1, branch nwgrey4): builds on one budget. His word 11 Dec: **"No, let it finish"** (not stopped for
-  PRACTICE2). Merge as an off-by-default layer if its checks pass; report the top-end numbers.
+- NWGREY4: DONE and MERGED 11 Dec ~12:00 (b1be2b8c7, off by default; docs/NWGREY4_RESULT.md, docs/nwgrey4/field.png on his
+  review page). One budget fixed the trees (node points flat, best boxer 86 -> 67%) but the cap FAILS: best 79.2% v the field
+  (cap 70) at the run end, 72.9% (cap 65) at the start - the BARS: Ring IQ the best buy for three arts, Ground and Cardio bad
+  buys. Its lever (re-price Ring IQ / turn Ground and Cardio into tree rows) + his own build mapping (NWMAP1) = ONE question
+  for him; no further builds round before his answer (METHOD). Tab c6 sits at its idle prompt. Its PC slot is free - but
+  Ziva holds the third slot, so PRACTICE2 waits for RUNPROBE1 or Ziva.
 - RUNPROBE1 (c7; wt/runprobe1): the branched run on route bots, seven bars, two critics (bar 7). PASS -> the design + numbers
   to his board -> RUNMAP1.
 - RULEIDEAS1 (c8; wt/ruleideas1): his four rule ideas. It was STOPPED for low memory at ~08:00; its own permission check

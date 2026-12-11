@@ -6,6 +6,8 @@
 // hit / damage / breath / control at most +1 from the build; his breath -1 at most an event; +1 Momentum a round from all build
 // triggers together). Both off = every path below is NWGREY1/2's, byte for byte.
 import * as T3 from '../nwgrey3/tree3.mjs';
+import * as T4 from '../nwgrey4/tree4.mjs'; // NWGREY4: every art's trees on one budget (rules.nwTree === 4)
+const TT = (st) => (st.rules.nwTree === 4 ? T4 : T3);
 export const RULES = {
   POW4: 'Heavy hands: the first strike that lands each turn +1 damage (NWGREY2 v2: the first strike that lands in round 2 and in round 3 +1 damage)',
   POW7: 'Wobble: a landed head hit of 3+ damage also takes 1 breath off him',
@@ -45,7 +47,7 @@ export function hitPlus(st, pi, c) {
   const f = st.f[pi]; let n = 0;
   if (has(st, pi, 'SPD4') && c.timing === 'FAST' && !(st.rules.nwThrV >= 2)) n++; // v2: moved to dmgPlus (+1 hit on every fast strike fired 4.6 a bout)
   if (has(st, pi, 'IQ10') && f.head <= 6) n++;
-  if (st.rules.nwTree) n += T3.hitPlus(st, pi, c, has); // NWGREY3 trees
+  if (st.rules.nwTree) n += TT(st).hitPlus(st, pi, c, has); // NWGREY3 trees
   return capd(st, n);
 }
 // odds.staCost
@@ -53,7 +55,7 @@ export function staLess(st, pi, c) {
   let n = 0;
   if (has(st, pi, 'GRP4') && (c.kind === 'ESCAPE' || c.kind === 'STANDUP')) n = 1;
   else if (has(st, pi, 'W4') && (c.kind === 'TAKEDOWN' || c.kind === 'CLINCH')) n = 1;
-  if (st.rules.nwTree) n += T3.staLess(st, pi, c, has); // NWGREY3 trees (Heavy hips makes it negative: his escapes cost more)
+  if (st.rules.nwTree) n += TT(st).staLess(st, pi, c, has); // NWGREY3 trees (Heavy hips makes it negative: his escapes cost more)
   return capd(st, n);
 }
 // odds.ctrlAtt
@@ -63,7 +65,7 @@ export function ctrlPlus(st, pi, c) {
   if (c.kind === 'SUB' && has(st, pi, 'GRP10') && worn) n++;
   if (c.kind === 'TAKEDOWN' && has(st, pi, 'W10') && worn) n++;
   if (c.kind === 'GROUND' && has(st, pi, 'G7') && st.ground && st.ground.top !== pi) n++;
-  if (st.rules.nwTree) n += T3.ctrlPlus(st, pi, c, has); // NWGREY3 trees
+  if (st.rules.nwTree) n += TT(st).ctrlPlus(st, pi, c, has); // NWGREY3 trees
   return capd(st, n);
 }
 // resolve.strike, before mitigation
@@ -72,7 +74,7 @@ export function dmgPlus(st, a, c, zone) {
   if (has(st, a, 'POW4') && (st.rules.nwThrV >= 2 ? st.round >= 2 && f.nwPow4R !== st.round : f.landed === 0)) { n++; f.nwPow4R = st.round; mark(st, a, 'POW4'); } // NWGREY2 v2: rounds 2 and 3, once each (v1 fired 4-5 a bout; once a round: 2.8, +6.0)
   if (has(st, a, 'POW10') && zone === 'HEAD' && o.head <= 6) { n++; mark(st, a, 'POW10'); }
   if (st.rules.nwThrV >= 2 && has(st, a, 'SPD4') && c.timing === 'FAST' && st.round === 1 && !f.nwSpd4R) { n++; f.nwSpd4R = 1; mark(st, a, 'SPD4'); } // NWGREY2 v2 Quick hands: round 1, once (once a round: 2.6 fires, +9.0)
-  if (st.rules.nwTree) n += T3.dmgPlus(st, a, c, zone, has, mark); // NWGREY3 trees
+  if (st.rules.nwTree) n += TT(st).dmgPlus(st, a, c, zone, has, mark); // NWGREY3 trees
   return capd(st, n);
 }
 // resolve.strike, after the damage landed
@@ -80,12 +82,12 @@ export function landed(st, a, zone, dmg) {
   if (!st.rules.nwTree && !st.rules.nwCap) { if (zone === 'HEAD' && dmg >= 3 && has(st, a, 'POW7')) { const o = st.f[1 - a]; if (o.sta > 0) { o.sta--; mark(st, a, 'POW7'); } } return; }
   const o = st.f[1 - a]; let n = 0; // NWGREY3: the ladder's Wobble + the trees, his breath -1 at most (nwCap)
   if (zone === 'HEAD' && dmg >= 3 && has(st, a, 'POW7')) { n++; mark(st, a, 'POW7'); }
-  if (st.rules.nwTree) n += T3.landed(st, a, zone, dmg, has, mark);
+  if (st.rules.nwTree) n += TT(st).landed(st, a, zone, dmg, has, mark);
   o.sta = Math.max(0, o.sta - capd(st, n));
 }
 // resolve.contestRx: d answered with rc, res
 export function answered(st, d, rc, res) {
-  if (st.rules.nwTree) { const g = T3.answered(st, d, rc, res, has, mark), f = st.f[d]; if (g.sta) f.sta = Math.min(st.rules.maxSta, f.sta + g.sta); if (g.mom) momUp(st, f); } // NWGREY3 trees (round 2: any answer that does not FAIL)
+  if (st.rules.nwTree) { const g = TT(st).answered(st, d, rc, res, has, mark), f = st.f[d]; if (g.sta) f.sta = Math.min(st.rules.maxSta, f.sta + g.sta); if (g.mom) momUp(st, f); } // NWGREY3 trees (round 2: any answer that does not FAIL)
   if (res !== 'FULL') return;
   const f = st.f[d], k = rc.reaction && rc.reaction.kind;
   if (has(st, d, 'SPD7') && (k === 'EVADE' || k === 'PARRY' || k === 'FRAME')) { f.sta = Math.min(st.rules.maxSta, f.sta + 1); mark(st, d, 'SPD7'); }
@@ -94,7 +96,7 @@ export function answered(st, d, rc, res) {
 // state.roundOrder: who opens the round
 export function opener(st, a) {
   if (st.round < 2 || !st.f) return a;
-  const s0 = has(st, 0, 'SPD10') || (!!st.rules.nwTree && T3.opens(st, 0, has)), s1 = has(st, 1, 'SPD10') || (!!st.rules.nwTree && T3.opens(st, 1, has)); // NWGREY3 Ring general
+  const s0 = has(st, 0, 'SPD10') || (!!st.rules.nwTree && TT(st).opens(st, 0, has)), s1 = has(st, 1, 'SPD10') || (!!st.rules.nwTree && TT(st).opens(st, 1, has)); // NWGREY3 Ring general
   return s0 && !s1 ? 0 : s1 && !s0 ? 1 : a;
 }
 // NWGREY2 live Cardio (rules.nwCar = { fighterId: rate }): breath back +rate a turn, paid in whole points (rate 0.5 = +1 every other
@@ -105,7 +107,7 @@ export function carPlus(st, f) {
   return x;
 }
 // state.recovery
-export function recPlus(st, f) { if (has(st, f.idx, 'CAR7') && f.sta <= 1) { markP(st, f.idx, 'CAR7'); return 1; } if (st.rules.nwTree && T3.recLow(st, f, has)) { mark(st, f.idx, 'WG6'); return 1; } return 0; } // NWGREY3 Second breath
+export function recPlus(st, f) { if (has(st, f.idx, 'CAR7') && f.sta <= 1) { markP(st, f.idx, 'CAR7'); return 1; } if (st.rules.nwTree && TT(st).recLow(st, f, has)) { mark(st, f.idx, 'WG6'); return 1; } return 0; } // NWGREY3 Second breath
 // turn.endActivation: the hand limit
 export function freeHand(st, a) {
   if (!has(st, a, 'IQ7')) return 0;
@@ -117,11 +119,11 @@ export function freeHand(st, a) {
 export function endTurn(st, a) {
   const f = st.f[a], R = st.rules;
   if (has(st, a, 'GRP7') && st.ground && st.ground.top === a && !f.roundArm.nwTop) { f.roundArm.nwTop = true; if (R.nwCap) momUp(st, f); else f.mom = Math.min(R.momMax, f.mom + 1); mark(st, a, 'GRP7'); }
-  if (R.nwTree) { const g = T3.endTurn(st, a, has, mark), o = st.f[1 - a]; if (g.mom) momUp(st, f); if (g.his) o.sta = Math.max(0, o.sta - capd(st, g.his)); if (g.own) f.sta = Math.min(R.maxSta, f.sta + g.own); } // NWGREY3 trees
+  if (R.nwTree) { const g = TT(st).endTurn(st, a, has, mark), o = st.f[1 - a]; if (g.mom) momUp(st, f); if (g.his) o.sta = Math.max(0, o.sta - capd(st, g.his)); if (g.own) f.sta = Math.min(R.maxSta, f.sta + g.own); } // NWGREY3 trees
   if (has(st, a, 'CAR10') && f.fat >= 3 && !f.nwWind) { f.nwWind = true; f.fat = 1; f.sta = Math.min(R.maxSta, f.sta + 2); mark(st, a, 'CAR10'); }
 }
 // turn.advance, at the bell
 export function bell(st) {
   for (const f of st.f) if (has(st, f.idx, 'CAR4')) { f.sta = Math.min(st.rules.maxSta, f.sta + 1); mark(st, f.idx, 'CAR4'); }
-  else if (st.rules.nwTree && T3.bellSta(st, f.idx, has)) { f.sta = Math.min(st.rules.maxSta, f.sta + T3.bellSta(st, f.idx, has)); mark(st, f.idx, has(st, f.idx, 'BP6') ? 'BP6' : 'WG8'); } // NWGREY3 Grit / Second lungs
+  else if (st.rules.nwTree && TT(st).bellSta(st, f.idx, has)) { f.sta = Math.min(st.rules.maxSta, f.sta + TT(st).bellSta(st, f.idx, has)); mark(st, f.idx, st.rules.nwTree === 4 ? T4.bellCode(st, f.idx, has) : has(st, f.idx, 'BP6') ? 'BP6' : 'WG8'); } // NWGREY3 Grit / Second lungs
 }
