@@ -25,6 +25,8 @@
 - `Octagon_Tactics_v2_6_Offline_Campaign.html`: "what do you think of this ... can you play it" ->
   docs/OCTAGON_TACTICS_REVIEW_S615.md (read whole, ~580,000 bouts on a re-implementation: random picks win 79-95% of fights;
   the opponent plays a random card; seven ideas worth measuring).
+- Asked "Do I stop NWGREY4 now so the practice room rebuild can start in its slot?": **"No, let it finish"** -> PRACTICE2
+  (ops/research/TASK_PRACTICE2.md, brief ready) takes the FIRST slot that frees by itself; no worker is stopped for it.
 
 ## Done
 - Session start: nightly 11 Dec 522 pass, ONE red (player2_test ARMSTRAIGHT 88 v 90, known since FIGHT3D2) ->

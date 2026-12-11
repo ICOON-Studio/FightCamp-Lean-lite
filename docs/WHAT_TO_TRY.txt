@@ -1,3 +1,9 @@
+S615 build (11 Dec, morning) - PRACTICE ON THE MAIN MENU (game v0.609.29, rebuilt; the practice room itself is NOT changed yet)
+Q1. MAIN MENU > PRACTICE (under THE GAUNTLET): the practice room opens in one click (it sat behind GYM CAREER > FREE PLAY).
+    Esc brings you back to the main menu. Its controls, camera and the uppercut that cannot land are the OLD ones: the rebuild
+    (mouse buttons for the two hands, forward = toward him, a camera behind your shoulder or side-on, every punch reaches) is
+    briefed and starts when a worker slot frees. Your pick of the camera is on the board (Q-467).
+
 S614 build 2 (11 Dec) - OUR FIGHTERS BEHIND THE MENUS (game and page v0.609.29)
 P1. OPEN THE MAIN MENU: behind it plays a 20 s film of our two men in the cage (your "try our 3d fighters first then we see if
     free footqage is better"). SETTINGS > Menu background: FILM / PAINTED (the old fight night) / STILL. Tell me which you keep,
