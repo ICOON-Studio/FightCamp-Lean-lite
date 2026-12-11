@@ -64,14 +64,14 @@
    "id": "RULEIDEAS1",
    "status": "running",
    "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, terminal tab c8 of S614, RESUMED 11 Dec 07:40)",
+   "agent": "Claude S616 (owner: \"do it here do not count on worker\") - lanes in terminal tabs c5 / c6, guard as a background job",
    "worktree": "E:/FightCamp/wt/ruleideas1",
    "branch": "ruleideas1",
    "started": "2026-12-11T02:36",
    "eta": "5-8 h",
    "title": "Four of your rule ideas measured one at a time: kept counters, pair returns, the corner at the bell, Seen it",
    "brief": "ops/research/TASK_RULEIDEAS1.md",
-   "note": "S615: stopped for low memory TWICE (~08:00 and 09:10); each restart needs the owner's word typed in its console (tab c8 of the S614 session) - restarted 08:37 and 10:35. Lanes resume from kept rows; guard3 pauses under 3 GB free RAM. Estimate from 10:35: 6-7 h of runs, then the critics. Watch for a stall (no file under wt_tmp/RULEIDEAS1 for 20 min)."
+   "note": "S616 took over the queue at 15:25 (the worker stood down). A2 (keptCounters pw4 rib1 chop1 tape2) queued as the last re-size round. S615: stopped for low memory TWICE (~08:00 and 09:10); each restart needs the owner's word typed in its console (tab c8 of the S614 session) - restarted 08:37 and 10:35. Lanes resume from kept rows; guard3 pauses under 3 GB free RAM. Estimate from 10:35: 6-7 h of runs, then the critics. Watch for a stall (no file under wt_tmp/RULEIDEAS1 for 20 min)."
   },
   "PRACTICE2": {
    "id": "PRACTICE2",
@@ -148,6 +148,19 @@
    "title": "The guard pull on the full instrument: 4,800 bouts an arm (CTL, A grip, ABC, ABC2) + the fixed-plan grid on CTL and ABC2",
    "brief": "docs/WRESTLE0_RESULT.md (owed: the full sample)",
    "note": "Rows E:/FightCamp/wt_tmp/WRESTLE0B/rows, logs lane1.log / lane2.log; tables with MMA_ROWS=... node kd20/tables_k20.mjs w0b_CTL,w0b_A,... ; 3 GB free-RAM rule in the lane."
+  },
+  "ARTDECKS1": {
+   "id": "ARTDECKS1",
+   "status": "running",
+   "seat": "antigravity",
+   "agent": "Antigravity agy headless (free seat), background job of the S616 session",
+   "worktree": "E:/FightCamp/wt/artdecks1 (sparse)",
+   "branch": "artdecks1",
+   "started": "2026-12-11T15:40",
+   "eta": "15-40 min (part A)",
+   "title": "Four new fighters with full decks: Muay Thai, Judo, Karate, Sambo (your \"its ok to change the order\")",
+   "brief": "ops/research/TASK_ARTDECKS1.md",
+   "note": "Part A design on Antigravity; part B (wire + full field 8x8 + critics) to Arena from 10:46 on 12 Dec or a PC console worker. Collect: open both files, JSON parses, every card id exists, git add --sparse."
   }
  },
  "codex_budget": {

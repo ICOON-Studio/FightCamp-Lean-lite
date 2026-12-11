@@ -1,0 +1,932 @@
+{
+ "fighters": {
+  "fighter_muay_thai": {
+   "name": "Muay Thai Clincher",
+   "art": "MUAY_THAI",
+   "country": "Thailand",
+   "flag": "TH",
+   "tradition": "Thai stadium gym lineage: upright guard, heavy shin kicks and teeps to walk opponents onto the cage, and relentless knees and cutting elbows inside the clinch; less mat time drilled off his back.",
+   "stats": {
+    "power": 4,
+    "speed": 3,
+    "accuracy": 3,
+    "wrestling": 4,
+    "grappling": 2,
+    "defense": 4,
+    "cardio": 3,
+    "composure": 3
+   },
+   "clinch": 5,
+   "signature": {
+    "kind": "PLUM",
+    "name": "Plum wear",
+    "max": "plumMax",
+    "params": {
+     "plumMax": 3,
+     "plumHit": 1,
+     "plumExit": 1,
+     "plumBreak": 1
+    },
+    "text": "Every knee that lands in the clinch adds 1 Plum (up to 3). Each point gives your clinch knees +1 to hit. Leaving the clinch takes 1 off; 1 comes off at each bell."
+   },
+   "traits": {
+    "edge": "Punishes inside the tie-up with knees and cutting elbows while standing tall against takedowns.",
+    "gap": "Slow footwork at range and weak off his back once put on the mat."
+   }
+  },
+  "fighter_judo": {
+   "name": "Judo Thrower",
+   "art": "JUDO",
+   "country": "Japan",
+   "flag": "JP",
+   "tradition": "Japanese university dojo lineage: tight clinch gripping, foot sweeps to break balance, high-amplitude hip and shoulder throws straight past the guard, and immediate side-control pins into armbars; less ring time drilled on boxing combinations.",
+   "stats": {
+    "power": 4,
+    "speed": 3,
+    "accuracy": 2,
+    "wrestling": 5,
+    "grappling": 4,
+    "defense": 3,
+    "cardio": 3,
+    "composure": 3
+   },
+   "clinch": 5,
+   "signature": {
+    "kind": "KUZUSHI",
+    "name": "Off-Balance",
+    "max": "kuzMax",
+    "params": {
+     "kuzMax": 3,
+     "kuzCtl": 1,
+     "kuzResetRange": 1,
+     "kuzBreak": 3
+    },
+    "text": "Every clinch entry or stuffed throw adds 1 Off-Balance (up to 3). Each point adds +1 control to your next throw; a landed throw spends it. Stepping out to Mid or Long takes 1 off; the bell clears it."
+   },
+   "traits": {
+    "edge": "Breaks balance in the clinch and throws opponents straight into side control for pins and armbars.",
+    "gap": "Plain, inaccurate hands at range until he closes into the tie-up."
+   }
+  },
+  "fighter_karate": {
+   "name": "Karate Point Striker",
+   "art": "KARATE",
+   "country": "Okinawa, Japan",
+   "flag": "JP",
+   "tradition": "Okinawan and Japanese dojo lineage: bladed stance, sudden linear entries from long range, crisp reverse punches and snapping kicks, and immediate distance resets; less mat time spent in the clinch or wrestling scramble.",
+   "stats": {
+    "power": 3,
+    "speed": 5,
+    "accuracy": 3,
+    "wrestling": 2,
+    "grappling": 2,
+    "defense": 4,
+    "cardio": 3,
+    "composure": 4
+   },
+   "clinch": 3,
+   "signature": {
+    "kind": "KIME",
+    "name": "Clean Point",
+    "max": "kimeMax",
+    "params": {
+     "kimeMax": 3,
+     "kimeDmg": 2,
+     "kimeStopDrop": 1,
+     "kimeBreak": 3
+    },
+    "text": "Every strike that lands cleanly at Long or Mid range adds 1 Clean Point (up to 3). At 3, your next landed strike at Long or Mid hits 2 harder and spends it. Entering Close, the clinch, or the ground — or the bell — clears it; a clean stop takes 1 off."
+   },
+   "traits": {
+    "edge": "Fastest linear entry and exit at long and mid range, intercepting rushes before opponents set their feet.",
+    "gap": "Light in close quarters and easy to ground once his distance is broken."
+   }
+  },
+  "fighter_sambo": {
+   "name": "Combat Sambo Fighter",
+   "art": "SAMBO",
+   "country": "Russia",
+   "flag": "RU",
+   "tradition": "Russian combat sambo club lineage: heavy overhand entries into bodylock and trip throws, transitioning directly into straight leg locks and armbars; less time spent fighting off his back or trading at kicking range.",
+   "stats": {
+    "power": 4,
+    "speed": 3,
+    "accuracy": 3,
+    "wrestling": 4,
+    "grappling": 4,
+    "defense": 3,
+    "cardio": 3,
+    "composure": 3
+   },
+   "clinch": 4,
+   "signature": {
+    "kind": "THREAT",
+    "name": "Lock Threat",
+    "max": "thrMax",
+    "params": {
+     "thrMax": 3,
+     "thrTakedown": 1,
+     "thrPull": 0,
+     "thrDouble": 2,
+     "thrNoCover": 0,
+     "thrBreak": 1
+    },
+    "text": "Every landed takedown, ground pass, or submission try adds 1 Lock Threat (up to 3). At 3 his next submission counts double (Basic Cover still answers it) and the attempt spends it. A sweep or stand-up against him takes 1 off; 1 comes off at each bell."
+   },
+   "traits": {
+    "edge": "Pairs heavy standing punches with trips straight into half guard and immediate leg locks.",
+    "gap": "No elite defensive axis: out-kicked at long range and out-grappled by pure specialists."
+   }
+  }
+ },
+ "decks": {
+  "v15": {
+   "fighter_muay_thai": [
+    "teep",
+    "teep",
+    "low_kick",
+    "thai_body_kick",
+    "thai_body_kick",
+    "roundhouse",
+    "thai_body_knee",
+    "thai_body_knee",
+    "clinch_knee_drive",
+    "thai_knee_head",
+    "thai_short_elbow",
+    "thai_short_elbow",
+    "clinch_entry",
+    "clinch_entry",
+    "cage_cut",
+    "clinch_dump",
+    "step_in",
+    "recover_breath",
+    "high_guard",
+    "body_shell",
+    "check_kick",
+    "underhook_frame",
+    "ground_cover"
+   ],
+   "fighter_judo": [
+    "foot_sweep",
+    "foot_sweep",
+    "hip_throw",
+    "hip_throw",
+    "shoulder_throw",
+    "scarf_hold_armbar",
+    "clinch_entry",
+    "clinch_entry",
+    "cage_cut",
+    "shoulder_feint",
+    "guard_pass",
+    "half_guard_pass",
+    "side_control_advance",
+    "armbar",
+    "ground_pound",
+    "step_in",
+    "chain_drive",
+    "recover_breath",
+    "high_guard",
+    "parry",
+    "sprawl",
+    "underhook_frame",
+    "arm_defence"
+   ],
+   "fighter_karate": [
+    "reverse_punch",
+    "reverse_punch",
+    "side_kick",
+    "side_kick",
+    "front_snap_kick",
+    "front_snap_kick",
+    "spinning_heel_kick",
+    "jab",
+    "roundhouse",
+    "teep",
+    "reset_distance",
+    "reset_distance",
+    "shoulder_feint",
+    "focus",
+    "pressure_burst",
+    "recover_breath",
+    "high_guard",
+    "parry",
+    "step_out",
+    "frame_and_circle",
+    "intercept_teep",
+    "ground_cover"
+   ],
+   "fighter_sambo": [
+    "casting_punch",
+    "inside_trip",
+    "inside_trip",
+    "knee_bar",
+    "knee_bar",
+    "ankle_lock",
+    "ankle_lock",
+    "jab",
+    "cross",
+    "hook",
+    "ground_pound",
+    "single_leg",
+    "clinch_entry",
+    "bodylock_throw",
+    "guard_pass",
+    "step_in",
+    "shoulder_feint",
+    "chain_drive",
+    "recover_breath",
+    "high_guard",
+    "parry",
+    "sprawl",
+    "arm_defence",
+    "ground_cover"
+   ]
+  }
+ },
+ "cards": [
+  {
+   "rarity": "COMMON",
+   "cd": 0,
+   "zones": [
+    "BODY"
+   ],
+   "hit_bonus": 0,
+   "crit_bonus": 1,
+   "dmg": 3,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "STANDARD",
+   "id": "thai_body_kick",
+   "name": "Thai Body Kick",
+   "type": "STRIKE",
+   "kind": "STRIKE",
+   "family": "KICK",
+   "src": "ARTDECKS1 Muay Thai: mid-range shin body kick (scaled from low_kick / roundhouse)",
+   "source_positions": [
+    "STANDING"
+   ],
+   "legal_ranges": [
+    "MID"
+   ],
+   "control_side": "STANDING",
+   "destination_position_on_success": "no_change",
+   "destination_position_on_failure": "no_change",
+   "attack_family": {
+    "BODY": "BODY_KICK"
+   },
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 1,
+   "cost_stamina": 2,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "UNCOMMON",
+   "cd": 0,
+   "zones": [
+    "BODY"
+   ],
+   "hit_bonus": 0,
+   "crit_bonus": 1,
+   "dmg": 3,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "STANDARD",
+   "id": "clinch_knee_drive",
+   "name": "Clinch Knee Drive",
+   "type": "STRIKE",
+   "kind": "STRIKE",
+   "family": "KICK",
+   "cage_push": 1,
+   "src": "ARTDECKS1 Muay Thai: heavy driving body knee in the clinch that presses onto the cage (scaled from body_knee + teep cage_push)",
+   "source_positions": [
+    "CLINCH",
+    "STANDING"
+   ],
+   "legal_ranges": [
+    "CLOSE"
+   ],
+   "control_side": "STANDING",
+   "destination_position_on_success": "no_change",
+   "destination_position_on_failure": "no_change",
+   "attack_family": {
+    "BODY": "BODY_KICK"
+   },
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [
+    "CAGE_PRESSURE"
+   ],
+   "effect_id": null,
+   "cost_ap": 1,
+   "cost_stamina": 2,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "UNCOMMON",
+   "cd": 0,
+   "zones": [],
+   "hit_bonus": 0,
+   "crit_bonus": 0,
+   "dmg": 0,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "STANDARD",
+   "id": "clinch_dump",
+   "name": "Clinch Dump",
+   "type": "GRAPPLE",
+   "kind": "TAKEDOWN",
+   "family": "GRAPPLE",
+   "control": 2,
+   "src": "ARTDECKS1 Muay Thai: off-balancing clinch dump into open guard (scaled from bodylock_throw)",
+   "source_positions": [
+    "CLINCH"
+   ],
+   "legal_ranges": [],
+   "control_side": "STANDING",
+   "destination_position_on_success": "OPEN_GUARD_TOP",
+   "destination_position_on_failure": "no_change",
+   "attack_family": "TAKEDOWN",
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 2,
+   "cost_stamina": 2,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "COMMON",
+   "cd": 0,
+   "zones": [],
+   "hit_bonus": 0,
+   "crit_bonus": 0,
+   "dmg": 0,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "FAST",
+   "id": "foot_sweep",
+   "name": "Foot Sweep",
+   "type": "GRAPPLE",
+   "kind": "TAKEDOWN",
+   "family": "GRAPPLE",
+   "control": 1,
+   "src": "ARTDECKS1 Judo: fast 1-AP ashi-waza foot sweep from close or clinch (scaled from single_leg)",
+   "source_positions": [
+    "STANDING",
+    "CLINCH"
+   ],
+   "legal_ranges": [
+    "CLOSE"
+   ],
+   "control_side": "STANDING",
+   "destination_position_on_success": "OPEN_GUARD_TOP",
+   "destination_position_on_failure": "no_change",
+   "attack_family": "TAKEDOWN",
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 1,
+   "cost_stamina": 2,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "COMMON",
+   "cd": 0,
+   "zones": [],
+   "hit_bonus": 0,
+   "crit_bonus": 0,
+   "dmg": 0,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "STANDARD",
+   "id": "hip_throw",
+   "name": "Hip Throw",
+   "type": "GRAPPLE",
+   "kind": "TAKEDOWN",
+   "family": "GRAPPLE",
+   "control": 2,
+   "src": "ARTDECKS1 Judo: koshi-waza hip throw from clinch straight past guard into side control (scaled from bodylock_throw)",
+   "source_positions": [
+    "CLINCH"
+   ],
+   "legal_ranges": [],
+   "control_side": "STANDING",
+   "destination_position_on_success": "SIDE_CONTROL_TOP",
+   "destination_position_on_failure": "no_change",
+   "attack_family": "TAKEDOWN",
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 2,
+   "cost_stamina": 3,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "UNCOMMON",
+   "cd": 1,
+   "zones": [],
+   "hit_bonus": 0,
+   "crit_bonus": 0,
+   "dmg": 0,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "STANDARD",
+   "id": "shoulder_throw",
+   "name": "Shoulder Throw",
+   "type": "GRAPPLE",
+   "kind": "TAKEDOWN",
+   "family": "GRAPPLE",
+   "control": 3,
+   "src": "ARTDECKS1 Judo: high-amplitude seoi-nage throw from close or clinch into side control (scaled from double_leg / bodylock_throw)",
+   "source_positions": [
+    "STANDING",
+    "CLINCH"
+   ],
+   "legal_ranges": [
+    "CLOSE"
+   ],
+   "control_side": "STANDING",
+   "destination_position_on_success": "SIDE_CONTROL_TOP",
+   "destination_position_on_failure": "no_change",
+   "attack_family": "TAKEDOWN",
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 2,
+   "cost_stamina": 4,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "UNCOMMON",
+   "cd": 0,
+   "zones": [],
+   "hit_bonus": 0,
+   "crit_bonus": 0,
+   "dmg": 0,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "STANDARD",
+   "id": "scarf_hold_armbar",
+   "name": "Scarf Hold Armbar",
+   "type": "GRAPPLE",
+   "kind": "SUB",
+   "family": "GRAPPLE",
+   "control": 2,
+   "progress": 1,
+   "sub": "ARM",
+   "src": "ARTDECKS1 Judo: kesa-gatame arm lock directly from side control top (scaled from armbar)",
+   "source_positions": [
+    "SIDE_CONTROL_TOP"
+   ],
+   "legal_ranges": [],
+   "control_side": "TOP",
+   "destination_position_on_success": "no_change",
+   "destination_position_on_failure": "no_change",
+   "attack_family": "ARM_SUB",
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 2,
+   "cost_stamina": 3,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "COMMON",
+   "cd": 0,
+   "zones": [
+    "HEAD",
+    "BODY"
+   ],
+   "hit_bonus": 1,
+   "crit_bonus": 1,
+   "dmg": 3,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "FAST",
+   "id": "reverse_punch",
+   "name": "Reverse Punch",
+   "type": "STRIKE",
+   "kind": "STRIKE",
+   "family": "PUNCH",
+   "src": "ARTDECKS1 Karate: lunging gyaku-zuki straight punch at long and mid range (scaled from cross)",
+   "source_positions": [
+    "STANDING"
+   ],
+   "legal_ranges": [
+    "LONG",
+    "MID"
+   ],
+   "control_side": "STANDING",
+   "destination_position_on_success": "no_change",
+   "destination_position_on_failure": "no_change",
+   "attack_family": {
+    "HEAD": "HIGH_PUNCH",
+    "BODY": "BODY_PUNCH"
+   },
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 1,
+   "cost_stamina": 2,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "COMMON",
+   "cd": 0,
+   "zones": [
+    "BODY"
+   ],
+   "hit_bonus": 0,
+   "crit_bonus": 1,
+   "dmg": 3,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "STANDARD",
+   "id": "side_kick",
+   "name": "Side Kick",
+   "type": "STRIKE",
+   "kind": "STRIKE",
+   "family": "KICK",
+   "push": "AWAY",
+   "cage_push": 1,
+   "src": "ARTDECKS1 Karate: thrusting yoko-geri side kick from bladed stance that pushes back (scaled from teep)",
+   "source_positions": [
+    "STANDING"
+   ],
+   "legal_ranges": [
+    "LONG",
+    "MID"
+   ],
+   "control_side": "STANDING",
+   "destination_position_on_success": "no_change",
+   "destination_position_on_failure": "no_change",
+   "attack_family": {
+    "BODY": "BODY_KICK"
+   },
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [
+    "CAGE_PRESSURE"
+   ],
+   "effect_id": null,
+   "cost_ap": 1,
+   "cost_stamina": 2,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "COMMON",
+   "cd": 0,
+   "zones": [
+    "BODY",
+    "HEAD"
+   ],
+   "hit_bonus": 1,
+   "crit_bonus": 0,
+   "dmg": 2,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "FAST",
+   "id": "front_snap_kick",
+   "name": "Front Snap Kick",
+   "type": "STRIKE",
+   "kind": "STRIKE",
+   "family": "KICK",
+   "src": "ARTDECKS1 Karate: fast low-breath mae-geri snap kick at long and mid range (scaled from jab / teep)",
+   "source_positions": [
+    "STANDING"
+   ],
+   "legal_ranges": [
+    "LONG",
+    "MID"
+   ],
+   "control_side": "STANDING",
+   "destination_position_on_success": "no_change",
+   "destination_position_on_failure": "no_change",
+   "attack_family": {
+    "BODY": "BODY_KICK",
+    "HEAD": "HIGH_KICK"
+   },
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 1,
+   "cost_stamina": 1,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "UNCOMMON",
+   "cd": 1,
+   "zones": [
+    "HEAD"
+   ],
+   "hit_bonus": -1,
+   "crit_bonus": 3,
+   "dmg": 5,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "SLOW",
+   "id": "spinning_heel_kick",
+   "name": "Spinning Heel Kick",
+   "type": "STRIKE",
+   "kind": "STRIKE",
+   "family": "KICK",
+   "src": "ARTDECKS1 Karate: high-risk ushiro-mawashi-geri head kick at long and mid range (scaled from spinning_back_kick)",
+   "source_positions": [
+    "STANDING"
+   ],
+   "legal_ranges": [
+    "LONG",
+    "MID"
+   ],
+   "control_side": "STANDING",
+   "destination_position_on_success": "no_change",
+   "destination_position_on_failure": "no_change",
+   "attack_family": {
+    "HEAD": "HIGH_KICK"
+   },
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 2,
+   "cost_stamina": 4,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "UNCOMMON",
+   "cd": 0,
+   "zones": [
+    "HEAD"
+   ],
+   "hit_bonus": -1,
+   "crit_bonus": 2,
+   "dmg": 5,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "SLOW",
+   "id": "casting_punch",
+   "name": "Casting Punch",
+   "type": "STRIKE",
+   "kind": "STRIKE",
+   "family": "PUNCH",
+   "src": "ARTDECKS1 Sambo: looping heavy Russian overhand punch (scaled from hook / roundhouse)",
+   "source_positions": [
+    "STANDING"
+   ],
+   "legal_ranges": [
+    "MID",
+    "CLOSE"
+   ],
+   "control_side": "STANDING",
+   "destination_position_on_success": "no_change",
+   "destination_position_on_failure": "no_change",
+   "attack_family": {
+    "HEAD": "HIGH_PUNCH"
+   },
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 2,
+   "cost_stamina": 3,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "COMMON",
+   "cd": 0,
+   "zones": [],
+   "hit_bonus": 0,
+   "crit_bonus": 0,
+   "dmg": 0,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "STANDARD",
+   "id": "inside_trip",
+   "name": "Inside Trip",
+   "type": "GRAPPLE",
+   "kind": "TAKEDOWN",
+   "family": "GRAPPLE",
+   "control": 2,
+   "src": "ARTDECKS1 Sambo: zatsep inside leg trip from close or clinch into half guard (scaled from single_leg / bodylock_throw)",
+   "source_positions": [
+    "STANDING",
+    "CLINCH"
+   ],
+   "legal_ranges": [
+    "CLOSE"
+   ],
+   "control_side": "STANDING",
+   "destination_position_on_success": "HALF_GUARD_TOP",
+   "destination_position_on_failure": "no_change",
+   "attack_family": "TAKEDOWN",
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 2,
+   "cost_stamina": 2,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "UNCOMMON",
+   "cd": 0,
+   "zones": [],
+   "hit_bonus": 0,
+   "crit_bonus": 0,
+   "dmg": 0,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "STANDARD",
+   "id": "knee_bar",
+   "name": "Knee Bar",
+   "type": "GRAPPLE",
+   "kind": "SUB",
+   "family": "GRAPPLE",
+   "control": 2,
+   "progress": 1,
+   "sub": "LEG",
+   "src": "ARTDECKS1 Sambo: straight knee lever from open or half guard using native LEG_SUB family (scaled from armbar)",
+   "source_positions": [
+    "OPEN_GUARD_TOP",
+    "HALF_GUARD_TOP",
+    "OPEN_GUARD_BOTTOM"
+   ],
+   "legal_ranges": [],
+   "control_side": "EITHER",
+   "destination_position_on_success": "no_change",
+   "destination_position_on_failure": "no_change",
+   "attack_family": "LEG_SUB",
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 2,
+   "cost_stamina": 3,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "COMMON",
+   "cd": 0,
+   "zones": [],
+   "hit_bonus": 0,
+   "crit_bonus": 0,
+   "dmg": 0,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "FAST",
+   "id": "ankle_lock",
+   "name": "Straight Ankle Lock",
+   "type": "GRAPPLE",
+   "kind": "SUB",
+   "family": "GRAPPLE",
+   "control": 1,
+   "progress": 1,
+   "sub": "LEG",
+   "src": "ARTDECKS1 Sambo: fast 1-AP straight ankle lock for same-turn throw-to-lock chains (scaled from armbar)",
+   "source_positions": [
+    "OPEN_GUARD_TOP",
+    "HALF_GUARD_TOP"
+   ],
+   "legal_ranges": [],
+   "control_side": "TOP",
+   "destination_position_on_success": "no_change",
+   "destination_position_on_failure": "no_change",
+   "attack_family": "LEG_SUB",
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 1,
+   "cost_stamina": 2,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "UNCOMMON",
+   "cd": 0,
+   "zones": [
+    "HEAD"
+   ],
+   "hit_bonus": 0,
+   "crit_bonus": 0,
+   "dmg": 3,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "STANDARD",
+   "id": "thai_knee_head",
+   "name": "Knee to the Head",
+   "type": "STRIKE",
+   "kind": "STRIKE",
+   "family": "KICK",
+   "src": "ARTDECKS1 Muay Thai (Claude S616: the clinch set needs its OFF layer)",
+   "source_positions": [
+    "CLINCH",
+    "STANDING"
+   ],
+   "legal_ranges": [
+    "CLOSE"
+   ],
+   "control_side": "STANDING",
+   "destination_position_on_success": "no_change",
+   "destination_position_on_failure": "no_change",
+   "attack_family": {
+    "HEAD": "HIGH_KICK"
+   },
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 1,
+   "cost_stamina": 2,
+   "cost_momentum": 0,
+   "kit": true
+  },
+  {
+   "rarity": "UNCOMMON",
+   "cd": 0,
+   "zones": [
+    "HEAD"
+   ],
+   "hit_bonus": 0,
+   "crit_bonus": 2,
+   "dmg": 3,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "FAST",
+   "id": "thai_short_elbow",
+   "name": "Short Elbow",
+   "type": "STRIKE",
+   "kind": "STRIKE",
+   "family": "PUNCH",
+   "src": "ARTDECKS1 Muay Thai (Claude S616)",
+   "source_positions": [
+    "CLINCH",
+    "STANDING"
+   ],
+   "legal_ranges": [
+    "CLOSE"
+   ],
+   "control_side": "STANDING",
+   "destination_position_on_success": "no_change",
+   "destination_position_on_failure": "no_change",
+   "attack_family": {
+    "HEAD": "HIGH_PUNCH"
+   },
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 1,
+   "cost_stamina": 1,
+   "cost_momentum": 0
+  },
+  {
+   "rarity": "COMMON",
+   "cd": 0,
+   "zones": [
+    "BODY"
+   ],
+   "hit_bonus": 1,
+   "crit_bonus": 0,
+   "dmg": 2,
+   "tags": [],
+   "tell": "ATTACK",
+   "timing": "STANDARD",
+   "id": "thai_body_knee",
+   "name": "Body Knee",
+   "type": "STRIKE",
+   "kind": "STRIKE",
+   "family": "KICK",
+   "src": "ARTDECKS1 Muay Thai (Claude S616: the clinch set needs its OFF layer)",
+   "source_positions": [
+    "CLINCH",
+    "STANDING"
+   ],
+   "legal_ranges": [
+    "CLOSE"
+   ],
+   "control_side": "STANDING",
+   "destination_position_on_success": "no_change",
+   "destination_position_on_failure": "no_change",
+   "attack_family": {
+    "BODY": "BODY_KICK"
+   },
+   "response_tags": [],
+   "requires_status": [],
+   "applies_status": [],
+   "effect_id": null,
+   "cost_ap": 1,
+   "cost_stamina": 1,
+   "cost_momentum": 0,
+   "kit": true
+  }
+ ]
+}
