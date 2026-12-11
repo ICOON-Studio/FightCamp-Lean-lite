@@ -14,7 +14,7 @@ import { makeLookahead, makeGreedy, makeRandom, makeAttackNoDef, makeDefend, mak
 import { allPlans, planName } from '../v12/plans.mjs';
 import { hashSeed } from '../rng.mjs';
 import { loadAD, hasArts, readArts } from '../artdecks1/load_ad.mjs';   // ARTDECKS1: TEST 2.1 + the four arts (--arm ON) or not (OFF)
-const loadK20 = (name) => loadAD(name !== 'OFF');
+const loadK20 = (name) => loadAD(name !== 'OFF', {}, name === 'TRAITS' ? 'TRAITS' : 'DECKS');   // --arm ON (full decks) | TRAITS (arm 2) | OFF
 import { newCg, wrapCg, finishCg } from '../cage1/cg_c1.mjs';
 import { cbFields } from '../comeback1/stats_cb.mjs';
 import { k2Fields } from '../comeback2/stats_k2.mjs';

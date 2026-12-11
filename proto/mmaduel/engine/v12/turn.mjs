@@ -17,6 +17,7 @@ import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rule
 import * as AR1 from '../answerrow1/ar1.mjs'; // ANSWERROW1 (off unless an ar1 key is set)
 import { turnStart as nwSigTurn } from '../nwgrey3/sig3.mjs'; // NWGREY3 signatures (off unless rules.nwSig)
 import * as CL from '../clinch1/cl.mjs'; // CLINCH1 (off unless rules.clinch1)
+import * as TR from '../artdecks1/traits.mjs'; // ARTDECKS1 traits (off unless rules.artTraits)
 
 export const width = (c) => Math.max(1, c.ap);
 const hpSum = (st) => st.f[0].head + st.f[0].body + st.f[0].legs + st.f[1].head + st.f[1].body + st.f[1].legs; // S610 STANDNODMG
@@ -32,6 +33,7 @@ export function startActivation(st) {
   f.ribPen = 0;
   if (st.rules.clinch1) CL.turnStart(st, a); // CLINCH1: his trap expires, the turn's health
   if (st.rules.sigStyle) sigStart(st, a); // SIGNATURE1: chain reset, Rhythm, Control drain
+  if (st.rules.artTraits) TR.traitStart(st, a); // ARTDECKS1: per-turn flags, plum decay, kime clears off range
   if (CB.on(st)) CB.turnStart(st, a); // COMEBACK1: the chance arms while he is behind, disarms when he is not
   for (let i = 0; i < st.rules.drawPerAct; i++) drawOne(st, f);
   f.combo = 0; f.onceAct = []; f.arm = {}; f.punches = 0; f.legHits = 0; f.landed = 0; f.bonusDrawn = 0; f.usedBasics = [];
@@ -104,6 +106,7 @@ export function endActivation(st, ctl) {
   const a = st.active, f = st.f[a], o = st.f[opp(a)], R = st.rules;
   o.token = 0;
   if (R.sigStyle) sigEnd(st, a); // SIGNATURE1: Control +1, the full chain for Rhythm
+  if (R.artTraits) TR.traitEnd(st, a); // ARTDECKS1: osaekomi
   if (R.ansRow) AR1.handLimit(st, a, ctl); // ANSWERROW1 AR: the answers row, the hand limit never drops an answer
   else while (f.hand.length > R.handLimit + (R.nwThr ? NW.freeHand(st, a) : 0)) { // NWGREY1 IQ7
     const pick = ctl && ctl[a].discard ? ctl[a].discard(st, a) : defaultDiscard(st, a);
@@ -180,6 +183,7 @@ export function advance(st) {
   }
   if (R.nwThr) NW.bell(st); // NWGREY1 CAR4
   if (R.sigStyle) sigBreak(st); // SIGNATURE1: meter decay at the break
+  if (R.artTraits) TR.traitBreak(st); // ARTDECKS1: the bell clears the stacks
   if (R.kd2) KD2.roundEnd(st); // COMEBACK2 KDR: the rattle wears off at the bell
   if (st.kd) { st.kd = null; st.range = 'MID'; }
   st.cage = { on: -1, n: 0 };

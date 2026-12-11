@@ -1,3 +1,13 @@
+S615 build 2 (11 Dec, afternoon) - THE PRACTICE ROOM REBUILT (game v0.609.29, rebuilt)
+R1. MAIN MENU > PRACTICE. The camera stands behind your shoulder. W = toward him, S = away, A / D = circle him (hold to keep walking).
+R2. PUNCH WITH THE MOUSE: left button = jab, right button = cross. Hold E + a button = hook, hold Q + a button = uppercut,
+    hold CTRL + any punch = to the body, F = overhand. Every punch turns you to him and steps in to reach - the uppercut lands now.
+R3. SPACE (hold) = guard. Tap SHIFT + A / D = slip, SHIFT + S = pull back, SHIFT + W = duck in. Hold SHIFT = quick steps.
+R4. V = the other camera (side-on, both men whole): there the keys follow the picture - the key pointing at him closes the gap.
+    The room remembers the camera you used last. H = the key card, ESC = back.
+    NOT RIGHT YET: quick steps (SHIFT held) slide the feet; the left uppercut lifts over his head; no rear hook / uppercut /
+    overhand to the body (we own no take); a pad is untested; on the shoulder camera your own fighter is cut at the thigh.
+
 S615 build (11 Dec, morning) - PRACTICE ON THE MAIN MENU (game v0.609.29, rebuilt; the practice room itself is NOT changed yet)
 Q1. MAIN MENU > PRACTICE (under THE GAUNTLET): the practice room opens in one click (it sat behind GYM CAREER > FREE PLAY).
     Esc brings you back to the main menu. Its controls, camera and the uppercut that cannot land are the OLD ones: the rebuild

@@ -8,7 +8,7 @@
    "tradition": "Thai stadium gym lineage: upright guard, heavy shin kicks and teeps to walk opponents onto the cage, and relentless knees and cutting elbows inside the clinch; less mat time drilled off his back.",
    "stats": {
     "power": 4,
-    "speed": 3,
+    "speed": 4,
     "accuracy": 3,
     "wrestling": 4,
     "grappling": 2,
@@ -76,7 +76,7 @@
    "tradition": "Okinawan and Japanese dojo lineage: bladed stance, sudden linear entries from long range, crisp reverse punches and snapping kicks, and immediate distance resets; less mat time spent in the clinch or wrestling scramble.",
    "stats": {
     "power": 3,
-    "speed": 5,
+    "speed": 4,
     "accuracy": 3,
     "wrestling": 2,
     "grappling": 2,
@@ -112,7 +112,7 @@
     "power": 4,
     "speed": 3,
     "accuracy": 3,
-    "wrestling": 4,
+    "wrestling": 5,
     "grappling": 4,
     "defense": 3,
     "cardio": 3,
@@ -142,7 +142,7 @@
  "decks": {
   "v15": {
    "fighter_muay_thai": [
-    "teep",
+    "cross",
     "teep",
     "low_kick",
     "thai_body_kick",
@@ -156,7 +156,7 @@
     "thai_short_elbow",
     "clinch_entry",
     "clinch_entry",
-    "cage_cut",
+    "jab",
     "clinch_dump",
     "step_in",
     "recover_breath",
@@ -202,7 +202,7 @@
     "jab",
     "roundhouse",
     "teep",
-    "reset_distance",
+    "sprawl",
     "reset_distance",
     "shoulder_feint",
     "focus",
@@ -506,7 +506,7 @@
    ],
    "hit_bonus": 1,
    "crit_bonus": 1,
-   "dmg": 3,
+   "dmg": 2,
    "tags": [],
    "tell": "ATTACK",
    "timing": "FAST",
@@ -588,7 +588,7 @@
     "BODY",
     "HEAD"
    ],
-   "hit_bonus": 1,
+   "hit_bonus": 0,
    "crit_bonus": 0,
    "dmg": 2,
    "tags": [],
@@ -667,7 +667,7 @@
    "zones": [
     "HEAD"
    ],
-   "hit_bonus": -1,
+   "hit_bonus": 0,
    "crit_bonus": 2,
    "dmg": 5,
    "tags": [],
@@ -732,7 +732,7 @@
    "requires_status": [],
    "applies_status": [],
    "effect_id": null,
-   "cost_ap": 2,
+   "cost_ap": 1,
    "cost_stamina": 2,
    "cost_momentum": 0
   },
@@ -928,5 +928,9 @@
    "cost_momentum": 0,
    "kit": true
   }
+ ],
+ "_rounds": [
+  "S616 round 1 (screen 8x8 n=25: karate 68.0, sambo 36.8, thai 42.5): karate speed 5->4, reverse_punch dmg 3->2, front_snap_kick hit 1->0; sambo wrestling 4->5, inside_trip ap 2->1, casting_punch hit -1->0; muay_thai speed 3->4",
+  "S616 round 2 (screen r1: thai 40.5, boxer v thai 78, wrestler v karate 86): thai cage_cut->jab, one teep->cross; karate one reset_distance->sprawl"
  ]
 }

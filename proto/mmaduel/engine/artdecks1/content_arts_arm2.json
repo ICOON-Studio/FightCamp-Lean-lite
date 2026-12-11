@@ -1,0 +1,328 @@
+{
+ "fighters_traits": {
+  "fighter_muay_thai": [
+   {
+    "key": "mt_plum_collar",
+    "name": "Plum Collar",
+    "trigger": "Land a non-FULL strike with dmg > 0 while in CLINCH (adds 1 stack; leaving CLINCH drops 1; bell drops 1).",
+    "effect": "Each stack grants +1 to hit on your strikes in CLINCH.",
+    "cap": 3,
+    "numbers": {
+     "maxStacks": 3,
+     "clinchHitPerStack": 1,
+     "exitDecay": 1,
+     "bellDecay": 1
+    }
+   },
+   {
+    "key": "mt_iron_shins",
+    "name": "Iron Shins",
+    "trigger": "Score a FULL stop on an opponent's KICK using a BLOCK reaction (Check Kick, Body Shell, or High Guard), once per opponent turn.",
+    "effect": "Deal 1 damage to the opponent's LEGS.",
+    "cap": 1,
+    "numbers": {
+     "maxPerTurn": 1,
+     "legCounterDmg": 1
+    }
+   },
+   {
+    "key": "mt_rib_wear",
+    "name": "Rib Wear",
+    "trigger": "Land a non-FULL BODY kick or knee (teep, thai_body_kick, thai_body_knee, clinch_knee_drive) to add 1 stack (cleared at the bell).",
+    "effect": "At 3 stacks, the opponent immediately loses 1 breath (floor 0) and stacks reset to 0.",
+    "cap": 3,
+    "numbers": {
+     "maxStacks": 3,
+     "breathDrain": 1,
+     "bellReset": 1
+    }
+   }
+  ],
+  "fighter_judo": [
+   {
+    "key": "judo_kuzushi",
+    "name": "Kuzushi",
+    "trigger": "Land a CLINCH entry or have a TAKEDOWN stuffed (by either side) to add 1 stack (stepping out to MID/LONG drops 1; bell clears all).",
+    "effect": "Each stack adds +1 control to your next TAKEDOWN; a landed TAKEDOWN spends all stacks.",
+    "cap": 3,
+    "numbers": {
+     "maxStacks": 3,
+     "takedownControlPerStack": 1,
+     "rangeExitDecay": 1,
+     "bellReset": 1
+    }
+   },
+   {
+    "key": "judo_ippon_landing",
+    "name": "Heavy Throw Landing",
+    "trigger": "Land a TAKEDOWN whose destination is SIDE_CONTROL_TOP (hip_throw or shoulder_throw), once per turn.",
+    "effect": "The thrown opponent loses 1 breath (floor 0).",
+    "cap": 1,
+    "numbers": {
+     "maxPerTurn": 1,
+     "breathLoss": 1
+    }
+   },
+   {
+    "key": "judo_osaekomi_pin",
+    "name": "Osaekomi Pin",
+    "trigger": "End your turn in SIDE_CONTROL_TOP or MOUNT_TOP to add 1 stack (leaving SIDE_CONTROL/MOUNT or the bell clears all).",
+    "effect": "Each stack adds +1 control to your next ARM_SUB attempt from SIDE_CONTROL_TOP or MOUNT_TOP; the attempt spends all stacks.",
+    "cap": 3,
+    "numbers": {
+     "maxStacks": 3,
+     "armSubControlPerStack": 1,
+     "positionLeaveReset": 1,
+     "bellReset": 1
+    }
+   }
+  ],
+  "fighter_karate": [
+   {
+    "key": "karate_kime",
+    "name": "Kime (Clean Point)",
+    "trigger": "Land a non-FULL standing strike at LONG or MID range to add 1 stack (a FULL stop drops 1; entering CLOSE, CLINCH, GROUND, or the bell clears all).",
+    "effect": "At 3 stacks, your next landed strike at LONG or MID deals +2 damage and spends all stacks.",
+    "cap": 3,
+    "numbers": {
+     "maxStacks": 3,
+     "payoffDmg": 2,
+     "fullStopDecay": 1,
+     "closeOrGroundReset": 1,
+     "bellReset": 1
+    }
+   },
+   {
+    "key": "karate_maai_step",
+    "name": "Maai Angle",
+    "trigger": "Play reset_distance or land a push kick (side_kick or teep) while standing, once per turn.",
+    "effect": "Your next standing strike at LONG or MID this turn gains +1 to hit.",
+    "cap": 1,
+    "numbers": {
+     "maxPerTurn": 1,
+     "nextStrikeHitBonus": 1
+    }
+   },
+   {
+    "key": "karate_zanshin_evade",
+    "name": "Zanshin Reset",
+    "trigger": "Score a FULL stop with a Speed reaction (step_out, frame_and_circle, or intercept_teep), once per opponent turn.",
+    "effect": "Recover 1 breath (up to cap 10).",
+    "cap": 1,
+    "numbers": {
+     "maxPerTurn": 1,
+     "breathGain": 1
+    }
+   }
+  ],
+  "fighter_sambo": [
+   {
+    "key": "sambo_throw_to_lock",
+    "name": "Throw-to-Lock",
+    "trigger": "Land a TAKEDOWN, a GROUND pass, or attempt a LEG_SUB to add 1 stack (a sweep or stand-up against you drops 1; bell drops 1).",
+    "effect": "At 3 stacks, your next landed SUB gains +1 extra submission progress (Basic Cover still answers it) and the attempt spends all stacks.",
+    "cap": 3,
+    "numbers": {
+     "maxStacks": 3,
+     "bonusSubProgress": 1,
+     "basicCoverLegal": 1,
+     "escapeDecay": 1,
+     "bellDecay": 1
+    }
+   },
+   {
+    "key": "sambo_casting_entry",
+    "name": "Punch-to-Trip",
+    "trigger": "Land a non-FULL PUNCH earlier on the same turn strip before playing a TAKEDOWN, once per turn.",
+    "effect": "That TAKEDOWN gains +1 control.",
+    "cap": 1,
+    "numbers": {
+     "maxPerTurn": 1,
+     "takedownControlBonus": 1
+    }
+   },
+   {
+    "key": "sambo_leg_entangle",
+    "name": "Leg Entanglement",
+    "trigger": "Play a LEG_SUB on the same turn you landed a TAKEDOWN, or from OPEN_GUARD_BOTTOM, once per turn.",
+    "effect": "That LEG_SUB costs 1 less breath (minimum 1).",
+    "cap": 1,
+    "numbers": {
+     "maxPerTurn": 1,
+     "staminaDiscount": 1,
+     "minStamina": 1
+    }
+   }
+  ]
+ },
+ "shared_pool": [
+  "step_in",
+  "recover_breath",
+  "high_guard",
+  "slip",
+  "cross",
+  "reset_distance",
+  "parry",
+  "body_shell",
+  "ground_cover",
+  "jab",
+  "teep",
+  "shoulder_feint",
+  "focus",
+  "cage_cut",
+  "sprawl",
+  "step_out",
+  "clinch_entry",
+  "single_leg",
+  "guard_pass",
+  "pressure_burst"
+ ],
+ "own_sets": {
+  "fighter_muay_thai": [
+   "thai_body_kick",
+   "thai_body_knee",
+   "clinch_knee_drive",
+   "thai_knee_head",
+   "thai_short_elbow",
+   "clinch_dump",
+   "check_kick",
+   "low_kick"
+  ],
+  "fighter_judo": [
+   "foot_sweep",
+   "hip_throw",
+   "shoulder_throw",
+   "scarf_hold_armbar",
+   "half_guard_pass",
+   "side_control_advance",
+   "armbar",
+   "underhook_frame"
+  ],
+  "fighter_karate": [
+   "reverse_punch",
+   "side_kick",
+   "front_snap_kick",
+   "spinning_heel_kick",
+   "frame_and_circle",
+   "intercept_teep",
+   "roundhouse"
+  ],
+  "fighter_sambo": [
+   "casting_punch",
+   "inside_trip",
+   "knee_bar",
+   "ankle_lock",
+   "bodylock_throw",
+   "hook",
+   "ground_pound",
+   "chain_drive"
+  ]
+ },
+ "decks": {
+  "v15": {
+   "fighter_muay_thai": [
+    "thai_body_kick",
+    "thai_body_kick",
+    "thai_body_knee",
+    "thai_body_knee",
+    "clinch_knee_drive",
+    "thai_knee_head",
+    "thai_short_elbow",
+    "thai_short_elbow",
+    "clinch_dump",
+    "check_kick",
+    "low_kick",
+    "teep",
+    "teep",
+    "clinch_entry",
+    "clinch_entry",
+    "jab",
+    "step_in",
+    "cross",
+    "shoulder_feint",
+    "recover_breath",
+    "high_guard",
+    "body_shell",
+    "ground_cover"
+   ],
+   "fighter_judo": [
+    "foot_sweep",
+    "foot_sweep",
+    "hip_throw",
+    "hip_throw",
+    "shoulder_throw",
+    "scarf_hold_armbar",
+    "half_guard_pass",
+    "side_control_advance",
+    "armbar",
+    "underhook_frame",
+    "clinch_entry",
+    "clinch_entry",
+    "cage_cut",
+    "shoulder_feint",
+    "guard_pass",
+    "guard_pass",
+    "step_in",
+    "step_in",
+    "recover_breath",
+    "high_guard",
+    "parry",
+    "sprawl",
+    "ground_cover"
+   ],
+   "fighter_karate": [
+    "reverse_punch",
+    "reverse_punch",
+    "side_kick",
+    "side_kick",
+    "front_snap_kick",
+    "front_snap_kick",
+    "spinning_heel_kick",
+    "frame_and_circle",
+    "intercept_teep",
+    "roundhouse",
+    "jab",
+    "teep",
+    "reset_distance",
+    "reset_distance",
+    "shoulder_feint",
+    "focus",
+    "pressure_burst",
+    "recover_breath",
+    "high_guard",
+    "parry",
+    "step_out",
+    "ground_cover"
+   ],
+   "fighter_sambo": [
+    "casting_punch",
+    "inside_trip",
+    "inside_trip",
+    "knee_bar",
+    "knee_bar",
+    "ankle_lock",
+    "ankle_lock",
+    "bodylock_throw",
+    "hook",
+    "ground_pound",
+    "chain_drive",
+    "jab",
+    "cross",
+    "single_leg",
+    "single_leg",
+    "clinch_entry",
+    "guard_pass",
+    "step_in",
+    "shoulder_feint",
+    "recover_breath",
+    "high_guard",
+    "parry",
+    "sprawl",
+    "ground_cover"
+   ]
+  }
+ },
+ "_rounds": [
+  "S616 round 2 (traits screen n=25 a seat: judo 59.8, thai 39.8): thai cage_cut->jab (it already had a cross); judo kuzushi stacks cap 2 (traits.mjs CAPS)"
+ ]
+}

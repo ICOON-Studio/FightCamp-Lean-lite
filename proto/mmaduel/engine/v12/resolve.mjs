@@ -12,6 +12,7 @@ import * as CL from '../clinch1/cl.mjs'; // CLINCH1 hooks (off unless rules.clin
 import { tieUp } from '../answerrow1/ar1.mjs'; // ANSWERROW1 BA (content only in its arms)
 import { sigDmg, sigStrike, sigOpts, sigReacted, sigPaid, sigControl, sigSubGain, sigSubSpent } from '../v15s/sig.mjs'; // SIGNATURE1 hooks (off unless rules.sigStyle)
 import * as WR from '../wrestle0/wr.mjs'; // WRESTLE0 (off unless a wr_ key is set)
+import * as TR from '../artdecks1/traits.mjs'; // ARTDECKS1 traits (off unless rules.artTraits)
 import { cardOf, placeOK, staCost, attackScore, defenseScore, hitChance, critChance, ctrlAtt, ctrlDef, ctrlChance,
   reactionLegal, reactionFits, reactionScore, contestOdds, destOf, blockFull, isBlock, familyOf, legalNow, rxOdds, misfitPunished } from './odds.mjs';
 
@@ -95,6 +96,7 @@ function strike(st, a, c, zone, rc, sure0) {
     if (sure && res === 'FULL') applyDamage(st, d, a, 'HEAD', st.rules.readStakes);
     else if (specCounters(st, rc, c, zone, res)) applyDamage(st, d, a, 'HEAD', st.rules.specCounter);
     if (st.over) return { res };
+    if (st.rules.artTraits && res === 'FULL') { const t = TR.stopped(st, a, d, rc, c); if (t.legs) applyDamage(st, d, a, 'LEGS', t.legs); if (t.sta) o.sta = Math.min(st.rules.maxSta, o.sta + t.sta); if (st.over) return { res }; } // ARTDECKS1: iron shins, zanshin, kime
     if (isBlock(rc)) mit = res === 'FULL' ? blockFull(st, d, rc) : res === 'PARTIAL' ? rc.reaction.partial : 0;
     else if (res === 'FULL') { if (rc.reaction.kind === 'PARRY') f.offBal = true; f.lastFamily = c.family; if (st.rules.sigStyle && !A2.keeps(st, opp(a), rc)) sigStrike(st, a, c, zone, 0, res, false); return { res }; } // ANSWER3 BX5: keeps
     else if (res === 'PARTIAL') mit = rc.reaction.partial || 0;
@@ -109,6 +111,7 @@ function strike(st, a, c, zone, rc, sure0) {
   if (st.rules.sigStyle) dmg += sigDmg(st, a, c); // SIGNATURE1 COMBO: +comboDmg a chain step
   if (f.arm.pwDmg && c.family === 'PUNCH') { dmg += 1; f.arm.pwDmg = false; }
   if (st.rules.nwThr) dmg += NW.dmgPlus(st, a, c, zone); // NWGREY1 POW4 / POW10
+  if (st.rules.artTraits) dmg += TR.dmgPlus(st, a, c); // ARTDECKS1: kime at 3
   dmg = Math.max(0, dmg - mit);
   if (G15.on(st)) dmg = G15.soak(st, d, zone, dmg); // GUARDPOOL1: the Guard / passive pool soaks
   if (KD2.on(st)) dmg = KD2.headDmg(st, d, zone, dmg); // COMEBACK2 KDR: a rattled head takes more
@@ -116,6 +119,7 @@ function strike(st, a, c, zone, rc, sure0) {
   applyDamage(st, a, d, zone, dmg);
   if (st.rules.clinch1 && !st.over && dmg > 0 && res !== 'FULL') CL.landed(st, a, c, zone, dmg, crit); // CLINCH1: knee breath, cuts, posture, space
   if (st.rules.nwThr && !st.over) NW.landed(st, a, zone, dmg); // NWGREY1 POW7
+  if (st.rules.artTraits && !st.over) { const t = TR.landed(st, a, c, zone, dmg, res); if (t.sta) o.sta = Math.max(0, o.sta - t.sta); } // ARTDECKS1: plum, rib wear, kime, maai, casting entry
   if (c.cb && CB.on(st)) { const kd0 = st.kd; CB.landed(st, a, c, res); if (!kd0 && st.kd && KD2.on(st) && KD2.knockdown(st, a, d)) stop(st, a, 'TKO_KD'); } // COMEBACK1: the chance landed on an opening = a knockdown (COMEBACK2: its cost)
   // READCARD1 readEarnLand: 1 = a landed FAST strike (jab, body jab, teep: finding the range) earns a Read, 2 = any landed strike
   if (st.rules.readEarnLand && !st.over && dmg > 0 && (st.rules.readEarnLand === 2 || c.timing === 'FAST')) earnRead(st, a, 'land');
@@ -169,6 +173,7 @@ function control(st, a, c, rc, sure0) {
       if (rc.reaction.counter_body) applyDamage(st, d, a, 'BODY', rc.reaction.counter_body);
       if (c.kind === 'TAKEDOWN') f.defended = true;
       if (st.rules.wr_pullPrice) WR.pullFailed(st, a, c); // WRESTLE0 C: a stopped pull leaves the puller sitting
+      if (st.rules.artTraits) TR.ctlStopped(st, a, d, c); // ARTDECKS1: kuzushi on a stuffed takedown
       f.lastFamily = 'GRAPPLE';
       return { res };
     }
@@ -178,7 +183,7 @@ function control(st, a, c, rc, sure0) {
   const ch = ctrlChance(st, a, c, att, def);
   if (st.log) logEv(st, 'ODDS', { p: a, card: c.id, chance: ch });
   f.lastFamily = 'GRAPPLE';
-  if (!roll(st, ch, 'ctrl')) { logEv(st, 'FAILED', { p: a, card: c.id, ch }); if (st.rules.sigStyle) { sigSubSpent(st, a, c); sigControl(st, a, c, posOf(st, a), false); } if (c.kind === 'TAKEDOWN') f.defended = true; if (st.rules.wr_pullPrice) WR.pullFailed(st, a, c); return { res, failed: true }; }
+  if (!roll(st, ch, 'ctrl')) { logEv(st, 'FAILED', { p: a, card: c.id, ch }); if (st.rules.sigStyle) { sigSubSpent(st, a, c); sigControl(st, a, c, posOf(st, a), false); } if (c.kind === 'TAKEDOWN') f.defended = true; if (st.rules.wr_pullPrice) WR.pullFailed(st, a, c); if (st.rules.artTraits) TR.ctlStopped(st, a, d, c); return { res, failed: true }; }
   const sc = st.score[st.round - 1][a], from = posOf(st, a), dest = destOf(st, a, c);
   switch (c.kind) {
     case 'TAKEDOWN':
@@ -202,6 +207,7 @@ function control(st, a, c, rc, sure0) {
       let gain = c.progress;
       if (f.roundArm.chainLock) { gain += 1; f.roundArm.chainLock = false; }
       if (st.rules.sigStyle) gain = sigSubGain(st, a, gain); // SIGNATURE1 THREAT payoff
+      if (st.rules.artTraits) gain = TR.subGain(st, a, c, gain); // ARTDECKS1: throw-to-lock at 3
       if (st.sub && st.sub.att === a) st.sub.progress += gain; else st.sub = { att: a, progress: gain, type: c.sub };
       sc.sub += gain; combo(f);
       if (st.ground && st.ground.top === a) { f.meaningful = true; logEv(st, 'PROGRESS', { p: a, why: 'sub' }); } else st.bottomProg = true;
@@ -213,6 +219,7 @@ function control(st, a, c, rc, sure0) {
   }
   if (st.rules.clinch1) CL.ctlOK(st, a, c); // CLINCH1: a grip card sets its grip; the judges count it once
   if (st.rules.sigStyle) sigControl(st, a, c, from, true); // SIGNATURE1: THREAT / CONTROL
+  if (st.rules.artTraits && !st.over) { const t = TR.ctlOK(st, a, c, from, dest); if (t.sta) st.f[d].sta = Math.max(0, st.f[d].sta - t.sta); } // ARTDECKS1: kuzushi, ippon, pin, throw-to-lock
   logEv(st, 'CONTROL_OK', { p: a, card: c.id, pos: here(st), sub: st.sub ? st.sub.progress : 0, ch });
   return { res, ok: true };
 }

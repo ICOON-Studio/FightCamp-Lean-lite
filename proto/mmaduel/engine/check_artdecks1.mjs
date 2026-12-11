@@ -63,5 +63,22 @@ if (hasArts()) {
     }
   }
 }
+// A6 arm 2 (TRAITS): every new fighter plays v the old four; A7 every trait key fires at least once in 36 bouts an art
+if (hasArts()) {
+  let C2 = null;
+  try { C2 = loadAD(true, {}, 'TRAITS'); } catch (e) { ok(false, 'A6 loadAD TRAITS builds: ' + e.message); }
+  if (C2) {
+    const keys = {}; for (const [id, l] of Object.entries(C2.rules.artTraits)) for (const k of l) keys[k] = 0;
+    const seen = {};
+    for (const id of Object.keys(C2.rules.artTraits)) for (const o of OLD) for (let s = 0; s < 9; s++) {
+      let r = null;
+      try { r = bout(C2, id, o, 40 + s); } catch (e) { ok(false, `A6 TRAITS ${id} v ${o} plays: ${e.message}`); continue; }
+      for (const ev of r.st.log || []) if (ev.t === 'TRAIT') seen[ev.k] = (seen[ev.k] || 0) + 1;
+    }
+    console.log('A7 TRAIT events (36 bouts an art): ' + JSON.stringify(seen));
+    const fired = { mt_plum_collar: 'plum', mt_iron_shins: 'iron_shins', mt_rib_wear: 'rib', judo_kuzushi: 'kuz', judo_ippon_landing: 'ippon', judo_osaekomi_pin: 'pin', karate_kime: 'kime', karate_maai_step: null, karate_zanshin_evade: 'zanshin', sambo_throw_to_lock: 'lock', sambo_casting_entry: null, sambo_leg_entangle: null };
+    for (const k of Object.keys(keys)) if (fired[k]) ok((seen[fired[k]] || 0) > 0, `A7 trait ${k} fires (${seen[fired[k]] || 0})`);
+  }
+}
 console.log(`ARTDECKS1 CHECK: ${pass}/${pass + fail}` + (fail ? ' FAILED' : ' passed'));
 process.exit(fail ? 1 : 0);

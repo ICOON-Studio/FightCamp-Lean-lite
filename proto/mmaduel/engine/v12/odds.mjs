@@ -9,6 +9,7 @@ import { atkMod } from '../answerrow1/ar1.mjs'; // ANSWERROW1 RS / BA tie-up (of
 import { blocked as nwSigBlocked } from '../nwgrey3/sig3.mjs'; // NWGREY3 signatures (off unless rules.nwSig)
 import * as CL from '../clinch1/cl.mjs'; // CLINCH1 (off unless rules.clinch1)
 import * as WR from '../wrestle0/wr.mjs'; // WRESTLE0 (off unless a wr_ key is set)
+import * as TR from '../artdecks1/traits.mjs'; // ARTDECKS1 traits (off unless rules.artTraits)
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const cardOf = (st, iid) => st.C[st.inst[iid]];
@@ -44,6 +45,7 @@ export function staCost(st, pi, c) {
   if (st.rules.rangeCost) s += rcSta(st, pi, c); // DEADTURN2: the off-range breath
   if (st.rules.cageBite) s += CG.escPlus(st, pi, c); // CAGE1: stepping off the cage costs breath a point
   if (st.rules.nwThr) s -= NW.staLess(st, pi, c); // NWGREY1 GRP4
+  if (st.rules.artTraits) s -= TR.staLess(st, pi, c); // ARTDECKS1: leg entangle
   return Math.max(0, s);
 }
 
@@ -81,6 +83,7 @@ export function attackScore(st, pi, c, consume) {
   if (st.rules.nwThr) a += NW.hitPlus(st, pi, c); // NWGREY1 SPD4 / IQ10
   if (st.rules.rangeSweet || f.tied) a += atkMod(st, pi, c); // ANSWERROW1 RS: the best range; BA: tied up
   if (st.rules.clinch1) a += CL.hitMod(st, pi, c, consume); // CLINCH1: grip, fence, back; CLINCHTOOL1 priced-guess bonus is consumed on the next clinch strike
+  if (st.rules.artTraits) a += TR.hitPlus(st, pi, c, consume); // ARTDECKS1: plum, maai
   if (consume) {
     f.focus = 0; f.exposed = false; f.arm.burst = 0;
     if (f.arm.pwReady && c.family === 'PUNCH') f.arm.pwReady = false;
@@ -105,6 +108,7 @@ export function ctrlAtt(st, pi, c, consume = false) {
   if (f.arm.chain && ['TAKEDOWN', 'GROUND', 'FOLLOW'].includes(c.kind)) { a += f.arm.chain; if (consume) f.arm.chain = 0; }
   if (st.rules.nwThr) a += NW.ctrlPlus(st, pi, c); // NWGREY1 GRP10
   if (st.rules.clinch1) { if (CL.usesClinch(c)) a += CL.clinchStat(f) - f.s.wrestling; a += CL.ctrlMod(st, pi, c); } // CLINCH1: grips and breaks read Clinch
+  if (st.rules.artTraits) a += TR.ctrlPlus(st, pi, c, consume); // ARTDECKS1: kuzushi, pin, casting entry
   return a;
 }
 export function ctrlDef(st, di, c) {

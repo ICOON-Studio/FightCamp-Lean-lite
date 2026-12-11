@@ -35,11 +35,25 @@ export function mergeArts(raw, arts, deckKey) {
   return out;
 }
 
-export function loadAD(on = false, over = {}) {
+export const ARM2_FILE = join(HERE, 'content_arts_arm2.json');
+// arm 2 (the owner's "defined by perks and traits"): the same four fighters, arm 2's decks (shared pool + own set) and each
+// art's traits on (rules.artTraits = { fighterId: [keys] }, artdecks1/traits.mjs)
+export function arm2Of() {
+  const r = JSON.parse(readFileSync(ARM2_FILE, 'utf8'));
+  const traits = {};
+  for (const [id, list] of Object.entries(r.fighters_traits)) traits[id] = list.map((t) => t.key);
+  return { decks: r.decks, traits };
+}
+export function loadAD(on = false, over = {}, arm = 'DECKS') {
   const j = loadRulesV15(join(ENGINE, 'rules_v19.json'));
   let raw = readJson(j.content.file);
-  if (on) raw = mergeArts(raw, readArts(), j.content.decks);
-  const C = contentV15From(raw, { ...rulingsOn(j.rules), ...BASE_KEYS, ...(on ? { artDecks: 1 } : {}), ...over }, j.content.decks);
+  let extra = {};
+  if (on) {
+    const arts = readArts();
+    if (arm === 'TRAITS') { const r = arm2Of(); arts.decks = { [j.content.decks]: { ...(arts.decks.v15 || {}), ...(r.decks.v15 || {}) } }; extra = { artTraits: r.traits }; }
+    raw = mergeArts(raw, arts, j.content.decks);
+  }
+  const C = contentV15From(raw, { ...rulingsOn(j.rules), ...BASE_KEYS, ...(on ? { artDecks: 1 } : {}), ...extra, ...over }, j.content.decks);
   const rb = Object.values(C.cards).find((c) => c.kind === 'RECOVERY');
   if (rb && !C.cards.breathe_basic) { // as loadWR: TEST 2.1's Breathe basic (test21.breathe = 2)
     C.cards.breathe_basic = { ...rb, id: 'breathe_basic', name: 'Breathe', basic: true, amount: 2 };

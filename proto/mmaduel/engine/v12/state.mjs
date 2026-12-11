@@ -84,6 +84,7 @@ const cloneF = (f) => ({
   recycled: f.recycled.slice(), arm: { ...f.arm }, roundArm: { ...f.roundArm }, used: { ...f.used }, usedBasics: f.usedBasics.slice(),
   ...(f.cb ? { cb: { ...f.cb } } : {}), // COMEBACK1
   ...(f.kd2 ? { kd2: { ...f.kd2 } } : {}), // COMEBACK2
+  ...(f.tr ? { tr: { ...f.tr } } : {}), // ARTDECKS1 traits
 });
 export function cloneState(st) {
   return {
