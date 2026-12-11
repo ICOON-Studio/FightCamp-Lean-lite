@@ -78,7 +78,7 @@ export function attackScore(st, pi, c, consume) {
   if (st.rules.cageBite) a += CG.hitPlus(st, 1 - pi) - CG.crampMinus(st, pi); // CAGE1: his back is on the cage, he is easier to hit / has no room to throw
   if (st.rules.nwThr) a += NW.hitPlus(st, pi, c); // NWGREY1 SPD4 / IQ10
   if (st.rules.rangeSweet || f.tied) a += atkMod(st, pi, c); // ANSWERROW1 RS: the best range; BA: tied up
-  if (st.rules.clinch1) a += CL.hitMod(st, pi, c); // CLINCH1: the grip, the fence, his back
+  if (st.rules.clinch1) a += CL.hitMod(st, pi, c, consume); // CLINCH1: grip, fence, back; CLINCHTOOL1 priced-guess bonus is consumed on the next clinch strike
   if (consume) {
     f.focus = 0; f.exposed = false; f.arm.burst = 0;
     if (f.arm.pwReady && c.family === 'PUNCH') f.arm.pwReady = false;

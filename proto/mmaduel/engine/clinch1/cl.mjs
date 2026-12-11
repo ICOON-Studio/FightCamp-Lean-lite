@@ -15,10 +15,10 @@ const hpSum = (st) => st.f[0].head + st.f[0].body + st.f[0].legs + st.f[1].head 
 const pressured = (st, pi) => !!st.rules.cage && st.cage.on === pi && st.cage.n >= 1;
 
 export function init(st) {
-  st.cl = { grip: null, idle: 0, fails: [0, 0], cut: [0, 0], grew: [-1, -1], trap: [0, 0], back: [0, 0], space: [0, 0], setup: [0, 0], work: false, hp0: 0, won: {}, fake: [0, 0], face: [0, 0] };
+  st.cl = { grip: null, idle: 0, fails: [0, 0], cut: [0, 0], grew: [-1, -1], trap: [0, 0], back: [0, 0], space: [0, 0], setup: [0, 0], work: false, hp0: 0, won: {}, fake: [0, 0], face: [0, 0], answerCount: [0, 0], guessHit: [0, 0] };
 }
 export const clone = (c) => ({ ...c, grip: c.grip && { ...c.grip }, fails: c.fails.slice(), cut: c.cut.slice(), grew: c.grew.slice(),
-  trap: c.trap.slice(), back: c.back.slice(), space: c.space.slice(), setup: (c.setup || [0, 0]).slice(), won: { ...c.won }, fake: (c.fake || [0, 0]).slice(), face: (c.face || [0, 0]).slice() });
+  trap: c.trap.slice(), back: c.back.slice(), space: c.space.slice(), setup: (c.setup || [0, 0]).slice(), won: { ...c.won }, fake: (c.fake || [0, 0]).slice(), face: (c.face || [0, 0]).slice(), answerCount: (c.answerCount || [0, 0]).slice(), guessHit: (c.guessHit || [0, 0]).slice() });
 export const gripOf = (st) => (st.cl && st.clinch ? st.cl.grip : null);
 const setGrip = (st, who, kind, why) => { st.cl.grip = { who, kind, age: 0 }; log(st, why, { p: who, kind }); };
 
@@ -41,7 +41,7 @@ export const clinchStat = (f) => (f.s.clinch != null ? f.s.clinch : f.s.wrestlin
 export const usesClinch = (c) => !!c.grip || !!c.clinch_break || !!c.clinchStat; // Tie Up reads Clinch too (round 9)
 
 // to-hit for fighter pi's strike c
-export function hitMod(st, pi, c) {
+export function hitMod(st, pi, c, consume = false) {
   let m = 0;
   const g = gripOf(st);
   if (g && g.who >= 0) {
@@ -53,6 +53,7 @@ export function hitMod(st, pi, c) {
   if (st.clinch && c.cl && pressured(st, 1 - pi)) m += K(st, 'fence', 1);
   if (st.cl.back[1 - pi]) m += K(st, 'backHit', 1);
   if (st.cl.setup[pi] && st.clinch && (c.cl || c.family === 'KNEE' || c.family === 'ELBOW')) m += K(st, 'setup', 1); // he kept the grip through the other man's turn
+  if (priceOn(st) && c.kind === 'STRIKE' && st.cl.guessHit[pi]) { m += 1; if (consume) st.cl.guessHit[pi] = 0; }
   return m;
 }
 // control score for fighter pi's card c (grips, throws, breaks, escapes)
@@ -144,9 +145,31 @@ export function gripOpts(st, d, opts, c) {
 // Smother that tied him up costs the smotherer this much breath (round 2)
 export function tiedCost(st, d) { const n = K(st, 'smotherSta', 1); if (n) st.f[d].sta = Math.max(0, st.f[d].sta - n); }
 export const readCost = (st, d) => (st.cl.cut[d] >= 2 ? 2 : 1);
+// CLINCHTOOL1 step 2 (`rules.clinchPrice`, absent/0 by default): one answer in a clinch
+// turn costs one breath; a misfit costs two and rewards the attacker on his next clinch strike.
+export const priceOn = (st) => !!(st.rules.clinchPrice && st.rules.clinch1 && st.clinch);
+export const answerAllowed = (st, d) => !priceOn(st) || (st.cl.answerCount || [0, 0])[d] < 1;
+function family(c, zone) { return !c?.attack_family ? null : (typeof c.attack_family === 'object' ? c.attack_family[zone] : c.attack_family); }
+export function answerFits(st, rc, c, zone) {
+  const fam = family(c, zone), answers = rc?.reaction?.answers;
+  if (!fam || !answers || !Object.hasOwn(answers, fam)) return false;
+  if (st.rules.narrow && !rc.basic && Object.keys(answers)[0] !== fam) return false;
+  return true;
+}
+export function chargeAnswer(st, d, rc, c, zone) {
+  if (!priceOn(st)) return { charged: 0, correct: null };
+  const correct = answerFits(st, rc, c, zone);
+  const charged = correct ? 1 : 2, before = st.f[d].sta;
+  st.f[d].sta = Math.max(1, before - charged);
+  st.cl.answerCount[d] = (st.cl.answerCount[d] || 0) + 1;
+  if (!correct) st.cl.guessHit[1 - d] = 1;
+  log(st, 'CLINCH_ANSWER', { p: d, by: 1 - d, correct, charged, paid: before - st.f[d].sta, sta: st.f[d].sta });
+  return { charged, correct };
+}
 
 export function turnStart(st, a) {
   const g = gripOf(st);
+  st.cl.answerCount[1 - a] = 0;
   st.cl.hp0 = hpSum(st); st.cl.trap[a] = 0; st.cl.work = false;
   if (st.rules.clinchBand) st.cl.bandHide = !!st.clinch; // CLINCH1B: a turn begun in the clinch keeps its ? to ATTACK only (view.mjs)
   st.cl.setup = [0, 0]; if (g && g.who === a && K(st, 'setup', 1)) { st.cl.setup[a] = 1; log(st, 'SETUP', { p: a, kind: g.kind }); } // the grip kept through his turn sets up this one

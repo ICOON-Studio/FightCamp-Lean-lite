@@ -42,6 +42,7 @@ export function harm(st, a, c, zone) {
 // What reaction card rc prevents against card c aimed at zone (in harm units); a reaction that does not fit FAILS.
 export function prevented(st, a, rc, c, zone, noCtr = false) {
   if (c.kind === 'FEINT') return -0.6; // the attacker gains momentum; the card and token are gone
+  if (CL.priceOn(st) && reactionFits(st, rc, c, zone) == null) return 0; // CLINCHTOOL1: a wrong priced guess cannot prevent the attack
   if (G15.isGuard(st, rc)) return 0; // GUARDPOOL1: a Guard is priced over the whole turn (pickGuard), not here
   if (misfitPunished(st, rc, c, zone)) return -misfitCost(st, a, c, zone); // MMACORE4 MISFIT: a wrong guess opens a window
   if (reactionFits(st, rc, c, zone) == null) return 0;
@@ -111,7 +112,11 @@ function bestReaction(st, a, B, opts) {
   let best = null, bv = -Infinity;
   for (const iid of opts) {
     const rc = cardOf(st, iid);
-    let v = 0; for (const b of B) v += b.w * prevented(st, a, rc, b.c, b.z);
+    let v = 0; for (const b of B) {
+      v += b.w * prevented(st, a, rc, b.c, b.z);
+      if (CL.priceOn(st) && reactionFits(st, rc, b.c, b.z) == null) v -= b.w * 0.8; // price=2 breath units at the bot's 0.4 value
+      else if (CL.priceOn(st)) v -= b.w * 0.4;
+    }
     v -= cost(st, iid);
     if (v > bv) { bv = v; best = iid; }
   }
@@ -122,7 +127,10 @@ function voi(st, a, B, opts) {
   let informed = 0;
   for (const b of B) {
     let m = 0;
-    for (const iid of opts) m = Math.max(m, prevented(st, a, cardOf(st, iid), b.c, b.z) - cost(st, iid));
+    for (const iid of opts) {
+      const rc = cardOf(st, iid), price = CL.priceOn(st) ? (reactionFits(st, rc, b.c, b.z) == null ? 0.8 : 0.4) : 0;
+      m = Math.max(m, prevented(st, a, rc, b.c, b.z) - cost(st, iid) - price);
+    }
     informed += b.w * m;
   }
   return informed - Math.max(0, bestReaction(st, a, B, opts).v);

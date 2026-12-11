@@ -4,7 +4,7 @@ import { runMatch } from '../v12/turn.mjs';
 import { makeLookahead } from '../v12/bots.mjs';
 import { cardOf, reactionFits } from '../v12/odds.mjs';
 import { hashSeed, makeRng } from '../rng.mjs';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rightAnswerRate, perTurn } from './metrics.mjs';
 
@@ -14,6 +14,7 @@ process.env.CL_CONTENT ??= join(HERE, '..', 'clinch1', 'content_cardsonly.json')
 const { loadCL } = await import('../clinch1/load_cl.mjs');
 const N = Math.max(1, Number(opt('n', 8))), BASE = Number(opt('seed', 614));
 const C = loadCL('ON');
+C.rules = { ...C.rules, ...JSON.parse(opt('rules', '{}')) };
 const F = ['fighter_pressure_boxer', 'fighter_kickboxer', 'fighter_chain_wrestler', 'fighter_bjj_technician'];
 const short = Object.fromEntries(F.map((id, i) => [id, ['Boxer', 'Kickboxer', 'Wrestler', 'BJJ'][i]]));
 function bot(kind, seed) {
@@ -73,8 +74,9 @@ for (const fa of F) for (const fb of F) for (let i = 0; i < N; i++) {
 const rate = (x) => x.n ? x.good / x.n : null;
 const random = rate(arms.random), oracle = rate(arms.oracle), reader = rate(arms.reader);
 const worth = oracle == null || random == null || reader == null ? null : (oracle <= random ? 0 : Math.max(0, Math.min(1, (reader - random) / (oracle - random))));
-const designName = process.env.CL_CONTENT.endsWith('content_cardsonly.json') ? 'cards-only' : 'CLINCH1 grips';
-console.log(`TOOL live ${designName} | bouts per responder arm=${F.length * F.length * N}; total=${matrix.length}; seed=${BASE}; reduced lookahead samples k1=2,k2=3,top=3`);
+const sourceName = basename(process.env.CL_CONTENT);
+const designName = sourceName === 'content_cardsonly.json' ? 'cards-only' : sourceName === 'content_clinch_split.json' ? 'cards-only / split answers' : sourceName.includes('balance') ? `cards-only / ${sourceName.replace('content_clinch_', '').replace('.json', '').replaceAll('_', ' ')}` : 'CLINCH1 grips';
+console.log(`TOOL live ${designName} | clinchPrice=${C.rules.clinchPrice || 0} | bouts per responder arm=${F.length * F.length * N}; total=${matrix.length}; seed=${BASE}; reduced lookahead samples k1=2,k2=3,top=3`);
 console.log('| defender | answered clinch slots | correct | right-answer rate |');
 console.log('|---|---:|---:|---:|');
 for (const k of ['reader', 'random', 'oracle']) console.log(`| ${k} | ${arms[k].n} | ${arms[k].good} | ${rate(arms[k]) == null ? 'n/a' : (100 * rate(arms[k])).toFixed(1) + '%'} |`);

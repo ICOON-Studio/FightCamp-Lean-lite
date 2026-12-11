@@ -302,7 +302,7 @@ export function resolveSlot(st, ctl, k) {
   if (f.arm.switchDisc) f.arm.switchDisc = false;
   const at = here(st), prevFam = f.lastFamily;
   logEv(st, 'SLOT', { p: a, k, card: c.id, zone: s.zone, sta: f.sta, at, basic });
-  let rc = null, readHere = !!s.readBy;
+  let rc = null, readHere = !!s.readBy, wrongPricedAnswer = false;
   if (ctl && !st.force) {
     for (let n = 0; n < 2 && o.reads > 0 && (!st.rules.clinch1 || o.reads >= CL.readCost(st, d)) && ctl[d].read; n++) { // CLINCH1: a bleeding cut makes a Read cost 2
       const sl = ctl[d].read(st, d, k);
@@ -315,11 +315,13 @@ export function resolveSlot(st, ctl, k) {
       let opts = o.token > 0 ? sigOpts(st, d, c, reactOptions(st, d)) : []; // SIGNATURE1: sigOpts returns opts unchanged unless sigStyle
       if (A2.on(st) && opts.length) opts = A2.filter(st, d, opts, c); // ANSWER2: the second answer's limits (ANSWER3: c for the chain rule)
       if (st.rules.clinch1 && opts.length) opts = CL.gripOpts(st, d, opts, c); // CLINCH1: a grip's own threat is met only by the right specialist card
+      if (st.rules.clinch1 && opts.length && !CL.answerAllowed(st, d)) opts = []; // CLINCHTOOL1: one priced clinch answer per defender turn
       if (st.log) { const fits = opts.filter((i) => reactionFits(st, cardOf(st, i), c, s.zone) != null); logEv(st, 'RXOPP', { p: d, token: o.token > 0 && (!A2.on(st) || !A2.used(st, d) || opts.length > 0), fit: fits.length > 0, spec: fits.some((i) => !cardOf(st, i).basic) }); }
       if (opts.length) {
         const pick = ctl[d].react(st, d, k, opts);
         if (pick != null && opts.includes(pick)) {
           rc = cardOf(st, pick); o.token--; o.offBal = false;
+          if (st.rules.clinch1) { const charge = CL.chargeAnswer(st, d, rc, c, s.zone); wrongPricedAnswer = charge.correct === false; } // CLINCHTOOL1: a misfit costs twice and cannot stop the attack
           if (A2.on(st)) A2.answered(st, d); // ANSWER2: count it, the second's breath
           if (st.rules.sigStyle) sigReacted(st, d, rc); // SIGNATURE1: a slip taxed by Chop
           if (rc.basic && st.rules.coverPerRound) o.roundArm.cover = (o.roundArm.cover || 0) + 1;
@@ -332,20 +334,23 @@ export function resolveSlot(st, ctl, k) {
   }
   if (CB.on(st)) st.cbAns = !!rc; // COMEBACK1: was it answered at all (a Guard counts: it covers)
   const rcx = G15.on(st) ? G15.afterReact(st, d, rc) : rc; // GUARDPOOL1: breath, GUARD_SET; a Guard is no contest
+  const appliedReaction = wrongPricedAnswer ? null : rcx; // CLINCHTOOL1: a wrong guess is paid for, but cannot block the threat
   s.revealed = true;
   let out = null;
   switch (c.kind) {
-    case 'STRIKE': out = strike(st, a, c, s.zone, rcx, !!st.rules.readStakes && readHere); break;
-    case 'FEINT':
-      if (rc) { f.mom = Math.min(st.rules.momMax, f.mom + 1); logEv(st, 'BAITED', { p: a, by: rc.id }); }
+    case 'STRIKE': out = strike(st, a, c, s.zone, appliedReaction, !!st.rules.readStakes && readHere); break;
+    case 'FEINT': {
+      const feintReaction = wrongPricedAnswer ? null : rc; // Preserve GUARDPOOL1's distinction between a played card and its resolved contest.
+      if (feintReaction) { f.mom = Math.min(st.rules.momMax, f.mom + 1); logEv(st, 'BAITED', { p: a, by: feintReaction.id }); }
       else { f.exposed = true; if (st.rules.readEarnFeint) earnRead(st, a, 'feint'); } // READCARD1 readEarnFeint: a feint he did not bite on
       f.lastFamily = 'FEINT';
       break;
+    }
     case 'MOVE': move(st, a, c); break;
     case 'RECOVERY': f.sta = Math.min(st.rules.maxSta, f.sta + c.amount); f.fat = Math.max(0, f.fat - 1); break;
     case 'SETUP': case 'SPECIAL': case 'MOMENTUM': special(st, a, c); break;
     case 'DISENGAGE': goTo(st, a, 'STANDING', 'CLOSE'); st.stall = [0, 0]; logEv(st, 'DISENGAGE', { p: a }); break;
-    default: out = control(st, a, c, rcx, !!st.rules.readStakes && readHere);
+    default: out = control(st, a, c, appliedReaction, !!st.rules.readStakes && readHere);
   }
   if (rc && readHere && out && out.res === 'FULL' && o.roundArm.perfectRead) {
     const i = o.discard.findIndex((x) => cardOf(st, x).kind === 'REACTION');
