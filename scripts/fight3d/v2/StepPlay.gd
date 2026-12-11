@@ -21,6 +21,20 @@ const RootPath := preload("res://scripts/fight3d/v2/RootPath.gd")
 ## in the guard's stance now: nothing to join into mid-swing) and is never shorter than the move it carries.
 const TAKES := {"fwd": ["st_in_s", "st_in_m"], "back": ["st_out_s", "st_out_m"], "left": ["st_l_s", "st_l_m"],
 	"right": ["st_r_s", "st_r_m"]}
+## FENCE2 part 4 (owner C609 on CAGEWALK1's walk film: "the forward and backward lunges look good, need more variations of that
+## and add leaning in and head movement simultaneously too"): more rows for the RING / WALK steps, all captured takes we own
+## (docs/fence2/SOURCES.md): a half step (st_in_c / st_out_c), a longer step in (st_advancing), pivots (st_pivot_*_d), a low step
+## out on the angle (st_pivot_right_lo), and two steps that CARRY head movement in the same take - in behind a bob (st_dodge_adv),
+## back with the head off the line (st_dodge_ret). A take whose travel is off the line by more than CARRY_DEG is played only by the
+## step's leader, and the pair then goes the take's OWN way (its travel decides the step's vector: the feet walk where the body goes).
+## No man plays the same step take twice in a row when another fits. The distance plan's own steps keep TAKES (S529's refit pair).
+const VARIED := {"fwd": ["st_in_s", "st_in_m", "st_in_c", "st_advancing", "st_dodge_adv", "st_pivot_right_lo"],
+	"back": ["st_out_s", "st_out_m", "st_out_c", "st_dodge_ret"], "left": ["st_l_s", "st_l_m", "st_pivot_r_d"], "right": ["st_r_s", "st_r_m", "st_pivot_l_d"]}
+const CARRY_DEG := 20.0
+const VARY_OVER_M := 0.30      # a variation may carry the pair this much further than the step asked for (never past the walk's end)
+static var vary_on: bool = not OS.get_cmdline_user_args().has("fence2novary")   # the control arm: CAGEWALK1's two takes a way
+var _last_pick: Array = ["", ""]
+var varied := 0                    # ring / walk steps that played a variation (probes)
 const RATE := Vector2(0.75, 1.5)   # how much slower / faster than captured a step take may play
 const SHORT_OK_M := 0.03           # a take this much shorter than the move still carries it
 const LEAD_S := 0.06               # a plan step's take is started this long before its hips begin to travel
@@ -114,9 +128,14 @@ func start(i: int, e: Dictionary) -> void:
 		return
 	if bool(p.st.boxers[i].get("south", false)) and dir in ["left", "right"]:
 		dir = "right" if dir == "left" else "left"   # his library is mirrored
-	var clip := pick(dir, dist, func(c: String) -> bool: return p._has(i, c))
+	var clip := ""
+	if e.has("drift") and vary_on and not p.pair.pin:   # (pinned on the fence / walked to it: CAGEWALK1's two takes - md_cagewalk WIRE)
+		clip = _vary(i, dir, dist, fresh, int(e["drift"]))
+	if clip == "":
+		clip = pick(dir, dist, func(c: String) -> bool: return p._has(i, c))
 	if clip == "":
 		return
+	_last_pick[i] = clip
 	var mv: Array = steps[clip]["move_s"]
 	var dur := maxf(float(e["end_t"]) - p.t, 0.15)
 	if e.has("drift"):
@@ -203,6 +222,72 @@ func pick(dir: String, dist: float, has: Callable) -> String:
 			best_m = m
 			best = str(c)
 	return best if best != "" else longest
+
+
+## FENCE2 part 4: a ring / walk step's take from VARIED - one whose captured travel fits the step (the leader: up to VARY_OVER_M more,
+## never past the walk's end; the man answering: within 0.12 m of the step decided), not the take he played last when another fits.
+## The leader's take decides the step: its own travel along the step's line, or (a take off the line) its own travel whole.
+func _vary(i: int, dir: String, dist: float, fresh: bool, id: int) -> String:
+	var bx: Dictionary = p.st.boxers[i]
+	var ap: AnimationPlayer = bx["ap"]
+	var basis: Basis = (bx["skel"] as Skeleton3D).global_transform.basis
+	var v: Vector3 = _vec.get(id, Vector3.ZERO)
+	if v.length() < 0.01:
+		return ""
+	var u := v.normalized()
+	var cap := INF
+	if p.pair.walking():
+		cap = (p.pair.walk_by as Vector3).length() + 0.05
+	var pool: Array = []
+	for c in VARIED.get(dir, []):
+		if not steps.has(c) or not p._has(i, str(c)) or not ap.has_animation(str(c)):
+			continue
+		var path := RootPath.of(ap.get_animation(str(c)))
+		if path.is_empty():
+			continue
+		var w: Vector3 = RootPath.world(basis, RootPath.at(path, 99.0) - RootPath.at(path, 0.0))
+		w.y = 0.0
+		var along := w.dot(u)
+		if along <= 0.05:
+			continue
+		var carry: bool = rad_to_deg(w.angle_to(u)) > CARRY_DEG
+		if carry and (not fresh or p.pair.pin):
+			continue   # (the walk TO the fence goes straight there: md_cagewalk FENCE; off-line steps walk back and in the middle)
+		var go: Vector3 = w if carry else u * along
+		if fresh:
+			if along < dist - SHORT_OK_M or along > dist + VARY_OVER_M or go.length() > cap or not _fits(go):
+				continue
+		elif absf(along - dist) > 0.12:
+			continue
+		pool.append([str(c), go])
+	if pool.is_empty():
+		return ""
+	if pool.size() > 1:
+		pool = pool.filter(func(x): return str(x[0]) != str(_last_pick[i]))
+	var k := (played * 7 + i * 3 + id) % pool.size()
+	var pick_: Array = pool[k]
+	if fresh:
+		_vec[id] = pick_[1]   # the leader's take decides where the pair goes (StepPlay.follow carries it by his hips)
+	if not (str(pick_[0]) in TAKES.get(dir, [])):
+		varied += 1
+	return str(pick_[0])
+
+
+## FENCE2: a ring step's vector keeps both men off the ropes / fence (a walk to the fence is PC3DCage's: its own guards)
+func _fits(go: Vector3) -> bool:
+	if p.pair.walking():   # the walk to / from the fence: a variation takes nobody nearer the wire than 0.45 m (or nearer than he is)
+		for h in [p._home[0], p._home[1]]:
+			var r0: float = p.pair.room(h, float(p.st.RING_M) * 0.5, p.pair._cage())
+			var r1: float = p.pair.room((h as Vector3) + go, float(p.st.RING_M) * 0.5, p.pair._cage())
+			if r1 < minf(r0, 0.45) - 0.005:
+				return false
+		return true
+	var edge: float = float(p.st.RING_M) * 0.5 - EDGE_M
+	for h in [p._home[0], p._home[1]]:
+		var to: Vector3 = (h as Vector3) + go
+		if maxf(absf(to.x), absf(to.z)) > edge and maxf(absf(to.x), absf(to.z)) >= maxf(absf((h as Vector3).x), absf((h as Vector3).z)):
+			return false
+	return true
 
 
 ## A punch, a defence or a reaction of his is due before `end_t`: the step would be cut in the air.

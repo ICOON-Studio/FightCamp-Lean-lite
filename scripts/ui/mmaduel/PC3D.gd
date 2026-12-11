@@ -169,7 +169,7 @@ func _process(delta: float) -> void:
 	if ticking:
 		t += delta
 	if stage.v2 != null:
-		stage.v2.clock(t, ticking)
+		stage.v2.clock(t, ticking and not ground.active)   # FENCE2: the standing plan waits while GrappleMap has the men (it slid the lying men's nodes)
 		cage.tick(delta)
 	if _close_left > 0.0:
 		_close_left -= delta
@@ -400,6 +400,7 @@ func _fire(b: Dictionary) -> float:
 				var kg: float = Kick.range_for(stage, k, b)
 				wait = clampf(absf(float(stage.v2.pair.gap()) - kg) / 2.0 * 1.3, 0.0, 0.6)   # FIGHT3D2: x1.3 - the pair's 2 m/s close is eased (a low kick from CLOSE started 5 cm short of its room)
 				(stage.v2.pair as RefCounted).call("hold", kg, float(stage.v2.t) + wait + 1.8)
+			wait = maxf(wait, cage.kick_wait(k))   # FENCE2: from the lean's place he is walked back to CAGEWALK1's room first
 			if wait <= 0.0:
 				var dt0: float = _kick_go(b.duplicate(), k)
 				_last_ct[k] = t + (dt0 if dt0 >= 0.0 else 0.3)

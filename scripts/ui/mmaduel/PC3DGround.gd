@@ -20,6 +20,8 @@ const RopeFade := preload("res://scripts/fight3d/RopeFade.gd")
 const Ladder := preload("res://scripts/ui/mmaduel/PCGroundLadder.gd")
 const Cage := preload("res://scripts/ui/mmaduel/PC3DCage.gd")
 const FENCE_KEEP_M := 0.2   # CAGEWALK1: a takedown from the fence keeps every joint of its sequence this far in from the wire
+const LATER_KEEP_M := 0.3   # FENCE2: a later beat's DATA keeps this much room (the drawn layers - place, floors, limbs - carry a hand up to ~0.22 m off the data: md_fence2_test)
+static var replace_off := false   # FENCE2 control arm (tests/md_fence2_test.gd): later ground beats NOT re-checked against the wire (main before FENCE2)
 
 static var cam_mode := "B"   # his pick (Q-S294-459, 10 Dec: "B low side-on"); SETTINGS > Ground camera changes it (his C598: "add option to select camera")
 const CAMS := {
@@ -147,6 +149,8 @@ func fire(b: Dictionary, s: Dictionary = {}) -> float:
 	var falls: bool = not on_ground and MDGround.POS.has(to) and frames.size() > 1
 	var times: PackedFloat32Array = Timing.key_times_shape(frames, Browser.LANDS_S, Browser.LANDS_RELIEF) if falls else PackedFloat32Array()
 	_enter(b)
+	if not (player.seq.is_empty() or shown.is_empty()) and not replace_off:
+		_keep_in(frames)   # FENCE2 part 1: a later ground beat near the fence, re-placed at its cut (never during a hold)
 	if player.seq.is_empty() or shown.is_empty():
 		player.play({"frames": frames}, poses, player.scale, _inside(frames, _at()), times)
 	else:
@@ -240,6 +244,72 @@ func _inside(frames: Array, at0: Transform3D) -> Transform3D:
 			break
 		at.origin -= flat.normalized() * (FENCE_KEEP_M - float(w[0]) + 0.01)
 	return at
+
+
+## FENCE2 part 1 (CAGEWALK1's "a later ground move near the fence is not re-checked"): at each ground beat after the first lay-down,
+## the beat's frames (laid on the pose on screen) are read against the wire as the player will draw them; if a joint would come
+## within FENCE_KEEP_M of it, the mat is turned about the pair's middle to the nearest yaw that keeps them in, slid in only by what
+## is missing - the same rule as _inside - choosing the smallest change (turn at ~1 m of body + slide). The change is made at the
+## beat's cut: blend_frames carries the men from the pose on screen into the re-placed move, so a held position never slides.
+func _keep_in(frames: Array) -> void:
+	if str(pc.stage.get("arena")) != "cage" or frames.is_empty():
+		return
+	var c: Vector3 = player.get("_centre")
+	var at0: Transform3D = player.at
+	if float(_worst(frames, at0, c)[0]) >= LATER_KEEP_M:
+		return
+	var core := DB.joint("Core")
+	var f0: Array = frames[0]
+	var mid_raw: Vector3 = ((f0[0] as PackedVector3Array)[core] + (f0[1] as PackedVector3Array)[core]) * 0.5
+	var piv: Vector3 = at0 * ((mid_raw - c) * player.scale)
+	piv.y = 0.0
+	var best := {"cost": INF, "at": at0, "room": -INF}
+	var reach := 0.3   # how far the men lie from the pivot (a turn of the mat moves their far ends by yaw x this)
+	for man in f0:
+		for v in (man as PackedVector3Array):
+			reach = maxf(reach, Vector3((at0 * ((v - c) * player.scale)) - piv).length())
+	for k in 12:
+		var yaw: float = (k + 1) / 2 * (PI / 6.0) * (1.0 if k % 2 == 1 else -1.0)   # 0, +30, -30, +60 ... degrees
+		var at := Transform3D(Basis.IDENTITY, piv) * Transform3D(Basis(Vector3.UP, yaw), Vector3.ZERO) * Transform3D(Basis.IDENTITY, -piv) * at0
+		var slid := 0.0
+		var w := _worst(frames, at, c)
+		for it in 8:
+			if float(w[0]) >= LATER_KEEP_M:
+				break
+			var by := LATER_KEEP_M - float(w[0]) + 0.01
+			at.origin += _inward(w[1] as Vector3) * by   # in along the fence side's own normal (the octagon's flat or its corner)
+			slid += by
+			w = _worst(frames, at, c)
+		var cost := absf(yaw) * reach + slid   # what the men are moved by at the cut, in metres
+		if float(w[0]) >= LATER_KEEP_M and cost < float(best.cost):
+			best = {"cost": cost, "at": at, "room": float(w[0])}
+		elif float(best.cost) == INF and float(w[0]) > float(best.room):
+			best = {"cost": INF, "at": at, "room": float(w[0])}
+	player.at = best.at
+	replaced += 1
+	var moved := 0.0
+	for man in f0:
+		for v in (man as PackedVector3Array):
+			moved = maxf(moved, ((best.at as Transform3D) * ((v - c) * player.scale)).distance_to(at0 * ((v - c) * player.scale)))
+	last_move = moved
+	most_move = maxf(most_move, moved)
+
+
+## FENCE2: the inward normal of the fence face nearest a flat point (Cage.fence_room's: the octagon's axis flats and its diagonal flats)
+static func _inward(p: Vector3) -> Vector3:
+	var ax := absf(p.x)
+	var az := absf(p.z)
+	var dg := (ax + az) * 0.70710678
+	if dg >= ax and dg >= az:
+		return Vector3(-signf(p.x), 0.0, -signf(p.z)).normalized()
+	if ax >= az:
+		return Vector3(-signf(p.x), 0.0, 0.0)
+	return Vector3(0.0, 0.0, -signf(p.z))
+
+
+var replaced := 0   # FENCE2: ground beats re-placed at their cut (the test, the stills)
+var last_move := 0.0   # ... how far the last re-place moved a joint of the men (m; the blend carries them)
+var most_move := 0.0
 
 
 ## the least room from the fence of any joint of the frames laid with `at` about the centre `c`: [metres, the joint]

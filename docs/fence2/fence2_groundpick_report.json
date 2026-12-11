@@ -1,0 +1,65 @@
+{
+  "ground_after_pick": {
+    "cage_on": -1,
+    "clips": [
+      "st_wait",
+      "st_wait_g"
+    ],
+    "men": [
+      {
+        "feet_y": 565,
+        "head": [
+          1071,
+          406
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 599,
+        "head": [
+          1156,
+          361
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 2.1
+  },
+  "ground_pick": {
+    "after_room_m": 1.31,
+    "at_s": 0.58,
+    "main_room_m": 0.17,
+    "move": [
+      "half_guard_pass",
+      "HALF_GUARD",
+      "SIDE_CONTROL"
+    ],
+    "side": 0
+  },
+  "ground_red_pick": {
+    "cage_on": -1,
+    "clips": [
+      "st_wait",
+      "st_wait_g"
+    ],
+    "men": [
+      {
+        "feet_y": 565,
+        "head": [
+          1071,
+          406
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 599,
+        "head": [
+          1156,
+          361
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 1.15
+  }
+}

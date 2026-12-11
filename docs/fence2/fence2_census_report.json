@@ -1,0 +1,652 @@
+{
+  "census/af_push_045": {
+    "cage_on": 0,
+    "clips": [
+      "pro_idle_fidget_v2",
+      "af_push"
+    ],
+    "men": [
+      {
+        "feet_y": 589,
+        "head": [
+          845,
+          204
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 586,
+        "head": [
+          988,
+          333
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.59
+  },
+  "census/af_push_065": {
+    "cage_on": 0,
+    "clips": [
+      "st_wait",
+      "af_push"
+    ],
+    "men": [
+      {
+        "feet_y": 590,
+        "head": [
+          836,
+          199
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 585,
+        "head": [
+          972,
+          363
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.58
+  },
+  "census/af_push_085": {
+    "cage_on": 0,
+    "clips": [
+      "st_wait",
+      "af_push"
+    ],
+    "men": [
+      {
+        "feet_y": 592,
+        "head": [
+          820,
+          199
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 583,
+        "head": [
+          971,
+          334
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.58
+  },
+  "census/clinch_att_080": {
+    "cage_on": 0,
+    "clips": [
+      "st_wait",
+      "clinch_att"
+    ],
+    "men": [
+      {
+        "feet_y": 592,
+        "head": [
+          836,
+          196
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 592,
+        "head": [
+          1033,
+          272
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.58
+  },
+  "census/ow_side_lean_050": {
+    "cage_on": 0,
+    "clips": [
+      "ow_side_lean",
+      "st_wait_g"
+    ],
+    "men": [
+      {
+        "feet_y": 601,
+        "head": [
+          811,
+          208
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 577,
+        "head": [
+          1067,
+          236
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.53
+  },
+  "census/pro_back_dodge_093": {
+    "cage_on": 0,
+    "clips": [
+      "pro_back_dodge",
+      "st_wait_g"
+    ],
+    "men": [
+      {
+        "feet_y": 595,
+        "head": [
+          798,
+          220
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 577,
+        "head": [
+          1067,
+          237
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.58
+  },
+  "census/pro_back_weave_047": {
+    "cage_on": 0,
+    "clips": [
+      "pro_back_weave",
+      "st_wait_g"
+    ],
+    "men": [
+      {
+        "feet_y": 594,
+        "head": [
+          687,
+          244
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 577,
+        "head": [
+          1065,
+          238
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.57
+  },
+  "census/pro_block_loop_073": {
+    "cage_on": 0,
+    "clips": [
+      "pro_block_loop",
+      "st_wait_g"
+    ],
+    "men": [
+      {
+        "feet_y": 596,
+        "head": [
+          823,
+          203
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 577,
+        "head": [
+          1056,
+          240
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.57
+  },
+  "census/pro_block_loop_220": {
+    "cage_on": 0,
+    "clips": [
+      "pro_block_loop",
+      "st_in_s"
+    ],
+    "men": [
+      {
+        "feet_y": 594,
+        "head": [
+          812,
+          200
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 585,
+        "head": [
+          1071,
+          232
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.59
+  },
+  "census/pro_block_straight_hit_v1_060": {
+    "cage_on": 0,
+    "clips": [
+      "st_wait",
+      "pro_block_straight_hit_v1"
+    ],
+    "men": [
+      {
+        "feet_y": 591,
+        "head": [
+          820,
+          201
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 586,
+        "head": [
+          1111,
+          230
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.61
+  },
+  "census/pro_idle_hurt_v1_100": {
+    "cage_on": 0,
+    "clips": [
+      "pro_idle_hurt_v1",
+      "st_wait_g"
+    ],
+    "men": [
+      {
+        "feet_y": 579,
+        "head": [
+          841,
+          214
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 577,
+        "head": [
+          1068,
+          236
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.58
+  },
+  "census/pro_idle_hurt_v3_090": {
+    "cage_on": 0,
+    "clips": [
+      "pro_idle_hurt_v3",
+      "pro_idle_fidget_v1"
+    ],
+    "men": [
+      {
+        "feet_y": 590,
+        "head": [
+          839,
+          218
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 586,
+        "head": [
+          1083,
+          233
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.58
+  },
+  "census/pro_idle_really_tired_v1_150": {
+    "cage_on": 0,
+    "clips": [
+      "pro_idle_really_tired_v1",
+      "st_wait_g"
+    ],
+    "men": [
+      {
+        "feet_y": 596,
+        "head": [
+          814,
+          201
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 578,
+        "head": [
+          1073,
+          235
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.57
+  },
+  "census/pro_left_weave_043": {
+    "cage_on": 0,
+    "clips": [
+      "st_wait",
+      "pro_left_weave"
+    ],
+    "men": [
+      {
+        "feet_y": 590,
+        "head": [
+          833,
+          202
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 586,
+        "head": [
+          1127,
+          268
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.58
+  },
+  "census/pro_quick_weave_053": {
+    "cage_on": 0,
+    "clips": [
+      "st_wait",
+      "pro_quick_weave"
+    ],
+    "men": [
+      {
+        "feet_y": 592,
+        "head": [
+          834,
+          197
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 588,
+        "head": [
+          1140,
+          252
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.58
+  },
+  "census/st_advancing_050": {
+    "cage_on": 0,
+    "clips": [
+      "st_wait",
+      "st_advancing"
+    ],
+    "men": [
+      {
+        "feet_y": 591,
+        "head": [
+          832,
+          199
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 577,
+        "head": [
+          1102,
+          240
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.58
+  },
+  "census/st_dodge_adv_090": {
+    "cage_on": 0,
+    "clips": [
+      "st_wait",
+      "st_dodge_adv"
+    ],
+    "men": [
+      {
+        "feet_y": 592,
+        "head": [
+          835,
+          196
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 577,
+        "head": [
+          1128,
+          257
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.58
+  },
+  "census/st_dodge_adv_130": {
+    "cage_on": 0,
+    "clips": [
+      "pro_idle_fidget_v8",
+      "st_dodge_adv"
+    ],
+    "men": [
+      {
+        "feet_y": 588,
+        "head": [
+          814,
+          194
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 568,
+        "head": [
+          1082,
+          279
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.61
+  },
+  "census/st_dodge_ret_080": {
+    "cage_on": 0,
+    "clips": [
+      "st_dodge_ret",
+      "st_in_s"
+    ],
+    "men": [
+      {
+        "feet_y": 589,
+        "head": [
+          719,
+          212
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 585,
+        "head": [
+          1074,
+          231
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.58
+  },
+  "census/st_dodge_ret_140": {
+    "cage_on": 0,
+    "clips": [
+      "st_dodge_ret",
+      "st_in_s"
+    ],
+    "men": [
+      {
+        "feet_y": 595,
+        "head": [
+          898,
+          289
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 585,
+        "head": [
+          1077,
+          232
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.58
+  },
+  "census/st_fwd_m_045": {
+    "cage_on": 0,
+    "clips": [
+      "st_wait",
+      "st_fwd_m"
+    ],
+    "men": [
+      {
+        "feet_y": 590,
+        "head": [
+          837,
+          200
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 579,
+        "head": [
+          1076,
+          275
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.63
+  },
+  "census/st_in_c_035": {
+    "cage_on": 0,
+    "clips": [
+      "st_out_s",
+      "st_in_c"
+    ],
+    "men": [
+      {
+        "feet_y": 598,
+        "head": [
+          829,
+          202
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 580,
+        "head": [
+          1082,
+          237
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.66
+  },
+  "census/st_pivot_l_d_040": {
+    "cage_on": 0,
+    "clips": [
+      "st_out_s",
+      "st_pivot_l_d"
+    ],
+    "men": [
+      {
+        "feet_y": 591,
+        "head": [
+          832,
+          205
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 578,
+        "head": [
+          1089,
+          239
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.7
+  },
+  "census/st_pivot_left_hi_060": {
+    "cage_on": 0,
+    "clips": [
+      "st_wait",
+      "st_pivot_left_hi"
+    ],
+    "men": [
+      {
+        "feet_y": 591,
+        "head": [
+          837,
+          197
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 581,
+        "head": [
+          1094,
+          269
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.58
+  },
+  "census/st_pivot_right_lo_050": {
+    "cage_on": 0,
+    "clips": [
+      "st_wait",
+      "st_pivot_right_lo"
+    ],
+    "men": [
+      {
+        "feet_y": 592,
+        "head": [
+          829,
+          197
+        ],
+        "in_band": true
+      },
+      {
+        "feet_y": 578,
+        "head": [
+          1043,
+          302
+        ],
+        "in_band": true
+      }
+    ],
+    "on_fence_hips_m": 0.58
+  }
+}
