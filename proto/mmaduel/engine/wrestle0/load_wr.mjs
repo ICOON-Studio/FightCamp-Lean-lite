@@ -9,7 +9,10 @@ import { rulingsOn } from '../deadturn2/load_d2.mjs';
 const KD = JSON.parse(readFileSync(join(ENGINE, 'kd_test.json'), 'utf8')).rules;
 const T21 = JSON.parse(readFileSync(join(ENGINE, 'test21.json'), 'utf8')).rules;
 
-export const BASE_KEYS = { ...KD, ...T21 }; // TEST 2.1 as the page plays it
+// S616: test21.json now carries the grip rule (wr_ keys, his yes on Q-S294-469). This instrument's base stays TEST 2.1 WITHOUT
+// them, so CTL is the control WRESTLE0 / WRESTLE0B were measured against and every arm adds its own wr_ keys.
+const noWr = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith('wr_')));
+export const BASE_KEYS = noWr({ ...KD, ...T21 }); // TEST 2.1 as the page played it before the grip rule
 
 export const ARMS = {
   CTL: {},

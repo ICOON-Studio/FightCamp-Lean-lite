@@ -11,6 +11,7 @@ const SIM := preload("res://scripts/rules/mmaduel/MDSim.gd")
 const V := preload("res://scripts/rules/mmaduel/MDView.gd")
 const DEF := preload("res://scripts/rules/mmaduel/MDBotDef.gd")
 const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
+const WR := preload("res://scripts/rules/mmaduel/MDWrestle.gd")   # WRESTLE0B grip rule
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 const A2 := preload("res://scripts/rules/mmaduel/MDAnswer2.gd")   # ANSWER3: a Read earns a second answer
 const W := preload("res://scripts/ui/mmaduel/PCWords.gd")
@@ -291,6 +292,8 @@ static func _why_place(p: Dictionary, pi: int, c: Dictionary, at: String) -> Str
 	var pl: String = "CLOSE" if p.clinch else p.range
 	if not c.ranges.is_empty() and (at == "STANDING" or at == "CLINCH") and not c.ranges.has(pl):
 		return "needs " + " or ".join(c.ranges)
+	if p.rules.get("wr_pullNeedsGrip", 0) and WR.grip_blocked(p, pi, c):
+		return WR.GRIP_WHY   # WRESTLE0B: the grip rule
 	if c.get("retreat", false) and S.pinned(p, pi):
 		return "back on the cage"
 	if (c.get("requires_status", []) if c.get("requires_status") != null else []).has("CAGE_PRESSURE") and not S.pressured(p, pi):

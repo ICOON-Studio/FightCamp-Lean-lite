@@ -3,6 +3,7 @@
 // attackForContest, staCost) on the engine's own projection. No second formula: check_web.mjs (b) and (c) prove it.
 import { cloneState, pmod, opp, posOf, pinned, pressured } from '../engine/v12/state.mjs';
 import { POS } from './words.mjs';
+import { gripBlocked } from '../engine/wrestle0/wr.mjs'; // WRESTLE0B on TEST 2.1 (his yes, Q-S294-469): the grip rule's reason
 import { cardOf, oddsFor, staCost, placeOK, reactionFits, reactionScore, attackForContest, contestOdds, rxOdds, blockFull, isBlock,
   familyOf, canPlay } from '../engine/v12/odds.mjs';
 import { checkPlan, take, width } from '../engine/v12/turn.mjs';
@@ -151,6 +152,7 @@ function whyPlace(p, pi, c, at) {
   if (!c.source_positions.includes(at)) return posNeed(c, at);
   const pl = p.clinch ? 'CLOSE' : p.range;
   if (c.ranges.length && (at === 'STANDING' || at === 'CLINCH') && !c.ranges.includes(pl)) return 'needs ' + c.ranges.join(' or ');
+  if (p.rules.wr_pullNeedsGrip && gripBlocked(p, pi, c)) return 'needs a hand on him: step in first'; // the grip rule
   if (c.retreat && pinned(p, pi)) return 'back on the cage';
   if ((c.requires_status || []).includes('CAGE_PRESSURE') && !pressured(p, pi)) return 'needs the cage';
   if ((c.mom || 0) > p.f[pi].mom) return 'needs momentum';

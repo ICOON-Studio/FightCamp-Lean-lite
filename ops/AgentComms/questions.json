@@ -11705,10 +11705,11 @@
    "attach": [
     "AgentComms/board_attach/Q-S294-468_0_board_note.md"
    ],
-   "answer": null,
+   "answer": "Redesign it",
    "note": null,
-   "answered_at": null,
-   "seen_by_claude": false
+   "answered_at": "2026-12-11T16:57:03Z",
+   "seen_by_claude": false,
+   "comment_only": false
   },
   {
    "id": "Q-S294-469",
@@ -11722,10 +11723,11 @@
    "attach": [
     "AgentComms/board_attach/Q-S294-469_0_board_note.md"
    ],
-   "answer": null,
+   "answer": "yes put the grip rule on TEST",
    "note": null,
-   "answered_at": null,
-   "seen_by_claude": false
+   "answered_at": "2026-12-11 19:27",
+   "seen_by_claude": false,
+   "comment_only": false
   }
  ]
 }

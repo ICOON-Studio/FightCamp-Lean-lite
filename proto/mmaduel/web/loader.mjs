@@ -28,7 +28,7 @@ export const RULING_KEYS = ['answersPerTurn', 'answer2Read', 'answer2Chain', 'an
 // COMEBACK2: a TEST set's extra keys (engine/kd_test.json, "knockdowns worth more") on top of its base + the rulings
 export const KD_KEYS = ['kdBreath', 'kdPlaces', 'kdRattle', 'kdReadLoss', 'kdMomGain', 'kdReadGain', 'kdMomWipe', 'kdTkoRound', 'kdTkoBout'];
 // TEST21 (S611, his play-through): the referee's 5 quiet turns, the breath floor and a Breathe basic join the TEST keys
-export const T21_KEYS = ['standNoDmg', 'recFloor', 'recFloorStanding', 'breathe', 'tellGround'];   // GROUNDLADDER1: tellGround
+export const T21_KEYS = ['standNoDmg', 'recFloor', 'recFloorStanding', 'breathe', 'tellGround', 'wr_pullNeedsGrip', 'wr_pullAnswered', 'wr_pullPrice'];   // GROUNDLADDER1: tellGround; WRESTLE0B (his yes, Q-S294-469): the grip rule
 export function applyTestSet(C, testJson) {
   if (!testJson || !testJson.rules) return C;
   for (const k of Object.keys(testJson.rules)) if (!KD_KEYS.includes(k) && !T21_KEYS.includes(k)) throw new Error('test set: unknown rule key ' + k);

@@ -21,6 +21,9 @@ run its queue in the main session's own terminal lanes; do not wait on a worker'
 it waits for PRACTICE2's merge (then export). On main since the last .exe: the takedown falls like the theatre (C608 fix).
 
 ## RESULTS SINCE 16:15 (S616)
+- HIS "yes put the grip rule on TEST" (Q-S294-469): DONE in both homes (1f8ac8a67, v0.609.31): test21.json + the .exe port
+  (scripts/rules/mmaduel/MDWrestle.gd; rules_match 1088 bouts 0 failures incl. 46 PULL_OFFBAL). Page published. The .exe
+  carries it at the next export. md_cagewalk WIRE 4 of 145854 frames on the new fixtures (toes 2 cm, step_in) -> sent to FENCE2.
 - WRESTLE0B DONE (docs/WRESTLE0B_RESULT.md): ABC2 (grip + Sprawl answers a pull + off-balance) 9/10 gates, READCARD1 7/7, BJJ
   no longer beats all three, strikers v grapplers 50.8; misses Kickboxer v BJJ 60.8; Read premium 11.4 -> 8.1. Board Q-S294-469
   "Put it on the TEST row?". On his yes: add the wr_ keys (ABC2) to test21.json's set (the page's TEST row) + version line.

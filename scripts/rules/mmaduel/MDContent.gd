@@ -20,7 +20,7 @@ const KD_TEST_FILE := "res://assets/data/mmaduel_kd_test.json"
 const KD_KEYS := ["kdBreath", "kdPlaces", "kdRattle", "kdReadLoss", "kdMomGain", "kdReadGain", "kdMomWipe", "kdTkoRound", "kdTkoBout"]
 ## TEST21 (loader.mjs T21_KEYS, S611 his play-through): TEST 2.1 = TEST 2.0 + proto/mmaduel/engine/test21.json
 const T21_FILE := "res://assets/data/mmaduel_test21.json"
-const T21_KEYS := ["standNoDmg", "recFloor", "recFloorStanding", "breathe", "tellGround"]   # GROUNDLADDER1: tellGround
+const T21_KEYS := ["standNoDmg", "recFloor", "recFloorStanding", "breathe", "tellGround", "wr_pullNeedsGrip", "wr_pullAnswered", "wr_pullPrice"]   # GROUNDLADDER1: tellGround; WRESTLE0B the grip rule (Q-S294-469)
 const GUARD_IDS := ["guard", "guard_head", "guard_body", "guard_legs"]
 const KINDS := ["STRIKE", "FEINT", "SETUP", "MOVE", "RECOVERY", "REACTION", "TAKEDOWN", "CLINCH", "PULL_GUARD", "GROUND", "SUB",
 	"FOLLOW", "ESCAPE", "STANDUP", "SPECIAL", "CAGE", "MOMENTUM", "DISENGAGE"]

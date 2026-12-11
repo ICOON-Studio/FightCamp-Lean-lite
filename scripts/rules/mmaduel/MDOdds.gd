@@ -5,6 +5,7 @@ extends RefCounted
 const S := preload("res://scripts/rules/mmaduel/MDState.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 const CG := preload("res://scripts/rules/mmaduel/MDCage.gd")   # CAGE1 (off unless rules.cageBite)
+const WR := preload("res://scripts/rules/mmaduel/MDWrestle.gd")   # WRESTLE0B grip rule (off unless a wr_ key is set)
 
 const CTRL := ["TAKEDOWN", "CLINCH", "PULL_GUARD", "GROUND", "SUB", "ESCAPE", "STANDUP", "FOLLOW", "CAGE"]
 const RSTAT := {"BLOCK": "defense", "EVADE": "speed", "PARRY": "speed", "FRAME": "speed", "SPRAWL": "wrestling",
@@ -39,6 +40,8 @@ static func place_ok(st: Dictionary, pi: int, c: Dictionary) -> bool:
 		return false
 	if c.get("requires_status", []).has("CAGE_PRESSURE") and not S.pressured(st, pi):
 		return false
+	if st.rules.get("wr_pullNeedsGrip", 0) and WR.grip_blocked(st, pi, c):
+		return false   # WRESTLE0 A: the guard pull needs a grip
 	return true
 
 
@@ -239,6 +242,8 @@ static func reaction_fits(st: Dictionary, rc: Dictionary, c: Dictionary, zone):
 		return null
 	var A: Dictionary = rc.reaction.answers
 	if not A.has(fam):
+		if st.rules.get("wr_pullAnswered", 0) and WR.sprawl_fits_pull(st, rc, c):
+			return 0   # WRESTLE0 B: a Sprawl answers a guard pull
 		return null
 	if st.rules.get("narrow", false) and not rc.get("basic", false) and A.keys()[0] != fam:
 		return null

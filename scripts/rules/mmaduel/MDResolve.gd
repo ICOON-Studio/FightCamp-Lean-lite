@@ -10,6 +10,7 @@ const G15 := preload("res://scripts/rules/mmaduel/MDGuard.gd")
 const SIG := preload("res://scripts/rules/mmaduel/MDSig.gd")
 const KD := preload("res://scripts/rules/mmaduel/MDKd2.gd")   # COMEBACK2: what a knockdown costs
 const CG := preload("res://scripts/rules/mmaduel/MDCage.gd")   # CAGE1 (off unless rules.cageBite)
+const WR := preload("res://scripts/rules/mmaduel/MDWrestle.gd")   # WRESTLE0B grip rule (off unless a wr_ key is set)
 
 
 static func roll(st: Dictionary, chance: int, kind: String) -> bool:
@@ -270,6 +271,8 @@ static func control(st: Dictionary, a: int, c: Dictionary, rc, sure0: bool) -> D
 				apply_damage(st, d, a, "BODY", rc.reaction.counter_body)
 			if c.kind == "TAKEDOWN":
 				f.defended = true
+			if st.rules.get("wr_pullPrice", 0):
+				WR.pull_failed(st, a, c)   # WRESTLE0 C: a stopped pull costs the puller
 			f.lastFamily = "GRAPPLE"
 			return {"res": res}
 		if res == "PARTIAL":
@@ -290,6 +293,8 @@ static func control(st: Dictionary, a: int, c: Dictionary, rc, sure0: bool) -> D
 			SIG.sig_control(st, a, c, S.pos_of(st, a), false)
 		if c.kind == "TAKEDOWN":
 			f.defended = true
+		if st.rules.get("wr_pullPrice", 0):
+			WR.pull_failed(st, a, c)   # WRESTLE0 C: a failed pull costs the puller
 		return {"res": res, "failed": true}
 	var sc: Dictionary = st.score[st.round - 1][a]
 	var from: String = S.pos_of(st, a)

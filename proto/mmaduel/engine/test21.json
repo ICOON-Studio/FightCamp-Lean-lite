@@ -1,18 +1,24 @@
 {
- "about": "TEST21 (S611) TEST 2.1 = TEST 2.0 (LIVE 1.9 + rulings + kd_test.json, knockdowns worth more) + these keys, from the owner's play-through of TEST 2.0 (S610). Applied after kd_test.json when the player picks TEST 2.1. Never LIVE without his yes. Measured: docs/STANDUP_RESULT.md (arm BRM+SND+FLS+BRE: 9/10, finishes 60.2 v the 60 bar - inside the noise; every pairing under 60, KD20's instrument, rows E:/FightCamp/wt_tmp/BANDFIX/rows). GROUNDLADDER1 (S612): + tellGround (the ground word under his ATTACK).",
+ "about": "TEST21 (S611) TEST 2.1 = TEST 2.0 (LIVE 1.9 + rulings + kd_test.json, knockdowns worth more) + these keys, from the owner's play-through of TEST 2.0 (S610). Applied after kd_test.json when the player picks TEST 2.1. Never LIVE without his yes. Measured: docs/STANDUP_RESULT.md (arm BRM+SND+FLS+BRE: 9/10, finishes 60.2 v the 60 bar - inside the noise; every pairing under 60, KD20's instrument, rows E:/FightCamp/wt_tmp/BANDFIX/rows). GROUNDLADDER1 (S612): + tellGround (the ground word under his ATTACK). WRESTLE0B (S616, his yes on Q-S294-469): + the guard pull needs a grip (wr_ keys, ABC2).",
  "base": "v19kd",
  "rules": {
   "standNoDmg": 5,
   "recFloor": 1,
   "recFloorStanding": 1,
   "breathe": 2,
-  "tellGround": 1
+  "tellGround": 1,
+  "wr_pullNeedsGrip": 1,
+  "wr_pullAnswered": 1,
+  "wr_pullPrice": 2
  },
  "why": {
   "standNoDmg": "his rule: 'he stands them up after 5 rounds that did not do damage' - the referee stands them up after 5 turns in a row (either man's) with no damage",
   "recFloor": "his 'second turn in a row without breath, this not balanced': at least 1 breath back every turn",
   "recFloorStanding": "the floor only on the feet (with it on the ground too, the grapplers stopped gassing and won too much)",
   "breathe": "his 'how come i dont have any options to rest on my turn ?': BREATHE, a basic for everyone, 1 point, +2 breath, once a turn (+1 let the Wrestler beat the Kickboxer 61-62%)",
-  "tellGround": "his 'Yes, ladder + words' (Q-S294-454): on the ground his ? says what kind of attack it is - STRIKE, PASS (a climb on the ladder), SUBMIT, or TAKEDOWN (takedowns and Pull Guard); the computer reads the same word. Measured (GROUNDLADDER1, KD20's instrument, 4,800 pairs + premium + policies + the fixed-plan grid): gates 10/10, READCARD1 7/7 (without it 9/10, 6/7), finishes 60.2 -> 59.5, Read premium 10.9 -> 11.4; BJJ edges the Kickboxer 51.3 (inside the noise) so 'beats all three' trips. docs/GROUNDLADDER1_RESULT.md"
+  "tellGround": "his 'Yes, ladder + words' (Q-S294-454): on the ground his ? says what kind of attack it is - STRIKE, PASS (a climb on the ladder), SUBMIT, or TAKEDOWN (takedowns and Pull Guard); the computer reads the same word. Measured (GROUNDLADDER1, KD20's instrument, 4,800 pairs + premium + policies + the fixed-plan grid): gates 10/10, READCARD1 7/7 (without it 9/10, 6/7), finishes 60.2 -> 59.5, Read premium 10.9 -> 11.4; BJJ edges the Kickboxer 51.3 (inside the noise) so 'beats all three' trips. docs/GROUNDLADDER1_RESULT.md",
+  "wr_pullNeedsGrip": "his 'how is it possible to pull guard from standing ?' and 'yes put the grip rule on TEST' (Q-S294-469, 11 Dec): Pull Guard only at CLOSE or from the clinch - you need a hand on him (WRESTLE0B arm ABC2, docs/WRESTLE0B_RESULT.md: 9/10 gates, READCARD1 7/7, BJJ no longer beats all three, strikers v grapplers 50.8; Kickboxer v BJJ 60.8)",
+  "wr_pullAnswered": "with the grip rule: a Sprawl answers a guard pull (WRESTLE0 B)",
+  "wr_pullPrice": "with the grip rule: a stopped or failed pull leaves the puller off balance on the other man's next turn (WRESTLE0 C, size 2; the sitting price, size 1, was too harsh: Kickboxer v BJJ 69.5)"
  }
 }

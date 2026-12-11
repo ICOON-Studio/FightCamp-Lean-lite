@@ -272,7 +272,10 @@
   "recFloor": 1,
   "recFloorStanding": 1,
   "breathe": 2,
-  "tellGround": 1
+  "tellGround": 1,
+  "wr_pullNeedsGrip": 1,
+  "wr_pullAnswered": 1,
+  "wr_pullPrice": 2
  },
  "parts": [
   "v19t21_p00.json",
