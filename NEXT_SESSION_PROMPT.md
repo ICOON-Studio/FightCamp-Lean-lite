@@ -21,6 +21,9 @@ run its queue in the main session's own terminal lanes; do not wait on a worker'
 it waits for PRACTICE2's merge (then export). On main since the last .exe: the takedown falls like the theatre (C608 fix).
 
 ## RESULTS SINCE 16:15 (S616)
+- RULEIDEAS1 DONE and MERGED (e27bbcb34; conflicts in v12 bots / resolve / state / turn kept both sides; kd20, artdecks1,
+  ruleideas1, wrestle0, guardcost1, clinchtool1, rulebook2 and check_web all green after). Critics on the One-Two: depth 4 / 3,
+  balance 7 / 6 -> board Q-S294-468 "Keep it or cut it?" (Cut it | Keep it on TEST | Redesign it). PROPCARDS1 can go to Arena now.
 - RULEIDEAS1 DONE measuring: ONE SURVIVOR - the Boxer's One-Two at 3 breath (B2: gates 9/9, finishes 58.6 v control 60.2, every
   fighter 45-55). Kept counters / the corner / Seen it FAIL (docs/RULEIDEAS1_RESULT.md on branch ruleideas1). Two critics run on
   Antigravity (background job of S616; files ops/research/RULEIDEAS1_CRITIC_A/B.md in wt/ruleideas1). Then: merge the branch

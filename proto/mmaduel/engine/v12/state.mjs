@@ -6,6 +6,7 @@ import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key 
 import * as CG from '../cage1/bite.mjs'; // CAGE1 (off unless rules.cageBite)
 import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rules.nwThr)
 import * as CL from '../clinch1/cl.mjs'; // CLINCH1 (off unless rules.clinch1)
+import * as RI from '../ruleideas1/ri.mjs'; // RULEIDEAS1 (off unless a ruleideas1 key is set)
 
 export const GROUND = ['OPEN_GUARD', 'CLOSED_GUARD', 'HALF_GUARD', 'SIDE_CONTROL', 'MOUNT', 'BACK_CONTROL'];
 // Dominance of the top man's node (patch 2.1 progression; the closed guard is the worst place to be on top).
@@ -58,6 +59,7 @@ export function createMatch(content, fA, fB, seed, over = {}) {
   };
   st.f = [newFighter(content, fA, R, 0, st), newFighter(content, fB, R, 1, st)];
   if (R.clinch1) CL.init(st); // CLINCH1: grips, cuts
+  if (R.seenIt) RI.seenInit(st); // RULEIDEAS1 D: the seen lists
   st.decks = [content.decks[fA].slice(), content.decks[fB].slice()]; // the public decklists
   st.basicIds = R.basics ? content.basics.slice() : [];
   if (R.comeback) CB.setup(st); // COMEBACK1: the chance card, one instance a fighter, outside the deck
@@ -85,6 +87,7 @@ const cloneF = (f) => ({
   ...(f.cb ? { cb: { ...f.cb } } : {}), // COMEBACK1
   ...(f.kd2 ? { kd2: { ...f.kd2 } } : {}), // COMEBACK2
   ...(f.tr ? { tr: { ...f.tr } } : {}), // ARTDECKS1 traits
+  ...(f.ri ? { ri: RI.cloneRi(f.ri) } : {}), // RULEIDEAS1 A
 });
 export function cloneState(st) {
   return {
@@ -93,6 +96,8 @@ export function cloneState(st) {
     score: st.score.map((r) => r.map((s) => ({ ...s, dmg: { ...s.dmg } }))),
     plan: st.plan && { ...st.plan, cards: st.plan.cards.map((c) => ({ ...c })) }, hist: st.hist.slice(), log: null,
     ...(st.cl ? { cl: CL.clone(st.cl) } : {}), // CLINCH1
+    ...(st.ri ? { ri: RI.cloneSt(st.ri) } : {}), // RULEIDEAS1 D
+    ...(st.riT ? { riT: null } : {}), // RULEIDEAS1: the tallies stay with the real bout
   };
 }
 

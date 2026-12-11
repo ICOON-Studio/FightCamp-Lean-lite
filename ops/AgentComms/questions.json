@@ -11691,6 +11691,24 @@
    "answered_at": "2026-12-11T08:26:45Z",
    "seen_by_claude": true,
    "comment_only": false
+  },
+  {
+   "id": "Q-S294-468",
+   "asked": "2026-12-11T15:15:55.808785+00:00",
+   "session": "S294",
+   "text": "Your One-Two card is balanced, but critics score its depth 4 and 3. Keep it or cut it?",
+   "options": [
+    "Cut it",
+    "Keep it on TEST",
+    "Redesign it"
+   ],
+   "attach": [
+    "AgentComms/board_attach/Q-S294-468_0_board_note.md"
+   ],
+   "answer": null,
+   "note": null,
+   "answered_at": null,
+   "seen_by_claude": false
   }
  ]
 }

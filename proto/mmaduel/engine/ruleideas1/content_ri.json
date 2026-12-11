@@ -1,0 +1,123 @@
+{
+ "about": "RULEIDEAS1 (S614): the owner's ideas 9 (kept counters) and 13 (pair returns), content for the measurement only. Never LIVE or TEST without his yes. A: the four counter cards swapped into the Boxer's and the Kickboxer's decks (today none is in a TEST 2.1 deck; they live in the Gauntlet library). B: one uncommon a fighter returning a pair of his own commons from the discard; in a bout it replaces one common (deck sizes stay).",
+ "cards": [
+  {
+   "id": "one_two",
+   "name": "One-Two",
+   "effect_id": "PAIR_RETURN",
+   "pair": [
+    "jab",
+    "cross"
+   ],
+   "rarity": "UNCOMMON",
+   "ap": 1,
+   "sta": 1,
+   "once_act": true,
+   "src": "RULEIDEAS1 B (S614): the Boxer's: Jab and Cross come back to hand (feeds the Combo chain)"
+  },
+  {
+   "id": "chop_and_push",
+   "name": "Chop and Push",
+   "effect_id": "PAIR_RETURN",
+   "pair": [
+    "low_kick",
+    "teep"
+   ],
+   "rarity": "UNCOMMON",
+   "ap": 1,
+   "sta": 1,
+   "once_act": true,
+   "src": "RULEIDEAS1 B (S614): the Kickboxer's: Low Kick and Teep come back (both kicks feed Chop)"
+  },
+  {
+   "id": "shot_and_pound",
+   "name": "Shot and Pound",
+   "effect_id": "PAIR_RETURN",
+   "pair": [
+    "single_leg",
+    "ground_pound"
+   ],
+   "rarity": "UNCOMMON",
+   "ap": 1,
+   "sta": 1,
+   "once_act": true,
+   "src": "RULEIDEAS1 B (S614): the Wrestler's: Single Leg and Ground Pound come back (take him down, stay on top: Control)"
+  },
+  {
+   "id": "guard_trap",
+   "name": "Guard Trap",
+   "effect_id": "PAIR_RETURN",
+   "pair": [
+    "pull_guard",
+    "armbar"
+   ],
+   "rarity": "UNCOMMON",
+   "ap": 1,
+   "sta": 1,
+   "once_act": true,
+   "src": "RULEIDEAS1 B (S614): the BJJ man's: Pull Guard and Armbar come back (a pull and a failed submission feed Threat)"
+  }
+ ],
+ "swapsA": {
+  "fighter_pressure_boxer": [
+   [
+    "shoulder_feint",
+    "pressure_wave"
+   ],
+   [
+    "shoulder_feint",
+    "rib_tax"
+   ]
+  ],
+  "fighter_kickboxer": [
+   [
+    "shoulder_feint",
+    "chop_down"
+   ],
+   [
+    "focus",
+    "read_the_tape"
+   ]
+  ]
+ },
+ "swapsB": {
+  "fighter_pressure_boxer": [
+   [
+    "focus",
+    "one_two"
+   ]
+  ],
+  "fighter_kickboxer": [
+   [
+    "reset_distance",
+    "chop_and_push"
+   ]
+  ],
+  "fighter_chain_wrestler": [
+   [
+    "step_in",
+    "shot_and_pound"
+   ]
+  ],
+  "fighter_bjj_technician": [
+   [
+    "step_in",
+    "guard_trap"
+   ]
+  ]
+ },
+ "library": {
+  "fighter_pressure_boxer": [
+   "one_two"
+  ],
+  "fighter_kickboxer": [
+   "chop_and_push"
+  ],
+  "fighter_chain_wrestler": [
+   "shot_and_pound"
+  ],
+  "fighter_bjj_technician": [
+   "guard_trap"
+  ]
+ }
+}

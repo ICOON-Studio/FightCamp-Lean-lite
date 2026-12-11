@@ -21,6 +21,7 @@ export function publicStrip(st) {
       else if (st.rules.tellBand === 'kind' && s.tell === 'ATTACK') out[x].band = kindBand(cardOf(st, s.iid), st.rules); // TOURNEY1 BANDK: strike or grapple only
       else if (st.rules.tellBand && s.tell === 'ATTACK') out[x].band = s.zone || 'GRAPPLE'; // MMACORE4 TELLBAND: the target band is public
       if (st.rules.tellHide) out[x].timing = null; // MMACORE4 TELLHIDE: the ? shows attack or not, never the timing class
+      if (s.seenShown && s.revealed) out[x].seen = true; // RULEIDEAS1 D: shown face up by Seen it (not a Read)
     }
   });
   return out;
@@ -39,3 +40,4 @@ export function knownOut(st, pi) {
 }
 export const handIds = (st, pi) => st.f[pi].hand.map((i) => st.inst[i]);
 export { cardOf };
+export { counters, seenOf } from '../ruleideas1/ri.mjs'; // RULEIDEAS1: the kept counters (A) and the seen list (D) are public

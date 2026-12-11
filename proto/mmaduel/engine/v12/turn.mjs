@@ -18,6 +18,7 @@ import * as AR1 from '../answerrow1/ar1.mjs'; // ANSWERROW1 (off unless an ar1 k
 import { turnStart as nwSigTurn } from '../nwgrey3/sig3.mjs'; // NWGREY3 signatures (off unless rules.nwSig)
 import * as CL from '../clinch1/cl.mjs'; // CLINCH1 (off unless rules.clinch1)
 import * as TR from '../artdecks1/traits.mjs'; // ARTDECKS1 traits (off unless rules.artTraits)
+import * as RI from '../ruleideas1/ri.mjs'; // RULEIDEAS1 (off unless a ruleideas1 key is set)
 
 export const width = (c) => Math.max(1, c.ap);
 const hpSum = (st) => st.f[0].head + st.f[0].body + st.f[0].legs + st.f[1].head + st.f[1].body + st.f[1].legs; // S610 STANDNODMG
@@ -37,6 +38,7 @@ export function startActivation(st) {
   if (CB.on(st)) CB.turnStart(st, a); // COMEBACK1: the chance arms while he is behind, disarms when he is not
   for (let i = 0; i < st.rules.drawPerAct; i++) drawOne(st, f);
   f.combo = 0; f.onceAct = []; f.arm = {}; f.punches = 0; f.legHits = 0; f.landed = 0; f.bonusDrawn = 0; f.usedBasics = [];
+  if (f.ri) RI.turnStart(st, a); // RULEIDEAS1 A: a kept punch bonus comes back
   if (st.rules.standNoDmg) st.hp0 = hpSum(st); // S610 STANDNODMG: the health of both at the start of the turn
   f.meaningful = false; f.spent = false; f.exposed = false; f.focus = 0; f.lastFamily = null;
   o.token = 1;
@@ -98,6 +100,7 @@ export function commitPlan(st, pi, plan) {
     slot += width(c);
     return s;
   }) };
+  if (st.rules.seenIt) RI.seenReveal(st); // RULEIDEAS1 D: a card he saw land unanswered this round shows face up
   if (st.log) logEv(st, 'COMMIT', { p: pi, ap: plan.reduce((n, x) => n + cardOf(st, x.iid).ap, 0), tells: st.plan.cards.map((s) => s.tell[0] + s.timing[0] + s.width).join(' '), cards: st.plan.cards.map((s) => st.inst[s.iid] + (s.zone ? ':' + s.zone : '')).join(' ') });
   return null;
 }
@@ -105,6 +108,7 @@ export function commitPlan(st, pi, plan) {
 export function endActivation(st, ctl) {
   const a = st.active, f = st.f[a], o = st.f[opp(a)], R = st.rules;
   o.token = 0;
+  if (f.ri) RI.turnEnd(st, a); // RULEIDEAS1 A: keep the punch bonus
   if (R.sigStyle) sigEnd(st, a); // SIGNATURE1: Control +1, the full chain for Rhythm
   if (R.artTraits) TR.traitEnd(st, a); // ARTDECKS1: osaekomi
   if (R.ansRow) AR1.handLimit(st, a, ctl); // ANSWERROW1 AR: the answers row, the hand limit never drops an answer
@@ -182,6 +186,7 @@ export function advance(st) {
     f.reads = Math.min(R.readsMax, f.reads + R.readsPerRound); f.onceRound = []; f.roundArm = {}; f.recycled = []; f.bodyRound = 0;
   }
   if (R.nwThr) NW.bell(st); // NWGREY1 CAR4
+  if (R.seenIt) RI.seenBell(st); // RULEIDEAS1 D: the seen lists reset
   if (R.sigStyle) sigBreak(st); // SIGNATURE1: meter decay at the break
   if (R.artTraits) TR.traitBreak(st); // ARTDECKS1: the bell clears the stacks
   if (R.kd2) KD2.roundEnd(st); // COMEBACK2 KDR: the rattle wears off at the bell
@@ -190,6 +195,7 @@ export function advance(st) {
   if (R.resetStandingAtBreak) { st.ground = null; st.clinch = false; st.sub = null; st.range = 'MID'; st.stall = [0, 0]; st.gseq = []; }
   st.round++; st.act = 0; st.order = roundOrder(st); st.active = st.order[0];
   st.score.push(newRoundScore());
+  if (R.corner) RI.bell(st); // RULEIDEAS1 C: the corner at the bell (after the break, before round 2 / 3 starts)
 }
 
 export function playActivation(st, ctl) {
@@ -229,6 +235,7 @@ export function runMatch(content, fA, fB, ctlA, ctlB, seed, opts = {}) {
   if (opts.noLog) st.log = null;
   const cmds = [];
   const ctl = opts.replay ? scripted(opts.replay) : opts.record ? [recording(ctlA, cmds, 0), recording(ctlB, cmds, 1)] : [ctlA, ctlB];
+  if (st.rules.corner) st.riCtl = [ctlA, ctlB]; // RULEIDEAS1 C: who picks at the bell
   while (!st.over) { playActivation(st, ctl); if (!st.over) advance(st); }
   return { st, cmds };
 }

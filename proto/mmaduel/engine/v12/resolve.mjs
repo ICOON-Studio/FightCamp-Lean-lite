@@ -10,6 +10,7 @@ import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 hooks (off unless rules.
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 hooks (off unless a kd2 key is set)
 import * as CL from '../clinch1/cl.mjs'; // CLINCH1 hooks (off unless rules.clinch1)
 import { tieUp } from '../answerrow1/ar1.mjs'; // ANSWERROW1 BA (content only in its arms)
+import * as RI from '../ruleideas1/ri.mjs'; // RULEIDEAS1 (off unless a ruleideas1 key is set)
 import { sigDmg, sigStrike, sigOpts, sigReacted, sigPaid, sigControl, sigSubGain, sigSubSpent } from '../v15s/sig.mjs'; // SIGNATURE1 hooks (off unless rules.sigStyle)
 import * as WR from '../wrestle0/wr.mjs'; // WRESTLE0 (off unless a wr_ key is set)
 import * as TR from '../artdecks1/traits.mjs'; // ARTDECKS1 traits (off unless rules.artTraits)
@@ -124,6 +125,7 @@ function strike(st, a, c, zone, rc, sure0) {
   // READCARD1 readEarnLand: 1 = a landed FAST strike (jab, body jab, teep: finding the range) earns a Read, 2 = any landed strike
   if (st.rules.readEarnLand && !st.over && dmg > 0 && (st.rules.readEarnLand === 2 || c.timing === 'FAST')) earnRead(st, a, 'land');
   if (st.rules.sigStyle && !st.over && !(res === 'FULL' && A2.keeps(st, opp(a), rc))) sigStrike(st, a, c, zone, dmg, res, false); // SIGNATURE1: chain / Chop (ANSWER3 BX5: a second answer's FULL block keeps the chain)
+  if (st.rules.riTally) RI.todayStrike(st, a, c, zone, dmg); // RULEIDEAS1: today's fires, counted only (no play change)
   combo(f); f.landed++; f.lastFamily = c.family;
   if (c.family === 'PUNCH') { f.punches++; if (f.arm.pw && f.punches === 2) { f.arm.pwReady = true; f.arm.pwDmg = true; } }
   if (zone === 'LEGS') { f.legHits++; if (f.arm.chop && f.legHits === 2) o.chop = 2; }
@@ -136,12 +138,14 @@ function strike(st, a, c, zone, rc, sure0) {
   else if (st.rules.cageBite && CG.landPush(st, a, d, rc, res, dmg)) addCage(st, d, CG.landPts(st)); // CAGE1 land: a clean shot up close walks him back
   if (c.push && !st.over) changeRange(st, c.push);
   tape(st, f);
+  if (f.ri) RI.landed(st, a, c, zone, dmg); // RULEIDEAS1 A: the kept counters fill
   return { res, dmg, crit };
 }
 
 function tape(st, f) {
   if (!f.arm.tape || f.landed < 2) return;
   f.arm.tape = false;
+  if (st.rules.riTally) RI.tally(st, f.idx, 'fire_tape'); // RULEIDEAS1: today's fire, counted only
   while (f.bonusDrawn < 2) { if (!drawOne(st, f)) break; f.bonusDrawn++; }
 }
 
@@ -236,6 +240,8 @@ function rideAdvance(st, a) {
 
 function special(st, a, c) {
   const f = st.f[a];
+  if (RI.kept(st, c)) { RI.armKept(st, a, c); return; } // RULEIDEAS1 A: the card starts a counter kept across his turns
+  if (st.rules.riTally) RI.todaySpecial(st, a, c); // RULEIDEAS1: today's fires, counted only
   switch (c.effect_id) {
     case 'FOCUS': f.focus += c.amount; break;
     case 'RECYCLE': {
@@ -264,6 +270,7 @@ function special(st, a, c) {
     case 'PIVOT_OUT': st.cage = { on: -1, n: 0 }; logEv(st, 'PIVOT_OUT', { p: a }); break;
     case 'TIE_UP': tieUp(st, a); break; // ANSWERROW1 BA: Tie Him Up (a basic only in its arms)
     case 'STUDY': earnRead(st, a, 'study', c.amount || 1); break;
+    case 'PAIR_RETURN': RI.pairReturn(st, a, c); break; // RULEIDEAS1 B (content_ri.json only)
     case 'BREAK_ELBOW': CL.armTrap(st, a, c); break; // CLINCH1: Elbow on the Break (content_clinch1 only) // READCARD1: the Read card (content_v14 only)
   }
 }
@@ -296,6 +303,7 @@ export function resolveSlot(st, ctl, k) {
   const P = st.plan, a = P.pi, d = opp(a), f = st.f[a], o = st.f[d], s = P.cards[k];
   const c = cardOf(st, s.iid), basic = !!c.basic;
   s.resolved = true;
+  if (k === 0 && st.rules.seenIt) RI.seenReveal(st); // RULEIDEAS1 D: idempotent (the bots' simulations commit without commitPlan)
   const park = () => { if (!basic) { if (c.cd > 0) f.cooldown.push({ iid: s.iid, rem: c.cd }); else f.discard.push(s.iid); } };
   const cost = staCost(st, a, c);
   if (!legalNow(st, a, c)) {
@@ -361,6 +369,7 @@ export function resolveSlot(st, ctl, k) {
     case 'DISENGAGE': goTo(st, a, 'STANDING', 'CLOSE'); st.stall = [0, 0]; logEv(st, 'DISENGAGE', { p: a }); break;
     default: out = control(st, a, c, appliedReaction, !!st.rules.readStakes && readHere);
   }
+  if (st.rules.seenIt) RI.seenAfter(st, a, c, rc, out); // RULEIDEAS1 D: landed with no answer = seen
   if (rc && readHere && out && out.res === 'FULL' && o.roundArm.perfectRead) {
     const i = o.discard.findIndex((x) => cardOf(st, x).kind === 'REACTION');
     if (i >= 0) { o.hand.push(o.discard.splice(i, 1)[0]); o.roundArm.perfectRead = false; }

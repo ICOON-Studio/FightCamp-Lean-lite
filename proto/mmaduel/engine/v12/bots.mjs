@@ -16,6 +16,8 @@ import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 hooks (off unless rules.
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
 import * as CL from '../clinch1/cl.mjs'; // CLINCH1 (off unless rules.clinch1)
 import { simulateCL } from '../clinch1/sim_cl.mjs'; // CLINCH1: the simulation with the clinch values
+import * as RI from '../ruleideas1/ri.mjs'; // RULEIDEAS1 D (off unless rules.seenIt)
+import { simulateRI } from '../ruleideas1/sim_ri.mjs'; // RULEIDEAS1 A: the kept counters' value (off unless rules.keptCounters)
 
 // ---------------- defence: belief and values ----------------
 const CARD_COST = 0.7;
@@ -92,6 +94,7 @@ export function belief(st, a, slotInfo, deckIds) {
     if (c.kind === 'REACTION' || c.tell !== slotInfo.tell || (slotInfo.timing != null && c.timing !== slotInfo.timing)) continue;
     const kindB = st.rules.tellBand === 'kind' && slotInfo.band; // TOURNEY1 BANDK: strike or grapple, no zone
     if (kindB) { if (kindBand(c, st.rules) !== slotInfo.band) continue; } else if (slotInfo.band && bandOf(c) !== 'ANY' && !bandOf(c).includes(slotInfo.band)) continue; // MMACORE4 TELLBAND
+    if (st.rules.seenIt && RI.seenOf(st, opp(a)).includes(id)) continue; // RULEIDEAS1 D: a hidden slot is never a card he saw land (it would show)
     const n = cnt[id] - (out[id] || 0);
     if (n <= 0 || !placeOK(st, a, c, !!st.clBlind)) continue; // CLINCH1: the blind bot fears grip cards without the grip
     const w0 = n * (1 + 1.5 * (hist[id] || 0));
@@ -136,7 +139,7 @@ function voi(st, a, B, opts) {
   return informed - Math.max(0, bestReaction(st, a, B, opts).v);
 }
 
-export function makeDefender({ reads = true, oracle = false, clBlind = false } = {}) {
+export function makeDefender({ reads = true, oracle = false, clBlind = false, seenBlind = false } = {}) {
   const cache = { key: null };
   const blind = (fn) => (clBlind ? (st, ...x) => { const o = st.clBlind; st.clBlind = 1; try { return fn(st, ...x); } finally { st.clBlind = o; } } : fn); // CLINCH1 control arm
   const reactOpts = (st, d) => st.f[d].hand.filter((i) => cardOf(st, i).kind === 'REACTION').concat(st.f[d].basics.filter((i) => cardOf(st, i).kind === 'REACTION' && coverLeft(st, d)));
@@ -200,19 +203,21 @@ export function makeDefender({ reads = true, oracle = false, clBlind = false } =
       return now.v > Math.max(0.25, later) ? now.iid : null;
     },
   };
+  if (seenBlind) return { read: RI.blindTo(D.read), react: RI.blindTo(D.react) }; // RULEIDEAS1 D: the control bot blind to Seen it
   return clBlind ? { read: blind(D.read), react: blind(D.react) } : D; // CLINCH1
 }
 
 // ---------------- the bots ----------------
-export function makeLookahead(seed, { k1 = 3, k2 = 8, top = 6, reads = true, oracle = false, react = true, readW, clBlind = false, planAgainstReader = false } = {}) {
-  const rng = makeRng(seed), def = makeDefender({ reads: reads && !oracle, oracle, clBlind });
-  const sim = (st, ...x) => (st.rules.clinch1 ? simulateCL(st, ...x, clBlind) : simulate(st, ...x)); // CLINCH1: the clinch values (none for the blind arm)
+export function makeLookahead(seed, { k1 = 3, k2 = 8, top = 6, reads = true, oracle = false, react = true, readW, clBlind = false, planAgainstReader = false, seenBlind = false } = {}) {
+  const rng = makeRng(seed), def = makeDefender({ reads: reads && !oracle, oracle, clBlind, seenBlind }); // RULEIDEAS1 D: seenBlind
+  const sim = (st, ...x) => (st.rules.clinch1 ? simulateCL(st, ...x, clBlind) : st.rules.keptCounters ? simulateRI(st, ...x) : simulate(st, ...x)); // RULEIDEAS1 A // CLINCH1: the clinch values (none for the blind arm)
   // CLINCHTOOL1: diagnostic only. The attack planner can model the opponent's belief-based reaction policy;
   // default remains the historical tell-only defender, so all existing bouts are unchanged.
   const simDef = planAgainstReader ? makeDefender({ reads: false }) : tellDefender();
-  return {
-    name: clBlind ? 'LOOKAHEAD_CLBLIND' : oracle ? 'LOOKAHEAD_ORACLE' : reads ? 'LOOKAHEAD' : 'LOOKAHEAD_NOREAD',
+  const look = { // RULEIDEAS1 D: named so the seen-blind commit can call itself
+    name: seenBlind ? 'LOOKAHEAD_SEENBLIND' : clBlind ? 'LOOKAHEAD_CLBLIND' : oracle ? 'LOOKAHEAD_ORACLE' : reads ? 'LOOKAHEAD' : 'LOOKAHEAD_NOREAD',
     commit(st, pi) {
+      if (seenBlind && st.rules.seenIt && !st.riBlind) return RI.blindTo((s) => look.commit(s, pi))(st); // RULEIDEAS1 D: its simulations do not know the rule
       const plans = enumeratePlans(st, pi);
       if (plans.length === 1) return [];
       const seeds1 = Array.from({ length: k1 }, () => rng.u32());
@@ -233,6 +238,7 @@ export function makeLookahead(seed, { k1 = 3, k2 = 8, top = 6, reads = true, ora
     },
     read: react ? def.read : () => null, react: react ? def.react : () => null,
   };
+  return look;
 }
 
 // The defender used INSIDE simulations and by GREEDY: blind, by the tell alone, on the first ATTACK it sees.
@@ -245,6 +251,7 @@ export function tellDefender() {
       let seen = 0; for (let t = 0; t < cur; t++) if (strip[t] && strip[t].tell === 'ATTACK') seen++;
       if (CB.on(st) && CB.threat(st, opp(d))) { const atk = st.plan.cards.filter((x) => x.tell === 'ATTACK'); if (atk.length && atk[atk.length - 1].start !== cur) return null; } // COMEBACK1: his chance is lit - keep the one answer for his last attack
       else if (seen >= cap) return null; // only the first attack (today)
+      if (st.rules.seenIt && s.card) { const fit = opts.filter((x) => reactionFits(st, cardOf(st, x), st.C[s.card], s.zone) != null); if (fit.length) return fit.find((x) => !cardOf(st, x).basic) ?? fit[0]; } // RULEIDEAS1 D: a card shown face up is answered right
       if (G15.on(st)) { const g = G15.blindGuard(st, k, opts); if (g != null) return g; } // GUARDPOOL1
       const want = st.ground || st.kd ? ['GROUND_ESCAPE', 'BLOCK'] : s.timing === 'SLOW' ? ['SPRAWL', 'CLINCH_DEFENSE', 'FRAME', 'BLOCK'] : ['BLOCK', 'EVADE', 'PARRY'];
       for (const kind of want) { const i = opts.find((x) => cardOf(st, x).reaction.kind === kind); if (i != null) return i; }
