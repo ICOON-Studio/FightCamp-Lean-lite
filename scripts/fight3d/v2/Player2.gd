@@ -29,6 +29,7 @@ const PairPlace := preload("res://scripts/fight3d/v2/PairPlace.gd")
 const FootTake := preload("res://scripts/fight3d/v2/FootTake.gd")
 const StepPlay := preload("res://scripts/fight3d/v2/StepPlay.gd")
 const GuardHold := preload("res://scripts/fight3d/v2/GuardHold.gd")
+const PunchReach := preload("res://scripts/fight3d/v2/PunchReach.gd")   # ARMSTRAIGHT1: a punch take's own reach on this body
 
 static var KEEP: Array = _keep()
 const GUARD := "pro_idle"
@@ -76,6 +77,9 @@ var log_on: bool = OS.get_cmdline_user_args().has("fp2log")
 var _aim: Array = [null, null]       # per boxer: PunchAim
 var _fronts: Array = [{}, {}]       # per boxer: take -> where its glove front is at the contact, in the body frame
 var _rels: Array = [{}, {}]
+var _lands: Array = [{}, {}]        # ARMSTRAIGHT1: per boxer, take -> its own glove front in front of his place at the contact
+var _faces: Array = [{}, {}]        # ARMSTRAIGHT1: per boxer, guard take -> his face's mean depth in front of his place
+var _face_now: Array = [0.0, 0.0]   # ... the one the plan is handed (the guard take he is playing)
 var _drawn: Array = [{}, {}]        # per boxer: Head and Chest as drawn last frame (skeleton space)
 var _sampled := false
 var _feet: Array = [null, null]      # per boxer: FootCarry (the legs in the fight)
@@ -191,7 +195,9 @@ func scene(on_scene: bool) -> void:
 func queue(beats: Array, t0: float, t1: float) -> void:
 	var opts := {"t0": t0, "t1": t1, "gap0": pair.gap(), "seed": int(t0) * 131 + beats.size(),
 		"south": {"a": bool(st.boxers[0].get("south", false)), "b": bool(st.boxers[1].get("south", false))},
-		"scale": {"a": pair.size(0), "b": pair.size(1)}}   # S537: each BODY against the census body, not the node's 1.0
+		"scale": {"a": pair.size(0), "b": pair.size(1)},   # S537: each BODY against the census body, not the node's 1.0
+		"lands": {"a": _lands[0], "b": _lands[1]},        # ARMSTRAIGHT1: what each body's own takes reach (PunchReach)
+		"face": {"a": _face_now[0], "b": _face_now[1]}}   # ... and where each man's face stands in the guard he plays
 	plan = Choreo.plan(beats, db, opts)
 	_next = [0, 0]
 	walk.reset()
@@ -362,30 +368,11 @@ func _measure(i: int, clip: String, move: String, now_f: int, gap: float) -> voi
 		"aim": float((_aim[i] as Node).last_m), "left": float((_aim[i] as Node).left_m), "t": t})   # the arm finish asked for, and what it could not close
 
 
-## The glove front of every take at its contact, read once off each body (the take posed at its contact, no layer on).
+## The glove front of every take at its contact, read once off each body (the take posed at its contact, no layer on), and
+## ARMSTRAIGHT1: what that take's own glove REACHES in front of the body's place (PunchReach).
 func _sample() -> void:
 	_sampled = true
-	var rows: Dictionary = db.get("rows", {})
-	for i in 2:
-		var bx: Dictionary = st.boxers[i]
-		var skel: Skeleton3D = bx["skel"]
-		var ap: AnimationPlayer = bx["ap"]
-		var node: Node3D = bx["node"]
-		var body_inv := node.global_transform.affine_inverse()
-		for n in rows:
-			var r: Dictionary = rows[n]
-			if str(r.get("kind", "")) != "punch" or not (r.get("drop", []) as Array).is_empty() or not ap.has_animation(str(n)):
-				continue
-			var hand: String = st.hand_of(i, str(r.get("hand", "LeftHand")))
-			ap.play(str(n))
-			ap.seek(float(r.get("contact_s", 0.3)), true)
-			(bx["gloves"] as Node)._follow()   # the glove onto the sampled hand (it follows the skeleton a frame later otherwise)
-			_fronts[i][str(n)] = body_inv * (st.glove_front(i, hand) as Vector3)
-			# wrist -> glove front in the HAND's own frame (PunchAim solves for the front, not the wrist; S529: it was kept in
-			# the skeleton's space at the contact, which is only right on that one picture)
-			var hp := skel.get_bone_global_pose(skel.find_bone(hand))
-			_rels[i][str(n)] = (skel.global_transform.basis * hp.basis).inverse() * ((st.glove_front(i, hand) as Vector3) - skel.global_transform * hp.origin)
-		guard(i)
+	PunchReach.sample(st, db, self)
 
 
 ## Where a punch is aimed on boxer i, as drawn: the lower face, or the ribs.
@@ -471,6 +458,7 @@ func guard(i: int) -> void:
 	if not ap.has_animation(GUARD):
 		return
 	var clip := (str(WAITS[i]) if ap.has_animation(str(WAITS[i])) else MOVING_GUARD) if bounce_on and ap.has_animation(MOVING_GUARD) else GUARD
+	_face_now[i] = float((_faces[i] as Dictionary).get(clip, 0.0))   # ARMSTRAIGHT1: the face the plan must stand the pair against
 	_play(i, clip, 0.0, "guard", false)
 	# each man in his own point of the loop and at his own pace (S529: film 6, both critics still saw "two copies of one clip")
 	ap.speed_scale = 0.88 if i == 0 else 1.13

@@ -1,0 +1,110 @@
+GODOT_SLOT start after 0 s (ziva)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PLAYER2 boxer 0 layers on: JoinSmoother Gaze GuardHold TiredSag FootTake FloorStand PunchAim MetaHumanTwist MetaHumanCorrectiveRBF
+PLAYER2 boxer 1 layers on: JoinSmoother Gaze GuardHold TiredSag FootTake FloorStand PunchAim MetaHumanTwist MetaHumanCorrectiveRBF
+SKIP STANCE (leg bake off: legs as recorded, owner S537)
+PASS GAZE on a cross blue's face stays within 25 deg of red's head around the contact (worst 20 deg, pro_right_cross_ft; 8 takes)
+PASS FEET on a cross blue's feet never cross: the left stays 10 cm to the left of the right (least 26 cm, pro_right_cross)
+SKIP KNEE (leg bake off: legs as recorded, owner S537)
+SKIP DRIVE (leg bake off: legs as recorded, owner S537)
+SKIP HEEL (leg bake off: legs as recorded, owner S537)
+PASS KNEEMATCH on the plain cross blue's knees are within 2 cm of where the take alone puts them (worst 0.0 cm; with the feet pinned through the punch 1.8 cm)
+PASS GLOVEMATCH over 4 s of the waiting guard no glove swings more than 3 deg against its own forearm (1.5 deg; with the move off the face 23.6)
+ARM guard boxer 0 st_wait      the face 0.156..0.229 m in front of his place (mean 0.199, 66 pictures)
+ARM guard boxer 0 st_wait_g    the face 0.212..0.260 m in front of his place (mean 0.234, 89 pictures)
+ARM guard boxer 0 pro_idle     the face 0.135..0.142 m in front of his place (mean 0.139, 48 pictures)
+ARM guard boxer 1 st_wait      the face 0.146..0.214 m in front of his place (mean 0.186, 66 pictures)
+ARM guard boxer 1 st_wait_g    the face 0.208..0.253 m in front of his place (mean 0.229, 89 pictures)
+ARM guard boxer 1 pro_idle     the face 0.130..0.136 m in front of his place (mean 0.133, 48 pictures)
+ARM #1 t   2.72 a jab    pro_left_jab           own take 1.02 m x1.11 = 1.14 | plan 1.25, real 1.25 (places 1.26, hips 1.21)
+ARM #1    step in: real 1.43 -> 1.25 (0.18 m), plan 1.43 -> 1.25 | shoulder->target 0.819 m, arm 0.549 m | elbow 172 deg (100%) raw -> 169 deg (100%) drawn, 0.003 m folded
+ARM #1    the finish: the take's own aim is 14 cm off the zone (+12 side, -31 up); as drawn the glove is 0.092 m from the target | the ask 0.19 m (fwd +0.08 side +0.04 up +0.16) -> closed 0.19 m (fwd +0.09 side +0.02 up +0.16), unclosed 0.09 | the other man: guard (from 2.17 s, before the contact), came in 0.00 m
+ARM #1    THE LINE (from the puncher's place): his glove front +0.934, the target +1.027, his hips +0.023, the other man's hips -0.019, the target from the other man's place -0.225 -> this take lands on the target at a gap of 1.159 m; the plan stands them at 1.252, so it has them -0.093 m too far
+ARM #1    THE PLAN'S OWN MEASURE (PunchReach.lands / the face): the take's own reach 1.023 m on this body + the other man's face 0.229 m = 1.252 m wanted (the plan's own gap 1.252, the live reading of the same two things 1.159) | the contact picture sat -0.200 frames into the take (the census's contact frame is 0)
+ARM #1    geometry: the take's own chain from his shoulder 0.729 m (his arm 0.549: the glove front 0.180 past the wrist) | shoulder->target 0.819 | ahead of his place: his shoulder +0.22, his hips +0.03, his head +0.15; the other man's head +0.13 | places 1.26 apart; census: head fwd +0.16, hips travel +0.07
+ARM #1    THE TAKE ALONE at that frame puts its glove front at fwd +0.912 side +0.052 up +0.430 from his own hips (0.913 m out); the target sits at fwd +1.005 side +0.075 up +0.586 (1.008 m out) -> the take lands +0.182 m short of it (fwd -0.093, side -0.023, up -0.156)
+ARM #2 t  11.38 a cross  pro_right_cross_hard_ft own take 0.99 m x1.11 = 1.10 | plan 1.20, real 1.20 (places 1.14, hips 1.10)
+ARM #2    step in: real 1.25 -> 1.20 (0.05 m), plan 1.25 -> 1.20 | shoulder->target 0.725 m, arm 0.549 m | elbow 162 deg (99%) raw -> 166 deg (99%) drawn, 0.004 m folded
+ARM #2    the finish: the take's own aim is 2 cm off the zone (+3 side, -19 up); as drawn the glove is 0.005 m from the target | the ask 0.03 m (fwd -0.01 side +0.01 up +0.03) -> closed 0.02 m (fwd -0.00 side +0.01 up +0.02), unclosed 0.00 | the other man: guard (from 10.03 s, before the contact), came in 0.00 m
+ARM #2    THE LINE (from the puncher's place): his glove front +0.973, the target +0.973, his hips +0.081, the other man's hips -0.019, the target from the other man's place -0.230 -> this take lands on the target at a gap of 1.203 m; the plan stands them at 1.203, so it has them +0.000 m too close
+ARM #2    THE PLAN'S OWN MEASURE (PunchReach.lands / the face): the take's own reach 0.974 m on this body + the other man's face 0.229 m = 1.203 m wanted (the plan's own gap 1.203, the live reading of the same two things 1.203) | the contact picture sat -1.740 frames into the take (the census's contact frame is 0)
+ARM #2    geometry: the take's own chain from his shoulder 0.722 m (his arm 0.549: the glove front 0.173 past the wrist) | shoulder->target 0.725 | ahead of his place: his shoulder +0.20, his hips +0.02, his head +0.19; the other man's head +0.14 | places 1.14 apart; census: head fwd +0.19, hips travel +0.06
+ARM #2    THE TAKE ALONE at that frame puts its glove front at fwd +0.892 side +0.075 up +0.588 from his own hips (0.895 m out); the target sits at fwd +0.890 side +0.083 up +0.614 (0.894 m out) -> the take lands +0.026 m past the target (fwd +0.001, side -0.008, up -0.026)
+ARM #3 t  25.30 b cross  pro_right_cross_b      own take 0.85 m x1.17 = 0.99 | plan 1.00, real 1.00 (places 1.00, hips 0.96)
+ARM #3    step in: real 1.25 -> 1.00 (0.25 m), plan 1.25 -> 1.00 | shoulder->target 0.709 m, arm 0.579 m | elbow 150 deg (97%) raw -> 137 deg (93%) drawn, 0.041 m folded
+ARM #3    the finish: the take's own aim is 0 cm off the zone (+7 side, -14 up); as drawn the glove is 0.001 m from the target | the ask 0.07 m (fwd +0.05 side +0.02 up +0.04) -> closed 0.07 m (fwd -0.02 side -0.05 up +0.04), unclosed 0.00 | the other man: guard (from 23.95 s, before the contact), came in 0.00 m
+ARM #3    THE LINE (from the puncher's place): his glove front +0.842, the target +0.819, his hips +0.019, the other man's hips -0.023, the target from the other man's place -0.184 -> this take lands on the target at a gap of 1.026 m; the plan stands them at 1.003, so it has them +0.023 m too close
+ARM #3    THE PLAN'S OWN MEASURE (PunchReach.lands / the face): the take's own reach 0.804 m on this body + the other man's face 0.199 m = 1.003 m wanted (the plan's own gap 1.003, the live reading of the same two things 1.026) | the contact picture sat -1.020 frames into the take (the census's contact frame is 0)
+ARM #3    geometry: the take's own chain from his shoulder 0.737 m (his arm 0.579: the glove front 0.157 past the wrist) | shoulder->target 0.709 | ahead of his place: his shoulder +0.14, his hips +0.01, his head +0.14; the other man's head +0.09 | places 1.00 apart; census: head fwd +0.12, hips travel +0.00
+ARM #3    THE TAKE ALONE at that frame puts its glove front at fwd +0.823 side +0.106 up +0.593 from his own hips (0.830 m out); the target sits at fwd +0.800 side +0.054 up +0.638 (0.802 m out) -> the take lands +0.050 m past the target (fwd +0.023, side +0.053, up -0.044)
+ARM #4 t  27.87 a jab    pro_left_jab_a         own take 0.85 m x1.11 = 0.95 | plan 1.05, real 1.05 (places 1.03, hips 0.99)
+ARM #4    step in: real 1.35 -> 1.05 (0.31 m), plan 1.35 -> 1.05 | shoulder->target 0.674 m, arm 0.549 m | elbow 156 deg (98%) raw -> 133 deg (92%) drawn, 0.045 m folded
+ARM #4    the finish: the take's own aim is 0 cm off the zone (-8 side, -6 up); as drawn the glove is 0.006 m from the target | the ask 0.21 m (fwd +0.09 side +0.13 up -0.13) -> closed 0.20 m (fwd -0.03 side +0.16 up -0.13), unclosed 0.00 | the other man: guard (from 27.53 s, before the contact), came in 0.00 m
+ARM #4    THE LINE (from the puncher's place): his glove front +0.824, the target +0.794, his hips +0.034, the other man's hips -0.019, the target from the other man's place -0.252 -> this take lands on the target at a gap of 1.077 m; the plan stands them at 1.046, so it has them +0.030 m too close
+ARM #4    THE PLAN'S OWN MEASURE (PunchReach.lands / the face): the take's own reach 0.818 m on this body + the other man's face 0.229 m = 1.046 m wanted (the plan's own gap 1.046, the live reading of the same two things 1.077) | the contact picture sat -0.980 frames into the take (the census's contact frame is 0)
+ARM #4    geometry: the take's own chain from his shoulder 0.718 m (his arm 0.549: the glove front 0.169 past the wrist) | shoulder->target 0.674 | ahead of his place: his shoulder +0.11, his hips +0.02, his head +0.02; the other man's head +0.16 | places 1.03 apart; census: head fwd -0.00, hips travel +0.02
+ARM #4    THE TAKE ALONE at that frame puts its glove front at fwd +0.787 side -0.092 up +0.708 from his own hips (0.792 m out); the target sits at fwd +0.762 side +0.063 up +0.584 (0.764 m out) -> the take lands +0.126 m past the target (fwd +0.025, side -0.155, up +0.124)
+ARM #5 t  32.72 b jab    pro_left_jab           own take 1.02 m x1.17 = 1.20 | plan 1.25, real 1.25 (places 1.26, hips 1.21)
+ARM #5    step in: real 1.26 -> 1.25 (0.01 m), plan 1.26 -> 1.25 | shoulder->target 0.898 m, arm 0.579 m | elbow 172 deg (100%) raw -> 169 deg (100%) drawn, 0.003 m folded
+ARM #5    the finish: the take's own aim is 14 cm off the zone (+12 side, -31 up); as drawn the glove is 0.141 m from the target | the ask 0.30 m (fwd +0.00 side +0.15 up +0.25) -> closed 0.29 m (fwd +0.12 side -0.06 up +0.26), unclosed 0.14 | the other man: guard (from 31.35 s, before the contact), came in 0.00 m
+ARM #5    THE LINE (from the puncher's place): his glove front +0.963, the target +1.086, his hips +0.019, the other man's hips -0.022, the target from the other man's place -0.163 -> this take lands on the target at a gap of 1.126 m; the plan stands them at 1.249, so it has them -0.123 m too far
+ARM #5    THE PLAN'S OWN MEASURE (PunchReach.lands / the face): the take's own reach 1.051 m on this body + the other man's face 0.199 m = 1.250 m wanted (the plan's own gap 1.250, the live reading of the same two things 1.126) | the contact picture sat -0.200 frames into the take (the census's contact frame is 0)
+ARM #5    geometry: the take's own chain from his shoulder 0.761 m (his arm 0.579: the glove front 0.182 past the wrist) | shoulder->target 0.898 | ahead of his place: his shoulder +0.21, his hips +0.02, his head +0.13; the other man's head +0.07 | places 1.26 apart; census: head fwd +0.16, hips travel +0.07
+ARM #5    THE TAKE ALONE at that frame puts its glove front at fwd +0.944 side +0.067 up +0.374 from his own hips (0.946 m out); the target sits at fwd +1.069 side +0.004 up +0.633 (1.069 m out) -> the take lands +0.288 m short of it (fwd -0.125, side +0.063, up -0.259)
+ARM #6 t  33.22 b cross  pro_right_cross_a      own take 0.89 m x1.17 = 1.04 | plan 1.11, real 1.11 (places 1.11, hips 1.08)
+ARM #6    step in: real 1.26 -> 1.11 (0.15 m), plan 1.25 -> 1.11 | shoulder->target 0.822 m, arm 0.579 m | elbow 141 deg (94%) raw -> 169 deg (99%) drawn, 0.003 m folded
+ARM #6    the finish: the take's own aim is 2 cm off the zone (-3 side, -19 up); as drawn the glove is 0.065 m from the target | the ask 0.15 m (fwd -0.12 side -0.07 up +0.07) -> closed 0.15 m (fwd +0.06 side +0.08 up +0.11), unclosed 0.06 | the other man: guard (from 33.15 s, before the contact), came in 0.00 m
+ARM #6    THE LINE (from the puncher's place): his glove front +0.870, the target +0.937, his hips +0.006, the other man's hips -0.020, the target from the other man's place -0.166 -> this take lands on the target at a gap of 1.036 m; the plan stands them at 1.105, so it has them -0.069 m too far
+ARM #6    THE PLAN'S OWN MEASURE (PunchReach.lands / the face): the take's own reach 0.871 m on this body + the other man's face 0.199 m = 1.070 m wanted (the plan's own gap 1.070, the live reading of the same two things 1.036) | the contact picture sat 0.640 frames into the take (the census's contact frame is 0)
+ARM #6    geometry: the take's own chain from his shoulder 0.734 m (his arm 0.579: the glove front 0.155 past the wrist) | shoulder->target 0.822 | ahead of his place: his shoulder +0.15, his hips +0.02, his head +0.13; the other man's head +0.08 | places 1.11 apart; census: head fwd +0.08, hips travel -0.00
+ARM #6    THE TAKE ALONE at that frame puts its glove front at fwd +0.843 side +0.092 up +0.491 from his own hips (0.848 m out); the target sits at fwd +0.921 side +0.155 up +0.618 (0.934 m out) -> the take lands +0.149 m short of it (fwd -0.078, side -0.063, up -0.127)
+ARM #7 t  37.55 a cross  pro_right_cross_a      own take 0.89 m x1.11 = 0.98 | plan 1.08, real 1.08 (places 1.09, hips 1.05)
+ARM #7    step in: real 1.35 -> 1.08 (0.27 m), plan 1.35 -> 1.08 | shoulder->target 0.697 m, arm 0.549 m | elbow 157 deg (98%) raw -> 144 deg (95%) drawn, 0.027 m folded
+ARM #7    the finish: the take's own aim is 2 cm off the zone (-3 side, -19 up); as drawn the glove is 0.003 m from the target | the ask 0.06 m (fwd -0.00 side +0.06 up +0.02) -> closed 0.06 m (fwd -0.03 side +0.05 up +0.02), unclosed 0.00 | the other man: guard (from 37.17 s, before the contact), came in 0.00 m
+ARM #7    THE LINE (from the puncher's place): his glove front +0.870, the target +0.839, his hips +0.013, the other man's hips -0.019, the target from the other man's place -0.240 -> this take lands on the target at a gap of 1.110 m; the plan stands them at 1.081, so it has them +0.029 m too close
+ARM #7    THE PLAN'S OWN MEASURE (PunchReach.lands / the face): the take's own reach 0.852 m on this body + the other man's face 0.229 m = 1.081 m wanted (the plan's own gap 1.081, the live reading of the same two things 1.110) | the contact picture sat -1.020 frames into the take (the census's contact frame is 0)
+ARM #7    geometry: the take's own chain from his shoulder 0.717 m (his arm 0.549: the glove front 0.169 past the wrist) | shoulder->target 0.697 | ahead of his place: his shoulder +0.17, his hips +0.02, his head +0.15; the other man's head +0.15 | places 1.09 apart; census: head fwd +0.08, hips travel -0.00
+ARM #7    THE TAKE ALONE at that frame puts its glove front at fwd +0.854 side +0.064 up +0.582 from his own hips (0.857 m out); the target sits at fwd +0.821 side +0.112 up +0.605 (0.829 m out) -> the take lands +0.040 m past the target (fwd +0.033, side -0.048, up -0.023)
+ARM #8 t  48.42 b jab    pro_left_jab_b         own take 0.92 m x1.17 = 1.07 | plan 1.13, real 1.13 (places 1.09, hips 1.04)
+ARM #8    step in: real 1.74 -> 1.13 (0.61 m), plan 1.74 -> 1.13 | shoulder->target 0.764 m, arm 0.579 m | elbow 157 deg (98%) raw -> 169 deg (99%) drawn, 0.003 m folded
+ARM #8    the finish: the take's own aim is 5 cm off the zone (+3 side, -22 up); as drawn the glove is 0.006 m from the target | the ask 0.18 m (fwd +0.13 side +0.05 up +0.12) -> closed 0.17 m (fwd -0.01 side -0.12 up +0.13), unclosed 0.01 | the other man: guard (from 48.23 s, before the contact), came in 0.00 m
+ARM #8    THE LINE (from the puncher's place): his glove front +0.917, the target +0.920, his hips +0.058, the other man's hips -0.022, the target from the other man's place -0.203 -> this take lands on the target at a gap of 1.119 m; the plan stands them at 1.127, so it has them -0.007 m too far
+ARM #8    THE PLAN'S OWN MEASURE (PunchReach.lands / the face): the take's own reach 0.928 m on this body + the other man's face 0.199 m = 1.127 m wanted (the plan's own gap 1.127, the live reading of the same two things 1.119) | the contact picture sat -1.000 frames into the take (the census's contact frame is 0)
+ARM #8    geometry: the take's own chain from his shoulder 0.746 m (his arm 0.579: the glove front 0.167 past the wrist) | shoulder->target 0.764 | ahead of his place: his shoulder +0.14, his hips +0.03, his head +0.07; the other man's head +0.11 | places 1.09 apart; census: head fwd +0.07, hips travel +0.04
+ARM #8    THE TAKE ALONE at that frame puts its glove front at fwd +0.869 side +0.014 up +0.482 from his own hips (0.869 m out); the target sits at fwd +0.857 side -0.104 up +0.608 (0.863 m out) -> the take lands +0.127 m past the target (fwd +0.012, side +0.118, up -0.126)
+ARM #9 t  54.55 a jab    pro_left_jab_b         own take 0.92 m x1.11 = 1.02 | plan 1.12, real 1.12 (places 1.09, hips 1.04)
+ARM #9    step in: real 1.09 -> 1.12 (-0.04 m), plan 1.09 -> 1.12 | shoulder->target 0.710 m, arm 0.549 m | elbow 157 deg (98%) raw -> 150 deg (97%) drawn, 0.019 m folded
+ARM #9    the finish: the take's own aim is 5 cm off the zone (+3 side, -22 up); as drawn the glove is 0.003 m from the target | the ask 0.05 m (fwd -0.00 side +0.01 up +0.05) -> closed 0.05 m (fwd -0.01 side +0.00 up +0.05), unclosed 0.00 | the other man: guard (from 54.25 s, before the contact), came in 0.00 m
+ARM #9    THE LINE (from the puncher's place): his glove front +0.901, the target +0.891, his hips +0.067, the other man's hips -0.019, the target from the other man's place -0.231 -> this take lands on the target at a gap of 1.131 m; the plan stands them at 1.124, so it has them +0.007 m too close
+ARM #9    THE PLAN'S OWN MEASURE (PunchReach.lands / the face): the take's own reach 0.896 m on this body + the other man's face 0.229 m = 1.125 m wanted (the plan's own gap 1.125, the live reading of the same two things 1.131) | the contact picture sat -1.000 frames into the take (the census's contact frame is 0)
+ARM #9    geometry: the take's own chain from his shoulder 0.719 m (his arm 0.549: the glove front 0.170 past the wrist) | shoulder->target 0.710 | ahead of his place: his shoulder +0.15, his hips +0.03, his head +0.08; the other man's head +0.14 | places 1.09 apart; census: head fwd +0.07, hips travel +0.04
+ARM #9    THE TAKE ALONE at that frame puts its glove front at fwd +0.833 side -0.000 up +0.533 from his own hips (0.833 m out); the target sits at fwd +0.826 side +0.002 up +0.589 (0.826 m out) -> the take lands +0.057 m past the target (fwd +0.007, side -0.002, up -0.056)
+ARM #10 t  57.87 b jab    pro_left_jab_a         own take 0.85 m x1.17 = 1.00 | plan 1.05, real 1.05 (places 1.03, hips 1.00)
+ARM #10    step in: real 1.05 -> 1.05 (0.00 m), plan 1.05 -> 1.05 | shoulder->target 0.703 m, arm 0.579 m | elbow 156 deg (98%) raw -> 134 deg (92%) drawn, 0.045 m folded
+ARM #10    the finish: the take's own aim is 0 cm off the zone (-8 side, -6 up); as drawn the glove is 0.002 m from the target | the ask 0.09 m (fwd -0.03 side -0.06 up -0.06) -> closed 0.09 m (fwd -0.03 side +0.06 up -0.06), unclosed 0.00 | the other man: guard (from 56.98 s, before the contact), came in 0.00 m
+ARM #10    THE LINE (from the puncher's place): his glove front +0.855, the target +0.826, his hips +0.030, the other man's hips -0.022, the target from the other man's place -0.223 -> this take lands on the target at a gap of 1.078 m; the plan stands them at 1.049, so it has them +0.029 m too close
+ARM #10    THE PLAN'S OWN MEASURE (PunchReach.lands / the face): the take's own reach 0.850 m on this body + the other man's face 0.199 m = 1.049 m wanted (the plan's own gap 1.049, the live reading of the same two things 1.078) | the contact picture sat -0.980 frames into the take (the census's contact frame is 0)
+ARM #10    geometry: the take's own chain from his shoulder 0.745 m (his arm 0.579: the glove front 0.165 past the wrist) | shoulder->target 0.703 | ahead of his place: his shoulder +0.11, his hips +0.01, his head +0.01; the other man's head +0.13 | places 1.03 apart; census: head fwd -0.00, hips travel +0.02
+ARM #10    THE TAKE ALONE at that frame puts its glove front at fwd +0.824 side -0.070 up +0.668 from his own hips (0.827 m out); the target sits at fwd +0.796 side -0.004 up +0.606 (0.796 m out) -> the take lands +0.068 m past the target (fwd +0.027, side -0.066, up +0.062)
+ARM the 10 landed straights: drawn median 99% (least 92%), the raw take median 98% (least 94%)
+ARM under the 90% bar: 
+PLAYER2 frames 3602 landed 14: glove off the target median 0.005 m, worst 0.416 m, within 0.12 m 12 of 14
+PLAYER2 misses 11 (glove on him anyway 0) head jumps 4 foot slide 9.29 / 10.82 m per 60 s rest 1.31..1.71 m (375 frames) heads inside 0 frames
+PASS COUNTS the plan lands what the round landed (14 of 14)
+PASS LANDS at least 9 landed punches in 10 reach their contact uncut (14 of 14)
+PASS LANDS the median landed glove is within 0.12 m of its target (0.005)
+DEBT LANDS 9 landed gloves in 10 are within 0.12 m (12 of 14; guard 7 in 10)
+PASS ARMSTRAIGHT a landed jab or cross arrives with its arm out: the median is at least 90% straight (99%, least 92%, 10 punches)
+PASS SHORT no missed punch has its glove on him (0 of 11)
+DEBT JUMPS no head moves over 12 cm in 1/30 s outside a contact (4; guard 12)
+DEBT SLIDE a standing foot travels under 1 m an exchange (9.29 / 10.82 over 2; guard 6 m: 5 until S537 KNEEROOT1 gave a punch its own feet back, docs/KNEEROOT1_RESULT.md)
+PASS FLOOR no ball or ankle goes more than 3 cm under where it stands in his guard (deepest 2.8 cm, boxer 1 RightFoot in pro_back_dodge at 13.13 s; 0 frames over)
+PASS REST out of reach between bursts (1.31..1.71 m; out of reach 1.10, rest 1.75)
+PASS HANDS a hit man's wrists stay within 0.12 m of their guard distance to his head (0 of 794 frames over, worst +0.07 m)
+PASS APART no head inside the other man (0 frames)
+PLAYER2 failures=0
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

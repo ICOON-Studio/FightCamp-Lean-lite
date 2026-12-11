@@ -55,3 +55,7 @@ of win rate by NWGREY3's measure, so opponents must level with the player. Twent
 
 Next: NWGREY4's result first; then one probe of this mapping (five attributes with card scaling, the four presets re-fitted,
 the ten gates, then thresholds) before anything is drawn.
+
+## His answer (11 Dec, S615)
+Asked "Do I take your mapping, with those five changes, into the next builds probe?": **"yes take my mapping with your five
+changes"** -> ops/research/TASK_NWMAP1.md (after NWGREY4: the six old bars are mispriced, best build 79% v a cap of 70).

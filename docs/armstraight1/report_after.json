@@ -1,0 +1,131 @@
+{
+ "rounds": 2,
+ "seed": 7,
+ "shots": 4,
+ "straight_min": 0.9,
+ "straights": [
+  {
+   "move": "jab",
+   "n": 1,
+   "straight": 0.994999944616375,
+   "t": 2.71666666666666,
+   "take": "pro_left_jab",
+   "who": "a"
+  },
+  {
+   "arm_file": "after_1_pro_right_cross_hard_ft_arm.png",
+   "bad": [],
+   "file": "after_1_pro_right_cross_hard_ft.png",
+   "framed": true,
+   "move": "cross",
+   "n": 2,
+   "straight": 0.992397201593271,
+   "t": 11.3833333333335,
+   "take": "pro_right_cross_hard_ft",
+   "who": "a"
+  },
+  {
+   "move": "cross",
+   "n": 3,
+   "straight": 0.929110089905073,
+   "t": 25.2999999999998,
+   "take": "pro_right_cross_b",
+   "who": "b"
+  },
+  {
+   "arm_file": "after_2_pro_left_jab_a_arm.png",
+   "bad": [],
+   "file": "after_2_pro_left_jab_a.png",
+   "framed": true,
+   "move": "jab",
+   "n": 4,
+   "straight": 0.918855370084322,
+   "t": 27.8666666666664,
+   "take": "pro_left_jab_a",
+   "who": "a"
+  },
+  {
+   "move": "jab",
+   "n": 5,
+   "straight": 0.994999954474426,
+   "t": 32.7166666666665,
+   "take": "pro_left_jab",
+   "who": "b"
+  },
+  {
+   "move": "cross",
+   "n": 6,
+   "straight": 0.994999967071875,
+   "t": 33.2166666666665,
+   "take": "pro_right_cross_a",
+   "who": "b"
+  },
+  {
+   "move": "cross",
+   "n": 7,
+   "straight": 0.950506619806801,
+   "t": 37.5499999999996,
+   "take": "pro_right_cross_a",
+   "who": "a"
+  },
+  {
+   "move": "jab",
+   "n": 8,
+   "straight": 0.995000005658546,
+   "t": 48.4166666666656,
+   "take": "pro_left_jab_b",
+   "who": "b"
+  },
+  {
+   "arm_file": "after_3_pro_left_jab_b_arm.png",
+   "bad": [],
+   "file": "after_3_pro_left_jab_b.png",
+   "framed": true,
+   "move": "jab",
+   "n": 9,
+   "straight": 0.966286950318111,
+   "t": 54.5499999999986,
+   "take": "pro_left_jab_b",
+   "who": "a"
+  },
+  {
+   "arm_file": "after_4_pro_left_jab_a_arm.png",
+   "bad": [],
+   "file": "after_4_pro_left_jab_a.png",
+   "framed": true,
+   "move": "jab",
+   "n": 10,
+   "straight": 0.921819032657465,
+   "t": 57.8666666666651,
+   "take": "pro_left_jab_a",
+   "who": "b"
+  }
+ ],
+ "tag": "after",
+ "targets": [
+  {
+   "n": 1,
+   "t": 11.38,
+   "take": "pro_right_cross_hard_ft",
+   "who": "a"
+  },
+  {
+   "n": 2,
+   "t": 27.87,
+   "take": "pro_left_jab_a",
+   "who": "a"
+  },
+  {
+   "n": 3,
+   "t": 54.55,
+   "take": "pro_left_jab_b",
+   "who": "a"
+  },
+  {
+   "n": 4,
+   "t": 57.87,
+   "take": "pro_left_jab_a",
+   "who": "b"
+  }
+ ]
+}

@@ -185,6 +185,25 @@ static func is_short(move: String, own_gap: float, head_fwd: float) -> bool:
 	return own_gap - head_fwd - VICTIM_HEAD_FWD_M + float(REACH_M[k]) < float(HEAD_FLOOR_M[k]) - 0.02
 
 
+## ARMSTRAIGHT1 (S615, the one red test of the 11 Dec nightly: player2_test ARMSTRAIGHT, 88% v a bar of 90, the arm
+## finish folding the elbow on the four bent straights). THE DISTANCE A LANDED STRAIGHT NEEDS ON THE BODIES THAT FIGHT.
+## The census's own distance (`contact_gap_m` x the body's arm size, S537 BOUGHTCLIP1) is measured on mh_boxer_10, and for
+## a straight its contact frame is "the deepest frame on the line, whatever its height" (tools/clip_census.gd `_land`: a
+## straight is finished by the arm IK) - while its defender holds his face 0.113 m in front of his hips
+## (clip_db meta face_from_hips_m). Measured on the two bodies that fight here (PunchReach: what the take's own glove
+## front reaches in front of the puncher's place on the contact's own picture, and the mean depth of the face the man it is
+## thrown at holds in front of his, over the guard he plays), the take's own glove front arrived 3-16 cm PAST the drawn
+## face on 7 of the test's 10 landed straights, and the arm finish - which has to keep the glove ON the face - brought the
+## wrist back by that much: the elbow folded by 0.85 of it.
+## So a landed straight is planned at its take's own measured reach PLUS the other man's face: the step in stops there, the
+## glove lands on the face and the arm keeps the length the take gave it. Hooks, uppercuts and body shots are measured on
+## their zone (census `_land`), so their own distance already holds and they are left as they were.
+static func gap_for_landed(take: String, lands: Dictionary, face: float, census_gap: float) -> float:
+	if take == "" or not lands.has(take) or face < 0.03:
+		return census_gap
+	return float(lands[take]) + face
+
+
 static func gap_fit_for(move: String) -> float:
 	return FIT_M if is_straight(move) else HOOK_FIT_M
 

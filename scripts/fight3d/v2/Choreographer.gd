@@ -21,6 +21,11 @@ static func plan(beats: Array, db: Dictionary, opts: Dictionary) -> Dictionary:
 	var gap0: float = float(opts.get("gap0", R.REST_M))
 	var south: Dictionary = opts.get("south", {"a": false, "b": false})
 	var scale: Dictionary = opts.get("scale", {"a": 1.0, "b": 1.0})
+	# ARMSTRAIGHT1 (S615): what a punch take's own glove front reaches on each body, and where each man's face stands in
+	# his guard - measured by the player (PunchReach.lands, PunchReach.faces). A landed straight is planned at the first
+	# plus the second (R.gap_for_landed); without them the census's own distance stands (every other test and tool).
+	var lands: Dictionary = opts.get("lands", {})
+	var faces: Dictionary = opts.get("face", {})
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(opts.get("seed", 0))
 	var rows: Dictionary = db.get("rows", {})
@@ -102,13 +107,21 @@ static func plan(beats: Array, db: Dictionary, opts: Dictionary) -> Dictionary:
 		if take_name == "":
 			log.append("misfit: %s %s no take" % [who, move])
 			pgap = prev_gap if in_burst else R.CREEP_M
+		# ARMSTRAIGHT1: the distance THIS take needs on THESE bodies (a landed straight: its own measured reach to the
+		# other man's drawn face). `fit` is what the plan aims at, `pgap` what the pair can reach in the time it has.
+		var fit: float = float(take_row.get("contact_gap_m", pgap)) * sc + off + reach
+		if take_name != "" and result == "lands" and R.is_straight(move):
+			fit = R.gap_for_landed(take_name, lands.get(who, {}) as Dictionary, float(faces.get(other, 0.0)), fit)
+			pgap = fit if room == INF else clampf(fit, prev_gap - room, prev_gap + room)
+			if absf(pgap - fit) > 0.005:
+				log.append("gap: %s %s %s wants %.2f m" % [who, move, take_name, fit])
 		# R9: heads apart at the contact
 		var need: float = R.HEADS_APART_M + float(take_row.get("head_fwd_m", 0.0)) * sc + hfh
 		need = maxf(need, R.MIN_GAP_M)
 		if take_name != "" and pgap < need:
 			log.append("heads: %s %s gap %.2f -> %.2f" % [who, move, pgap, need])
 			pgap = need
-		var dev: float = absf(pgap - (float(take_row.get("contact_gap_m", pgap)) * sc + off + reach))
+		var dev: float = absf(pgap - fit)
 		if dev > R.gap_fit_for(move) + 0.001:
 			log.append("misfit: %s %s %s is %.2f m off its distance" % [who, move, take_name, dev])
 		var contact_s: float = float(take_row.get("contact_s", R.impact_s_for(move)))

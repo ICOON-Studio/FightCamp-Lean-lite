@@ -58,12 +58,15 @@ FREE SEATS FIRST, IN THE FIRST 15 MINUTES (WORKFLOW s3 AGENT SWEEP - S615 skippe
 tasks -> Arena; research and critic rounds -> Dola (seat_queue) / Antigravity; 3D motion -> Ziva (paid until 19 Dec). A Claude
 console worker only for what none of them can do (Godot films on the PC).
 
-## ON ZIVA (his "use ziva for the punch fix", sent 10:58 on 11 Dec): ARMSTRAIGHT1 in wt/armstraight1 (branch armstraight1). The
-Godot editor runs HIDDEN in terminal tab c2 of the S615 session ("Agent communications startup", the session that wrote this
-page) - that session must stay open. Chat "ARMSTRAIGHT1" at http://127.0.0.1:7012/ (built-in pane). The plugin was copied from
-wt/ZIVA_LEAN (untracked - never commit addons/ziva_agent). Its update to v3.4.0 cannot apply under the hidden editor: never
-click "Restart to apply" (it closes the editor and pops an updater window on his screen). With Ziva this is FOUR agents on the
-PC (his cap is three; he ordered it): if memory gets tight, Ziva is the first to pause.
+## ON ZIVA: PRACTICE2 (his "yes give ziva the practice room rebuild", sent 12:11 on 11 Dec) in wt/armstraight1, branch practice2
+(cut from main 0da3e4999). The Godot editor runs HIDDEN in terminal tab c2 of the S615 session (the session that wrote this
+page) - that session must stay open. Chat "PRACTICE2" at http://127.0.0.1:7012/ (built-in pane; he is signed in). The plugin
+was copied from wt/ZIVA_LEAN (untracked - never commit addons/ziva_agent). Its update to v3.4.0 cannot apply under the hidden
+editor: never click "Restart to apply" / "Retry" (it closed the editor once and popped an updater window on his screen).
+ARMSTRAIGHT1 (Ziva, ~1 h) is MERGED: player2_test PASS on main, ARMSTRAIGHT 99% median (bar 90); stills on his review page;
+its named debt: gloves within 0.12 m 13 -> 12 of 14. Its gate also showed hit_frame_test, punch_speed_test and
+uppercut_tail_test RED ON MAIN (old-player tests, not in the nightly): hooks / uppercuts carry 14-22 cm past contact, one
+uppercut arrives at 29% speed and 12.7 cm off - not chased; a candidate for Ziva after PRACTICE2, with FENCE2.
 
 ## FREE-SLOT ORDER (at most 3 PC agents; every brief is on origin/main) - items 3, 4, 5 below are NOW ON ARENA, not PC slots; item 2 is ON ZIVA
 1. PRACTICE2 - ops/research/TASK_PRACTICE2.md. Needs a FULL worktree: `git worktree add E:/FightCamp/wt/practice2 -b

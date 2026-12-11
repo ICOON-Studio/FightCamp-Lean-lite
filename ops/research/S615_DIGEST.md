@@ -59,3 +59,6 @@ CLINCHTOOL1, RULEBOOK2; PROPCARDS1 after RULEIDEAS1; FENCE2 after ARMSTRAIGHT1; 
 - "we can t we have both angles for the camera ?" -> both cameras in PRACTICE2, V switches (Q-S294-467).
 - A cloud GPU: not recommended monthly (the GPU is not the bottleneck); numbers given; his money call.
 - NWGREY4 landed and is MERGED (b1be2b8c7, off): trees fixed, the cap fails on the bars (79.2 v 70).
+- ARMSTRAIGHT1 (Ziva, 10:58-11:55) MERGED 0da3e4999: the plan stands the puncher at the take's own measured reach + the other man's drawn face (scripts/fight3d/v2/PunchReach.gd); player2_test PASS on main (99% median, least 92%). The gate's three reds (hit_frame, punch_speed, uppercut_tail) are red on MAIN too and not in the nightly.
+- "yes give ziva the practice room rebuild" -> PRACTICE2 on Ziva 12:11, same worktree, branch practice2 from the merged main.
+- "what do you mean my build mapping ?" -> explained (docs/NWMAP1_OWNER_MAPPING.md); the question (take it with five changes into the next builds probe?) is OPEN.

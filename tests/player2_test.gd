@@ -41,6 +41,7 @@ const Player2 := preload("res://scripts/fight3d/v2/Player2.gd")
 const FightClips := preload("res://scripts/fight3d/FightClips.gd")
 const RootPath := preload("res://scripts/fight3d/v2/RootPath.gd")
 const Match := preload("res://tests/player2_match.gd")
+const Arms := preload("res://tests/player2_arms.gd")   # ARMSTRAIGHT1: the `-- arms` per-punch table (a print only)
 const HZ := 60.0
 const ON_M := 0.12
 const SINK_M := 0.03
@@ -75,6 +76,7 @@ const BONES := ["Hips", "Head", "Chest", "LeftToes", "RightToes", "LeftHand", "R
 
 var failures := 0
 var st: Node3D
+var arms: RefCounted = null   # ARMSTRAIGHT1: the `-- arms` table (`tests/player2_arms.gd`)
 var shown: Array = [{}, {}]
 var heads: Array = [Basis.IDENTITY, Basis.IDENTITY]   # each head as drawn (skeleton space)
 
@@ -296,6 +298,7 @@ func _initialize() -> void:
 	for i in 30:
 		await process_frame
 	var p2: Node = st.v2
+	arms = Arms.new(self, p2)   # ARMSTRAIGHT1: the `-- arms` per-punch table (it measures nothing without the flag)
 	await _pose(p2)
 	await load("res://tests/player2_match.gd").run(self, p2)   # KNEEMATCH, GLOVEMATCH
 	var miss: Array = []        # landed: glove front to target (m)
@@ -343,6 +346,7 @@ func _initialize() -> void:
 		while t < t0 + 30.0:
 			p2.clock(t, true)
 			await process_frame
+			arms.frame(t, p2)
 			t += 1.0 / HZ
 			frames += 1
 			var near := false
@@ -364,6 +368,7 @@ func _initialize() -> void:
 				pd[0] = int(pd[0]) - 1
 				if int(pd[0]) == 2 and str(pd[1]["result"]) == "lands" and R.is_straight(str(pd[1]["move"])):
 					straight.append(Match.straight(self, int(pd[2]), str(pd[3])))   # the picture of the contact
+					arms.note(t, int(pd[2]), str(pd[3]), pd[1])
 					if show:
 						print("  straight %6.2f %s %s %s gap %.2f aim %.2f: %.0f%%" % [float(pd[1]["t"]), pd[1]["who"], pd[1]["move"], pd[1]["take"], float(pd[1]["gap"]), float(p2._aim[int(pd[2])].last_m), float(straight[-1]) * 100.0])
 				var tg: Vector3 = _target(1 - int(pd[2]), bool(pd[4]))
@@ -437,6 +442,7 @@ func _initialize() -> void:
 		keys.sort_custom(func(x, y): return float(slide_by[x]) > float(slide_by[y]))
 		for k in keys.slice(0, 12):
 			print("  slide %-30s %.2f m" % [k, float(slide_by[k])])
+	await arms.report()   # ARMSTRAIGHT1: the per-punch table (before the bars are read)
 	# HANDS (owner C435 on film 15: "reds hands are not moving with the reaction"): while a man is hit each wrist stays
 	# within HANDS_M of where his guard keeps it from his head - the guard goes with the head that was hit.
 	var away_worst := 0.0

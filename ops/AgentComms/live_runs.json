@@ -122,18 +122,18 @@
    "brief": "ops/research/TASK_CLINCHTOOL1.md",
    "note": "S615 (owner: \"why dont you use the free agents , you need to save your tokens\"): sent from the built-in browser pane, https://arena.ai/agent/01a26448-461b-74db-a9f4-1b0d221db8c1 . Collect: read its PR diff and the CI log yourself (it deletes tests to go green), never its Merge PR button."
   },
-  "ARMSTRAIGHT1": {
-   "id": "ARMSTRAIGHT1",
+  "PRACTICE2": {
+   "id": "PRACTICE2",
    "status": "running",
    "seat": "ziva",
-   "agent": "Ziva (Ziva Smart; Godot editor hidden in terminal tab c2 of the S615 session; chat \"ARMSTRAIGHT1\" at http://127.0.0.1:7012/)",
+   "agent": "Ziva (Ziva Smart; Godot editor hidden in terminal tab c2 of the S615 session; chat \"PRACTICE2\" at http://127.0.0.1:7012/)",
    "worktree": "E:/FightCamp/wt/armstraight1",
-   "branch": "armstraight1",
-   "started": "2026-12-11T10:58",
+   "branch": "practice2",
+   "started": "2026-12-11T12:11",
    "eta": "3-6 h",
-   "title": "A landed jab or cross arrives with a bent arm on 4 punches in 10: measured per punch, fixed where the feet are, not the elbow",
-   "brief": "ops/research/TASK_ARMSTRAIGHT1.md",
-   "note": "S615 (owner: \"use ziva for the punch fix\"): task sent 10:58, \"Working on it\". The plugin (addons/ziva_agent, v3.3.3) was COPIED from wt/ZIVA_LEAN into wt/armstraight1 - untracked, never commit it. The S615 session must stay open (its tab c2 holds the editor). Ziva's \"Restart to apply\" update to v3.4.0 FAILS under the hidden editor (it closed the editor at 10:56 and left an updater window) - do not click it; if the page says \"The update did not finish\", ignore it. Collect: read the chat (python ops/Tools/ziva_chat_export.py) and the branch diff, re-run its tests here."
+   "title": "The practice room you can actually play: every punch reaches, movement relative to the opponent, both cameras (V switches), punches on the mouse and pad buttons",
+   "brief": "ops/research/TASK_PRACTICE2.md",
+   "note": "S615 (owner: \"yes give ziva the practice room rebuild\"): sent 12:11, \"Working on it\". Same worktree as ARMSTRAIGHT1 (wt/armstraight1), now on branch practice2 from main 0da3e4999. The S615 session must stay open (tab c2 holds the editor). Never click Ziva's \"Restart to apply\" / \"Retry\" (the v3.4.0 update closes the hidden editor). addons/ziva_agent is untracked - never commit it. Collect: branch diff, the gate, the films opened, then his hands."
   }
  },
  "codex_budget": {
