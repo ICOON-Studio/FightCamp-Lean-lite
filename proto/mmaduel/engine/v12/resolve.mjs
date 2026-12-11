@@ -11,6 +11,7 @@ import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 hooks (off unless a kd
 import * as CL from '../clinch1/cl.mjs'; // CLINCH1 hooks (off unless rules.clinch1)
 import { tieUp } from '../answerrow1/ar1.mjs'; // ANSWERROW1 BA (content only in its arms)
 import { sigDmg, sigStrike, sigOpts, sigReacted, sigPaid, sigControl, sigSubGain, sigSubSpent } from '../v15s/sig.mjs'; // SIGNATURE1 hooks (off unless rules.sigStyle)
+import * as WR from '../wrestle0/wr.mjs'; // WRESTLE0 (off unless a wr_ key is set)
 import { cardOf, placeOK, staCost, attackScore, defenseScore, hitChance, critChance, ctrlAtt, ctrlDef, ctrlChance,
   reactionLegal, reactionFits, reactionScore, contestOdds, destOf, blockFull, isBlock, familyOf, legalNow, rxOdds, misfitPunished } from './odds.mjs';
 
@@ -167,6 +168,7 @@ function control(st, a, c, rc, sure0) {
       if (rc.reaction.away && !st.ground && !st.kd) changeRange(st, 'AWAY');
       if (rc.reaction.counter_body) applyDamage(st, d, a, 'BODY', rc.reaction.counter_body);
       if (c.kind === 'TAKEDOWN') f.defended = true;
+      if (st.rules.wr_pullPrice) WR.pullFailed(st, a, c); // WRESTLE0 C: a stopped pull leaves the puller sitting
       f.lastFamily = 'GRAPPLE';
       return { res };
     }
@@ -176,7 +178,7 @@ function control(st, a, c, rc, sure0) {
   const ch = ctrlChance(st, a, c, att, def);
   if (st.log) logEv(st, 'ODDS', { p: a, card: c.id, chance: ch });
   f.lastFamily = 'GRAPPLE';
-  if (!roll(st, ch, 'ctrl')) { logEv(st, 'FAILED', { p: a, card: c.id, ch }); if (st.rules.sigStyle) { sigSubSpent(st, a, c); sigControl(st, a, c, posOf(st, a), false); } if (c.kind === 'TAKEDOWN') f.defended = true; return { res, failed: true }; }
+  if (!roll(st, ch, 'ctrl')) { logEv(st, 'FAILED', { p: a, card: c.id, ch }); if (st.rules.sigStyle) { sigSubSpent(st, a, c); sigControl(st, a, c, posOf(st, a), false); } if (c.kind === 'TAKEDOWN') f.defended = true; if (st.rules.wr_pullPrice) WR.pullFailed(st, a, c); return { res, failed: true }; }
   const sc = st.score[st.round - 1][a], from = posOf(st, a), dest = destOf(st, a, c);
   switch (c.kind) {
     case 'TAKEDOWN':

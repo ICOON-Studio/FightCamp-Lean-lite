@@ -8,6 +8,7 @@ import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rule
 import { atkMod } from '../answerrow1/ar1.mjs'; // ANSWERROW1 RS / BA tie-up (off unless a key is set)
 import { blocked as nwSigBlocked } from '../nwgrey3/sig3.mjs'; // NWGREY3 signatures (off unless rules.nwSig)
 import * as CL from '../clinch1/cl.mjs'; // CLINCH1 (off unless rules.clinch1)
+import * as WR from '../wrestle0/wr.mjs'; // WRESTLE0 (off unless a wr_ key is set)
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const cardOf = (st, iid) => st.C[st.inst[iid]];
@@ -25,6 +26,7 @@ export function placeOK(st, pi, c, noGrip = false) { // CLINCH1 noGrip: the blin
   if (c.retreat && pinned(st, pi) && !(c.clinch_break && st.clinch)) return false;
   if ((c.requires_status || []).includes('CAGE_PRESSURE') && !pressured(st, pi)) return false;
   if (st.rules.clinch1 && !noGrip && !CL.gripOK(st, pi, c)) return false; // CLINCH1: Knee to the Head needs HIS head control
+  if (st.rules.wr_pullNeedsGrip && WR.gripBlocked(st, pi, c)) return false; // WRESTLE0 A: guard pull needs a grip
   return true;
 }
 // The destination a card would take the actor to from where he is now (string; 'no_change' if none).
@@ -142,7 +144,10 @@ export function reactionFits(st, rc, c, zone) {
   const fam = familyOf(c, zone);
   if (!fam || fam === 'FEINT') return null;
   const A = rc.reaction.answers;
-  if (!(fam in A)) return null;
+  if (!(fam in A)) {
+    if (st.rules.wr_pullAnswered && WR.sprawlFitsPull(st, rc, c)) return 0; // WRESTLE0 B: Sprawl fits a guard pull
+    return null;
+  }
   if (st.rules.narrow && !rc.basic && Object.keys(A)[0] !== fam) return null;
   return A[fam];
 }

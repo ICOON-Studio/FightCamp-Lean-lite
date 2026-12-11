@@ -114,7 +114,10 @@ export function endActivation(st, ctl) {
   if (AR1.on(st)) AR1.endTurn(st, a); // ANSWERROW1 RB: a quiet turn gives breath back; BA: the tie-up wears off
   if (f.sureCrit) f.sureCrit--;
   f.chop = 0; o.offBal = false; f.exposed = false; f.focus = 0;
-  if (st.kd && st.kd.down === a) { st.kd = null; st.range = 'MID'; logEv(st, 'KD_RETREAT', { p: a }); }
+  if (st.kd && st.kd.down === a) {
+    if (st.kd.pullSit) { st.kd.pullSit = false; } // WRESTLE0 C: sit through the other man's turn
+    else { st.kd = null; st.range = 'MID'; logEv(st, 'KD_RETREAT', { p: a }); }
+  }
   if (KD2.on(st)) KD2.endTurn(st, a); // COMEBACK2 KDB: his places come back after his turn
   // Referee stand-up (patch 8): two top activations in a row with no meaningful event (a fresh, more dominant edge; a
   // ground strike of 1+; own submission progress; the back take). SUBFIX arm (stallBoth): bottom progress also resets it.
