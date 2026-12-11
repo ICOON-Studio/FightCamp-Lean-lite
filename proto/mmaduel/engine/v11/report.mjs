@@ -3,8 +3,11 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const FIGHTERS = ['fighter_pressure_boxer', 'fighter_kickboxer', 'fighter_chain_wrestler', 'fighter_bjj_technician'];
+// S616 ARTDECKS1: MMA_FIGHTERS (comma list of extra fighter ids, e.g. the four arts) widens every table to them; unset = the four.
+const EXTRA = (typeof process !== 'undefined' && process.env && process.env.MMA_FIGHTERS ? process.env.MMA_FIGHTERS.split(',') : []).map((x) => x.trim()).filter(Boolean);
+export const FIGHTERS = ['fighter_pressure_boxer', 'fighter_kickboxer', 'fighter_chain_wrestler', 'fighter_bjj_technician'].concat(EXTRA);
 export const SHORT = { fighter_pressure_boxer: 'Boxer', fighter_kickboxer: 'Kickboxer', fighter_chain_wrestler: 'Wrestler', fighter_bjj_technician: 'BJJ' };
+for (const f of EXTRA) if (!SHORT[f]) SHORT[f] = f.replace('fighter_', '').replace(/_/g, ' ');
 const STRIKERS = ['fighter_pressure_boxer', 'fighter_kickboxer'];
 export const pct = (x) => (x == null || isNaN(x) ? '-' : (100 * x).toFixed(1));
 export function load(f) { return existsSync(f) ? readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []; }
