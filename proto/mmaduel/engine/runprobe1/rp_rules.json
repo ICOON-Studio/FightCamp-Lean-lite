@@ -1,0 +1,497 @@
+{
+ "about": "RUNPROBE1 (S614): the branched run of docs/CAREERMODES1_DESIGN.md sections 1-5 as a greybox on run.mjs + TEST 2.1 bouts. Every number of the layer is a key here; descriptions in keys.",
+ "keys": {
+  "content": "the bout rules: TEST 2.1 = KD20 arm BRM+SND+FLS+BRE (rules_v19 + rulings + kd_test.json + test21.json)",
+  "steps": "the 12-step run: map and kind of each step (fight / place / boss / camp); a fight step's bout number is its place among the fights",
+  "steps14": "the 14-step arm (8 fights + 6 places), reported only",
+  "health": "floor: never below this share of full health; wearCarry (round 1: was 0.35 - the floor was reached by step 6 in 60%+ of runs): the share of the zones lost in a bout that carries to the next bout; start: health at the start",
+  "fork": "stops a step: fights 2 (3 with the map's extra stop), places 2 of different kinds (round 1: was 3; a fight stop then leads to ONE place - the road commits); links: a stop leads to 1..linkMax of the next step's stops, never all (a boss meets every road)",
+  "form": "a fight stop's opponent carries a hidden form of -formSpread..+formSpread health on his boosters; the map shows only the ladder tier; a look shows it",
+  "hard": "the hard fight: one a map; extra boosters on the man; purse win / loss by map; a win's card offer always holds a rare",
+  "travel": "country: each move costs $min-max (drawn a stop); world: the camp's fare by distance, a long flight -flightHit health unless a rest day is paid",
+  "places": "the place effects (section 3)",
+  "pools": "the kinds a place step draws from, by map (a rest or a doctor always one of the three)",
+  "items": "the shop's four items: price and the plain effect (thr = NWGREY1's existing threshold rule, zones = + to his zones at the bell); measured = calib.mjs's paired bout read. Proxies: TEST 2.1 has no cuts and no hook for a checked kick or a knockdown's cost - shin pads / mouthguard / cutman's kit are + zones",
+  "trophy": "the tournament's trophy item (cannot be bought): its effect; carried outside the two slots",
+  "tournament": "country, step 6 only: two bouts in one night in place of Fight 5 (health carried, no stop between); final man extra boosters; win both = the purse + the trophy; one card offer after the night",
+  "belt": "the belt exam (country, once a run): a fight on the ranked slot; a win gives +artPoint (the next tree row) in place of the card offer",
+  "events": "the 12 events of docs/RUNEVENTS2_V1SET.md: chance a place step holds an event stop; their numbers",
+  "caps": "RUNEVENTS1 section 3 + CAREERMODES1 section 7: events a run, gambles, net event cash, art points from events, free cuts, healing outside rest (doctor + events), cash outside the 8 fights (events + tournament purse)",
+  "art": "an art point = +1 to the fighter's art stat (by fighter)",
+  "perks": "teacher and camp perks: NWGREY1 threshold rules by art",
+  "cards": "card offers after each bout: run.mjs makeOffer; the picker THIN (worth_v14.json); a cut only when the cash after it stays at cutReserve or more (route bots), CASHMAX cuts as plain THIN",
+  "finals": "the champion bout is replayed this many times (paired seeds 0..n-1) to read a run's champion win CHANCE; the run's record uses replay 0",
+  "reader": "the READER / BLIND bots' model, from calib.mjs (points of bout win % a thing moves in one bout): pBase, perHealth (per 1.0 of health), the man's boosters, art, perks (thr), items; edgeCarry: a lasting edge is worth (1 + edgeCarry x fights left); cash / health / win / rare / card / event: the worth of $1, full health, a non-final win, a rare offer, a gym card, an event stop; lost*: the share of health a bout takes; ahead: weight of the next step (two-step plan); itemTrust: a buy's weight; eventCash: CASHMAX's guess of an event's cash; the READER / BLIND plan to the end of the map they are on (v2, after the first read: a two-step horizon never saw the champion bout)"
+ },
+ "content": "BRM+SND+FLS+BRE",
+ "steps": [
+  {
+   "map": "city",
+   "kind": "fight"
+  },
+  {
+   "map": "city",
+   "kind": "place"
+  },
+  {
+   "map": "city",
+   "kind": "fight"
+  },
+  {
+   "map": "city",
+   "kind": "boss"
+  },
+  {
+   "map": "country",
+   "kind": "fight"
+  },
+  {
+   "map": "country",
+   "kind": "place"
+  },
+  {
+   "map": "country",
+   "kind": "fight",
+   "tourney": true
+  },
+  {
+   "map": "country",
+   "kind": "boss"
+  },
+  {
+   "map": "world",
+   "kind": "camp"
+  },
+  {
+   "map": "world",
+   "kind": "fight"
+  },
+  {
+   "map": "world",
+   "kind": "place"
+  },
+  {
+   "map": "world",
+   "kind": "boss"
+  }
+ ],
+ "steps14": [
+  {
+   "map": "city",
+   "kind": "fight"
+  },
+  {
+   "map": "city",
+   "kind": "place"
+  },
+  {
+   "map": "city",
+   "kind": "fight"
+  },
+  {
+   "map": "city",
+   "kind": "place"
+  },
+  {
+   "map": "city",
+   "kind": "boss"
+  },
+  {
+   "map": "country",
+   "kind": "fight"
+  },
+  {
+   "map": "country",
+   "kind": "place"
+  },
+  {
+   "map": "country",
+   "kind": "fight",
+   "tourney": true
+  },
+  {
+   "map": "country",
+   "kind": "place"
+  },
+  {
+   "map": "country",
+   "kind": "boss"
+  },
+  {
+   "map": "world",
+   "kind": "camp"
+  },
+  {
+   "map": "world",
+   "kind": "fight"
+  },
+  {
+   "map": "world",
+   "kind": "place"
+  },
+  {
+   "map": "world",
+   "kind": "boss"
+  }
+ ],
+ "health": {
+  "floor": 0.75,
+  "wearCarry": 0.25,
+  "start": 1
+ },
+ "fork": {
+  "fightStops": 2,
+  "placeStops": 2,
+  "linkMax": 2
+ },
+ "form": {
+  "spread": 1
+ },
+ "hard": {
+  "boosters": {
+   "health": 1,
+   "breath": 1,
+   "reads": 0
+  },
+  "win": {
+   "city": 150,
+   "country": 165,
+   "world": 180
+  },
+  "loss": 50
+ },
+ "travel": {
+  "countryMin": 25,
+  "countryMax": 50,
+  "fares": [
+   120,
+   180,
+   260
+  ],
+  "flightHit": 0.05,
+  "restDay": 60
+ },
+ "places": {
+  "gym": {
+   "price": 40,
+   "art": 1,
+   "cards": 3
+  },
+  "teacher": {
+   "price": {
+    "city": 0,
+    "country": 30,
+    "world": 0
+   },
+   "pBase": 0.45,
+   "pHealth": 0.35,
+   "pArt": 0.05
+  },
+  "shop": {
+   "slots": 2,
+   "buysPerMap": 1
+  },
+  "doctor": {
+   "price": 50,
+   "heal": 0.15
+  },
+  "rest": {
+   "heal": 1
+  }
+ },
+ "pools": {
+  "city": [
+   "gym",
+   "teacher",
+   "shop",
+   "event"
+  ],
+  "country": [
+   "gym",
+   "teacher",
+   "shop",
+   "event"
+  ],
+  "world": [
+   "gym",
+   "shop",
+   "event"
+  ],
+  "heal": [
+   "rest",
+   "doctor"
+  ]
+ },
+ "items": {
+  "gloves": {
+   "name": "horsehair gloves",
+   "price": 120,
+   "thr": {
+    "POW4": 1
+   },
+   "measured": "+4.6 a bout (calib round 1, n=800)"
+  },
+  "shins": {
+   "name": "shin pads",
+   "price": 90,
+   "zones": {
+    "legs": 2,
+    "body": 1
+   },
+   "measured": "+1.1 a bout, wear 0.168 v 0.246 (round 1; legs+2 alone -1.5 at n=200, legs+4 -0.4)"
+  },
+  "guard": {
+   "name": "mouthguard",
+   "price": 100,
+   "zones": {
+    "head": 2
+   },
+   "measured": "+4.0 a bout, wear 0.210 (round 1; head+1 +1.9)"
+  },
+  "cutman": {
+   "name": "cutman's kit",
+   "price": 110,
+   "zones": {
+    "body": 2
+   },
+   "measured": "+2.4 a bout, wear 0.192 (round 1; CAR4 / CAR7 / CAR10 all 0.0 - breath at the bell does nothing in TEST 2.1's late bouts)"
+  }
+ },
+ "trophy": {
+  "name": "the trophy",
+  "mine": {
+   "reads": 1
+  }
+ },
+ "tournament": {
+  "finalBoosters": {
+   "health": 1,
+   "breath": 0,
+   "reads": 0
+  },
+  "purse": 300
+ },
+ "belt": {
+  "art": 1
+ },
+ "art": {
+  "stat": {
+   "fighter_pressure_boxer": "speed",
+   "fighter_kickboxer": "speed",
+   "fighter_chain_wrestler": "wrestling",
+   "fighter_bjj_technician": "grappling"
+  }
+ },
+ "perks": {
+  "teacher": {
+   "fighter_pressure_boxer": "IQ4",
+   "fighter_kickboxer": "IQ4",
+   "fighter_chain_wrestler": "W4",
+   "fighter_bjj_technician": "GRP4"
+  },
+  "camps": {
+   "Bangkok": "POW4",
+   "Rio": "GRP4",
+   "Tokyo": "IQ4",
+   "Caucasus": "W4",
+   "Amsterdam": "SPD4",
+   "USA": "CAR4"
+  },
+  "campHome": {
+   "fighter_pressure_boxer": "USA",
+   "fighter_kickboxer": "Amsterdam",
+   "fighter_chain_wrestler": "Caucasus",
+   "fighter_bjj_technician": "Rio"
+  }
+ },
+ "events": {
+  "chance": 0.6,
+  "n": {
+   "doctor": {
+    "maps": [
+     "country",
+     "world"
+    ],
+    "hMax": 0.85,
+    "pay": 50,
+    "payHeal": 0.12,
+    "noMomBreath": -1,
+    "noMomHeal": 0.15,
+    "freeReads": 1
+   },
+   "interview": {
+    "maps": [
+     "country"
+    ],
+    "wins": 3,
+    "oppReads": 1,
+    "oppCash": 90,
+    "freeCash": 40
+   },
+   "cornerman": {
+    "maps": [
+     "country"
+    ],
+    "losses": 2,
+    "cutHurt": 0.05,
+    "answerPay": 30,
+    "freeHeal": 0.1
+   },
+   "fatpurse": {
+    "maps": [
+     "country",
+     "world"
+    ],
+    "cashMin": 250,
+    "lookPay": 120,
+    "champReads": 1,
+    "artPay": 140
+   },
+   "spar": {
+    "maps": [
+     "city",
+     "country"
+    ],
+    "hMin": 0.82,
+    "gamble": true,
+    "pWin": 0.65,
+    "winCash": 80,
+    "loseHurt": 0.12,
+    "loseCash": 40,
+    "safeHurt": 0.05,
+    "safeCash": 35,
+    "safeBreath": 1
+   },
+   "tonic": {
+    "maps": [
+     "country",
+     "world"
+    ],
+    "hMax": 0.9,
+    "gamble": true,
+    "pay": 35,
+    "pGood": 0.7,
+    "goodHeal": 0.15,
+    "goodBreath": 1,
+    "badHeal": 0.05,
+    "badBreath": -1,
+    "surePay": 35,
+    "sureHeal": 0.08
+   },
+   "promoter": {
+    "maps": [
+     "city"
+    ],
+    "owePay": 60,
+    "boundCash": 90,
+    "freeCash": 25
+   },
+   "callback": {
+    "maps": [
+     "country"
+    ],
+    "oweCash": 130,
+    "champReads": 1,
+    "boundHurt": 0.05,
+    "boundCash": 110,
+    "artPay": 60
+   },
+   "loan": {
+    "maps": [
+     "city"
+    ],
+    "cashMax": 120,
+    "loanCash": 120,
+    "smallCash": 50,
+    "smallCut": 50,
+    "discount": 20
+   },
+   "collector": {
+    "maps": [
+     "country",
+     "world"
+    ],
+    "payBig": 160,
+    "payReads": 1,
+    "paySmall": 100,
+    "smallHurt": 0.1,
+    "roundLose": 120,
+    "tier": 2
+   },
+   "firstto3": {
+    "maps": [
+     "country",
+     "world"
+    ],
+    "winCash": 95,
+    "loseCash": 20,
+    "tier": 3,
+    "sitBreath": 1,
+    "seatCash": 40
+   },
+   "partner": {
+    "maps": [
+     "world"
+    ],
+    "winReads": 1,
+    "winBreath": 1,
+    "habitPay": 90,
+    "habitReads": 1,
+    "padsBreath": 1
+   }
+  },
+  "about": "numbers of the twelve events (RUNEVENTS2_V1SET): health in shares of full health, cash in $, tier = the ladder bout whose boosters a one-round man carries"
+ },
+ "caps": {
+  "events": 3,
+  "gambles": 1,
+  "eventCash": 200,
+  "eventArt": 2,
+  "freeCuts": 1,
+  "healOutsideRest": 0.2,
+  "outsideCash": 350,
+  "hardPerMap": 1,
+  "teacherPerMap": 1,
+  "campsPerRun": 1
+ },
+ "cards": {
+  "cutReserve": 60
+ },
+ "finals": 4,
+ "reader": {
+  "pBase": 48.8,
+  "perHealth": 52,
+  "perOppHealth": 1.5,
+  "perOppBreath": 0,
+  "perRead": 4.5,
+  "perBreath": 0,
+  "perArt": 5,
+  "thr": {
+   "POW4": 4.6,
+   "SPD4": 0,
+   "GRP4": 2.5,
+   "W4": 1.5,
+   "IQ4": 2.5,
+   "CAR4": 0
+  },
+  "item": {
+   "gloves": 4.6,
+   "shins": 2.5,
+   "guard": 4.5,
+   "cutman": 3
+  },
+  "edgeCarry": 0.1,
+  "cash": 0.03,
+  "health": 26,
+  "win": 4,
+  "rare": 3,
+  "card": 2,
+  "event": 2,
+  "eventCash": 40,
+  "lostBase": 0.25,
+  "lostPerOpp": 0.005,
+  "lostPerWin": 0.05,
+  "ahead": 1,
+  "itemTrust": 1
+ }
+}

@@ -64,3 +64,8 @@ CLINCHTOOL1, RULEBOOK2; PROPCARDS1 after RULEIDEAS1; FENCE2 after ARMSTRAIGHT1; 
 - "what do you mean my build mapping ?" -> explained (docs/NWMAP1_OWNER_MAPPING.md); the question (take it with five changes into the next builds probe?) is OPEN.
 - Arena's RULEBOOK2 / WRESTLE0 / CLINCHTOOL1 collected and merged (all off; every check passes on the PC; check_rulebook2 needed a CRLF fix). Trap: CI on arena PRs is broken (tests cancelled at import after 32 min, pr_check 403) and wastes Actions minutes.
 - "yes take my mapping with your five changes" -> NWMAP1 on Arena (12:25).
+- PRACTICE2 landed (Ziva): every punch reaches, one key table, both cameras - NOT merged: camera A hides the opponent and my brief's "keys from the opponent on every lens" contradicts his S609 words (keys follow the picture) -> round 2 on Ziva (ends PRACTICE2B DONE).
+- CI: every Godot run since 9 Dec re-imports all pictures and is cancelled (~35 x 32 min); bleeding stopped (4-minute import limit, picker fallback), CIFIX1 queued.
+- RUNPROBE1 landed and is MERGED (819a67072): NOT YET (the tournament always entered, rest dominates, the mouthguard too strong) -> RUNPROBE2 for Arena.
+- His question "the current rules let you play guard for free on every enemy attack ?" -> answered (free, one answer a turn, pool 3 for the whole turn); my question (measure a 1-breath Guard on Arena?) is OPEN.
+- Context reached 86% (858k of 1M) at 14:30: this session must STAY OPEN (Ziva's editor runs in its tab c3) but the work moves to a new session.

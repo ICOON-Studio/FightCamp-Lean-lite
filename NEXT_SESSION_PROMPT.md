@@ -34,8 +34,12 @@ on the rules row. LIVE only on his yes. OFF by default on main: the clinch, the 
   buys. Its lever (re-price Ring IQ / turn Ground and Cardio into tree rows) + his own build mapping (NWMAP1) = ONE question
   for him; no further builds round before his answer (METHOD). Tab c6 sits at its idle prompt. Its PC slot is free - but
   Ziva holds the third slot, so PRACTICE2 waits for RUNPROBE1 or Ziva.
-- RUNPROBE1 (c7; wt/runprobe1): the branched run on route bots, seven bars, two critics (bar 7). PASS -> the design + numbers
-  to his board -> RUNMAP1.
+- RUNPROBE1: DONE and MERGED 11 Dec ~14:30 (819a67072; docs/RUNPROBE1_RESULT.md, docs/runprobe1/routes.png). Verdict NOT YET:
+  the reader is champion 61.5% v 52.9% at random (+7.4), sight of the roads +4.0 (PASS), caps hold (PASS); FAIL: the
+  tournament is entered 100% and the hard fight 76%, rest +6.1 v -1.2..+0.5 for six other places, the mouthguard +6.6 v
+  2.3-2.8. Critics NOT run. Next = RUNPROBE2 (write the brief from the result's section 6, send it to ARENA): a hard road
+  skips the healing place, a real price on the tournament road, fewer / bigger places, mouthguard +2 -> +1. No run / map
+  screen before that passes (METHOD). Tab c7 sits at its idle prompt; its PC slot is free (WRESTLE0B's lanes can use it).
 - RULEIDEAS1 (c8; wt/ruleideas1): his four rule ideas. It was STOPPED for low memory at ~08:00; its own permission check
   refused a restart on a session message; HE typed "restart the lanes" in c8 (08:37). Stopped AGAIN at 09:10 (unseen for
   80 min), restarted by him 10:35: arm a STALL watch (no file under wt_tmp/<ID> for 20 min) beside the DONE watch. About 6-7 h of
@@ -56,9 +60,14 @@ built-in browser pane; public mirror FightCamp-Lean-lite, `python ops/Tools/lite
   + two critics; (3) TEXTFIX1 - docs/RULEBOOK2_RESULT.md OPEN POINTS: in-game words say "1 answer a turn" (LIVE: 2, the second
   after a Read), RES.CAGE "does nothing until 3" (LIVE bites every point), fatigue wording; (4) re-upload "Our rules" to his
   Google Sheet (docs/allcards/RULEBOOKS.xlsx rebuilt).
-  CI ON ARENA PRs IS BROKEN AND BURNS ACTIONS MINUTES: the `tests` job is cancelled after ~32 min in "Import project" and the
-  `check` job (ops/Tools/pr_check.py) gets HTTP 403 from its reviewer API - on all three PRs. Fix or skip CI for proto / docs
-  only PRs before the next Arena PR (his S380: "careful to not run out of actions on github").
+  CI IS BROKEN SINCE 9 DEC (CIFIX1, top of the board): every `tests` run that needs Godot RE-IMPORTS all ~26,000 pictures
+  (log: "reimport", ~0.37 s each, 5% after 12 min) although .godot/imported is restored from the cache - about 35 runs x 32 min
+  were cancelled in two days. S615 stopped the bleeding in ci.yml / tools/ci_pick.py: the import ends itself after 4 minutes and
+  prints its last lines; a PR's files are read from the merge commit when the API lookup fails (proto / docs only PRs skip).
+  A script push still FAILS CI (in ~6 min). Real fix, pick one: (a) run the tests on the PC's self-hosted runner (pc.yml exists:
+  no Actions minutes, the project is already imported); (b) find why the cache is stale (the 12,363 `.import` files git lists as
+  modified on the PC are a lead: line endings / re-saved params) and cache `.godot` whole; (c) a `.gdignore` over the 2D fight
+  art on CI. The `check` job (ops/Tools/pr_check.py) also fails: HTTP 403 from its reviewer API.
 - NWMAP1 (his "yes take my mapping with your five changes", sent 12:25): https://arena.ai/agent/01a2649f-830b-7ec2-ae0f-86627fa6d6cd
   (arena/7fa6d6cd-fightcamp-lean-lite), brief ops/research/TASK_NWMAP1.md - running.
 - RULEBOOK2: https://arena.ai/agent/01a26447-0257-70b5-8c4a-a45fb3ef6551 (arena/b3ef6551-fightcamp-lean-lite)

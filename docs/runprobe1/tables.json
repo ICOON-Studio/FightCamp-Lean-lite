@@ -1,0 +1,1822 @@
+{
+ "about": "RUNPROBE1 tables (rows deleted after tabling). r2 = round-1 numbers (adopted, rp_rules.json); r3 = round-2 numbers (rejected); paired = points of champion win chance, a - b on the same run index, 95% band",
+ "round0_v2": {
+  "READER": 60.7,
+  "BLIND": 59.6,
+  "RANDOM": 52.9,
+  "HARD": 55.9,
+  "SAFE": 52.2,
+  "sight": {
+   "d": 1.1,
+   "ci": 3.4
+  },
+  "rdRand": {
+   "d": 7.8,
+   "ci": 4
+  },
+  "hardSafe": {
+   "d": 3.8,
+   "ci": 4.1
+  },
+  "floorBy6": {
+   "READER": 63,
+   "HARD": 64.7,
+   "SAFE": 56.7,
+   "RANDOM": 61
+  }
+ },
+ "round0_v1": {
+  "READER": 59.2,
+  "BLIND": 60.4
+ },
+ "round1_r2": {
+  "gear_base.jsonl": {
+   "n": 300,
+   "champ": 59.8,
+   "champCI": 3.3,
+   "champWon": 62,
+   "wins": 4.91,
+   "floorBy6": 35,
+   "floorAny": 79,
+   "champAtFloor": 18.7,
+   "hChamp": 0.904,
+   "cash": 203,
+   "cuts": 4.29,
+   "art": 1.34,
+   "artPlacesMax": 4,
+   "items": 0,
+   "byFighter": {
+    "pressure_boxer": 65,
+    "kickboxer": 40.7,
+    "chain_wrestler": 64.3,
+    "bjj_technician": 69.3
+   },
+   "picks": {
+    "fight": {
+     "offered": 1020,
+     "taken": 372,
+     "share": 36.5
+    },
+    "hard": {
+     "offered": 595,
+     "taken": 431,
+     "share": 72.4
+    },
+    "tourney": {
+     "offered": 187,
+     "taken": 187,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 411,
+     "taken": 169,
+     "share": 41.1
+    },
+    "doctor": {
+     "offered": 367,
+     "taken": 117,
+     "share": 31.9
+    },
+    "gym": {
+     "offered": 230,
+     "taken": 194,
+     "share": 84.3
+    },
+    "belt": {
+     "offered": 208,
+     "taken": 116,
+     "share": 55.8
+    },
+    "rest": {
+     "offered": 353,
+     "taken": 196,
+     "share": 55.5
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 44,
+     "share": 55.7
+    }
+   }
+  },
+  "gear_cutman.jsonl": {
+   "n": 300,
+   "champ": 62.7,
+   "champCI": 2.9,
+   "champWon": 62.3,
+   "wins": 5.16,
+   "floorBy6": 9.3,
+   "floorAny": 49,
+   "champAtFloor": 9.7,
+   "hChamp": 0.919,
+   "cash": 212.3,
+   "cuts": 4.35,
+   "art": 1.3800000000000001,
+   "artPlacesMax": 4,
+   "items": 1,
+   "byFighter": {
+    "pressure_boxer": 70.3,
+    "kickboxer": 44.7,
+    "bjj_technician": 71.7,
+    "chain_wrestler": 64
+   },
+   "picks": {
+    "fight": {
+     "offered": 1027,
+     "taken": 361,
+     "share": 35.2
+    },
+    "hard": {
+     "offered": 597,
+     "taken": 438,
+     "share": 73.4
+    },
+    "tourney": {
+     "offered": 199,
+     "taken": 199,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 413,
+     "taken": 165,
+     "share": 40
+    },
+    "doctor": {
+     "offered": 364,
+     "taken": 129,
+     "share": 35.4
+    },
+    "gym": {
+     "offered": 227,
+     "taken": 191,
+     "share": 84.1
+    },
+    "belt": {
+     "offered": 214,
+     "taken": 120,
+     "share": 56.1
+    },
+    "rest": {
+     "offered": 355,
+     "taken": 191,
+     "share": 53.8
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 43,
+     "share": 54.4
+    }
+   }
+  },
+  "gear_gloves+guard.jsonl": {
+   "n": 300,
+   "champ": 66.4,
+   "champCI": 3,
+   "champWon": 66.7,
+   "wins": 5.5,
+   "floorBy6": 19,
+   "floorAny": 58,
+   "champAtFloor": 14.7,
+   "hChamp": 0.9129999999999999,
+   "cash": 219.1,
+   "cuts": 4.59,
+   "art": 1.3199999999999998,
+   "artPlacesMax": 4,
+   "items": 2,
+   "byFighter": {
+    "pressure_boxer": 72.3,
+    "kickboxer": 53,
+    "chain_wrestler": 64.7,
+    "bjj_technician": 75.7
+   },
+   "picks": {
+    "fight": {
+     "offered": 1018,
+     "taken": 365,
+     "share": 35.9
+    },
+    "hard": {
+     "offered": 595,
+     "taken": 435,
+     "share": 73.1
+    },
+    "tourney": {
+     "offered": 207,
+     "taken": 207,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 414,
+     "taken": 165,
+     "share": 39.9
+    },
+    "doctor": {
+     "offered": 369,
+     "taken": 133,
+     "share": 36
+    },
+    "gym": {
+     "offered": 225,
+     "taken": 191,
+     "share": 84.9
+    },
+    "belt": {
+     "offered": 210,
+     "taken": 107,
+     "share": 51
+    },
+    "rest": {
+     "offered": 349,
+     "taken": 184,
+     "share": 52.7
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 45,
+     "share": 57
+    }
+   }
+  },
+  "gear_gloves.jsonl": {
+   "n": 300,
+   "champ": 62.1,
+   "champCI": 3.1,
+   "champWon": 62.7,
+   "wins": 5.14,
+   "floorBy6": 32.7,
+   "floorAny": 77.7,
+   "champAtFloor": 16.7,
+   "hChamp": 0.9079999999999999,
+   "cash": 209.8,
+   "cuts": 4.39,
+   "art": 1.33,
+   "artPlacesMax": 4,
+   "items": 1,
+   "byFighter": {
+    "pressure_boxer": 71.7,
+    "kickboxer": 47.3,
+    "chain_wrestler": 60,
+    "bjj_technician": 69.3
+   },
+   "picks": {
+    "fight": {
+     "offered": 1022,
+     "taken": 374,
+     "share": 36.6
+    },
+    "hard": {
+     "offered": 599,
+     "taken": 431,
+     "share": 72
+    },
+    "tourney": {
+     "offered": 194,
+     "taken": 194,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 413,
+     "taken": 167,
+     "share": 40.4
+    },
+    "doctor": {
+     "offered": 365,
+     "taken": 119,
+     "share": 32.6
+    },
+    "gym": {
+     "offered": 228,
+     "taken": 192,
+     "share": 84.2
+    },
+    "belt": {
+     "offered": 211,
+     "taken": 113,
+     "share": 53.6
+    },
+    "rest": {
+     "offered": 355,
+     "taken": 197,
+     "share": 55.5
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 45,
+     "share": 57
+    }
+   }
+  },
+  "gear_guard.jsonl": {
+   "n": 300,
+   "champ": 66.4,
+   "champCI": 3,
+   "champWon": 69,
+   "wins": 5.1899999999999995,
+   "floorBy6": 22,
+   "floorAny": 59.3,
+   "champAtFloor": 11.3,
+   "hChamp": 0.9209999999999999,
+   "cash": 215.8,
+   "cuts": 4.36,
+   "art": 1.34,
+   "artPlacesMax": 4,
+   "items": 1,
+   "byFighter": {
+    "pressure_boxer": 74.7,
+    "kickboxer": 54,
+    "chain_wrestler": 64.3,
+    "bjj_technician": 72.7
+   },
+   "picks": {
+    "fight": {
+     "offered": 1020,
+     "taken": 368,
+     "share": 36.1
+    },
+    "hard": {
+     "offered": 594,
+     "taken": 431,
+     "share": 72.6
+    },
+    "tourney": {
+     "offered": 200,
+     "taken": 200,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 412,
+     "taken": 162,
+     "share": 39.3
+    },
+    "doctor": {
+     "offered": 363,
+     "taken": 128,
+     "share": 35.3
+    },
+    "gym": {
+     "offered": 227,
+     "taken": 189,
+     "share": 83.3
+    },
+    "belt": {
+     "offered": 214,
+     "taken": 115,
+     "share": 53.7
+    },
+    "rest": {
+     "offered": 355,
+     "taken": 194,
+     "share": 54.6
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 45,
+     "share": 57
+    }
+   }
+  },
+  "gear_shins.jsonl": {
+   "n": 300,
+   "champ": 62.7,
+   "champCI": 2.9,
+   "champWon": 61.3,
+   "wins": 5.04,
+   "floorBy6": 7.3,
+   "floorAny": 41.3,
+   "champAtFloor": 8,
+   "hChamp": 0.925,
+   "cash": 207.4,
+   "cuts": 4.32,
+   "art": 1.4,
+   "artPlacesMax": 4,
+   "items": 1,
+   "byFighter": {
+    "pressure_boxer": 67.3,
+    "kickboxer": 47.3,
+    "chain_wrestler": 65,
+    "bjj_technician": 71
+   },
+   "picks": {
+    "fight": {
+     "offered": 1021,
+     "taken": 356,
+     "share": 34.9
+    },
+    "hard": {
+     "offered": 596,
+     "taken": 438,
+     "share": 73.5
+    },
+    "tourney": {
+     "offered": 198,
+     "taken": 198,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 413,
+     "taken": 166,
+     "share": 40.2
+    },
+    "doctor": {
+     "offered": 368,
+     "taken": 135,
+     "share": 36.7
+    },
+    "gym": {
+     "offered": 227,
+     "taken": 192,
+     "share": 84.6
+    },
+    "belt": {
+     "offered": 215,
+     "taken": 120,
+     "share": 55.8
+    },
+    "rest": {
+     "offered": 351,
+     "taken": 183,
+     "share": 52.1
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 43,
+     "share": 54.4
+    }
+   }
+  },
+  "rows_14.jsonl": {
+   "n": 300,
+   "champ": 63.8,
+   "champCI": 3,
+   "champWon": 64.3,
+   "wins": 5.17,
+   "floorBy6": 20.3,
+   "floorAny": 49,
+   "champAtFloor": 8.7,
+   "hChamp": 0.917,
+   "cash": 204.1,
+   "cuts": 4.29,
+   "art": 1.56,
+   "artPlacesMax": 4,
+   "items": 0.38,
+   "byFighter": {
+    "pressure_boxer": 66.3,
+    "kickboxer": 49.7,
+    "chain_wrestler": 66,
+    "bjj_technician": 73.3
+   },
+   "picks": {
+    "fight": {
+     "offered": 1013,
+     "taken": 374,
+     "share": 36.9
+    },
+    "hard": {
+     "offered": 619,
+     "taken": 438,
+     "share": 70.8
+    },
+    "tourney": {
+     "offered": 182,
+     "taken": 170,
+     "share": 93.4
+    },
+    "belt": {
+     "offered": 207,
+     "taken": 124,
+     "share": 59.9
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 533,
+     "taken": 262,
+     "share": 49.2
+    },
+    "doctor": {
+     "offered": 480,
+     "taken": 144,
+     "share": 30
+    },
+    "rest": {
+     "offered": 483,
+     "taken": 281,
+     "share": 58.2
+    },
+    "teacher": {
+     "offered": 109,
+     "taken": 52,
+     "share": 47.7
+    },
+    "shop": {
+     "offered": 148,
+     "taken": 81,
+     "share": 54.7
+    },
+    "gym": {
+     "offered": 173,
+     "taken": 143,
+     "share": 82.7
+    }
+   }
+  },
+  "rows_BLIND.jsonl": {
+   "n": 600,
+   "champ": 57.4,
+   "champCI": 2.3,
+   "champWon": 58.8,
+   "wins": 4.68,
+   "floorBy6": 29,
+   "floorAny": 72.8,
+   "champAtFloor": 28.5,
+   "hChamp": 0.867,
+   "cash": 194.7,
+   "cuts": 4.08,
+   "art": 0.95,
+   "artPlacesMax": 4,
+   "items": 0.18,
+   "byFighter": {
+    "pressure_boxer": 62.8,
+    "kickboxer": 43.8,
+    "bjj_technician": 62.5,
+    "chain_wrestler": 60.5
+   },
+   "picks": {
+    "fight": {
+     "offered": 1972,
+     "taken": 464,
+     "share": 23.5
+    },
+    "hard": {
+     "offered": 1069,
+     "taken": 1005,
+     "share": 94
+    },
+    "camp": {
+     "offered": 600,
+     "taken": 600,
+     "share": 100
+    },
+    "belt": {
+     "offered": 426,
+     "taken": 361,
+     "share": 84.7
+    },
+    "tourney": {
+     "offered": 270,
+     "taken": 270,
+     "share": 100
+    }
+   }
+  },
+  "rows_CASHMAX.jsonl": {
+   "n": 1000,
+   "champ": 53.7,
+   "champCI": 1.7,
+   "champWon": 53.1,
+   "wins": 4.66,
+   "floorBy6": 28.1,
+   "floorAny": 74.3,
+   "champAtFloor": 30.4,
+   "hChamp": 0.8690000000000001,
+   "cash": 172.9,
+   "cuts": 4.99,
+   "art": 0.45999999999999996,
+   "artPlacesMax": 3,
+   "items": 0,
+   "byFighter": {
+    "pressure_boxer": 58,
+    "kickboxer": 40.6,
+    "chain_wrestler": 58.8,
+    "bjj_technician": 57.2
+   },
+   "picks": {
+    "fight": {
+     "offered": 3319,
+     "taken": 1177,
+     "share": 35.5
+    },
+    "hard": {
+     "offered": 1800,
+     "taken": 1710,
+     "share": 95
+    },
+    "camp": {
+     "offered": 1000,
+     "taken": 1000,
+     "share": 100
+    },
+    "belt": {
+     "offered": 709,
+     "taken": 210,
+     "share": 29.6
+    },
+    "tourney": {
+     "offered": 423,
+     "taken": 423,
+     "share": 100
+    }
+   }
+  },
+  "rows_HARD.jsonl": {
+   "n": 300,
+   "champ": 55.6,
+   "champCI": 3.2,
+   "champWon": 57.7,
+   "wins": 4.59,
+   "floorBy6": 29,
+   "floorAny": 73.3,
+   "champAtFloor": 25,
+   "hChamp": 0.865,
+   "cash": 195.9,
+   "cuts": 4.1899999999999995,
+   "art": 0.75,
+   "artPlacesMax": 3,
+   "items": 0.24,
+   "byFighter": {
+    "pressure_boxer": 59.3,
+    "kickboxer": 42,
+    "bjj_technician": 61.3,
+    "chain_wrestler": 59.7
+   },
+   "picks": {
+    "fight": {
+     "offered": 1016,
+     "taken": 184,
+     "share": 18.1
+    },
+    "hard": {
+     "offered": 619,
+     "taken": 619,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "belt": {
+     "offered": 216,
+     "taken": 178,
+     "share": 82.4
+    },
+    "tourney": {
+     "offered": 137,
+     "taken": 105,
+     "share": 76.6
+    }
+   }
+  },
+  "rows_RANDOM.jsonl": {
+   "n": 300,
+   "champ": 52.9,
+   "champCI": 3.2,
+   "champWon": 51,
+   "wins": 4.35,
+   "floorBy6": 30.3,
+   "floorAny": 68.7,
+   "champAtFloor": 24,
+   "hChamp": 0.879,
+   "cash": 183,
+   "cuts": 3.72,
+   "art": 0.5,
+   "artPlacesMax": 3,
+   "items": 0.06999999999999999,
+   "byFighter": {
+    "pressure_boxer": 54.3,
+    "kickboxer": 39.7,
+    "chain_wrestler": 58.3,
+    "bjj_technician": 59.3
+   },
+   "picks": {
+    "fight": {
+     "offered": 981,
+     "taken": 702,
+     "share": 71.6
+    },
+    "hard": {
+     "offered": 540,
+     "taken": 207,
+     "share": 38.3
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "belt": {
+     "offered": 207,
+     "taken": 74,
+     "share": 35.7
+    },
+    "tourney": {
+     "offered": 133,
+     "taken": 62,
+     "share": 46.6
+    }
+   }
+  },
+  "rows_READER.jsonl": {
+   "n": 600,
+   "champ": 61.5,
+   "champCI": 2.2,
+   "champWon": 63.5,
+   "wins": 4.87,
+   "floorBy6": 30,
+   "floorAny": 71.3,
+   "champAtFloor": 12,
+   "hChamp": 0.925,
+   "cash": 205.4,
+   "cuts": 4.2700000000000005,
+   "art": 0.93,
+   "artPlacesMax": 4,
+   "items": 0.13999999999999999,
+   "byFighter": {
+    "pressure_boxer": 66.7,
+    "kickboxer": 43,
+    "chain_wrestler": 66.8,
+    "bjj_technician": 69.3
+   },
+   "picks": {
+    "fight": {
+     "offered": 2044,
+     "taken": 676,
+     "share": 33.1
+    },
+    "hard": {
+     "offered": 1227,
+     "taken": 932,
+     "share": 76
+    },
+    "tourney": {
+     "offered": 391,
+     "taken": 391,
+     "share": 100
+    },
+    "camp": {
+     "offered": 600,
+     "taken": 600,
+     "share": 100
+    },
+    "belt": {
+     "offered": 418,
+     "taken": 233,
+     "share": 55.7
+    }
+   }
+  },
+  "rows_SAFE.jsonl": {
+   "n": 300,
+   "champ": 51,
+   "champCI": 3.2,
+   "champWon": 54,
+   "wins": 4.37,
+   "floorBy6": 27.7,
+   "floorAny": 64.7,
+   "champAtFloor": 23.7,
+   "hChamp": 0.8759999999999999,
+   "cash": 171.7,
+   "cuts": 3.2299999999999995,
+   "art": 0.41,
+   "artPlacesMax": 3,
+   "items": 0.16,
+   "byFighter": {
+    "pressure_boxer": 56,
+    "kickboxer": 43.7,
+    "chain_wrestler": 57.3,
+    "bjj_technician": 47
+   },
+   "picks": {
+    "fight": {
+     "offered": 993,
+     "taken": 993,
+     "share": 100
+    },
+    "hard": {
+     "offered": 527,
+     "taken": 0,
+     "share": 0
+    },
+    "tourney": {
+     "offered": 136,
+     "taken": 28,
+     "share": 20.6
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "belt": {
+     "offered": 206,
+     "taken": 27,
+     "share": 13.1
+    }
+   }
+  },
+  "rows_without_belt.jsonl": {
+   "n": 300,
+   "champ": 58.5,
+   "champCI": 3.2,
+   "champWon": 65,
+   "wins": 4.92,
+   "floorBy6": 32.3,
+   "floorAny": 75,
+   "champAtFloor": 13.3,
+   "hChamp": 0.915,
+   "cash": 209,
+   "cuts": 4.36,
+   "art": 0.6900000000000001,
+   "artPlacesMax": 3,
+   "items": 0.15,
+   "byFighter": {
+    "pressure_boxer": 64.3,
+    "kickboxer": 41.7,
+    "chain_wrestler": 62.3,
+    "bjj_technician": 65.7
+   },
+   "picks": {
+    "fight": {
+     "offered": 1066,
+     "taken": 460,
+     "share": 43.2
+    },
+    "hard": {
+     "offered": 599,
+     "taken": 439,
+     "share": 73.3
+    },
+    "tourney": {
+     "offered": 216,
+     "taken": 216,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 410,
+     "taken": 170,
+     "share": 41.5
+    },
+    "doctor": {
+     "offered": 363,
+     "taken": 150,
+     "share": 41.3
+    },
+    "shop": {
+     "offered": 118,
+     "taken": 50,
+     "share": 42.4
+    },
+    "rest": {
+     "offered": 357,
+     "taken": 211,
+     "share": 59.1
+    },
+    "gym": {
+     "offered": 113,
+     "taken": 98,
+     "share": 86.7
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 41,
+     "share": 51.9
+    }
+   }
+  },
+  "rows_without_doctor.jsonl": {
+   "n": 300,
+   "champ": 61.5,
+   "champCI": 3,
+   "champWon": 62,
+   "wins": 4.85,
+   "floorBy6": 28,
+   "floorAny": 65.3,
+   "champAtFloor": 3.7,
+   "hChamp": 0.9740000000000001,
+   "cash": 216.5,
+   "cuts": 4.41,
+   "art": 0.8300000000000001,
+   "artPlacesMax": 4,
+   "items": 0.11000000000000001,
+   "byFighter": {
+    "pressure_boxer": 69.7,
+    "kickboxer": 44,
+    "bjj_technician": 68.3,
+    "chain_wrestler": 64
+   },
+   "picks": {
+    "fight": {
+     "offered": 1013,
+     "taken": 334,
+     "share": 33
+    },
+    "hard": {
+     "offered": 613,
+     "taken": 469,
+     "share": 76.5
+    },
+    "tourney": {
+     "offered": 193,
+     "taken": 193,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 417,
+     "taken": 135,
+     "share": 32.4
+    },
+    "rest": {
+     "offered": 723,
+     "taken": 438,
+     "share": 60.6
+    },
+    "shop": {
+     "offered": 117,
+     "taken": 38,
+     "share": 32.5
+    },
+    "belt": {
+     "offered": 207,
+     "taken": 112,
+     "share": 54.1
+    },
+    "gym": {
+     "offered": 110,
+     "taken": 84,
+     "share": 76.4
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 28,
+     "share": 35.4
+    }
+   }
+  },
+  "rows_without_event.jsonl": {
+   "n": 300,
+   "champ": 60.3,
+   "champCI": 3.1,
+   "champWon": 59,
+   "wins": 5.05,
+   "floorBy6": 30.7,
+   "floorAny": 80.3,
+   "champAtFloor": 32.7,
+   "hChamp": 0.878,
+   "cash": 194.2,
+   "cuts": 3.9799999999999995,
+   "art": 2.15,
+   "artPlacesMax": 5,
+   "items": 0.15,
+   "byFighter": {
+    "pressure_boxer": 66.3,
+    "kickboxer": 48,
+    "chain_wrestler": 55.7,
+    "bjj_technician": 71.3
+   },
+   "picks": {
+    "fight": {
+     "offered": 1028,
+     "taken": 410,
+     "share": 39.9
+    },
+    "hard": {
+     "offered": 582,
+     "taken": 397,
+     "share": 68.2
+    },
+    "tourney": {
+     "offered": 183,
+     "taken": 183,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "gym": {
+     "offered": 523,
+     "taken": 457,
+     "share": 87.4
+    },
+    "doctor": {
+     "offered": 367,
+     "taken": 42,
+     "share": 11.4
+    },
+    "shop": {
+     "offered": 119,
+     "taken": 50,
+     "share": 42
+    },
+    "belt": {
+     "offered": 203,
+     "taken": 116,
+     "share": 57.1
+    },
+    "rest": {
+     "offered": 354,
+     "taken": 127,
+     "share": 35.9
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 45,
+     "share": 57
+    }
+   }
+  },
+  "rows_without_gym.jsonl": {
+   "n": 300,
+   "champ": 60,
+   "champCI": 3.1,
+   "champWon": 63.7,
+   "wins": 4.7700000000000005,
+   "floorBy6": 32.7,
+   "floorAny": 72.3,
+   "champAtFloor": 11.3,
+   "hChamp": 0.9259999999999999,
+   "cash": 197,
+   "cuts": 4.33,
+   "art": 0.5,
+   "artPlacesMax": 2,
+   "items": 0.22000000000000003,
+   "byFighter": {
+    "pressure_boxer": 65.3,
+    "kickboxer": 45,
+    "chain_wrestler": 62,
+    "bjj_technician": 67.7
+   },
+   "picks": {
+    "fight": {
+     "offered": 1021,
+     "taken": 323,
+     "share": 31.6
+    },
+    "hard": {
+     "offered": 610,
+     "taken": 476,
+     "share": 78
+    },
+    "tourney": {
+     "offered": 202,
+     "taken": 202,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 414,
+     "taken": 174,
+     "share": 42
+    },
+    "doctor": {
+     "offered": 365,
+     "taken": 161,
+     "share": 44.1
+    },
+    "shop": {
+     "offered": 144,
+     "taken": 57,
+     "share": 39.6
+    },
+    "belt": {
+     "offered": 211,
+     "taken": 117,
+     "share": 55.5
+    },
+    "rest": {
+     "offered": 357,
+     "taken": 236,
+     "share": 66.1
+    },
+    "teacher": {
+     "offered": 164,
+     "taken": 94,
+     "share": 57.3
+    }
+   }
+  },
+  "rows_without_hard.jsonl": {
+   "n": 300,
+   "champ": 61.5,
+   "champCI": 3.2,
+   "champWon": 60.7,
+   "wins": 5.04,
+   "floorBy6": 36.3,
+   "floorAny": 77.3,
+   "champAtFloor": 14.7,
+   "hChamp": 0.924,
+   "cash": 194.5,
+   "cuts": 4.2299999999999995,
+   "art": 0.95,
+   "artPlacesMax": 4,
+   "items": 0.12,
+   "byFighter": {
+    "pressure_boxer": 65.3,
+    "kickboxer": 47.3,
+    "bjj_technician": 68.3,
+    "chain_wrestler": 65
+   },
+   "picks": {
+    "fight": {
+     "offered": 1064,
+     "taken": 802,
+     "share": 75.4
+    },
+    "tourney": {
+     "offered": 212,
+     "taken": 212,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 416,
+     "taken": 253,
+     "share": 60.8
+    },
+    "doctor": {
+     "offered": 367,
+     "taken": 107,
+     "share": 29.2
+    },
+    "shop": {
+     "offered": 121,
+     "taken": 35,
+     "share": 28.9
+    },
+    "belt": {
+     "offered": 207,
+     "taken": 97,
+     "share": 46.9
+    },
+    "rest": {
+     "offered": 361,
+     "taken": 183,
+     "share": 50.7
+    },
+    "gym": {
+     "offered": 112,
+     "taken": 94,
+     "share": 83.9
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 56,
+     "share": 70.9
+    }
+   }
+  },
+  "rows_without_rest.jsonl": {
+   "n": 300,
+   "champ": 54.3,
+   "champCI": 3.1,
+   "champWon": 58,
+   "wins": 4.7299999999999995,
+   "floorBy6": 34.3,
+   "floorAny": 86,
+   "champAtFloor": 42.7,
+   "hChamp": 0.816,
+   "cash": 178.8,
+   "cuts": 4.14,
+   "art": 0.99,
+   "artPlacesMax": 4,
+   "items": 0.24,
+   "byFighter": {
+    "pressure_boxer": 59.3,
+    "kickboxer": 40,
+    "chain_wrestler": 58,
+    "bjj_technician": 59.7
+   },
+   "picks": {
+    "fight": {
+     "offered": 1004,
+     "taken": 325,
+     "share": 32.4
+    },
+    "hard": {
+     "offered": 602,
+     "taken": 462,
+     "share": 76.7
+    },
+    "tourney": {
+     "offered": 193,
+     "taken": 193,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 407,
+     "taken": 214,
+     "share": 52.6
+    },
+    "doctor": {
+     "offered": 711,
+     "taken": 260,
+     "share": 36.6
+    },
+    "shop": {
+     "offered": 113,
+     "taken": 67,
+     "share": 59.3
+    },
+    "belt": {
+     "offered": 208,
+     "taken": 115,
+     "share": 55.3
+    },
+    "gym": {
+     "offered": 112,
+     "taken": 111,
+     "share": 99.1
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 59,
+     "share": 74.7
+    }
+   }
+  },
+  "rows_without_shop.jsonl": {
+   "n": 300,
+   "champ": 59.8,
+   "champCI": 3.3,
+   "champWon": 62,
+   "wins": 4.91,
+   "floorBy6": 35,
+   "floorAny": 79,
+   "champAtFloor": 18.7,
+   "hChamp": 0.904,
+   "cash": 203,
+   "cuts": 4.29,
+   "art": 1.34,
+   "artPlacesMax": 4,
+   "items": 0,
+   "byFighter": {
+    "pressure_boxer": 65,
+    "kickboxer": 40.7,
+    "chain_wrestler": 64.3,
+    "bjj_technician": 69.3
+   },
+   "picks": {
+    "fight": {
+     "offered": 1020,
+     "taken": 372,
+     "share": 36.5
+    },
+    "hard": {
+     "offered": 595,
+     "taken": 431,
+     "share": 72.4
+    },
+    "tourney": {
+     "offered": 187,
+     "taken": 187,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 411,
+     "taken": 169,
+     "share": 41.1
+    },
+    "doctor": {
+     "offered": 367,
+     "taken": 117,
+     "share": 31.9
+    },
+    "gym": {
+     "offered": 230,
+     "taken": 194,
+     "share": 84.3
+    },
+    "belt": {
+     "offered": 208,
+     "taken": 116,
+     "share": 55.8
+    },
+    "rest": {
+     "offered": 353,
+     "taken": 196,
+     "share": 55.5
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 44,
+     "share": 55.7
+    }
+   }
+  },
+  "rows_without_teacher.jsonl": {
+   "n": 300,
+   "champ": 61.3,
+   "champCI": 3.1,
+   "champWon": 65.3,
+   "wins": 4.89,
+   "floorBy6": 31,
+   "floorAny": 71,
+   "champAtFloor": 11,
+   "hChamp": 0.922,
+   "cash": 206.4,
+   "cuts": 4.2299999999999995,
+   "art": 1.1800000000000002,
+   "artPlacesMax": 4,
+   "items": 0.13999999999999999,
+   "byFighter": {
+    "pressure_boxer": 69.7,
+    "kickboxer": 44.7,
+    "chain_wrestler": 62.3,
+    "bjj_technician": 68.7
+   },
+   "picks": {
+    "fight": {
+     "offered": 1010,
+     "taken": 345,
+     "share": 34.2
+    },
+    "hard": {
+     "offered": 601,
+     "taken": 450,
+     "share": 74.9
+    },
+    "tourney": {
+     "offered": 188,
+     "taken": 188,
+     "share": 100
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 415,
+     "taken": 167,
+     "share": 40.2
+    },
+    "doctor": {
+     "offered": 364,
+     "taken": 138,
+     "share": 37.9
+    },
+    "shop": {
+     "offered": 118,
+     "taken": 50,
+     "share": 42.4
+    },
+    "belt": {
+     "offered": 215,
+     "taken": 124,
+     "share": 57.7
+    },
+    "rest": {
+     "offered": 359,
+     "taken": 197,
+     "share": 54.9
+    },
+    "gym": {
+     "offered": 190,
+     "taken": 171,
+     "share": 90
+    }
+   }
+  },
+  "rows_without_tourney.jsonl": {
+   "n": 300,
+   "champ": 59.3,
+   "champCI": 3,
+   "champWon": 60.7,
+   "wins": 4.43,
+   "floorBy6": 33.3,
+   "floorAny": 63,
+   "champAtFloor": 10,
+   "hChamp": 0.9259999999999999,
+   "cash": 187.3,
+   "cuts": 3.8899999999999997,
+   "art": 1.08,
+   "artPlacesMax": 4,
+   "items": 0.16,
+   "byFighter": {
+    "pressure_boxer": 65,
+    "kickboxer": 47,
+    "chain_wrestler": 58,
+    "bjj_technician": 67
+   },
+   "picks": {
+    "fight": {
+     "offered": 1090,
+     "taken": 359,
+     "share": 32.9
+    },
+    "hard": {
+     "offered": 632,
+     "taken": 540,
+     "share": 85.4
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100
+    },
+    "event": {
+     "offered": 418,
+     "taken": 179,
+     "share": 42.8
+    },
+    "doctor": {
+     "offered": 370,
+     "taken": 145,
+     "share": 39.2
+    },
+    "shop": {
+     "offered": 118,
+     "taken": 50,
+     "share": 42.4
+    },
+    "belt": {
+     "offered": 227,
+     "taken": 191,
+     "share": 84.1
+    },
+    "rest": {
+     "offered": 359,
+     "taken": 212,
+     "share": 59.1
+    },
+    "gym": {
+     "offered": 114,
+     "taken": 106,
+     "share": 93
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 37,
+     "share": 46.8
+    }
+   }
+  }
+ },
+ "round1_paired": {
+  "sight": {
+   "n": 600,
+   "d": 4,
+   "ci": 2.3
+  },
+  "rdRand": {
+   "n": 300,
+   "d": 7.4,
+   "ci": 4
+  },
+  "hardSafe": {
+   "n": 300,
+   "d": 4.6,
+   "ci": 4.4
+  },
+  "place_tourney": {
+   "n": 300,
+   "d": 1.1,
+   "ci": 3.3
+  },
+  "place_hard": {
+   "n": 300,
+   "d": -1.2,
+   "ci": 3.7
+  },
+  "place_rest": {
+   "n": 300,
+   "d": 6.1,
+   "ci": 3
+  },
+  "place_gym": {
+   "n": 300,
+   "d": 0.3,
+   "ci": 2.1
+  },
+  "place_teacher": {
+   "n": 300,
+   "d": -1,
+   "ci": 1.8
+  },
+  "place_shop": {
+   "n": 300,
+   "d": 0.5,
+   "ci": 2.4
+  },
+  "place_doctor": {
+   "n": 300,
+   "d": -1.2,
+   "ci": 2.5
+  },
+  "place_belt": {
+   "n": 300,
+   "d": 1.8,
+   "ci": 2.2
+  },
+  "place_event": {
+   "n": 300,
+   "d": 0,
+   "ci": 3.7
+  },
+  "gear_gloves": {
+   "n": 300,
+   "d": 2.3,
+   "ci": 3.3
+  },
+  "gear_shins": {
+   "n": 300,
+   "d": 2.8,
+   "ci": 3.1
+  },
+  "gear_guard": {
+   "n": 300,
+   "d": 6.6,
+   "ci": 3.6
+  },
+  "gear_cutman": {
+   "n": 300,
+   "d": 2.8,
+   "ci": 3.1
+  },
+  "gear_gloves+guard": {
+   "n": 300,
+   "d": 6.6,
+   "ci": 3.8
+  },
+  "s14_v_12": {
+   "n": 300,
+   "d": 3.5,
+   "ci": 4.2
+  }
+ },
+ "round2_r3": {
+  "rows_BLIND.jsonl": {
+   "n": 600,
+   "champ": 58.2,
+   "champCI": 2.2,
+   "champWon": 61,
+   "wins": 4.68,
+   "floorBy6": 27.8,
+   "floorAny": 71.8,
+   "champAtFloor": 28.7,
+   "hChamp": 0.868,
+   "cash": 196.2,
+   "cuts": 4.11,
+   "art": 0.93,
+   "artPlacesMax": 4,
+   "items": 0.18,
+   "byFighter": {
+    "pressure_boxer": 63.5,
+    "kickboxer": 46.8,
+    "bjj_technician": 61.7,
+    "chain_wrestler": 60.8
+   },
+   "picks": {
+    "fight": {
+     "offered": 1974,
+     "taken": 459,
+     "share": 23.3
+    },
+    "hard": {
+     "offered": 1076,
+     "taken": 1012,
+     "share": 94.1
+    },
+    "camp": {
+     "offered": 600,
+     "taken": 600,
+     "share": 100
+    },
+    "event": {
+     "offered": 800,
+     "taken": 391,
+     "share": 48.9
+    },
+    "doctor": {
+     "offered": 696,
+     "taken": 353,
+     "share": 50.7
+    },
+    "shop": {
+     "offered": 206,
+     "taken": 101,
+     "share": 49
+    },
+    "belt": {
+     "offered": 426,
+     "taken": 361,
+     "share": 84.7
+    },
+    "tourney": {
+     "offered": 270,
+     "taken": 270,
+     "share": 100
+    },
+    "rest": {
+     "offered": 684,
+     "taken": 336,
+     "share": 49.1
+    },
+    "gym": {
+     "offered": 209,
+     "taken": 113,
+     "share": 54.1
+    },
+    "teacher": {
+     "offered": 165,
+     "taken": 86,
+     "share": 52.1
+    }
+   }
+  },
+  "rows_READER.jsonl": {
+   "n": 600,
+   "champ": 61.1,
+   "champCI": 2.2,
+   "champWon": 63.3,
+   "wins": 4.83,
+   "floorBy6": 30,
+   "floorAny": 73.3,
+   "champAtFloor": 12.5,
+   "hChamp": 0.924,
+   "cash": 202,
+   "cuts": 4.3,
+   "art": 0.9199999999999999,
+   "artPlacesMax": 4,
+   "items": 0.13,
+   "byFighter": {
+    "pressure_boxer": 65.3,
+    "kickboxer": 44.2,
+    "bjj_technician": 69.2,
+    "chain_wrestler": 65.8
+   },
+   "picks": {
+    "fight": {
+     "offered": 2054,
+     "taken": 687,
+     "share": 33.4
+    },
+    "hard": {
+     "offered": 1226,
+     "taken": 930,
+     "share": 75.9
+    },
+    "tourney": {
+     "offered": 392,
+     "taken": 392,
+     "share": 100
+    },
+    "camp": {
+     "offered": 600,
+     "taken": 600,
+     "share": 100
+    },
+    "event": {
+     "offered": 837,
+     "taken": 328,
+     "share": 39.2
+    },
+    "doctor": {
+     "offered": 713,
+     "taken": 276,
+     "share": 38.7
+    },
+    "shop": {
+     "offered": 219,
+     "taken": 90,
+     "share": 41.1
+    },
+    "belt": {
+     "offered": 418,
+     "taken": 232,
+     "share": 55.5
+    },
+    "rest": {
+     "offered": 732,
+     "taken": 472,
+     "share": 64.5
+    },
+    "gym": {
+     "offered": 224,
+     "taken": 190,
+     "share": 84.8
+    },
+    "teacher": {
+     "offered": 165,
+     "taken": 89,
+     "share": 53.9
+    }
+   }
+  }
+ },
+ "round2_sight": {
+  "d": 2.9,
+  "ci": 2.4
+ },
+ "caps_audit": {
+  "caps": {
+   "events": 3,
+   "gambles": 1,
+   "eventCash": 200,
+   "eventArt": 2,
+   "freeCuts": 1,
+   "healOutsideRest": 0.2,
+   "outsideCash": 350,
+   "hardPerMap": 1,
+   "teacherPerMap": 1,
+   "campsPerRun": 1
+  },
+  "CASHMAX": {
+   "n": 1000,
+   "breachRows": 0,
+   "events": 3,
+   "gambles": 1,
+   "eventCash": 200,
+   "eventArt": 1,
+   "freeCuts": 1,
+   "heal": 0.2,
+   "outside": 350,
+   "artPlacesMax": 3,
+   "teacherMax": 2,
+   "cutsMean": 4.989
+  },
+  "READER": {
+   "n": 600,
+   "breachRows": 0,
+   "events": 2,
+   "gambles": 1,
+   "eventCash": 175,
+   "eventArt": 2,
+   "freeCuts": 0,
+   "heal": 0.2,
+   "outside": 350,
+   "artPlacesMax": 4,
+   "teacherMax": 2,
+   "cutsMean": 4.2716666666666665
+  },
+  "plainCuts": 4.8,
+  "plainN": 300,
+  "champMaxByFighter": null,
+  "cutsRise": {
+   "n": 300,
+   "d": 0.17
+  }
+ }
+}
