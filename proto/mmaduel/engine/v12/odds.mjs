@@ -5,6 +5,7 @@ import { sigCost } from '../v15s/sig.mjs'; // SIGNATURE1 (off unless rules.sigSt
 import { stretch as rcStretch, staExtra as rcSta, hitMinus as rcHit } from '../deadturn2/rc.mjs'; // DEADTURN2 arm 3 (off unless rules.rangeCost)
 import * as CG from '../cage1/bite.mjs'; // CAGE1 (off unless rules.cageBite)
 import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rules.nwThr)
+import * as MAP from '../nwmap1/hooks.mjs'; // NWMAP1 channels + perks (off unless rules.nwMap / rules.nwMapPerk)
 import { atkMod } from '../answerrow1/ar1.mjs'; // ANSWERROW1 RS / BA tie-up (off unless a key is set)
 import { blocked as nwSigBlocked } from '../nwgrey3/sig3.mjs'; // NWGREY3 signatures (off unless rules.nwSig)
 import * as CL from '../clinch1/cl.mjs'; // CLINCH1 (off unless rules.clinch1)
@@ -42,6 +43,7 @@ export function staCost(st, pi, c) {
   if (st.rules.rangeCost) s += rcSta(st, pi, c); // DEADTURN2: the off-range breath
   if (st.rules.cageBite) s += CG.escPlus(st, pi, c); // CAGE1: stepping off the cage costs breath a point
   if (st.rules.nwThr) s -= NW.staLess(st, pi, c); // NWGREY1 GRP4
+  if (st.rules.nwMapPerk) s -= MAP.staLess(st, pi, c); // NWMAP1 SPD30 / TEC20
   return Math.max(0, s);
 }
 
@@ -79,6 +81,7 @@ export function attackScore(st, pi, c, consume) {
   if (st.rules.nwThr) a += NW.hitPlus(st, pi, c); // NWGREY1 SPD4 / IQ10
   if (st.rules.rangeSweet || f.tied) a += atkMod(st, pi, c); // ANSWERROW1 RS: the best range; BA: tied up
   if (st.rules.clinch1) a += CL.hitMod(st, pi, c); // CLINCH1: the grip, the fence, his back
+  if (st.rules.nwMap || st.rules.nwMapPerk) a += MAP.attackAdj(st, pi, c); // NWMAP1: to-hit on the raw attributes + SPD10 / IQ20
   if (consume) {
     f.focus = 0; f.exposed = false; f.arm.burst = 0;
     if (f.arm.pwReady && c.family === 'PUNCH') f.arm.pwReady = false;
@@ -103,6 +106,7 @@ export function ctrlAtt(st, pi, c, consume = false) {
   if (f.arm.chain && ['TAKEDOWN', 'GROUND', 'FOLLOW'].includes(c.kind)) { a += f.arm.chain; if (consume) f.arm.chain = 0; }
   if (st.rules.nwThr) a += NW.ctrlPlus(st, pi, c); // NWGREY1 GRP10
   if (st.rules.clinch1) { if (CL.usesClinch(c)) a += CL.clinchStat(f) - f.s.wrestling; a += CL.ctrlMod(st, pi, c); } // CLINCH1: grips and breaks read Clinch
+  if (st.rules.nwMap || st.rules.nwMapPerk) a += MAP.ctrlAdj(st, pi, c); // NWMAP1: works% on the raw attributes + TEC perks
   return a;
 }
 export function ctrlDef(st, di, c) {
@@ -159,6 +163,7 @@ export function reactionScore(st, di, rc, c, zone) {
   // MMACORE4 lever COVERWEAK (rule coverMinus, default 0): Basic Cover contests weaker.
   if (st.rules.coverMinus && rc.basic) s -= st.rules.coverMinus;
   if (st.rules.clinch1) s -= CL.sightMinus(st, di, zone); // CLINCH1: a cut man answers head shots worse
+  if (st.rules.nwMap) s += MAP.rxAdj(st, di, c, stat); // NWMAP1: answers on Fight IQ + the strike secondary
   return s;
 }
 // MMACORE4 lever COVERCAP (rule coverCap, default false): Basic Cover is PARTIAL at best (its FULL share moves to PARTIAL).

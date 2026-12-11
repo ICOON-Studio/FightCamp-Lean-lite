@@ -29,7 +29,12 @@ export function kindOf(st, p) {
 const MAX = (R, k) => (k === 'COMBO' ? R.comboMax : k === 'CHOP' ? R.chopMax : k === 'CONTROL' ? R.ctlMax : R.thrMax);
 export const meter = (st, p) => st.f[p].sigV || 0;
 function setM(st, p, k, v) {
-  const f = st.f[p], n = Math.max(0, Math.min(MAX(st.rules, k), v));
+  const f = st.f[p];
+  // NWMAP1 (S615): the meter sits at the tree's root — its cap is min(full, 1 + node points)
+  // (rules.nwMapSigCap, written by nwmap1/load1.mjs); off, the full cap as always.
+  const cap = st.rules.nwMapSig && st.rules.nwMapSigCap && st.rules.nwMapSigCap[f.id] != null
+    ? Math.min(MAX(st.rules, k), st.rules.nwMapSigCap[f.id]) : MAX(st.rules, k);
+  const n = Math.max(0, Math.min(cap, v));
   if (n === (f.sigV || 0)) return;
   f.sigV = n;
   logEv(st, 'METER', { p, kind: k, v: n });

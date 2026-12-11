@@ -14,6 +14,7 @@ import * as A2 from '../answer2/a2.mjs'; // ANSWER2 (off unless rules.answersPer
 import * as CB from '../comeback1/cb.mjs'; // COMEBACK1 (off unless rules.comeback)
 import * as KD2 from '../comeback2/kd2.mjs'; // COMEBACK2 (off unless a kd2 key is set)
 import * as NW from '../nwgrey1/thr.mjs'; // NWGREY1 thresholds (off unless rules.nwThr)
+import * as MAP from '../nwmap1/hooks.mjs'; // NWMAP1 channels + perks (off unless rules.nwMap / rules.nwMapPerk)
 import * as AR1 from '../answerrow1/ar1.mjs'; // ANSWERROW1 (off unless an ar1 key is set)
 import { turnStart as nwSigTurn } from '../nwgrey3/sig3.mjs'; // NWGREY3 signatures (off unless rules.nwSig)
 import * as CL from '../clinch1/cl.mjs'; // CLINCH1 (off unless rules.clinch1)
@@ -105,7 +106,7 @@ export function endActivation(st, ctl) {
   o.token = 0;
   if (R.sigStyle) sigEnd(st, a); // SIGNATURE1: Control +1, the full chain for Rhythm
   if (R.ansRow) AR1.handLimit(st, a, ctl); // ANSWERROW1 AR: the answers row, the hand limit never drops an answer
-  else while (f.hand.length > R.handLimit + (R.nwThr ? NW.freeHand(st, a) : 0)) { // NWGREY1 IQ7
+  else while (f.hand.length > R.handLimit + (R.nwThr ? NW.freeHand(st, a) : 0) + (R.nwMapPerk ? MAP.freeHand(st, a) : 0)) { // NWGREY1 IQ7 + NWMAP1 IQ25
     const pick = ctl && ctl[a].discard ? ctl[a].discard(st, a) : defaultDiscard(st, a);
     const k = f.hand.indexOf(pick);
     f.discard.push(f.hand.splice(k >= 0 ? k : 0, 1)[0]);
@@ -139,6 +140,7 @@ export function endActivation(st, ctl) {
     }
   } else st.stall[a] = 0;
   if (R.nwThr) NW.endTurn(st, a); // NWGREY1 GRP7 / CAR10
+  if (R.nwMapPerk) MAP.endTurn(st, a); // NWMAP1 TEC25 / COND25
   if (R.clinch1) CL.endTurn(st, a); // CLINCH1: grips age, the referee's clinch break
   logEv(st, 'END', { p: a, sta: f.sta, fat: f.fat, at: here(st) });
 }
@@ -176,6 +178,7 @@ export function advance(st) {
     f.reads = Math.min(R.readsMax, f.reads + R.readsPerRound); f.onceRound = []; f.roundArm = {}; f.recycled = []; f.bodyRound = 0;
   }
   if (R.nwThr) NW.bell(st); // NWGREY1 CAR4
+  if (R.nwMapPerk) MAP.bell(st); // NWMAP1 COND10
   if (R.sigStyle) sigBreak(st); // SIGNATURE1: meter decay at the break
   if (R.kd2) KD2.roundEnd(st); // COMEBACK2 KDR: the rattle wears off at the bell
   if (st.kd) { st.kd = null; st.range = 'MID'; }
