@@ -1,152 +1,73 @@
-# S616 handover (written 2026-12-11 ~10:00 by S615, Fable 5.2). REWRITE this file at the next handover - never append.
-Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Digests: ops/research/S615_DIGEST.md, S614_DIGEST.md.
+# S617 handover (written 2026-12-11 ~16:15 by S616, Opus 5.5). REWRITE this file at the next handover - never append.
+Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Digests: ops/research/S616_DIGEST.md, S615_DIGEST.md.
 
-## METHOD (owner Q-S294-456 "Yes, go 3D", 10 Dec): the .exe's fight is shown by our 3D scene playing what the rules decided; NO new
-2D fight art; the web page stays a rules bench with its pictures. Never build a view on a source with known faults - fix the
-source. Plan: ops/research/FIGHT3D_SCOPE_S611.md. (FIGHTPLAYER2's METHOD still holds: no new correction layer in scripts/fight3d.)
-## METHOD (the practice room, S615): its controls and camera were invented by us and he cannot play it ("your controls are
-totally wrong, chekc how proper 3rd person action fighting games are set up with the camera and everything"; "the uppercut is
-impossible to connect"). No patch to the old scheme: the rebuild is ops/research/TASK_PRACTICE2.md (scope
-ops/research/PRACTICE2_SCOPE_S615.md, study docs/PRACTICE2_CONTROLS_STUDY.md, the card docs/practice2/control_card.png).
-## METHOD (standing to the ground, S615): the way down is one card and one roll, with no grip before it and no price after a
-miss (his "how is it possible to pull guard from standing ? you havent broken down the clinch,takedown,wrestling aspect ?").
-No new standing-grappling card or number outside ops/research/WRESTLE_SCOPE_S615.md (P0 the guard pull = WRESTLE0, P1
-CLINCHTOOL1, P2 the takedown chain).
-## METHOD (builds, NWGREY4 merged 11 Dec): one budget fixed the trees; the cap still fails on the BARS (79.2 v 70). No further
-builds round before his answer on the lever + his own mapping (docs/NWGREY4_RESULT.md section 7, docs/NWMAP1_OWNER_MAPPING.md).
-## METHOD (the run, S614): docs/CAREERMODES1_DESIGN.md is UNMEASURED. No run / map screen before RUNPROBE1's bars pass, two critics
-give depth 7 and he says yes on the board. (The LOOK is approved: Q-S294-464 "Yes, this look".)
-## METHOD (the clinch, CLINCH1B): no clinch design round before CLINCHTOOL1's tool is built and proved on mutants. The clinch is
-CARDS ONLY (his Q-S294-465); everything clinch is OFF on main.
+## METHOD (owner Q-S294-456 "Yes, go 3D"): the .exe's fight is our 3D scene playing what the rules decided; NO new 2D fight art;
+the web page stays a rules bench. Never build a view on a source with known faults - fix the source. (FIGHTPLAYER2: no new
+correction layer in scripts/fight3d.)
+## METHOD (practice room, S615): the rebuild is TASK_PRACTICE2 (both cameras, V switches); no patch to the old scheme.
+## METHOD (standing to the ground, S615): no new standing-grappling card or number outside ops/research/WRESTLE_SCOPE_S615.md.
+## METHOD (builds): no further builds round before NWMAP1 (his character sheet) is measured.
+## METHOD (the run): no run / map screen before RUNPROBE2's bars pass and two critics give depth 7.
+## METHOD (the clinch): cards only (Q-465); everything clinch is OFF on main.
+## NEW (S616): HIS ORDER CHANGE - "its ok to change the order" (on "will we have full decks soon ?"): the arts' decks start NOW
+(ledger D-S616-ARTS, CLAUDE.md ARTS AND SCHOOLS). And his idea "what if the different kind of fighter is defined by perks and
+traits" is ARTDECKS1 arm 2, measured beside the full decks.
+## NEW (S616): "you have wasted too myuch time on this do it here do not count on worker" (RULEIDEAS1): when a worker stalls,
+run its queue in the main session's own terminal lanes; do not wait on a worker's restart.
 
-## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
+## THE NAME: Puncher's Chance. Internal ids keep mmaduel / MD*.
 
-## STATE: .exe v0.609.29 REBUILT 11 Dec ~10:10 (Builds/): the only change is PRACTICE on the main menu (0d04c07fe; the practice
-room itself is unchanged). CHECK the export landed (Builds/VERSION.txt, E:/FightCamp/tmp/s615_export.txt) and that
-scripts/BuildVersion.gd is committed. Online test copy v0.609.29 (not republished: no page change). RULES: LIVE 1.9; TEST 2.1
-on the rules row. LIVE only on his yes. OFF by default on main: the clinch, the builds layers.
+## STATE: .exe v0.609.29 (Builds/); page + online copy v0.609.30 (the fatigue tips, published). The .exe is NOT rebuilt since:
+it waits for PRACTICE2's merge (then export). On main since the last .exe: the takedown falls like the theatre (C608 fix).
 
-## RUNNING - three console workers in the Terminal panel of the S614 session (local_4c24f370-5802-47d7-9e86-6c44137f8eb9,
-"Agent communications startup", tabs c6 / c7 / c8). NEVER close or archive that session while they run.
-- NWGREY4: DONE and MERGED 11 Dec ~12:00 (b1be2b8c7, off by default; docs/NWGREY4_RESULT.md, docs/nwgrey4/field.png on his
-  review page). One budget fixed the trees (node points flat, best boxer 86 -> 67%) but the cap FAILS: best 79.2% v the field
-  (cap 70) at the run end, 72.9% (cap 65) at the start - the BARS: Ring IQ the best buy for three arts, Ground and Cardio bad
-  buys. Its lever (re-price Ring IQ / turn Ground and Cardio into tree rows) + his own build mapping (NWMAP1) = ONE question
-  for him; no further builds round before his answer (METHOD). Tab c6 sits at its idle prompt. Its PC slot is free - but
-  Ziva holds the third slot, so PRACTICE2 waits for RUNPROBE1 or Ziva.
-- RUNPROBE1: DONE and MERGED 11 Dec ~14:30 (819a67072; docs/RUNPROBE1_RESULT.md, docs/runprobe1/routes.png). Verdict NOT YET:
-  the reader is champion 61.5% v 52.9% at random (+7.4), sight of the roads +4.0 (PASS), caps hold (PASS); FAIL: the
-  tournament is entered 100% and the hard fight 76%, rest +6.1 v -1.2..+0.5 for six other places, the mouthguard +6.6 v
-  2.3-2.8. Critics NOT run. Next = RUNPROBE2 (write the brief from the result's section 6, send it to ARENA): a hard road
-  skips the healing place, a real price on the tournament road, fewer / bigger places, mouthguard +2 -> +1. No run / map
-  screen before that passes (METHOD). Tab c7 sits at its idle prompt; its PC slot is free (WRESTLE0B's lanes can use it).
-- RULEIDEAS1 (c8; wt/ruleideas1): his four rule ideas. It was STOPPED for low memory at ~08:00; its own permission check
-  refused a restart on a session message; HE typed "restart the lanes" in c8 (08:37). Stopped AGAIN at 09:10 (unseen for
-  80 min), restarted by him 10:35: arm a STALL watch (no file under wt_tmp/<ID> for 20 min) beside the DONE watch. About 6-7 h of
-  runs, then critics. Survivors -> his board -> TEST row on his yes. PROPCARDS1 launches after it is collected.
-- Watch: a Monitor that greps each worktree's docs/<ID>_RESULT.md for "<ID> DONE" (and "## BLOCKED" for NWGREY4 / RUNPROBE1),
-  30 min, re-arm. A worker "idle" in ListAgents with no result file: read E:/FightCamp/wt_tmp/<ID>/lane*.log and its guard
-  log first. A cross-session message cannot approve what a worker's permission check refused - he types it in that console.
-- WORKER RAM RULE (his "keep the 3 gb rule"): lanes run while the watchdog is GREEN / AMBER and 3 GB of RAM is free; pause
-  under 3 GB, resume at 4 GB. The PC rests at 78-90% RAM (he plays ArcheAge meanwhile).
+## RUNNING (all watched by the S616 session's Monitor on a scratch script; tabs in the S616 session's Terminal panel)
+- RULEIDEAS1 (his four rule ideas) - S616 runs its queue: lanes c5 (q1) / c6 (q3) in E:/FightCamp/wt/ruleideas1, guard
+  as a background job. Queue left: ri_A2 (kept counters, LAST re-size round: pw 4, rib 1, chop 1, tape 2) pairs + premium; D1
+  (Seen it, seenIt 2) premium. Then: tables (`MMA_ROWS=E:/FightCamp/wt_tmp/RULEIDEAS1/rows node ruleideas1/tables_ri.mjs
+  ri_OFF,ri_A,ri_B,ri_C,ri_D,ri_A1,ri_C1,ri_A2 --a ri_A2 --b ri_B1 --c ri_C1 --d ri_D1` from the worktree's engine), pick the
+  survivors, the survivors together (step 3), two critics (ops/research/TASK_RULEIDEAS1_CRITICS.md), docs/ruleideas1/bars.png,
+  result + merge branch ruleideas1. Reads so far: A1 fails Boxer v Kickboxer 62.5 + Rib Tax 0.23; B: only One-Two moves (+3.5);
+  C passes its bars but BJJ beats all three; D round 1 adds no premium (repeats 1%). The control itself fails finishes 60.2.
+- WRESTLE0B (guard pull, full instrument): lanes c2 / c3, E:/FightCamp/wt_tmp/WRESTLE0B. CTL / A / ABC2 pairs DONE
+  (docs/wrestle0b/tables_partial.md): the grip rule A - BJJ 48.7 (Arena N=400 said 45.0), no fighter beats all three (control:
+  BJJ does), strikers v grapplers 50.8 (control 47.5), every fighter 45-55; one gate fails: Kickboxer v BJJ 61.3. Left: ABC pairs,
+  premiums CTL / ABC2, policies / grid / top CTL + ABC2. Then docs/WRESTLE0B_RESULT.md and his board question (grip rule to TEST).
+- GUARDCOST1 (the Guard at 1 breath, his ask): lane c4. TEST 2.1 full DONE (docs/guardcost1/tables_test21_full.md): a paid
+  Guard raises finishes 59.5 -> 62 (bar 60), BJJ 52.5 -> 53.5, gates 7/9 -> 5/9 - the free Guard reads better. LIVE 1.9 runs
+  now with --stop-stuck 35 (LIVE's own free-Guard stuck level is 11-26%; the 8% line was a false trip twice). Then the
+  CLINCHTOOL1B full-sample read (run_tool --n 100) in the same lane. Arena's guardcost1/tables_gc1.mjs is broken (imports a
+  missing export): read rows with kd20/tables_k20.mjs gc1_<RULES>_<ARM>.
+- ARTDECKS1 (four new fighters: Muay Thai Clincher, Judo Thrower, Karate Point Striker, Combat Sambo Fighter; ops/research/
+  TASK_ARTDECKS1.md, docs/ARTDECKS1_DESIGN.md, docs/ARTDECKS1_ARM2.md): part A by Antigravity (both arms), engine work by S616
+  (artdecks1/load_ad.mjs, run_ad.mjs, traits.mjs + guarded hooks in v12 odds / resolve / turn / state, check_artdecks1 62/62).
+  Screens (8x8, n=25 a seat): decks r0 karate 68 / sambo 36.8; decks r1 karate 51.8, sambo 50.5, thai 40.5, boxer v thai 78,
+  wrestler v karate 86; traits r1 judo 59.8 ... thai 39.8. Round 2 applied to both arms (thai jab + cross, karate sprawl;
+  traits: thai jab, kuzushi cap 2) and running at n=100 a seat (background jobs: decks then traits;
+  rows E:/FightCamp/wt_tmp/ARTDECKS1/rows, table `python artdecks1/screen_table.py <rows>`). Two re-size rounds are now spent:
+  next is the full instrument (premium, grid) on the better arm(s), then two critics (DEPTH 7), then his board. Part B's own
+  meters for PLUM / KUZUSHI / KIME are stand-ins (CHOP / CONTROL / COMBO) - build them for real before the critics.
+- FENCE2 (console worker, tab c1 of S616, wt/fence2): parts 1-4 incl. his C609 (more lunge variations + lean in + head
+  movement). MENUFILM2 (his C607 "show hits not movement ... slow mo KOs") launches after it: wt/menufilm2 is seeded and has
+  launch_menufilm2.ps1 (run it with run_in_terminal, cwd E:\FightCamp\Lean) - one filmer of the fight screen at a time.
+- PRACTICE2 (Ziva, chat on 127.0.0.1:7012, worktree wt/armstraight1 branch practice2): round 2 committed (52fb5307d: camera A
+  never hides the opponent, 0/1800 frames); a follow-up (camera B keys follow the picture, the B film) was still running at 16:00
+  with uncommitted edits. When it stops: read the diff, the gate (practice2_test, campad1_test), open the films, merge, export
+  the .exe (`python ops/Tools/godot_slot.py run --who s617 -- sh tools/export.sh`, ~12 min), his hands.
+- ARENA (daily limit reached ~15:10, resets 10:46 on 12 Dec): NWMAP1 (chat 01a2649f) and RUNPROBE2 (chat 01a2651e) were still
+  generating. Collect: relay, the PR diff, re-run checks here, full sample on the PC before a number reaches him. PROPCARDS1 goes
+  to Arena after RULEIDEAS1 is collected.
 
-## ON ARENA (cloud, free - his "why dont you use the free agents , you need to save your tokens", sent 10:50 on 11 Dec from the
-built-in browser pane; public mirror FightCamp-Lean-lite, `python ops/Tools/lite_mirror.py push` before, `relay` after)
-- RULEBOOK2, WRESTLE0, CLINCHTOOL1: DONE BY ARENA IN ~1-1.5 H, COLLECTED AND MERGED 11 Dec ~13:00 (PRs 490-492 closed). On the PC:
-  check_rulebook2 48/0 (after a CRLF fix to its reader), check_wrestle0 32/32, check_clinchtool1 16/16, check_clinch1 38/38,
-  check_clinch1b 6/6, check_kd20 19/19, check_nwgrey4 102/102, check_web 15174/15174. All keys OFF. STILL OWED: (1) WRESTLE0B -
-  the guard pull on the FULL instrument (Arena's N=400: grip alone BJJ 51.0 -> 45.0; + answer + sitting price 43.9 FAIL; the
-  off-balance price 48.8); (2) CLINCHTOOL1B - the cards-only clinch on the tool at full sample (small sample read worth 0.564)
-  + two critics; (3) TEXTFIX1 - docs/RULEBOOK2_RESULT.md OPEN POINTS: in-game words say "1 answer a turn" (LIVE: 2, the second
-  after a Read), RES.CAGE "does nothing until 3" (LIVE bites every point), fatigue wording; (4) re-upload "Our rules" to his
-  Google Sheet (docs/allcards/RULEBOOKS.xlsx rebuilt).
-  CI IS BROKEN SINCE 9 DEC (CIFIX1, top of the board): every `tests` run that needs Godot RE-IMPORTS all ~26,000 pictures
-  (log: "reimport", ~0.37 s each, 5% after 12 min) although .godot/imported is restored from the cache - about 35 runs x 32 min
-  were cancelled in two days. S615 stopped the bleeding in ci.yml / tools/ci_pick.py: the import ends itself after 4 minutes and
-  prints its last lines; a PR's files are read from the merge commit when the API lookup fails (proto / docs only PRs skip).
-  A script push still FAILS CI (in ~6 min). Real fix, pick one: (a) run the tests on the PC's self-hosted runner (pc.yml exists:
-  no Actions minutes, the project is already imported); (b) find why the cache is stale (the 12,363 `.import` files git lists as
-  modified on the PC are a lead: line endings / re-saved params) and cache `.godot` whole; (c) a `.gdignore` over the 2D fight
-  art on CI. The `check` job (ops/Tools/pr_check.py) also fails: HTTP 403 from its reviewer API.
-- GUARDCOST1 (his "yes measure the guard at 1 breath on arena", sent 14:50): https://arena.ai/agent/01a26507-997e-7de7-84d2-595da10501ed
-  (arena/a10501ed-fightcamp-lean-lite), brief ops/research/TASK_GUARDCOST1.md - running. His question was: "the current rules let
-  you play guard for free on every enemy attack ?" (yes: free, one answer a turn, a pool of 3 for his whole turn).
-- NWMAP1 (his "yes take my mapping with your five changes", sent 12:25): https://arena.ai/agent/01a2649f-830b-7ec2-ae0f-86627fa6d6cd
-  (arena/7fa6d6cd-fightcamp-lean-lite), brief ops/research/TASK_NWMAP1.md - running.
-- RULEBOOK2: https://arena.ai/agent/01a26447-0257-70b5-8c4a-a45fb3ef6551 (arena/b3ef6551-fightcamp-lean-lite)
-- WRESTLE0: https://arena.ai/agent/01a26447-a27a-7365-91aa-5036a2514798 (arena/a2514798-fightcamp-lean-lite)
-- CLINCHTOOL1: https://arena.ai/agent/01a26448-461b-74db-a9f4-1b0d221db8c1 (arena/221db8c1-fightcamp-lean-lite); its two critics are ours.
-Collect each: read the PR diff and the CI log yourself (Arena deletes tests to go green; `ops/Tools/ci_arena.py guard`), re-run
-its check files here, never its Merge PR button. Its measurements rest on small samples: re-run the full instrument on the PC
-(two node lanes, the 3 GB rule) before any number reaches him. PROPCARDS1 goes to Arena too once RULEIDEAS1 is collected.
-FREE SEATS FIRST, IN THE FIRST 15 MINUTES (WORKFLOW s3 AGENT SWEEP - S615 skipped it and he had to say so): node / JavaScript
-tasks -> Arena; research and critic rounds -> Dola (seat_queue) / Antigravity; 3D motion -> Ziva (paid until 19 Dec). A Claude
-console worker only for what none of them can do (Godot films on the PC).
-
-## ON ZIVA: PRACTICE2 (his "yes give ziva the practice room rebuild", sent 12:11 on 11 Dec) in wt/armstraight1, branch practice2
-(cut from main 0da3e4999). The Godot editor runs HIDDEN in terminal tab c3 of the S615 session (it CRASHED once at 13:04, signal 11, when Ziva deleted a
-script others preload - if 127.0.0.1:7012 stops answering: check the worktree parses, restart with
-`ops\Tools\godot_hidden.ps1 -e --path E:/FightCamp/wt/armstraight1 --log-file E:/FightCamp/tmp/ziva_editor.log` in a terminal tab,
-then a follow-up in its chat), (the session that wrote this
-page) - that session must stay open. Chat "PRACTICE2" at http://127.0.0.1:7012/ (built-in pane; he is signed in). The plugin
-was copied from wt/ZIVA_LEAN (untracked - never commit addons/ziva_agent). Its update to v3.4.0 cannot apply under the hidden
-editor: never click "Restart to apply" / "Retry" (it closed the editor once and popped an updater window on his screen).
-ARMSTRAIGHT1 (Ziva, ~1 h) is MERGED: player2_test PASS on main, ARMSTRAIGHT 99% median (bar 90); stills on his review page;
-its named debt: gloves within 0.12 m 13 -> 12 of 14. Its gate also showed hit_frame_test, punch_speed_test and
-uppercut_tail_test RED ON MAIN (old-player tests, not in the nightly): hooks / uppercuts carry 14-22 cm past contact, one
-uppercut arrives at 29% speed and 12.7 cm off - not chased; a candidate for Ziva after PRACTICE2, with FENCE2.
-
-## FREE-SLOT ORDER (at most 3 PC agents; every brief is on origin/main) - items 3, 4, 5 below are NOW ON ARENA, not PC slots; item 2 is ON ZIVA
-1. PRACTICE2 - ops/research/TASK_PRACTICE2.md. Needs a FULL worktree: `git worktree add E:/FightCamp/wt/practice2 -b
-   practice2 main`, `ops\Tools\seed_godot_cache.ps1 -Worktree E:/FightCamp/wt/practice2`, a launch script copied from
-   wt/armstraight1/launch_armstraight1.ps1 (the worker runs one headless import first). Both cameras are built (his answer to Q-S294-467); V switches. One worker films the 3D scenes at a time (memory S596):
-   not beside ARMSTRAIGHT1 / FENCE2.
-2. ARMSTRAIGHT1 - ops/research/TASK_ARMSTRAIGHT1.md; worktree READY: wt/armstraight1 (full, seeded),
-   `powershell -NoProfile -ExecutionPolicy Bypass -File E:\FightCamp\wt\armstraight1\launch_armstraight1.ps1` via
-   run_in_terminal (cwd E:\FightCamp\Lean). The one red test of the 11 Dec nightly (player2_test ARMSTRAIGHT 88 v 90).
-3. WRESTLE0 - ops/research/TASK_WRESTLE0.md (his "Yes, in that order", Q-S294-466): the guard pull needs a grip, an answer,
-   a price. Sparse node worktree.
-4. CLINCHTOOL1 - wt/clinchtool1/launch_clinchtool1.ps1 (ready).
-5. RULEBOOK2 - ops/research/TASK_RULEBOOK2.md (the rulebook's open points answered from the LIVE code, one check a line).
-6. PROPCARDS1 - ops/research/TASK_PROPCARDS1.md, AFTER RULEIDEAS1 is collected (his "yes queue them after ruleideas1").
-7. FENCE2 - ops/research/TASK_FENCE2.md, after ARMSTRAIGHT1 (needs a full worktree).
-Launch pattern: watchdog once, `run_in_terminal` with cwd E:\FightCamp\Lean and the worktree's launch script, then
-live_runs.json (`runs` is a dict by id). Sparse node worktree: `git worktree add --no-checkout -b <id> E:/FightCamp/wt/<id>
-main`, `git -C <wt> sparse-checkout init --cone`, `sparse-checkout set docs ops proto scripts tests tools`, `checkout -q <id>`.
-A fresh clean worktree is retired by the 30-min job unless it holds an untracked file (the launch script).
-
-## HIS ANSWERS AND ASKS OF S615
-- His proposal workbook (Downloads/Punchers_Chance_Improvement_Proposal.xlsx) -> docs/PROPOSAL1_REVIEW_S615.md; "yes queue
-  them after ruleideas1" -> PROPCARDS1; the rulebook half -> RULEBOOK2.
-- "where did the direct control mode go ?" -> PRACTICE on the main menu.
-- The guard pull -> WRESTLE scope; Q-S294-466 "Yes, in that order".
-- The practice room -> PRACTICE2; Q-S294-467 ANSWERED: "we can t we have both angles for the camera ?" - BOTH cameras, V
-  switches, the room opens on the last one used (in the brief). The KEYS on the card are not yet confirmed by him. My
-  reading of "3rd person" as over the shoulder is MINE - he named Tekken's side-on view in S598.
-- Octagon_Tactics_v2_6 (Downloads) -> docs/OCTAGON_TACTICS_REVIEW_S615.md: random picks win 79-95% of its fights; seven ideas
-  worth measuring later (initiative +2 speed, boss film study, injury cards, the camp as three paid actions, body damage
-  lowers the stamina cap, its wrestling card names, a plain colour triangle). No task launched from it.
-- "close the two idle sessions from 10 dec" -> archived. "No, let it finish" (NWGREY4).
-- His build mapping: ANSWERED "yes take my mapping with your five changes" -> NWMAP1 on Arena. STILL OPEN from S614: the menu
-  film FILM v PAINTED; which game's map he pictures; is the country layer the fighter's home country.
-
-## Waiting on his eye at 8787/review: the practice control card (docs/practice2/control_card.png); the fence walk stills and
-film (docs/cagewalk1/), the menu film (docs/menufilm1/); from S613: the three layer pictures, the ladder words, the hit effect.
+## HIS WORDS IN S616
+- C607 menu film "you need to show hits not movement , write short clips to highlight the hits and maybe slow mo KOs" -> MENUFILM2.
+- C608 "they are flying ?" -> fixed (5820a7938). C609 -> FENCE2 part 4. C610 "Looks fine".
+- "you have wasted too myuch time on this do it here do not count on worker" -> RULEIDEAS1 run here.
+- "how are knees,elbows going ? will we have full decks soon ?" -> answered (the clinch cards are built, OFF; decks were after
+  the 2-hour .exe) -> "its ok to change the order" -> ARTDECKS1.
+- "what if the different kind of fighter is defined by perks and traits" -> ARTDECKS1 arm 2 (built and measured).
 
 ## SEATS / PC / TOOLS
-- Weekly limit resets 17 Dec 14:00 UTC (17% used at 10:00 on 11 Dec). Grok bots OUT. API credit workers only on his yes.
-- The context window of this app is 1,000,000 tokens (get_usage); his hand-over mark stays ~420k.
-- The Agent (subagent) tool is denied here. WebFetch: most control-guide sites answer 403; ginx.tv's wp-json route answered.
-- REA is connected (skill reverse-engineer-anything): `inspect_il2cpp_metadata` read Undisputed's names; exact keys and
-  numbers sit in packed bundles (not opened). Acts of Blood is NOT installed any more (only a settings file).
-- The board's `ask` rewrites ops/AgentComms/questions.json whole in two-space form: re-save with indent=1 before the commit.
-- Always `cd /e/FightCamp/Lean &&` first in a Bash command. Never pipe into grep inside a chained command. Godot only through
-  `python ops/Tools/godot_slot.py run --who s616 -- <godot or sh tools/export.sh>`; the export takes ~12 min; a version bump
-  needs a new top entry in proto/mmaduel/web/version.mjs (page work: check_web + publish_test_page.py after).
-- `agent_comms.py handover` ends with ONE fail, THE TREE IS DIRTY: 12,363 `.import` files that git lists as modified with an
-  empty diff (line endings; there since before S615), plus docs/GYMSURVIVE1_GROW_RESULT.md and three deleted tests/*.uid
-  files - none of them S615's work, none touched. Everything S615 made is committed and pushed. Cleaning it is its own
-  small task (find out why git lists them before any mass add; never `git add -A` / `checkout .`).
-- A board question: at most 20 words, options at most 5 words, a text attachment at most 4 lines of 120 characters.
-- E: 122 GB free, C: 17 GB. Worktrees: wt/nwgrey1, wt/runprobe1, wt/ruleideas1 (busy), wt/clinchtool1, wt/armstraight1
-  (ready), wt/ZIVA_LEAN (Ziva's).
+- CI: S616 CIFIX1 leaves assets/fight4/{men,men_mma,women} out of CI's import unless a fight4_* test is picked; NOT yet proven
+  (the run after it was workflow-only and skipped). Read the first run after a script push.
+- The tree: the 12,361 phantom-modified .import files were stale stat entries (refreshed); `git status` is clean but for board files.
+- Six terminal tabs is the cap per session; background jobs for the rest.
+- Weekly limit resets 17 Dec 14:00 UTC. Grok bots OUT.

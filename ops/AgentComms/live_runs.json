@@ -73,19 +73,6 @@
    "brief": "ops/research/TASK_RULEIDEAS1.md",
    "note": "S616 took over the queue at 15:25 (the worker stood down). A2 (keptCounters pw4 rib1 chop1 tape2) queued as the last re-size round. S615: stopped for low memory TWICE (~08:00 and 09:10); each restart needs the owner's word typed in its console (tab c8 of the S614 session) - restarted 08:37 and 10:35. Lanes resume from kept rows; guard3 pauses under 3 GB free RAM. Estimate from 10:35: 6-7 h of runs, then the critics. Watch for a stall (no file under wt_tmp/RULEIDEAS1 for 20 min)."
   },
-  "PRACTICE2": {
-   "id": "PRACTICE2",
-   "status": "running",
-   "seat": "ziva",
-   "agent": "Ziva (Ziva Smart; Godot editor hidden in terminal tab c3 of the S615 session; chat \"PRACTICE2\" at http://127.0.0.1:7012/)",
-   "worktree": "E:/FightCamp/wt/armstraight1",
-   "branch": "practice2",
-   "started": "2026-12-11T12:11",
-   "eta": "3-6 h",
-   "title": "The practice room you can actually play: every punch reaches, movement relative to the opponent, both cameras (V switches), punches on the mouse and pad buttons",
-   "brief": "ops/research/TASK_PRACTICE2.md",
-   "note": "S615 ~14:00: PRACTICE2 DONE by Ziva (6 commits on practice2, docs/PRACTICE2_RESULT.md): every punch reaches (the lead uppercut landed at NO distance on main, now 0.56-0.96 m), keys read from the opponent, both cameras, one key table + card. Claude opened the sheets: camera B good; CAMERA A HIDES THE OPPONENT behind the player in 12 of 16 frames -> ROUND 2 sent to Ziva (an occlusion ruler + the lens moved sideways; ends with the line PRACTICE2B DONE). NOT MERGED yet: gate running; re-run it after round 2, then merge, export, his hands. Ziva also names: SHIFT quick steps skate 26-59 mm (old takes), the lead uppercut take lifts over the crown, three body takes we do not own. S615 13:06: parts 1 (every punch reaches, 372755025) and 2 (movement from the opponent, 3daaa067b) are COMMITTED on branch practice2. The editor CRASHED at ~13:04 (signal 11) when Ziva removed FreeLens.gd mid-rewrite and the scripts that preload it stopped parsing; editor restarted hidden (tab c3), FreeLens.gd restored from its last commit, Ziva told to continue from part 3 (cameras) and never to leave the project unparsable. S615 (owner: \"yes give ziva the practice room rebuild\"): sent 12:11, \"Working on it\". Same worktree as ARMSTRAIGHT1 (wt/armstraight1), now on branch practice2 from main 0da3e4999. The S615 session must stay open (tab c2 holds the editor). Never click Ziva's \"Restart to apply\" / \"Retry\" (the v3.4.0 update closes the hidden editor). addons/ziva_agent is untracked - never commit it. Collect: branch diff, the gate, the films opened, then his hands."
-  },
   "NWMAP1": {
    "id": "NWMAP1",
    "status": "running",

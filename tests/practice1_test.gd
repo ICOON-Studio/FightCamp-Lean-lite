@@ -210,12 +210,14 @@ func _room() -> void:
 	await _frames(4)
 	b.press("fp_cross")
 	var seen: Array = []
-	for i in 75:
+	for i in 150:
 		await process_frame
 		if str(b.take.get("action", "")) == "fp_cross" and seen.size() == 1:
 			b.press("fp_lead_hook")
-		if b.take.get("action", "") != "" and (seen.is_empty() or seen[-1] != str(b.take["action"])):
-			seen.append(str(b.take["action"]))
+		# PRACTICE2: a punch may first take the step in its take needs (take.for names the punch it is for)
+		var act := str(b.take.get("for", "")) if str(b.take.get("kind", "")) == "step" else str(b.take.get("action", ""))
+		if act != "" and (seen.is_empty() or seen[-1] != act):
+			seen.append(act)
 	print("ROOM combo: ", seen, " thrown ", b.thrown - n0)
 	if seen.slice(0, 3) != ["fp_jab", "fp_cross", "fp_lead_hook"]: _fail("jab-cross-hook did not chain: %s" % str(seen))
 	# a held key repeating: one press kept, never a queue
@@ -224,17 +226,17 @@ func _room() -> void:
 	for i in 6:
 		b.press("fp_jab")
 		await process_frame
-	await _frames(45)
+	await _frames(90)
 	print("ROOM six presses in six frames -> %d thrown" % (b.thrown - n0))
 	if b.thrown - n0 != 2: _fail("a held key threw %d (one buffered press at most: 2)" % (b.thrown - n0))
-	# a step key cannot cut a punch in its swing
+	# a step key cannot cut a punch in its swing (nor the step in the punch took to reach him)
 	await _stand(dist)
 	b.press("fp_cross")
 	b.hold("fp_forward", true)
 	var cut := false
 	while not bool(b.take.get("hit_done", false)):
 		await process_frame
-		if str(b.take.get("action", "")) != "fp_cross":
+		if str(b.take.get("action", "")) != "fp_cross" and str(b.take.get("for", "")) != "fp_cross":
 			cut = true
 			break
 	b.hold("fp_forward", false)
@@ -247,12 +249,12 @@ func _room() -> void:
 		await _frames(3)
 		print("ROOM %s -> %s (%s)" % [a, str(b.take.get("clip", "")), str(b.take.get("kind", ""))])
 		if str(b.take.get("kind", "")) != "dodge": _fail("%s played no defence" % a)
-	# the dummy reacts: head, body, rocked by three
+	# the dummy reacts: head, body, rocked by three (PRACTICE2: the body is the body modifier, not a key)
 	await _stand(dist)
 	var r0: int = d.reactions.size()
-	for a in ["fp_jab", "fp_cross", "fp_lead_hook", "fp_jab", "fp_body"]:
+	for pr in [["fp_jab", false], ["fp_cross", false], ["fp_lead_hook", false], ["fp_jab", false], ["fp_lead_hook", true]]:
 		await _stand(dist)
-		b.press(a)
+		b.press(str(pr[0]), bool(pr[1]))
 		await _until_done(b)
 		await _frames(6)
 	print("ROOM dummy: head %d body %d rocked %d, reactions %s" % [d.head_hits, d.body_hits, d.rocks, str(d.reactions.slice(r0))])
@@ -291,7 +293,10 @@ func _room() -> void:
 		await _frames(30)
 		await _stand(dist)
 		b.press("fp_overhand")
-		await _frames(3)
+		for i in 240:   # it may take its step in first (PRACTICE2)
+			await process_frame
+			if str(b.take.get("kind", "")) == "punch":
+				break
 		print("ROOM overhand -> %s" % str(b.take.get("clip", "")))
 		if str(b.take.get("clip", "")) != "x_overhand": _fail("P did not throw the lifted overhand")
 	else:
@@ -321,19 +326,20 @@ func _his_jabs(d, b, dist: float, slip: bool) -> void:
 
 
 func _lens(ring) -> void:
+	# PRACTICE2 (S615): the room has the owner's TWO cameras now (A behind his fighter's shoulder, B the side-on follow
+	# lens) and V switches between them; the old right-mouse drag and the ring lens are gone from the key.
 	var cam: Camera3D = ring.camera
-	await _frames(5)
+	ring.lens.mode = "B"
+	await _frames(25)
 	var p0 := cam.global_position
-	ring.lens.orbit(160.0, 0.0)
-	await _frames(20)
-	print("ROOM lens turned: moved %.2f m" % cam.global_position.distance_to(p0))
-	if cam.global_position.distance_to(p0) < 0.3: _fail("the follow lens did not turn")
 	var m: String = ring.lens.toggle()
-	await _frames(10)
-	print("ROOM V -> %s (%s)" % [m, str(cam.get("shot_name"))])
-	if m != "ring" or str(cam.get("shot_name")) == "film": _fail("V did not bring the ring lens")
-	ring.lens.toggle()
-	ring.lens.turn = 0.0
+	await _frames(25)
+	print("ROOM V -> %s (%s), moved %.2f m" % [m, str(cam.get("shot_name")), cam.global_position.distance_to(p0)])
+	if m != "A" or cam.global_position.distance_to(p0) < 0.3: _fail("V did not bring the shoulder camera")
+	m = ring.lens.toggle()
+	await _frames(15)
+	if m != "B": _fail("V did not come back to the side lens (%s)" % m)
+	ring.lens.mode = "A"
 
 
 func _panel(ring) -> void:
@@ -369,9 +375,13 @@ func _panel(ring) -> void:
 
 
 func _until_done(b) -> void:
-	for i in 60:
+	# PRACTICE2: a punch may first take the step in its take needs (take.for); wait through it for the punch's own contact
+	for i in 240:
 		await process_frame
-		if bool(b.take.get("hit_done", false)) or str(b.take.get("kind", "")) != "punch":
+		var kind := str(b.take.get("kind", ""))
+		if kind == "punch" and bool(b.take.get("hit_done", false)):
+			return
+		if kind not in ["punch", "step"]:
 			return
 
 
@@ -404,9 +414,13 @@ func _landing_distance(action: String) -> float:
 	var dist := 1.2
 	for attempt in 5:
 		await _stand(dist)
+		var n0: int = b.events.size()
 		b.press(action)
-		await _until_done(b)
-		var ev: Array = b.events[-1] if not b.events.is_empty() else []
+		for i in 240:
+			await process_frame
+			if b.events.size() > n0:
+				break
+		var ev: Array = b.events[-1] if b.events.size() > n0 else []
 		print("ROOM %s from %.2f m: %s" % [action, dist, str(ev)])
 		await _frames(20)
 		if not ev.is_empty() and str(ev[3]) != "missed":

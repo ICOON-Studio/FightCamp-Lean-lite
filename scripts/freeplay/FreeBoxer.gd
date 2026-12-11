@@ -20,6 +20,7 @@ const FightSfx := preload("res://scripts/audio/FightSfx.gd")
 const K := preload("res://scripts/freeplay/FreeKeys.gd")
 const FreeBag := preload("res://scripts/freeplay/FreeBag.gd")
 const FreeFeet := preload("res://scripts/freeplay/FreeFeet.gd")
+const FreeReach := preload("res://scripts/freeplay/FreeReach.gd")
 
 const DB := "res://assets/data/clip_db.json"
 const FOOT_DB := "res://assets/data/foot_db.json"   # each step take's foot-move window (move_s) and travel
@@ -32,11 +33,11 @@ const QUICK_SPEED := 1.25
 const STEP_LEAD_S := 0.05   # a step starts this long before its feet move (foot_db move_s[0])
 const FACE_S := 0.25
 const FACE_MAX_RPS := 3.0
-const LAND_SLACK_M := 0.12   # a glove centre this far outside the leather touches it (the glove's own size)
+const LAND_SLACK_M := K.LAND_SLACK_M   # a glove centre this far outside the leather touches it (the glove's own size)
 ## the glove may meet the leather from this long before the take's contact to this long after (a hook meets a bag that
 ## stands a little nearer or further than the take's own target as it sweeps across)
-const TOUCH_PRE_S := 0.15
-const TOUCH_POST_S := 0.08
+const TOUCH_PRE_S := K.TOUCH_PRE_S
+const TOUCH_POST_S := K.TOUCH_POST_S
 const POWER := {"jab": 0.35, "cross": 0.8, "lead_hook": 0.75, "rear_hook": 0.8, "uppercut": 0.7, "body": 0.7, "overhand": 0.9}
 ## key -> contact (s) a punch answers in. Real: a jab 0.2-0.3 s from the start of the move to the touch (FREEPLAY1's weak
 ## point: 0.50 s); the rest a little longer (the rear hand travels further). Never slower than the take itself.
@@ -77,6 +78,21 @@ var auto_turn := true         # a side step when the mark has drifted 15 deg off
 var blocked := 0
 var on_event: Callable        # (event Array) -> void, each thrown punch's outcome (the room's counters)
 var _zig := 0
+## PRACTICE2 (S615): the measured landing band of every punch take on this pair (FreeReach.measure, clip -> [near, far]),
+## the step in a punch takes when the gap is longer than its band, and the punch waiting behind that step.
+var reach: Dictionary = {}
+var uses_reach := true        # the dummy keeps his own range and takes no step in (his range is tuned in PracticeDummy)
+var measuring := false        # the reach measurement is running: no step in (a take's own reach is what is measured)
+var pending := ""             # "action|body" waiting for the step in's feet to land
+const PUNCH_STEP_SPEED := 1.4 # a step in a punch takes is played this much quicker than a walk's (a lunge, not a slide)
+## PRACTICE2, Part 2: circling keeps the gap - the gap a circle started at, and how far it may drift before a step is taken
+## on the diagonal that brings it back. PRACTICE2b: this only holds on a lens where a step key MEANS "circle him" (camera A).
+## On the side-on lens THE KEYS FOLLOW THE PICTURE, so a key the room maps to a side step is a sideways WALK, not a circle:
+## its own drift towards or away from the mark is the motion he asked for, and the correction stands down (_circle_wanted).
+## Without that it fought the walk and the key did not go where the picture said.
+const CIRCLE_M := 0.10
+var circle_gap := -1.0
+var circle_fixes := 0         # steps taken to bring a drifting circle back (probes and tests read it)
 
 
 func _init(r: Node3D, b: Dictionary, the_bag: Node3D) -> void:
@@ -114,10 +130,10 @@ func has(clip: String) -> bool:
 
 
 ## --- the keys ---
-func press(action: String) -> void:
+## PRACTICE2 (S615): the body modifier (CTRL, or LB on the pad) says whether this punch goes to the body.
+func press(action: String, body := false) -> void:
 	if K.PUNCHES.has(action):
-		var body := bool(held.get("fp_back", false)) and action != "fp_body"
-		_punch_key(action, body)
+		_punch_key(action, body or bool(held.get(K.BODY_MOD, false)))
 	elif K.DEFENCE.has(action):
 		_punch_key(action, false)
 
@@ -136,8 +152,9 @@ func hold(action: String, on: bool) -> void:
 ## defence or a hit taken, it is thrown when that allows.
 func _punch_key(action: String, body: bool) -> void:
 	var kind := str(take.get("kind", ""))
-	if (kind == "punch" and not bool(take.get("hit_done", false))) or kind in ["dodge", "hit"]:
-		buffered = action + ("|body" if body else "")
+	if (kind == "punch" and not bool(take.get("hit_done", false))) or kind in ["dodge", "hit"] \
+			or (kind == "step" and pending != ""):
+		buffered = action + ("|body" if body else "")   # a step in for a punch is a punch in flight: this press is kept
 		return
 	_punch(action, body)
 
@@ -150,11 +167,29 @@ func _defend(action: String) -> void:
 	events.append([snappedf(clock, 0.01), action, clip, "defence", 0.0])
 
 
+## PRACTICE2 (S615, Part 1): A PUNCH FIRST TURNS HIM TO THE OPPONENT, THEN TAKES THE STEP ITS TAKE NEEDS.
+## He turns about his planted ball (the room's own turn rule, FreeFeet.pivot: never a spin with both feet down); if the gap
+## is longer than the take's own measured landing band, he takes one of the room's own step takes to close it (as its feet
+## land the punch is thrown - never a slide, and never a bent take); nothing lands him inside the band -> he throws it where
+## he stands, in the air (boxing: out of reach it misses, too close for a long punch it is smothered).
 func _punch(action: String, body: bool) -> void:
 	if K.DEFENCE.has(action):
 		_defend(action)
 		return
 	var clip := K.clip(action, body)
+	if clip == "" or not has(clip):
+		return                                     # a GAP: no take for this hand and type (the card names it)
+	_turn_to_mark()
+	if pending != "":
+		pending = action + ("|body" if body else "")   # a step in for a punch is already under way: it throws this one
+		return
+	if not measuring and uses_reach and _plan_step(action, body, clip):
+		return
+	_throw(action, body, clip)
+
+
+## The punch itself: the take from where its punch starts, as it always was.
+func _throw(action: String, body: bool, clip: String) -> void:
 	if not has(clip):
 		return
 	var was_punch := str(take.get("kind", "")) == "punch"
@@ -163,11 +198,11 @@ func _punch(action: String, body: bool) -> void:
 	# the take starts where its punch starts (the census's start_s: the dead wind-up before it is clip data, not a layer)
 	var start := float(row.get("start_s", 0.0))
 	var contact := float(row.get("contact_s", BeatClips.contact(clip, 0.3)))
-	var speed := punch_speed
+	var amount_speed := punch_speed
 	if snap and SNAP_S.has(action) and contact - start > float(SNAP_S[action]):
-		speed = SNAP_SPEED
+		amount_speed = SNAP_SPEED
 		start = maxf(start, contact - float(SNAP_S[action]) * SNAP_SPEED)
-	_play(clip, "punch", action, JOIN_TURN if was_punch and not straight else Vector2.ZERO, speed, start)
+	_play(clip, "punch", action, JOIN_TURN if was_punch and not straight else Vector2.ZERO, amount_speed, start)
 	take["contact_s"] = contact
 	take["speed_after"] = punch_speed
 	take["hand"] = str(row.get("hand", "LeftHand"))
@@ -175,6 +210,43 @@ func _punch(action: String, body: bool) -> void:
 	thrown += 1
 	if started_at < 0.0:
 		started_at = clock
+
+
+## The step in a punch takes: FreeReach.step_for picks the room's step take that lands the gap deepest inside the take's
+## own measured band. False = he throws it where he stands.
+func _plan_step(action: String, body: bool, clip: String) -> bool:
+	var band: Array = reach.get(clip, [])
+	if band.size() < 2:
+		return false
+	var gap := _gap()
+	if gap >= float(band[0]) and gap <= float(band[1]):
+		return false
+	var step: Dictionary = FreeReach.step_for(gap, band, scale_k, steps, K.MOVES["fp_forward"])
+	if step.is_empty():
+		return false
+	_step(str(step["clip"]), "fp_forward", false, action + ("|body" if body else ""), PUNCH_STEP_SPEED)
+	return true
+
+
+## A punch queued behind the step in that closes its gap: thrown as the step's feet land.
+func _fire_pending() -> void:
+	var p := pending
+	if p == "":
+		return
+	_throw(p.get_slice("|", 0), p.ends_with("|body"), K.clip(p.get_slice("|", 0), p.ends_with("|body")))
+
+
+## A punch turns him first: the same pivot about a planted ball the idle turn takes, quick but never a teleport-spin.
+func _turn_to_mark() -> void:
+	var to := Vector3(bag.position.x - node.position.x, 0.0, bag.position.z - node.position.z)
+	if to.length() < 0.05:
+		return
+	var dy := angle_difference(node.rotation.y, atan2(to.x, to.z))
+	if absf(dy) < 0.01:
+		return
+	var down := FreeFeet.planted_balls(skel, feet)
+	var cap := FACE_MAX_RPS * 0.25
+	FreeFeet.pivot(node, clampf(dy, -cap, cap), down[0] if down.size() == 1 else node.global_position)
 
 
 ## --- the takes ---
@@ -186,6 +258,8 @@ func _play(clip: String, kind: String, action: String, join: Vector2 = Vector2.Z
 	# planted feet 6-7 mm and back over the cut, tools/walk6_foot.gd; the take meets itself within 1.3 mm).
 	var own := kind in ["step", "wait"] and str(take.get("clip", "")) == clip and str(take.get("kind", "")) == kind \
 			and (_at() if str(ap.current_animation) != "" else 99.0) >= float((steps.get(clip, {}).get("move_s", [0.0, 0.0]) as Array)[1]) - 0.002
+	if kind != "step":
+		pending = ""   # a punch waiting behind a step in: any take that is not that step drops it
 	_settle()
 	if str(ap.current_animation) == clip:
 		ap.stop()
@@ -243,6 +317,9 @@ func finished() -> void:
 	if kind == "block":
 		_play(K.GUARD_TAKES[2], "guard", "")
 		return
+	if kind == "step" and pending != "":
+		_fire_pending()   # the step in has played out: the punch it was taken for is thrown now
+		return
 	if clip == K.WAIT or clip == K.STILL:
 		wait()
 		return
@@ -264,11 +341,33 @@ func _next() -> bool:
 	var quick := bool(held.get("fp_quick", false))
 	var keys := held.duplicate()
 	var keep := float(bag.get("keep_m")) if bag.get("keep_m") != null else 0.42
-	if bool(keys.get("fp_forward", false)) and _gap() - 0.2 < keep + NEAR_M:
-		keys["fp_forward"] = false   # he would walk into the other man: the step in is not taken
+	var fix := _circle(keys)
+	# a step in that would carry him nearer the other man than the measured keep distance is not taken (the keep clamp
+	# would drag his planted feet): the step's own travel is measured (foot_db), scaled to this body's leg like the path
 	for a in ["fp_forward", "fp_back", "fp_left", "fp_right"]:
 		if bool(keys.get(a, false)) and not _room_for(a):
 			keys[a] = false          # nor through the ropes (a clamp would drag his planted feet)
+	var fwd := "fp_forward"
+	if bool(keys.get(fwd, false)):
+		var reach_m := 0.0
+		if _gap() > keep:
+			reach_m = FreeReach.travel_of(str(K.MOVES[fwd][1 if quick else 0]), steps) * scale_k
+		if _gap() - reach_m < keep + NEAR_M:
+			keys[fwd] = false        # he would walk into the other man: the step in is not taken
+	if fix != "":                    # a circle that has drifted: the step that brings the gap back with it
+		var way := "fp_forward" if fix == "in" else "fp_back"
+		var side := "fp_left" if bool(keys.get("fp_left", false)) else "fp_right"
+		var name := way + "|" + side
+		var room_m := FreeReach.travel_of(str(K.MOVES[way][0]), steps) * scale_k
+		var ok := bool(keys.get(side, false)) and _room_for(way)
+		if fix == "in":
+			ok = ok and _gap() - room_m >= keep + NEAR_M
+		if ok and FreeFeet.MIXED.has(name) and has(str(FreeFeet.MIXED[name][0])):
+			circle_fixes += 1
+			return _step(str(FreeFeet.MIXED[name][0]), name, quick)
+		if ok:
+			circle_fixes += 1
+			return _step(str(K.MOVES[way][0]), way, quick)
 	var diag := FreeFeet.diagonal(keys)
 	if FreeFeet.MIXED.has(diag) and has(str(FreeFeet.MIXED[diag][0])):
 		return _step(str(FreeFeet.MIXED[diag][0]), diag, quick)
@@ -280,6 +379,37 @@ func _next() -> bool:
 		if bool(keys.get(a, false)):
 			return _step(str(K.MOVES[a][1 if quick else 0]), a, quick)
 	return false
+
+
+## Circling keeps the gap (PRACTICE2, Part 2: "left and right circle him at a constant gap"). While a side key is held the
+## gap it started at is remembered; a step that has taken him further out or nearer than CIRCLE_M asks for the diagonal
+## that brings it back - the room's own mixed take (in + left, out + right) or one clean straight step in / out. He adjusts
+## his circle with his feet, the way a boxer does: nothing is slid. "in" / "out" / "" (no side key, or nothing to fix).
+## Is "circle him and keep the gap" what a side key means on the lens in front of him? On the shoulder lens (A) yes. On the
+## side-on lens the keys are read from the picture, so no (PRACTICE2b).
+func _circle_wanted() -> bool:
+	var l: Object = ring.lens if ring != null else null      # FreeLens is a RefCounted, not a Node
+	return l == null or str(l.get("mode")) == "A"
+
+
+func _circle(keys: Dictionary) -> String:
+	if not _circle_wanted():
+		circle_gap = -1.0
+		return ""
+	var left := bool(keys.get("fp_left", false)) and not bool(keys.get("fp_right", false))
+	var right := bool(keys.get("fp_right", false)) and not bool(keys.get("fp_left", false))
+	if not left and not right:
+		circle_gap = -1.0
+		return ""
+	if circle_gap < 0.0:
+		circle_gap = _gap()   # where this circle started
+		return ""
+	if bool(keys.get("fp_forward", false)) or bool(keys.get("fp_back", false)):
+		return ""             # he is walking in or out himself: the circle does not correct him
+	var drift := _gap() - circle_gap
+	if drift > CIRCLE_M:
+		return "in"
+	return "out" if drift < -CIRCLE_M else ""
 
 
 ## A step this way keeps him inside the ropes (with a step to spare).
@@ -298,12 +428,15 @@ func _gap() -> float:
 	return Vector2(bag.position.x - node.position.x, bag.position.z - node.position.z).length()
 
 
-## A step starts where its feet start to move (the weight shift before it is the take's lead-in).
-func _step(clip: String, a: String, quick: bool) -> bool:
+## A step starts where its feet start to move (the weight shift before it is the take's lead-in). `for_punch` = a punch
+## waiting behind this step (it is thrown as the step's feet land, FreeBoxer.tick); `speed_mul` = a lunge in a punch's service.
+func _step(clip: String, a: String, quick: bool, for_punch := "", speed_mul := 1.0) -> bool:
 	if not has(clip):
 		return false
 	var from := maxf(0.0, float((steps.get(clip, {}).get("move_s", [0.0, 0.0]) as Array)[0]) - STEP_LEAD_S)
-	_play(clip, "step", a, Vector2.ZERO, (QUICK_SPEED if quick else 1.0) * step_speed, from)
+	_play(clip, "step", a, Vector2.ZERO, (QUICK_SPEED if quick else 1.0) * step_speed * speed_mul, from)
+	pending = for_punch
+	take["for"] = for_punch   # a step in a punch's service names the punch it is taken for (probes and tests read it)
 	return true
 
 
@@ -322,10 +455,13 @@ func tick(delta: float) -> void:
 		_guard_up()
 	# a step key still down when this step's feet have landed (foot_db move_s[1]): the next step now, not after the settle
 	if kind == "step" and ap.current_animation_position >= float((steps.get(str(take.get("clip", "")), {}).get("move_s", [0.0, 99.0]) as Array)[1]):
-		for a in ["fp_forward", "fp_back", "fp_left", "fp_right"]:
-			if bool(held.get(a, false)) and not bool(held.get("fp_guard", false)):
-				_next()
-				break
+		if pending != "":
+			_fire_pending()   # the step in a punch needed took a step: the punch goes now (its band is under the glove)
+		else:
+			for a in ["fp_forward", "fp_back", "fp_left", "fp_right"]:
+				if bool(held.get(a, false)) and not bool(held.get("fp_guard", false)):
+					_next()
+					break
 	elif kind in ["wait", ""] and auto_turn and not _any_step_held() and absf(_off_mark()) > TURN_STEP_RAD:
 		_step(str(K.MOVES["fp_left" if _off_mark() > 0.0 else "fp_right"][0]), "turn", false)
 	# the take's hip travel since the last frame, at this body's leg length, along where he faces now (he may have pivoted)

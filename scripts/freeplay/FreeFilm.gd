@@ -17,7 +17,8 @@ const PLAN := [
 	["still", "2_lead_hook"], ["wait", 0.9],
 	["walk_to", 0.9], ["press", "fp_rear_hook"], ["wait", 1.6],
 	["walk_to", 0.7], ["press", "fp_uppercut"], ["wait", 0.75], ["still", "3_uppercut"], ["wait", 0.8],
-	["walk_to", 0.95], ["press", "fp_body"], ["wait", 1.2],
+	["walk_to", 0.95], ["hold", "fp_body_mod"], ["press", "fp_jab"], ["wait", 0.5], ["press", "fp_cross"],
+	["let", "fp_body_mod"], ["wait", 1.0],   # PRACTICE2: CTRL (fp_body_mod) + a punch is the body shot
 	["hold", "fp_back"], ["press", "fp_jab"], ["let", "fp_back"], ["wait", 1.0],
 	["hold", "fp_left"], ["wait", 2.6], ["let", "fp_left"], ["wait", 0.3], ["press", "fp_jab"], ["wait", 0.5],
 	["hold", "fp_guard"], ["wait", 1.0], ["still", "4_guard"], ["wait", 0.6], ["let", "fp_guard"], ["wait", 0.6],

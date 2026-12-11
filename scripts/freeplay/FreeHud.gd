@@ -16,6 +16,7 @@ var _card_left := CARD_S
 var dummy_line: Label
 var note: Label
 var _note_left := 0.0
+var _lens_tags: Dictionary = {}   # lens mode -> [its card tag, its card line]: the lens he is on is marked (S615b)
 
 
 ## A short line under the counter for 2 s (the camera's name when V changes it).
@@ -54,13 +55,38 @@ func setup(p: Control) -> void:
 	card.add_theme_stylebox_override("panel", _box())
 	add_child(card)
 	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 18)
+	grid.name = "CardGrid"
+	grid.columns = 3                       # PRACTICE2 (Part 4): the keys, what they do, the pad's own key - one table (FreeKeys.TABLE)
+	grid.add_theme_constant_override("h_separation", 16)
 	grid.add_theme_constant_override("v_separation", 2)
 	card.add_child(grid)
-	for row in (K.CARD_PRACTICE if practice else K.CARD):
-		grid.add_child(UI.label(str(row[0]), 18, UI.GOLD, "bold"))
-		grid.add_child(UI.label(str(row[1]), 18, Palette.TEXT))
+	var rows: Array = K.card_rows()
+	for i in rows.size():
+		var row: Array = rows[i]
+		grid.add_child(UI.label(str(row[0]), 17, UI.GOLD, "bold"))
+		grid.add_child(UI.label(str(row[1]), 17, Palette.TEXT))
+		grid.add_child(UI.label(str(row[2]), 17, UI.MUTED))
+		if i == 2:
+			# straight after the movement rows: WHAT THE MOVE KEYS MEAN ON EACH LENS (S615b, "the keys follow the picture")
+			# - both lines are on the card and the lens he is on is marked (FreeHud._text updates the mark when V switches)
+			for m in K.LENS_KEYS:
+				var tag := UI.label("", 16, UI.MUTED, "bold")
+				tag.name = "LensTag" + str(m)
+				var line := UI.label(str(K.LENS_KEYS[m]), 16, Palette.TEXT)
+				line.name = "LensLine" + str(m)
+				_lens_tags[str(m)] = [tag, line]
+				grid.add_child(tag)
+				grid.add_child(line)
+				grid.add_child(UI.label("V", 16, UI.MUTED))
+	if practice and not K.GAPS.is_empty():
+		# what the room cannot do yet, named on the card rather than faked (the brief: gaps are listed)
+		var gaps := UI.label("NO TAKE YET (not offered):  " + "   |   ".join(K.GAPS), 15, UI.AMBER)
+		gaps.name = "GapsText"
+		gaps.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		gaps.custom_minimum_size.x = 760
+		grid.add_child(gaps)
+		grid.add_child(UI.label("", 15, Palette.TEXT))
+		grid.add_child(UI.label("", 15, Palette.TEXT))
 	card.reset_size()
 	card.position = Vector2(36, 1080 - 36 - card.get_combined_minimum_size().y)
 	_text()
@@ -79,6 +105,24 @@ func toggle_card() -> void:
 	card.visible = not card.visible
 	card.modulate.a = 1.0
 	_card_left = CARD_S if card.visible else 0.0
+
+
+## What the card is actually showing (the test reads the shown labels, so the card cannot drift from the keys).
+func card_text() -> String:
+	var out: Array = []
+	for t in _labels(card):
+		out.append(t.text)
+	return "\n".join(out)
+
+
+func _labels(n: Node) -> Array:
+	var out: Array = []
+	for c in n.get_children():
+		if c is Label:
+			out.append(c)
+		else:
+			out.append_array(_labels(c))
+	return out
 
 
 func _process(delta: float) -> void:
@@ -100,6 +144,16 @@ func _process(delta: float) -> void:
 func _text() -> void:
 	if play == null or play.get("ring") == null or play.ring.get("boxer") == null:
 		return
+	if not _lens_tags.is_empty():
+		# which lens the room is on: its line on the card is marked, the other is quieted (V switches it live)
+		var now := str(play.ring.get("lens").mode) if play.ring.get("lens") != null else "A"
+		for m in _lens_tags:
+			var tag: Label = (_lens_tags[m] as Array)[0]
+			var line: Label = (_lens_tags[m] as Array)[1]
+			var on := str(m) == now
+			tag.text = ("->  CAMERA " if on else "      CAMERA ") + str(m)
+			tag.add_theme_color_override("font_color", UI.GOLD if on else UI.MUTED)
+			line.add_theme_color_override("font_color", Palette.TEXT if on else UI.MUTED)
 	var b = play.ring.boxer
 	counter.text = "PUNCHES %d    LANDED %d    %d A MINUTE" % [b.thrown, b.landed, roundi(b.per_minute())]
 	var d = play.ring.get("dummy")

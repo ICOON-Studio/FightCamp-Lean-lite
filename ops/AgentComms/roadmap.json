@@ -5690,7 +5690,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-11 13:10 board_sync",
+  "updated": "2026-12-11 15:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5979,15 +5979,9 @@
   "working_now": [
    {
     "title": "Four of your rule ideas measured one at a time: kept counters, pair returns, the corner at the bell, Seen it",
-    "who": "Opus 5.5 console worker (PC, terminal tab c8 of S614, RESUMED 11 Dec 07:40)",
+    "who": "Claude S616 (owner: \"do it here do not count on worker\") - lanes in terminal tabs c5 / c6, guard as a background job",
     "started": "2026-12-11T02:36",
     "run": "RULEIDEAS1"
-   },
-   {
-    "title": "The practice room you can actually play: every punch reaches, movement relative to the opponent, both cameras (V switches), punches on the mouse and pad buttons",
-    "who": "Ziva (Ziva Smart; Godot editor hidden in terminal tab c3 of the S615 session; chat \"PRACTICE2\" at http://127.0.0.1:7012/)",
-    "started": "2026-12-11T12:11",
-    "run": "PRACTICE2"
    },
    {
     "title": "Your build mapping measured (your \"yes take my mapping with your five changes\"): five attributes, cards that scale, the four fighters as presets, perks as abilities",
@@ -5996,10 +5990,34 @@
     "run": "NWMAP1"
    },
    {
-    "title": "The free Guard against a Guard that costs 1 breath",
-    "who": "Arena agent (cloud, free)",
+    "title": "The free Guard against a Guard that costs 1 breath (your \"yes measure the guard at 1 breath on arena\")",
+    "who": "Claude (S616) - node lane in terminal tab c4 of the S616 session (Arena part merged, PR 493)",
     "started": "2026-12-11T14:50",
     "run": "GUARDCOST1"
+   },
+   {
+    "title": "The run, round 2: a hard road skips healing, a tournament price, places with stakes, mouthguard +1 - the seven bars again",
+    "who": "Arena agent (cloud, free; chat 01a2651e-2d7b-7d5e-9089-e035a66a4262)",
+    "started": "2026-12-11T14:45",
+    "run": "RUNPROBE2"
+   },
+   {
+    "title": "On the fence: ground stays inside, a lean on the wire, a push on the Cage Cut, more step variations with lean and head movement (your C609)",
+    "who": "Opus 5.5 console worker (PC, terminal tab c1 of the S616 session)",
+    "started": "2026-12-11T14:47",
+    "run": "FENCE2"
+   },
+   {
+    "title": "The guard pull on the full instrument: 4,800 bouts an arm (CTL, A grip, ABC, ABC2) + the fixed-plan grid on CTL and ABC2",
+    "who": "Claude (S616) - two node lanes in terminal tabs c2 / c3 of the S616 session",
+    "started": "2026-12-11T14:57",
+    "run": "WRESTLE0B"
+   },
+   {
+    "title": "Four new fighters with full decks: Muay Thai, Judo, Karate, Sambo (your \"its ok to change the order\")",
+    "who": "Antigravity agy headless (free seat), background job of the S616 session",
+    "started": "2026-12-11T15:40",
+    "run": "ARTDECKS1"
    }
   ],
   "next": [
@@ -6953,6 +6971,11 @@
   },
   "done_recently": [
    {
+    "title": "The practice room rebuilt (v0.609.30, 16:17): every punch reaches (the uppercut lands), punches on the mouse, two cameras with V, keys that follow the picture - waiting for your hands",
+    "who": "Ziva + Claude (checked, merged, exported)",
+    "when": "2026-12-11"
+   },
+   {
     "title": "The run with branching roads measured: the roads matter only partly (a thinking player is champion 61% v 53% at random) - the tournament is always entered, the rest stop beats every other place, one item is too strong. Not ready for your board; four fixes named",
     "who": "Opus 5.5 console worker + Claude (merge)",
     "when": "2026-12-11"
@@ -7005,11 +7028,6 @@
    {
     "title": "Our 3D fighters behind the menus: a 20 s film in the cage, FILM / PAINTED / STILL in SETTINGS (v0.609.29, page + game)",
     "who": "Opus 5.5 console worker + Claude (merge)",
-    "when": "2026-12-11"
-   },
-   {
-    "title": "A rulebook for each researched game and for ours, as gold tabs on your ALL_CARDS Google Sheet",
-    "who": "Claude",
     "when": "2026-12-11"
    }
   ],
@@ -7099,64 +7117,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "Men walk to the fence (merged)",
-     "who": "agent"
-    },
-    {
-     "text": "Clinch built: critics 5, your call",
-     "who": "agent"
-    },
-    {
-     "text": "Career map with branches",
-     "who": "claude"
-    },
-    {
-     "text": "Menu film of our fighters (merged)",
-     "who": "agent"
-    },
-    {
-     "text": "Clinch: fix failed, cards only",
-     "who": "agent"
-    },
-    {
-     "text": "Rulebook tabs on your Sheet",
-     "who": "claude"
-    },
-    {
-     "text": "Run design + map look approved",
-     "who": "claude"
-    },
-    {
-     "text": "Career map redrawn (CAREERMAP2)",
-     "who": "claude"
-    },
-    {
-     "text": "Career map as a road (A)",
-     "who": "claude"
-    },
-    {
-     "text": "Career map painted (your pic, B)",
-     "who": "claude"
-    },
-    {
-     "text": "Run v 13 games + 28 events",
-     "who": "claude"
-    },
-    {
-     "text": "Open world: city/country/world",
-     "who": "claude"
-    },
-    {
-     "text": "Ground ladder words readable",
-     "who": "claude"
-    },
-    {
-     "text": "Builds round 3: fails at the top",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "PRACTICE on the main menu",
      "who": "claude"
     },
@@ -7187,6 +7147,56 @@
     {
      "text": "Run design measured: not yet",
      "who": "agent"
+    },
+    {
+     "text": "Men walk to the fence (merged)",
+     "who": "agent"
+    },
+    {
+     "text": "Clinch built: critics 5, your call",
+     "who": "agent"
+    },
+    {
+     "text": "Career map with branches",
+     "who": "claude"
+    },
+    {
+     "text": "Menu film of our fighters (merged)",
+     "who": "agent"
+    },
+    {
+     "text": "Clinch: fix failed, cards only",
+     "who": "agent"
+    },
+    {
+     "text": "Rulebook tabs on your Sheet",
+     "who": "claude"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "Takedown lands (no flying, C608)",
+     "who": "claude"
+    },
+    {
+     "text": "Fatigue tips fixed (TEXTFIX1)",
+     "who": "claude"
+    },
+    {
+     "text": "Rulebook tab on your Sheet",
+     "who": "claude"
+    },
+    {
+     "text": "CI: 2D art left out of import",
+     "who": "claude"
+    },
+    {
+     "text": "Briefs: RUNPROBE2, MENUFILM2",
+     "who": "claude"
+    },
+    {
+     "text": "Guard 1 breath: merged + control",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7228,6 +7238,22 @@
     },
     {
      "text": "ANSWERROW1: answers row probe",
+     "who": "claude"
+    },
+    {
+     "text": "Fence: lean, push, step variety",
+     "who": "agent"
+    },
+    {
+     "text": "Run round 2 (RUNPROBE2, Arena)",
+     "who": "agent"
+    },
+    {
+     "text": "Guard pull full sample (WRESTLE0B)",
+     "who": "claude"
+    },
+    {
+     "text": "Guard 1 breath full (GUARDCOST1)",
      "who": "claude"
     }
    ],
@@ -7357,15 +7383,7 @@
      "who": "claude"
     },
     {
-     "text": "Clinch measuring tool (cards only)",
-     "who": "agent"
-    },
-    {
      "text": "Run map screen (approved look)",
-     "who": "agent"
-    },
-    {
-     "text": "Fence: lean, clinch push",
      "who": "agent"
     },
     {
@@ -7373,23 +7391,15 @@
      "who": "claude"
     },
     {
-     "text": "Guard pull probe (WRESTLE0)",
-     "who": "claude"
-    },
-    {
-     "text": "Bent-arm punch fix (ARMSTRAIGHT1)",
-     "who": "claude"
-    },
-    {
-     "text": "Rulebook with checks (RULEBOOK2)",
-     "who": "claude"
-    },
-    {
      "text": "Your 7 card ideas (PROPCARDS1)",
      "who": "claude"
+    },
+    {
+     "text": "Menu film: hits, slow-mo KOs",
+     "who": "agent"
     }
    ],
-   "session": "S615",
+   "session": "S616",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [

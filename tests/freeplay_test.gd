@@ -10,9 +10,10 @@ extends SceneTree
 
 const FreePlay := preload("res://scripts/freeplay/FreePlay.gd")
 const K := preload("res://scripts/freeplay/FreeKeys.gd")
-const BRIEF_KEYS := {KEY_W: "fp_forward", KEY_S: "fp_back", KEY_A: "fp_left", KEY_D: "fp_right", KEY_SHIFT: "fp_quick",
-	KEY_J: "fp_jab", KEY_K: "fp_cross", KEY_U: "fp_lead_hook", KEY_I: "fp_rear_hook", KEY_O: "fp_uppercut", KEY_L: "fp_body",
-	KEY_SPACE: "fp_guard", KEY_H: "fp_keys", KEY_ESCAPE: "fp_back_out"}
+## PRACTICE2 (S615, Part 4): the room's keys are ONE table now (FreeKeys.TABLE) that also draws the on-screen card, so the
+## ruler is the table: every key and mouse button a row names must really be in the input map. The old letter keys that
+## threw punches or defended (J K U I O L P, Q E C R) are gone - a mouse button is a hand, E / Q / CTRL change the punch.
+const MOUSE_HAND_KEYS := [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]
 
 var failures := 0
 var fp: Control
@@ -43,15 +44,49 @@ func _initialize() -> void:
 		if not ring.KEEP.has(l):
 			_fail("a correction layer is on: " + str(l))
 	print("LAYERS on=", ring.layers_on())
-	# --- the keys ---
-	for key in BRIEF_KEYS:
-		var a: String = BRIEF_KEYS[key]
-		var found := false
+	# --- the keys: the one table, and nothing left of the letter keys it replaces ---
+	for row in K.TABLE:
+		var binds: Dictionary = row[3]
+		for a in binds:
+			var found := true
+			for part in ["key", "mouse", "joy", "axis"]:
+				if not binds[a].has(part):
+					continue
+				var one := false
+				for e in InputMap.action_get_events(a):
+					if part == "key" and e is InputEventKey and (e as InputEventKey).physical_keycode == binds[a][part]:
+						one = true
+					elif part == "mouse" and e is InputEventMouseButton and (e as InputEventMouseButton).button_index == binds[a][part]:
+						one = true
+					elif part == "joy" and e is InputEventJoypadButton and (binds[a][part] as Array).has((e as InputEventJoypadButton).button_index):
+						one = true
+					elif part == "axis" and e is InputEventJoypadMotion and (e as InputEventJoypadMotion).axis == binds[a][part][0] \
+							and is_equal_approx((e as InputEventJoypadMotion).axis_value, float(binds[a][part][1])):
+						one = true
+				found = found and one
+			if not found:
+				_fail("the card's row [%s] is not wired: %s on %s" % [row[0], a, str(binds[a])])
+	for a in K.PUNCHES.keys() + K.PRESS_KEYS:
+		if a == "fp_overhand":
+			continue          # F is the brief's own key for the overhand (the table's row); the hands are the mouse
 		for e in InputMap.action_get_events(a):
-			if e is InputEventKey and (e as InputEventKey).physical_keycode == key:
-				found = true
-		if not found:
-			_fail("key %s not on %s" % [OS.get_keycode_string(key), a])
+			if e is InputEventKey:
+				_fail("%s still has a letter key of its own: %s" % [a, OS.get_keycode_string((e as InputEventKey).physical_keycode)])
+	# the pad's chords are code, not the map: check the layout is what the card says
+	var chords := [[true, true, false, false, false, "fp_upper_l"], [false, false, true, true, false, "fp_uppercut"],
+		[false, false, false, true, true, "fp_overhand"], [false, true, false, false, false, "fp_jab"],
+		[false, false, false, true, false, "fp_cross"], [true, false, false, false, false, "fp_lead_hook"],
+		[false, false, true, false, false, "fp_rear_hook"]]
+	for c in chords:
+		var got: String = K.pad_punch(c[0], c[1], c[2], c[3], c[4])
+		if got != c[5]:
+			_fail("the pad's chord %s is %s, not %s" % [str(c).substr(0, 30), got, c[5]])
+	if K.mouse_punch("l", true, false, false) != "fp_lead_hook" or K.mouse_punch("r", false, true, false) != "fp_uppercut" \
+			or K.mouse_punch("r", false, false, false) != "fp_cross" or K.mouse_punch("l", false, false, true) != "fp_jab":
+		_fail("the mouse hands are not the card's (E hook, Q uppercut, the buttons jab / cross)")
+	if K.defence_of(true, false, false, false) != "fp_duck" or K.defence_of(false, false, true, false) != "fp_slip_l" \
+			or K.defence_of(true, true, false, false) != "":
+		_fail("SHIFT + a direction is not the card's defence")
 	var ap: AnimationPlayer = ring.boxers[0]["ap"]
 	var missing: Array = K.all_takes().filter(func(c): return not ap.has_animation(str(c)))
 	for a in K.PUNCHES:
@@ -83,7 +118,7 @@ func _initialize() -> void:
 	if absf(angle_difference(a0, _angle(node, ring.bag))) < deg_to_rad(4.0): _fail("A did not circle")
 	# --- every punch, twice ---
 	var pairs := [["fp_jab", false], ["fp_cross", false], ["fp_lead_hook", false], ["fp_rear_hook", false],
-		["fp_uppercut", false], ["fp_body", false], ["fp_jab", true], ["fp_cross", true]]
+		["fp_uppercut", false], ["fp_lead_hook", true], ["fp_jab", true], ["fp_cross", true]]
 	var thrown0: int = b.thrown
 	var pressed := 0
 	for pr in pairs:
@@ -91,10 +126,10 @@ func _initialize() -> void:
 		for attempt in 4:
 			_stand(ring, dist)
 			await _frames(2)
-			if pr[1]: b.hold("fp_back", true)
+			if pr[1]: b.hold(K.BODY_MOD, true)
 			b.press(str(pr[0]))
 			pressed += 1
-			if pr[1]: b.hold("fp_back", false)   # S let go at once: the punch is already thrown
+			if pr[1]: b.hold(K.BODY_MOD, false)   # let go at once: the punch is already thrown
 			var waited := 0
 			while not bool(b.take.get("hit_done", false)) and waited < 120:
 				await process_frame
