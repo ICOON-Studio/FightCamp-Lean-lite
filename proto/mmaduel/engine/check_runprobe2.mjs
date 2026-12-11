@@ -18,7 +18,7 @@ import { drawMap as drawMap1 } from './runprobe1/map.mjs';
 import { makeRouteBot as makeBot1 } from './runprobe1/bots.mjs';
 import { modsOf, newRP } from './runprobe1/world.mjs';
 import { drawMap2, checkMap2 } from './runprobe2/map2.mjs';
-import { playRP2 } from './runprobe2/play2.mjs';
+import { playRP2, mods2 } from './runprobe2/play2.mjs';
 import { makeRouteBot2, ROUTE_BOTS } from './runprobe2/bots2.mjs';
 
 const J = (u) => JSON.parse(readFileSync(new URL(u, import.meta.url), 'utf8'));
@@ -39,19 +39,29 @@ T('Q1', 'every lever off = RUNPROBE1 run, log and row byte for byte (READER, 50 
   }
   return { ok: same === 50, msg: same + '/50 runs equal' + (bad.length ? ' first ' + bad[0] : '') };
 });
-let nMap = 0;
-T('Q2', 'every lever off = RUNPROBE1 map byte for byte; every lever keeps the fork rule (1,000 seeds x 2 step lists)', () => {
-  const bad = [];
-  for (let s = 0; s < 1000; s++) for (const st of [RP2.steps, RP2.steps14]) {
+const N_MAP = +(process.env.Q_MAPS || 1000);
+let nMap = 0, bare12 = 0, bare14 = 0;
+T('Q2', 'every lever off = RUNPROBE1 map byte for byte; every lever keeps the fork rule and its own guarantee (' + N_MAP + ' seeds x 2 step lists)', () => {
+  const bad = [], left = { n: 0 };
+  const ARMS = { hardSkipsHeal: true, tourneyRoadBare: true, restOnePerMap: true, tourneyEntry: 0.5, restHeal: 0.9, placeCarry: true, mouthguardHead: 1 };
+  const ALLON = { hardSkipsHeal: true, tourneyRoadBare: true, restOnePerMap: true, tourneyEntry: 0.75, restHeal: 0.8, placeCarry: true, mouthguardHead: 1 };
+  const trials = Object.entries(ARMS).map(([k, v]) => [k, lev(k, v)]).concat([['all on', { ...RP2, levers: ALLON }]]);
+  for (let s = 0; s < N_MAP; s++) for (const st of [RP2.steps, RP2.steps14]) {
     const seed = hashSeed('p2', s), fid = F[s % 4];
     nMap++;
-    if (JSON.stringify(drawMap1(RP1, seed, fid, st)) !== JSON.stringify(drawMap2(OFF, seed, fid, st))) bad.push('map ' + s);
-    for (const [k, v] of Object.entries({ hardSkipsHeal: true, tourneyRoadBare: true, restOnePerMap: true, tourneyEntry: 0.5, restHeal: 0.9, placeCarry: true, mouthguardHead: 1 })) {
-      const b = checkMap2(lev(k, v), drawMap2(lev(k, v), seed, fid, st), st);
-      if (b.length) bad.push(k + ' ' + s + ': ' + b[0]);
+    const OFFM = drawMap1(RP1, seed, fid, st);
+    if (JSON.stringify(drawMap2(OFF, seed, fid, st)) !== JSON.stringify(OFFM)) bad.push('off map ' + s);
+    for (const [nm, RP] of trials) {
+      const M = drawMap2(RP, seed, fid, st);
+      const b = checkMap2(RP, M, st);
+      if (b.length) bad.push(nm + ' ' + s + ': ' + b[0]);
+      // the 12-step run draws the tournament stop as the step before the boss: the lever changes no map there
+      if (nm === 'tourneyRoadBare' && st === RP2.steps) { if (JSON.stringify(M) !== JSON.stringify(OFFM)) bad.push('bare changed the 12-step map ' + s); bare12++; }
+      // a hard fight's road moved off the heal or (a step of two heals) left as drawn - COUNTED, never silent
+      if (nm === 'hardSkipsHeal' && JSON.stringify(M) === JSON.stringify(OFFM)) left.n++;   // no hard road reached a heal
     }
   }
-  return { ok: !bad.length, msg: nMap + ' maps x 8 arms, ' + bad.length + ' broken ' + bad.slice(0, 2).join(' ') };
+  return { ok: !bad.length, msg: nMap + ' maps x ' + trials.length + ' arms, ' + bare12 + ' 12-step maps unchanged by tourneyRoadBare, ' + left.n + ' maps where a hard road reached no heal, ' + bad.length + ' broken ' + bad.slice(0, 2).join(' ') };
 });
 T('Q3', 'hardSkipsHeal on = no rest / doctor on any stop a hard fight leads to (1,000 drawn maps)', () => {
   let n = 0, hard = 0; const bad = [];
@@ -79,16 +89,16 @@ T('Q5', 'placeCarry: what a place gave is in the bout content of every later bou
   return { ok, msg: 'art ' + early.art + '/' + champ.art + ' perk ' + early.thr.IQ4 + '/' + champ.thr.IQ4 };
 });
 T('Q6', 'mouthguardHead: the guard is +2 head off, +1 head on', () => {
-  const mk = (RP, n) => { const run = newRP(C, RR, RP, F[0], 12); run.items = ['guard']; return modsOf(RP, run, false).zones.head; };
-  const off = mk(OFF, 2), on = mk(lev('mouthguardHead', 1), 1);
+  const mk = (RP) => { const run = newRP(C, RR, RP, F[0], 12); run.items = ['guard']; return mods2(RP, run, false).zones.head; };
+  const off = mk(OFF), on = mk(lev('mouthguardHead', 1));
   return { ok: off === 2 && on === 1, msg: off + ' head off, ' + on + ' head on' };
 });
 T('Q7', 'a run is reproducible from its seed; the tournament entry fee is the key share of the purse', () => {
   const f = (s, RP) => { const r = playRP2(C, RR, RP, W, F[2], s, makeRouteBot2('READER', RP, 3), { finals: 1 }); return JSON.stringify([r.path, r.results, r.deck, r.cash, r.h, r.tEntry || 0]); };
   const a = f(4242, OFF), b = f(4242, OFF), c = f(4243, OFF);
   const P = lev('tourneyEntry', 0.5); let fee = 0, n = 0;
-  for (let k = 0; k < 4; k++) { const r = playRP2(C, RR, P, W, F[k % 4], hashSeed('q7', k), makeRouteBot2('READER', P, k), { finals: 1 }); if (r.path.includes('tourney')) { n++; fee = r.tEntry; } }
-  return { ok: a === b && a !== c && (n === 0 || fee === Math.round(0.5 * OFF.tournament.purse)), msg: 'entry $' + fee + ' on ' + n + '/4 runs' };
+  for (let k = 0; k < 12; k++) { const r = playRP2(C, RR, P, W, F[k % 4], hashSeed('q7', k), makeRouteBot2('RANDOM', P, k), { finals: 1 }); if (r.path.includes('tourney')) { n++; fee = r.tEntry; } }
+  return { ok: a === b && a !== c && n > 0 && fee === Math.round(0.5 * OFF.tournament.purse), msg: 'entry $' + fee + ' on ' + n + '/12 runs' };
 });
 T('Q8', 'every lever on: no cap breached, no health under the floor, 8 bouts (9 with the tournament)', () => {
   const ALL = { ...RP2, levers: { hardSkipsHeal: true, tourneyRoadBare: true, tourneyEntry: 0.5, restHeal: 0.9, restOnePerMap: true, placeCarry: true, mouthguardHead: 1 }, reader: { ...RP2.reader, r1WinShort: 1.5, r1WinLong: 1.5, carryFactor: 3 } };
