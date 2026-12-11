@@ -196,10 +196,12 @@ export function makeDefender({ reads = true, oracle = false, clBlind = false } =
 }
 
 // ---------------- the bots ----------------
-export function makeLookahead(seed, { k1 = 3, k2 = 8, top = 6, reads = true, oracle = false, react = true, readW, clBlind = false } = {}) {
+export function makeLookahead(seed, { k1 = 3, k2 = 8, top = 6, reads = true, oracle = false, react = true, readW, clBlind = false, planAgainstReader = false } = {}) {
   const rng = makeRng(seed), def = makeDefender({ reads: reads && !oracle, oracle, clBlind });
   const sim = (st, ...x) => (st.rules.clinch1 ? simulateCL(st, ...x, clBlind) : simulate(st, ...x)); // CLINCH1: the clinch values (none for the blind arm)
-  const simDef = tellDefender();
+  // CLINCHTOOL1: diagnostic only. The attack planner can model the opponent's belief-based reaction policy;
+  // default remains the historical tell-only defender, so all existing bouts are unchanged.
+  const simDef = planAgainstReader ? makeDefender({ reads: false }) : tellDefender();
   return {
     name: clBlind ? 'LOOKAHEAD_CLBLIND' : oracle ? 'LOOKAHEAD_ORACLE' : reads ? 'LOOKAHEAD' : 'LOOKAHEAD_NOREAD',
     commit(st, pi) {
