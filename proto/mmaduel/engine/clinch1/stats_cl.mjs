@@ -5,7 +5,7 @@
 //   cutMax[p]: his worst cut grade;  cutOpen: cuts opened;  kdKnee: knockdowns by a Knee to the Head
 import { X } from './load_cl.mjs';
 export const NEW = new Set(X.cards.map((c) => c.id));
-const EV = new Set(['GRIP', 'GRIP_LOST', 'GRIP_TAKEN', 'GRIP_SLIP', 'REF_BREAK', 'CLINCH_IN', 'CLINCH_BREAK', 'BREAK_FAIL', 'TRAP', 'TRAP_HIT', 'DOCTOR', 'CORNER', 'KNEE_BREATH', 'BACK_GIVEN', 'POSTURE']);
+const EV = new Set(['GRIP', 'GRIP_LOST', 'GRIP_TAKEN', 'GRIP_SLIP', 'REF_BREAK', 'CLINCH_IN', 'CLINCH_BREAK', 'BREAK_FAIL', 'TRAP', 'TRAP_HIT', 'DOCTOR', 'CORNER', 'KNEE_BREATH', 'BACK_GIVEN', 'POSTURE', 'FAKE', 'FAKE_PAYS', 'GUILLOTINE']);
 export function clFields(st) {
   const o = { acts: [0, 0], cl: [0, 0], cards: {}, dmg: {}, ev: {}, cutMax: [0, 0], cutOpen: 0, kdKnee: 0 };
   let last = null;

@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;background:#16181d;font-family:Segoe UI,Arial,sans-serif;color:#eee;overflow:hidden;position:relative}
+.top{position:absolute;left:0;right:0;top:0;height:92px;background:#20232a;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:2px solid #333}
+.who{display:flex;gap:18px;align-items:center}.name{font-size:26px;font-weight:700}
+.bar{width:260px;height:14px;background:#333;border-radius:7px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%}
+.cut{display:inline-block;background:#b3261e;color:#fff;font-weight:700;border-radius:14px;padding:3px 12px;font-size:16px;margin-left:10px}
+.rd{font-size:22px;color:#bbb}
+.stage{position:absolute;left:40px;top:112px;width:1000px;height:540px;background:radial-gradient(#3a3f48,#1d2026);border-radius:14px;border:2px solid #333}
+.grip{position:absolute;left:30px;top:24px;background:#f2c94c;color:#222;border-radius:10px;padding:12px 18px;font-size:22px;font-weight:700}
+.grip small{display:block;font-size:16px;font-weight:500}
+.fence{position:absolute;right:30px;top:24px;background:#3d5a80;border-radius:10px;padding:12px 18px;font-size:18px}
+.men{position:absolute;left:330px;top:95px}
+.feel{position:absolute;left:30px;bottom:24px;width:940px;background:#262a31;border:2px dashed #7fb069;border-radius:10px;padding:14px 18px;font-size:19px;line-height:1.45}
+.feel b{color:#7fb069}
+.strip{position:absolute;left:1070px;top:112px;width:810px;height:540px;background:#20232a;border-radius:14px;border:2px solid #333;padding:22px}
+h2{font-size:22px;color:#aaa;letter-spacing:1px;margin-bottom:14px}
+.qs{display:flex;gap:16px;margin-bottom:22px}
+.q{width:180px;height:150px;border-radius:12px;background:#2c3038;border:3px solid #555;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:56px;font-weight:800}
+.q span{font-size:17px;font-weight:700;margin-top:6px;color:#f2994a}
+.q.rev{border-color:#7fb069;background:#25331f}.q.rev span{color:#7fb069}.q.rev em{font-size:24px;font-style:normal}
+.q.na{opacity:.45}.q.na span{color:#999}
+.live{background:#2a2e36;border-radius:12px;padding:16px 18px}
+.live h3{font-size:19px;margin-bottom:10px;color:#f2c94c}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid #3a3e46;font-size:19px}
+.row .p{font-weight:800;width:70px;text-align:right}
+.row .a{color:#8ab4f8;width:280px}
+.hand{position:absolute;left:40px;top:672px;right:40px;height:300px;background:#20232a;border-radius:14px;border:2px solid #333;padding:18px 22px}
+.cards{display:flex;gap:16px}
+.c{width:205px;height:220px;border-radius:12px;background:#2f343d;border:3px solid #666;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.c .t{font-size:20px;font-weight:800}.c .k{font-size:15px;color:#aaa}.c .d{font-size:16px;line-height:1.3}
+.c .o{font-size:26px;font-weight:800;color:#7fb069}
+.c.ans{border-color:#8ab4f8}.c.exit{border-color:#e07a5f}.c.grey{opacity:.4}
+.c.best{box-shadow:0 0 0 4px #7fb069 inset}
+.foot{position:absolute;left:40px;right:40px;bottom:20px;font-size:17px;color:#999;display:flex;justify-content:space-between}
+.tag{position:absolute;background:#fff;color:#111;font-size:15px;font-weight:700;padding:4px 9px;border-radius:6px}
+</style></head><body>
+<div class="top">
+ <div class="who"><div><div class="name">YOU - Pressure Boxer</div><div class="bar"><i style="width:62%;background:#e74c3c"></i></div></div><span class="cut">CUT 1 - answers to the head -1</span></div>
+ <div class="rd">ROUND 2 &middot; HIS TURN &middot; IN THE CLINCH</div>
+ <div class="who"><div style="text-align:right"><div class="name">HIM - Range Kickboxer</div><div class="bar"><i style="width:48%;background:#e74c3c"></i></div></div></div>
+</div>
+<div class="stage">
+ <div class="grip">HIS HEAD CONTROL<small>held 1 of 3 of your turns &middot; his knees +2</small></div>
+ <div class="fence">ON THE FENCE<br><small>your break -2</small></div>
+ <svg class="men" width="340" height="300" viewBox="0 0 340 300">
+  <circle cx="120" cy="60" r="34" fill="#c9a27e"/><rect x="88" y="95" width="64" height="120" rx="20" fill="#3b6fb6"/>
+  <circle cx="215" cy="70" r="34" fill="#a57c5b"/><rect x="183" y="105" width="64" height="120" rx="20" fill="#b3261e"/>
+  <path d="M230 110 L150 70 M200 110 L145 55" stroke="#a57c5b" stroke-width="16" stroke-linecap="round"/>
+  <text x="70" y="250" fill="#8ab4f8" font-size="18">you (held)</text><text x="190" y="260" fill="#f28b82" font-size="18">him (grip)</text>
+ </svg>
+ <div class="feel"><b>FEEL (clinch read, earned):</b> your Pummel half-stopped his grip last turn, so you FEEL his weight: <b>his hips are back</b> - a dump is less likely this turn. A Clinch-5 fighter feels one more. <br>The grip and the fence are public; <b>which threat he throws is not</b>.</div>
+</div>
+<div class="strip">
+ <h2>HIS ? STRIP - in the clinch it says only ATTACK</h2>
+ <div class="qs">
+  <div class="q">?<span>ATTACK</span></div>
+  <div class="q rev"><em>READ</em><span>KNEE TO THE HEAD</span></div>
+  <div class="q na">-<span>NO ATTACK</span></div>
+ </div>
+ <div class="live"><h3>WHAT HIS HEAD CONTROL CAN DO - one answer for his turn</h3>
+  <div class="row"><span>Knee to the Head (4 dmg, crit = down)</span><span class="a">Cross-Face Frame</span><span class="p">READ</span></div>
+  <div class="row"><span>Plum Dump (scored takedown, -2 breath)</span><span class="a">Hips Back</span><span class="p">20%</span></div>
+  <div class="row"><span>Re-grip to front headlock</span><span class="a">Pummel (steals the grip)</span><span class="p">35%</span></div>
+  <div class="row"><span>Wrong answer</span><span class="a">his NEXT clinch card +1</span><span class="p" style="color:#e07a5f">cost</span></div>
+ </div>
+</div>
+<div class="hand">
+ <h2>YOUR ANSWER - one card for his whole turn (green ring = the read says this one)</h2>
+ <div class="cards">
+  <div class="c ans best"><div><div class="t">Cross-Face Frame</div><div class="k">answer &middot; clinch</div></div><div class="d">stops a KNEE. Full stop breaks his head control and you keep the frame.</div><div class="o">SURE STOP</div></div>
+  <div class="c ans"><div><div class="t">Hips Back</div><div class="k">answer &middot; clinch</div></div><div class="d">stops a dump, trip or snap-down. Loses to the knee.</div><div class="o" style="color:#ccc">v dump only</div></div>
+  <div class="c ans"><div><div class="t">Pummel</div><div class="k">answer &middot; Clinch stat</div></div><div class="d">stops a re-grip; full stop TAKES the underhook for you.</div><div class="o" style="color:#ccc">v grip only</div></div>
+  <div class="c exit"><div><div class="t">Frame and Break</div><div class="k">your turn &middot; 2 breath</div></div><div class="d">safe exit to CLOSE. A card for your turn, not an answer.</div><div class="o" style="color:#e07a5f">break 38%</div></div>
+  <div class="c exit"><div><div class="t">Push Off</div><div class="k">your turn &middot; 1 breath</div></div><div class="d">to kick range. If he armed an elbow face down, you eat it.</div><div class="o" style="color:#e07a5f">break 52%</div></div>
+  <div class="c grey"><div><div class="t">Basic Cover</div><div class="k">answer</div></div><div class="d">does nothing against a grip's own threat (grey: "his head control beats cover").</div><div class="o" style="color:#888">0%</div></div>
+  <div class="c"><div><div class="t">TAKE IT</div><div class="k">no answer</div></div><div class="d">keep the card for a bigger turn. The knee lands at 71%.</div><div class="o" style="color:#ccc">keep hand</div></div>
+ </div>
+</div>
+<div class="foot"><span>Critic A's 10/10 clinch: band hidden + three live threats per grip, each with its own answer; a wrong answer feeds his next card; FEEL earned by fighting his grip.</span><span>Reads left: 1 &middot; Breath 5/9</span></div>
+</body></html>

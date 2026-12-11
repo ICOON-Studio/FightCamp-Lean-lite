@@ -28753,6 +28753,19 @@
    "title": "Our 3D fighters behind the menus: a looping film in the cage, on the page and in the game",
    "brief": "ops/research/TASK_MENUFILM1.md",
    "note": "merged S614 (v0.609.29): a 20 s looping film of our men in the cage behind the menus, page + game; SETTINGS > Menu background FILM / PAINTED / STILL"
+  },
+  {
+   "id": "CLINCH1B",
+   "status": "done",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, terminal tab c2 of S614)",
+   "worktree": "E:/FightCamp/wt/clinch1",
+   "branch": "clinch1b",
+   "started": "2026-12-11T00:18",
+   "eta": "4-7 h",
+   "title": "The clinch's one untested fix: inside the clinch the ? no longer says STRIKE or GRAPPLE - measured, then two fresh critics",
+   "brief": "ops/research/TASK_CLINCH1B.md",
+   "note": "merged S614 aa00f1215 (off): the fix FAILED - premium 1.0 / 0.1 / 0.1 (bar 5); cards only 7 of 9 gates, critics 5.5 / 4; board Q-S294-465; scope ops/research/CLINCH_SCOPE_S614.md"
   }
  ],
  "KNOWBUILD1": {

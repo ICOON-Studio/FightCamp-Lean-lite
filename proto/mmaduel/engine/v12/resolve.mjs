@@ -255,7 +255,7 @@ function special(st, a, c) {
     case 'PIVOT_OUT': st.cage = { on: -1, n: 0 }; logEv(st, 'PIVOT_OUT', { p: a }); break;
     case 'TIE_UP': tieUp(st, a); break; // ANSWERROW1 BA: Tie Him Up (a basic only in its arms)
     case 'STUDY': earnRead(st, a, 'study', c.amount || 1); break;
-    case 'BREAK_ELBOW': CL.armTrap(st, a); break; // CLINCH1: Elbow on the Break (content_clinch1 only) // READCARD1: the Read card (content_v14 only)
+    case 'BREAK_ELBOW': CL.armTrap(st, a, c); break; // CLINCH1: Elbow on the Break (content_clinch1 only) // READCARD1: the Read card (content_v14 only)
   }
 }
 

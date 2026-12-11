@@ -15,10 +15,10 @@ const hpSum = (st) => st.f[0].head + st.f[0].body + st.f[0].legs + st.f[1].head 
 const pressured = (st, pi) => !!st.rules.cage && st.cage.on === pi && st.cage.n >= 1;
 
 export function init(st) {
-  st.cl = { grip: null, idle: 0, fails: [0, 0], cut: [0, 0], grew: [-1, -1], trap: [0, 0], back: [0, 0], space: [0, 0], setup: [0, 0], work: false, hp0: 0, won: {} };
+  st.cl = { grip: null, idle: 0, fails: [0, 0], cut: [0, 0], grew: [-1, -1], trap: [0, 0], back: [0, 0], space: [0, 0], setup: [0, 0], work: false, hp0: 0, won: {}, fake: [0, 0], face: [0, 0] };
 }
 export const clone = (c) => ({ ...c, grip: c.grip && { ...c.grip }, fails: c.fails.slice(), cut: c.cut.slice(), grew: c.grew.slice(),
-  trap: c.trap.slice(), back: c.back.slice(), space: c.space.slice(), setup: (c.setup || [0, 0]).slice(), won: { ...c.won } });
+  trap: c.trap.slice(), back: c.back.slice(), space: c.space.slice(), setup: (c.setup || [0, 0]).slice(), won: { ...c.won }, fake: (c.fake || [0, 0]).slice(), face: (c.face || [0, 0]).slice() });
 export const gripOf = (st) => (st.cl && st.clinch ? st.cl.grip : null);
 const setGrip = (st, who, kind, why) => { st.cl.grip = { who, kind, age: 0 }; log(st, why, { p: who, kind }); };
 
@@ -106,8 +106,9 @@ export function answered(st, a, rc, c) {
   if (rc.takeGrip && c.grip && st.clinch) { setGrip(st, d, rc.takeGrip, 'GRIP_TAKEN'); st.cl.work = true; scoreGrip(st, d, rc.takeGrip); return; } // a Pummel that takes the grip scores it (critic B)
   if (g && g.who === a) { g.who = -1; g.kind = 'TIE'; g.age = 0; log(st, 'GRIP_LOST', { p: a, by: rc.id }); }
 }
-// a control card succeeded (after goTo): a grip card sets its grip; the judges count a grip won once per kind per man per clinch
+// a control card succeeded (after goTo): a grip card sets its grip; the judges count a grip won once per kind per man per round
 export function ctlOK(st, a, c) {
+  if (c.subStart && st.ground) { st.sub = { att: a, progress: c.subStart, type: c.sub || 'NECK' }; log(st, 'GUILLOTINE', { p: a }); } // CLINCH1B 2a: the standing guillotine pulls guard with the choke on
   if (c.dumpSta) { const o = st.f[1 - a]; o.sta = Math.max(0, o.sta - c.dumpSta); log(st, 'DUMP', { p: a }); } // Plum Dump: he hits the floor and gets up winded
   if (!c.grip || !st.clinch) return;
   setGrip(st, a, c.grip, 'GRIP');
@@ -128,7 +129,11 @@ export function broke(st, a, c, ok) {
   const A = K(st, 'trapHit', 1) + o.s.accuracy + pm(o.s.speed), D = f.s.defense + pm(f.s.defense);
   return { hit: Math.max(35, Math.min(90, 68 + 7 * (A - D))), dmg: Math.max(0, (tc.trapDmg || 3) + pm(o.s.power)), card: { id: 'break_elbow', cut: tc.cut || 50 } };
 }
-export function armTrap(st, a) { if (st.clinch) { st.cl.trap[a] = 1; log(st, 'TRAP', { p: a }); } }
+export function armTrap(st, a, c) {
+  if (!st.clinch) return;
+  if (c && c.fake) { st.cl.fake[a] = 1; log(st, 'FAKE', { p: a }); } else { st.cl.trap[a] = 1; log(st, 'TRAP', { p: a }); }
+  if (K(st, 'trapHidden', 0)) st.cl.face[a] = 1; // CLINCH1B 2b: a face-down setup - he sees a card, never which one (sim_cl.mjs deals it)
+}
 // gripNoCover: an attack that needs a grip (Knee to the Head, Trip, Snap-Down, Go Behind) cannot be met by Basic Cover or the Guard
 // (1: no basic answer at all; 2: only Basic Cover and the Guard are barred - the specialist basics of round 2 stay)
 export function gripOpts(st, d, opts, c) {
@@ -143,7 +148,10 @@ export const readCost = (st, d) => (st.cl.cut[d] >= 2 ? 2 : 1);
 export function turnStart(st, a) {
   const g = gripOf(st);
   st.cl.hp0 = hpSum(st); st.cl.trap[a] = 0; st.cl.work = false;
+  if (st.rules.clinchBand) st.cl.bandHide = !!st.clinch; // CLINCH1B: a turn begun in the clinch keeps its ? to ATTACK only (view.mjs)
   st.cl.setup = [0, 0]; if (g && g.who === a && K(st, 'setup', 1)) { st.cl.setup[a] = 1; log(st, 'SETUP', { p: a, kind: g.kind }); } // the grip kept through his turn sets up this one
+  if (st.cl.fake && st.cl.fake[a]) { if (st.clinch) { st.cl.setup[a] = 1; log(st, 'FAKE_PAYS', { p: a }); } st.cl.fake[a] = 0; } // CLINCH1B 2b: he stayed for the Frame Fake - the faker's next clinch work is set up
+  if (st.cl.face) st.cl.face[a] = 0;
 }
 // blood in the eye: a cut man answers head shots worse
 export const sightMinus = (st, di, zone) => (zone === 'HEAD' && st.cl.cut[di] >= 1 ? K(st, 'cutSight', 1) : 0);
@@ -173,7 +181,7 @@ export function bell(st) {
     }
   }
   if (K(st, 'cornerClose', 0)) for (const p of [0, 1]) if (cl.cut[p] === 2) { cl.cut[p] = 1; log(st, 'CORNER', { p, g: 1 }); }
-  cl.trap = [0, 0]; cl.back = [0, 0]; cl.space = [0, 0];
+  cl.trap = [0, 0]; cl.back = [0, 0]; cl.space = [0, 0]; if (cl.fake) { cl.fake = [0, 0]; cl.face = [0, 0]; }
   return false;
 }
 
@@ -186,6 +194,7 @@ export function value(st, me) {
   const late = st.round >= st.rules.rounds ? 0.4 : 1; // a grade-3 cut in the last round is no doctor's stop
   v += late * (w.cut[cl.cut[o]] - w.cut[cl.cut[me]]);
   v += w.trap * (cl.trap[me] - cl.trap[o]);
+  if (cl.fake) v += (w.fake != null ? w.fake : w.trap) * (cl.fake[me] - cl.fake[o]); // CLINCH1B 2b: a Frame Fake set is worth its setup
   return v;
 }
 // the extra harm of a head strike c by a on a cut man (or a cut it may open), for the aware defender

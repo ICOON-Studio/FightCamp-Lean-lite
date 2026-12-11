@@ -6,17 +6,19 @@
   "id": "S614",
   "owner": "claude",
   "updated": "2026-12-11",
-  "summary": "S614: his two board answers acted on - Q-461 'painted map but i do not see any brances for choices' -> the painted career map redrawn WITH BRANCHES (docs/careermap3/city.png, three lit roads from every stop, each a card; asked again as Q-464); Q-462 'Roguelike run first' -> docs/CAREERMODES1_DESIGN.md, ONE unmeasured design (8 fights + 4 stops over city / country / world, the fork rule, eight kinds of place, gear, events, menus, loops and caps) + its probe brief RUNPROBE1. Collected and merged: CAGEWALK1 (the 3D pair walks to the fence and back, takedown inside the cage, ground camera B clear; v0.609.28) and CLINCH1 (off by default; four critics 5-5.5 under the bar 7 -> board Q-463 keep it or cut it). Launched: NWGREY4 (builds on one budget), CLINCH1B (the critics' first fix measured, then two critics), MENUFILM1 (our 3D fighters behind the menus). His answer in chat to Q-463: 'Keep, try one fix' - the clinch stays; CLINCH1B is that fix. Later in S614: his 'Yes, add ours' and 'can you add a rulebook for each game we researched on the google sheet' -> seven gold rules tabs in the ALL_CARDS Google Sheet (six researched games + Puncher's Chance, docs/allcards/build_rulebooks.py); MENUFILM1 collected and merged (a 20 s film of our men in the cage behind the menus, FILM / PAINTED / STILL, v0.609.29); RUNPROBE1 launched.",
+  "summary": "S614: his two board answers acted on - Q-461 'painted map but i do not see any brances for choices' -> the painted career map redrawn WITH BRANCHES (docs/careermap3/city.png, three lit roads from every stop, each a card; asked again as Q-464); Q-462 'Roguelike run first' -> docs/CAREERMODES1_DESIGN.md, ONE unmeasured design (8 fights + 4 stops over city / country / world, the fork rule, eight kinds of place, gear, events, menus, loops and caps) + its probe brief RUNPROBE1. Collected and merged: CAGEWALK1 (the 3D pair walks to the fence and back, takedown inside the cage, ground camera B clear; v0.609.28) and CLINCH1 (off by default; four critics 5-5.5 under the bar 7 -> board Q-463 keep it or cut it). Launched: NWGREY4 (builds on one budget), CLINCH1B (the critics' first fix measured, then two critics), MENUFILM1 (our 3D fighters behind the menus). His answer in chat to Q-463: 'Keep, try one fix' - the clinch stays; CLINCH1B is that fix. Later in S614: his 'Yes, add ours' and 'can you add a rulebook for each game we researched on the google sheet' -> seven gold rules tabs in the ALL_CARDS Google Sheet (six researched games + Puncher's Chance, docs/allcards/build_rulebooks.py); MENUFILM1 collected and merged (a 20 s film of our men in the cage behind the menus, FILM / PAINTED / STILL, v0.609.29); RUNPROBE1 launched. CLINCH1B collected and merged (off): his one fix FAILED (premium 1.0 of 5), cards only balances better (7 of 9 gates) -> board Q-465, METHOD + CLINCH_SCOPE_S614; RULEIDEAS1 (his 'Yes, brief those four') launched into its slot.",
   "last_working_commit": "Lean fbb96c0f1",
   "verified_playable": "Builds/FightCamp.exe v0.609.29 built Fri 11 Dec 01:33 (the fence walk + the menu film); on main before it: mmaduel_screen 3894/0, mmaduel_data_sync 17 PASS, md_cagewalk failures=0, md_ground3d 0 failures, check_web 15174/15174, check_kd20 19/19, check_clinch1 38/38.",
-  "next_action": "Collect NWGREY4 (wt/nwgrey1, tab c1), CLINCH1B (wt/clinch1, tab c2) and RUNPROBE1 (wt/runprobe1, tab c4) when they land; act on his board answer Q-S294-464 (the branched map look) and his eye on the menu film (FILM v PAINTED v free footage); after RUNPROBE1 passes + two critics at 7, the run design goes to his board, then RUNMAP1; wt/cage3d1 is free for the next 3D item (the fence: a lean on the wire, a clinch-push take on the Cage Cut).",
+  "next_action": "Collect NWGREY4 (wt/nwgrey1, tab c1), RULEIDEAS1 (wt/ruleideas1, tab c5) and RUNPROBE1 (wt/runprobe1, tab c4) when they land; act on his board answer Q-S294-464 (the branched map look) and his eye on the menu film (FILM v PAINTED v free footage); after RUNPROBE1 passes + two critics at 7, the run design goes to his board, then RUNMAP1; wt/cage3d1 is free for the next 3D item (the fence: a lean on the wire, a clinch-push take on the Cage Cut).",
   "next_acceptance": "The 3D fight he plays in the .exe: a man on the fence stands on the fence (v0.609.28); his eye closes it. The run: forks that measure as decisions before any screen.",
-  "incomplete_blocked": "The fence: no lean on the wire, no clinch-push take on the Cage Cut, later ground moves near the fence not re-checked. ARMSTRAIGHT 88 v 90 (pre-existing). The clinch is OFF: depth 5-5.5, thinking premium 1.2 (bar 5). The run design is unmeasured. The low kick's foot stops ~10 cm short of his leg on a blocked kick.",
+  "incomplete_blocked": "The fence: no lean on the wire, no clinch-push take on the Cage Cut, later ground moves near the fence not re-checked. ARMSTRAIGHT 88 v 90 (pre-existing). The clinch is OFF: the grip read measured 1.0 of 5 after his one fix; cards only 7 of 9 gates, depth 5.5 / 4; its instrument cannot see a clinch read (CLINCH_SCOPE_S614). The run design is unmeasured. The low kick's foot stops ~10 cm short of his leg on a blocked kick.",
   "awaiting_operator": [
    "Q-S294-464 the painted career map with branches: is this the look",
    "in chat (10 Dec): which game's map he pictures; is the country layer the fighter's home country",
    "his eye at 8787/review: the fence stills and walk film (docs/cagewalk1), the branched map",
-   "his eye on the menu film: FILM v PAINTED, or try free footage next (his Q-S294-452)"
+   "his eye on the menu film: FILM v PAINTED, or try free footage next (his Q-S294-452)",
+   "in chat: his build mapping (docs/NWMAP1_OWNER_MAPPING.md) - take it with Claude's five changes into one probe after NWGREY4?",
+   "Q-S294-465 the clinch after the failed fix: cards only + fix the measuring / cut it all / another grip round"
   ]
  },
  "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
@@ -2767,7 +2769,7 @@
    "id": "S614",
    "date": "2026-12-11",
    "model": "Fable 5.2",
-   "summary": "S614: his two board answers acted on - Q-461 'painted map but i do not see any brances for choices' -> the painted career map redrawn WITH BRANCHES (docs/careermap3/city.png, three lit roads from every stop, each a card; asked again as Q-464); Q-462 'Roguelike run first' -> docs/CAREERMODES1_DESIGN.md, ONE unmeasured design (8 fights + 4 stops over city / country / world, the fork rule, eight kinds of place, gear, events, menus, loops and caps) + its probe brief RUNPROBE1. Collected and merged: CAGEWALK1 (the 3D pair walks to the fence and back, takedown inside the cage, ground camera B clear; v0.609.28) and CLINCH1 (off by default; four critics 5-5.5 under the bar 7 -> board Q-463 keep it or cut it). Launched: NWGREY4 (builds on one budget), CLINCH1B (the critics' first fix measured, then two critics), MENUFILM1 (our 3D fighters behind the menus). His answer in chat to Q-463: 'Keep, try one fix' - the clinch stays; CLINCH1B is that fix. Later in S614: his 'Yes, add ours' and 'can you add a rulebook for each game we researched on the google sheet' -> seven gold rules tabs in the ALL_CARDS Google Sheet (six researched games + Puncher's Chance, docs/allcards/build_rulebooks.py); MENUFILM1 collected and merged (a 20 s film of our men in the cage behind the menus, FILM / PAINTED / STILL, v0.609.29); RUNPROBE1 launched."
+   "summary": "S614: his two board answers acted on - Q-461 'painted map but i do not see any brances for choices' -> the painted career map redrawn WITH BRANCHES (docs/careermap3/city.png, three lit roads from every stop, each a card; asked again as Q-464); Q-462 'Roguelike run first' -> docs/CAREERMODES1_DESIGN.md, ONE unmeasured design (8 fights + 4 stops over city / country / world, the fork rule, eight kinds of place, gear, events, menus, loops and caps) + its probe brief RUNPROBE1. Collected and merged: CAGEWALK1 (the 3D pair walks to the fence and back, takedown inside the cage, ground camera B clear; v0.609.28) and CLINCH1 (off by default; four critics 5-5.5 under the bar 7 -> board Q-463 keep it or cut it). Launched: NWGREY4 (builds on one budget), CLINCH1B (the critics' first fix measured, then two critics), MENUFILM1 (our 3D fighters behind the menus). His answer in chat to Q-463: 'Keep, try one fix' - the clinch stays; CLINCH1B is that fix. Later in S614: his 'Yes, add ours' and 'can you add a rulebook for each game we researched on the google sheet' -> seven gold rules tabs in the ALL_CARDS Google Sheet (six researched games + Puncher's Chance, docs/allcards/build_rulebooks.py); MENUFILM1 collected and merged (a 20 s film of our men in the cage behind the menus, FILM / PAINTED / STILL, v0.609.29); RUNPROBE1 launched. CLINCH1B collected and merged (off): his one fix FAILED (premium 1.0 of 5), cards only balances better (7 of 9 gates) -> board Q-465, METHOD + CLINCH_SCOPE_S614; RULEIDEAS1 (his 'Yes, brief those four') launched into its slot."
   }
  ],
  "blocked_on_operator": [],
@@ -5968,7 +5970,8 @@
    "RUNPROBE1": "The branched run measured on route bots, then two critics",
    "CLINCH1B": "The clinch's one untested fix, measured, then two critics",
    "RUNMAP1": "The run map screen in the game",
-   "FENCE2": "On the fence, next: lean, clinch push, ground kept inside"
+   "FENCE2": "On the fence, next: lean, clinch push, ground kept inside",
+   "RULEIDEAS1": "Four of your rule ideas, measured one at a time"
   },
   "working_now": [
    {
@@ -5978,16 +5981,16 @@
     "run": "NWGREY4"
    },
    {
-    "title": "The clinch's one untested fix: inside the clinch the ? no longer says STRIKE or GRAPPLE - measured, then two fresh critics",
-    "who": "Opus 5.5 console worker (PC, terminal tab c2 of S614)",
-    "started": "2026-12-11T00:18",
-    "run": "CLINCH1B"
-   },
-   {
     "title": "The branched run measured on route bots: do the forks matter, do places, gear and events hold their caps - then two fresh critics",
     "who": "Opus 5.5 console worker (PC, terminal tab c4 of S614)",
     "started": "2026-12-11T01:26",
     "run": "RUNPROBE1"
+   },
+   {
+    "title": "Four of your rule ideas measured one at a time: kept counters, pair returns, the corner at the bell, Seen it",
+    "who": "Opus 5.5 console worker (PC, terminal tab c5 of S614)",
+    "started": "2026-12-11T02:36",
+    "run": "RULEIDEAS1"
    }
   ],
   "next": [
@@ -6006,8 +6009,8 @@
    {
     "id": "CLINCH2",
     "who": "console worker",
-    "title": "Knees, elbows, grips and cuts on the page and in the 3D game (your \"Keep, try one fix\": after CLINCH1B's read measures and two critics give 7)",
-    "after": "CLINCH1B"
+    "title": "The clinch on the page and in the 3D game - after your call on Q-465 and a clinch that critics score 7 (the measuring tool first)",
+    "after": "Q-S294-465 + CLINCH_SCOPE_S614"
    },
    {
     "id": "REVIEW609",
@@ -6899,6 +6902,11 @@
   },
   "done_recently": [
    {
+    "title": "The clinch's one fix tried and failed (reading the grip still pays nothing); knees, elbows and cuts as cards only balance better - your call (Q-465)",
+    "who": "Opus 5.5 console worker + Claude (merge)",
+    "when": "2026-12-11"
+   },
+   {
     "title": "Our 3D fighters behind the menus: a 20 s film in the cage, FILM / PAINTED / STILL in SETTINGS (v0.609.29, page + game)",
     "who": "Opus 5.5 console worker + Claude (merge)",
     "when": "2026-12-11"
@@ -6950,11 +6958,6 @@
    },
    {
     "title": "The career map redrawn as a road you read in 10 seconds (your \"can you improve it more ?\")",
-    "who": "Claude",
-    "when": "2026-12-10"
-   },
-   {
-    "title": "The ground ladder's words are readable (dark chips, bigger)",
     "who": "Claude",
     "when": "2026-12-10"
    }
@@ -7289,6 +7292,10 @@
     {
      "text": "Career modes design (Q-461/462)",
      "who": "claude"
+    },
+    {
+     "text": "Your 4 rule ideas, measured",
+     "who": "agent"
     }
    ],
    "session": "S614",
@@ -7924,7 +7931,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "Lean fbb96c0f1",
- "next_action": "Collect NWGREY4 (wt/nwgrey1, tab c1), CLINCH1B (wt/clinch1, tab c2) and RUNPROBE1 (wt/runprobe1, tab c4) when they land; act on his board answer Q-S294-464 (the branched map look) and his eye on the menu film (FILM v PAINTED v free footage); after RUNPROBE1 passes + two critics at 7, the run design goes to his board, then RUNMAP1; wt/cage3d1 is free for the next 3D item (the fence: a lean on the wire, a clinch-push take on the Cage Cut).",
+ "next_action": "Collect NWGREY4 (wt/nwgrey1, tab c1), RULEIDEAS1 (wt/ruleideas1, tab c5) and RUNPROBE1 (wt/runprobe1, tab c4) when they land; act on his board answer Q-S294-464 (the branched map look) and his eye on the menu film (FILM v PAINTED v free footage); after RUNPROBE1 passes + two critics at 7, the run design goes to his board, then RUNMAP1; wt/cage3d1 is free for the next 3D item (the fence: a lean on the wire, a clinch-push take on the Cage Cut).",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {

@@ -27,6 +27,7 @@ const args = process.argv.slice(2), mode = args[0];
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
 const arm = opt('arm', 'ON'), keys = opt('keys') ? JSON.parse(opt('keys')) : null;
 const C = loadCL(arm, keys ? { keys } : {});
+if (opt('rules')) C.rules = { ...C.rules, ...JSON.parse(opt('rules')) }; // CLINCH1B: e.g. --rules '{"clinchBand":1}'
 const label = opt('label', 'cl_' + arm.replace(/[:+]/g, '-'));
 const OUT = process.env.MMA_ROWS || 'E:/FightCamp/wt_tmp/CLINCH1/rows';
 mkdirSync(OUT, { recursive: true });
@@ -38,6 +39,10 @@ function bot(kind, seed) {
   switch (kind) {
     case 'LOOKAHEAD': return makeLookahead(seed);
     case 'LOOKAHEAD_CLBLIND': return makeLookahead(seed, { clBlind: true });
+    case 'LOOKAHEAD_BANDSEE': { // CLINCH1B control arm (critic B): the same bot that still sees STRIKE / GRAPPLE in the clinch (clinchBand off for it alone)
+      const b = makeLookahead(seed), see = (fn) => (st, ...x) => { const o = st.rules; st.rules = { ...o, clinchBand: 0 }; try { return fn(st, ...x); } finally { st.rules = o; } };
+      return { ...b, name: 'LOOKAHEAD_BANDSEE', commit: see(b.commit), read: see(b.read), react: see(b.react) };
+    }
     case 'LOOKAHEAD_NOREAD': return makeLookahead(seed, { reads: false, readW: 0 });
     case 'LOOKAHEAD_ORACLE': return makeLookahead(seed, { oracle: true });
     case 'LOOKAHEAD_NOREACT': return makeLookahead(seed, { react: false, readW: 0 });

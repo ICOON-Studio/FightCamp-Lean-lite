@@ -11,6 +11,8 @@ export function simulateCL(st, me, plan, rng, defender, readW, blind) {
   if (readW != null) s.readW = readW;
   s.clBlind = blind ? 1 : 0;
   if (blind && s.cl) { s.cl.grip = s.clinch ? { who: -1, kind: 'TIE', age: 0 } : null; s.cl.cut = [0, 0]; s.cl.setup = [0, 0]; }
+  const o = 1 - me; // CLINCH1B 2b (trapHidden): his face-down setup is dealt in the sample - an armed Elbow or a Frame Fake, even odds
+  if (s.cl && s.cl.face && s.cl.face[o]) { const t = rng.int(2); s.cl.trap[o] = t; s.cl.fake[o] = 1 - t; }
   fastCommit(s, me, plan);
   const ctl = []; ctl[1 - me] = defender; ctl[me] = { read: () => null, react: () => null };
   for (let k = 0; k < s.plan.cards.length && !s.over; k++) resolveSlot(s, ctl, k);

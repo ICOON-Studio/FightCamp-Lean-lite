@@ -25,6 +25,10 @@
   at 10-30, disciplines as weapons with two trees, the camp as gear) -> saved verbatim in docs/NWMAP1_OWNER_MAPPING.md; Claude's
   answer: keep the frame, five changes (against NWGREY2 / 3), a probe after NWGREY4. His answer to that is open.
 
+- "What do you think of these ? :" + fifteen rule / keyword / card ideas from the researched games -> docs/RULEIDEAS1_OWNER_LIST.md
+  (verbatim + a verdict each: 8 take, 5 with a change, 2 not as written). "Yes, brief those four" (9, 13, 3, 4) ->
+  ops/research/TASK_RULEIDEAS1.md, worktree wt/ruleideas1 and its launch script ready, queued for the first free PC slot.
+
 ## Collected
 - CAGEWALK1 MERGED (bf90468c5): the pair walks to the fence and back (PC3DCage + PairPlace walk), a takedown from the fence lands
   inside the cage, ground camera B's near fence fades. Gate: parse + 8 tests in the worktree; on main md_ground3d 0 failures,
@@ -45,6 +49,14 @@
   re-run on the hidden desktop). Outside its OWNS list and accepted: menu.mjs, PCFront.gd, PCFrontParts.gd, PCText4.gd.
   His eye: FILM v PAINTED v free footage (his Q-S294-452).
 - RUNPROBE1 LAUNCHED 01:26 into the slot MENUFILM1 freed (tab c4, wt/runprobe1, branch runprobe1).
+
+- CLINCH1B MERGED OFF (aa00f1215, 11 Dec ~02:40): his "Keep, try one fix" was tried and FAILED - with the ? hiding STRIKE /
+  GRAPPLE in the clinch (rules.clinchBand) the thinking premium stayed 1.0 (bar 5); + two same-band threats a grip 0.1; + the
+  hidden Elbow on the Break 0.1. Cards only (no grips) 7 of 9 release gates v the grips' 6 of 10 (strikers 50.4, no fighter beats
+  all three; fails BJJ v Wrestler 63.3, finishes 61.3, clinch share 9.6). Critics: grips 4.5 / 4.5, cards only 5.5 / 4 (bar 7);
+  both: the instrument cannot see a read on 12% of turns -> METHOD line + ops/research/CLINCH_SCOPE_S614.md; board Q-S294-465.
+  check_clinch1b 6/6, check_clinch1 38/38, check_kd20 19/19, check_web 15174/15174.
+- RULEIDEAS1 LAUNCHED 02:36 into the slot CLINCH1B freed (tab c5, wt/ruleideas1).
 
 ## Launched (console workers, Opus 5.5, terminal tabs c1-c3 of THIS session - it must stay open)
 - NWGREY4 (c1, wt/nwgrey1, branch nwgrey4): builds on ONE budget (ops/research/TASK_NWGREY4.md).

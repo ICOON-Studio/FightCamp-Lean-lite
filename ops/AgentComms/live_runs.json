@@ -72,18 +72,6 @@
    "title": "Builds round 4: one budget - a tree point costs a bar point, signatures as weaker copies, a tree for every art",
    "brief": "ops/research/TASK_NWGREY4.md"
   },
-  "CLINCH1B": {
-   "id": "CLINCH1B",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, terminal tab c2 of S614)",
-   "worktree": "E:/FightCamp/wt/clinch1",
-   "branch": "clinch1b",
-   "started": "2026-12-11T00:18",
-   "eta": "4-7 h",
-   "title": "The clinch's one untested fix: inside the clinch the ? no longer says STRIKE or GRAPPLE - measured, then two fresh critics",
-   "brief": "ops/research/TASK_CLINCH1B.md"
-  },
   "RUNPROBE1": {
    "id": "RUNPROBE1",
    "status": "running",
@@ -95,6 +83,18 @@
    "eta": "5-8 h",
    "title": "The branched run measured on route bots: do the forks matter, do places, gear and events hold their caps - then two fresh critics",
    "brief": "ops/research/TASK_RUNPROBE1.md"
+  },
+  "RULEIDEAS1": {
+   "id": "RULEIDEAS1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, terminal tab c5 of S614)",
+   "worktree": "E:/FightCamp/wt/ruleideas1",
+   "branch": "ruleideas1",
+   "started": "2026-12-11T02:36",
+   "eta": "5-8 h",
+   "title": "Four of your rule ideas measured one at a time: kept counters, pair returns, the corner at the bell, Seen it",
+   "brief": "ops/research/TASK_RULEIDEAS1.md"
   }
  },
  "codex_budget": {

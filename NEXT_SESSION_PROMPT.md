@@ -10,6 +10,10 @@ that lever: ONE BUDGET (docs/NWGREY3_RESULT.md section 7) - NWGREY4, running.
 ## METHOD (the run, S614): the career / run design (docs/CAREERMODES1_DESIGN.md) is UNMEASURED. No run screen, map screen or
 place scene is built before RUNPROBE1's bars pass, two critics give depth 7 and he says yes on the board.
 
+## METHOD (the clinch, CLINCH1B 11 Dec): his one fix failed (premium 1.0 / 0.1 / 0.1, bar 5) and both critics say the
+instrument cannot see a read in the clinch. No further clinch design round (grips or cards) until step 1 of
+ops/research/CLINCH_SCOPE_S614.md (the instrument) is built. Everything clinch stays OFF. His call: board Q-S294-465.
+
 ## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
 
 ## STATE: .exe v0.609.29 (Builds/, 11 Dec ~01:45: the fence walk + the menu film). Online test copy published v0.609.29 (11 Dec).
@@ -35,16 +39,20 @@ builds layers (nw keys).
   carries over"; Fight IQ is a stat everyone buys; dead points; the meter as a capstone leaves the Gauntlet; discipline XP from
   landing cards rewards spam) and ASKED: "Do I take your mapping with those five changes into one probe, once NWGREY4 lands?" -
   act on his answer; do not change his mapping without it. The camp replaces the run design's gear shop if he keeps it.
+- HIS FIFTEEN RULE IDEAS (chat, 11 Dec, "What do you think of these ?"): docs/RULEIDEAS1_OWNER_LIST.md, word for word + Claude's
+  verdict on each. Asked "Do I brief a worker on the first four (9, 13, 3, 4) with my changes?": "Yes, brief those four" ->
+  ops/research/TASK_RULEIDEAS1.md (kept counters, pair returns, the corner at the bell, Seen it; each alone on the ten gates, then
+  together, then two critics). NOT LAUNCHED (three PC agents running): the worktree wt/ruleideas1 and
+  wt/ruleideas1/launch_ruleideas1.ps1 are ready - LAUNCH IT IN THE FIRST FREE SLOT. The other eleven wait for its result.
 - Still unanswered from chat (10 Dec): which game's map he pictures; is the country layer the fighter's home country.
 
-## RUNNING (console workers in the Terminal panel of the S614 session, tabs c1, c2, c4; that session must stay open) - COLLECT WHEN THEY LAND
+## RUNNING (console workers in the Terminal panel of the S614 session, tabs c1, c4, c5; that session must stay open) - COLLECT WHEN THEY LAND
 Read each worktree's result file, branch and diff; ListAgents shows busy / idle; close a tab only at its idle prompt.
 - NWGREY4 (c1; wt/nwgrey1, branch nwgrey4; ops/research/TASK_NWGREY4.md): builds on one budget. Result docs/NWGREY4_RESULT.md,
   last line NWGREY4 DONE. Merge as an off-by-default layer if its checks pass (as NWGREY3); report the top-end numbers to him.
-- CLINCH1B (c2; wt/clinch1, branch clinch1b; ops/research/TASK_CLINCH1B.md): in the clinch the ? no longer says STRIKE / GRAPPLE
-  (rules.clinchBand), the thinking premium (bar 5), then two critics (bar 7). Result docs/CLINCH1B_RESULT.md. HE ANSWERED
-  Q-S294-463 in chat: "Keep, try one fix" - the clinch stays and this IS that fix. If PASS: the map and numbers to his board,
-  then CLINCH2. If the premium stays under 5: its cards-only numbers go to him as a new keep / cut (never cut silently).
+- RULEIDEAS1 (c5; wt/ruleideas1 sparse, branch ruleideas1; ops/research/TASK_RULEIDEAS1.md): his four rule ideas, each alone on
+  the ten gates, then together, then two critics. Result docs/RULEIDEAS1_RESULT.md. Survivors -> his board, then a TEST row entry.
+- CLINCH1B is MERGED OFF (aa00f1215): the fix failed; cards only 7 of 9 gates, depth 5.5 / 4. wt/clinch1 (sparse) is FREE.
 - RUNPROBE1 (c4; wt/runprobe1 sparse, branch runprobe1; ops/research/TASK_RUNPROBE1.md): the branched run on route bots, seven
   bars, then two critics (bar 7). Result docs/RUNPROBE1_RESULT.md. PASS -> the design + numbers to his board, then RUNMAP1.
 - MENUFILM1 is MERGED (v0.609.29, in the .exe and online): FILM / PAINTED / STILL in SETTINGS. wt/cage3d1 (full) is FREE.
@@ -58,7 +66,8 @@ Read each worktree's result file, branch and diff; ListAgents shows busy / idle;
 4. The fence, next steps (CAGEWALK1's own list): a lean on the wire, a clinch-push take on the Cage Cut, ground moves near the
    fence re-checked. A fresh critic round on the 3D .exe (REVIEW609's old brief judges v0.609.9 - rewrite it) once the clinch is in.
 
-## OPEN ON THE BOARD: Q-S294-464 (the branched map). Waiting on his eye at 8787/review: the
+## OPEN ON THE BOARD: Q-S294-464 (the branched map), Q-S294-465 (the clinch: cards only + fix the measuring / cut it all / another
+grip round). Waiting on his eye at 8787/review: the
 branched career map; the fence walk stills and film (docs/cagewalk1/: on_fence.png, takedown_fence.png, walk.mp4,
 ground_after/); from S613: the three layer pictures, the ladder words, the hit effect, the NWGREY3 field picture.
 
