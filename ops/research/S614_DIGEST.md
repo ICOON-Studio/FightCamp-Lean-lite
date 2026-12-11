@@ -29,6 +29,17 @@
   (verbatim + a verdict each: 8 take, 5 with a change, 2 not as written). "Yes, brief those four" (9, 13, 3, 4) ->
   ops/research/TASK_RULEIDEAS1.md, worktree wt/ruleideas1 and its launch script ready, queued for the first free PC slot.
 
+- "explain the issue with the clinch" -> answered (the answer was given away, two knees share one answer, a wrong answer is free,
+  grips are rare; the tool could not see a clinch read). Then, to Q-S294-465: "Cards only, fix tool" -> route CLINCH = cards only,
+  grips dropped; ops/research/TASK_CLINCHTOOL1.md (the tool first, proved on mutants), queued for the first free PC slot.
+- APP RESTART ~03:00 killed NWGREY4, RUNPROBE1 and RULEIDEAS1 mid-run; found 07:35, resumed 07:40 in tabs c6-c8 from
+  wt/<name>/resume_<id>.ps1 (rows under wt_tmp survive).
+
+- Q-S294-464 (the branched map): "Yes, this look" -> the run map's look is approved; RUNMAP1 after RUNPROBE1 passes.
+- Comment C606 on the NWGREY3 builds picture: "ok , does it desperately need fixing now or we can wait to add more synergies ?"
+  -> answered at the handover: it can wait (the builds layer is off, not in the game); synergies first; NWGREY4 runs anyway.
+- "prepare handoff" -> NEXT_SESSION_PROMPT.md rewritten whole at ~08:00 on 11 Dec.
+
 ## Collected
 - CAGEWALK1 MERGED (bf90468c5): the pair walks to the fence and back (PC3DCage + PairPlace walk), a takedown from the fence lands
   inside the cage, ground camera B's near fence fades. Gate: parse + 8 tests in the worktree; on main md_ground3d 0 failures,

@@ -2798,6 +2798,314 @@
       "at": "2026-12-06 01:48",
       "text": "BOARD ANSWER Q-S294-409 - question: Click-the-men fight screen drawn. Card hand hidden behind an icon, or always open? | answer: Hidden, icon opens | note: we need the strip | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
       "status": "waiting"
+    },
+    {
+      "id": "P393",
+      "from": "board",
+      "at": "2026-12-06 11:58",
+      "text": "BOARD ANSWER Q-S294-417 - question: Redesign the career as a roguelike deckbuilder run? Start with a one-page design and three mock-ups? | answer: yes also consider how can we make it so each player options on how train him (train cards , check new star mangers system)  the way he wants and the building up feels like unique builds , and maybe can compete with other player builds | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P394",
+      "from": "board",
+      "at": "2026-12-06 13:40",
+      "text": "BOARD ANSWER Q-S294-418 - question: Waiting men round 3 (they step now): before, after, real fight. Alive enough to put in the game? | answer: Yes, put it in | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P395",
+      "from": "board",
+      "at": "2026-12-06 13:41",
+      "text": "BOARD ANSWER Q-S294-415 - question: Overhand lifted from real film (clip 305 sheet): is the raw row the right overhand? | answer: Closer, still wrong | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P396",
+      "from": "board",
+      "at": "2026-12-06 13:43",
+      "text": "BOARD ANSWER Q-S294-416 - question: Start drawing the scale-up menus (trained move becomes a card, upgrades, belts, schools) now, while the fight lock finishes? | answer: i want to see proper design for each mechanism first | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P397",
+      "from": "board",
+      "at": "2026-12-06 17:24",
+      "text": "BOARD ANSWER Q-S294-421 - question: Waiting men round 4 on /review: more hops, side steps, feints in and out. Put round 4 in the game? | answer: Yes, put round 4 in | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P398",
+      "from": "board",
+      "at": "2026-12-06 19:21",
+      "text": "BOARD ANSWER Q-S294-422 - question: Cartwheel's trial (gave us the overhand) ends about 13 Dec. Keep it after? | answer: Basic, $16 a month | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P399",
+      "from": "board",
+      "at": "2026-12-06 19:52",
+      "text": "BOARD ANSWER Q-S294-423 - question: One plan wins 72% and choices barely matter. Fix the fight's core before more strip, synergy, upgrade rounds? | answer: Yes, fix the core first | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P400",
+      "from": "board",
+      "at": "2026-12-06 19:53",
+      "text": "BOARD ANSWER Q-S294-424 - question: The run design: how many of his cards go into each fight? | answer: Every card he knows | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P401",
+      "from": "board",
+      "at": "2026-12-06 19:53",
+      "text": "BOARD ANSWER Q-S294-425 - question: After he wins the title, does the run end there or go on defending? | answer: Defend until 10 wins | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P402",
+      "from": "board",
+      "at": "2026-12-06 19:53",
+      "text": "BOARD ANSWER Q-S294-426 - question: How many trait slots (corner traits) should one fighter get in a run? | answer: Up to 4 | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P403",
+      "from": "board",
+      "at": "2026-12-06 21:31",
+      "text": "BOARD ANSWER Q-S294-427 - question: Run bosses: drawn fresh each run, or four fixed ones you learn? | answer: 4 fixed, learned | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P404",
+      "from": "board",
+      "at": "2026-12-06 21:32",
+      "text": "BOARD ANSWER Q-S294-428 - question: Money inside a run: none, or a small purse for scouting and swaps? | answer: make a proper progression and compensation for player system , of the are will money involved to pay training camps coachs etc , the game needs to match games on steam that you would rate at least 8/10 for depth and fun | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P405",
+      "from": "board",
+      "at": "2026-12-06 21:33",
+      "text": "BOARD ANSWER Q-S294-429 - question: Run design: what should doubling up a training day cost? | answer: you figure it out ask other agents too | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P406",
+      "from": "board",
+      "at": "2026-12-06 21:33",
+      "text": "BOARD ANSWER Q-S294-430 - question: Fight HUD: your strip and his side by side (A), or his over yours in the middle (B)? | answer: A: side by side | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P407",
+      "from": "board",
+      "at": "2026-12-07 00:44",
+      "text": "BOARD ANSWER Q-S294-431 - question: MMA Duel v1.0: test its fight rules in a headless engine first, then decide if it replaces ours? | answer: Yes, test it first | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P408",
+      "from": "board",
+      "at": "2026-12-07 11:59",
+      "text": "BOARD ANSWER Q-S294-433 - question: Play MMA Duel (ops board, first button). Should the game's Godot fight screen copy this page as it is? | answer: wait yet need to decide on the rules there maybe things to be added | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P409",
+      "from": "board",
+      "at": "2026-12-07 12:00",
+      "text": "BOARD ANSWER Q-S294-434 - question: MMA Duel strip: 3 places instead of 4? The 4th was used 4 times in 1,724 turns. | answer: maybe we can find mechanics that increase action points , decide after the studies of the other games | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P410",
+      "from": "board",
+      "at": "2026-12-07 13:43",
+      "text": "BOARD ANSWER Q-S294-434 - question: Puncher’s Chance strip: 3 places instead of 4? The 4th was used 4 times in 1,724 turns. | answer: we decide after the mechanic/synergies breakdown | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P411",
+      "from": "board",
+      "at": "2026-12-07 13:43",
+      "text": "BOARD ANSWER Q-S294-433 - question: Play Puncher’s Chance (ops board, first button). Should the game's Godot fight screen copy this page as it is? | answer: we decide after the mechanic/synergies breakdown | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P412",
+      "from": "board",
+      "at": "2026-12-07 15:25",
+      "text": "BOARD ANSWER Q-S294-435 - question: Build what all five designers agree on first: Guard pool, style signatures, card picks? | answer: Yes, build them | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P413",
+      "from": "board",
+      "at": "2026-12-07 22:47",
+      "text": "BOARD ANSWER Q-S294-436 - question: Make the name a rule: once a bout, when far behind, one big punch can drop him? | answer: Yes, measure it | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P414",
+      "from": "board",
+      "at": "2026-12-07 23:55",
+      "text": "BOARD ANSWER Q-S294-437 - question: Animation: start the first 30 pieces (about $12 + 6 Cartwheel credits)? | answer: Yes, start the 30 | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P415",
+      "from": "board",
+      "at": "2026-12-08 03:14",
+      "text": "BOARD ANSWER Q-S294-438 - question: Two answers on your turn, measured: keep one, or let a Read earn a second (needs a Boxer fix)? | answer: Read earns a second | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P416",
+      "from": "board",
+      "at": "2026-12-08 08:16",
+      "text": "BOARD ANSWER Q-S294-439 - question: Critics agree on five fixes: no dead turns, hint on each ?, fewer clicks, why-you-lost, gentler first bout. Build them? | answer: Yes, build all five | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P417",
+      "from": "board",
+      "at": "2026-12-08 08:16",
+      "text": "BOARD ANSWER Q-S294-440 - question: Puncher's chance measured: safe but rare (1 bout in 50). Build it as is, or make knockdowns worth more first? | answer: Knockdowns worth more | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P418",
+      "from": "board",
+      "at": "2026-12-08 08:45",
+      "text": "BOARD ANSWER Q-S294-441 - question: Our own MMA gloves, bare feet, trunks (stills). Re-render every fighter frame in this kit, or fix the glove first? | answer: different colour gloves for each fighter | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P419",
+      "from": "operator",
+      "at": "2026-12-08 20:59",
+      "text": "check the project status , how are we doing",
+      "status": "waiting"
+    },
+    {
+      "id": "P420",
+      "from": "board",
+      "at": "2026-12-09 03:30",
+      "text": "BOARD ANSWER Q-S294-444 - question: New World builds: does your fighter keep his build between Gauntlet runs, or start fresh each run? | answer: Carry over (career) | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P421",
+      "from": "board",
+      "at": "2026-12-09 03:30",
+      "text": "BOARD ANSWER Q-S294-445 - question: Armour-weight twin: pick a weigh-in before each bout (hard cut, natural, big)? | answer: No, cut it | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P422",
+      "from": "board",
+      "at": "2026-12-09 03:30",
+      "text": "BOARD ANSWER Q-S294-446 - question: Names for the five attributes? | answer: Power Speed Grappling RingIQ Cardio | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P423",
+      "from": "board",
+      "at": "2026-12-09 03:31",
+      "text": "BOARD ANSWER Q-S294-447 - question: TEST 1.9 (1.8 plus a cage that matters): all 10 checks pass. Make it LIVE after you play? | answer: where can i test it ,  i do not see jumpswitch | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P424",
+      "from": "board",
+      "at": "2026-12-09 18:15",
+      "text": "BOARD ANSWER Q-S294-448 - question: Show each Gauntlet opponent's nickname, country and ring intro before his bout? | answer: Yes, show them | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P425",
+      "from": "board",
+      "at": "2026-12-09 18:16",
+      "text": "BOARD ANSWER Q-S294-449 - question: Run the tournament as the critic round: Ziva, Fable, Dola judge; Gemma, Strata play? | answer: Yes, run it | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P426",
+      "from": "board",
+      "at": "2026-12-09 18:16",
+      "text": "BOARD ANSWER Q-S294-450 - question: Fable scored 6. Fix its 10 bugs with a Claude worker now (weekly 93%) or after Thursday's reset? | answer: Worker now | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P427",
+      "from": "board",
+      "at": "2026-12-09 21:15",
+      "text": "BOARD ANSWER Q-S294-451 - question: Pull Guard shows as ATTACK (it can be stopped). Keep the word, or show it as MOVE? | answer: how do you show transitions in bjj fights that lead to submission ? what is attack for ground game ? | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P428",
+      "from": "board",
+      "at": "2026-12-09 21:16",
+      "text": "BOARD ANSWER Q-S294-452 - question: Menu background as real moving footage: free stock fight video, your own clips, or our 3D fighters filmed? | answer: try our 3d fighters first then we see if free footqage is better | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P429",
+      "from": "board",
+      "at": "2026-12-09 21:16",
+      "text": "BOARD ANSWER Q-S294-453 - question: Start HUDCLEAN1, FEETFIX1, ANSWERROW1 workers now (weekly near the limit) or after Thursday 16:00? | answer: Start now | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P430",
+      "from": "board",
+      "at": "2026-12-09 23:19",
+      "text": "BOARD ANSWER Q-S294-454 - question: Ground fights: show a position ladder and STRIKE / PASS / SUBMIT under his ATTACK? (picture) | answer: Yes, ladder + words | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P431",
+      "from": "board",
+      "at": "2026-12-10 13:05",
+      "text": "BOARD ANSWER Q-S294-457 - question: Your fight in 3D (picture): better than the old 2D pictures? Go on to camera, cage, ground? | answer: Yes, go on | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P432",
+      "from": "board",
+      "at": "2026-12-10 13:05",
+      "text": "BOARD ANSWER Q-S294-458 - question: Which camera should the 3D fight use? Sheet rows: A top, B middle, C bottom. | answer: B low side-on, close | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P433",
+      "from": "board",
+      "at": "2026-12-10 19:40",
+      "text": "BOARD ANSWER Q-S294-459 - question: Ground fight camera: which view do you want on the mat? | answer: B low side-on | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P434",
+      "from": "board",
+      "at": "2026-12-10 22:39",
+      "text": "BOARD ANSWER Q-S294-462 - question: Two modes on the map (gyms, teachers, tournaments, events): which do we build first? | answer: Roguelike run first | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P435",
+      "from": "board",
+      "at": "2026-12-10 22:41",
+      "text": "BOARD ANSWER Q-S294-461 - question: Career map look: the painted top-down map (B), after your picture? | answer: painted map but i do not see any brances for choices | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
+    },
+    {
+      "id": "P436",
+      "from": "board",
+      "at": "2026-12-11 07:36",
+      "text": "BOARD ANSWER Q-S294-464 - question: Painted map, now with branches - three roads at every stop: is this the look? | answer: Yes, this look | turn it into BOARD EDITS (park/close/owner/notes) for the rows it names",
+      "status": "waiting"
     }
   ]
 }

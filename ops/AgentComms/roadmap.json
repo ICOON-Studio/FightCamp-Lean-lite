@@ -6,19 +6,18 @@
   "id": "S614",
   "owner": "claude",
   "updated": "2026-12-11",
-  "summary": "S614: his two board answers acted on - Q-461 'painted map but i do not see any brances for choices' -> the painted career map redrawn WITH BRANCHES (docs/careermap3/city.png, three lit roads from every stop, each a card; asked again as Q-464); Q-462 'Roguelike run first' -> docs/CAREERMODES1_DESIGN.md, ONE unmeasured design (8 fights + 4 stops over city / country / world, the fork rule, eight kinds of place, gear, events, menus, loops and caps) + its probe brief RUNPROBE1. Collected and merged: CAGEWALK1 (the 3D pair walks to the fence and back, takedown inside the cage, ground camera B clear; v0.609.28) and CLINCH1 (off by default; four critics 5-5.5 under the bar 7 -> board Q-463 keep it or cut it). Launched: NWGREY4 (builds on one budget), CLINCH1B (the critics' first fix measured, then two critics), MENUFILM1 (our 3D fighters behind the menus). His answer in chat to Q-463: 'Keep, try one fix' - the clinch stays; CLINCH1B is that fix. Later in S614: his 'Yes, add ours' and 'can you add a rulebook for each game we researched on the google sheet' -> seven gold rules tabs in the ALL_CARDS Google Sheet (six researched games + Puncher's Chance, docs/allcards/build_rulebooks.py); MENUFILM1 collected and merged (a 20 s film of our men in the cage behind the menus, FILM / PAINTED / STILL, v0.609.29); RUNPROBE1 launched. CLINCH1B collected and merged (off): his one fix FAILED (premium 1.0 of 5), cards only balances better (7 of 9 gates) -> board Q-465, METHOD + CLINCH_SCOPE_S614; RULEIDEAS1 (his 'Yes, brief those four') launched into its slot.",
+  "summary": "S614 (10-11 Dec): collected and merged CAGEWALK1 (the 3D pair walks to the fence, v0.609.28), MENUFILM1 (our men behind the menus, FILM / PAINTED / STILL, v0.609.29), CLINCH1 and CLINCH1B (off). His answers: Q-461 'painted map but i do not see any brances for choices' -> the map with branches, Q-464 'Yes, this look'; Q-462 'Roguelike run first' -> CAREERMODES1 as one design (unmeasured) + RUNPROBE1; Q-463 'Keep, try one fix' -> the fix failed (premium 1.0 of 5) -> Q-465 'Cards only, fix tool' -> CLINCHTOOL1 (queued). His asks: a rulebook for each researched game and ours on the Google Sheet (done, seven tabs); fifteen rule ideas -> 'Yes, brief those four' -> RULEIDEAS1; his own build mapping (saved, five changes proposed, his answer open). An app restart at ~03:00 killed three workers; resumed 07:40 (NWGREY4, RUNPROBE1, RULEIDEAS1).",
   "last_working_commit": "Lean fbb96c0f1",
-  "verified_playable": "Builds/FightCamp.exe v0.609.29 built Fri 11 Dec 01:33 (the fence walk + the menu film); on main before it: mmaduel_screen 3894/0, mmaduel_data_sync 17 PASS, md_cagewalk failures=0, md_ground3d 0 failures, check_web 15174/15174, check_kd20 19/19, check_clinch1 38/38.",
-  "next_action": "Collect NWGREY4 (wt/nwgrey1, tab c1), RULEIDEAS1 (wt/ruleideas1, tab c5) and RUNPROBE1 (wt/runprobe1, tab c4) when they land; act on his board answer Q-S294-464 (the branched map look) and his eye on the menu film (FILM v PAINTED v free footage); after RUNPROBE1 passes + two critics at 7, the run design goes to his board, then RUNMAP1; wt/cage3d1 is free for the next 3D item (the fence: a lean on the wire, a clinch-push take on the Cage Cut).",
-  "next_acceptance": "The 3D fight he plays in the .exe: a man on the fence stands on the fence (v0.609.28); his eye closes it. The run: forks that measure as decisions before any screen.",
-  "incomplete_blocked": "The fence: no lean on the wire, no clinch-push take on the Cage Cut, later ground moves near the fence not re-checked. ARMSTRAIGHT 88 v 90 (pre-existing). The clinch is OFF: the grip read measured 1.0 of 5 after his one fix; cards only 7 of 9 gates, depth 5.5 / 4; its instrument cannot see a clinch read (CLINCH_SCOPE_S614). The run design is unmeasured. The low kick's foot stops ~10 cm short of his leg on a blocked kick.",
+  "verified_playable": "Builds/FightCamp.exe v0.609.29 (11 Dec 01:33: the fence walk + the menu film); on main before it: mmaduel_screen 3894/0, mmaduel_data_sync 17 PASS, md_cagewalk failures=0, md_ground3d 0 failures, check_web 15174/15174, check_kd20 19/19, check_clinch1 38/38, check_clinch1b 6/6.",
+  "next_action": "Collect NWGREY4 (wt/nwgrey1, tab c6), RUNPROBE1 (wt/runprobe1, c7), RULEIDEAS1 (wt/ruleideas1, c8) - resumed after the 03:00 app restart; after any restart ListAgents and resume the missing ones (wt/<name>/resume_<id>.ps1). FIRST FREE PC SLOT: CLINCHTOOL1 (wt/clinchtool1/launch_clinchtool1.ps1). RUNPROBE1 pass + critics at 7 -> the run design to his board -> RUNMAP1 (the approved look). FENCE2 is the animation item (needs a new full worktree).",
+  "next_acceptance": "The run: forks that measure as decisions (RUNPROBE1) before any screen, then the approved painted map in the .exe. The clinch: a tool that can see a read, proved on mutants. His eye: the fence walk and the menu film in v0.609.29.",
+  "incomplete_blocked": "The fence: no lean on the wire, no clinch-push take on the Cage Cut, later ground moves near the fence not re-checked (FENCE2). ARMSTRAIGHT 88 v 90 (pre-existing). The clinch is OFF: cards only 7 of 9 gates, depth 5.5 / 4, no measurable read yet. The run design is unmeasured. The builds layer is OFF (NWGREY4 running). The low kick's foot stops ~10 cm short of his leg on a blocked kick.",
   "awaiting_operator": [
-   "Q-S294-464 the painted career map with branches: is this the look",
-   "in chat (10 Dec): which game's map he pictures; is the country layer the fighter's home country",
-   "his eye at 8787/review: the fence stills and walk film (docs/cagewalk1), the branched map",
-   "his eye on the menu film: FILM v PAINTED, or try free footage next (his Q-S294-452)",
    "in chat: his build mapping (docs/NWMAP1_OWNER_MAPPING.md) - take it with Claude's five changes into one probe after NWGREY4?",
-   "Q-S294-465 the clinch after the failed fix: cards only + fix the measuring / cut it all / another grip round"
+   "his eye on the menu film: FILM v PAINTED, or try free footage next (his Q-S294-452)",
+   "his comment C606 (builds picture): fix now or wait for more synergies - Claude's answer: it can wait; his word decides whether a further builds round follows NWGREY4",
+   "in chat (10 Dec): which game's map he pictures; is the country layer the fighter's home country",
+   "his eye at 8787/review: the fence stills and walk film (docs/cagewalk1)"
   ]
  },
  "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
@@ -2769,7 +2768,7 @@
    "id": "S614",
    "date": "2026-12-11",
    "model": "Fable 5.2",
-   "summary": "S614: his two board answers acted on - Q-461 'painted map but i do not see any brances for choices' -> the painted career map redrawn WITH BRANCHES (docs/careermap3/city.png, three lit roads from every stop, each a card; asked again as Q-464); Q-462 'Roguelike run first' -> docs/CAREERMODES1_DESIGN.md, ONE unmeasured design (8 fights + 4 stops over city / country / world, the fork rule, eight kinds of place, gear, events, menus, loops and caps) + its probe brief RUNPROBE1. Collected and merged: CAGEWALK1 (the 3D pair walks to the fence and back, takedown inside the cage, ground camera B clear; v0.609.28) and CLINCH1 (off by default; four critics 5-5.5 under the bar 7 -> board Q-463 keep it or cut it). Launched: NWGREY4 (builds on one budget), CLINCH1B (the critics' first fix measured, then two critics), MENUFILM1 (our 3D fighters behind the menus). His answer in chat to Q-463: 'Keep, try one fix' - the clinch stays; CLINCH1B is that fix. Later in S614: his 'Yes, add ours' and 'can you add a rulebook for each game we researched on the google sheet' -> seven gold rules tabs in the ALL_CARDS Google Sheet (six researched games + Puncher's Chance, docs/allcards/build_rulebooks.py); MENUFILM1 collected and merged (a 20 s film of our men in the cage behind the menus, FILM / PAINTED / STILL, v0.609.29); RUNPROBE1 launched. CLINCH1B collected and merged (off): his one fix FAILED (premium 1.0 of 5), cards only balances better (7 of 9 gates) -> board Q-465, METHOD + CLINCH_SCOPE_S614; RULEIDEAS1 (his 'Yes, brief those four') launched into its slot."
+   "summary": "S614 (10-11 Dec): collected and merged CAGEWALK1 (the 3D pair walks to the fence, v0.609.28), MENUFILM1 (our men behind the menus, FILM / PAINTED / STILL, v0.609.29), CLINCH1 and CLINCH1B (off). His answers: Q-461 'painted map but i do not see any brances for choices' -> the map with branches, Q-464 'Yes, this look'; Q-462 'Roguelike run first' -> CAREERMODES1 as one design (unmeasured) + RUNPROBE1; Q-463 'Keep, try one fix' -> the fix failed (premium 1.0 of 5) -> Q-465 'Cards only, fix tool' -> CLINCHTOOL1 (queued). His asks: a rulebook for each researched game and ours on the Google Sheet (done, seven tabs); fifteen rule ideas -> 'Yes, brief those four' -> RULEIDEAS1; his own build mapping (saved, five changes proposed, his answer open). An app restart at ~03:00 killed three workers; resumed 07:40 (NWGREY4, RUNPROBE1, RULEIDEAS1)."
   }
  ],
  "blocked_on_operator": [],
@@ -3514,7 +3513,7 @@
    {
     "id": "NIGHTLY1",
     "owner": "claude",
-    "state": "[S601: 12-05 nightly @118b97712 526/72 lines, 10 red files (palette_guard, ko_continues, grey_reason, no_pronoun, sound_bank, side_panel, corner_bar, file_limits, first_hour_walk, one_look) = exactly the ten NIGHTRED598 fixed on main at 07:11, after the run (fc35df7e9) - nothing new.] [S535: 11-21 nightly @540ddaa8 508/13, 6 red files: palette_guard FIXED S534 (RingTopDown into Palette), file_limits FIXED by the 05:00 review (Main.gd 469); left rokoko_clips, human_feet, head_aim, block_meet (animation, held by the METHOD line) - nothing new.] [S528: 11-19 nightly @482e3d67 424/14, 7 red files; the 05:00 review fixed no_pronoun + grey_reason (LateAskWire.stale). S528 fixed peak_camp (the bout now teaches: test reads stats back + taught growth; AskFlow.TEACH_CAP 99, the review's no-ceiling note). Left: rokoko_clips, human_feet, head_aim, block_meet (animation, held by the METHOD line).] [S507: 11-17 nightly @a05c139e 369/11, 5 red files: block_meet (known), guard_knee + human_feet (known: debt list, map 'Foot 5 cm under canvas'), rokoko_clips (red since S503's step lift; the captured-clip route is OFF in the game since S432 - recorded, not chased), gym_life2 FIXED (it counted 7 hub places; TRAININGK1 added the 8th, Training - now reads GymHub.PLACES).] [S487: 11-15 nightly @0faaf983 348/10 red; the 05:00 review fixed tips/card_flip/callout_pop/holo_live/sound_bank. On HEAD: plan_file PASS (test already updated); rib_damage FIXED (judged on the 8-window mean like its neighbours: 61.1%, window 0 was 58.0); fight_why STILL RED 276-279/540 (bar 360): bisected 7b7ac6e6..0faaf983 to 3fd32033 S466 CARDFIX1 (375 -> 279); adding a counter answer (feint) to the good plan changes nothing (276) - suspect the she_tired/she_hurt cards (no longer fixed inside/own_ropes, where the plan's defensive lines fired) -> WHYGRADE1 measures fires per situation before/after; plan_bots still red (known, STEPPLAN1 numbers); block_meet known (B_A pro_left_hook control row). approach/leaving/promises/loyalty_hooks/approach_wire added to the nightly list (they never ran at 05:00).] [S418: first real PC full run 11-10 05:00 @a5d7f66b: pass=239 fail=0, 8 minutes; main CI green at 09e9f598 (232 tests). No red to act on. week_slate, head_aim and knowledge tests join the list from 11-11.] [S292: 10-23 cloud nightly @4ddc99bf 1002/13 vs 10-22 @c4dc03a0: FIXED camp_pays, mastery_select_wire, q226_strands; NEW bag_mount, build_holds_clock hang, gym_club_clearance, iso_ceiling_fixtures, no_garage, profile_drawer, reception_keeps_gym, reception_street_door, room_camera_flow, room_draft_flow, room_walls_mgt2, skip_day_drawer; fight_identity still red. Fixed in S292: reception_street_door/room_draft_flow/room_walls_mgt2 (d3e6a40c), profile_drawer/skip_day_drawer/gym_club_clearance deferred apply (242870b7). Left = gym-building tests (parked by D48) + fight_identity.] [S286: S285 master cloud runs @ab5f6216: q226_strands, camp_pays, mastery_select_wire RED on master (fight_identity run in progress) - Qwen's earlier run had q226 green -> flips run to run. Qwen BOUTREPEAT1 r1 fd2e55fb: the BOUT ENGINE replays per seed 3/3 both arms -> noise is upstream (career route: world gen, camp, rollover). r2 running #341. Also as_game: creation_root + gym_step_layout_s238 fixed (ASGAMERED9 9a52acec route), creation_api C14 -> r2 #342.] [S285: 10-22 cloud nightly @c4dc03a0 1048/13 (10-21 @d2e7be87 = same set but fight_room_walkout) vs last check 10-20 @bb2108dc: 6 NEW red - camp_pays, mastery_select_wire, fight_identity, q226_strands (bout lever effects shrank together; suspect d5fe4376 ATTRWIRE1), equipment_training_rows (reception_desk has no day-lap row) -> Arena NIGHTLY13; fight_root_single_writer ('ON arm holds every bound') + fighter_gloves_both_corners (hang) NOT assigned yet; 6 FIXED (fight_clip_slice, fight_room_walkout, profile_overview, punch_retime, see_through_occluders, stat_vocabulary)] [S275: 10-20 cloud nightly @bb2108dc 990/15 vs 10-19 943/17: 9 NEW red (af_motion, asset_manifest, fight_room_walkout hang, iso_ceiling_fixtures, profile_overview, punch_retime, see_through_occluders, stat_vocabulary, switch_gate_contact_push_carry), 11 FIXED (composure_live, doctor_live, fight_room_positions, fight_strike_speed, first_corner, human2, mixamo_s215, pad_chain_fight, q226_strands, rig_convention_contract, switch_gate_hold_pair_geometry); 7 -> Goose NIGHTLY12 #303, the 2 floor tests -> Codex FLOORTPM1 gate] [S266: 10-19 cloud nightly 17 fails - 5 were platform (cloud vs PC digests): dual pins 69442854, PC 5/5 + cloud 5/5; the other 12 -> Cursor NIGHTLY11 #282] [S264: 2026-10-19 cloud nightly @61ca511a 943/17 vs 10-17 885/16: 13 NEW red (composure_live, doctor_live, pad_chain_fight, fight_strike_whole, human2 = OFF-arm pins moved; switch_gate_hold_pair_geometry, q226_strands, rig_convention_contract, mixamo_s215 121 vs 115 rows; hangs fight_strike_speed, first_corner, fight_grapple_seam, fight_room_positions), 11 FIXED (decision_pacing, fight_identity, fight_realtime, corner_instruction_contract, switch_gate_hands_smooth, promotions_board, fight_contact_stop ...). Cursor NIGHTLY10 issue #278 bisects each pin to its commit] [S256: NIGHTLYPARK1 82e26f37 - fight_contact_stop + promotions_board PARKED (tests/parked_tests.json), asset_manifest green; boxing reds left: camp_pays, decision_pacing, fight_clip_slice, fight_pair_live, fight_stage_realism, switch_gate_hands_smooth] [S255: 2026-10-18 nightly stopped after 25/918 (log 199 B, asset_manifest red as before) - nothing new; 10-17 set (885/16) to Qwen NIGHTLYLABEL1] [S250: no new nightly since 5b92bef2 (2026-10-17, 885/16) - nothing new to diff] [S244: NIGHTLY8 #246/#247 collected c9848f0e; fight_identity 'rivalry heat costs stamina' still red (cold 90.7 = hot 90.7 - heat has no effect)] [S242: NIGHTLY7 finished - c",
+    "state": "[S615: 12-11 nightly @5f60da474 522 pass / 3 fail lines, 1 red file: player2_test ARMSTRAIGHT 88% v 90% - NEW in the nightly, known since FIGHT3D2 (S611: his wider spacing shows 4 of 10 straights landing bent; real, not the bar) -> TASK_ARMSTRAIGHT1 queued for the first free PC slot. palette_guard green (re-baselined S613, e7e390012).] [S601: 12-05 nightly @118b97712 526/72 lines, 10 red files (palette_guard, ko_continues, grey_reason, no_pronoun, sound_bank, side_panel, corner_bar, file_limits, first_hour_walk, one_look) = exactly the ten NIGHTRED598 fixed on main at 07:11, after the run (fc35df7e9) - nothing new.] [S535: 11-21 nightly @540ddaa8 508/13, 6 red files: palette_guard FIXED S534 (RingTopDown into Palette), file_limits FIXED by the 05:00 review (Main.gd 469); left rokoko_clips, human_feet, head_aim, block_meet (animation, held by the METHOD line) - nothing new.] [S528: 11-19 nightly @482e3d67 424/14, 7 red files; the 05:00 review fixed no_pronoun + grey_reason (LateAskWire.stale). S528 fixed peak_camp (the bout now teaches: test reads stats back + taught growth; AskFlow.TEACH_CAP 99, the review's no-ceiling note). Left: rokoko_clips, human_feet, head_aim, block_meet (animation, held by the METHOD line).] [S507: 11-17 nightly @a05c139e 369/11, 5 red files: block_meet (known), guard_knee + human_feet (known: debt list, map 'Foot 5 cm under canvas'), rokoko_clips (red since S503's step lift; the captured-clip route is OFF in the game since S432 - recorded, not chased), gym_life2 FIXED (it counted 7 hub places; TRAININGK1 added the 8th, Training - now reads GymHub.PLACES).] [S487: 11-15 nightly @0faaf983 348/10 red; the 05:00 review fixed tips/card_flip/callout_pop/holo_live/sound_bank. On HEAD: plan_file PASS (test already updated); rib_damage FIXED (judged on the 8-window mean like its neighbours: 61.1%, window 0 was 58.0); fight_why STILL RED 276-279/540 (bar 360): bisected 7b7ac6e6..0faaf983 to 3fd32033 S466 CARDFIX1 (375 -> 279); adding a counter answer (feint) to the good plan changes nothing (276) - suspect the she_tired/she_hurt cards (no longer fixed inside/own_ropes, where the plan's defensive lines fired) -> WHYGRADE1 measures fires per situation before/after; plan_bots still red (known, STEPPLAN1 numbers); block_meet known (B_A pro_left_hook control row). approach/leaving/promises/loyalty_hooks/approach_wire added to the nightly list (they never ran at 05:00).] [S418: first real PC full run 11-10 05:00 @a5d7f66b: pass=239 fail=0, 8 minutes; main CI green at 09e9f598 (232 tests). No red to act on. week_slate, head_aim and knowledge tests join the list from 11-11.] [S292: 10-23 cloud nightly @4ddc99bf 1002/13 vs 10-22 @c4dc03a0: FIXED camp_pays, mastery_select_wire, q226_strands; NEW bag_mount, build_holds_clock hang, gym_club_clearance, iso_ceiling_fixtures, no_garage, profile_drawer, reception_keeps_gym, reception_street_door, room_camera_flow, room_draft_flow, room_walls_mgt2, skip_day_drawer; fight_identity still red. Fixed in S292: reception_street_door/room_draft_flow/room_walls_mgt2 (d3e6a40c), profile_drawer/skip_day_drawer/gym_club_clearance deferred apply (242870b7). Left = gym-building tests (parked by D48) + fight_identity.] [S286: S285 master cloud runs @ab5f6216: q226_strands, camp_pays, mastery_select_wire RED on master (fight_identity run in progress) - Qwen's earlier run had q226 green -> flips run to run. Qwen BOUTREPEAT1 r1 fd2e55fb: the BOUT ENGINE replays per seed 3/3 both arms -> noise is upstream (career route: world gen, camp, rollover). r2 running #341. Also as_game: creation_root + gym_step_layout_s238 fixed (ASGAMERED9 9a52acec route), creation_api C14 -> r2 #342.] [S285: 10-22 cloud nightly @c4dc03a0 1048/13 (10-21 @d2e7be87 = same set but fight_room_walkout) vs last check 10-20 @bb2108dc: 6 NEW red - camp_pays, mastery_select_wire, fight_identity, q226_strands (bout lever effects shrank together; suspect d5fe4376 ATTRWIRE1), equipment_training_rows (reception_desk has no day-lap row) -> Arena NIGHTLY13; fight_root_single_writer ('ON arm holds every bound') + fighter_gloves_both_corners (hang) NOT assigned yet; 6 FIXED (fight_clip_slice, fight_room_walkout, profile_overview, punch_retime, see_through_occluders, stat_vocabulary)] [S275: 10-20 cloud nightly @bb2108dc 990/15 vs 10-19 943/17: 9 NEW red (af_motion, asset_manifest, fight_room_walkout hang, iso_ceiling_fixtures, profile_overview, punch_retime, see_through_occluders, stat_vocabulary, switch_gate_contact_push_carry), 11 FIXED (composure_live, doctor_live, fight_room_positions, fight_strike_speed, first_corner, human2, mixamo_s215, pad_chain_fight, q226_strands, rig_convention_contract, switch_gate_hold_pair_geometry); 7 -> Goose NIGHTLY12 #303, the 2 floor tests -> Codex FLOORTPM1 gate] [S266: 10-19 cloud nightly 17 fails - 5 were platform (cloud vs PC digests): dual pins 69442854, PC 5/5 + cloud 5/5; the other 12 -> Cursor NIGHTLY11 #282] [S264: 2026-10-19 cloud nightly @61ca511a 943/17 vs 10-17 885/16: 13 NEW red (composure_live, doctor_live, pad_chain_fight, fight_strike_whole, human2 = OFF-arm pins moved; switch_gate_hold_pair_geometry, q226_strands, rig_convention_contract, mixamo_s215 121 vs 115 rows; hangs fight_strike_speed, first_corner, fight_grapple_seam, fight_room_positions), 11 FIXED (decision_pacing, fight_identity, fight_realtime, corner_instruction_contract, switch_gate_hands_smooth, promotions_board, fight_contact_stop ...). Cursor NIGHTLY10 issue #278 bisects each pin to its commit] [S256: NIGHTLYPARK1 82e26f37 - fight_contact_stop + promotions_board PARKED (tests/parked_tests.json), asset_manifest green; boxing reds left: camp_pays, decision_pacing, fight_clip_slice, fight_pair_live, fight_stage_realism, switch_gate_hands_smooth] [S255: 2026-10-18 nightly stopped after 25/918 (log 199 B, asset_manifest red as before) - nothing new; 10-17 set (885/16) to Qwen NIGHTLYLABEL1] [S250: no new nightly since 5b92bef2 (2026-10-17, 885/16) - nothing new to diff] [S244: NIGHTLY8 #246/#247 collected c9848f0e; fight_identity 'rivalry heat costs stamina' still red (cold 90.7 = hot 90.7 - heat has no effect)] [S242: NIGHTLY7 finished - c",
     "what": "Untracked chronic nightly reds (red 4 nights, no owner): fighter_gloves_both_corners (533 s then rc=127; FightClipRetarget._load_fbx 'Reading less data than requested' on every corner via build_silhouette_corrections - cache the FBX load); fight_readable_onset (hang); MMA off the demo path: fight_plan_ai_corner (GREAT coach won less often than POOR, pooled), fight_back_bands_contract (striker sub-finish 33.3% not in 12-32%), fight_footwork_economy (mma ON 9.3 m/min < 12)",
     "milestone": "B",
     "advances": "a nightly that can go green, so a new red is seen the day it lands",
@@ -5688,7 +5687,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-11 01:41 board_sync",
+  "updated": "2026-12-11 07:57 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5971,46 +5970,59 @@
    "CLINCH1B": "The clinch's one untested fix, measured, then two critics",
    "RUNMAP1": "The run map screen in the game",
    "FENCE2": "On the fence, next: lean, clinch push, ground kept inside",
-   "RULEIDEAS1": "Four of your rule ideas, measured one at a time"
+   "RULEIDEAS1": "Four of your rule ideas, measured one at a time",
+   "CLINCHTOOL1": "The clinch as cards only: the measuring tool first"
   },
   "working_now": [
    {
     "title": "Builds round 4: one budget - a tree point costs a bar point, signatures as weaker copies, a tree for every art",
-    "who": "Opus 5.5 console worker (PC, terminal tab c1 of S614)",
+    "who": "Opus 5.5 console worker (PC, terminal tab c6 of S614, RESUMED 11 Dec 07:40)",
     "started": "2026-12-11T00:10",
     "run": "NWGREY4"
    },
    {
     "title": "The branched run measured on route bots: do the forks matter, do places, gear and events hold their caps - then two fresh critics",
-    "who": "Opus 5.5 console worker (PC, terminal tab c4 of S614)",
+    "who": "Opus 5.5 console worker (PC, terminal tab c7 of S614, RESUMED 11 Dec 07:40)",
     "started": "2026-12-11T01:26",
     "run": "RUNPROBE1"
    },
    {
     "title": "Four of your rule ideas measured one at a time: kept counters, pair returns, the corner at the bell, Seen it",
-    "who": "Opus 5.5 console worker (PC, terminal tab c5 of S614)",
+    "who": "Opus 5.5 console worker (PC, terminal tab c8 of S614, RESUMED 11 Dec 07:40)",
     "started": "2026-12-11T02:36",
     "run": "RULEIDEAS1"
    }
   ],
   "next": [
    {
+    "id": "ARMSTRAIGHT1",
+    "who": "console worker",
+    "title": "A landed jab or cross arrives with a bent arm on 4 punches in 10 (the one red test of the 11 Dec nightly): measured per punch, fixed where the feet are, not the elbow",
+    "after": "the first free PC slot (one worker films the 3D fight at a time)"
+   },
+   {
+    "id": "CLINCHTOOL1",
+    "who": "console worker + two critics",
+    "title": "The clinch as cards only (your \"Cards only, fix tool\"): a measuring tool that can see a read in the clinch, then a price on a wrong answer and different answers",
+    "after": "the second free PC slot"
+   },
+   {
     "id": "FENCE2",
     "who": "console worker",
     "title": "On the fence, next: a lean on the wire, a clinch push on the Cage Cut, ground moves near the fence kept inside",
-    "after": "a free PC slot (wt/cage3d1 is free)"
+    "after": "ARMSTRAIGHT1 (one worker films the 3D fight at a time); brief ready: the ground first, then takes we own for the lean and the push"
    },
    {
     "id": "RUNMAP1",
     "who": "console worker",
-    "title": "The run map screen in the game: the painted map with branches, the three roads as cards (after RUNPROBE1 passes and your yes)",
-    "after": "RUNPROBE1 + Q-S294-464"
+    "title": "The run map screen in the game: the painted map with branches you approved (\"Yes, this look\"), the three roads as cards - after RUNPROBE1 passes",
+    "after": "RUNPROBE1"
    },
    {
     "id": "CLINCH2",
     "who": "console worker",
     "title": "The clinch on the page and in the 3D game - after your call on Q-465 and a clinch that critics score 7 (the measuring tool first)",
-    "after": "Q-S294-465 + CLINCH_SCOPE_S614"
+    "after": "CLINCHTOOL1 at depth 7"
    },
    {
     "id": "REVIEW609",
@@ -7007,7 +7019,7 @@
    "_codex_out": "Operator S227: 'codex out of the rotation when it finishes the current tasks' - OFFBAKE1B, GYMLOOK3B, ROOMS3B finish and are collected; then rooms (ROOMS3C office, ROOMS3D physio) and gym floor (GYMPLAY1) move to cloud Cursor, animation items are re-seated by Claude.",
    "_codex_replaced": "Operator S228: 'you take the tasks of codex from now on ? use more ludo for code and if possible ludo replace codex ?' -> LUDO writes the code (every round asks for complete paste-ready GDScript, part E); CLAUDE integrates on the PC (wires it in, tests, game-camera stills, Cascadeur, merges) - Ludo cannot run Godot/tests/Cascadeur. Cloud Cursor = UI builds, Arena = pure modules + tests. Codex: NO tasks."
   },
-  "session_started": "S614",
+  "session_started": "S615",
   "maps": [
    {
     "title": "The map: where we are, who works on what, every screen, the approved menus",
@@ -7048,6 +7060,34 @@
   "map": {
    "done_earlier": [
     {
+     "text": "Men walk to the fence (merged)",
+     "who": "agent"
+    },
+    {
+     "text": "Clinch built: critics 5, your call",
+     "who": "agent"
+    },
+    {
+     "text": "Career map with branches",
+     "who": "claude"
+    },
+    {
+     "text": "Menu film of our fighters (merged)",
+     "who": "agent"
+    },
+    {
+     "text": "Clinch: fix failed, cards only",
+     "who": "agent"
+    },
+    {
+     "text": "Rulebook tabs on your Sheet",
+     "who": "claude"
+    },
+    {
+     "text": "Run design + map look approved",
+     "who": "claude"
+    },
+    {
      "text": "Career map redrawn (CAREERMAP2)",
      "who": "claude"
     },
@@ -7074,54 +7114,9 @@
     {
      "text": "Builds round 3: fails at the top",
      "who": "claude"
-    },
-    {
-     "text": "Kick hands fixed (your markup)",
-     "who": "claude"
-    },
-    {
-     "text": "All cards Excel: ours + 6 games",
-     "who": "claude"
-    },
-    {
-     "text": "Ground fight in 3D (v0.609.22)",
-     "who": "agent"
-    },
-    {
-     "text": "Open guard + mount poses fixed",
-     "who": "claude"
-    },
-    {
-     "text": "All cards as a Google Sheet",
-     "who": "claude"
-    },
-    {
-     "text": "Hit effect rebuilt in 3D",
-     "who": "claude"
-    },
-    {
-     "text": "Ground word + page ladder merged",
-     "who": "agent"
     }
    ],
-   "done_session": [
-    {
-     "text": "Men walk to the fence (merged)",
-     "who": "agent"
-    },
-    {
-     "text": "Clinch built: critics 5, your call",
-     "who": "agent"
-    },
-    {
-     "text": "Career map with branches",
-     "who": "claude"
-    },
-    {
-     "text": "Menu film of our fighters (merged)",
-     "who": "agent"
-    }
-   ],
+   "done_session": [],
    "now": [
     {
      "text": "Defence 6: habits you can read",
@@ -7164,7 +7159,7 @@
      "who": "claude"
     },
     {
-     "text": "Career run design (run first)",
+     "text": "Collect the 3 night workers",
      "who": "claude"
     }
    ],
@@ -7294,11 +7289,19 @@
      "who": "claude"
     },
     {
-     "text": "Your 4 rule ideas, measured",
+     "text": "Clinch measuring tool (cards only)",
+     "who": "agent"
+    },
+    {
+     "text": "Run map screen (approved look)",
+     "who": "agent"
+    },
+    {
+     "text": "Fence: lean, clinch push",
      "who": "agent"
     }
    ],
-   "session": "S614",
+   "session": "S615",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [
@@ -7931,7 +7934,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "Lean fbb96c0f1",
- "next_action": "Collect NWGREY4 (wt/nwgrey1, tab c1), RULEIDEAS1 (wt/ruleideas1, tab c5) and RUNPROBE1 (wt/runprobe1, tab c4) when they land; act on his board answer Q-S294-464 (the branched map look) and his eye on the menu film (FILM v PAINTED v free footage); after RUNPROBE1 passes + two critics at 7, the run design goes to his board, then RUNMAP1; wt/cage3d1 is free for the next 3D item (the fence: a lean on the wire, a clinch-push take on the Cage Cut).",
+ "next_action": "Collect NWGREY4 (wt/nwgrey1, tab c6), RUNPROBE1 (wt/runprobe1, c7), RULEIDEAS1 (wt/ruleideas1, c8) - resumed after the 03:00 app restart; after any restart ListAgents and resume the missing ones (wt/<name>/resume_<id>.ps1). FIRST FREE PC SLOT: CLINCHTOOL1 (wt/clinchtool1/launch_clinchtool1.ps1). RUNPROBE1 pass + critics at 7 -> the run design to his board -> RUNMAP1 (the approved look). FENCE2 is the animation item (needs a new full worktree).",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {
