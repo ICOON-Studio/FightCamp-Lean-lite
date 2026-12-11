@@ -11653,6 +11653,43 @@
    "answered_at": "2026-12-11T05:48:46Z",
    "seen_by_claude": true,
    "comment_only": false
+  },
+  {
+   "id": "Q-S294-466",
+   "asked": "2026-12-11T06:52:26.129115+00:00",
+   "session": "S294",
+   "text": "Guard pull works from distance with no grip. Fix it first, then break down takedowns and the clinch?",
+   "options": [
+    "Yes, in that order",
+    "Guard pull only",
+    "Leave it"
+   ],
+   "attach": [
+    "AgentComms/board_attach/Q-S294-466_0_WRESTLE_ASK_S615.md"
+   ],
+   "answer": "Yes, in that order",
+   "note": "answered in chat to Claude (S615), his words: \"Yes, in that order\"",
+   "answered_at": "2026-12-11T06:57:18Z",
+   "seen_by_claude": true,
+   "comment_only": false
+  },
+  {
+   "id": "Q-S294-467",
+   "asked": "2026-12-11T07:06:46.767616+00:00",
+   "session": "S294",
+   "text": "Practice room controls: this card with the camera behind your shoulder, or side-on like Undisputed?",
+   "options": [
+    "Behind the shoulder",
+    "Side-on",
+    "Change the keys first"
+   ],
+   "attach": [
+    "AgentComms/board_attach/Q-S294-467_0_control_card.png"
+   ],
+   "answer": null,
+   "note": null,
+   "answered_at": null,
+   "seen_by_claude": false
   }
  ]
 }

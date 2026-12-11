@@ -266,24 +266,17 @@ func _main() -> void:
 var MENU: Array = menu_items()
 
 
-static func menu_items() -> Array:
-	var out: Array = []
-	for m in T4.MAIN:
-		var x: Dictionary = m.duplicate()
-		if x.id == "career":
-			x.erase("locked")
-			x.name = "GYM CAREER"
-			x.line = "The gym career and the older prototypes (shelved): the game's title screen."
-		out.append(x)
-	return out
+static func menu_items() -> Array:   # the page's lines + PRACTICE (S615) and GYM CAREER (D9): PCFrontParts
+	return preload("res://scripts/ui/mmaduel/PCFrontParts.gd").menu_items()
 
 
 func _layout_items(anim: bool) -> void:
-	var y: float = 372.0
+	var tight: bool = _items.size() > 6   # S615: seven lines (PRACTICE) still end above the foot line
+	var y: float = 352.0 if tight else 372.0
 	for i in _items.size():
 		_items[i].set_focus(i == focus, anim and not reduced())
 		_items[i].position = Vector2(110, y)
-		y += 86.0 + (54.0 if i == focus else 0.0)
+		y += (80.0 if tight else 86.0) + (54.0 if i == focus else 0.0)
 
 
 func hover_item(i: int) -> void:
@@ -315,6 +308,9 @@ func go(id: String) -> void:
 		"help":
 			_snd("ui_click", 0.7)
 			host.show_help(true)
+		"practice":   # S615: the practice room (direct control), one click from the menu
+			_snd("ui_click", 0.8)
+			preload("res://scripts/ui/mmaduel/PCFrontParts.gd").practice(self)
 		"career":   # D9: back to the game's title (the gym career)
 			_snd("ui_click", 0.7)
 			host.queue_free()

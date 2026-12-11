@@ -275,3 +275,33 @@ static func news(f, body: Control) -> void:
 		line.color = Color(1, 1, 1, 0.06)
 		line.custom_minimum_size = Vector2(1470, 1)
 		col.add_child(line)
+
+## The main menu's lines: the page's (PCText4.MAIN), plus two the game adds. PRACTICE (S615, owner: "where did the direct
+## control mode go ?" - the practice room sat behind GYM CAREER > FREE PLAY) after THE GAUNTLET; CAREER reads GYM CAREER and
+## leads to the game's title (REVIEWFIX1 D9).
+static func menu_items() -> Array:
+	var out: Array = []
+	for m in T4.MAIN:
+		var x: Dictionary = m.duplicate()
+		if x.id == "career":
+			x.erase("locked")
+			x.name = "GYM CAREER"
+			x.line = "The gym career and the older prototypes (shelved): the game's title screen."
+		out.append(x)
+		if x.id == "gauntlet":
+			out.append({"id": "practice", "name": "PRACTICE", "line": "Direct control: move your fighter and throw every punch on a key, against a sparring dummy."})
+	return out
+
+
+## PRACTICE: the practice room (scripts/freeplay, PRACTICE1) opens over the fight screen's host; the host sleeps under it
+## (no menu film, no keys of its own - Esc belongs to the room) and wakes when the room closes.
+static func practice(front) -> Control:
+	var host: Node = front.host
+	var room: Control = load("res://scripts/freeplay/FreePlay.gd").open(host.get_parent(), {"room": "practice"})
+	host.visible = false
+	host.process_mode = Node.PROCESS_MODE_DISABLED
+	room.tree_exited.connect(func() -> void:
+		if is_instance_valid(host) and host.is_inside_tree():
+			host.process_mode = Node.PROCESS_MODE_INHERIT
+			host.visible = true)
+	return room

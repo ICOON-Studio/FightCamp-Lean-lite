@@ -12,6 +12,15 @@ give depth 7 and he says yes on the board. (The LOOK is approved: Q-S294-464 "Ye
 clinch design round before CLINCHTOOL1's tool is built and proved on mutants. The clinch is CARDS ONLY (his Q-S294-465 "Cards
 only, fix tool"); the grips are dropped unless he reopens them. Everything clinch is OFF on main.
 
+## METHOD (standing to the ground, S615): the way down is one card and one roll, with no grip before it and no price after
+a miss (his "how is it possible to pull guard from standing ? you havent broken down the clinch,takedown,wrestling aspect ?").
+No new standing-grappling card or number outside ops/research/WRESTLE_SCOPE_S615.md (P0 the guard pull, P1 CLINCHTOOL1, P2 the chain).
+
+## METHOD (the practice room, S615): its controls and camera were invented by us and he cannot play it ("your controls are
+totally wrong, chekc how proper 3rd person action fighting games are set up with the camera and everything"; "the uppercut is
+impossible to connect"). No new key, lens or reach patch in scripts/freeplay before phase 0 of
+ops/research/PRACTICE2_SCOPE_S615.md (read Undisputed + the Acts of Blood demo, both installed, and the genre's control pages).
+
 ## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
 
 ## STATE: .exe v0.609.29 (Builds/, 11 Dec 01:33: the fence walk + the menu film). Online test copy v0.609.29. RULES: LIVE 1.9; TEST

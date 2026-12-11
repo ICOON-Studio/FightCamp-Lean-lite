@@ -5995,10 +5995,22 @@
   ],
   "next": [
    {
+    "id": "PRACTICE2",
+    "who": "Claude (the study), then a console worker",
+    "title": "The practice room you can actually play (your \"your controls are totally wrong\"): camera behind your fighter locked on the opponent, forward = toward him, punches on the mouse and pad buttons, every punch reaches (the uppercut cannot connect today) - read Undisputed and Acts of Blood first",
+    "after": "now: the study; the rebuild in the first free PC slot"
+   },
+   {
     "id": "ARMSTRAIGHT1",
     "who": "console worker",
     "title": "A landed jab or cross arrives with a bent arm on 4 punches in 10 (the one red test of the 11 Dec nightly): measured per punch, fixed where the feet are, not the elbow",
     "after": "the first free PC slot (one worker films the 3D fight at a time)"
+   },
+   {
+    "id": "WRESTLE0",
+    "who": "console worker",
+    "title": "The guard pull needs a grip (your \"how is it possible to pull guard from standing ?\"): only at CLOSE or in the clinch, a sprawl answers it, a stopped pull costs - measured alone; then the takedown chain (scope WRESTLE_SCOPE_S615)",
+    "after": "a free PC slot (your \"Yes, in that order\", Q-466); brief ready"
    },
    {
     "id": "CLINCHTOOL1",

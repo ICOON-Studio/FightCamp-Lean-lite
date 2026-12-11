@@ -301,8 +301,20 @@ func _mmaport4() -> void:
 	var names: Array = []
 	for it in f._items:
 		names.append(it.data.name)
-	ok(names == ["FIGHT", "THE GAUNTLET", "HOW TO PLAY", "SETTINGS", "WHAT'S NEW", "GYM CAREER"], "the main menu items, the page's order: " + str(names))
-	ok(not f.MENU[5].get("locked", false), "REVIEWFIX1 D9: the last line, GYM CAREER, leads to the game's title (the page's CAREER is SOON)")
+	ok(names == ["FIGHT", "THE GAUNTLET", "PRACTICE", "HOW TO PLAY", "SETTINGS", "WHAT'S NEW", "GYM CAREER"], "the main menu items, the page's order + PRACTICE (S615): " + str(names))
+	ok(f.MENU[-1].id == "career" and not f.MENU[-1].get("locked", false), "REVIEWFIX1 D9: the last line, GYM CAREER, leads to the game's title (the page's CAREER is SOON)")
+	var last_it: Control = f._items[-1]
+	ok(last_it.position.y + last_it.size.y <= 1010.0 and 352.0 + 6 * 80.0 + 140.0 <= 1010.0, "S615: seven menu lines end above the foot line, the last one open or not (%d)" % int(last_it.position.y + last_it.size.y))
+	f.go("practice")   # S615 (owner: "where did the direct control mode go ?"): the practice room, one click from the menu
+	await process_frame
+	var room: Node = u.get_parent().get_node_or_null("FreePlay")
+	ok(room != null and not u.visible and u.process_mode == Node.PROCESS_MODE_DISABLED, "PRACTICE opens the practice room over the menu and the menu sleeps under it")
+	ok(room != null and str(room.get("spec").get("room", "")) == "practice", "PRACTICE opens the room with the dummy (room = practice)")
+	if room != null:
+		room.queue_free()
+		await process_frame
+		await process_frame
+	ok(u.visible and u.process_mode == Node.PROCESS_MODE_INHERIT and f.screen == "main", "closing the practice room brings the main menu back")
 	ok(f.body.find_child("FightThisBout", true, false) != null, "the face-off card: FIGHT THIS BOUT")
 	f.go("settings")
 	await process_frame
