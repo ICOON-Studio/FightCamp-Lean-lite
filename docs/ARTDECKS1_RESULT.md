@@ -31,6 +31,6 @@ judo kuzushi cap 3 -> 2 (traits). Both re-size rounds are spent.
 
 ## What is left (part B)
 1. DONE (S616): the three new meters run for real as their arm-2 traits (load_ad.mjs METER_TRAIT); the new four stay in band.
-2. The full instrument on both arms: premiums (the Read premium) and the fixed-plan grid search for each new deck.
+2. DONE for the full decks (docs/artdecks1/full_instrument_r2m.md, run on the laptop): gates 9/10, no fixed-plan farm (43% at worst), Read premium 12.3; 8 pairings above 65. The traits arm's full run is still to do.
 3. Why BJJ falls to 42.3 with full decks (judo, sambo and karate all beat him 66-72): the grapplers' new throws.
 4. Two fresh critics (DEPTH 7), then his board: which form, and which fighters.

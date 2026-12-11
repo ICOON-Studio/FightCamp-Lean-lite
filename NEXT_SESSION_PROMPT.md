@@ -27,6 +27,9 @@ it waits for PRACTICE2's merge (then export). On main since the last .exe: the t
   FIRST TASK: md_fence2_test has 2 FAILs on main (FENCE2's own honest ones): LEAN WIRE 54 of 99078 frames - a defence take
   (pro_back_dodge) played by the man on the fence puts a foot up to 0.20 m past the wire; LEAN 221/222 windows on time. Fix at
   the source: no backward-travel defence take while pinned on the fence (PC3DCage / the reaction take pick), never a clamp.
+- ARTDECKS1 FULL INSTRUMENT DONE on the laptop (docs/artdecks1/full_instrument_r2m.md): gates 9/10, READCARD1 6/7, no fixed-plan
+  farm (worst deck 43%), Read premium 12.3; fails Boxer v Sambo 80 (8 pairings > 65), BJJ 43.1 / Thai 44.1 / Judo 57.1. Rounds
+  spent: next = two critics (DEPTH 7; Antigravity, like RULEIDEAS1's), then his board (which form: full decks or his traits).
 - THE LAPTOP (memory reference_laptop_impact_s616): Claude session "Test" on the laptop Impact (Remote Control) runs ARTDECKS1's
   full instrument on a lite clone (lanes A premium+policies, B grid+top, then pairs + kd20 tables sent back by message). It
   asks the owner itself for every approval. MENUFILM2 runs in tab c9 of S616 (console worker, wt/menufilm2).
