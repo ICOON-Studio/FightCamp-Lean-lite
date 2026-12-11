@@ -21,8 +21,8 @@
   "perks": "teacher and camp perks: NWGREY1 threshold rules by art",
   "cards": "card offers after each bout: run.mjs makeOffer; the picker THIN (worth_v14.json); a cut only when the cash after it stays at cutReserve or more (route bots), CASHMAX cuts as plain THIN",
   "finals": "the champion bout is replayed this many times (paired seeds 0..n-1) to read a run's champion win CHANCE; the run's record uses replay 0",
-  "reader": "the READER / BLIND bots' model, from calib.mjs (points of bout win % a thing moves in one bout): pBase, perHealth (per 1.0 of health), the man's boosters, art, perks (thr), items; edgeCarry: a lasting edge is worth (1 + edgeCarry x fights left); cash / health / win / rare / card / event: the worth of $1, full health, a non-final win, a rare offer, a gym card, an event stop; lost*: the share of health a bout takes; ahead: weight of the next step (two-step plan); itemTrust: a buy's weight; eventCash: CASHMAX's guess of an event's cash; the READER / BLIND plan to the end of the map they are on (v2, after the first read: a two-step horizon never saw the champion bout)",
-  "levers": "RUNPROBE2 (S616): the four levers as keys, every one OFF by default so the layer plays RUNPROBE1 byte for byte. hardSkipsHeal (true): a fight stop whose road reached a hard fight leads next step to a place step with no rest and no doctor on any of its stops (section 7, CAREERMODES1). tourneyRoadBare (true): the tournament stop leads to the boss alone - no place between the tournament and the country boss. tourneyEntry (0..1): the share of the tournament purse paid to enter, before the first bout. restHeal (0..1): rest heals to floor + that share of the way to full health (1 = full); restHeal (0..1): a rest takes him to floor + restHeal x (the band from the floor to full health); 1 = full (RUNPROBE1), 0.9 and 0.8 are the round-2 notches. restOnePerMap (true): a map draws one rest and one doctor at most (rest does not appear twice on a map). placeCarry (0, 1, 2 or 3, into reader.carryFactor): the STATE-READER's belief about a lasting edge (placeCarry 0 = RUNPROBE1's model, carryFactor 1; placeCarry 3 = carryFactor 3). Check Q5 measured the engine: an art point and a teacher's perk are ALREADY in the bout content of every later bout, champion included (bout.mjs adds art to the art stat, world.mjs modsOf puts the perk in rules.nwThr) - so the lever is the READER's estimate, not the engine. mouthguardHead: the mouthguard's + zones to his head (round 1: 2)."
+  "reader": "the READER / BLIND bots' model, from calib.mjs (points of bout win % a thing moves in one bout): pBase, perHealth (per 1.0 of health), the man's boosters, art, perks (thr), items; edgeCarry: a lasting edge is worth (1 + edgeCarry x fights left); cash / health / win / rare / card / event: the worth of $1, full health, a non-final win, a rare offer, a gym card, an event stop; lost*: the share of health a bout takes; ahead: weight of the next step (two-step plan); itemTrust: a buy's weight; eventCash: CASHMAX's guess of an event's cash; the READER / BLIND plan to the end of the map they are on (v2, after the first read: a two-step horizon never saw the champion bout) r1WinShort / r1WinLong: what the state-reader thinks ONE non-final (tournament) win is worth, added to m.win - the last non-final win of a night (its edge can still reach the champion) is r1WinLong, the one before it r1WinShort; r1SemiLook: 1 = the semi's win is also read as a LOOK at the final on the health it leaves (the semi gives less health back than it takes, so that look is worth negative points; 0 = RUNPROBE1's flat m.win); carryFactor / levers.placeCarry: what the reader believes a lasting edge is worth for the fights to come (see levers).",
+  "levers": "RUNPROBE2 (S616): the four levers as keys, every one OFF by default so the layer plays RUNPROBE1 byte for byte. hardSkipsHeal (true): a fight stop whose road reached a hard fight leads next step to a place step with no rest and no doctor on any of its stops (section 7, CAREERMODES1). tourneyRoadBare (true): the tournament stop leads to the boss alone - no place between the tournament and the country boss. tourneyEntry (0..1): the share of the tournament purse paid to enter, before the first bout. restHeal (0..1): rest heals to floor + that share of the way to full health (1 = full); restHeal (0..1): a rest takes him to floor + restHeal x (the band from the floor to full health); 1 = full (RUNPROBE1), 0.9 and 0.8 are the round-2 notches. restOnePerMap (true): a map draws one rest and one doctor at most (rest does not appear twice on a map). placeCarry (0 or 3, into reader.carryFactor): the STATE-READER's belief about a lasting edge (placeCarry 0 = RUNPROBE1's model, carryFactor 1; placeCarry 3 = carryFactor 3). Check Q5 measured the engine: an art point and a teacher's perk are ALREADY in the bout content of every later bout, champion included (bout.mjs adds art to the art stat, world.mjs modsOf puts the perk in rules.nwThr) - so the lever is the READER's estimate, not the engine. mouthguardHead: the mouthguard's + zones to his head (round 1: 2). reader.r1SemiLook (0/1, check Q1 pins it at 0 when every lever is off): 1 = the reader hears what the tournament's FIRST win costs - the semi leaves less health than it found, so the champion's chance falls by it, and round 1's reader scored the semi as a plain win. It is the round-2 fix of the reader's tournament estimate (task item 2), not a lever on the map."
  },
  "content": "BRM+SND+FLS+BRE",
  "steps": [
@@ -482,6 +482,10 @@
    "cutman": 3
   },
   "edgeCarry": 0.1,
+  "r1WinShort": 0,
+  "r1WinLong": 0,
+  "r1SemiLook": 0,
+  "carryFactor": 1,
   "cash": 0.03,
   "health": 26,
   "win": 4,
@@ -493,10 +497,7 @@
   "lostPerOpp": 0.005,
   "lostPerWin": 0.05,
   "ahead": 1,
-  "itemTrust": 1,
-  "r1WinShort": 0,
-  "r1WinLong": 0,
-  "carryFactor": 1
+  "itemTrust": 1
  },
  "levers": {
   "hardSkipsHeal": false,

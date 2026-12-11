@@ -33,12 +33,19 @@ export function worth2(RP, run, fightsLeft) {
 export function predict2(RP, RR, ctx, run, stop, s) {
   const r = clone(run), m = RP.reader, st = ctx.steps, n = fightNo(st, s), last = ctx.M.length - 1, map = ctx.M[s].map, cf = (m.carryFactor ?? 1) * (RP.levers?.placeCarry ? 3 : 1);
   let pts = 0;
-  const fight = (b, { hard = false, champ = false, winPts = m.win } = {}) => {
+  // one bout of the plan. lookBefore / lookAfter: the win chance of a LATER bout of the night on the health this bout
+  // leaves and on the health it found - their difference is what this bout's win buys or costs for that later bout
+  // (r1SemiLook 0 = none of it, the round-1 model).
+  const fight = (b, { hard = false, champ = false, winPts = m.win, later = null } = {}) => {
     const p = winP(RP, r, b, champ) / 100;
     if (champ) pts += 100 * p; else pts += winPts * p;
+    const h0 = r.h;
     r.cash += Math.round(p * (hard ? RP.hard.win[map] : RR.rules.purseWin) + (1 - p) * (hard ? RP.hard.loss : RR.rules.purseLoss));
     const lostE = m.lostBase + m.lostPerOpp * (b.health + b.breath) - m.lostPerWin * p;
     r.h = Math.max(RP.health.floor, r.h - RP.health.wearCarry * lostE);
+    // the look is charged to the day's LAST non-final win (winPts), and only to it: the earlier one buys nothing for the
+    // final past its own win, and charging both would count the same semi twice (Q1 pins this - every key off is round 1)
+    if (later && m.r1SemiLook && winPts === m.win + (m.r1WinLong || 0)) pts += p * (winP(RP, { ...r }, later) - winP(RP, { ...r, h: h0 }, later));
     r.next = { reads: 0, breath: 0 };
     return p;
   };
@@ -46,10 +53,11 @@ export function predict2(RP, RR, ctx, run, stop, s) {
     if (stop.cost) r.cash = Math.max(0, r.cash - stop.cost);
     if (stop.kind === 'tourney') {
       const fee = Math.round((RP.levers?.tourneyEntry || 0) * RP.tournament.purse);
-      const p1 = fight(oppB(RP, RR, r, { form: stop.form[0] }, n, r.reveal), { winPts: m.win + (m.r1WinShort || 0) });
-      const p2 = fight(oppB(RP, RR, r, { form: stop.form[1] }, n, r.reveal, RP.tournament.finalBoosters), { winPts: m.win + (m.r1WinLong || 0) });
-      r.cash += Math.round(p1 * p2 * (RP.tournament.purse - fee - RR.rules.purseWin));
-      pts += p1 * p2 * m.perRead * (1 + cf * m.edgeCarry * (8 - n));
+      const semiOpp = oppB(RP, RR, r, { form: stop.form[0] }, n, r.reveal), fin = oppB(RP, RR, r, { form: stop.form[1] }, n, r.reveal, RP.tournament.finalBoosters);
+      const p1 = fight(semiOpp, { winPts: m.win + (m.r1WinShort || 0) });
+      const p2b = fight(fin, { winPts: m.win + (m.r1WinLong || 0), later: semiOpp });
+      r.cash += Math.round(p1 * p2b * (RP.tournament.purse - fee - RR.rules.purseWin));
+      pts += p1 * p2b * m.perRead * (1 + cf * m.edgeCarry * (8 - n));
     } else {
       const hard = stop.kind === 'hard' || (r.bound && ctx.M[s].kind === 'fight');
       const p = fight(oppB(RP, RR, r, stop, n, r.reveal || stop.kind === 'boss', hard ? RP.hard.boosters : {}), { hard, champ: s === last });

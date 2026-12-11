@@ -27,7 +27,7 @@ const J = (u) => JSON.parse(readFileSync(new URL(u, import.meta.url), 'utf8'));
 const RR = J('./run/run_rules.json'), W = J('./run/worth_v14.json').worth, RP1 = J('./runprobe1/rp_rules.json'), RP2 = J('./runprobe2/rp2_rules.json');
 const C = loadK20(RP2.content), F = R.FIGHTERS, res = [];
 const T = (id, name, fn) => { let ok, msg = ''; try { const r = fn(); ok = r === true || (r && r.ok); msg = r && r.msg ? r.msg : ''; } catch (e) { ok = false; msg = 'threw ' + e.message; } res.push([id, name, ok, msg]); };
-const OFF = { ...RP2, levers: { hardSkipsHeal: false, tourneyRoadBare: false, tourneyEntry: 0, restHeal: 1, restOnePerMap: false, placeCarry: false, mouthguardHead: 2 }, reader: { ...RP2.reader, r1WinShort: 0, r1WinLong: 0, carryFactor: 1 } };
+const OFF = { ...RP2, levers: { hardSkipsHeal: false, tourneyRoadBare: false, tourneyEntry: 0, restHeal: 1, restOnePerMap: false, placeCarry: false, mouthguardHead: 2 }, reader: { ...RP2.reader, r1WinShort: 0, r1WinLong: 0, r1SemiLook: 0, carryFactor: 1 } };
 const lev = (k, v) => ({ ...OFF, levers: { ...OFF.levers, [k]: v } });
 
 T('Q1', 'every lever off = RUNPROBE1 run, log and row byte for byte (READER, 50 seeds)', () => {

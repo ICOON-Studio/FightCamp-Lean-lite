@@ -24,7 +24,7 @@ export const RP2 = process.env.RP2_RULES ? JSON.parse(readFileSync(process.env.R
 export const C = loadK20(RP2.content);
 const args = process.argv.slice(2), mode = args[0], opt = (k, d) => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : d; };
 export const runSeed = (k) => hashSeed('rp1', k);
-const OFF = { ...RP2, levers: { hardSkipsHeal: false, tourneyRoadBare: false, tourneyEntry: 0, restHeal: 1, restOnePerMap: false, placeCarry: false, mouthguardHead: 2 }, reader: { ...RP2.reader, r1WinShort: 0, r1WinLong: 0, carryFactor: 1 } };
+const OFF = { ...RP2, levers: { hardSkipsHeal: false, tourneyRoadBare: false, tourneyEntry: 0, restHeal: 1, restOnePerMap: false, placeCarry: false, mouthguardHead: 2 }, reader: { ...RP2.reader, r1WinShort: 0, r1WinLong: 0, r1SemiLook: 0, carryFactor: 1 } };
 export function arm(name) {
   if (!name || name === 'kept') return RP2;
   if (name === 'off') return OFF;
