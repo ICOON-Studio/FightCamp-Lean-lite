@@ -21,6 +21,14 @@ run its queue in the main session's own terminal lanes; do not wait on a worker'
 it waits for PRACTICE2's merge (then export). On main since the last .exe: the takedown falls like the theatre (C608 fix).
 
 ## RESULTS SINCE 16:15 (S616)
+- WRESTLE0B DONE (docs/WRESTLE0B_RESULT.md): ABC2 (grip + Sprawl answers a pull + off-balance) 9/10 gates, READCARD1 7/7, BJJ
+  no longer beats all three, strikers v grapplers 50.8; misses Kickboxer v BJJ 60.8; Read premium 11.4 -> 8.1. Board Q-S294-469
+  "Put it on the TEST row?". On his yes: add the wr_ keys (ABC2) to test21.json's set (the page's TEST row) + version line.
+- GUARDCOST1 DONE: a paid Guard is a wash (LIVE 1.9: evens strikers / grapplers, the Wrestler stops beating all; TEST 2.1:
+  finishes over 60). Tell him; no board question unless he asks.
+- CLINCHTOOL1B full read: read worth 0.683 (1,600 bouts an arm; small sample 0.564) - the clinch read is real; two critics next.
+- All PC lanes are FINISHED and their tabs closed. Still live: FENCE2 (tab c1; parts 1-2 committed b6b3bd886), Ziva
+  (PRACTICE2b: a64454c00 "the keys follow the picture"), Arena NWMAP1 / RUNPROBE2.
 - RULEIDEAS1 DONE and MERGED (e27bbcb34; conflicts in v12 bots / resolve / state / turn kept both sides; kd20, artdecks1,
   ruleideas1, wrestle0, guardcost1, clinchtool1, rulebook2 and check_web all green after). Critics on the One-Two: depth 4 / 3,
   balance 7 / 6 -> board Q-S294-468 "Keep it or cut it?" (Cut it | Keep it on TEST | Redesign it). PROPCARDS1 can go to Arena now.

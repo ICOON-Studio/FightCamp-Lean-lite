@@ -68,3 +68,16 @@ The same 50-bout Boxer v Kickboxer screen, all three arms, both rule sets (`node
 
 The Boxer's 12.6% is LIVE 1.9's own (the free Guard), not the price: neither paid arm raises it. A paid Guard is set 57-63% less
 and soaks about 40% less. The full instrument (pairs n=300 a pairing, both rule sets, all arms) runs on the PC lanes next.
+
+## S616 full sample (4,800 bouts an arm), both rule sets
+| rules | arm | gates | finishes | nobody beats all three | strikers v grapplers | BJJ |
+|---|---|---|---|---|---|---|
+| TEST 2.1 | G0 free | 7/9 | 59.5 | FAIL BJJ | 47.5 | 52.5 |
+| TEST 2.1 | G1 1 breath | 5/9 | 62.1 (bar 60) | FAIL BJJ | 47.0 | 53.5 |
+| TEST 2.1 | G2 1 if soaked | 5/9 | 62.0 | FAIL BJJ | 47.2 | 53.5 |
+| LIVE 1.9 | G0 free | 7/9 | 52.0 | FAIL Wrestler | 48.4 | 49.0 |
+| LIVE 1.9 | G1 1 breath | 6/9 | 55.4 | PASS | 52.1 | 46.4 |
+| LIVE 1.9 | G2 1 if soaked | 6/9 | 55.4 | PASS | 51.7 | 46.8 |
+For the owner: a Guard that costs 1 breath is a wash - on LIVE it evens strikers and grapplers and stops the Wrestler beating
+everyone; on TEST 2.1 it pushes early finishes over the limit. Tables: docs/guardcost1/tables_*_full.md (kd20/tables_k20.mjs;
+Arena's tables_gc1.mjs is broken). GUARDCOST1 DONE

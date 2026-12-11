@@ -11709,6 +11709,23 @@
    "note": null,
    "answered_at": null,
    "seen_by_claude": false
+  },
+  {
+   "id": "Q-S294-469",
+   "asked": "2026-12-11T16:18:41.135580+00:00",
+   "session": "S294",
+   "text": "Your guard-pull grip rule passes 9 of 10 checks. Put it on the TEST row?",
+   "options": [
+    "Yes, on TEST",
+    "Not yet"
+   ],
+   "attach": [
+    "AgentComms/board_attach/Q-S294-469_0_board_note.md"
+   ],
+   "answer": null,
+   "note": null,
+   "answered_at": null,
+   "seen_by_claude": false
   }
  ]
 }
