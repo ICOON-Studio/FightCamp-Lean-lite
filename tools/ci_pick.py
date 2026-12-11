@@ -31,9 +31,20 @@ def gh(args):
     return [l.strip() for l in r.stdout.splitlines() if l.strip()]
 
 
+def merge_files():
+    r = subprocess.run(["git", "diff", "--name-only", "HEAD^1", "HEAD"], capture_output=True, text=True, cwd=str(ROOT))
+    if r.returncode != 0:
+        return None
+    return [l.strip() for l in r.stdout.splitlines() if l.strip()]
+
+
 def changed_files(env):
     if env.get("EVENT") == "pull_request" and env.get("PR"):
-        return gh(["api", "--paginate", "repos/%s/pulls/%s/files" % (env["REPO"], env["PR"]), "--jq", ".[].filename"])
+        files = gh(["api", "--paginate", "repos/%s/pulls/%s/files" % (env["REPO"], env["PR"]), "--jq", ".[].filename"])
+        # S615: the lookup failed on three Arena PRs (proto / docs only) and "unknown" means the FULL suite - each run was
+        # cancelled after 32 min in the import. A PR job checks out the merge commit: its first parent is the base, so the
+        # merge's own diff is the PR's files (ci.yml fetches 2 commits for this).
+        return files if files is not None else merge_files()
     before, after = env.get("BEFORE", ""), env.get("AFTER", "")
     if env.get("EVENT") == "push" and before and after and set(before) != {"0"}:
         return gh(["api", "repos/%s/compare/%s...%s" % (env["REPO"], before, after), "--jq", ".files[].filename"])

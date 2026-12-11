@@ -72,7 +72,10 @@ tasks -> Arena; research and critic rounds -> Dola (seat_queue) / Antigravity; 3
 console worker only for what none of them can do (Godot films on the PC).
 
 ## ON ZIVA: PRACTICE2 (his "yes give ziva the practice room rebuild", sent 12:11 on 11 Dec) in wt/armstraight1, branch practice2
-(cut from main 0da3e4999). The Godot editor runs HIDDEN in terminal tab c2 of the S615 session (the session that wrote this
+(cut from main 0da3e4999). The Godot editor runs HIDDEN in terminal tab c3 of the S615 session (it CRASHED once at 13:04, signal 11, when Ziva deleted a
+script others preload - if 127.0.0.1:7012 stops answering: check the worktree parses, restart with
+`ops\Tools\godot_hidden.ps1 -e --path E:/FightCamp/wt/armstraight1 --log-file E:/FightCamp/tmp/ziva_editor.log` in a terminal tab,
+then a follow-up in its chat), (the session that wrote this
 page) - that session must stay open. Chat "PRACTICE2" at http://127.0.0.1:7012/ (built-in pane; he is signed in). The plugin
 was copied from wt/ZIVA_LEAN (untracked - never commit addons/ziva_agent). Its update to v3.4.0 cannot apply under the hidden
 editor: never click "Restart to apply" / "Retry" (it closed the editor once and popped an updater window on his screen).
