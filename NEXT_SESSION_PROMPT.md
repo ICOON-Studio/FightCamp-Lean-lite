@@ -12,7 +12,7 @@ place scene is built before RUNPROBE1's bars pass, two critics give depth 7 and 
 
 ## THE NAME: Puncher's Chance (never "MMA Duel" / "Ring Switches" to him). Internal ids keep mmaduel / MD*.
 
-## STATE: .exe v0.609.28 (Builds/, 11 Dec ~00:41: the men walk to the fence). Online test copy published v0.609.28 (11 Dec).
+## STATE: .exe v0.609.29 (Builds/, 11 Dec ~01:45: the fence walk + the menu film). Online test copy published v0.609.29 (11 Dec).
 RULES: LIVE 1.9; TEST 2.1 on the rules row. LIVE only on his yes. On main, OFF by default: the clinch (rules.clinch1), the
 builds layers (nw keys).
 
@@ -22,17 +22,22 @@ builds layers (nw keys).
   fork too; roads not taken stay faint). Made by tools/careermap3_make.py. Asked again as Q-S294-464 ("is this the look?").
 - Q-S294-462 (mode first): "Roguelike run first" -> docs/CAREERMODES1_DESIGN.md, ONE design: 8 fights + 4 stops over three maps
   (city, country, world), the fork rule, eight kinds of place (gear is new: 2 slots), events as a stop on a fork, the menus, nine
-  loops with caps, seven bars to measure. Its probe + critics brief: ops/research/TASK_RUNPROBE1.md - NOT LAUNCHED (three PC
-  agents were running): launch it in the first free slot (a sparse node worktree: wt/nwgrey1 or wt/clinch1 when its worker
-  lands; write launch_runprobe1.ps1 like the others, name the worktree and branch `runprobe1` in the prompt).
+  loops with caps, seven bars to measure; the first twelve events in docs/RUNEVENTS2_V1SET.md. Its probe + critics
+  (ops/research/TASK_RUNPROBE1.md) is RUNNING (tab c4).
 - His chat ask "can you add a rulebook for each game we researched on the google sheet": DONE - six gold "<game> rules" tabs in
   ALL_CARDS (https://docs.google.com/spreadsheets/d/1rcPqoFPFzqGs-m6Z0W95-B1HSI6_hHiha5t7H8wiVRI), docs/allcards/build_rulebooks.py.
   OUR game has one too ("Yes, add ours"): "Puncher's Chance rules", docs/allcards/rulebook_ours.py - REBUILD AND RE-UPLOAD that tab
   when LIVE changes (it reads rules_v19.json; a new LIVE set needs the file names in rulebook_ours.py changed). Not done: the 13
   run games of RUNEVENTS1 (no per-game notes exist).
+- HIS BUILD MAPPING (chat, 11 Dec, "What do you think of this"): docs/NWMAP1_OWNER_MAPPING.md, word for word - level 1-20 with 3
+  points a level, Power / Speed / Technique / Fight IQ / Conditioning 5-30 (old stat = attribute / 5), a perk at 10-30, disciplines as
+  weapons with two trees, the camp (coach, cornerman, gym) as gear. Claude answered with five changes (folded stats break "balance
+  carries over"; Fight IQ is a stat everyone buys; dead points; the meter as a capstone leaves the Gauntlet; discipline XP from
+  landing cards rewards spam) and ASKED: "Do I take your mapping with those five changes into one probe, once NWGREY4 lands?" -
+  act on his answer; do not change his mapping without it. The camp replaces the run design's gear shop if he keeps it.
 - Still unanswered from chat (10 Dec): which game's map he pictures; is the country layer the fighter's home country.
 
-## RUNNING (console workers in the Terminal panel of the S614 session, tabs c1-c3; that session must stay open) - COLLECT WHEN THEY LAND
+## RUNNING (console workers in the Terminal panel of the S614 session, tabs c1, c2, c4; that session must stay open) - COLLECT WHEN THEY LAND
 Read each worktree's result file, branch and diff; ListAgents shows busy / idle; close a tab only at its idle prompt.
 - NWGREY4 (c1; wt/nwgrey1, branch nwgrey4; ops/research/TASK_NWGREY4.md): builds on one budget. Result docs/NWGREY4_RESULT.md,
   last line NWGREY4 DONE. Merge as an off-by-default layer if its checks pass (as NWGREY3); report the top-end numbers to him.
@@ -40,14 +45,14 @@ Read each worktree's result file, branch and diff; ListAgents shows busy / idle;
   (rules.clinchBand), the thinking premium (bar 5), then two critics (bar 7). Result docs/CLINCH1B_RESULT.md. HE ANSWERED
   Q-S294-463 in chat: "Keep, try one fix" - the clinch stays and this IS that fix. If PASS: the map and numbers to his board,
   then CLINCH2. If the premium stays under 5: its cards-only numbers go to him as a new keep / cut (never cut silently).
-- MENUFILM1 (c3; wt/cage3d1 FULL, branch menufilm1; ops/research/TASK_MENUFILM1.md): the film of our 3D fighters behind the
-  menus. It edits version.mjs / PCFrontBg.gd / the page: merge by diff, open its sheet and both menu captures, run
-  mmaduel_screen_test + check_web, then build the .exe and publish.
+- RUNPROBE1 (c4; wt/runprobe1 sparse, branch runprobe1; ops/research/TASK_RUNPROBE1.md): the branched run on route bots, seven
+  bars, then two critics (bar 7). Result docs/RUNPROBE1_RESULT.md. PASS -> the design + numbers to his board, then RUNMAP1.
+- MENUFILM1 is MERGED (v0.609.29, in the .exe and online): FILM / PAINTED / STILL in SETTINGS. wt/cage3d1 (full) is FREE.
 - Watch: a Monitor that greps each worktree's docs/<ID>_RESULT.md for "<ID> DONE" (30 min, re-arm). No new file in a worktree
   for an hour and no DONE line = the tab died: relaunch from its launch_<id>.ps1.
 
 ## NEXT (in order)
-1. Collect the three workers as they land; RUNPROBE1 into the first free slot.
+1. Collect the three workers as they land (NWGREY4, CLINCH1B, RUNPROBE1). wt/cage3d1 is free for the next 3D item: the fence's next steps (item 4) are the animation item.
 2. His answer to Q-S294-464 (the branched map look). Q-S294-463 is answered: "Keep, try one fix" (route CLINCH).
 3. After RUNPROBE1 passes + two critics at 7: the run design to his board; on his yes RUNMAP1 (the run map screen in the game).
 4. The fence, next steps (CAGEWALK1's own list): a lean on the wire, a clinch-push take on the Cage Cut, ground moves near the
@@ -69,5 +74,6 @@ ground_after/); from S613: the three layer pictures, the ladder words, the hit e
 - Always `cd /e/FightCamp/Lean &&` at the start of a Bash command. Godot only through `python ops/Tools/godot_slot.py run --who
   s615 -- <godot or sh tools/export.sh>`. The export takes ~10 min (a 1.5 GB pack); publish_test_page.py 15+ min, in the background.
 - A board question: at most 20 words, options at most 5 words, a text attachment at most 4 lines (attach a short note + a picture).
-- E: 124 GB free. Worktrees: wt/nwgrey1 (NWGREY4, sparse), wt/clinch1 (CLINCH1B, sparse), wt/cage3d1 (MENUFILM1, full),
+- E: 121 GB free; C: 14.9 GB free (the watchdog reads AMBER for it). Worktrees: wt/nwgrey1 (NWGREY4, sparse), wt/clinch1 (CLINCH1B,
+  sparse), wt/runprobe1 (RUNPROBE1, sparse), wt/cage3d1 (free, full),
   wt/ZIVA_LEAN (Ziva's, protected).

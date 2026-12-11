@@ -21,6 +21,10 @@
   (115 rules, the same ten sections), built by docs/allcards/rulebook_ours.py from rules_v19.json + rulings.json,
   content_v19.json, run_rules.json and PCText.gd's own words (LIVE 1.9; TEST 2.1 and the designs marked as not live).
 
+- "What do you think of this :" + his own build mapping (level 1-20, Power / Speed / Technique / Fight IQ / Conditioning 5-30, perks
+  at 10-30, disciplines as weapons with two trees, the camp as gear) -> saved verbatim in docs/NWMAP1_OWNER_MAPPING.md; Claude's
+  answer: keep the frame, five changes (against NWGREY2 / 3), a probe after NWGREY4. His answer to that is open.
+
 ## Collected
 - CAGEWALK1 MERGED (bf90468c5): the pair walks to the fence and back (PC3DCage + PairPlace walk), a takedown from the fence lands
   inside the cage, ground camera B's near fence fades. Gate: parse + 8 tests in the worktree; on main md_ground3d 0 failures,
@@ -32,6 +36,15 @@
   ground elbows. Used (12.4% of turns, own cards 41-63%, TKO - CUT 2.2%, best fixed plan 38%) but four critics 5-5.5 DEPTH (bar 7),
   thinking premium 1.2 (bar 5), 6/10 release gates (TEST 2.1 itself 8/9). Two import-line conflicts beside NWGREY3's, both kept.
   check_clinch1 38/38, check_kd20 19/19, check_web 15174/15174. -> board Q-S294-463 "keep it or cut it" (map + a 4-line note).
+
+- MENUFILM1 MERGED (11 Dec ~01:30; v0.609.29): a 20 s looping film of our two men in the cage behind the menus, page (webm + mp4
+  under the canvas) and game (Theora under the haze / grain / blur); SETTINGS > Menu background FILM / PAINTED / STILL (it took the
+  Motion row's place: STILL = reduced motion). Gate: parse + mmaduel_screen + sound_bank in the worktree; on main mmaduel_screen
+  3894/0, data_sync 17 PASS, check_web 15174/15174. Opened: sheet_film, sheet_menu_game, sheet_menu_web, sheet_game_modes.
+  Fixed after the merge: PCFront.gd was 504 lines -> 499 (the pick moved into PCFrontBg.pick; the FILM / PAINTED / STILL round trip
+  re-run on the hidden desktop). Outside its OWNS list and accepted: menu.mjs, PCFront.gd, PCFrontParts.gd, PCText4.gd.
+  His eye: FILM v PAINTED v free footage (his Q-S294-452).
+- RUNPROBE1 LAUNCHED 01:26 into the slot MENUFILM1 freed (tab c4, wt/runprobe1, branch runprobe1).
 
 ## Launched (console workers, Opus 5.5, terminal tabs c1-c3 of THIS session - it must stay open)
 - NWGREY4 (c1, wt/nwgrey1, branch nwgrey4): builds on ONE budget (ops/research/TASK_NWGREY4.md).
