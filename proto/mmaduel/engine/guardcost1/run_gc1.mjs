@@ -93,6 +93,7 @@ if (mode === 'onerep') {
   for (let i = 0; i < n; i++) {
     const swap = i % 2 === 1, fa = swap ? F[1] : F[0], fb = swap ? F[0] : F[1];
     const seed = hashSeed('gc1_onerep', ruleset, i), { row, st } = bout(fa, fb, 'LOOKAHEAD', 'LOOKAHEAD', seed, { set: 'onerep', seatSwap: swap ? 1 : 0 }, true);
+    count++;
     if (!['DECISION', 'DRAW'].includes(row.method)) finishes++;
     maxAct = Math.max(maxAct, st.actNo); guardSets += row.gc.guardSets[0] + row.gc.guardSets[1];
     damageSoaked += row.gc.damageSoaked[0] + row.gc.damageSoaked[1]; feePaid += row.gc.feePaid[0] + row.gc.feePaid[1];
