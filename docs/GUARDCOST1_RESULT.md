@@ -1,0 +1,53 @@
+The free Guard's balance is unresolved; the LIVE 1.9 G1 screen paid the 1-breath set fee 115 times, but the Boxer exceeded the 8% stuck-turn stop at 12.50%, so the full comparisons were halted.
+
+# GUARDCOST1 result
+
+## Outcome
+
+The required 50-bout Boxer v Kickboxer screen was run on LIVE 1.9 G1 and its first bout log was inspected. The screen crossed the stop line, so no full pairs, premium, fixed-plan grid, selected-plan rerun, or TEST 2.1 measurement was started. This is not evidence that the free Guard is too strong or that G1 passes; it is a screening failure that prevents a safe full comparison under the task's stop rule.
+
+The screen reported 115 Guard pools set and 115 breath paid across 50 bouts (2.30 Guard sets and fees per bout); 163 strike damage was soaked (3.26 per bout). The Boxer had 45 E+S stuck turns in 360 activations (12.50%). That exceeds the 8% stop threshold by itself. The separate zero-breath/no-attack diagnostic was 82/360 (22.78%) for the Boxer and 55/352 (15.63%) for the Kickboxer. See `docs/guardcost1/tables.md` for the complete exact-count table and the unrun-lane status.
+
+## Bars and ten-gate comparison
+
+| requirement | observed status |
+|---|---|
+| Guard used in 15–50% of turns, by fighter | Not measured: the screening summary did not retain per-fighter Guard-turn counts; full pairs were not run. |
+| LOOKAHEAD's Guard-best share | Not measured: requires the full pair instrument. |
+| Damage soaked per bout | Screening only: 3.26 strike damage per bout, 50 G1 LIVE bouts; no G0/G2 comparison. |
+| Best fixed plan / always-Guard share | Not measured: fixed-plan grid was not started. |
+| Fighter movement at most 3 percentage points | Not measured: no full pair lanes. |
+| Stuck turns under 4% | Screen does not pass: Boxer E+S 12.50% (45/360); the stop line was 8%. |
+| Thinking premium does not fall | Not measured: premium lanes were not run. |
+| Finishes at or below 60% | Screening warning: 41/50 finished (82.0%); the ten-gate finish result was not computed. |
+| Ten KD20 gates, both rulesets | Not computed; all full lanes were halted after the LIVE G1 screen. |
+
+No PASS/FAIL value is invented for a full-run gate that was not measured. The 82.0% finish share and Guard-soak number above are explicitly the 50-bout screen, not ten-gate estimates.
+
+## Arm semantics
+
+| arm | behavior |
+|---|---|
+| G0 | Unchanged control object; C9 verified byte-identical logs against `runMatch` on all 16 fighter pairings in LIVE 1.9 and TEST 2.1 (32/32 logs). |
+| G1 | Uses existing `rxBreathGuard = 1`; the existing hook charges one breath when the Guard is set. C4 verified a fee even when that attack misses and the pool soaks a later hit. |
+| G2 | Uses owned key `gc1BreathGuardOnSoak = 1`; `rxBreathGuard` stays 0. The existing key charges at set time, so it cannot implement “only if the pool soaks”; the owned hook charges once on the first actual `GUARD_SOAK` for that pool, records an unfunded fee at zero stamina, and never overdraws. G2 was not measured in the screening run. |
+
+## Log inspection
+
+In the first LIVE G1 bout, the trace showed the sequence `REACT` (`guard`) → `RX_BREATH` (`sta:1`) → `GUARD_SET` (`n:3`) → `GUARD_SOAK` (`d:1`). Later the Kickboxer started an activation at 0 stamina and logged `AVAIL` class `no_attack`. The task's stop condition was therefore applied; no full lane was run afterward. The transient trace and scratch rows were removed after inspection and are not committed.
+
+## Exact result lines
+
+```text
+RESULT: pre-implementation red -> node proto/mmaduel/engine/check_guardcost1.mjs exited 1 (ERR_MODULE_NOT_FOUND: guardcost1/load_gc1.mjs)
+RESULT: node proto/mmaduel/engine/check_guardcost1.mjs -> GUARDCOST1 CHECK: 9/9 passed
+RESULT: node proto/mmaduel/engine/check_kd20.mjs -> RESULT: check_kd20 -> 19/19 passed
+RESULT: node proto/mmaduel/engine/check_rulebook2.mjs -> RULEBOOK2 checks=48 fails=0
+RESULT: LIVE19/G1 trial -> ONEREP LIVE19 G1: 50 Boxer v Kickboxer bouts (seats alternate), finishes 41/50, max activations 24, Guard sets 115, damage soaked 163 (3.26/bout), fees paid 115, unfunded fee 0; stuck turns: pressure_boxer E+S 45/360 (12.50%), 0-breath/no-attack 82/360 (22.78%); kickboxer E+S 14/352 (3.98%), 0-breath/no-attack 55/352 (15.63%)
+RESULT: stop rule -> STOP_STUCK: at least one fighter exceeded 8%
+RESULT: full G0/G1/G2 ten-gate comparison on LIVE 1.9 and TEST 2.1 -> NOT RUN (screen exceeded stop threshold)
+```
+
+The first trial output's trailing `DONE onerep` counter incorrectly said 0 bouts because the one-rep progress counter was not incremented. The 50-bout `ONEREP` summary above is the observed run; the counter was fixed afterward, and the trial was not repeated.
+
+GUARDCOST1 DONE
