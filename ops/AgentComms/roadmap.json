@@ -3,18 +3,18 @@
  "updated": "2026-12-11",
  "author": "claude S294",
  "now": {
-  "id": "S615",
+  "id": "S616",
   "owner": "claude",
   "updated": "2026-12-11",
-  "summary": "S615 (11 Dec): start - nightly 522 pass, one red (player2 ARMSTRAIGHT) -> ARMSTRAIGHT1 briefed, worktree ready. His proposal workbook read (PROPOSAL1_REVIEW): 'yes queue them after ruleideas1' -> PROPCARDS1; RULEBOOK2 briefed. RULEIDEAS1 stopped for low memory, restarted by him 08:37; 'keep the 3 gb rule'. 'where did the direct control mode go ?' -> PRACTICE on the main menu (0d04c07fe). 'how is it possible to pull guard from standing ?' -> WRESTLE_SCOPE_S615, Q-466 'Yes, in that order' -> WRESTLE0 briefed. 'your controls are totally wrong ... the uppercut is impossible to connect' -> PRACTICE2 scope, control study (Undisputed read with REA), control card, Q-467 open. Octagon Tactics v2.6 read and played on a re-implementation (random picks win 79-95%).",
-  "last_working_commit": "Lean 6a0350166",
+  "summary": "S616 (11 Dec): his C608 'they are flying ?' fixed (takedown falls like the theatre); C609 -> FENCE2 part 4, C607 -> MENUFILM2; TEXTFIX1 fatigue tips (v0.609.30 online); rulebook tab on his Sheet; GUARDCOST1 merged (paid Guard worse on TEST 2.1); CIFIX1 (CI skips the 2D fight art); RULEIDEAS1 run here on his 'do it here' -> one survivor, the Boxer's One-Two at 3 breath; his 'its ok to change the order' + 'defined by perks and traits' -> ARTDECKS1 four new fighters in two arms, built and measured (new four in band with full decks); WRESTLE0B: the grip rule reads well at full sample.",
+  "last_working_commit": "Lean e3ba22115",
   "verified_playable": "Builds/FightCamp.exe v0.609.29 REBUILT Fri 11 Dec 09:55 (export rc 0; PRACTICE on the main menu - mmaduel_screen_test PASS 167 s on main before it; the .exe itself was not opened).",
-  "next_action": "RUNPROBE1 is MERGED (819a67072; verdict NOT YET: bars 1, 3, 4, 5 fail - RUNPROBE2 to Arena). RULEBOOK2, WRESTLE0, CLINCHTOOL1 (Arena) are MERGED and pass on the PC (all off); next: WRESTLE0B / CLINCHTOOL1B full-sample re-measures on PC lanes, TEXTFIX1, the rulebook tab to his Sheet. NWMAP1 (his build mapping) is running on Arena. PRACTICE2 is ON ZIVA (12:11, wt/armstraight1 branch practice2, chat on 7012; the S615 session holds its editor in tab c2). ARMSTRAIGHT1 is MERGED (0da3e4999; player2_test PASS on main). PRACTICE2's rebuild in the first free slot - BOTH cameras, V switches (his answer to Q-S294-467) (ops/research/PRACTICE2_SCOPE_S615.md, docs/PRACTICE2_CONTROLS_STUDY.md, docs/practice2/control_card.png). NWGREY4 is MERGED (b1be2b8c7, off; cap fails 79.2 v 70 - the bars, not the trees; its next lever + his build mapping are one question for him). Collect RUNPROBE1 (wt/runprobe1, c7), RULEIDEAS1 (wt/ruleideas1, c8) - the S614 session (local_4c24f370) holds their tabs, never close it.  PROPCARDS1 after RULEIDEAS1; FENCE2 after ARMSTRAIGHT1. Export a new .exe once PRACTICE2 lands (PRACTICE menu line is on main).",
+  "next_action": "Collect in this order as they land (S616 session tabs c1-c4, c7, c8 + background jobs; keep that session open): RULEIDEAS1's two critics (Antigravity) -> merge branch ruleideas1, his board: One-Two to TEST. WRESTLE0B (ABC, premiums, grid) -> docs/WRESTLE0B_RESULT.md, his board: the grip rule to TEST. GUARDCOST1 LIVE 1.9 -> result (the free Guard stays unless LIVE says otherwise) + the CLINCHTOOL1B read in the same lane. ARTDECKS1: full instrument (premium, grid) on the full-deck arm, then two critics, then his board (which form, which fighters). FENCE2 -> MENUFILM2 (wt/menufilm2 ready). PRACTICE2 (Ziva) -> merge, export the .exe, his hands. Arena from 10:46 on 12 Dec: NWMAP1, RUNPROBE2, then PROPCARDS1.",
   "next_acceptance": "His hands on the practice room: he can move, punch and land every punch with the controls of a shipped fighting game. The guard pull needs a grip and the BJJ man stays 45+ (WRESTLE0). The three night workers collected.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
-   "his eye on the menu film: FILM v PAINTED, or try free footage next (his Q-S294-452)",
-   "unanswered from chat (10 Dec): which game's map he pictures; is the country layer the fighter's home country"
+   "his eye on docs/s616_fall (the takedown lands)",
+   "his eye on the practice room after PRACTICE2 lands (the .exe)"
   ]
  },
  "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
@@ -2772,6 +2772,12 @@
    "date": "2026-12-11",
    "model": "Fable 5.2",
    "summary": "S615 (11 Dec): start - nightly 522 pass, one red (player2 ARMSTRAIGHT) -> ARMSTRAIGHT1 briefed, worktree ready. His proposal workbook read (PROPOSAL1_REVIEW): 'yes queue them after ruleideas1' -> PROPCARDS1; RULEBOOK2 briefed. RULEIDEAS1 stopped for low memory, restarted by him 08:37; 'keep the 3 gb rule'. 'where did the direct control mode go ?' -> PRACTICE on the main menu (0d04c07fe). 'how is it possible to pull guard from standing ?' -> WRESTLE_SCOPE_S615, Q-466 'Yes, in that order' -> WRESTLE0 briefed. 'your controls are totally wrong ... the uppercut is impossible to connect' -> PRACTICE2 scope, control study (Undisputed read with REA), control card, Q-467 open. Octagon Tactics v2.6 read and played on a re-implementation (random picks win 79-95%)."
+  },
+  {
+   "id": "S616",
+   "date": "2026-12-11",
+   "model": "Opus 5.5",
+   "summary": "S616 (11 Dec): his C608 'they are flying ?' fixed (takedown falls like the theatre); C609 -> FENCE2 part 4, C607 -> MENUFILM2; TEXTFIX1 fatigue tips (v0.609.30 online); rulebook tab on his Sheet; GUARDCOST1 merged (paid Guard worse on TEST 2.1); CIFIX1 (CI skips the 2D fight art); RULEIDEAS1 run here on his 'do it here' -> one survivor, the Boxer's One-Two at 3 breath; his 'its ok to change the order' + 'defined by perks and traits' -> ARTDECKS1 four new fighters in two arms, built and measured (new four in band with full decks); WRESTLE0B: the grip rule reads well at full sample."
   }
  ],
  "blocked_on_operator": [],
@@ -7197,6 +7203,22 @@
     {
      "text": "Guard 1 breath: merged + control",
      "who": "claude"
+    },
+    {
+     "text": "Your rule ideas: One-Two survives",
+     "who": "claude"
+    },
+    {
+     "text": "Four new fighters built (2 arms)",
+     "who": "claude"
+    },
+    {
+     "text": "Grip rule: full sample reads well",
+     "who": "claude"
+    },
+    {
+     "text": "Paid Guard: worse on TEST 2.1",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7253,7 +7275,15 @@
      "who": "claude"
     },
     {
-     "text": "Guard 1 breath full (GUARDCOST1)",
+     "text": "4 arts: full measure + critics",
+     "who": "claude"
+    },
+    {
+     "text": "Rule ideas: two critics",
+     "who": "agent"
+    },
+    {
+     "text": "Guard at 1 breath on LIVE 1.9",
      "who": "claude"
     }
    ],
@@ -7391,11 +7421,11 @@
      "who": "claude"
     },
     {
-     "text": "Your 7 card ideas (PROPCARDS1)",
-     "who": "claude"
+     "text": "Menu film: hits, slow-mo KOs",
+     "who": "agent"
     },
     {
-     "text": "Menu film: hits, slow-mo KOs",
+     "text": "Your 7 card ideas (PROPCARDS1)",
      "who": "agent"
     }
    ],
@@ -8032,7 +8062,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "Lean 6a0350166",
- "next_action": "RUNPROBE1 is MERGED (819a67072; verdict NOT YET: bars 1, 3, 4, 5 fail - RUNPROBE2 to Arena). RULEBOOK2, WRESTLE0, CLINCHTOOL1 (Arena) are MERGED and pass on the PC (all off); next: WRESTLE0B / CLINCHTOOL1B full-sample re-measures on PC lanes, TEXTFIX1, the rulebook tab to his Sheet. NWMAP1 (his build mapping) is running on Arena. PRACTICE2 is ON ZIVA (12:11, wt/armstraight1 branch practice2, chat on 7012; the S615 session holds its editor in tab c2). ARMSTRAIGHT1 is MERGED (0da3e4999; player2_test PASS on main). PRACTICE2's rebuild in the first free slot - BOTH cameras, V switches (his answer to Q-S294-467) (ops/research/PRACTICE2_SCOPE_S615.md, docs/PRACTICE2_CONTROLS_STUDY.md, docs/practice2/control_card.png). NWGREY4 is MERGED (b1be2b8c7, off; cap fails 79.2 v 70 - the bars, not the trees; its next lever + his build mapping are one question for him). Collect RUNPROBE1 (wt/runprobe1, c7), RULEIDEAS1 (wt/ruleideas1, c8) - the S614 session (local_4c24f370) holds their tabs, never close it.  PROPCARDS1 after RULEIDEAS1; FENCE2 after ARMSTRAIGHT1. Export a new .exe once PRACTICE2 lands (PRACTICE menu line is on main).",
+ "next_action": "Collect in this order as they land (S616 session tabs c1-c4, c7, c8 + background jobs; keep that session open): RULEIDEAS1's two critics (Antigravity) -> merge branch ruleideas1, his board: One-Two to TEST. WRESTLE0B (ABC, premiums, grid) -> docs/WRESTLE0B_RESULT.md, his board: the grip rule to TEST. GUARDCOST1 LIVE 1.9 -> result (the free Guard stays unless LIVE says otherwise) + the CLINCHTOOL1B read in the same lane. ARTDECKS1: full instrument (premium, grid) on the full-deck arm, then two critics, then his board (which form, which fighters). FENCE2 -> MENUFILM2 (wt/menufilm2 ready). PRACTICE2 (Ziva) -> merge, export the .exe, his hands. Arena from 10:46 on 12 Dec: NWMAP1, RUNPROBE2, then PROPCARDS1.",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {

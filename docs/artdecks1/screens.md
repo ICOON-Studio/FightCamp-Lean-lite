@@ -78,3 +78,42 @@ muay_thai       32     30     50     55     52      -     42     66
 kickboxer       48     35     40     50     45     58      -     47
 bjj_techni      50     28     30     34     60     34     53      -
 
+## pairs_ad_TRAITS_r2
+6400 bouts
+judo          59.8%  n=1600
+pressure_b    55.1%  n=1600
+karate        52.8%  n=1600
+sambo         50.5%  n=1600
+chain_wres    49.1%  n=1600
+kickboxer     46.6%  n=1600
+bjj_techni    45.6%  n=1600
+muay_thai     40.2%  n=1600
+              judo pressu karate  sambo chain_ kickbo bjj_te muay_t
+judo             -     52     76     42     66     60     74     58
+pressure_b      48      -     37     77     52     52     50     76
+karate          24     63      -     47     36     67     66     70
+sambo           58     23     53      -     59     43     58     62
+chain_wres      34     48     64     41      -     55     40     60
+kickboxer       40     48     33     57     45      -     47     53
+bjj_techni      26     50     34     42     60     53      -     50
+muay_thai       42     24     30     38     40     47     50      -
+
+## pairs_ad_ON_r2m (round 2, the three new meters as their traits)
+6400 bouts
+judo          57.1%  n=1600
+pressure_b    55.7%  n=1600
+karate        55.1%  n=1600
+chain_wres    49.0%  n=1600
+sambo         48.8%  n=1600
+kickboxer     47.0%  n=1600
+muay_thai     44.1%  n=1600
+bjj_techni    43.0%  n=1600
+              judo pressu karate chain_  sambo kickbo muay_t bjj_te
+judo             -     47     66     66     48     62     52     66
+pressure_b      53      -     39     52     80     52     70     50
+karate          34     61      -     36     50     65     76     70
+chain_wres      34     48     64      -     42     55     57     40
+sambo           52     20     50     58      -     50     45     66
+kickboxer       38     48     35     45     50      -     62     47
+muay_thai       48     30     24     43     55     38      -     66
+bjj_techni      34     50     30     60     34     53     34      -

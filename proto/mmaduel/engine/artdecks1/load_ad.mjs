@@ -20,12 +20,17 @@ export const readArts = () => JSON.parse(readFileSync(ARTS_FILE, 'utf8'));
 // meter's global numbers until part B builds them: PLUM (knees in the clinch, which are KICK cards) -> CHOP, KUZUSHI (off-balance
 // before a throw) -> CONTROL, KIME (clean points at range) -> COMBO. The design's kind stays in signature.design_kind.
 export const SIG_STANDIN = { PLUM: 'CHOP', KUZUSHI: 'CONTROL', KIME: 'COMBO' };
+// S616 part B 1: the three new meters run for real as the arm-2 traits that do the same thing (artdecks1/traits.mjs): Plum ->
+// mt_plum_collar, Kuzushi -> judo_kuzushi, Kime -> karate_kime. REAL_METERS false = the first reads' stand-ins (kept to compare).
+export const METER_TRAIT = { PLUM: 'mt_plum_collar', KUZUSHI: 'judo_kuzushi', KIME: 'karate_kime' };
+export const REAL_METERS = true;
 export function mergeArts(raw, arts, deckKey) {
   const out = JSON.parse(JSON.stringify(raw));
   const fighters = JSON.parse(JSON.stringify(arts.fighters || {}));
   for (const f of Object.values(fighters)) {
     const k = f.signature && f.signature.kind;
-    if (SIG_STANDIN[k]) f.signature = { ...f.signature, design_kind: k, kind: SIG_STANDIN[k] };
+    if (SIG_STANDIN[k] && !REAL_METERS) f.signature = { ...f.signature, design_kind: k, kind: SIG_STANDIN[k] };
+    else if (SIG_STANDIN[k]) f.signature = { ...f.signature, design_kind: k, kind: null }; // the meter runs as its trait (METER_TRAIT)
   }
   Object.assign(out.fighters, fighters);
   const decks = (arts.decks && (arts.decks[deckKey] || arts.decks.v15)) || {};
@@ -51,6 +56,11 @@ export function loadAD(on = false, over = {}, arm = 'DECKS') {
   if (on) {
     const arts = readArts();
     if (arm === 'TRAITS') { const r = arm2Of(); arts.decks = { [j.content.decks]: { ...(arts.decks.v15 || {}), ...(r.decks.v15 || {}) } }; extra = { artTraits: r.traits }; }
+    if (arm !== 'TRAITS' && REAL_METERS) {
+      const t = {};
+      for (const [id, f] of Object.entries(arts.fighters || {})) { const m = METER_TRAIT[f.signature && f.signature.kind]; if (m) t[id] = [m]; }
+      extra = { artTraits: t };
+    }
     raw = mergeArts(raw, arts, j.content.decks);
   }
   const C = contentV15From(raw, { ...rulingsOn(j.rules), ...BASE_KEYS, ...(on ? { artDecks: 1 } : {}), ...extra, ...over }, j.content.decks);

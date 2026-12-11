@@ -1,4 +1,4 @@
-# S617 handover (written 2026-12-11 ~16:15 by S616, Opus 5.5). REWRITE this file at the next handover - never append.
+# S617 handover (written 2026-12-11 ~17:00 by S616, Opus 5.5). REWRITE this file at the next handover - never append.
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page. Digests: ops/research/S616_DIGEST.md, S615_DIGEST.md.
 
 ## METHOD (owner Q-S294-456 "Yes, go 3D"): the .exe's fight is our 3D scene playing what the rules decided; NO new 2D fight art;
@@ -20,8 +20,17 @@ run its queue in the main session's own terminal lanes; do not wait on a worker'
 ## STATE: .exe v0.609.29 (Builds/); page + online copy v0.609.30 (the fatigue tips, published). The .exe is NOT rebuilt since:
 it waits for PRACTICE2's merge (then export). On main since the last .exe: the takedown falls like the theatre (C608 fix).
 
+## RESULTS SINCE 16:15 (S616)
+- RULEIDEAS1 DONE measuring: ONE SURVIVOR - the Boxer's One-Two at 3 breath (B2: gates 9/9, finishes 58.6 v control 60.2, every
+  fighter 45-55). Kept counters / the corner / Seen it FAIL (docs/RULEIDEAS1_RESULT.md on branch ruleideas1). Two critics run on
+  Antigravity (background job of S616; files ops/research/RULEIDEAS1_CRITIC_A/B.md in wt/ruleideas1). Then: merge the branch
+  by diff, his board question "the One-Two to the TEST row?".
+- ARTDECKS1: full decks with the real meters (6,400 bouts): judo 57.1, karate 55.1, sambo 48.8, thai 44.1 (all in band); boxer
+  55.7 / BJJ 43.0 just out; 8 pairings above 65. Traits arm r2: judo 59.8 / thai 40.2 out. docs/ARTDECKS1_RESULT.md. Next: the
+  full instrument (premium + grid) on the full-deck arm, two critics, his board.
+
 ## RUNNING (all watched by the S616 session's Monitor on a scratch script; tabs in the S616 session's Terminal panel)
-- RULEIDEAS1 (his four rule ideas) - S616 runs its queue: lanes c5 (q1) / c6 (q3) in E:/FightCamp/wt/ruleideas1, guard
+- RULEIDEAS1 (his four rule ideas) - measuring DONE (see RESULTS); old lanes c5 / c6 closed; c7 / c8 ran B2 / C2 (done) in E:/FightCamp/wt/ruleideas1, guard
   as a background job. Queue left: ri_A2 (kept counters, LAST re-size round: pw 4, rib 1, chop 1, tape 2) pairs + premium; D1
   (Seen it, seenIt 2) premium. Then: tables (`MMA_ROWS=E:/FightCamp/wt_tmp/RULEIDEAS1/rows node ruleideas1/tables_ri.mjs
   ri_OFF,ri_A,ri_B,ri_C,ri_D,ri_A1,ri_C1,ri_A2 --a ri_A2 --b ri_B1 --c ri_C1 --d ri_D1` from the worktree's engine), pick the

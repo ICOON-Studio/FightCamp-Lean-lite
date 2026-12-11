@@ -47,3 +47,20 @@
 - `git fetch origin <branch>` with --no-write-fetch-head does not set FETCH_HEAD: fetch into refs/remotes/origin/<branch>.
 - A headless run gets no 3D view on the fight screen (PC3D needs a picture): probes go windowed on the hidden desktop.
 - `git diff --name-only` shows nothing for the phantom-modified .import files; `git status --porcelain` lists them.
+
+## Later in S616 (15:20-17:00)
+- His "you have wasted too myuch time on this do it here do not count on worker": RULEIDEAS1's queue run in the main session's
+  own lanes. VERDICT: ONE SURVIVOR - the Boxer's One-Two (pair return) at 3 breath (B2: gates 9/9, finishes 58.6 v control 60.2,
+  every fighter 45-55, nobody beats all three). Kept counters FAIL (A2: Pressure Wave 0.28, Boxer v Kickboxer 60.8, BJJ beats all
+  three); the corner FAIL (BJJ beats all three in every round); Seen it FAIL (repeats 1%, no premium). Branch ruleideas1
+  (docs/RULEIDEAS1_RESULT.md). Two critics on Antigravity running (ops/research/RULEIDEAS1_CRITIC_A/B.md).
+- His "how are knees,elbows going ? will we have full decks soon ?" -> "its ok to change the order" (D-S616-ARTS) and "what if
+  the different kind of fighter is defined by perks and traits" -> ARTDECKS1: four new fighters (Muay Thai, Judo, Karate,
+  Sambo), two arms (full decks; shared pool + own cards + traits). Antigravity designed both; S616 built the engine side
+  (artdecks1/: loader, runner, traits.mjs + guarded hooks in v12; check 62/62; kd20 19/19; check_web 15174). Two re-size rounds.
+  Full decks with the real meters (6,400 bouts): judo 57.1, karate 55.1, sambo 48.8, thai 44.1 - all in band; boxer 55.7, BJJ
+  43.0 just out; 8 pairings above 65. Traits r2: judo 59.8 / thai 40.2 out. docs/ARTDECKS1_RESULT.md, docs/artdecks1/screens.md.
+- WRESTLE0B (full instrument): the grip rule A - BJJ 48.7 (Arena's small sample said 45.0), nobody beats all three (control:
+  BJJ does), strikers v grapplers 50.8 (control 47.5); fails Kickboxer v BJJ 61.3. ABC, premiums, grid still running.
+- GUARDCOST1 full on TEST 2.1: a paid Guard is WORSE (finishes 59.5 -> 62, BJJ still beats all three, gates 7/9 -> 5/9). LIVE
+  1.9 runs going (stop line 35%: LIVE's own free-Guard stuck level is 11-26%). Arena's tables_gc1.mjs is broken - kd20 tables.
