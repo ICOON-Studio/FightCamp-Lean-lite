@@ -1,6 +1,6 @@
 # CLINCHTOOL1 measurement tables (S614)
 
-Tables only; no bout-row dumps are retained. All live samples use seed base 614, the cards-only content unless noted, and reduced lookahead sampling (`k1=2,k2=3,top=3`) to make the first instrument pass tractable. These are exploratory bouts, not the 4,800-bout KD20 release-gate sample.
+Tables only; no bout-row dumps are retained. Step-1 live samples use seed base 614, and the rerun price screens use seed base 615; seed bases for the earlier split/balance variants were not preserved in the condensed run notes. Samples use cards-only content unless noted and reduced lookahead sampling (`k1=2,k2=3,top=3` for the first instrument pass; `k1=1,k2=2,top=2` for the rule screens). These are exploratory bouts, not the 4,800-bout KD20 release-gate sample.
 
 ## Tool contract and mutant proof
 
@@ -84,3 +84,50 @@ One run uses 16 ordered fighter-pair bouts per responder arm (48 total), same re
 | **Read worth** | — | — | **0.645** |
 
 Asymmetric damage: seeing 21 / 19 = 1.105 per turn; blind 16 / 20 = 0.800 per turn, 16 matched bouts per arm. This single small comparison is noisy and does not overturn CLINCH1B's grip decision: the owner asked for cards only, and grips remain dropped.
+
+## Rule round 2 — `rules.clinchPrice` (step 2)
+
+Implementation is behind the flat key `rules.clinchPrice` and is absent/off by default. In a clinch, only the first answer on the opponent's turn is accepted; a fitting answer costs 1 breath, a misfit costs 2 (bounded by the existing 1-breath floor), and the attacker's next clinch strike gets +1 hit. The design content remains cards-only; no LIVE or TEST file changed.
+
+### Small-rep trial before the pair run
+
+50 bouts each of Kickboxer v Wrestler and Boxer v BJJ, for 100 total bouts per arm. Bot lookahead is reduced (`k1=1,k2=2,top=2`); this is a sequential screening sample.
+
+| arm | bouts | clinch share | finishes | Round 3 reached | first-activator decisive | striker-side wins in mixed bouts | first striker / first grappler win share | BJJ v Boxer | Wrestler v Kickboxer | wrong / answered | breath paid |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cards-only control | 100 | 12.2% | 58.0% | 63.0% | 55.2% | 52.0% | 54.7% / 51.1% | BJJ 46.0% | Wrestler 50.0% | 0 / 0 | 0 |
+| Clinch price | 100 | 13.5% | 59.0% | 64.0% | 52.5% | 54.0% | 58.5% / 51.1% | BJJ 42.0% | Kickboxer 50.0% | 150 / 230 | 338 |
+
+### 800-bout pair screen
+
+50 bouts per ordered pair, all 16 pair cells (800 bouts per arm). The rows use reduced bot lookahead `k1=1,k2=2,top=2` and are a diagnostic sample, not the prior 4,800-bout gate run. Fighter win shares include draws as half-wins. In mirror matchups, the table's side win share is not used as a pairing gate.
+
+| gate/result | Cards-only control | `clinchPrice=1` | interpretation |
+|---|---:|---:|---|
+| Round 3 reached (60-80%) | 64.5% | 63.9% | within band |
+| Finishes / KO+TKO+SUB (45-60%) | 60.6% | 61.0% | above cap in both |
+| Decisions (38-52%) | 39.3% | 38.9% | within band |
+| Draws (<=2%) | 0.1% | 0.1% | within band |
+| First-activator decisive share (<=53%) | 51.8% (485 decisive bouts) | 51.6% (488 decisive bouts) | within band in this run |
+| Striker-first v grappler-first (each 47-53%) | 59.1% / 43.6% (198 / 202 bouts) | 61.6% / 41.6% (198 / 202 bouts) | both arms outside; price widens the gap |
+| Striker-side wins in mixed-style bouts (descriptive) | 57.8% (400 bouts) | 60.0% (400 bouts) | descriptive cross-style result, not the opener gate |
+| Largest non-mirror pairing side share (<=60%) | 68.0% Kickboxer v BJJ (100 bouts) | 70.0% Boxer v Wrestler (100 bouts) | above cap in both |
+| Fixed-plan grid (<=60%) | not run this round | not run this round | deferred: small pair screen first |
+| Right-answer read worth (tool bar >=0.35) | 0.564 | 0.048 | measured on separate 80-bout-per-arm tool runs; price falls well below bar |
+| LOOKAHEAD v GREEDY (>=65%) | not run this round | not run this round | deferred; not inferred from LOOKAHEAD v LOOKAHEAD |
+
+Additional outcomes from the 800-bout pair screen: control / price finished 60.6% / 61.0%; decisive first-activator share was 51.8% (485 decisive bouts) / 51.6% (488); clinch turn share was 10.9% / 12.0%. Price recorded 1,516 clinch answers, 937 mismatches, and 2,189 breath actually paid after floor clipping; the cap is per defending turn, not a global bout limit. The two individual class-win shares in the striker-first / grappler-first gate each use 198 / 202 bouts respectively.
+
+The price trial was not a winner: the later full screen worsened the striker/grappler gate (61.6% / 41.6%) and raised the largest non-mirror share to 70.0%; the read-worth comparison on separate 80-bout-per-arm tool runs fell from 0.564 to 0.048. The price rule remains a measured off-by-default experiment, not a survivor.
+
+## Split-answer and balance follow-ups — cards only
+
+The subsequent rounds use the same 16 ordered fighter-pair cells, with 50 bouts per cell in each full screen (800 bouts per arm); each preceding trial uses two selected pair cells, 50 bouts per cell (100 per arm). These are sequential reduced-lookahead screens, not the 4,800-bout release-gate sample. Boxer beating all three opponents is reported as the observed all-pairs result, not a statistical certainty.
+
+| Variant | trial: bouts/arm | trial clinch share | trial finishes | full: bouts/arm | full clinch share | full finishes | full Round 3 | first striker / grappler | first-activator decisive | mixed-fight striker wins | largest non-mirror pairing | all-pairs note |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+| Split answers | 100 (two-cell screen; outcome metrics not carried into this summary) | — | — | 800 | 11.8% | 62.1% | 63.4% | 63.6% / 41.6% | 52.9% (497 decisive bouts) | 61.0% | 72.0% Boxer over Wrestler (100 bouts) | Boxer beat all three |
+| Balance 1 | 100 | 14.0% | 63.0% | 800 | 12.5% | 57.9% | 64.4% | — | — | — | — | Boxer beat all three; 62.0% over Wrestler (100 bouts) |
+| Balance 2 | 100 | 14.1% | 63.0% | 800 | 12.3% | 57.1% | 64.5% | 59.1% / 47.5% | — | — | 62.0% maximum non-mirror share | Boxer still beat all three |
+
+Split answers partitioned the basic defenses into disjoint safe Body Knee/Tight Guard and big Knee-to-Head/Cross-Face Frame answers without adding or removing a basic answer. The measured split result still left Boxer ahead in all three non-mirror pairings, and the first striker/grappler split remained outside the 47–53% target. Balance rounds 1 and 2 did not remove the Boxer all-pairs result. Per the owner's no-more-balance instruction, balance 2 is the final balance screen; no additional balance round was run.

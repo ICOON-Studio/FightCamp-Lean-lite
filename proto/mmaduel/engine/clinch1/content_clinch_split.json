@@ -1,0 +1,521 @@
+{
+  "about": "CLINCHTOOL1 step 3: cards only with split clinch answer families; Body Knee is the safe body threat answered by Tight Guard, Knee to the Head is the big head threat answered by Cross-Face Frame. Price remains a separate flat rules.clinchPrice key.",
+  "rules": {
+    "clinch1": {
+      "holdHit": 2,
+      "heldHit": 1,
+      "fhlHit": 2,
+      "underCtl": 1,
+      "fence": 1,
+      "fenceBreak": 2,
+      "gripAge": 3,
+      "fhlAge": 2,
+      "refBreak": 3,
+      "kneeFence": 1,
+      "critCut": 30,
+      "growElbow": 100,
+      "growHit": 100,
+      "backHit": 1,
+      "backCtl": 2,
+      "trapHit": 1,
+      "w": {
+        "HEAD": 1.5,
+        "UNDER": 1.2,
+        "FHL": 2,
+        "TIE": 0,
+        "trap": 0.4,
+        "cut": [
+          0,
+          1.5,
+          4,
+          10
+        ]
+      },
+      "gripBreak": 1,
+      "smother": 1,
+      "cornerClose": 0,
+      "setup": 1,
+      "cutSight": 1,
+      "gripNoCover": 2,
+      "smotherSta": 1,
+      "doctorLive": 1,
+      "holdPunch": 1
+    }
+  },
+  "why": {
+    "holdHit": "HEAD CONTROL: +1 to hit for the holder's strikes",
+    "heldHit": "... and -1 for the man held",
+    "fhlHit": "FRONT HEADLOCK: -2 to hit for the man bent over",
+    "underCtl": "UNDERHOOK: +2 control on Trip / Bodylock Throw",
+    "fence": "on the fence (cage 1+ on him): +1 to every clinch card of the presser",
+    "fenceBreak": "on the fence: -2 on his break",
+    "gripAge": "a grip slips back to OPEN TIE after the held man's 3rd turn under it (critics round 2: was 2)",
+    "fhlAge": "the front headlock after his 1st",
+    "refBreak": "the referee separates after this many turns in a row (either man's) in the clinch with no work (round 2: 3, was 2)",
+    "kneeFence": "Body Knee takes +1 breath on the fence",
+    "critCut": "a clean head crit by anything opens a cut this often (%)",
+    "growElbow": "a clean elbow on an open cut grows it (%)",
+    "growHit": "any other clean head hit on an open cut grows it (%) - round 8: 100, still one grade a turn",
+    "backHit": "a missed / stopped Spinning Elbow: +1 to hit for the other man's next turn",
+    "backCtl": "... and +3 to his takedowns",
+    "trapHit": "Elbow on the Break: its hit bonus",
+    "w": "the LOOKAHEAD bot's values (grip held, armed trap, cut by grade); LOOKAHEAD_CLBLIND uses none",
+    "gripBreak": "a grip held on him (head, underhook, front headlock): -1 on his break",
+    "cardPatch": "Step Back stays a standing step (round 3: the way out of the clinch is Push Off or Frame and Break); Short Knee (the Kickboxer's kit) is legal in the clinch too (round 6)",
+    "smother": "round 4: at OPEN TIE both men are smothered - punches -1 to hit; knees and elbows are not (the clinch is their place)",
+    "smother_card": "round 5: Smother, an answer for everyone at CLOSE standing: blocks a punch or an elbow a little (1) and, unless it FAILS, ties him up (OPEN TIE) - how most real clinches start",
+    "cornerClose": "round 7: 0 - a cut does not close in a fight (the corner stops the bleeding; the grade stays)",
+    "setup": "round 15: a grip still held when his turn starts sets him up: +1 on his clinch strikes and clinch takedowns that turn (the grip's future - only a reader banks it)",
+    "cutSight": "round 15: blood in the eye - a cut man's answers to head shots are 1 weaker",
+    "gripNoCover": "a grip's own threat cannot be met by Basic Cover or the Guard: 1 = no basic answer at all (round 17), 2 = only the specialist answers (round 2 of the critics: Cross-Face Frame, Tight Guard, Pummel, Hips Back are basics for everyone)",
+    "smotherSta": "critics round 2: Smother that ties him up costs 1 breath (it was free)",
+    "doctorLive": "critics round 2: in the last round the referee calls the doctor the moment a cut reaches grade 3 (rounds 1-2: at the bell)",
+    "coverAdds": "critics round 2: Basic Cover no longer answers knees, elbows or grips - only Cross-Face Frame, Tight Guard, Pummel (basics for everyone) do",
+    "holdPunch": "critics round 2: head control gives punches +1, knees and elbows +2",
+    "splitAnswers": "step 3: Body Knee (safe, body, CLINCH_BODY_KNEE) is stopped by existing Tight Guard; Knee to the Head (big, head, CLINCH_HEAD_KNEE) is stopped by existing Cross-Face Frame. No answer card is added and no basic answer is removed."
+  },
+  "fighters": {
+    "fighter_pressure_boxer": {
+      "clinch": 3
+    },
+    "fighter_kickboxer": {
+      "clinch": 5
+    },
+    "fighter_chain_wrestler": {
+      "clinch": 5
+    },
+    "fighter_bjj_technician": {
+      "clinch": 3
+    }
+  },
+  "swaps": {
+    "fighter_pressure_boxer": [
+      [
+        "teep",
+        "short_elbow"
+      ]
+    ],
+    "fighter_kickboxer": [
+      [
+        "focus",
+        "knee_head"
+      ],
+      [
+        "step_in",
+        "body_knee"
+      ],
+      [
+        "check_kick",
+        "frame_and_circle"
+      ]
+    ],
+    "fighter_chain_wrestler": [
+      [
+        "step_in",
+        "ground_elbow"
+      ],
+      [
+        "body_shell",
+        "body_knee"
+      ]
+    ],
+    "fighter_bjj_technician": [
+      [
+        "guard_pass",
+        "guard_elbow"
+      ]
+    ]
+  },
+  "kit": {
+    "fighter_pressure_boxer": [
+      "break_elbow"
+    ],
+    "fighter_kickboxer": [
+      "break_elbow"
+    ]
+  },
+  "basics": [
+    "frame_and_break",
+    "push_off",
+    "tie_up",
+    "smother",
+    "cross_face_frame",
+    "tight_guard",
+    "hips_back"
+  ],
+  "coverAdds": [],
+  "cards": [
+    {
+      "id": "body_knee",
+      "name": "Body Knee",
+      "kind": "STRIKE",
+      "family": "KNEE",
+      "tell": "ATTACK",
+      "timing": "STANDARD",
+      "ap": 1,
+      "sta": 1,
+      "dmg": 2,
+      "hit_bonus": 1,
+      "zones": [
+        "BODY"
+      ],
+      "ranges": [],
+      "source_positions": [
+        "CLINCH"
+      ],
+      "attack_family": {
+        "BODY": "CLINCH_BODY_KNEE"
+      },
+      "kneeSta": 1,
+      "cl": 1
+    },
+    {
+      "id": "knee_head",
+      "name": "Knee to the Head",
+      "kind": "STRIKE",
+      "family": "KNEE",
+      "tell": "ATTACK",
+      "timing": "STANDARD",
+      "ap": 2,
+      "sta": 2,
+      "dmg": 4,
+      "crit_bonus": 3,
+      "zones": [
+        "HEAD"
+      ],
+      "ranges": [],
+      "source_positions": [
+        "CLINCH"
+      ],
+      "attack_family": {
+        "HEAD": "CLINCH_HEAD_KNEE"
+      },
+      "cl": 1
+    },
+    {
+      "id": "short_elbow",
+      "name": "Short Elbow",
+      "kind": "STRIKE",
+      "family": "ELBOW",
+      "tell": "ATTACK",
+      "timing": "STANDARD",
+      "ap": 1,
+      "sta": 1,
+      "dmg": 1,
+      "hit_bonus": 0,
+      "zones": [
+        "HEAD"
+      ],
+      "ranges": [
+        "CLOSE"
+      ],
+      "source_positions": [
+        "STANDING",
+        "CLINCH"
+      ],
+      "attack_family": {
+        "HEAD": "ELBOW"
+      },
+      "cut": 60,
+      "cl": 1
+    },
+    {
+      "id": "spinning_elbow",
+      "name": "Spinning Elbow",
+      "kind": "STRIKE",
+      "family": "ELBOW",
+      "tell": "ATTACK",
+      "timing": "SLOW",
+      "ap": 2,
+      "sta": 3,
+      "dmg": 4,
+      "crit_bonus": 3,
+      "cd": 1,
+      "zones": [
+        "HEAD"
+      ],
+      "ranges": [
+        "CLOSE"
+      ],
+      "source_positions": [
+        "STANDING"
+      ],
+      "attack_family": {
+        "HEAD": "ELBOW"
+      },
+      "cut": 70,
+      "backOnMiss": 1,
+      "once_round": true
+    },
+    {
+      "id": "break_elbow",
+      "name": "Elbow on the Break",
+      "kind": "SETUP",
+      "family": "SETUP",
+      "tell": "NO_ATTACK",
+      "timing": "STANDARD",
+      "ap": 1,
+      "sta": 0,
+      "ranges": [],
+      "source_positions": [
+        "CLINCH"
+      ],
+      "effect_id": "BREAK_ELBOW",
+      "basic": true,
+      "trapDmg": 3,
+      "cut": 70
+    },
+    {
+      "id": "ground_elbow",
+      "name": "Ground Elbow",
+      "kind": "STRIKE",
+      "family": "GROUND_STRIKE",
+      "tell": "ATTACK",
+      "timing": "STANDARD",
+      "ap": 1,
+      "sta": 2,
+      "dmg": 3,
+      "zones": [
+        "HEAD"
+      ],
+      "ranges": [],
+      "source_positions": [
+        "HALF_GUARD_TOP",
+        "SIDE_CONTROL_TOP",
+        "MOUNT_TOP"
+      ],
+      "attack_family": {
+        "HEAD": "GROUND_STRIKE"
+      },
+      "cut": 60,
+      "posture": 2
+    },
+    {
+      "id": "guard_elbow",
+      "name": "Elbow from Guard",
+      "kind": "STRIKE",
+      "family": "GROUND_STRIKE",
+      "tell": "ATTACK",
+      "timing": "FAST",
+      "ap": 1,
+      "sta": 1,
+      "dmg": 1,
+      "zones": [
+        "HEAD"
+      ],
+      "ranges": [],
+      "source_positions": [
+        "CLOSED_GUARD_BOTTOM",
+        "HALF_GUARD_BOTTOM"
+      ],
+      "attack_family": {
+        "HEAD": "GROUND_STRIKE"
+      },
+      "cut": 50,
+      "space": 2
+    },
+    {
+      "id": "cross_face_frame",
+      "name": "Cross-Face Frame",
+      "kind": "REACTION",
+      "family": "REACTION",
+      "tell": "NO_ATTACK",
+      "timing": "STANDARD",
+      "ap": 0,
+      "sta": 0,
+      "ranges": [],
+      "source_positions": [
+        "CLINCH"
+      ],
+      "reaction": {
+        "kind": "BLOCK",
+        "stat": "defense",
+        "strength": 3,
+        "vs": [
+          "STRIKE"
+        ],
+        "answers": {
+          "CLINCH_HEAD_KNEE": 0
+        },
+        "block": 3,
+        "partial": 2
+      },
+      "basic": true
+    },
+    {
+      "id": "tight_guard",
+      "name": "Tight Guard",
+      "kind": "REACTION",
+      "family": "REACTION",
+      "tell": "NO_ATTACK",
+      "timing": "STANDARD",
+      "ap": 0,
+      "sta": 0,
+      "ranges": [],
+      "source_positions": [
+        "STANDING",
+        "CLINCH"
+      ],
+      "reaction": {
+        "kind": "BLOCK",
+        "stat": "defense",
+        "strength": 3,
+        "vs": [
+          "STRIKE"
+        ],
+        "answers": {
+          "ELBOW": 0,
+          "CLINCH_BODY_KNEE": 0
+        },
+        "block": 3,
+        "partial": 2
+      },
+      "basic": true
+    },
+    {
+      "id": "frame_and_break",
+      "name": "Frame and Break",
+      "kind": "MOVE",
+      "family": "MOVEMENT",
+      "tell": "NO_ATTACK",
+      "timing": "STANDARD",
+      "ap": 1,
+      "sta": 2,
+      "ranges": [],
+      "source_positions": [
+        "CLINCH"
+      ],
+      "clinch_break": 2,
+      "safeBreak": 1,
+      "basic": true
+    },
+    {
+      "id": "push_off",
+      "name": "Push Off",
+      "kind": "MOVE",
+      "family": "MOVEMENT",
+      "tell": "NO_ATTACK",
+      "timing": "STANDARD",
+      "ap": 1,
+      "sta": 1,
+      "ranges": [],
+      "source_positions": [
+        "CLINCH"
+      ],
+      "clinch_break": 1,
+      "breakTo": "MID",
+      "basic": true
+    },
+    {
+      "id": "tie_up",
+      "name": "Tie Up",
+      "kind": "CLINCH",
+      "family": "GRAPPLE",
+      "tell": "ATTACK",
+      "timing": "STANDARD",
+      "ap": 1,
+      "sta": 1,
+      "control": 1,
+      "ranges": [
+        "CLOSE"
+      ],
+      "source_positions": [
+        "STANDING"
+      ],
+      "attack_family": "CLINCH_ENTRY",
+      "destination_position_on_success": "CLINCH",
+      "basic": true,
+      "cl": 1,
+      "clinchStat": 1
+    },
+    {
+      "id": "smother",
+      "name": "Smother",
+      "kind": "REACTION",
+      "family": "REACTION",
+      "tell": "NO_ATTACK",
+      "timing": "STANDARD",
+      "ap": 0,
+      "sta": 0,
+      "ranges": [
+        "CLOSE"
+      ],
+      "source_positions": [
+        "STANDING"
+      ],
+      "basic": true,
+      "tieUp": 1,
+      "reaction": {
+        "kind": "BLOCK",
+        "stat": "clinch",
+        "strength": 1,
+        "vs": [
+          "STRIKE"
+        ],
+        "answers": {
+          "HIGH_PUNCH": 0,
+          "BODY_PUNCH": 0,
+          "ELBOW": 0
+        },
+        "block": 1,
+        "partial": 1
+      }
+    },
+    {
+      "id": "hips_back",
+      "name": "Hips Back",
+      "kind": "REACTION",
+      "family": "REACTION",
+      "tell": "NO_ATTACK",
+      "timing": "STANDARD",
+      "ap": 0,
+      "sta": 0,
+      "ranges": [],
+      "source_positions": [
+        "CLINCH"
+      ],
+      "basic": true,
+      "reaction": {
+        "kind": "SPRAWL",
+        "stat": "clinch",
+        "strength": 3,
+        "vs": [
+          "TAKEDOWN"
+        ],
+        "answers": {
+          "TAKEDOWN": 0
+        }
+      }
+    }
+  ],
+  "round2": "S612 round 2 (trial: clinch share 4.6%, W 37.5 / J 37.5, answers uncounted): Tie Up basic for everyone, the referee at 3, any held grip -1 on the break, spinning elbow 4 dmg / +3 crit / 40% cut, short elbow +0 hit, cut growth 60 / 35, crit cut 25, the grapplers keep their takedowns (W gives Cross + Stand Away, BJJ Step In + High Guard)",
+  "cardPatch": {
+    "step_back": {
+      "source_positions": [
+        "STANDING"
+      ]
+    },
+    "short_knee": {
+      "source_positions": [
+        "STANDING",
+        "CLINCH"
+      ]
+    }
+  },
+  "round3": "S612 round 3 (R2 trial: share 6.8%, K 34.4 - W v K 73, TKO-CUT 0): Step Back stays standing (Push Off / Frame and Break are the exits), the Kickboxer keeps both kicks pairs (gives Cross + Step In), cut growth 70 / 45, crit cut 30",
+  "round4": "S612 round 4 (R3 trial: share 6.9%, K 37.8, TKO-CUT 0.2): smother 1 at OPEN TIE, Push Off break 1 / Frame and Break 2, Spinning Elbow once a round, his back +2 takedowns (was 3), grips valued 1.5 / 1.2 / 2.0, cut growth 85 / 60",
+  "round5": "S612 round 5 (R4 trial: share 7.7% - bots rarely choose to enter): Smother, a basic answer that ties him up at CLOSE",
+  "round6": "S612 round 6 (R5 trial: share 10.8 PASS, K 31.7 - W v K 80, B v K 73; cuts: 85 opened / 30 to 2 / 4 to 3 in 400 bouts): elbows open 50-60%, a clean elbow on a cut grows it always, any other head hit 75%, crit cut 30; the Kickboxer: Clinch 5, Short Knee in the clinch, keeps Cross (gives Step In + one Check Kick); Trip control 1, underhook +1",
+  "round9": "S612 round 9 (R8: K 39-42, W v K 72-75, J v W 72, TKO-CUT 1.3): Tie Up reads Clinch (not Wrestling), Underhook control 2, grips valued 1.0 / 0.8 / 1.6 again, the Wrestler's Ground Elbow replaces a Ground Pound (keeps Cross), the Kickboxer adds Frame and Circle (5 swaps: gives a Low Kick for the Spinning Elbow)",
+  "round10": "S612 round 10 (R9: W 38, B 65-67 - the swaps had taken the others' punch answers): the Wrestler gives Slip, Step Out, Step In, Stand Away (keeps Cross, both Ground Pounds, Parry, High Guard); the BJJ gives Reset Distance, Step In, Guard Pass, Hip Escape (keeps Slip and High Guard)",
+  "round11": "S612 round 11 (R10: K 53 fixed, W 35, B 62; focused: Short Elbow alone +9 for the Boxer v the Wrestler): Short Elbow 1 dmg, normal speed - its weapon is the cut",
+  "round12": "S612 round 12 (R11 solo swing: K cards +3..+5, Frame and Circle +12; B -2..-5; W ~0; BJJ -4..0; BJJ v W 67 - each BJJ card +2..4 there, and the Wrestler had given up Stand Away, his way out of the guard): the Wrestler keeps Stand Away and gives Body Shell; the BJJ gives a Triangle (keeps Guard Pass)",
+  "round13": "S612 round 13 (R12: B 55.0 K 45.6 W 47.8 J 51.7, worst 60.0, share 13.2, TKO-CUT 1.7): elbow cut chances +10 (short / ground 60, guard 50, break / spinning 70), crit cut 35",
+  "round14": "S612 round 14 (R13: fighters 55.6 / 44.4 / 48.3 / 51.7, worst 60, TKO-CUT 1.7; trial thinking premium 3.3 of 5): head control +2 to hit for the holder, the bot values grips 1.5 / 1.2 / 2.0 and cuts 1.5 / 4 / 10",
+  "round15": "S612 round 15 (R14: 53.9 / 46.1 / 50.0 / 50.0, worst 61.7; trial thinking premium 1.5): the grip's setup (+1 next turn if kept), the cut's sight (-1 on his head answers)",
+  "round17": "S612 rounds 15-17 (thinking premium trials 0.3 / 1.4 / 1.5 / 0.6 on 640 bouts; the blind arm rebuilt as information-blind, core3_skill-style): the grip's setup +1, the cut's sight -1, gripNoCover. LOCKED for the full instrument (R17 trial: 55.0 / 47.8 / 47.2 / 50.0, worst 61.7, share 13.2, TKO-CUT 2.1)",
+  "critics2": "S612 critics round 1 (the first critics: reading pays nothing (premium 0.3), one threat per grip, the answers in one deck each, Spinning Elbow 47% of new-card damage, Smother free, KB v BJJ 63.7, TKO-CUT 1.3): the specialist answers become basics for everyone (Cross-Face Frame v knees, Tight Guard v elbows, Pummel v grips, Hips Back v clinch takedowns) and only they meet a grip's own threat; two threats per grip (Kickboxer: Knee to the Head + the new Plum Dump; Wrestler: Trip + Body Knee; BJJ: Snap-Down + Pull Guard; Boxer: Short Elbow + punches at +2); Spinning Elbow out of the deck (a later special); Smother costs 1 breath; grips last 3 of his turns; the doctor live in the last round; crit cut 45; BJJ keeps Triangle + Hip Escape",
+  "critics2b": "critic B's code findings applied: his back helps takedowns only; the setup helps grips and the Snap-Down; Pummel's take scores; grip control once per round (no re-clinch farming); both at grade 3: the worse head; a blocked Spinning Elbow logs its back once. C2 trial (premium 1.4, TKO-CUT 3.1, B 56.7 / J 46.4, finishes 63.1): Short Elbow 2 dmg again (Tight Guard is everyone's now), Snap-Down / Go Behind control 3, front headlock 2 turns, Plum Dump 1 breath, crit cut 40",
+  "critics2c": "C3 trial (premium 0.75, TKO-CUT 3.1, B 56.7 / W 45.0, finishes 63.7): Short Elbow 1 dmg (its weapon is the cut), Underhook control 3, crit cut 30",
+  "cardsOnly": "CLINCH1B STOP arm (content_cardsonly.json): the clinch of cards only - knees, elbows, the cut, the break and the doctor; no grips (Plum, Collar Tie, Underhook, Snap-Down, Go Behind, Trip, Plum Dump, Pummel out; their deck slots keep the TEST 2.1 card); Knee to the Head needs no grip."
+}
