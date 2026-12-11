@@ -41,7 +41,26 @@ on the rules row. LIVE only on his yes. OFF by default on main: the clinch, the 
 - WORKER RAM RULE (his "keep the 3 gb rule"): lanes run while the watchdog is GREEN / AMBER and 3 GB of RAM is free; pause
   under 3 GB, resume at 4 GB. The PC rests at 78-90% RAM (he plays ArcheAge meanwhile).
 
-## FREE-SLOT ORDER (at most 3 PC agents; every brief is on origin/main)
+## ON ARENA (cloud, free - his "why dont you use the free agents , you need to save your tokens", sent 10:50 on 11 Dec from the
+built-in browser pane; public mirror FightCamp-Lean-lite, `python ops/Tools/lite_mirror.py push` before, `relay` after)
+- RULEBOOK2: https://arena.ai/agent/01a26447-0257-70b5-8c4a-a45fb3ef6551 (arena/b3ef6551-fightcamp-lean-lite)
+- WRESTLE0: https://arena.ai/agent/01a26447-a27a-7365-91aa-5036a2514798 (arena/a2514798-fightcamp-lean-lite)
+- CLINCHTOOL1: https://arena.ai/agent/01a26448-461b-74db-a9f4-1b0d221db8c1 (arena/221db8c1-fightcamp-lean-lite); its two critics are ours.
+Collect each: read the PR diff and the CI log yourself (Arena deletes tests to go green; `ops/Tools/ci_arena.py guard`), re-run
+its check files here, never its Merge PR button. Its measurements rest on small samples: re-run the full instrument on the PC
+(two node lanes, the 3 GB rule) before any number reaches him. PROPCARDS1 goes to Arena too once RULEIDEAS1 is collected.
+FREE SEATS FIRST, IN THE FIRST 15 MINUTES (WORKFLOW s3 AGENT SWEEP - S615 skipped it and he had to say so): node / JavaScript
+tasks -> Arena; research and critic rounds -> Dola (seat_queue) / Antigravity; 3D motion -> Ziva (paid until 19 Dec). A Claude
+console worker only for what none of them can do (Godot films on the PC).
+
+## ON ZIVA (his "use ziva for the punch fix", sent 10:58 on 11 Dec): ARMSTRAIGHT1 in wt/armstraight1 (branch armstraight1). The
+Godot editor runs HIDDEN in terminal tab c2 of the S615 session ("Agent communications startup", the session that wrote this
+page) - that session must stay open. Chat "ARMSTRAIGHT1" at http://127.0.0.1:7012/ (built-in pane). The plugin was copied from
+wt/ZIVA_LEAN (untracked - never commit addons/ziva_agent). Its update to v3.4.0 cannot apply under the hidden editor: never
+click "Restart to apply" (it closes the editor and pops an updater window on his screen). With Ziva this is FOUR agents on the
+PC (his cap is three; he ordered it): if memory gets tight, Ziva is the first to pause.
+
+## FREE-SLOT ORDER (at most 3 PC agents; every brief is on origin/main) - items 3, 4, 5 below are NOW ON ARENA, not PC slots; item 2 is ON ZIVA
 1. PRACTICE2 - ops/research/TASK_PRACTICE2.md. Needs a FULL worktree: `git worktree add E:/FightCamp/wt/practice2 -b
    practice2 main`, `ops\Tools\seed_godot_cache.ps1 -Worktree E:/FightCamp/wt/practice2`, a launch script copied from
    wt/armstraight1/launch_armstraight1.ps1 (the worker runs one headless import first). Both cameras are built (his answer to Q-S294-467); V switches. One worker films the 3D scenes at a time (memory S596):
