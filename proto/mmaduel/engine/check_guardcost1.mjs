@@ -37,11 +37,16 @@ function forcedTurn(C, forces, sta = 8) {
   if (err) throw new Error('forcedTurn plan: ' + err);
   const ctl = [
     { read: () => null, react: () => null },
-    { read: () => null, react: (x, d, k, opts) => opts.find((i) => x.inst[i] === 'guard') ?? null },
+    { read: () => null, react: (x, d, k, opts) => {
+      // Let the first reaction window open, then force that slot's roll from inside the controller. Later slots are forced before
+      // resolveSlot; this preserves the real one-answer token while exercising a soak from a later hit in the same activation.
+      x.force = forces[k] || 'success';
+      return opts.find((i) => x.inst[i] === 'guard') ?? null;
+    } },
   ];
   const pending = newSoakFeeState();
   for (let k = 0; k < plan.length && !st.over; k++) {
-    st.force = forces[k] || 'success';
+    st.force = k === 0 ? null : (forces[k] || 'success');
     const from = st.log.length;
     N.R.resolveSlot(st, ctl, k);
     const events = st.log.slice(from);
