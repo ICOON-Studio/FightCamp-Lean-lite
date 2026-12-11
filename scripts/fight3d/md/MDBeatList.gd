@@ -20,8 +20,10 @@ const EVENTS := {"START": "quiet", "AVAIL": "quiet", "COMMIT": "beat", "SLOT": "
 	"PIVOT_OUT": "beat", "BAITED": "card", "KNOCKDOWN": "beat", "KD_COST": "quiet", "OVER": "beat", "FIZZLE": "card",
 	"CONTROL_OK": "card", "FAILED": "card", "ROUND_END": "beat", "MOM_SPENT": "quiet", "PROGRESS": "quiet",
 	"REF_STANDUP": "beat", "RESHUFFLE": "quiet", "DISENGAGE": "beat", "CLINCH_BREAK": "beat", "KD_RETREAT": "beat",
-	"EDGE_REPEAT": "quiet", "LIMPING": "gap", "RIDE_ADVANCE": "gap", "MISFIT_PUNISH": "quiet"}
-const EVENT_GAP := {"LIMPING": "no limping walk: caption only", "RIDE_ADVANCE": "no ride sequence: the position held"}
+	"EDGE_REPEAT": "quiet", "LIMPING": "gap", "RIDE_ADVANCE": "gap", "MISFIT_PUNISH": "quiet",
+	"PULL_OFFBAL": "gap"}   # S616: the grip rule on TEST 2.1 (a stopped / failed pull leaves him off balance)
+const EVENT_GAP := {"LIMPING": "no limping walk: caption only", "RIDE_ADVANCE": "no ride sequence: the position held",
+	"PULL_OFFBAL": "no stumble take after a failed guard pull: caption only"}
 
 ## card -> {kind, move (the fight3d move / MD take), gap (what is missing, in words; "" = its own take)}. Zone-split strikes
 ## carry a per-zone move: {"HEAD": ..., "BODY": ...}.
