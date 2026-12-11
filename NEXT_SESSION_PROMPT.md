@@ -46,7 +46,12 @@ builds layers (nw keys).
   wt/ruleideas1/launch_ruleideas1.ps1 are ready - LAUNCH IT IN THE FIRST FREE SLOT. The other eleven wait for its result.
 - Still unanswered from chat (10 Dec): which game's map he pictures; is the country layer the fighter's home country.
 
-## RUNNING (console workers in the Terminal panel of the S614 session, tabs c1, c4, c5; that session must stay open) - COLLECT WHEN THEY LAND
+## 11 Dec 07:40: an APP RESTART at ~03:00 killed all three workers mid-measurement (their tabs died with the session). They
+were RESUMED in new tabs (c6 NWGREY4, c7 RUNPROBE1, c8 RULEIDEAS1) from `wt/<name>/resume_<id>.ps1`: each commits the old
+worker's files as WIP, reads its rows under E:/FightCamp/wt_tmp/<ID> and finishes the brief. If the app restarts again, check
+ListAgents for the three names and resume the missing ones the same way.
+
+## RUNNING (console workers in the Terminal panel of the S614 session, tabs c6, c7, c8; that session must stay open) - COLLECT WHEN THEY LAND
 Read each worktree's result file, branch and diff; ListAgents shows busy / idle; close a tab only at its idle prompt.
 - NWGREY4 (c1; wt/nwgrey1, branch nwgrey4; ops/research/TASK_NWGREY4.md): builds on one budget. Result docs/NWGREY4_RESULT.md,
   last line NWGREY4 DONE. Merge as an off-by-default layer if its checks pass (as NWGREY3); report the top-end numbers to him.
