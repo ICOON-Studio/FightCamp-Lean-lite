@@ -9,7 +9,7 @@
 
 - **Step 1** Pick your fighter and his: Pressure Boxer, Range Kickboxer, Chain Wrestler or BJJ Technician. Each has his own deck, eight stats from 1 to 5, a signature meter, one edge and one gap. (decks of 22-24 cards)
 - **Step 2** A bout is 3 rounds and each man takes 4 turns a round. On your turn you put cards on a strip and press GO: they play left to right, and each can land, miss, be answered or fizzle if the fight has moved. (3 places, 3 action points a turn)
-- **Step 3** On his turn his cards lie face down as ?. You see ATTACK or NO ATTACK, and an attack also says STRIKE, GRAPPLE or PUSH. You hold one answer for his whole turn: use it now, or TAKE IT and wait for a bigger attack. (1 answer a turn)
+- **Step 3** On his turn his cards lie face down as ?. You see ATTACK or NO ATTACK, and an attack also says STRIKE, GRAPPLE or PUSH. You hold one answer for his whole turn: use it now, or TAKE IT and wait for a bigger attack. A Read spent on that turn opens a second. (2 after a Read, one before it)
 - **Step 4** A Read uncovers one ? and shows the exact card. After a Read the right answer card is a sure stop that hits him back, and the Read earns you a second answer for that turn. (sure stop + 3 to his head; answers 1 -> 2)
 - **Step 5** You win by knockout (his head to 0), a stoppage (his body or legs to 0), a submission, or on the judges' cards after the last round. In THE GAUNTLET you fight 8 men in a row and shape your deck after each bout. (head 12, body 13, legs 11; a submission at 3)
 
@@ -17,7 +17,8 @@
 
 - **Three points, three places** Every card costs action points and breath. A 2-point card takes two places, so a turn is one big card and a small one, or three small ones. Breath spent to 0 gives fatigue, and fatigue takes breath away for the rest of the fight.
 - **Where you stand decides what reaches** LONG, MID and CLOSE on the feet, then the clinch and the ground. Each strike reaches only some ranges. A step costs a place on the strip, so closing the distance and hitting in the same turn is a choice. (a strike one range out: +1 breath, -2 to hit (about 14%))
-- **One answer for his whole turn** Answer the first attack and the second comes in free; wait and the first one lands. The ? strip tells you how many attacks are coming and of which kind, not which cards.
+- **The turn, in order** 1. Your breath comes back (1 a turn, +1 at Cardio 5, less when fatigued or your body is hurt). 2. You draw two cards. 3. You fill the strip and press GO: the points are taken as you lay the cards down. 4. GO plays your strip left to right; each card is decided before the next comes up, and it pays its breath as it plays. 5. At the end of the turn the hand drops back to seven, fatigue is charged once if your breath ended at 0 and you spent some, and focus, an opening, the chop tax, off balance and the Guard pool go. The ? strip tells you how many attacks are coming and of which kind, not which cards. (3 points, 3 places; draw 2, keep 7)
+- **His turn and your answers** On his turn you hold 2 answer for the whole turn: an answer card, Basic Cover or the Guard, against one of his attacks. Answer the first and the second attack usually comes in free. Read one of his ? and you earn a second answer for that same turn. (1 a turn, 2 with a Read spent)
 - **Spend a Read or keep it** A Read turns a guess into a sure stop and a second answer, but you hold few of them and earning one costs a point of your own turn (Study Him). (start 1, 3 at most)
 - **Which bar to race** His head ends the fight and makes him miss; his body takes his breath; his legs take his steps and slips. Or take him down and climb the positions to a submission.
 
@@ -148,3 +149,47 @@
 - **Card rewards** Each offer slot draws by rarity. (common 70, uncommon 22, rare 8)
 - **Designed, not built** The run on a painted map with branches: 8 fights and 4 stops over a city, a country and the world; gyms, teachers, a gear shop, a doctor, a tournament, a belt exam and road events (docs/CAREERMODES1_DESIGN.md). It is being measured on bots before any screen is built.
 - **Designed, not built: the career** One fighter from 20 to retirement on a ladder of 15 with a champion, rivals who age, and judges with taste (docs/CAREERMAP1_DESIGN.md). It comes after the run has been played.
+
+## 11. The rulebook checked against the game (a to m)
+
+- **a1 The turn, numbered** In order: breath back, then 2 cards drawn, then the strip (the points are taken as you lay the cards down), then GO plays it left to right, then the end of the turn drops the hand to 7 and charges fatigue once. (3 points on 3 places)
+- **a2 Two points make a big card** A card's points are the places it takes: a 2-point card like Armbar fills two of the 3 places, so a turn is one big card and a small one, or three small ones.
+- **a3 What ends with the turn** Focus, an opening, the chop tax, off balance and the Guard pool end with the turn. Your combo chain carries into your next turn (the chain holds). (combo carry 1)
+- **a4 His turn hands you the answer** His turn hands you your answers (2 of them) and takes them back when the turn ends. The second is only offered once you spend a Read on that same turn. (2, the second only after a Read)
+- **b1 Breath at 0** A card you cannot pay the breath for cannot go on the strip at all, so you never go under 0 breath by playing. The strip is refused, not overdrawn.
+- **b2 Fatigue** Fatigue is charged once, at the end of a turn, and only when your breath ended at 0 and you spent breath that turn. Spent through three cards, it is still one fatigue. (cap 6, -1 at the bell)
+- **b3 What fatigue costs** Fatigue does not make cards dearer: it takes your breath back. At 3 an extra 1 a turn, at 5 another 1, and a winded body another 1, never below 0. (1 a turn, -1 at fatigue 3, -1 more at 5)
+- **c1 The fizzle** A card fizzles when the fight has moved out of its reach or its breath ran out behind it. Its points stay spent (they went at the strip), its breath is never taken, and it says why.
+- **d1 Answers** You hold 2 answer for each of his turns: an answer card, Basic Cover or the Guard. Answer once and a later attack is only offered after you spend a Read on that turn; there is never a third. (2 tokens a turn)
+- **d2 TAKE IT** Pass an attack and your answer is still there for a later attack of the same turn. Take the first and answer the second.
+- **d3 No attack, no question** A slot with no attack on it asks you nothing: no answer window opens.
+- **d4 The feint** Answered, a feint spends his answer and pays you 1 Momentum; unanswered, it leaves him open (+1 for your next strike to hit). (+1 Momentum or +1 to hit)
+- **d5 The order inside a card** One attack at a time: which attack it is, then his answer (no answer, full or partial), then the Guard soaks, then damage, and only what is left can knock a man down. (the Guard: 1 off a hit, pool 3)
+- **d6 What an answer costs** An answer costs you neither points nor breath, and it is offered even at 0 breath. (0 points, 0 breath)
+- **e1 The Read** A Read uncovers one card of his strip, and only the one you chose; it costs one of the Reads you hold. (start 1, 3 at most)
+- **e2 A Read and the right answer** A Read plus the fitting answer card is a sure stop that hits him back 3 to the head. Basic Cover after a Read is a sure stop but never gets the hit back. (3 back, answer cards only)
+- **e3 A card no answer fits** An answer card that does not fit the attack (a head guard against a takedown) fails it outright; Basic Cover contests anything.
+- **e4 Reads at the bell** Unspent Reads carry over the bell, and none are handed out at it: you earn them with Study Him. (0 a round at the bell)
+- **f1 Rattled** At head 6 or less a man is Rattled: -1 to hit with every strike, from that moment on, and it does not stack. (head 6 or less)
+- **f2 Winded** At body 10 or less a man is Winded: 1 less breath back at the start of every turn, from that moment on. (body 10 or less)
+- **f3 Limping** At half the legs or less a man is Limping (at most 5 of the legs), so every step back costs 1 more breath and his slips and step-outs are 1 worse. (eyes on the legs bar: half or less)
+- **f4 One number, two homes** Each mark is the same number in the page engine and in the game (checked when this page is built).
+- **g1 The off-range strike** A strike may be thrown one range outside its band, at +1 breath and -2 to hit (about 14%). A grapple never stretches: no takedown from out of range. (+1 breath, -2 to hit)
+- **g2 Two ranges out and the clinch** Two ranges out is simply out: a close-range hook cannot be thrown from long. In the clinch the range is CLOSE, and a jab costs no extra there.
+- **h1 The ground ladder** The ground runs guard, half guard, side control, mount, the back. Each card names the places it may be played from, and only the man entitled to a place may use it: the top man climbs, the bottom man escapes, stands up or catches a submission.
+- **h2 Progress for the referee** A ground strike that lands, a pass or a submission step is progress; a failed try is not, and it counts as a quiet turn for the referee.
+- **h3 The stand-up** After 2 quiet turns on top the referee stands them up: back on the feet at CLOSE, and 1 Momentum to the man who was underneath. (after 2 quiet turns)
+- **i1 The submission** A lock or a choke moves a track from 0 towards 3, one step a success, and at 3 the man taps. (finishes at 3)
+- **i2 What takes the track down** Any change of position (a pass, a sweep, a stand-up) clears the track completely; a full escape takes a step off it.
+- **i3 The track at the bell** The track survives the bell and the position; a stand-up clears it.
+- **j1 Knockdown, LIVE** One head hit of 5 or more while standing knocks a man down. Both men go down, and when the downed man's own turn ends they are back on their feet at MID. (5+ head damage in one hit)
+- **j2 Knockdown, TEST** TEST ONLY: on TEST 2.0 a knockdown costs more - 2 less breath, only 2 places instead of 3 on his next turn, +1 on every head hit until the bell, and a Read lost; the man who scored it gains 2 Momentum and a Read. None of it is on LIVE. (TEST 2.0 only)
+- **k1 Momentum** Momentum pays for the power cards. +1 when he answers your feint; the bell takes 1; 3 at most. Nothing else gives it on LIVE - the referee's stand-up pays the man underneath (see h3). (cap 3, -1 at the bell)
+- **k2 Cage pressure** A clean shot up close walks the man hit back onto the cage, a point at a time, 3 at most. Each point takes 7% off his own strikes; at 3 he cannot step back. Pivot Out, a knockdown, the ground and the bell clear it. (0-3; 7% a point)
+- **l1 The bell** At the bell: +3 breath, -1 fatigue, -1 Momentum, the cage cleared, a man who was down back on his feet at MID, the style meters broken and a new man starting the round. (+3 breath, -1 fatigue, -1 Momentum)
+- **l2 What the bell leaves alone** The bell does not move the ground, the hand, the Reads you hold or the health of either man: those carry over.
+- **m1 A round in points** A judge counts floor(damage / 3) for each zone, 3 a knockdown, 2 a takedown, 1 a pass, 2 a submission step. (3 damage = 1 point)
+- **m2 Three judges** One judge leans on damage, one on control, one is balanced: the same round reads differently on the three cards. (striker / grappler / balanced)
+- **m3 10-9 and 10-8** A round is 10-9, or 10-8 when the winner had a knockdown or won it by 6 points or more. (10-8 at a gap of 6 or a knockdown)
+- **m4 A level round** A level round is 10-10 unless there is a tie-break to use: raw damage first, then control, then Momentum held at the bell.
+- **m5 The bout** The three cards are added up and the sum decides. A bout level on the cards goes to the man with more raw damage over the fight, then more control; a bout level on all of it is a draw.

@@ -48,6 +48,19 @@ on the rules row. LIVE only on his yes. OFF by default on main: the clinch, the 
 
 ## ON ARENA (cloud, free - his "why dont you use the free agents , you need to save your tokens", sent 10:50 on 11 Dec from the
 built-in browser pane; public mirror FightCamp-Lean-lite, `python ops/Tools/lite_mirror.py push` before, `relay` after)
+- RULEBOOK2, WRESTLE0, CLINCHTOOL1: DONE BY ARENA IN ~1-1.5 H, COLLECTED AND MERGED 11 Dec ~13:00 (PRs 490-492 closed). On the PC:
+  check_rulebook2 48/0 (after a CRLF fix to its reader), check_wrestle0 32/32, check_clinchtool1 16/16, check_clinch1 38/38,
+  check_clinch1b 6/6, check_kd20 19/19, check_nwgrey4 102/102, check_web 15174/15174. All keys OFF. STILL OWED: (1) WRESTLE0B -
+  the guard pull on the FULL instrument (Arena's N=400: grip alone BJJ 51.0 -> 45.0; + answer + sitting price 43.9 FAIL; the
+  off-balance price 48.8); (2) CLINCHTOOL1B - the cards-only clinch on the tool at full sample (small sample read worth 0.564)
+  + two critics; (3) TEXTFIX1 - docs/RULEBOOK2_RESULT.md OPEN POINTS: in-game words say "1 answer a turn" (LIVE: 2, the second
+  after a Read), RES.CAGE "does nothing until 3" (LIVE bites every point), fatigue wording; (4) re-upload "Our rules" to his
+  Google Sheet (docs/allcards/RULEBOOKS.xlsx rebuilt).
+  CI ON ARENA PRs IS BROKEN AND BURNS ACTIONS MINUTES: the `tests` job is cancelled after ~32 min in "Import project" and the
+  `check` job (ops/Tools/pr_check.py) gets HTTP 403 from its reviewer API - on all three PRs. Fix or skip CI for proto / docs
+  only PRs before the next Arena PR (his S380: "careful to not run out of actions on github").
+- NWMAP1 (his "yes take my mapping with your five changes", sent 12:25): https://arena.ai/agent/01a2649f-830b-7ec2-ae0f-86627fa6d6cd
+  (arena/7fa6d6cd-fightcamp-lean-lite), brief ops/research/TASK_NWMAP1.md - running.
 - RULEBOOK2: https://arena.ai/agent/01a26447-0257-70b5-8c4a-a45fb3ef6551 (arena/b3ef6551-fightcamp-lean-lite)
 - WRESTLE0: https://arena.ai/agent/01a26447-a27a-7365-91aa-5036a2514798 (arena/a2514798-fightcamp-lean-lite)
 - CLINCHTOOL1: https://arena.ai/agent/01a26448-461b-74db-a9f4-1b0d221db8c1 (arena/221db8c1-fightcamp-lean-lite); its two critics are ours.
@@ -99,7 +112,7 @@ A fresh clean worktree is retired by the 30-min job unless it holds an untracked
   worth measuring later (initiative +2 speed, boss film study, injury cards, the camp as three paid actions, body damage
   lowers the stamina cap, its wrestling card names, a plain colour triangle). No task launched from it.
 - "close the two idle sessions from 10 dec" -> archived. "No, let it finish" (NWGREY4).
-- STILL OPEN from S614: his build mapping (docs/NWMAP1_OWNER_MAPPING.md, my five changes, one probe after NWGREY4?); the menu
+- His build mapping: ANSWERED "yes take my mapping with your five changes" -> NWMAP1 on Arena. STILL OPEN from S614: the menu
   film FILM v PAINTED; which game's map he pictures; is the country layer the fighter's home country.
 
 ## Waiting on his eye at 8787/review: the practice control card (docs/practice2/control_card.png); the fence walk stills and

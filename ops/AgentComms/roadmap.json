@@ -9,11 +9,10 @@
   "summary": "S615 (11 Dec): start - nightly 522 pass, one red (player2 ARMSTRAIGHT) -> ARMSTRAIGHT1 briefed, worktree ready. His proposal workbook read (PROPOSAL1_REVIEW): 'yes queue them after ruleideas1' -> PROPCARDS1; RULEBOOK2 briefed. RULEIDEAS1 stopped for low memory, restarted by him 08:37; 'keep the 3 gb rule'. 'where did the direct control mode go ?' -> PRACTICE on the main menu (0d04c07fe). 'how is it possible to pull guard from standing ?' -> WRESTLE_SCOPE_S615, Q-466 'Yes, in that order' -> WRESTLE0 briefed. 'your controls are totally wrong ... the uppercut is impossible to connect' -> PRACTICE2 scope, control study (Undisputed read with REA), control card, Q-467 open. Octagon Tactics v2.6 read and played on a re-implementation (random picks win 79-95%).",
   "last_working_commit": "Lean 6a0350166",
   "verified_playable": "Builds/FightCamp.exe v0.609.29 REBUILT Fri 11 Dec 09:55 (export rc 0; PRACTICE on the main menu - mmaduel_screen_test PASS 167 s on main before it; the .exe itself was not opened).",
-  "next_action": "PRACTICE2 is ON ZIVA (12:11, wt/armstraight1 branch practice2, chat on 7012; the S615 session holds its editor in tab c2). ARMSTRAIGHT1 is MERGED (0da3e4999; player2_test PASS on main). THREE ARENA RUNS to collect (RULEBOOK2, WRESTLE0, CLINCHTOOL1 - chats in live_runs.json; `python ops/Tools/lite_mirror.py relay`, read each PR diff and CI log, never Arena's Merge button). PRACTICE2's rebuild in the first free slot - BOTH cameras, V switches (his answer to Q-S294-467) (ops/research/PRACTICE2_SCOPE_S615.md, docs/PRACTICE2_CONTROLS_STUDY.md, docs/practice2/control_card.png). NWGREY4 is MERGED (b1be2b8c7, off; cap fails 79.2 v 70 - the bars, not the trees; its next lever + his build mapping are one question for him). Collect RUNPROBE1 (wt/runprobe1, c7), RULEIDEAS1 (wt/ruleideas1, c8) - the S614 session (local_4c24f370) holds their tabs, never close it.  PROPCARDS1 after RULEIDEAS1; FENCE2 after ARMSTRAIGHT1. Export a new .exe once PRACTICE2 lands (PRACTICE menu line is on main).",
+  "next_action": "RULEBOOK2, WRESTLE0, CLINCHTOOL1 (Arena) are MERGED and pass on the PC (all off); next: WRESTLE0B / CLINCHTOOL1B full-sample re-measures on PC lanes, TEXTFIX1, the rulebook tab to his Sheet. NWMAP1 (his build mapping) is running on Arena. PRACTICE2 is ON ZIVA (12:11, wt/armstraight1 branch practice2, chat on 7012; the S615 session holds its editor in tab c2). ARMSTRAIGHT1 is MERGED (0da3e4999; player2_test PASS on main). PRACTICE2's rebuild in the first free slot - BOTH cameras, V switches (his answer to Q-S294-467) (ops/research/PRACTICE2_SCOPE_S615.md, docs/PRACTICE2_CONTROLS_STUDY.md, docs/practice2/control_card.png). NWGREY4 is MERGED (b1be2b8c7, off; cap fails 79.2 v 70 - the bars, not the trees; its next lever + his build mapping are one question for him). Collect RUNPROBE1 (wt/runprobe1, c7), RULEIDEAS1 (wt/ruleideas1, c8) - the S614 session (local_4c24f370) holds their tabs, never close it.  PROPCARDS1 after RULEIDEAS1; FENCE2 after ARMSTRAIGHT1. Export a new .exe once PRACTICE2 lands (PRACTICE menu line is on main).",
   "next_acceptance": "His hands on the practice room: he can move, punch and land every punch with the controls of a shipped fighting game. The guard pull needs a grip and the BJJ man stays 45+ (WRESTLE0). The three night workers collected.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
-   "in chat: his build mapping (docs/NWMAP1_OWNER_MAPPING.md) - take it with Claude's five changes into one probe after NWGREY4?",
    "his eye on the menu film: FILM v PAINTED, or try free footage next (his Q-S294-452)",
    "unanswered from chat (10 Dec): which game's map he pictures; is the country layer the fighter's home country"
   ]
@@ -5991,31 +5990,43 @@
     "run": "RULEIDEAS1"
    },
    {
-    "title": "Our rulebook says exactly what the game does (the turn in order, answers, Read, the ground, the judges), each line with a check",
-    "who": "Arena agent (cloud, free; chat 01a26447-0257-70b5-8c4a-a45fb3ef6551)",
-    "started": "2026-12-11T10:50",
-    "run": "RULEBOOK2"
-   },
-   {
-    "title": "The guard pull needs a grip (your \"Yes, in that order\"): only at CLOSE or in the clinch, a sprawl answers it, a stopped pull costs - measured alone",
-    "who": "Arena agent (cloud, free; chat 01a26447-a27a-7365-91aa-5036a2514798)",
-    "started": "2026-12-11T10:50",
-    "run": "WRESTLE0"
-   },
-   {
-    "title": "The clinch as cards only: a measuring tool that can see a read in the clinch, proved on mutants, then one rule at a time (critics after, by us)",
-    "who": "Arena agent (cloud, free; chat 01a26448-461b-74db-a9f4-1b0d221db8c1)",
-    "started": "2026-12-11T10:50",
-    "run": "CLINCHTOOL1"
-   },
-   {
     "title": "The practice room you can actually play: every punch reaches, movement relative to the opponent, both cameras, punches on the mouse and pad buttons",
     "who": "Ziva (your \"yes give ziva the practice room rebuild\")",
     "started": "2026-12-11T12:11",
     "run": "PRACTICE2"
+   },
+   {
+    "title": "Your build mapping measured: five attributes, cards that scale, the four fighters as presets, perks as abilities",
+    "who": "Arena agent (cloud, free)",
+    "started": "2026-12-11T12:25",
+    "run": "NWMAP1"
    }
   ],
   "next": [
+   {
+    "id": "WRESTLE0B",
+    "who": "PC node lanes (Claude) or Arena",
+    "title": "The guard pull re-measured on the full instrument (4,800 pairs, the grid search): which price keeps the BJJ man at 45 or more",
+    "after": "a free pair of node lanes (RUNPROBE1 or RULEIDEAS1 done)"
+   },
+   {
+    "id": "CLINCHTOOL1B",
+    "who": "PC node lanes + two critics (Dola / Antigravity)",
+    "title": "The cards-only clinch on the new tool at full sample, then two fresh critics (bar 7)",
+    "after": "WRESTLE0B"
+   },
+   {
+    "id": "TEXTFIX1",
+    "who": "Claude (page words + the port)",
+    "title": "Eight in-game lines that no longer match the rules (answers a turn, the cage \"does nothing until 3\", when fatigue is charged) - found by RULEBOOK2",
+    "after": "his look at the list"
+   },
+   {
+    "id": "RULEBOOK3",
+    "who": "Claude",
+    "title": "Our new rulebook tab uploaded to your ALL_CARDS Google Sheet",
+    "after": "this session or the next"
+   },
    {
     "id": "PROPCARDS1",
     "who": "Arena (cloud, free) + two critics",
@@ -6930,6 +6941,21 @@
   },
   "done_recently": [
    {
+    "title": "Our rulebook now says what the game really does on 13 points, 48 lines each with a check; eight places where the in-game words are out of date found",
+    "who": "Arena (cloud, free) + Claude (checked, merged)",
+    "when": "2026-12-11"
+   },
+   {
+    "title": "The guard pull needs a grip, built behind switches (off): from a distance it is gone; it costs the BJJ man 6 points alone - small sample, full re-measure next",
+    "who": "Arena (cloud, free) + Claude (checked, merged)",
+    "when": "2026-12-11"
+   },
+   {
+    "title": "The clinch measuring tool works (proved on rigged cases): a cards-only clinch shows a real read on a small sample - full-sample run and critics next (off in the game)",
+    "who": "Arena (cloud, free) + Claude (checked, merged)",
+    "when": "2026-12-11"
+   },
+   {
     "title": "A landed jab or cross now arrives with its arm out (the nightly's one red test is green: 99% straight, bar 90) - the puncher stands at that punch's own reach",
     "who": "Ziva + Claude (merge)",
     "when": "2026-12-11"
@@ -6972,21 +6998,6 @@
    {
     "title": "The 3D pair walks to the fence and back; a takedown from the fence lands inside; ground camera B clear of the chain-link (v0.609.28)",
     "who": "Opus 5.5 console worker + Claude (merge)",
-    "when": "2026-12-11"
-   },
-   {
-    "title": "The clinch built and measured, off for now: used 12% of turns, but four critics score its depth 5 of 10 - your call (Q-463)",
-    "who": "Opus 5.5 console worker + Claude (merge)",
-    "when": "2026-12-11"
-   },
-   {
-    "title": "The painted career map WITH BRANCHES: three roads from every stop, each a card (your \"i do not see any brances for choices\")",
-    "who": "Claude",
-    "when": "2026-12-11"
-   },
-   {
-    "title": "The run as ONE design (your \"Roguelike run first\"): forks, places, gear, events, city / country / world - unmeasured, probe briefed",
-    "who": "Claude",
     "when": "2026-12-11"
    }
   ],
@@ -7995,7 +8006,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "Lean 6a0350166",
- "next_action": "PRACTICE2 is ON ZIVA (12:11, wt/armstraight1 branch practice2, chat on 7012; the S615 session holds its editor in tab c2). ARMSTRAIGHT1 is MERGED (0da3e4999; player2_test PASS on main). THREE ARENA RUNS to collect (RULEBOOK2, WRESTLE0, CLINCHTOOL1 - chats in live_runs.json; `python ops/Tools/lite_mirror.py relay`, read each PR diff and CI log, never Arena's Merge button). PRACTICE2's rebuild in the first free slot - BOTH cameras, V switches (his answer to Q-S294-467) (ops/research/PRACTICE2_SCOPE_S615.md, docs/PRACTICE2_CONTROLS_STUDY.md, docs/practice2/control_card.png). NWGREY4 is MERGED (b1be2b8c7, off; cap fails 79.2 v 70 - the bars, not the trees; its next lever + his build mapping are one question for him). Collect RUNPROBE1 (wt/runprobe1, c7), RULEIDEAS1 (wt/ruleideas1, c8) - the S614 session (local_4c24f370) holds their tabs, never close it.  PROPCARDS1 after RULEIDEAS1; FENCE2 after ARMSTRAIGHT1. Export a new .exe once PRACTICE2 lands (PRACTICE menu line is on main).",
+ "next_action": "RULEBOOK2, WRESTLE0, CLINCHTOOL1 (Arena) are MERGED and pass on the PC (all off); next: WRESTLE0B / CLINCHTOOL1B full-sample re-measures on PC lanes, TEXTFIX1, the rulebook tab to his Sheet. NWMAP1 (his build mapping) is running on Arena. PRACTICE2 is ON ZIVA (12:11, wt/armstraight1 branch practice2, chat on 7012; the S615 session holds its editor in tab c2). ARMSTRAIGHT1 is MERGED (0da3e4999; player2_test PASS on main). PRACTICE2's rebuild in the first free slot - BOTH cameras, V switches (his answer to Q-S294-467) (ops/research/PRACTICE2_SCOPE_S615.md, docs/PRACTICE2_CONTROLS_STUDY.md, docs/practice2/control_card.png). NWGREY4 is MERGED (b1be2b8c7, off; cap fails 79.2 v 70 - the bars, not the trees; its next lever + his build mapping are one question for him). Collect RUNPROBE1 (wt/runprobe1, c7), RULEIDEAS1 (wt/ruleideas1, c8) - the S614 session (local_4c24f370) holds their tabs, never close it.  PROPCARDS1 after RULEIDEAS1; FENCE2 after ARMSTRAIGHT1. Export a new .exe once PRACTICE2 lands (PRACTICE menu line is on main).",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {

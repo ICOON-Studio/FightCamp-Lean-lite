@@ -21,6 +21,28 @@ def _const(src, name):
     return json.loads(m.group(1))
 
 
+def _num(src, pat):
+    """The first number inside pat, read out of a source file (never typed)."""
+    return int(re.search(pat, src).group(1))
+
+
+def _marks():
+    """RATTLED / WINDED / LIMPING are one number each, written in the engine (proto/mmaduel/engine/v12/state.mjs) and
+    mirrored in the game (scripts/rules/mmaduel/MDState.gd). Both are read here, so this page cannot drift from either."""
+    js = (ENG / "v12/state.mjs").read_text(encoding="utf-8")
+    gd = (REPO / "scripts/rules/mmaduel/MDState.gd").read_text(encoding="utf-8")
+    rattle = _num(js, r"rattled = \(f\) => f\.head <= (\d+)")
+    wind = _num(js, r"winded = \(f\) => f\.body <= (\d+)")
+    limp = _num(js, r"limping = \(f\) => f\.legs \* (\d+) <= f\.legsMax")
+    grattle = _num(gd, r"func rattled\(f: Dictionary\) -> bool:\n\treturn f\.head <= (\d+)")
+    gwind = _num(gd, r"func winded\(f: Dictionary\) -> bool:\n\treturn f\.body <= (\d+)")
+    glimp = _num(gd, r"func limping\(f: Dictionary\) -> bool:\n\treturn f\.legs \* (\d+) <= f\.legsMax")
+    if (rattle, wind, limp) != (grattle, gwind, glimp):
+        raise SystemExit("rulebook_ours: the page and the game read the status marks differently (%s v %s)"
+                         % ((rattle, wind, limp), (grattle, gwind, glimp)))
+    return rattle, wind, limp
+
+
 def sections():
     R = _j(ENG / "rules_v19.json")["rules"]
     R.update({k: v for k, v in _j(ENG / "rulings.json")["rules"].items() if k not in R.get("rulingsSkip", [])})
@@ -37,6 +59,11 @@ def sections():
     res = lambda k, num="": (RES[k]["name"].title() if RES[k]["name"].isupper() else RES[k]["name"],
                              (RES[k]["does"] + (" How you get it: " + RES[k]["get"] if RES[k].get("get") else "")).strip(), num)
     hit = 7 * R["rangeCost"]["hit"]
+    RATTLE, WIND, LIMP = _marks()          # head 6 / body 10 / half the legs, read from code
+    cage_max = 3                           # the cage track's cap (v12/state.mjs addCage), not a rules key
+    clist = list(cards.values()) if isinstance(cards, dict) else cards
+    two_ap = lambda c: c.get("cost_ap", c.get("ap"))
+    twopoint = next(c["name"] for c in clist if two_ap(c) == 2 and c.get("source_positions") and "MOUNT_TOP" in c["source_positions"])
 
     about = [("Source", "How Puncher's Chance is played under LIVE %s, the rules a new fight uses. Read from our own rules files, the card data and "
               "the words the game shows on screen, so it follows the game as built (page and .exe v0.609). What is only on the TEST row or "
@@ -47,7 +74,8 @@ def sections():
             ("Step 2", "A bout is %d rounds and each man takes %d turns a round. On your turn you put cards on a strip and press GO: they play left to "
              "right, and each can land, miss, be answered or fizzle if the fight has moved." % (R["rounds"], R["acts"]), "%d places, %d action points a turn" % (R["slots"], R["ap"])),
             ("Step 3", "On his turn his cards lie face down as ?. You see ATTACK or NO ATTACK, and an attack also says STRIKE, GRAPPLE or PUSH. You hold "
-             "one answer for his whole turn: use it now, or TAKE IT and wait for a bigger attack.", "1 answer a turn"),
+             "one answer for his whole turn: use it now, or TAKE IT and wait for a bigger attack. A Read spent on that turn opens a second.",
+             "%d after a Read, one before it" % R["answersPerTurn"]),
             ("Step 4", "A Read uncovers one ? and shows the exact card. After a Read the right answer card is a sure stop that hits him back, and the Read "
              "earns you a second answer for that turn.", "sure stop + %d to his head; answers 1 -> %d" % (R["readStakes"], R["answersPerTurn"])),
             ("Step 5", "You win by knockout (his head to 0), a stoppage (his body or legs to 0), a submission, or on the judges' cards after the last "
@@ -58,8 +86,15 @@ def sections():
             ("Where you stand decides what reaches", "LONG, MID and CLOSE on the feet, then the clinch and the ground. Each strike reaches only some ranges. "
              "A step costs a place on the strip, so closing the distance and hitting in the same turn is a choice.",
              "a strike one range out: +%d breath, -%d to hit (about %d%%)" % (R["rangeCost"]["sta"], R["rangeCost"]["hit"], hit)),
-            ("One answer for his whole turn", "Answer the first attack and the second comes in free; wait and the first one lands. The ? strip tells you "
-             "how many attacks are coming and of which kind, not which cards.", ""),
+            ("The turn, in order", "1. Your breath comes back (1 a turn, +1 at Cardio 5, less when fatigued or your body is hurt). 2. You draw "
+             "two cards. 3. You fill the strip and press GO: the points are taken as you lay the cards down. 4. GO plays your strip left to right; each card "
+             "is decided before the next comes up, and it pays its breath as it plays. 5. At the end of the turn the hand drops back to seven, fatigue is "
+             "charged once if your breath ended at 0 and you spent some, and focus, an opening, the chop tax, off balance and the Guard pool go. The ? strip "
+             "tells you how many attacks are coming and of which kind, not which cards.",
+             "%d points, %d places; draw %d, keep %d" % (R["ap"], R["slots"], R["drawPerAct"], R["handLimit"])),
+            ("His turn and your answers", "On his turn you hold %d answer for the whole turn: an answer card, Basic Cover or the Guard, against one of his "
+             "attacks. Answer the first and the second attack usually comes in free. Read one of his ? and you earn a second answer for that same turn."
+             % R["answersPerTurn"], "%d a turn, %d with a Read spent" % (1, R["answersPerTurn"])),
             ("Spend a Read or keep it", "A Read turns a guess into a sure stop and a second answer, but you hold few of them and earning one costs a point of "
              "your own turn (Study Him).", "start %d, %d at most" % (R["reads0"], R["readsMax"])),
             ("Which bar to race", "His head ends the fight and makes him miss; his body takes his breath; his legs take his steps and slips. Or take him "
@@ -167,6 +202,92 @@ def sections():
            ("Designed, not built: the career", "One fighter from 20 to retirement on a ladder of 15 with a champion, rivals who age, and judges with taste "
             "(docs/CAREERMAP1_DESIGN.md). It comes after the run has been played.", "")]
 
+    # RULEBOOK2 (S615): the ten games' lettered points a-m, answered for OUR game, one plain line each, and each proved by a
+    # scripted check in proto/mmaduel/engine/check_rulebook2.mjs (RB-a1 ... RB-m5). Every number is read here from the rules
+    # files or from the engine source; nothing is typed. TEST-only behaviour is marked TEST.
+    KD = _j(ENG / "kd_test.json")["rules"]          # TEST 2.0's knockdown keys (not on LIVE)
+    T21 = _j(ENG / "test21.json")["rules"]          # TEST 2.1's keys (not on LIVE)
+    rb = [
+        ("a1 The turn, numbered", "In order: breath back, then %d cards drawn, then the strip (the points are taken as you lay the cards down), then GO "
+         "plays it left to right, then the end of the turn drops the hand to %d and charges fatigue once."
+         % (R["drawPerAct"], R["handLimit"]), "%d points on %d places" % (R["ap"], R["slots"])),
+        ("a2 Two points make a big card", "A card's points are the places it takes: a %d-point card like %s fills two of the %d places, so a turn is one "
+         "big card and a small one, or three small ones." % (2, twopoint, R["slots"]), ""),
+        ("a3 What ends with the turn", "Focus, an opening, the chop tax, off balance and the Guard pool end with the turn. Your combo chain carries into "
+         "your next turn%s." % (" (the chain holds)" if R.get("comboCarry") else ""), "combo carry %d" % R.get("comboCarry", 0)),
+        ("a4 His turn hands you the answer", "His turn hands you your answers (%d of them) and takes them back when the turn ends. The second is only "
+         "offered once you spend a Read on that same turn." % R["answersPerTurn"], "%d, the second only after a Read" % R["answersPerTurn"]),
+        ("b1 Breath at 0", "A card you cannot pay the breath for cannot go on the strip at all, so you never go under 0 breath by playing. The strip "
+         "is refused, not overdrawn.", ""),
+        ("b2 Fatigue", "Fatigue is charged once, at the end of a turn, and only when your breath ended at 0 and you spent breath that turn. Spent "
+         "through three cards, it is still one fatigue.", "cap %d, -%d at the bell" % (R["fatMax"], R["breakFat"])),
+        ("b3 What fatigue costs", "Fatigue does not make cards dearer: it takes your breath back. At 3 an extra 1 a turn, at 5 another 1, and a winded "
+         "body another 1, never below 0.", "%d a turn, -1 at fatigue 3, -1 more at 5" % R["recBase"]),
+        ("c1 The fizzle", "A card fizzles when the fight has moved out of its reach or its breath ran out behind it. Its points stay spent (they went "
+         "at the strip), its breath is never taken, and it says why.", ""),
+        ("d1 Answers", "You hold %d answer for each of his turns: an answer card, Basic Cover or the Guard. Answer once and a later attack is only "
+         "offered after you spend a Read on that turn; there is never a third." % R["answersPerTurn"], "%d tokens a turn" % R["answersPerTurn"]),
+        ("d2 TAKE IT", "Pass an attack and your answer is still there for a later attack of the same turn. Take the first and answer the second.", ""),
+        ("d3 No attack, no question", "A slot with no attack on it asks you nothing: no answer window opens.", ""),
+        ("d4 The feint", "Answered, a feint spends his answer and pays you 1 Momentum; unanswered, it leaves him open (+1 for your next strike to hit).", "+1 Momentum or +1 to hit"),
+        ("d5 The order inside a card", "One attack at a time: which attack it is, then his answer (no answer, full or partial), then the Guard soaks, "
+         "then damage, and only what is left can knock a man down.", "the Guard: %d off a hit, pool %d" % (R["guardPerHit"], R["guardPool"])),
+        ("d6 What an answer costs", "An answer costs you neither points nor breath, and it is offered even at 0 breath.", "0 points, 0 breath"),
+        ("e1 The Read", "A Read uncovers one card of his strip, and only the one you chose; it costs one of the Reads you hold.", "start %d, %d at most" % (R["reads0"], R["readsMax"])),
+        ("e2 A Read and the right answer", "A Read plus the fitting answer card is a sure stop that hits him back %d to the head. Basic Cover after a "
+         "Read is a sure stop but never gets the hit back." % R["readStakes"], "%d back, answer cards only" % R["readStakes"]),
+        ("e3 A card no answer fits", "An answer card that does not fit the attack (a head guard against a takedown) fails it outright; Basic Cover "
+         "contests anything.", ""),
+        ("e4 Reads at the bell", "Unspent Reads carry over the bell, and none are handed out at it: you earn them with Study Him.", "%d a round at the bell" % R["readsPerRound"]),
+        ("f1 Rattled", "At head %d or less a man is Rattled: -1 to hit with every strike, from that moment on, and it does not stack." % RATTLE,
+         "head %d or less" % RATTLE),
+        ("f2 Winded", "At body %d or less a man is Winded: 1 less breath back at the start of every turn, from that moment on." % WIND, "body %d or less" % WIND),
+        ("f3 Limping", "At half the legs or less a man is Limping (at most %d of the legs), so every step back costs 1 more breath and his slips and "
+         "step-outs are 1 worse." % (R["legs"] * R["hpScale"] // LIMP), "eyes on the legs bar: half or less"),
+        ("f4 One number, two homes", "Each mark is the same number in the page engine and in the game (checked when this page is built).", ""),
+        ("g1 The off-range strike", "A strike may be thrown one range outside its band, at +%d breath and -%d to hit (about %d%%). A grapple never "
+         "stretches: no takedown from out of range." % (R["rangeCost"]["sta"], R["rangeCost"]["hit"], hit),
+         "+%d breath, -%d to hit" % (R["rangeCost"]["sta"], R["rangeCost"]["hit"])),
+        ("g2 Two ranges out and the clinch", "Two ranges out is simply out: a close-range hook cannot be thrown from long. In the clinch the range is "
+         "CLOSE, and a jab costs no extra there.", ""),
+        ("h1 The ground ladder", "The ground runs guard, half guard, side control, mount, the back. Each card names the places it may be played from, "
+         "and only the man entitled to a place may use it: the top man climbs, the bottom man escapes, stands up or catches a submission.", ""),
+        ("h2 Progress for the referee", "A ground strike that lands, a pass or a submission step is progress; a failed try is not, and it counts as a "
+         "quiet turn for the referee.", ""),
+        ("h3 The stand-up", "After %d quiet turns on top the referee stands them up: back on the feet at CLOSE, and 1 Momentum to the man who was "
+         "underneath." % R["standAfter"], "after %d quiet turns" % R["standAfter"]),
+        ("i1 The submission", "A lock or a choke moves a track from 0 towards %d, one step a success, and at %d the man taps." % (R["subMax"], R["subMax"]),
+         "finishes at %d" % R["subMax"]),
+        ("i2 What takes the track down", "Any change of position (a pass, a sweep, a stand-up) clears the track completely; a full escape takes a step "
+         "off it.", ""),
+        ("i3 The track at the bell", "The track survives the bell and the position; a stand-up clears it.", ""),
+        ("j1 Knockdown, LIVE", "One head hit of %d or more while standing knocks a man down. Both men go down, and when the downed man's own turn ends "
+         "they are back on their feet at MID." % R["kdDamage"], "%d+ head damage in one hit" % R["kdDamage"]),
+        ("j2 Knockdown, TEST", "TEST ONLY: on TEST 2.0 a knockdown costs more - %d less breath, only %d places instead of %d on his next turn, +%d on "
+         "every head hit until the bell, and a Read lost; the man who scored it gains %d Momentum and a Read. None of it is on LIVE."
+         % (KD.get("kdBreath", 0), KD.get("kdPlaces", 0), R["slots"], KD.get("kdRattle", 0), KD.get("kdMomGain", 0)),
+         "TEST 2.0 only"),
+        ("k1 Momentum", "Momentum pays for the power cards. +1 when he answers your feint; the bell takes %d; %d at most. Nothing else gives it on LIVE "
+         "- the referee's stand-up pays the man underneath (see h3)." % (R["breakMom"], R["momMax"]), "cap %d, -%d at the bell" % (R["momMax"], R["breakMom"])),
+        ("k2 Cage pressure", "A clean shot up close walks the man hit back onto the cage, a point at a time, %d at most. Each point takes %d%% off his "
+         "own strikes; at %d he cannot step back. Pivot Out, a knockdown, the ground and the bell clear it."
+         % (cage_max, 7 * R["cageBite"]["cramp"], cage_max), "0-%d; %d%% a point" % (cage_max, 7 * R["cageBite"]["cramp"])),
+        ("l1 The bell", "At the bell: +%d breath, -%d fatigue, -%d Momentum, the cage cleared, a man who was down back on his feet at MID, the style "
+         "meters broken and a new man starting the round." % (R["breakSta"], R["breakFat"], R["breakMom"]),
+         "+%d breath, -%d fatigue, -%d Momentum" % (R["breakSta"], R["breakFat"], R["breakMom"])),
+        ("l2 What the bell leaves alone", "The bell does not move the ground, the hand, the Reads you hold or the health of either man: those carry over.",
+         ""),
+        ("m1 A round in points", "A judge counts floor(damage / 3) for each zone, 3 a knockdown, 2 a takedown, 1 a pass, 2 a submission step.", "3 damage = 1 point"),
+        ("m2 Three judges", "One judge leans on damage, one on control, one is balanced: the same round reads differently on the three cards.",
+         "striker / grappler / balanced"),
+        ("m3 10-9 and 10-8", "A round is 10-9, or 10-8 when the winner had a knockdown or won it by %d points or more." % R["tenEightMargin"],
+         "10-8 at a gap of %d or a knockdown" % R["tenEightMargin"]),
+        ("m4 A level round", "A level round is 10-10 unless there is a tie-break to use: raw damage first, then control, then Momentum held at the "
+         "bell.", ""),
+        ("m5 The bout", "The three cards are added up and the sum decides. A bout level on the cards goes to the man with more raw damage over the "
+         "fight, then more control; a bout level on all of it is a draw.", ""),
+    ]
     return [("About this page", about), ("1. The game in five lines", five), ("2. What a turn asks of you", turn), ("3. What you see and what is hidden", info),
             ("4. Resources", resources), ("5. Rules of play", rules), ("6. Card keywords", keywords), ("7. Statuses, buffs and debuffs", statuses),
-            ("8. The opponent", opp), ("9. How the deck grows and thins", deck), ("10. Between fights: the run and what you unlock", run)]
+            ("8. The opponent", opp), ("9. How the deck grows and thins", deck), ("10. Between fights: the run and what you unlock", run),
+            ("11. The rulebook checked against the game (a to m)", rb)]

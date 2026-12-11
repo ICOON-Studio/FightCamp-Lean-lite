@@ -86,42 +86,6 @@
    "brief": "ops/research/TASK_RULEIDEAS1.md",
    "note": "S615: stopped for low memory TWICE (~08:00 and 09:10); each restart needs the owner's word typed in its console (tab c8 of the S614 session) - restarted 08:37 and 10:35. Lanes resume from kept rows; guard3 pauses under 3 GB free RAM. Estimate from 10:35: 6-7 h of runs, then the critics. Watch for a stall (no file under wt_tmp/RULEIDEAS1 for 20 min)."
   },
-  "RULEBOOK2": {
-   "id": "RULEBOOK2",
-   "status": "running",
-   "seat": "arena",
-   "agent": "Arena agent (cloud, free; chat 01a26447-0257-70b5-8c4a-a45fb3ef6551)",
-   "branch": "arena/b3ef6551-fightcamp-lean-lite (on the public mirror FightCamp-Lean-lite; relay with lite_mirror.py)",
-   "started": "2026-12-11T10:50",
-   "eta": "3-6 h",
-   "title": "Our rulebook says exactly what the game does (the turn in order, answers, Read, the ground, the judges), each line with a check",
-   "brief": "ops/research/TASK_RULEBOOK2.md",
-   "note": "S615 (owner: \"why dont you use the free agents , you need to save your tokens\"): sent from the built-in browser pane, https://arena.ai/agent/01a26447-0257-70b5-8c4a-a45fb3ef6551 . Collect: read its PR diff and the CI log yourself (it deletes tests to go green), never its Merge PR button."
-  },
-  "WRESTLE0": {
-   "id": "WRESTLE0",
-   "status": "running",
-   "seat": "arena",
-   "agent": "Arena agent (cloud, free; chat 01a26447-a27a-7365-91aa-5036a2514798)",
-   "branch": "arena/a2514798-fightcamp-lean-lite (on the public mirror FightCamp-Lean-lite; relay with lite_mirror.py)",
-   "started": "2026-12-11T10:50",
-   "eta": "3-6 h",
-   "title": "The guard pull needs a grip (your \"Yes, in that order\"): only at CLOSE or in the clinch, a sprawl answers it, a stopped pull costs - measured alone",
-   "brief": "ops/research/TASK_WRESTLE0.md",
-   "note": "S615 (owner: \"why dont you use the free agents , you need to save your tokens\"): sent from the built-in browser pane, https://arena.ai/agent/01a26447-a27a-7365-91aa-5036a2514798 . Collect: read its PR diff and the CI log yourself (it deletes tests to go green), never its Merge PR button."
-  },
-  "CLINCHTOOL1": {
-   "id": "CLINCHTOOL1",
-   "status": "running",
-   "seat": "arena",
-   "agent": "Arena agent (cloud, free; chat 01a26448-461b-74db-a9f4-1b0d221db8c1)",
-   "branch": "arena/221db8c1-fightcamp-lean-lite (on the public mirror FightCamp-Lean-lite; relay with lite_mirror.py)",
-   "started": "2026-12-11T10:50",
-   "eta": "3-6 h",
-   "title": "The clinch as cards only: a measuring tool that can see a read in the clinch, proved on mutants, then one rule at a time (critics after, by us)",
-   "brief": "ops/research/TASK_CLINCHTOOL1.md",
-   "note": "S615 (owner: \"why dont you use the free agents , you need to save your tokens\"): sent from the built-in browser pane, https://arena.ai/agent/01a26448-461b-74db-a9f4-1b0d221db8c1 . Collect: read its PR diff and the CI log yourself (it deletes tests to go green), never its Merge PR button."
-  },
   "PRACTICE2": {
    "id": "PRACTICE2",
    "status": "running",
@@ -134,6 +98,18 @@
    "title": "The practice room you can actually play: every punch reaches, movement relative to the opponent, both cameras (V switches), punches on the mouse and pad buttons",
    "brief": "ops/research/TASK_PRACTICE2.md",
    "note": "S615 (owner: \"yes give ziva the practice room rebuild\"): sent 12:11, \"Working on it\". Same worktree as ARMSTRAIGHT1 (wt/armstraight1), now on branch practice2 from main 0da3e4999. The S615 session must stay open (tab c2 holds the editor). Never click Ziva's \"Restart to apply\" / \"Retry\" (the v3.4.0 update closes the hidden editor). addons/ziva_agent is untracked - never commit it. Collect: branch diff, the gate, the films opened, then his hands."
+  },
+  "NWMAP1": {
+   "id": "NWMAP1",
+   "status": "running",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, free; chat 01a2649f-830b-7ec2-ae0f-86627fa6d6cd)",
+   "branch": "arena/7fa6d6cd-fightcamp-lean-lite (public mirror)",
+   "started": "2026-12-11T12:25",
+   "eta": "2-4 h",
+   "title": "Your build mapping measured (your \"yes take my mapping with your five changes\"): five attributes, cards that scale, the four fighters as presets, perks as abilities",
+   "brief": "ops/research/TASK_NWMAP1.md",
+   "note": "https://arena.ai/agent/01a2649f-830b-7ec2-ae0f-86627fa6d6cd . Collect: relay, read the diff and CI yourself, re-run its checks and the full-sample measurements on the PC."
   }
  },
  "codex_budget": {
