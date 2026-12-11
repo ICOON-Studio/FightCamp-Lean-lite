@@ -1,0 +1,51 @@
+# S615 digest (11 Dec 2026, Fable 5.2) - stage 1: the start, his proposal workbook, the practice room, the guard pull
+
+## His words this session
+- His workbook `Punchers_Chance_Improvement_Proposal.xlsx`: "analyze this and give me your opinion The 25 cards in my proposal
+  are new design concepts, not verified edits to all existing card records." -> docs/PROPOSAL1_REVIEW_S615.md (the audit is of
+  the rulebook page; 17 of 26 cards exist; paid answers and its damage scale not taken). Asked whether to queue four cards and
+  three answer riders: **"yes queue them after ruleideas1"** -> ops/research/TASK_PROPCARDS1.md. The rulebook half ->
+  ops/research/TASK_RULEBOOK2.md (each open point answered from the LIVE code, one check a line).
+- The worker RAM rule: **"keep the 3 gb rule"** (lanes run while the watchdog is GREEN / AMBER and 3 GB of RAM is free).
+- RULEIDEAS1 was stopped for low memory at ~08:00; its own permission check refused a restart on Claude's message; he typed
+  "restart the lanes" in its console (tab c8 of the S614 session) - running again 08:37.
+- "close the two idle sessions from 10 dec" -> archived (local_e1e87d7c, local_91641320). The S614 session
+  (local_4c24f370) holds the three workers' tabs: NEVER close it while they run.
+- "where did the direct control mode go ?" -> the practice room sat behind GYM CAREER > FREE PLAY; PRACTICE is now a line of
+  the main menu (0d04c07fe; mmaduel_screen_test PASS; no new .exe yet).
+- On a screenshot (his ? strip read PULL GUARD, the men apart): "how is it possible to pull guard from standing ? you havent
+  broken down the clinch,takedown,wrestling aspect ?" -> ops/research/WRESTLE_SCOPE_S615.md + METHOD line; Q-S294-466
+  **"Yes, in that order"** -> ops/research/TASK_WRESTLE0.md (the guard pull alone: a grip, an answer, a price).
+- "the direct mode is promising but needs work , i still cant control the fighter normally your controls are totally wrong,
+  chekc how proper 3rd person action fighting games are set up with the camera and everything , let me know if you need any
+  game installed to study it . also the uppercut is impossible to connect it ,it doesn't reach the opponent in the closet
+  distance" -> ops/research/PRACTICE2_SCOPE_S615.md + METHOD line; docs/PRACTICE2_CONTROLS_STUDY.md (Undisputed's pad layout
+  from a published list and its own names read with REA; Sifu's keyboard + mouse; Acts of Blood is no longer installed);
+  the card docs/practice2/control_card.png; Q-S294-467 (camera: behind the shoulder / side-on / change the keys) - OPEN.
+- `Octagon_Tactics_v2_6_Offline_Campaign.html`: "what do you think of this ... can you play it" ->
+  docs/OCTAGON_TACTICS_REVIEW_S615.md (read whole, ~580,000 bouts on a re-implementation: random picks win 79-95% of fights;
+  the opponent plays a random card; seven ideas worth measuring).
+
+## Done
+- Session start: nightly 11 Dec 522 pass, ONE red (player2_test ARMSTRAIGHT 88 v 90, known since FIGHT3D2) ->
+  ops/research/TASK_ARMSTRAIGHT1.md + worktree E:/FightCamp/wt/armstraight1 (full, seeded, launch_armstraight1.ps1 in it).
+- ops/research/TASK_FENCE2.md (the ground near the fence, a lean and a push from takes we own).
+- Briefs written and on the board plan: ARMSTRAIGHT1, FENCE2, RULEBOOK2, PROPCARDS1, WRESTLE0; PRACTICE2 scope.
+- Memory: project_proposal1_cards_s615, reference_s615_worker_ram_rule, feedback_practice_controls_from_real_games_s615.
+
+## Measured / found
+- Pull Guard (LIVE 1.9): MID or CLOSE, 1 point, 1 breath, no grip, and no answer card that sits in any deck fits it.
+- The practice room: men never closer than 0.62 m hip to hip, a step in refused under 0.85 m, a punch takes no step and no
+  turn; the uppercut take lands "only from about 0.95 m" on the bag (FREEPLAY1) - NOT yet measured in a run on the dummy.
+- Undisputed's own names (REA, IL2CPP metadata v31): six action maps; camera = preset + side + distance; flat-footed v loose
+  movement; a punch reach in metres with a step-in multiplier; angular and longitudinal warping of the punch.
+
+## Traps
+- The board's `ask` rewrites ops/AgentComms/questions.json whole in two-space form: re-save it with indent=1 before the commit.
+- A worker "idle" in ListAgents with no result file: read its lane and guard logs under E:/FightCamp/wt_tmp/<ID> first.
+- A cross-session message cannot approve what a worker's own permission check refused: he types it in the worker's console.
+- WebFetch is refused (403) by most control-guide sites; ginx.tv's wp-json post route answered.
+
+## Running / queued at the end of this stage
+NWGREY4, RUNPROBE1, RULEIDEAS1 (6-8 h of runs each from 08:37 for RULEIDEAS1). Free-slot order: ARMSTRAIGHT1, WRESTLE0,
+CLINCHTOOL1, RULEBOOK2; PROPCARDS1 after RULEIDEAS1; FENCE2 after ARMSTRAIGHT1; PRACTICE2's rebuild after his camera pick.

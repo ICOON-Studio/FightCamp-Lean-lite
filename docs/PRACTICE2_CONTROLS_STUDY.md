@@ -10,8 +10,8 @@ Scope: ops/research/PRACTICE2_SCOPE_S615.md. The proposed card: docs/practice2/c
 | Undisputed | CAMERA: the broadcast view, side-on, both men in frame; the player does not steer it | the game as known; not re-read today | not verified today |
 | Sifu (third-person fighter) | KEYBOARD + MOUSE: W A S D move, the mouse turns the camera, left mouse = light attack, right mouse = heavy attack, Shift = dodge (hold = dash), Space = parry (hold = guard) | a published control list (brgeeks) | the list |
 | Lock-on fighters in general | a hard lock makes "forward + attack" always go at the target; attacks turn the fighter to the target and carry him into range for the first part of the swing, with a set end; the camera must never fight what the player asked for | developer write-ups (critpoints, Unreal's camera article, student combat reports) | principles, no numbers |
-| Acts of Blood demo (installed) | nothing yet: its saved input file holds only the default profile's name; the real map is inside its packed files | read-only look at Saved/ | NOT READ |
-| Undisputed's files | nothing yet: no plain-text input map in the data folder (packed bundles) | read-only scan | NOT READ |
+| Acts of Blood demo | NOT installed any more (only a settings file is left). Its settings show a camera the PLAYER turns (camera sensitivity for mouse and pad, invert X / Y) with a "Camera Follow" switch on by default, plus threat indicators and action prompts | read-only look at the leftover GameSettings.json | the settings' names only; no key map |
+| Undisputed's own names (installed, read-only: the IL2CPP metadata, REA) | SIX action maps (Competitor, Advocate, Defendant, Gladiator, Prize Fighter, Pugilist), a keyboard + mouse scheme and a pad scheme, a custom scheme. CAMERA: a preset, a SIDE, a distance, zoomed in / out - picked in settings, nothing that reads the stick or mouse. MOVEMENT: two modes, FLAT-FOOTED and LOOSE (a toggle or a held modifier, with a cooldown), a strafe direction, a step back. PUNCHES: a reach in metres per boxer, a "step-in punch reach multiplier" (and ones for block and dodge), combo punch steps - and WARPING of the animation: angular (the turn to the opponent, with a rate and a threshold) and longitudinal (the distance), with switches to turn off position / rotation / trajectory warps. INPUT: stick FLICKS with dead zones and a perform time (a dodge is power modifier + a left-stick flick), body and power modifiers, block / weave / slip as PASSIVE (held) and REACTIVE (timed) actions, feint, clinch, push | names in global-metadata.dat (20,242 types) | the names are observed; what each does is my reading of the name, not seen running. Numbers (rates, distances) are NOT in the metadata |
 | For Honor, Fight Night Champion, UFC 5 | not read: the pages found carry the keys as pictures or are gone | - | NOT READ |
 
 ## What it says about ours
@@ -27,7 +27,12 @@ Scope: ops/research/PRACTICE2_SCOPE_S615.md. The proposed card: docs/practice2/c
 6. An attack reaches: the fighter is turned and carried into range at the start of the swing. Ours throws where he stands;
    the uppercut cannot land at any distance the room allows.
 
-## Still to read before the rebuild is final (phase 0 is not closed)
-Acts of Blood's and Undisputed's own maps and camera numbers (needs their packed files opened read-only), one boxing pad
-scheme with a punch stick (Fight Night), and the numbers no page gave: how far an attack carries, the input buffer, the
-camera's distance / height / field of view.
+7. (From Undisputed's names) The reference boxing game does exactly what ours lacks on reach: every punch has a reach in
+   metres, a step-in multiplies it, and the animation is WARPED in angle and in distance to arrive on the man - with a rate
+   and a threshold, so a punch far off line still misses. Its camera is a preset + side + distance the player picks once.
+   Its movement has two gears (flat-footed for power, loose for speed) - a candidate for our SHIFT.
+
+## Still open (phase 0 is closed enough to build a first version; these are numbers to tune by his hands)
+The exact keys of Undisputed's keyboard + mouse scheme and its warp rates / camera distances (inside packed bundles, not
+opened); Acts of Blood (uninstalled - ask him to reinstall it only if he picks the behind-the-shoulder camera and it feels
+wrong); one boxing pad scheme with a punch stick (Fight Night).
