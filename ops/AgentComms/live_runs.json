@@ -97,6 +97,18 @@
    "title": "Your build mapping measured (your \"yes take my mapping with your five changes\"): five attributes, cards that scale, the four fighters as presets, perks as abilities",
    "brief": "ops/research/TASK_NWMAP1.md",
    "note": "https://arena.ai/agent/01a2649f-830b-7ec2-ae0f-86627fa6d6cd . Collect: relay, read the diff and CI yourself, re-run its checks and the full-sample measurements on the PC."
+  },
+  "GUARDCOST1": {
+   "id": "GUARDCOST1",
+   "status": "running",
+   "seat": "arena",
+   "agent": "Arena agent (cloud, free; chat 01a26507-997e-7de7-84d2-595da10501ed)",
+   "branch": "arena/a10501ed-fightcamp-lean-lite (public mirror)",
+   "started": "2026-12-11T14:50",
+   "eta": "1-2 h",
+   "title": "The free Guard against a Guard that costs 1 breath (your \"yes measure the guard at 1 breath on arena\")",
+   "brief": "ops/research/TASK_GUARDCOST1.md",
+   "note": "https://arena.ai/agent/01a26507-997e-7de7-84d2-595da10501ed . Collect: relay, read the diff, re-run its check here, re-measure on the full instrument before a number reaches him."
   }
  },
  "codex_budget": {

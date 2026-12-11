@@ -68,6 +68,9 @@ built-in browser pane; public mirror FightCamp-Lean-lite, `python ops/Tools/lite
   no Actions minutes, the project is already imported); (b) find why the cache is stale (the 12,363 `.import` files git lists as
   modified on the PC are a lead: line endings / re-saved params) and cache `.godot` whole; (c) a `.gdignore` over the 2D fight
   art on CI. The `check` job (ops/Tools/pr_check.py) also fails: HTTP 403 from its reviewer API.
+- GUARDCOST1 (his "yes measure the guard at 1 breath on arena", sent 14:50): https://arena.ai/agent/01a26507-997e-7de7-84d2-595da10501ed
+  (arena/a10501ed-fightcamp-lean-lite), brief ops/research/TASK_GUARDCOST1.md - running. His question was: "the current rules let
+  you play guard for free on every enemy attack ?" (yes: free, one answer a turn, a pool of 3 for his whole turn).
 - NWMAP1 (his "yes take my mapping with your five changes", sent 12:25): https://arena.ai/agent/01a2649f-830b-7ec2-ae0f-86627fa6d6cd
   (arena/7fa6d6cd-fightcamp-lean-lite), brief ops/research/TASK_NWMAP1.md - running.
 - RULEBOOK2: https://arena.ai/agent/01a26447-0257-70b5-8c4a-a45fb3ef6551 (arena/b3ef6551-fightcamp-lean-lite)

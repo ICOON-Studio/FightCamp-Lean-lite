@@ -13,6 +13,8 @@ const DB := preload("res://scripts/grapple/GrappleMapDB.gd")
 const Graph := preload("res://scripts/grapple/GrappleGraph.gd")
 const Pose := preload("res://scripts/grapple/GrapplePose.gd")
 const Player := preload("res://scripts/grapple/GrapplePlayer.gd")
+const Timing := preload("res://scripts/grapple/GrappleTiming.gd")
+const Browser := preload("res://scripts/grapple/GrappleBrowser.gd")
 const MDGround := preload("res://scripts/fight3d/md/MDGround.gd")
 const RopeFade := preload("res://scripts/fight3d/RopeFade.gd")
 const Ladder := preload("res://scripts/ui/mmaduel/PCGroundLadder.gd")
@@ -139,13 +141,18 @@ func fire(b: Dictionary, s: Dictionary = {}) -> float:
 	if frames.size() == 1 and active:   # a hold: the pose on screen (the player's first key) curves into the position
 		frames = [frames[0], frames[0]]
 	var dur: float = maxf(0.3, float(b.get("dur", _dur(b))))
+	# S616 (his C608 on takedown_fence.png: "they are flying ?"): a fall from the feet played the data's even spacing stretched to
+	# the beat's 3 s - the thrown man hung in the air ~1.5 s and glided the last 0.17 m onto the mat. It now lands as the
+	# Grappling theatre's falls do (GrappleBrowser.move_times: LANDS_S, accelerating into the mat) at real speed; the hold waits.
+	var falls: bool = not on_ground and MDGround.POS.has(to) and frames.size() > 1
+	var times: PackedFloat32Array = Timing.key_times_shape(frames, Browser.LANDS_S, Browser.LANDS_RELIEF) if falls else PackedFloat32Array()
 	_enter(b)
 	if player.seq.is_empty() or shown.is_empty():
-		player.play({"frames": frames}, poses, player.scale, _inside(frames, _at()))
+		player.play({"frames": frames}, poses, player.scale, _inside(frames, _at()), times)
 	else:
-		player.blend_frames(frames)
+		player.blend_frames(frames, times)
 	var L: float = float(player.length_s())
-	player.speed = clampf(L / dur, SPEED_MIN, SPEED_MAX) if L > 0.0 else 1.0
+	player.speed = 1.0 if falls else (clampf(L / dur, SPEED_MIN, SPEED_MAX) if L > 0.0 else 1.0)
 	shown = frames.back()
 	pos = to if MDGround.POS.has(to) else pos
 	top = new_top

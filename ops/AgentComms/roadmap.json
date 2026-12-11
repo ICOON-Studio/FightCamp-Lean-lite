@@ -5994,6 +5994,12 @@
     "who": "Arena agent (cloud, free; chat 01a2649f-830b-7ec2-ae0f-86627fa6d6cd)",
     "started": "2026-12-11T12:25",
     "run": "NWMAP1"
+   },
+   {
+    "title": "The free Guard against a Guard that costs 1 breath",
+    "who": "Arena agent (cloud, free)",
+    "started": "2026-12-11T14:50",
+    "run": "GUARDCOST1"
    }
   ],
   "next": [

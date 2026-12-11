@@ -133,10 +133,11 @@ static func on(layer: String) -> bool:
 
 
 ## A recording's relabelled keyframe (the men swapped / mirrored mid-move) is laid back first: GrappleGraph.steady.
-func play(sequence: Dictionary, poses: Array, pair_scale: float, place: Transform3D) -> void:
+## `times` (S616, the fight screen's takedown): a paced move's own key times (GrappleTiming.key_times_shape), as play_frames.
+func play(sequence: Dictionary, poses: Array, pair_scale: float, place: Transform3D, times: PackedFloat32Array = PackedFloat32Array()) -> void:
 	seq = sequence.duplicate()
 	seq["frames"] = Graph.steady(sequence["frames"])
-	_key_t = Timing.key_times(seq["frames"])
+	_key_t = times if times.size() == (seq["frames"] as Array).size() else Timing.key_times(seq["frames"])
 	men = poses
 	scale = pair_scale
 	at = place
