@@ -97,7 +97,7 @@
    "eta": "5-8 h",
    "title": "Four of your rule ideas measured one at a time: kept counters, pair returns, the corner at the bell, Seen it",
    "brief": "ops/research/TASK_RULEIDEAS1.md",
-   "note": "S615 08:37: RESTARTED on the owner's word typed in its console (tab c8 of the S614 session) after a low-memory stop at ~08:00; lanes resume from the kept rows, guard3 pauses under 3 GB free RAM. Estimate: 6-8 h of runs, then the critics."
+   "note": "S615: stopped for low memory TWICE (~08:00 and 09:10); each restart needs the owner's word typed in its console (tab c8 of the S614 session) - restarted 08:37 and 10:35. Lanes resume from kept rows; guard3 pauses under 3 GB free RAM. Estimate from 10:35: 6-7 h of runs, then the critics. Watch for a stall (no file under wt_tmp/RULEIDEAS1 for 20 min)."
   }
  },
  "codex_budget": {

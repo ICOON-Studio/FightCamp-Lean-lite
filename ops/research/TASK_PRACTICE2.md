@@ -39,7 +39,8 @@ default is camera A and both cameras are built anyway).
   between the men by itself, eased (no snap, no swing over 120 deg/s), never inside a man or the ropes (RopeFade for what
   is between the lens and the men). The mouse / right stick NUDGES it up to +-25 deg and it settles back in 1.2 s.
 - CAMERA B "side-on": today's follow lens, square to the pair, both men in frame, no drag.
-- V switches; the default is the owner's pick (launch prompt), else A. The old right-mouse drag is gone (the right mouse
+- V switches between them at any time (owner, Q-S294-467: "we can t we have both angles for the camera ?" - BOTH, his
+  to flip). The room opens on the camera he used last (saved with the room's settings); the first time, on A. The old right-mouse drag is gone (the right mouse
   button is a punch now).
 
 ### Part 4 - the keys (one table drives the input map AND the on-screen card)

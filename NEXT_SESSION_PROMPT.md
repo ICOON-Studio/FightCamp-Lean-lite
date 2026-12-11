@@ -32,7 +32,8 @@ on the rules row. LIVE only on his yes. OFF by default on main: the clinch, the 
 - RUNPROBE1 (c7; wt/runprobe1): the branched run on route bots, seven bars, two critics (bar 7). PASS -> the design + numbers
   to his board -> RUNMAP1.
 - RULEIDEAS1 (c8; wt/ruleideas1): his four rule ideas. It was STOPPED for low memory at ~08:00; its own permission check
-  refused a restart on a session message; HE typed "restart the lanes" in c8 - running again from 08:37, about 6-8 h of
+  refused a restart on a session message; HE typed "restart the lanes" in c8 (08:37). Stopped AGAIN at 09:10 (unseen for
+  80 min), restarted by him 10:35: arm a STALL watch (no file under wt_tmp/<ID> for 20 min) beside the DONE watch. About 6-7 h of
   runs, then critics. Survivors -> his board -> TEST row on his yes. PROPCARDS1 launches after it is collected.
 - Watch: a Monitor that greps each worktree's docs/<ID>_RESULT.md for "<ID> DONE" (and "## BLOCKED" for NWGREY4 / RUNPROBE1),
   30 min, re-arm. A worker "idle" in ListAgents with no result file: read E:/FightCamp/wt_tmp/<ID>/lane*.log and its guard
@@ -43,8 +44,7 @@ on the rules row. LIVE only on his yes. OFF by default on main: the clinch, the 
 ## FREE-SLOT ORDER (at most 3 PC agents; every brief is on origin/main)
 1. PRACTICE2 - ops/research/TASK_PRACTICE2.md. Needs a FULL worktree: `git worktree add E:/FightCamp/wt/practice2 -b
    practice2 main`, `ops\Tools\seed_godot_cache.ps1 -Worktree E:/FightCamp/wt/practice2`, a launch script copied from
-   wt/armstraight1/launch_armstraight1.ps1 (the worker runs one headless import first). Name his camera pick in the launch
-   prompt (Q-S294-467; no answer = camera A default, both built). One worker films the 3D scenes at a time (memory S596):
+   wt/armstraight1/launch_armstraight1.ps1 (the worker runs one headless import first). Both cameras are built (his answer to Q-S294-467); V switches. One worker films the 3D scenes at a time (memory S596):
    not beside ARMSTRAIGHT1 / FENCE2.
 2. ARMSTRAIGHT1 - ops/research/TASK_ARMSTRAIGHT1.md; worktree READY: wt/armstraight1 (full, seeded),
    `powershell -NoProfile -ExecutionPolicy Bypass -File E:\FightCamp\wt\armstraight1\launch_armstraight1.ps1` via
@@ -65,7 +65,8 @@ A fresh clean worktree is retired by the 30-min job unless it holds an untracked
   them after ruleideas1" -> PROPCARDS1; the rulebook half -> RULEBOOK2.
 - "where did the direct control mode go ?" -> PRACTICE on the main menu.
 - The guard pull -> WRESTLE scope; Q-S294-466 "Yes, in that order".
-- The practice room -> PRACTICE2; OPEN: Q-S294-467 (camera behind the shoulder / side-on / change the keys first). My
+- The practice room -> PRACTICE2; Q-S294-467 ANSWERED: "we can t we have both angles for the camera ?" - BOTH cameras, V
+  switches, the room opens on the last one used (in the brief). The KEYS on the card are not yet confirmed by him. My
   reading of "3rd person" as over the shoulder is MINE - he named Tekken's side-on view in S598.
 - Octagon_Tactics_v2_6 (Downloads) -> docs/OCTAGON_TACTICS_REVIEW_S615.md: random picks win 79-95% of its fights; seven ideas
   worth measuring later (initiative +2 speed, boss film study, injury cards, the camp as three paid actions, body damage

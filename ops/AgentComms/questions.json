@@ -11686,10 +11686,11 @@
    "attach": [
     "AgentComms/board_attach/Q-S294-467_0_control_card.png"
    ],
-   "answer": null,
-   "note": null,
-   "answered_at": null,
-   "seen_by_claude": false
+   "answer": "Both cameras",
+   "note": "answered in chat to Claude (S615), his words: \"we can t we have both angles for the camera ?\" - both are built, V switches, the room opens on the one he used last (behind the shoulder the first time)",
+   "answered_at": "2026-12-11T08:26:45Z",
+   "seen_by_claude": true,
+   "comment_only": false
   }
  ]
 }
