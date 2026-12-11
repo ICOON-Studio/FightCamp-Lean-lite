@@ -21,6 +21,15 @@ run its queue in the main session's own terminal lanes; do not wait on a worker'
 it waits for PRACTICE2's merge (then export). On main since the last .exe: the takedown falls like the theatre (C608 fix).
 
 ## RESULTS SINCE 16:15 (S616)
+- LATE S616 (20:00-21:30): PRACTICE2 MERGED (Ziva) + FENCE2 MERGED (367e2f0e2) + .exe v0.609.32 BUILT (Builds/, WHAT_TO_TRY.txt):
+  the practice room rebuilt, the takedown lands, the grip rule on TEST. Tests on main: practice2 / campad1 / freeplay / practice1
+  PASS, player2 PASS, md_cagewalk / md_clip / md_ground3d PASS, md_beatlist PASS after PULL_OFFBAL was listed as a gap.
+  FIRST TASK: md_fence2_test has 2 FAILs on main (FENCE2's own honest ones): LEAN WIRE 54 of 99078 frames - a defence take
+  (pro_back_dodge) played by the man on the fence puts a foot up to 0.20 m past the wire; LEAN 221/222 windows on time. Fix at
+  the source: no backward-travel defence take while pinned on the fence (PC3DCage / the reaction take pick), never a clamp.
+- THE LAPTOP (memory reference_laptop_impact_s616): Claude session "Test" on the laptop Impact (Remote Control) runs ARTDECKS1's
+  full instrument on a lite clone (lanes A premium+policies, B grid+top, then pairs + kd20 tables sent back by message). It
+  asks the owner itself for every approval. MENUFILM2 runs in tab c9 of S616 (console worker, wt/menufilm2).
 - HIS "yes put the grip rule on TEST" (Q-S294-469): DONE in both homes (1f8ac8a67, v0.609.31): test21.json + the .exe port
   (scripts/rules/mmaduel/MDWrestle.gd; rules_match 1088 bouts 0 failures incl. 46 PULL_OFFBAL). Page published. The .exe
   carries it at the next export. md_cagewalk WIRE 4 of 145854 frames on the new fixtures (toes 2 cm, step_in) -> sent to FENCE2.
