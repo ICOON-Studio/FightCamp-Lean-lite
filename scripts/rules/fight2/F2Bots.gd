@@ -10,9 +10,11 @@ const MDRng = preload("res://scripts/rules/mmaduel/MDRng.gd")
 
 const IDLE := 2.5
 
+
 static func _ground(f: Dictionary) -> int:
 	var art: String = str(f.get("art", ""))
 	return 4 if art == "wres" else (5 if art == "bjj" else 0)
+
 
 ## bots.mjs score(s, w): how good a position is for w, in points of health.
 static func score(s: Dictionary, w: String) -> float:
@@ -25,7 +27,15 @@ static func score(s: Dictionary, w: String) -> float:
 		if ow != null:
 			return -200.0
 		return 0.0
-	var n: float = float(f.hp) - float(v.hp) + 0.3 * (float(f.breath) - float(v.breath)) + 0.9 * (float(v.dead) - float(f.dead)) + 1.3 * (float(v.wind) - float(f.wind)) + 0.28 * ((float(v.lock) * float(v.lock)) - (float(f.lock) * float(f.lock))) + 0.15 * (float(f.hand.size()) - float(v.hand.size()))
+	var n: float = (
+		float(f.hp)
+		- float(v.hp)
+		+ 0.3 * (float(f.breath) - float(v.breath))
+		+ 0.9 * (float(v.dead) - float(f.dead))
+		+ 1.3 * (float(v.wind) - float(f.wind))
+		+ 0.28 * ((float(v.lock) * float(v.lock)) - (float(f.lock) * float(f.lock)))
+		+ 0.15 * (float(f.hand.size()) - float(v.hand.size()))
+	)
 	if s.ground != null:
 		var m: float = 1.0 if F2Fight.top(s, w) else -1.0
 		var top_w: String = str(s.ground.top)
@@ -33,6 +43,7 @@ static func score(s: Dictionary, w: String) -> float:
 		var g: float = float(_ground(t)) - float(_ground(s.f[F2Fight.other(top_w)])) * 0.5
 		n += m * (1.0 + 1.4 * float(F2Fight.PLACES.find(str(s.ground.place))) + g)
 	return n
+
 
 static func quick(s: Dictionary, rng: Dictionary) -> Dictionary:
 	var o: Array = F2Fight.options(s)
@@ -118,7 +129,19 @@ static func quick(s: Dictionary, rng: Dictionary) -> Dictionary:
 		elif xk == "in":
 			var has_card: bool = false
 			for held2 in f.hand:
-				if ["lead-hook", "body-hook", "uppercut", "liver-shot", "trip", "armbar", "body-lock", "short-knee"].has(str(held2.get("id", ""))):
+				if (
+					str(held2.get("id", ""))
+					in [
+						"lead-hook",
+						"body-hook",
+						"uppercut",
+						"liver-shot",
+						"trip",
+						"armbar",
+						"body-lock",
+						"short-knee"
+					]
+				):
 					has_card = true
 					break
 			if s.ground == null and str(s.range) == "long":
@@ -145,6 +168,7 @@ static func quick(s: Dictionary, rng: Dictionary) -> Dictionary:
 			best = x
 	return best
 
+
 ## bots.mjs hide(s, w, rng): cards w cannot know (the other man's hand, both piles) are dealt again.
 static func hide(s: Dictionary, w: String, rng: Dictionary) -> void:
 	var o: Dictionary = s.f[F2Fight.other(w)]
@@ -162,8 +186,10 @@ static func hide(s: Dictionary, w: String, rng: Dictionary) -> void:
 	else:
 		F2Fight.shuffle(s, o.pile)
 
+
 static func _turn_key(s: Dictionary) -> int:
 	return int(s.round) * 100 + int(s.n)
+
 
 static func think(s: Dictionary, rng: Dictionary, n: int = 14, horizon: int = 2) -> Dictionary:
 	var o: Array = F2Fight.options(s)
@@ -226,9 +252,11 @@ static func think(s: Dictionary, rng: Dictionary, n: int = 14, horizon: int = 2)
 			best = cand
 	return best.x
 
+
 static func random(s: Dictionary, rng: Dictionary) -> Dictionary:
 	var o: Array = F2Fight.options(s)
 	return o[MDRng.int_of(rng, o.size())]
+
 
 ## The men of a run (run.mjs MIND): how often a man thinks a move through instead of playing the first thing he sees.
 static func mind(name: String, s: Dictionary, rng: Dictionary) -> Dictionary:

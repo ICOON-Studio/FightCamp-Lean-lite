@@ -7,6 +7,7 @@ const MDRng = preload("res://scripts/rules/mmaduel/MDRng.gd")
 
 static var _data: Dictionary = {}
 
+
 static func data() -> Dictionary:
 	if _data.is_empty():
 		var file := FileAccess.open("res://assets/data/fight2_run.json", FileAccess.READ)
@@ -15,6 +16,7 @@ static func data() -> Dictionary:
 			if typeof(parsed) == TYPE_DICTIONARY:
 				_data = _int_tree(parsed)
 	return _data
+
 
 static func _int_tree(value):
 	if typeof(value) == TYPE_DICTIONARY:
@@ -31,6 +33,7 @@ static func _int_tree(value):
 		return int(value)
 	return value
 
+
 ## run.mjs mix(r, a): Fisher-Yates from the end with the bot generator, in place.
 static func mix(r: Dictionary, a: Array) -> Array:
 	var i: int = a.size() - 1
@@ -41,6 +44,7 @@ static func mix(r: Dictionary, a: Array) -> Array:
 		a[j] = t
 		i -= 1
 	return a
+
 
 ## run.mjs rung(art, i): a man of this art after i wins, grown the way the test fighter was.
 static func rung(art: String, i: int) -> Dictionary:
@@ -62,6 +66,7 @@ static func rung(art: String, i: int) -> Dictionary:
 	var extra: Array = (b.get("extra", []) as Array).slice(0, i)
 	var perk = b.get("perk") if i >= perk_at - 1 else null
 	return {"extra": extra, "attrs": attrs, "perk": perk}
+
 
 static func new_run(me: String, seed: int) -> Dictionary:
 	var r: Dictionary = MDRng.make_rng(seed)
@@ -85,7 +90,22 @@ static func new_run(me: String, seed: int) -> Dictionary:
 	var foes: Array = []
 	for idx in foe_arts.size():
 		foes.append({"art": str(foe_arts[idx]), "name": str(names[idx])})
-	return {"me": me, "seed": seed, "bout": 0, "level": 1, "deck": deck, "attrs": {}, "perks": [], "points": 0, "owe": null, "lost": 0, "done": false, "cut": false, "foes": foes}
+	return {
+		"me": me,
+		"seed": seed,
+		"bout": 0,
+		"level": 1,
+		"deck": deck,
+		"attrs": {},
+		"perks": [],
+		"points": 0,
+		"owe": null,
+		"lost": 0,
+		"done": false,
+		"cut": false,
+		"foes": foes
+	}
+
 
 static func foe(run: Dictionary, i: int = -1) -> Dictionary:
 	if i < 0:
@@ -94,7 +114,15 @@ static func foe(run: Dictionary, i: int = -1) -> Dictionary:
 	var rank: Array = data().get("RANK", [])
 	var mind: Array = data().get("MIND", [])
 	var says: Array = data().get("RANKSAYS", [])
-	return {"art": f.get("art"), "name": f.get("name"), "rank": rank[i], "mind": mind[i], "says": says[i], "build": rung(str(f.get("art", "")), i)}
+	return {
+		"art": f.get("art"),
+		"name": f.get("name"),
+		"rank": rank[i],
+		"mind": mind[i],
+		"says": says[i],
+		"build": rung(str(f.get("art", "")), i)
+	}
+
 
 static func man(run: Dictionary) -> Dictionary:
 	var stats: Array = data().get("STATS", [])
@@ -105,7 +133,14 @@ static func man(run: Dictionary) -> Dictionary:
 	var rattrs: Dictionary = run.get("attrs", {})
 	for k in stats:
 		attrs[k] = 4 + int(rattrs.get(k, 0))
-	return {"name": "You", "art": run.get("me"), "deck": deck, "attrs": attrs, "perks": (run.get("perks", []) as Array).duplicate()}
+	return {
+		"name": "You",
+		"art": run.get("me"),
+		"deck": deck,
+		"attrs": attrs,
+		"perks": (run.get("perks", []) as Array).duplicate()
+	}
+
 
 ## Three cards to choose from, out of the ones that are a gain for his style and that he does not hold yet.
 static func offer(run: Dictionary) -> Array:
@@ -125,6 +160,7 @@ static func offer(run: Dictionary) -> Array:
 	mix(r, filtered)
 	return filtered.slice(0, 3)
 
+
 ## The bout is over: a win moves him up and owes him his rewards; a loss or a draw is fought again.
 static func result(run: Dictionary, won: bool) -> Dictionary:
 	if not won:
@@ -136,8 +172,11 @@ static func result(run: Dictionary, won: bool) -> Dictionary:
 		return run
 	run.level = int(run.level) + 1
 	run.points = int(run.points) + int(data().get("PTS", 2))
-	run.owe = {"offer": offer(run), "card": true, "perk": int(run.level) == int(data().get("PERK_AT", 3))}
+	run.owe = {
+		"offer": offer(run), "card": true, "perk": int(run.level) == int(data().get("PERK_AT", 3))
+	}
 	return run
+
 
 ## The one move on his deck: { k: 'card', id } | { k: 'up', i } | { k: 'cut', i } | { k: 'skip' }. Returns why not, or null.
 static func take(run: Dictionary, c: Dictionary):
@@ -173,12 +212,14 @@ static func take(run: Dictionary, c: Dictionary):
 	(o as Dictionary).card = false
 	return null
 
+
 static func cut_why(run: Dictionary):
 	if bool(run.get("cut", false)):
 		return "You have thrown a card out already in this run."
 	if (run.deck as Array).size() <= int(data().get("MINDECK", 9)):
 		return "A deck needs %d cards." % int(data().get("MINDECK", 9))
 	return null
+
 
 static func spend(run: Dictionary, k: String, n: int = 1):
 	var stats: Array = data().get("STATS", [])
@@ -194,6 +235,7 @@ static func spend(run: Dictionary, k: String, n: int = 1):
 	run.points = int(run.points) - n
 	return null
 
+
 static func perk(run: Dictionary, name: String):
 	var o = run.get("owe")
 	if o == null or not bool((o as Dictionary).get("perk", false)):
@@ -202,12 +244,14 @@ static func perk(run: Dictionary, name: String):
 	(o as Dictionary).perk = false
 	return null
 
+
 static func ready(run: Dictionary) -> bool:
 	var o = run.get("owe")
 	if o == null:
 		return true
 	var od: Dictionary = o
 	return not bool(od.get("card", false)) and not bool(od.get("perk", false))
+
 
 static func next(run: Dictionary) -> Dictionary:
 	if ready(run):

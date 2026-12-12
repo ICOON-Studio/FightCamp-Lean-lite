@@ -3,6 +3,7 @@ extends RefCounted
 ## Every table is read from assets/data/fight2_run.json (written by tools/fight2/dump_fixtures.mjs); nothing is typed by hand here.
 static var _data: Dictionary = {}
 
+
 static func data() -> Dictionary:
 	if _data.is_empty():
 		var file := FileAccess.open("res://assets/data/fight2_run.json", FileAccess.READ)
@@ -11,6 +12,7 @@ static func data() -> Dictionary:
 			if typeof(parsed) == TYPE_DICTIONARY:
 				_data = _int_tree(parsed)
 	return _data
+
 
 static func _int_tree(value):
 	if typeof(value) == TYPE_DICTIONARY:
@@ -27,6 +29,7 @@ static func _int_tree(value):
 		return int(value)
 	return value
 
+
 ## decks.mjs deckOf(art): the art's starting cards plus the glue cards every style starts with.
 static func deck_of(art: String) -> Array:
 	var start: Dictionary = data().get("START", {})
@@ -35,10 +38,11 @@ static func deck_of(art: String) -> Array:
 	out.append_array(start.get("any", []))
 	return out
 
+
 ## builds.mjs fighter(art) with the default build: starting deck + the three won cards, 4 + attrs, the perk.
-static func fighter(art: String) -> Dictionary:
+static func fighter(art: String, build_override: Dictionary = {}, name: String = "") -> Dictionary:
 	var builds: Dictionary = data().get("BUILDS", {})
-	var b: Dictionary = builds.get(art, {})
+	var b: Dictionary = build_override if not build_override.is_empty() else builds.get(art, {})
 	var stats: Array = data().get("STATS", [])
 	var deck: Array = []
 	if b.has("deck"):
@@ -53,4 +57,10 @@ static func fighter(art: String) -> Dictionary:
 	var perks: Array = []
 	if b.has("perk") and b.perk != null and str(b.perk) != "":
 		perks.append(b.perk)
-	return {"name": art, "art": art, "deck": deck, "attrs": attrs, "perks": perks}
+	return {
+		"name": art if name.is_empty() else name,
+		"art": art,
+		"deck": deck,
+		"attrs": attrs,
+		"perks": perks
+	}
