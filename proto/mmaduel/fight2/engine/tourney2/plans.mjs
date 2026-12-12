@@ -8,7 +8,8 @@ const attack = (s, x) => x.k === 'card' && def(card(s, x)).type === 'Attack';
 const ground = (s, x) => (x.k === 'card' || x.k === 'answer') && (kindOf(s, w(s), card(s, x)) === 'shot' || (s.phase === 'answer' && (card(s, x).id === 'pull-guard' || card(s, x).id === 'sprawl' || (card(s, x).id === 'hip-escape' && !s.ground && s.R.catch))));
 function filtered(s, rng, allow) { const c = clone(s), f = c.f[w(c)]; f.hand = f.hand.filter(x => allow(c, { k: 'card', u: x.u })); return bots.quick(c, rng); }
 const dearest = (s, rng) => s.phase === 'answer' ? o(s).find(x => x.k === 'take') : s.phase === 'main' ? (o(s).filter(x => attack(s, x)).sort((a, b) => cost(s, w(s), card(s, b)) - cost(s, w(s), card(s, a)))[0] || bots.quick(s, rng)) : bots.quick(s, rng);
-const defence = (s, rng) => s.phase === 'answer' ? (o(s).find(x => x.k === 'answer') || o(s).find(x => x.k === 'cover') || o(s).find(x => x.k === 'pay') || o(s).find(x => x.k === 'take')) : s.phase === 'main' ? (o(s).find(x => x.k === 'card' && def(card(s, x)).type !== 'Attack' && cost(s, w(s), card(s, x)) === 0) || o(s).find(x => x.k === 'end')) : bots.quick(s, rng);
+const foeAttacked = s => s.log.some(e => e.round === s.round && e.t === 'play' && e.w === other(w(s)) && def({ id: e.id }).type === 'Attack');
+const defence = (s, rng) => s.phase === 'answer' ? (o(s).find(x => x.k === 'answer') || o(s).find(x => x.k === 'cover') || o(s).find(x => x.k === 'pay') || o(s).find(x => x.k === 'take')) : s.phase === 'main' ? (foeAttacked(s) ? bots.quick(s, rng) : o(s).find(x => x.k === 'card' && def(card(s, x)).type !== 'Attack' && cost(s, w(s), card(s, x)) === 0) || o(s).find(x => x.k === 'end')) : bots.quick(s, rng);
 const grounder = (s, rng) => s.phase === 'main' && !s.ground ? (o(s).find(x => ground(s, x)) || bots.quick(s, rng)) : s.phase === 'answer' && !s.ground ? (o(s).find(x => x.k === 'answer' && ground(s, x)) || bots.quick(s, rng)) : bots.quick(s, rng);
 const upright = (s, rng) => s.phase === 'main' && s.ground ? (o(s).find(x => x.k === (under(s, w(s)) ? 'getup' : 'letup')) || filtered(s, rng, (c, x) => !ground(c, x))) : filtered(s, rng, (c, x) => !ground(c, x));
 const cover = (s, rng) => s.phase === 'answer' ? (o(s).find(x => x.k === 'hard') || o(s).find(x => x.k === 'cover') || o(s).find(x => x.k === 'pay') || o(s).find(x => x.k === 'take')) : bots.quick(s, rng);
@@ -22,7 +23,7 @@ export function planRows(plans = Object.keys(PLANS), styles = ARTS) {
 export async function plans(n, opt = {}) {
   const rows = planRows(opt.plans, opt.styles), baseN = opt.adaptive && n > 100 ? 100 : n, data = await laneRows(rows, baseN, { ...opt, which: 'worker' });
   const out = rows.map((r, i) => ({ ...r, ...measure(data[i]) }));
-  if (baseN < n) { const close = out.map((r, i) => ({ r, i })).filter(({ r }) => r.rate >= 35 && r.rate <= 65); if (close.length) { const more = await laneRows(close.map(x => rows[x.i]), n, { ...opt, which: 'worker' }); close.forEach(({ i }, k) => out[i] = { ...rows[i], ...measure(more[k]) }); } }
+  if (baseN < n) { const groups = new Set(out.filter(r => r.rate >= 35).map(r => `${r.plan}:${r.me}:${r.level}`)); const close = out.map((r, i) => ({ r, i })).filter(({ r }) => groups.has(`${r.plan}:${r.me}:${r.level}`)); if (close.length) { const more = await laneRows(close.map(x => rows[x.i]), n, { ...opt, which: 'worker' }); close.forEach(({ i }, k) => out[i] = { ...rows[i], ...measure(more[k]) }); } }
   return out;
 }
 if (process.argv[1]?.endsWith('/plans.mjs')) {

@@ -44,7 +44,7 @@ function orientation(rows, art) {
   return out;
 }
 export async function search(n, opt = {}) {
-  const evalN = opt.eval || (n === 10 ? 10 : 60), restarts = opt.restarts || 3, steps = opt.steps || 4, evalSeed = opt.evalSeed || 4000;
+  const evalN = opt.eval || (n === 10 ? 10 : 60), restarts = opt.restarts || 2, steps = opt.steps || 4, evalSeed = opt.evalSeed || 4000;
   const trace = [], found = {};
   for (const art of opt.styles || ARTS) {
     const runs = [], seen = new Map(), rng = makeRng(62000 + ARTS.indexOf(art) * 1000);

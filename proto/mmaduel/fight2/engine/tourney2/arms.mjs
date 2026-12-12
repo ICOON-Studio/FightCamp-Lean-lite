@@ -16,6 +16,7 @@ export const ARMS = {
   hipsLock2: { rules: { hipsLock: 2 }, why: 'Heavy Hips blunts 2 instead of 1 Lock from underneath; BJJ vs Wrestler', focus: 'matrix' },
   lock7: { rules: { lock: 7 }, why: 'A tap needs 7 Lock instead of 6; submission-heavy found builds', focus: 'search' },
   start6: { rules: { start: 6 }, why: 'Start breath 6 instead of 7; first-move advantage', focus: 'first' },
+  slowStart0: { rules: { slowStart: 0 }, why: 'The round starter gets normal turn breath instead of being suppressed; second-move advantage', focus: 'first' },
   tripPull0: { rules: { tripPull: 0 }, why: 'A stopped Trip no longer auto-pulls guard; ground-first BJJ plan', focus: 'grounder' },
   deadStuff35: { rules: { deadStuff: 35 }, why: 'Dead Leg adds 35 instead of 25 to takedown resistance; Kickboxer vs Wrestler', focus: 'matrix' },
   lowKick0: { rules: { lowKick: 0 }, why: 'Low Kick does 0 instead of 1 damage; it still applies Dead Leg', focus: 'matrix' },

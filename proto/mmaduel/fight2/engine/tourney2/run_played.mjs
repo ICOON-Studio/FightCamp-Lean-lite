@@ -46,7 +46,15 @@ export function simulateRun(j) {
     if (!entry.first) clean = false; if (entry.won) { result(r, true); if (k < 3) reward(r, policy, rank); }
     bouts.push(entry); if (!entry.won) break;
   }
-  return { art, policy, mind, runSeed, foes: r.foes.map(f => f.art), bouts, clean, capped: r.done, lost: r.lost };
+  const independent = [];
+  for (let k = 0; k < 4; k++) {
+    if (bouts[k]) { independent.push({ bout: k + 1, foe: bouts[k].foe, won: bouts[k].first, how: bouts[k].outcomes[0].how }); continue; }
+    const rr = newRun(art, runSeed); for (let j = 0; j < k; j++) { result(rr, true); if (j < 3) reward(rr, policy, rank); }
+    const f = foe(rr), A = man(rr), B = mk(f.art, f.build), [p, q] = swap ? [B, A] : [A, B], [pa, pb] = swap ? [bots[f.mind], bots[mind]] : [bots[mind], bots[f.mind]];
+    const s = bout(p.art, q.art, BASE + (i >> 1) + k * 1000, pa, pb, { da: p.deck, db: q.deck, aa: p.attrs, ab: q.attrs, ka: p.perks, kb: q.perks, rules: j.rules || {} });
+    const w = swap ? (s.over.w === 'A' ? 'B' : s.over.w === 'B' ? 'A' : null) : s.over.w; independent.push({ bout: k + 1, foe: f.art, won: w === 'A', how: s.over.how });
+  }
+  return { art, policy, mind, runSeed, foes: r.foes.map(f => f.art), bouts, independent, clean, capped: r.done, lost: r.lost };
 }
 export function runRows(rank) { return ARTS.flatMap(art => POLICIES.flatMap(policy => MINDS.map(mind => ({ art, policy, mind, rank, kind: 'run' })))); }
 function summary(data) {
@@ -55,22 +63,23 @@ function summary(data) {
     const reached = data.filter(r => r.bouts[k]?.reached), wins = reached.filter(r => r.bouts[k].first).length, capped = reached.filter(r => r.bouts[k].won).length;
     const path = data.filter(r => r.bouts.slice(0, k + 1).every(b => b.first) && r.bouts.length > k).length;
     const foes = {}; for (const r of reached) foes[r.bouts[k].foe] = (foes[r.bouts[k].foe] || 0) + 1;
-    bouts.push({ bout: k + 1, rank: RANK[k], mind: MIND[k], reached: reached.length, first: simple(wins, reached.length), path: simple(path, n), capped: simple(capped, reached.length), cumulative: simple(capped, n), attempts: reached.length ? reached.reduce((a, r) => a + r.bouts[k].attempts, 0) / reached.length : 0, foes });
+    const independent = data.filter(r => r.independent[k].won).length;
+    bouts.push({ bout: k + 1, rank: RANK[k], mind: MIND[k], reached: reached.length, independent: simple(independent, n), first: simple(wins, reached.length), path: simple(path, n), capped: simple(capped, reached.length), cumulative: simple(capped, n), attempts: reached.length ? reached.reduce((a, r) => a + r.bouts[k].attempts, 0) / reached.length : 0, foes });
   }
   return { n, bouts, whole: { clean: simple(data.filter(r => r.clean).length, n), capped: simple(data.filter(r => r.capped).length, n) }, lost: data.reduce((a, r) => a + r.lost, 0) / n };
 }
 export async function runs(n, opt = {}) {
   const rank = await ranking(n, opt), rows = runRows(rank), data = await laneRows(rows, n, { ...opt, which: 'worker' });
   const result = rows.map((r, i) => ({ art: r.art, policy: r.policy, mind: r.mind, ...summary(data[i]) }));
-  const premiums = ARTS.flatMap(art => POLICIES.map(policy => { const q = result.find(r => r.art === art && r.policy === policy && r.mind === 'quick'), t = result.find(r => r.art === art && r.policy === policy && r.mind === 'think'); return { art, policy, bouts: t.bouts.map((b, i) => b.first.rate - q.bouts[i].first.rate), whole: { clean: t.whole.clean.rate - q.whole.clean.rate, capped: t.whole.capped.rate - q.whole.capped.rate } }; }));
+  const premiums = ARTS.flatMap(art => POLICIES.map(policy => { const q = result.find(r => r.art === art && r.policy === policy && r.mind === 'quick'), t = result.find(r => r.art === art && r.policy === policy && r.mind === 'think'); return { art, policy, bouts: t.bouts.map((b, i) => b.independent.rate - q.bouts[i].independent.rate), whole: { clean: t.whole.clean.rate - q.whole.clean.rate, capped: t.whole.capped.rate - q.whole.capped.rate } }; }));
   return { rows: result, premiums, rank: rank?.map(r => ({ art: r.me, order: r.order })) || 'fallback: prior RUN_S618 (read-him; Wrestler underhook)' };
 }
 if (process.argv[1]?.endsWith('/run_played.mjs')) {
   const q = args(), x = await runs(q.n, q);
   console.log('Population: each style/policy/mind; 200 runs in full, 10 in trial; opponent order is newRun; paired seeds and sides. Draw retries. Conditional first-attempt and whole clean/capped.');
-  for (const r of x.rows) console.log(`${r.art.padEnd(4)} ${r.policy.padEnd(7)} ${r.mind.padEnd(5)} ${r.bouts.map(b => `${b.first.n ? pct(b.first) : '—'}(${b.reached})`).join(' | ')} whole ${pct(r.whole.clean)} / ${pct(r.whole.capped)} attempts ${fmt(r.lost)}`);
+  for (const r of x.rows) console.log(`${r.art.padEnd(4)} ${r.policy.padEnd(7)} ${r.mind.padEnd(5)} independent ${r.bouts.map(b => pct(b.independent)).join(' | ')} reached ${r.bouts.map(b => b.reached).join('/')} whole ${pct(r.whole.clean)} / ${pct(r.whole.capped)} attempts ${fmt(r.lost)}`);
   await save(q.out || `results/run-${q.n}.json`, { n: q.n, seed: q.seed, attempts: ATTEMPTS, ...x });
-  const bad = x.rows.flatMap(r => r.bouts.filter(b => b.first.n && (b.first.rate === 0 || b.first.rate === 100)).map(b => `${r.art}:${r.policy}:${r.mind}:${b.bout}`));
-  if (bad.length) console.log('TRIAL EXTREMES (conditional bout): ' + bad.join(', '));
-  last('run_played', `${x.rows.length} rows; n=${q.n}; ${ATTEMPTS} attempts/bout; ${bad.length} extreme conditional bout cells`);
+  const bad = x.rows.flatMap(r => r.bouts.filter(b => b.independent.rate === 0 || b.independent.rate === 100).map(b => `${r.art}:${r.policy}:${r.mind}:${b.bout}`));
+  if (bad.length) console.log('TRIAL EXTREMES (independent bout): ' + bad.join(', '));
+  last('run_played', `${x.rows.length} rows; n=${q.n}; ${ATTEMPTS} attempts/bout; ${bad.length} extreme independent bout cells`);
 }
