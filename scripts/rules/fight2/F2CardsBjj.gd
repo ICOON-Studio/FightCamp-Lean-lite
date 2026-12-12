@@ -36,8 +36,8 @@ static func can(id: String, s: Dictionary, w: String, c: Dictionary):
 		return "" if not s.f[w].disc.is_empty() else "Your discard pile is empty."
 	return ""
 static func price(id: String, s: Dictionary, w: String, n: int, c: Dictionary) -> int:
-	if id == "armbar" and s.ground and s.f[w].t.get("free_triangle",false): return 0
-	if id == "triangle" and s.ground and s.f[w].t.get("free_armbar",false): return 0
+	if id == "armbar" and s.ground and s.f[w].t.get("free_armbar",false): return 0
+	if id == "triangle" and s.ground and s.f[w].t.get("free_triangle",false): return 0
 	return n
 static func kind(id: String, s: Dictionary, w: String, c: Dictionary) -> String:
 	var g: bool = s.ground != null
