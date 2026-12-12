@@ -1,6 +1,6 @@
 // 4. Six fixed, one-line habits; thinking is the unmodified engine bot. The only bot-specific filtering is for cards the plan forbids.
 import * as bots from '../bots.mjs';
-import { options, actor, cost, kindOf, def, clone, under } from '../fight.mjs';
+import { options, actor, cost, kindOf, def, clone, under, other } from '../fight.mjs';
 import { ARTS, PLAIN, BUILDS, laneRows, measure, args, save, pct, fmt, last } from './common.mjs';
 
 const o = s => options(s), w = s => actor(s), card = (s, x) => s.f[w(s)].hand.find(c => c.u === x.u);
