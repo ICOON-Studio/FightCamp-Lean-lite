@@ -1,11 +1,11 @@
 // FIGHT2 test page: the flow. The rules decide (engine/), this plays what they decided one thing at a time and waits for the player.
 // ?go=1 starts at once, ?me= ?him= ?seed= pick the bout, ?auto=1 lets the bot play your side, ?fast=1 for the tools.
-import { newFight, act, actor, options, blocked, has } from '../engine/fight.mjs';
+import { newFight, act, actor, options, blocked, has, where } from '../engine/fight.mjs';
 import { helps } from '../engine/peek.mjs';
 import { think } from '../engine/bots.mjs';
 import { makeRng } from '../engine/rng.mjs';
 import { TEXT } from '../engine/cards_text.mjs';
-import { words, HINT } from '../engine/words.mjs';
+import { words, HINT, N } from '../engine/words.mjs';
 import { fighter, BUILDS } from '../engine/builds.mjs';
 import { Scene } from './scene.mjs';
 import { hud, snapMan, esc, says } from './hud.mjs';
@@ -39,8 +39,8 @@ async function show(e, L, i) {
   switch (e.t) {
     case 'round': for (const w of ['A', 'B']) v[w] = snapMan(s.f[w]); await scene.place({ range: 'mid', ground: null, clinch: null }); scene.sound('bellStart', 0.7); U.chain = []; draw(); await stamp('ROUND ' + e.n); break;
     case 'turn': U.turn = e.w; U.chain = []; draw(); await wait(mine ? 350 : 500); break;
-    case 'play': V.breath = e.breath; V.hand--; U.chain.push({ id: e.id, name: TEXT[e.id].name, w: e.w, hide: hidden, hint: hidden ? (p.hint || '').toUpperCase() : '' }); draw();
-      if (TEXT[e.id].type !== 'Attack') { if (e.id === 'shoulder-feint') await scene.move(e.w, 'feint'); await wait(mine ? 260 : 800); } else await wait(hidden ? 200 : 260); break;
+    case 'play': V.breath = e.breath; V.hand--; U.chain.push({ id: e.id, name: N(e.id, e.where), at: e.where, w: e.w, hide: hidden, hint: hidden ? (p.hint || '').toUpperCase() : '' }); draw();
+      if (TEXT[e.id].type !== 'Attack') { if (e.id === 'shoulder-feint' && e.where === 'feet') await scene.move(e.w, 'feint'); await wait(mine ? 260 : 800); } else await wait(hidden ? 200 : 260); break;
     case 'answer': V.breath -= e.cost; V.hand--; draw(); await wait(250); break;
     case 'cover': V.breath -= e.cost; draw(); await wait(120); break;
     case 'hit': {
@@ -114,7 +114,7 @@ $('#hud').addEventListener('mouseover', ev => {
   const card = c && s && s.f.A.hand.find(h => h.u === +c.dataset.u); if (!card) { tip(null); return; }
   const T = TEXT[card.id], [x, y] = inFrame(c), main = s.phase === 'main' && s.turn === 'A', why = main && T.type !== 'Answer' ? blocked(s, 'A', card) : null;
   if (U.live && main) for (const [k, l] of Object.entries(helps(s, 'A', card))) { const n = document.querySelector(`#hand .card[data-u="${k}"]`); if (n) { n.classList.add('fed'); n.querySelector('.help').textContent = l.join(', '); } }
-  tip(`<h4>${T.name}${card.up ? '+' : ''}</h4>${why ? `<p class="why">${esc(why)}</p>` : ''}${s.ground ? (T.feet !== '-' ? `<p><b>On the feet</b>${esc(T.feet)}</p>` : '') : T.ground !== '-' ? `<p><b>On the ground</b>${esc(says(T, true))}</p>` : ''}<p><b>Goes with</b>${esc(T.goes)}</p>`, x - 40, y);
+  const at = where(s, 'A'); tip(`<h4>${N(card.id, at)}${card.up ? '+' : ''}${N(card.id, at) !== T.name ? ` <small>${T.name}</small>` : ''}</h4>${why ? `<p class="why">${esc(why)}</p>` : ''}${[['feet', 'On the feet'], ['top', 'On top'], ['under', 'Underneath']].filter(([k]) => k !== at && says(T, k) !== '-' && says(T, k) !== says(T, at)).map(([k, n]) => `<p><b>${n}${N(card.id, k) !== N(card.id, at) ? ': ' + N(card.id, k) : ''}</b>${esc(says(T, k))}</p>`).join('')}<p><b>Goes with</b>${esc(T.goes)}</p>`, x - 40, y);
 });
 $('#hud').addEventListener('mouseleave', () => tip(null));
 addEventListener('keydown', e => {

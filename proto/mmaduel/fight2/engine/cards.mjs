@@ -9,8 +9,14 @@ const feetOnly = s => (s.ground ? 'Only on the feet.' : null);
 const tied = s => (s.clinch ? null : 'Only in the clinch.');
 // a punch: ranges on the feet, and what it is on the ground (g = damage there; topOnly)
 const punch = (art, cost, r, dmg, o = {}) => ({ art, cost, type: 'Attack', kind: 'punch', zone: o.zone || 'head',
-  can: (s, w) => (s.ground ? (o.topOnly ? onTop(s, w) : null) : near(s, ...r)),
-  attack: (s, w, c) => ({ kind: s.ground && o.gkind ? o.gkind : 'punch', zone: o.zone || 'head', dmg: dmg(s, w, c, !!s.ground), ...(o.more ? o.more(s, w, c) : {}) }), ...o.rest });
+  can: s => (s.ground ? null : near(s, ...r)),
+  attack: (s, w, c) => (o.topOnly && under(s, w) ? below(s, w) : { kind: s.ground && o.gkind ? o.gkind : 'punch', zone: o.zone || 'head', dmg: dmg(s, w, c, !!s.ground), ...(o.more ? o.more(s, w, c) : {}) }), ...o.rest,
+  ...(o.topOnly ? { price: lowCost(o.rest && o.rest.price), land: (s, w, p) => { if (p.below) room(s, w, 1); else if (o.rest && o.rest.land) o.rest.land(s, w, p); } } : {}) });
+// on his back a man has no room for the big punches: they are a short elbow that makes the room to stand up (owner S617, on a feint from
+// underneath: "first time i see someone considering a fient while lying on his back")
+const below = (s, w) => ({ kind: 'elbow', zone: 'head', dmg: 1, below: true });
+const room = (s, w, n) => { s.f[w].t.room = (s.f[w].t.room || 0) + n; log(s, { t: 'room', w, n }); };
+const lowCost = o => (s, w, n, c) => (under(s, w) ? 1 : o ? o(s, w, n, c) : n);
 const boost = (art, cost, use, o = {}) => ({ art, cost, type: 'Boost', use, ...o });
 const power = (art, cost, use, o = {}) => ({ art, cost, type: 'Power', use, ...o });
 const ans = (art, cost, stops, clean, o = {}) => ({ art, cost, type: 'Answer', stops, clean, ...o });
@@ -23,7 +29,7 @@ const BOX = {
   'lead-hook': punch('box', 2, ['close'], (s, w, c) => (c.up && !s.ground ? 3 : 2) + (s.ground ? s.f[w].rhythm : Math.min(3, s.f[w].rhythm)), { topOnly: true }),
   'body-hook': punch('box', 2, ['close'], () => 2, { zone: 'body', rest: { land: (s, w, p) => mark(s, other(w), 'wind', p.up ? 2 : 1) } }),
   'breathe-behind-the-jab': boost('box', 0, (s, w, c) => { gain(s, w, Math.min(5, 1 + s.f[w].t.landed), 'card'); if (c.up) draw(s, w, 1); }),
-  'shoulder-feint': boost('box', 0, (s, w, c) => { s.phase = 'answer'; s.pend = { kind: 'feint', hint: 'feint', by: w, pay: c.up ? 2 : 1, card: c.id }; s.f[w].t.feinted = true; }),
+  'shoulder-feint': boost('box', 0, (s, w, c) => { s.phase = 'answer'; s.pend = { kind: 'feint', hint: 'feint', by: w, pay: c.up ? 2 : 1, card: c.id, buck: under(s, w) }; s.f[w].t.feinted = true; }),
   'slip': ans('box', 1, (s, w, p, c) => (p.kind === 'punch' || (s.ground && p.kind === 'elbow')) && p.zone === 'head' || (c.up && p.kind === 'kick' && p.zone === 'head'), (s, w) => { s.f[w].next.freePunch = 1; s.f[w].next.slipCrit = true; }),
   'high-guard': ans('box', 1, (s, w, p, c) => strike(p) && (p.zone === 'head' || c.up), null, { soft: (s, w, p, c) => { p.less = c.up ? 4 : 3; } }),
   'one-two': boost('box', 1, (s, w) => { const f = s.f[w], P = ['jab', 'cross'].map(id => f.disc.filter(x => x.id === id).pop()).filter(Boolean);
@@ -31,7 +37,7 @@ const BOX = {
     can: (s, w) => (s.f[w].disc.some(x => x.id === 'jab' || x.id === 'cross') ? null : 'No Jab or Cross in your discard pile yet.') }),
   'uppercut': punch('box', 3, ['close'], (s, w, c, g) => (g ? 3 : c.up ? 5 : 4), { topOnly: true, gkind: 'elbow', more: (s, w) => (v(s, w).wind > 0 && !s.ground ? { sure: true } : {}) }),
   'overhand': punch('box', 3, ['mid'], (s, w, c, g) => (g ? 4 : c.up ? 5 : 4), { topOnly: true, more: (s, w) => (s.f[w].t.feinted || s.f[w].t.slipCrit ? { crit: true } : {}) }),
-  'liver-shot': punch('box', 3, ['close'], (s, w) => 3 + 2 * v(s, w).wind, { zone: 'body', gkind: 'knee', rest: { land: (s, w, p) => { if (!p.up) v(s, w).wind = 0; v(s, w).next.lessBreath = 2; log(s, { t: 'liver', w: other(w) }); } } }),
+  'liver-shot': punch('box', 3, ['close'], (s, w) => 3 + 2 * v(s, w).wind, { zone: 'body', gkind: 'knee', rest: { land: (s, w, p) => { if (!p.up) v(s, w).wind = 0; v(s, w).next.lessBreath = 1; log(s, { t: 'liver', w: other(w) }); } } }),
   'pour-it-on': power('box', 1, (s, w, c) => { s.f[w].pour = c.up ? 2 : 1; }),
   'counter-right': ans('box', 1, (s, w, p) => p.kind === 'punch' && !s.ground && s.f[w].rhythm > 0, (s, w, p, c) => { const n = c.up ? 4 : 3; s.f[w].rhythm--; s.f[w].dmg += n; hurt(s, p.by, n, 'head', 'counter'); }),
 };
@@ -50,8 +56,8 @@ const KICK = {
   'lean-back': ans('kick', 1, (s, w, p) => !s.ground && (p.kind === 'punch' || p.kind === 'kick') && p.zone === 'head', (s, w, p, c) => { if (!s.ground && !s.clinch) s.range = 'long'; if (c.up) draw(s, w, 1); }),
   'short-knee': { art: 'kick', cost: 2, type: 'Attack', kind: 'knee', can: (s, w) => (s.ground ? (top(s, w) && place(s) >= 1 ? null : 'On the ground it needs side control.') : near(s, 'close')),
     attack: (s, w, c) => ({ kind: 'knee', zone: 'body', dmg: s.ground ? 3 : (s.clinch ? 4 : 2) + (c.up ? 1 : 0) }) },
-  'elbow': { art: 'kick', cost: 2, type: 'Attack', kind: 'elbow', can: (s, w) => (s.ground ? onTop(s, w) : near(s, 'close')), attack: () => ({ kind: 'elbow', zone: 'head', dmg: 2 }),
-    land: (s, w, p) => { const f = v(s, w); f.cut = p.up ? f.cut + 1 : 1; log(s, { t: 'cut', w: other(w), n: f.cut }); } },
+  'elbow': { art: 'kick', cost: 2, type: 'Attack', kind: 'elbow', can: s => (s.ground ? null : near(s, 'close')), price: lowCost(), attack: (s, w) => (under(s, w) ? below(s, w) : { kind: 'elbow', zone: 'head', dmg: 2 }),
+    land: (s, w, p) => { if (p.below) { room(s, w, 1); return; } const f = v(s, w); f.cut = p.up ? f.cut + 1 : 1; log(s, { t: 'cut', w: other(w), n: f.cut }); } },
   'question-mark-kick': kick(3, ['mid'], { attack: (s, w, c) => ({ zone: 'head', hint: 'legs', trick: true, dmg: c.up ? 5 : 4 }) }),
   'thai-clinch': boost('kick', 1, (s, w, c) => { tie(s, w); s.f[w].t.thai = true; if (c.up) gain(s, w, 1, 'card'); }, { can: s => feetOnly(s) || near(s, 'close') }),
   'kick-off-the-jab': punch('kick', 1, ['mid'], () => 1, { rest: { can: s => feetOnly(s) || near(s, 'mid'), land: (s, w, p) => { const K = s.f[w].pile.filter(x => CARDS[x.id].kind === 'kick').map(x => x.u); ask(s, w, 'kick', K); if (s.pend) s.pend.up = p.up; } } }),
@@ -61,20 +67,21 @@ const KICK = {
 const shot = (o = {}) => ({ kind: 'shot', hint: 'shot', ...o });
 // on the ground these move him one place up; from mount (or the back) there is nowhere to go, so they are elbows
 const climbed = s => !!s.ground && place(s) >= 2;
+const comeUp = () => ({ kind: 'sweep' });
 const climb = dmg => s => (climbed(s) ? { kind: 'elbow', zone: 'head', dmg } : { kind: 'pass' });
-const gk = k => s => (!s.ground ? k : climbed(s) ? 'elbow' : 'pass');
+const gk = k => (s, w) => (!s.ground ? k : under(s, w) ? 'sweep' : climbed(s) ? 'elbow' : 'pass');
 const WRES = {
-  'double-leg': { art: 'wres', cost: 3, type: 'Attack', kind: gk('shot'), can: (s, w) => (s.ground ? onTop(s, w) : near(s, 'mid', 'close')),
-    attack: s => (s.ground ? climb(2)(s) : shot()), land: (s, w, p) => { if (p.kind === 'pass') up(s, w); if (p.kind !== 'shot') return; down(s, w, p.up ? 'side' : 'guard', 'shot'); bump(s, w, 2); } },
-  'single-leg': { art: 'wres', cost: 2, type: 'Attack', kind: gk('shot'), can: (s, w) => (s.ground ? onTop(s, w) : near(s, 'mid', 'close')),
-    attack: (s, w, c) => (s.ground ? climb(1)(s) : shot({ chain: c.up || !s.f[w].t.single })), land: (s, w, p) => { if (p.kind === 'pass') up(s, w); else if (p.kind === 'shot') down(s, w, 'guard', 'shot'); },
+  'double-leg': { art: 'wres', cost: 3, type: 'Attack', kind: gk('shot'), can: s => (s.ground ? null : near(s, 'mid', 'close')),
+    attack: (s, w) => (under(s, w) ? comeUp() : s.ground ? climb(2)(s) : shot()), land: (s, w, p) => { if (p.kind === 'sweep') down(s, w, 'guard', 'sweep'); if (p.kind === 'pass') up(s, w); if (p.kind !== 'shot') return; down(s, w, p.up ? 'side' : 'guard', 'shot'); bump(s, w, 3); } },
+  'single-leg': { art: 'wres', cost: 2, type: 'Attack', kind: gk('shot'), can: s => (s.ground ? null : near(s, 'mid', 'close')),
+    attack: (s, w, c) => (under(s, w) ? comeUp() : s.ground ? climb(1)(s) : shot({ chain: c.up || !s.f[w].t.single })), land: (s, w, p) => { if (p.kind === 'pass') up(s, w); else if (p.kind === 'sweep') down(s, w, 'guard', 'sweep'); else if (p.kind === 'shot') { down(s, w, 'guard', 'shot'); bump(s, w, 1); } },
     onStop: (s, w, p) => { if (p.kind !== 'shot' || !p.chain) return; const f = s.f[w], i = f.disc.findIndex(x => x.u === p.u); if (i < 0) return; const c = f.disc.splice(i, 1)[0]; c.off = 0; f.hand.push(c); f.t.single = true; log(s, { t: 'return', w, id: c.id }); } },
-  'ground-and-pound': { art: 'wres', cost: 2, type: 'Attack', kind: s => (s.ground ? 'punch' : 'knee'), can: (s, w) => (s.ground ? onTop(s, w) : near(s, 'close')),
-    attack: (s, w, c) => (s.ground ? { kind: 'punch', zone: 'head', dmg: c.up ? 5 : 4 } : { kind: 'knee', zone: 'body', dmg: 2 }) },
-  'grind': boost('wres', 0, (s, w, c) => { if (!s.ground) { gain(s, w, 1, 'card'); return; } gain(s, w, 2, 'card'); draw(s, w, 1); gain(s, other(w), c.up ? -2 : -1, 'grind'); }, { can: (s, w) => (s.ground ? onTop(s, w) : near(s, 'close')) }),
+  'ground-and-pound': { art: 'wres', cost: 2, type: 'Attack', kind: (s, w) => (under(s, w) ? 'elbow' : s.ground ? 'punch' : 'knee'), can: s => (s.ground ? null : near(s, 'close')), price: lowCost(), land: (s, w, p) => { if (p.below) room(s, w, 1); },
+    attack: (s, w, c) => (under(s, w) ? below(s, w) : s.ground ? { kind: 'punch', zone: 'head', dmg: c.up ? 5 : 4 } : { kind: 'knee', zone: 'body', dmg: 2 }) },
+  'grind': boost('wres', 0, (s, w, c) => { if (!s.ground) { gain(s, w, 1, 'card'); return; } if (under(s, w)) { gain(s, w, 1, 'card'); gain(s, other(w), c.up ? -2 : -1, 'grind'); return; } gain(s, w, 2, 'card'); draw(s, w, 1); gain(s, other(w), c.up ? -2 : -1, 'grind'); }, { can: s => (s.ground ? null : near(s, 'close')) }),
   'level-change': boost('wres', 0, (s, w, c) => { const t = s.f[w].t; t.level = true; t.shotOff = (t.shotOff || 0) + 1; if (c.up) draw(s, w, 1); }, { can: feetOnly }),
-  'pass': { art: 'wres', cost: 2, upCost: 1, type: 'Attack', kind: gk('clinch'), can: (s, w) => (s.ground ? onTop(s, w) : near(s, 'close')), attack: s => (s.ground ? climb(1)(s) : { kind: 'clinch' }),
-    land: (s, w, p) => { if (p.kind === 'pass') up(s, w); if (p.kind !== 'clinch') { draw(s, w, 1); return; } const f = v(s, w), A = f.hand.filter(x => CARDS[x.id].type === 'Answer'); if (!A.length) { log(s, { t: 'snap', w: other(w), id: null }); return; }
+  'pass': { art: 'wres', cost: 2, upCost: 1, type: 'Attack', kind: (s, w) => (under(s, w) ? 'escape' : gk('clinch')(s, w)), can: s => (s.ground ? null : near(s, 'close')), attack: (s, w) => (under(s, w) ? { kind: 'escape', hint: 'shrimp' } : s.ground ? climb(1)(s) : { kind: 'clinch' }),
+    land: (s, w, p) => { if (p.kind === 'escape') { const i = place(s); if (i === 0) room(s, w, 2); else { s.ground.place = i === 3 ? 'mount' : i === 2 ? 'side' : 'guard'; log(s, { t: 'ground', w: other(w), place: s.ground.place, why: 'shrimp' }); } return; } if (p.kind === 'pass') up(s, w); if (p.kind !== 'clinch') { draw(s, w, 1); return; } const f = v(s, w), A = f.hand.filter(x => CARDS[x.id].type === 'Answer'); if (!A.length) { log(s, { t: 'snap', w: other(w), id: null }); return; }
       const c = A[randInt(s, A.length)]; f.hand.splice(f.hand.indexOf(c), 1); f.disc.push(c); log(s, { t: 'snap', w: other(w), id: c.id }); } },
   'sprawl': ans('wres', 1, (s, w, p) => p.kind === 'shot' || (p.kind === 'escape' && top(s, w)), (s, w, p, c) => { if (p.kind === 'shot') down(s, w, c.up ? 'side' : 'guard', 'sprawl'); }),
   'underhook': ans('wres', 1, (s, w, p) => (p.kind === 'clinch' || p.kind === 'knee') && !s.ground || p.kind === 'sweep', (s, w, p, c) => { if (p.kind !== 'sweep') tie(s, w); if (c.up) gain(s, w, 1, 'card'); }),

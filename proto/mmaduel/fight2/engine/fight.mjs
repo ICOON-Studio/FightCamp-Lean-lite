@@ -5,7 +5,7 @@ import { shuffle, randInt } from './rng.mjs';
 import { CARDS } from './cards.mjs';
 
 export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, start: 7, stop: 75, crit: 10, kd: 9, lock: 6,
-  fightShot: 35, hang: 50, hard: 30, hardCost: 3, slowStart: 1, fresh: 1, worse: 1, guard: 1, getup: 3, under: 2, ctrl: 1, pow: 3, iq: 4 };
+  fightShot: 35, hang: 50, hard: 30, hardCost: 3, slowStart: 1, fresh: 1, worse: 1, guard: 1, getup: 4, under: 2, ctrl: 1, pow: 3, iq: 4 };
 export const other = w => (w === 'A' ? 'B' : 'A');
 export const PLACES = ['guard', 'side', 'mount', 'back'];
 export const log = (s, e) => { e.round = s.round; s.log.push(e); return e; };
@@ -138,7 +138,7 @@ export function blocked(s, w, c) {
   return null;
 }
 export const stepCost = (s, w) => 1 + s.f[w].dead;
-export const getupCost = (s, w) => s.R.getup + s.f[w].dead + Math.min(s.R.worse, place(s)) + (s.f[other(w)].powers.hips ? 1 : 0) + (s.fence ? 1 : 0);
+export const getupCost = (s, w) => Math.max(1, -(s.f[w].t.room || 0) + s.R.getup + s.f[w].dead + Math.min(s.R.worse, place(s)) + (s.f[other(w)].powers.hips ? 1 : 0) + (s.fence ? 1 : 0));
 export const actor = s => (s.phase === 'answer' ? other(s.turn) : s.turn);
 
 export function options(s) {
@@ -211,7 +211,7 @@ export function act(s, o) {
   } else if (o.k === 'break') { gain(s, w, -2 - f.dead, 'break'); s.clinch = null; s.range = 'mid'; log(s, { t: 'free', w }); }
   else if (o.k === 'uncradle') { gain(s, w, -f.t.cradle, 'cradle'); f.t.cradle = 0; log(s, { t: 'uncradle', w }); }
   else if (o.k === 'letup') stand(s, 'mid', 'letup', w);
-  else if (o.k === 'getup') { const n = getupCost(s, w); gain(s, w, -n, 'getup'); log(s, { t: 'try', w, cost: n }); offer(s, w, { kind: 'escape', card: null, paid: n }); }
+  else if (o.k === 'getup') { const n = getupCost(s, w); gain(s, w, -n, 'getup'); log(s, { t: 'try', w, cost: n }); const sure = !!f.t.buck; f.t.buck = false; f.t.room = 0; offer(s, w, { kind: 'escape', card: null, paid: n, sure }); }
   return s;
 }
 export function play(s, w, c) {
@@ -247,7 +247,7 @@ export function offer(s, w, p, c = null, paid = 0) {
 function answer(s, w, o) {
   const p = s.pend, f = s.f[w], a = other(w); s.phase = 'main'; s.pend = null;
   if (p.kind === 'feint') {
-    if (o.k === 'pay') { gain(s, w, -p.pay, 'feint'); log(s, { t: 'feint', w, paid: true }); } else { s.f[a].t.feint = true; log(s, { t: 'feint', w, paid: false }); }
+    if (o.k === 'pay') { gain(s, w, -p.pay, 'feint'); log(s, { t: 'feint', w, paid: true, buck: !!p.buck }); } else { s.f[a].t[p.buck ? 'buck' : 'feint'] = true; log(s, { t: 'feint', w, paid: false, buck: !!p.buck }); }
     return s;
   }
   if (o.k === 'cover' || o.k === 'hard') {
@@ -260,11 +260,11 @@ function answer(s, w, o) {
   if (o.k === 'answer') {
     const c = f.hand.find(x => x.u === o.u), d = def(c), n = cost(s, w, c);
     f.hand.splice(f.hand.indexOf(c), 1); f.disc.push(c); f.breath -= n;
-    log(s, { t: 'answer', w, id: c.id, u: c.u, cost: n });
+    log(s, { t: 'answer', w, id: c.id, u: c.u, cost: n, at: where(s, w) });
     if (!d.stops(s, w, p, c)) { if (p.trick) p.crit = true; log(s, { t: 'fooled', w, id: c.id, trick: !!p.trick }); land(s, p); return s; }
     if (d.soft) { p.soft = true; d.soft(s, w, p, c); land(s, p); return s; }
     const pct = d.sure ? 100 : stopPct(s, w), ok = randInt(s, 100) < pct;
-    if (!ok) { log(s, { t: 'late', w, id: c.id }); land(s, p); return s; }
+    if (!ok) { log(s, { t: 'late', w, id: c.id, at: where(s, w) }); land(s, p); return s; }
     stopped(s, p, c, !p.chain); return s;
   }
   log(s, { t: 'take', w }); land(s, p); return s;
@@ -272,7 +272,7 @@ function answer(s, w, o) {
 // he stopped it. A clean stop ends the attacker's turn and gives the answer card its extra.
 function stopped(s, p, c, clean) {
   const a = p.by, w = other(a), f = s.f[a];
-  log(s, { t: 'stop', w, by: c ? c.id : null, card: p.card, kind: p.kind, clean });
+  log(s, { t: 'stop', w, by: c ? c.id : null, card: p.card, kind: p.kind, clean, at: where(s, a) });
   if (p.kind === 'punch') f.rhythm = 0;
   if (f.powers.trick && f.t.trick !== s.n) { f.t.trick = s.n; draw(s, a, f.powers.trick); }
   if (p.kind === 'shot' && has(f, 'Chain Wrestler') && !f.t.chainW) { f.t.chainW = true; gain(s, a, 2, 'chain'); clean = false; }
@@ -287,7 +287,7 @@ function land(s, p) {
     let n = p.dmg; const crit = randInt(s, 100) < critPct(s, p); if (crit) n = Math.ceil(n * 1.5);
     n = Math.max(0, n - (p.less || 0));
     // an answer card that takes all of it off means nothing landed; a cover-up only softens the hit: the card still does what it does
-    log(s, { t: 'hit', w: a, card: p.card, dmg: n, zone: p.zone, crit: crit && n > 0, less: p.less || 0, kind: p.kind });
+    log(s, { t: 'hit', w: a, card: p.card, dmg: n, zone: p.zone, crit: crit && n > 0, less: p.less || 0, kind: p.kind, at: where(s, a) });
     if (n <= 0 && p.soft) { f.t.last = p.card; f.rhythm = 0; return; }
     if (n > 0) { f.dmg += n; hurt(s, w, n, p.zone, 'hit'); if (s.over) return; }
     f.t.landed++;

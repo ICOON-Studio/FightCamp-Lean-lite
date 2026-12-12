@@ -1,8 +1,8 @@
 // What is drawn around the men: both fighters, the place they are in, the log, your hand, this turn's cards, the buttons.
 import { TEXT } from '../engine/cards_text.mjs';
-import { actor, options, cost, stepCost, getupCost, coverCost, coverSays, wrestled, stopPct, answerWhy, top, handMax, has } from '../engine/fight.mjs';
+import { actor, options, cost, stepCost, getupCost, coverCost, coverSays, wrestled, stopPct, answerWhy, top, handMax, has, where as spot } from '../engine/fight.mjs';
 import { peek } from '../engine/peek.mjs';
-import { HINT } from '../engine/words.mjs';
+import { HINT, N } from '../engine/words.mjs';
 import { artOf } from './scene.mjs';
 
 export const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -34,21 +34,22 @@ function where(s, sc) {
   return `<div class="mid"><div class="rd">ROUND ${s.round} <small>of ${s.R.rounds}</small></div><div class="tn">turn ${Math.min(s.R.turns, Math.ceil(s.n / 2))} of ${s.R.turns}</div>
   <div class="pl ${g ? (g.top === 'A' ? 'good' : 'bad') : ''}">${L.map(x => `<span class="${x === at ? 'on' : ''}">${PLACE[x]}</span>`).join('')}</div><div class="wh">${who}</div></div>`;
 }
-// the card list says "the same" where the ground changes nothing: in the hand the words are written out
-export const says = (t, ground) => (!ground ? t.feet : /^The same(\.| on the ground\.| for)/.test(t.ground) && !/for your next/.test(t.ground) ? t.feet : t.ground.replace(/, the same\.$/, '. ' + t.feet).replace(/: the same\.$/, '. ' + t.feet));
+// the words for where he is now: on the feet, on top, or underneath
+export const says = (t, at) => (at === 'feet' ? t.feet : at === 'under' && t.under ? t.under : t.ground);
 // one card, with what it does HERE and NOW (o.peek = engine/peek.mjs)
 export function face(s, w, c, o = {}) {
-  const t = TEXT[c.id], g = !!s.ground, txt = says(t, g), p = o.peek, ans = t.type === 'Answer', n = p ? p.cost : cost(s, w, c);
-  const line = txt === '-' ? `<span class="na">${g ? 'Nothing on the ground' : 'Only on the ground'}</span>` : esc(txt);
+  const t = TEXT[c.id], g = !!s.ground, at = spot(s, w), txt = says(t, at), p = o.peek, ans = t.type === 'Answer', n = p ? p.cost : cost(s, w, c);
+  const line = txt === '-' ? `<span class="na">${at === 'under' ? 'Nothing from underneath' : g ? 'Nothing on the ground' : 'Only on the ground'}</span>` : esc(txt);
   const big = p && p.dmg ? `<div class="dm">${p.dmg}${p.crit ? '<small>sure crit</small>' : p.sure ? '<small>no answer</small>' : ''}</div>` : '';
-  return `<div class="card ${t.art} ${o.off ? 'off' : ''} ${o.live ? 'live' : ''} ${n < t.cost ? 'cheap' : ''}" ${o.attr || ''} data-u="${c.u}" data-id="${c.id}"><div class="pic" style="background-image:url(${artOf(c.id)})"></div><div class="co">${n}</div>${big}
-  <div class="cn">${t.name}${c.up ? '+' : ''}</div><div class="ty">${t.type}${!g && !ans && t.where !== '-' && t.where !== 'any' ? ` <i>${t.where}</i>` : ''}</div><div class="tx">${line}</div><div class="help"></div></div>`;
+  return `<div class="card ${t.art} ${o.off ? 'off' : ''} ${o.live ? 'live' : ''} ${n < t.cost ? 'cheap' : ''}" ${o.attr || ''} data-u="${c.u}" data-id="${c.id}"><div class="pic" style="background-image:url(${artOf(c.id, at)})"></div><div class="co">${n}</div>${big}
+  <div class="cn">${N(c.id, at)}${c.up ? '+' : ''}</div><div class="ty">${t.type}${!g && !ans && t.where !== '-' && t.where !== 'any' ? ` <i>${t.where}</i>` : ''}</div><div class="tx">${line}</div><div class="help"></div></div>`;
 }
 function askBox(s, f, can) {
   const p = s.pend, know = has(f, 'Film Study') || (f.attrs.iq || 4) >= 10;
+  if (p.kind === 'feint' && p.buck) return `<div id="ask"><h2>He BUCKS under you</h2><p>Pay ${p.pay} breath to keep your balance, or you cannot stop him getting up this turn.</p><div>${can('pay') ? `<button data-o="pay">Ride it out <b>${p.pay} breath</b></button>` : ''}<button data-o="take">Do nothing<small>keep your breath</small></button></div></div>`;
   if (p.kind === 'feint') return `<div id="ask"><h2>He FAKES with the shoulder</h2><p>Pay ${p.pay} breath, or you cannot answer his next punch.</p><div>${can('pay') ? `<button data-o="pay">React <b>${p.pay} breath</b></button>` : ''}<button data-o="take">Stay still</button></div></div>`;
   const [cn, cs, hn, hs, tn] = coverSays(s), n = f.hand.filter(c => answerWhy(s, 'A', c) === null).length, cover = can('cover');
-  return `<div id="ask"><h2>${know && p.card ? `${TEXT[p.card].name}: ` : ''}${HINT[p.hint] || 'He attacks'}</h2>
+  return `<div id="ask"><h2>${know && p.card ? `${N(p.card, spot(s, 'B'))}: ` : ''}${HINT[p.hint] || 'He attacks'}</h2>
   <p>${p.paid ? `He paid <b>${p.paid} breath</b> for it.` : 'It cost him nothing.'} ${n ? `An answer card stops it ${stopPct(s, 'A')}% of the time${p.chain ? '' : ' and ends his turn'}.` : 'You hold no answer card for it.'}</p>
   <div><button data-o="cover" ${cover ? '' : 'disabled'}>${cn} <b>${coverCost(s)} breath</b><small>${cover ? cs : 'not enough breath'}</small></button>${wrestled(p) ? `<button data-o="hard" ${can('hard') ? '' : 'disabled'}>${hn} <b>${s.R.hardCost} breath</b><small>${can('hard') ? hs : 'not enough breath'}</small></button>` : ''}<button data-o="take">${tn || 'Take it'}<small>keep your breath</small></button></div></div>`;
 }
@@ -58,7 +59,7 @@ export function hud(s, v, U) {
   h += `<div id="log"><div class="lt">FIGHT LOG</div><div class="ll">${U.lines.slice(-90).map(l => `<p class="${l.c}">${esc(l.t)}</p>`).join('')}</div></div>`;
   if (f.reading) h += `<div id="his"><div class="lt">HIS HAND</div>${s.f.B.hand.map(c => `<p>${TEXT[c.id].name} <b>${TEXT[c.id].cost}</b></p>`).join('')}</div>`;
   const C = U.chain.slice(-9), n0 = U.chain.filter(c => c.id).length;
-  h += `<div id="chain" class="${U.turn === 'A' ? 'you' : 'him'}"><div class="ct">${U.turn === 'A' ? 'YOUR TURN' : 'HIS TURN'}</div>${C.map(c => `<div class="st"><div class="pic" style="${c.hide ? '' : `background-image:url(${artOf(c.id || 'hip-escape')})`}">${c.hide ? '?' : ''}</div><b>${c.hide ? c.hint : c.name}</b><em class="${c.c || ''}">${c.r || ''}</em></div>`).join('')}${n0 ? `<div class="sum"><b>${U.chain.reduce((a, c) => a + (c.d || 0), 0)}</b> damage<br>${n0} card${n0 > 1 ? 's' : ''}</div>` : ''}</div>`;
+  h += `<div id="chain" class="${U.turn === 'A' ? 'you' : 'him'}"><div class="ct">${U.turn === 'A' ? 'YOUR TURN' : 'HIS TURN'}</div>${C.map(c => `<div class="st"><div class="pic" style="${c.hide ? '' : `background-image:url(${artOf(c.id || 'hip-escape', c.at)})`}">${c.hide ? '?' : ''}</div><b>${c.hide ? c.hint : c.name}</b><em class="${c.c || ''}">${c.r || ''}</em></div>`).join('')}${n0 ? `<div class="sum"><b>${U.chain.reduce((a, c) => a + (c.d || 0), 0)}</b> damage<br>${n0} card${n0 > 1 ? 's' : ''}</div>` : ''}</div>`;
   if (ask) h += askBox(s, f, can);
   if (mine && s.phase === 'pick') {
     const p = s.pend, src = u => ['hand', 'disc', 'pile'].map(k => f[k].find(c => c.u === u)).find(Boolean);
@@ -68,7 +69,7 @@ export function hud(s, v, U) {
   const main = mine && s.phase === 'main', B = (o, t, n, tip) => `<button data-o="${o}" ${can(o) && main ? '' : 'disabled'} data-tip="${esc(tip)}">${t} <b>${n}</b></button>`;
   h += '<div id="acts">';
   if (f.t.cradle) h += B('uncradle', 'Break the cradle', f.t.cradle, 'You cannot play a card until you do.');
-  else if (s.ground) h += top(s, 'A') ? B('letup', 'Let him up', 0, 'Back to the feet at mid range.') : B('getup', 'Get up', getupCost(s, 'A'), 'He can try to hold you down, or sprawl.');
+  else if (s.ground) h += top(s, 'A') ? B('letup', 'Let him up', 0, 'Back to the feet at mid range.') : B('getup', 'Get up', getupCost(s, 'A'), s.f.A.t.buck ? 'He cannot stop this one.' : 'He can try to hold you down, or sprawl.');
   else if (s.clinch) h += B('break', 'Break free', 2 + f.dead, 'Out of the clinch, back to mid range.');
   else h += B('in', 'Step in', stepCost(s, 'A'), 'One range closer.') + B('out', 'Step out', stepCost(s, 'A'), 'One range back. Takedowns and most punches do not reach long range.');
   h += `<button id="stop" data-o="end" ${main ? '' : 'disabled'}>End turn<small>${main ? `keep ${f.breath} breath to defend with` : ask ? 'answer him first' : U.turn === 'B' ? 'his turn' : ''}</small></button></div>`;

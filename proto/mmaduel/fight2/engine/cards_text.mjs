@@ -8,9 +8,11 @@ export const TEXT = {
 "type": "Attack",
 "where": "mid, close",
 "feet": "1 to the head. If it lands, draw a card.",
-"ground": "Short punch: 1 to the head, draw a card.",
+"ground": "1 to the head, draw a card.",
 "goes": "Everything. It starts the Rhythm and makes the Cross cheaper.",
-"up": "Lands: also +1 breath."
+"up": "Lands: also +1 breath.",
+"top": "Short Punch",
+"un": "Punch from Below"
 },
 "cross": {
 "name": "Cross",
@@ -20,9 +22,12 @@ export const TEXT = {
 "type": "Attack",
 "where": "mid, close",
 "feet": "3 to the head. Costs 1 less straight after a Jab.",
-"ground": "Straight down the middle: 3, only from the top.",
+"ground": "3 to the head.",
 "goes": "Jab, One-Two",
-"up": "Costs 2."
+"up": "Costs 2.",
+"top": "Straight Down",
+"un": "Elbow from Below",
+"under": "Elbow from your back: 1 to the head. Your next Get Up this turn costs 1 less."
 },
 "lead-hook": {
 "name": "Lead Hook",
@@ -32,9 +37,12 @@ export const TEXT = {
 "type": "Attack",
 "where": "close",
 "feet": "2 to the head, +1 for each Rhythm (up to +3).",
-"ground": "Hook from the top: 2, +1 for each Rhythm.",
+"ground": "2 to the head, +1 for each Rhythm.",
 "goes": "Any two punches before it",
-"up": "Starts at 3."
+"up": "Starts at 3.",
+"top": "Hook from the Top",
+"un": "Elbow from Below",
+"under": "Elbow from your back: 1 to the head. Your next Get Up this turn costs 1 less."
 },
 "body-hook": {
 "name": "Body Hook",
@@ -46,7 +54,9 @@ export const TEXT = {
 "feet": "2 to the body. He is Winded (1).",
 "ground": "2 to the ribs. Winded (1).",
 "goes": "Liver Shot, Uppercut",
-"up": "Winded (2)."
+"up": "Winded (2).",
+"top": "Rib Shot",
+"un": "Hook to the Ribs"
 },
 "breathe-behind-the-jab": {
 "name": "Breathe Behind the Jab",
@@ -56,7 +66,7 @@ export const TEXT = {
 "type": "Boost",
 "where": "any",
 "feet": "+1 breath, and +1 for every punch that landed this turn (up to +5).",
-"ground": "The same on the ground.",
+"ground": "+1 breath, and +1 for every punch that landed this turn (up to +5).",
 "goes": "A long combination. Play it late, not first.",
 "up": "Also draw a card."
 },
@@ -68,9 +78,12 @@ export const TEXT = {
 "type": "Boost",
 "where": "any",
 "feet": "He must spend 1 breath now, or he cannot answer your next punch.",
-"ground": "Fake the pass: the same for your next ground card.",
+"ground": "He must spend 1 breath now, or he cannot answer your next hit.",
 "goes": "Overhand, Uppercut",
-"up": "Costs him 2 breath."
+"up": "Costs him 2 breath.",
+"top": "Fake the Pass",
+"un": "Buck",
+"under": "Throw your hips up: he must spend 1 breath now, or he cannot stop your next Get Up this turn."
 },
 "slip": {
 "name": "Slip",
@@ -80,9 +93,11 @@ export const TEXT = {
 "type": "Answer",
 "where": "-",
 "feet": "Stops a head punch. Clean: his turn ends and your first punch next turn is free.",
-"ground": "Frame: stops a punch or an elbow on the ground.",
+"ground": "Stops a punch or an elbow. Clean: his turn ends and your first punch next turn is free.",
 "goes": "Overhand, One-Two",
-"up": "Also stops head kicks."
+"up": "Also stops head kicks.",
+"top": "Frame",
+"un": "Frame"
 },
 "high-guard": {
 "name": "High Guard",
@@ -92,9 +107,11 @@ export const TEXT = {
 "type": "Answer",
 "where": "-",
 "feet": "Takes 3 off any hit to the head, and his turn goes on.",
-"ground": "The same.",
+"ground": "Takes 3 off any hit to the head, and his turn goes on.",
 "goes": "Keeps you alive when you cannot read him",
-"up": "Takes 4 off, head or body."
+"up": "Takes 4 off, head or body.",
+"top": "Shell Up",
+"un": "Shell Up"
 },
 "one-two": {
 "name": "One-Two",
@@ -104,7 +121,7 @@ export const TEXT = {
 "type": "Boost",
 "where": "any",
 "feet": "Take your last Jab and your last Cross back from the discard pile into your hand.",
-"ground": "The same.",
+"ground": "Take your last Jab and your last Cross back from the discard pile into your hand.",
 "goes": "Jab, Cross, Breathe Behind the Jab",
 "up": "Costs 0."
 },
@@ -116,9 +133,12 @@ export const TEXT = {
 "type": "Attack",
 "where": "close",
 "feet": "4 to the head. If he is Winded his hands are low: he cannot answer it.",
-"ground": "Elbow from the top: 3.",
+"ground": "3 to the head.",
 "goes": "Body Hook",
-"up": "5 to the head."
+"up": "5 to the head.",
+"top": "Elbow",
+"un": "Elbow from Below",
+"under": "Elbow from your back: 1 to the head. Your next Get Up this turn costs 1 less."
 },
 "overhand": {
 "name": "Overhand",
@@ -128,9 +148,12 @@ export const TEXT = {
 "type": "Attack",
 "where": "mid",
 "feet": "4 to the head. After a Feint or a clean Slip it is a sure crit.",
-"ground": "Hammer fist: 4, top only.",
+"ground": "4 to the head.",
 "goes": "Shoulder Feint, Slip",
-"up": "5 to the head."
+"up": "5 to the head.",
+"top": "Hammer Fist",
+"un": "Elbow from Below",
+"under": "Elbow from your back: 1 to the head. Your next Get Up this turn costs 1 less."
 },
 "liver-shot": {
 "name": "Liver Shot",
@@ -139,10 +162,12 @@ export const TEXT = {
 "cost": 3,
 "type": "Attack",
 "where": "close",
-"feet": "3 to the body, +2 for each Winded on him, then Winded goes to 0. He starts his next turn with 2 less breath.",
-"ground": "Knee to the ribs, the same.",
+"feet": "3 to the body, +2 for each Winded on him, then Winded goes to 0. He starts his next turn with 1 less breath.",
+"ground": "3 to the body, +2 for each Winded on him, then Winded goes to 0. He starts his next turn with 1 less breath.",
 "goes": "Body Hook, Roundhouse",
-"up": "Winded stays."
+"up": "Winded stays.",
+"top": "Knee to the Ribs",
+"un": "Hook to the Liver"
 },
 "pour-it-on": {
 "name": "Pour It On",
@@ -152,7 +177,7 @@ export const TEXT = {
 "type": "Power",
 "where": "any",
 "feet": "Until your turn ends every punch that lands gives 1 breath back. The first one he stops ends your turn.",
-"ground": "The same.",
+"ground": "Until your turn ends every punch that lands gives 1 breath back. The first one he stops ends your turn.",
 "goes": "A hand full of punches",
 "up": "The first stop only costs you 2 breath."
 },
@@ -178,7 +203,9 @@ export const TEXT = {
 "feet": "2 to the legs. Dead Leg (1).",
 "ground": "Heel to the thigh: 1, Dead Leg (1).",
 "goes": "Head Kick, Question Mark Kick",
-"up": "Dead Leg (2)."
+"up": "Dead Leg (2).",
+"top": "Heel to the Thigh",
+"un": "Heel to the Thigh"
 },
 "teep": {
 "name": "Teep",
@@ -190,7 +217,9 @@ export const TEXT = {
 "feet": "1 to the body and he is pushed back one range. His next attack costs 1 more.",
 "ground": "Push him off: back to your feet if it lands.",
 "goes": "Roundhouse from range",
-"up": "Also draw a card."
+"up": "Also draw a card.",
+"top": "Teep",
+"un": "Push Him Off"
 },
 "roundhouse": {
 "name": "Roundhouse",
@@ -202,7 +231,10 @@ export const TEXT = {
 "feet": "3 to the body. Winded (1).",
 "ground": "Knee on top: 3 to the body.",
 "goes": "Switch Stance, Liver Shot",
-"up": "4 to the body."
+"up": "4 to the body.",
+"top": "Knee from the Top",
+"un": "Roundhouse",
+"under": "-"
 },
 "head-kick": {
 "name": "Head Kick",
@@ -262,7 +294,10 @@ export const TEXT = {
 "feet": "2 to the body, 4 in the clinch.",
 "ground": "Knee from side control: 3.",
 "goes": "Thai Clinch",
-"up": "3, and 5 in the clinch."
+"up": "3, and 5 in the clinch.",
+"top": "Knee from the Side",
+"un": "Short Knee",
+"under": "-"
 },
 "elbow": {
 "name": "Elbow",
@@ -272,9 +307,12 @@ export const TEXT = {
 "type": "Attack",
 "where": "close",
 "feet": "2 to the head and a cut: 1 more at the start of each of his turns this round.",
-"ground": "Elbow from the top: the same.",
+"ground": "2 to the head and a cut: 1 more at the start of each of his turns this round.",
 "goes": "Thai Clinch",
-"up": "The cut stacks."
+"up": "The cut stacks.",
+"top": "Elbow",
+"un": "Elbow from Below",
+"under": "Elbow from your back: 1 to the head. Your next Get Up this turn costs 1 less."
 },
 "question-mark-kick": {
 "name": "Question Mark Kick",
@@ -331,10 +369,13 @@ export const TEXT = {
 "cost": 3,
 "type": "Attack",
 "where": "mid, close",
-"feet": "Takedown: you land on top in his guard, 2 to the body.",
-"ground": "Pass: move one place up (guard, side, mount). From mount: elbow, 2 to the head.",
+"feet": "Takedown: you land on top in his guard, 3 to the body.",
+"ground": "Move one place up (guard, side, mount). From mount: elbow, 2 to the head.",
 "goes": "Level Change, Grind",
-"up": "Lands in side control."
+"up": "Lands in side control.",
+"top": "Power Pass",
+"un": "Come Up on the Legs",
+"under": "Drive up through his legs: you end on top, in his guard."
 },
 "single-leg": {
 "name": "Single Leg",
@@ -343,10 +384,13 @@ export const TEXT = {
 "cost": 2,
 "type": "Attack",
 "where": "mid, close",
-"feet": "Takedown into guard. If he stops it, it comes back to your hand and costs 0 this turn.",
-"ground": "Knee slice: move one place up. From mount: elbow, 1 to the head.",
+"feet": "Takedown into guard, 1 to the body. If he stops it, it comes back to your hand and costs 0 this turn.",
+"ground": "Move one place up. From mount: elbow, 1 to the head.",
 "goes": "Level Change. He needs two answers to stop you.",
-"up": "Comes back every time it is stopped."
+"up": "Comes back every time it is stopped.",
+"top": "Knee Slice",
+"un": "Come Up on One Leg",
+"under": "Grab a leg and come up: you end on top, in his guard."
 },
 "ground-and-pound": {
 "name": "Ground and Pound",
@@ -358,7 +402,10 @@ export const TEXT = {
 "feet": "Body blows: 2.",
 "ground": "4 to the head, +1 for each place above guard.",
 "goes": "Pass, Grind",
-"up": "5 to the head."
+"up": "5 to the head.",
+"top": "Ground and Pound",
+"un": "Elbow from Below",
+"under": "Elbow from your back: 1 to the head. Your next Get Up this turn costs 1 less."
 },
 "grind": {
 "name": "Grind",
@@ -370,7 +417,10 @@ export const TEXT = {
 "feet": "Lean on him: +1 breath.",
 "ground": "On top: +2 breath and draw a card. He loses 1 breath.",
 "goes": "Everything on top",
-"up": "He loses 2 breath."
+"up": "He loses 2 breath.",
+"top": "Grind",
+"un": "Hold Him Close",
+"under": "+1 breath, and he loses 1."
 },
 "level-change": {
 "name": "Level Change",
@@ -394,7 +444,10 @@ export const TEXT = {
 "feet": "Snap down: he loses an answer card from his hand.",
 "ground": "Move one place up and draw a card. From mount: elbow, 1 to the head, and draw.",
 "goes": "Ground and Pound",
-"up": "Costs 1."
+"up": "Costs 1.",
+"top": "Pass",
+"un": "Shrimp Out",
+"under": "Slide out from under him: one place better. From guard: your next Get Up this turn costs 2 less."
 },
 "sprawl": {
 "name": "Sprawl",
@@ -404,9 +457,12 @@ export const TEXT = {
 "type": "Answer",
 "where": "-",
 "feet": "Stops a takedown. Clean: you land on top in his guard.",
-"ground": "Heavy hips: stops an escape.",
+"ground": "Stops him getting up.",
 "goes": "Ground and Pound next turn",
-"up": "You land in side control."
+"up": "You land in side control.",
+"top": "Sit Heavy",
+"un": "Sprawl",
+"under": "-"
 },
 "underhook": {
 "name": "Underhook",
@@ -418,7 +474,10 @@ export const TEXT = {
 "feet": "Stops a clinch or a knee. Clean: you have the clinch.",
 "ground": "Stops a sweep.",
 "goes": "Body Lock",
-"up": "Also +1 breath."
+"up": "Also +1 breath.",
+"top": "Underhook",
+"un": "Underhook",
+"under": "-"
 },
 "body-lock": {
 "name": "Body Lock",
@@ -430,7 +489,10 @@ export const TEXT = {
 "feet": "The clinch. Your next takedown cannot be stopped.",
 "ground": "Take the back from half guard or better.",
 "goes": "Double Leg, Mat Return",
-"up": "Costs 1."
+"up": "Costs 1.",
+"top": "Take the Back",
+"un": "Body Lock",
+"under": "-"
 },
 "mat-return": {
 "name": "Mat Return",
@@ -442,7 +504,10 @@ export const TEXT = {
 "feet": "Slam: takedown into side control, 3 to the body. 5 if you hold the clinch.",
 "ground": "If he gets up this turn, he goes straight down again.",
 "goes": "Body Lock",
-"up": "1 more damage."
+"up": "1 more damage.",
+"top": "Mat Return",
+"un": "Mat Return",
+"under": "-"
 },
 "cage-pressure": {
 "name": "Cage Pressure",
@@ -454,7 +519,10 @@ export const TEXT = {
 "feet": "Walk him to the fence. He cannot step back, and your shots cost 1 less there.",
 "ground": "His escapes cost 1 more.",
 "goes": "Single Leg, Elbow",
-"up": "Also +1 breath."
+"up": "Also +1 breath.",
+"top": "Cage Pressure",
+"un": "Cage Pressure",
+"under": "-"
 },
 "heavy-hips": {
 "name": "Heavy Hips",
@@ -464,9 +532,11 @@ export const TEXT = {
 "type": "Power",
 "where": "any",
 "feet": "For the rest of the fight your hits from the top are 1 harder, his escapes cost 1 more, and each one that fails gives you 1 breath.",
-"ground": "The same.",
+"ground": "For the rest of the fight your hits from the top are 1 harder, his escapes cost 1 more, and each one that fails gives you 1 breath.",
 "goes": "Grind, Pass",
-"up": "Costs 1."
+"up": "Costs 1.",
+"top": "Heavy Hips",
+"un": "Heavy Hips"
 },
 "cradle": {
 "name": "Cradle",
@@ -478,7 +548,10 @@ export const TEXT = {
 "feet": "Knee pick: takedown, draw a card.",
 "ground": "From side control or mount: he cannot play a card for one turn unless he pays 3 breath.",
 "goes": "Ground and Pound",
-"up": "He pays 4."
+"up": "He pays 4.",
+"top": "Cradle",
+"un": "Cradle",
+"under": "-"
 },
 "pull-guard": {
 "name": "Pull Guard",
@@ -502,7 +575,9 @@ export const TEXT = {
 "feet": "Takedown from the clinch or close range: half guard, you on top.",
 "ground": "Sweep: from underneath to on top, one place up.",
 "goes": "Grind, Choke",
-"up": "Also Lock 1."
+"up": "Also Lock 1.",
+"top": "Trip",
+"un": "Sweep"
 },
 "armbar": {
 "name": "Armbar",
@@ -526,7 +601,9 @@ export const TEXT = {
 "feet": "Guillotine grip when he shoots: Lock 1.",
 "ground": "From underneath: Lock +2. If he defends it, an Armbar costs 0 this turn.",
 "goes": "Armbar",
-"up": "Lock +3."
+"up": "Lock +3.",
+"top": "Triangle",
+"un": "Triangle"
 },
 "angle": {
 "name": "Angle",
@@ -586,7 +663,9 @@ export const TEXT = {
 "feet": "Takes 2 off any hit.",
 "ground": "Takes 2 off any hit, and Lock +1 if you are underneath.",
 "goes": "Surviving underneath",
-"up": "Takes 3 off."
+"up": "Takes 3 off.",
+"top": "Post and Frame",
+"un": "Post and Frame"
 },
 "back-take": {
 "name": "Back Take",
@@ -598,7 +677,10 @@ export const TEXT = {
 "feet": "Go round him: 1 to the body, clinch from behind.",
 "ground": "From half guard or better: you have his back. Holds cost 1 less there.",
 "goes": "Choke",
-"up": "Costs 1."
+"up": "Costs 1.",
+"top": "Take the Back",
+"un": "Back Take",
+"under": "-"
 },
 "choke": {
 "name": "Choke",
@@ -632,7 +714,7 @@ export const TEXT = {
 "type": "Boost",
 "where": "any",
 "feet": "Take any card from the discard pile into your hand. Once a turn.",
-"ground": "The same.",
+"ground": "Take any card from the discard pile into your hand. Once a turn.",
 "goes": "Armbar and Triangle, again",
 "up": "It costs 1 less this turn."
 },
@@ -644,7 +726,7 @@ export const TEXT = {
 "type": "Boost",
 "where": "any",
 "feet": "+3 breath. Your turn goes on, but you cannot attack with the next card.",
-"ground": "The same.",
+"ground": "+3 breath. Your turn goes on, but you cannot attack with the next card.",
 "goes": "A big hand and an empty tank",
 "up": "+4 breath."
 },
@@ -656,7 +738,7 @@ export const TEXT = {
 "type": "Boost",
 "where": "any",
 "feet": "See all the cards in his hand until your next turn.",
-"ground": "The same.",
+"ground": "See all the cards in his hand until your next turn.",
 "goes": "Feints, Question Mark Kick, knowing when to stop",
 "up": "Costs 0."
 },
@@ -668,7 +750,7 @@ export const TEXT = {
 "type": "Boost",
 "where": "any",
 "feet": "Double your breath. Once a fight.",
-"ground": "The same.",
+"ground": "Double your breath. Once a fight.",
 "goes": "Keep it for the turn you want to finish him",
 "up": "Also take one Winded or Dead Leg off."
 },
@@ -680,7 +762,7 @@ export const TEXT = {
 "type": "Boost",
 "where": "any",
 "feet": "Draw 3 cards. You cannot leave any breath for his turn.",
-"ground": "The same.",
+"ground": "Draw 3 cards. You cannot leave any breath for his turn.",
 "goes": "A turn that ends the fight",
 "up": "Costs 0."
 },
@@ -692,7 +774,7 @@ export const TEXT = {
 "type": "Power",
 "where": "any",
 "feet": "Once a turn, when he stops a card of yours, draw a card.",
-"ground": "The same.",
+"ground": "Once a turn, when he stops a card of yours, draw a card.",
 "goes": "Single Leg, Armbar, Feints",
 "up": "Draw 2."
 },

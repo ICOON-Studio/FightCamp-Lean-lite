@@ -1,43 +1,46 @@
 // One plain line for every thing that happens, from the player's seat (you = the side he plays). null = nothing to say.
 import { TEXT } from './cards_text.mjs';
-const N = id => (id ? TEXT[id].name : null);
+// a card is called what it IS where the men are: Slip on the feet, Frame on the ground (at = 'feet' | 'top' | 'under')
+export const N = (id, at) => (!id ? null : at === 'top' ? TEXT[id].top || TEXT[id].name : at === 'under' ? TEXT[id].un || TEXT[id].name : TEXT[id].name);
 const PL = { guard: 'in guard', side: 'in side control', mount: 'in mount', back: 'on the back' };
 const ZONE = { head: 'to the head', body: 'to the body', legs: 'to the legs' };
-export const HINT = { head: 'He goes for your HEAD', body: 'He goes for your BODY', legs: 'He goes for your LEGS', shot: 'He SHOOTS for a takedown', clinch: 'He reaches to TIE YOU UP', hold: 'He goes for a HOLD', pass: 'He tries to get PAST YOUR LEGS', sweep: 'He tries to ROLL YOU OVER', escape: 'He tries to GET UP' };
+export const HINT = { head: 'He goes for your HEAD', body: 'He goes for your BODY', legs: 'He goes for your LEGS', shot: 'He SHOOTS for a takedown', clinch: 'He reaches to TIE YOU UP', hold: 'He goes for a HOLD', pass: 'He tries to get PAST YOUR LEGS', sweep: 'He tries to ROLL YOU OVER', escape: 'He tries to GET UP', shrimp: 'He SLIDES OUT from under you' };
 // a takedown card used from mount is an elbow: the line says what was thrown, not the card's name
-const HIT = e => (e.kind === 'elbow' && ['double-leg', 'single-leg', 'pass'].includes(e.card) ? 'The elbow' : N(e.card));
+const HIT = e => (e.kind === 'elbow' && ['double-leg', 'single-leg', 'pass'].includes(e.card) && e.at !== 'under' ? 'The elbow' : N(e.card, e.at));
 const KIND = { shot: 'takedown', clinch: 'clinch', hold: 'hold', pass: 'pass', sweep: 'sweep', escape: 'getting up' };
 export function words(e, me, names) {
   const mine = e.w === me, S = mine ? 'You' : names[e.w], V = mine ? names[me === 'A' ? 'B' : 'A'] : 'you', s = mine ? '' : 's', his = mine ? 'your' : 'his', got = k => (mine ? k : k === 'have' ? 'has' : k + 's');
   switch (e.t) {
     case 'round': return `ROUND ${e.n}`;
     case 'turn': return mine ? 'YOUR TURN' : `${S.toUpperCase()}'S TURN`;
-    case 'play': return `${S} play${s} ${N(e.id)}${e.cost ? ` (${e.cost} breath)` : ' (free)'}.`;
+    case 'play': return `${S} play${s} ${N(e.id, e.where)}${e.cost ? ` (${e.cost} breath)` : ' (free)'}.`;
     case 'try': return `${S} tr${mine ? 'y' : 'ies'} to get up (${e.cost} breath).`;
-    case 'answer': return `${S} answer${s} with ${N(e.id)}.`;
-    case 'cover': { const h = e.hard ? ' hard' : '', b = ` (${e.cost} breath).`, him = mine ? 'him' : 'you';
-      return { hold: `${S} pull${s} free${b}`, shot: `${S} resist${s} the takedown${h}${b}`, clinch: `${S} push${mine ? '' : 'es'} ${him} off${h}${b}`, escape: `${S} hold${s} ${him} down${h}${b}`, pass: `${S} block${s} ${him}${h}${b}`, sweep: `${S} fight${s} the roll${h}${b}` }[e.kind] || `${S} cover${s} up (1 breath): 1 less damage.`; }
+    case 'answer': return `${S} answer${s} with ${N(e.id, e.at)}.`;
+    case 'cover': { const h = e.hard ? ' hard' : '', b = ` (${e.cost} breath).`, him = mine ? 'him' : 'you', tr = `${S} ${mine ? 'try' : 'tries'} to`;
+      return { hold: `${S} pull${s} free${b}`, shot: `${S} resist${s} the takedown${h}${b}`, clinch: `${tr} push ${him} off${b}`, escape: `${tr} hold ${him} down${b}`, pass: `${tr} block ${him}${b}`, sweep: `${tr} keep ${his} balance${b}` }[e.kind] || `${S} cover${s} up (1 breath): 1 less damage.`; }
     case 'fooled': return e.trick ? `${S} went for the legs: the kick goes high.` : `${N(e.id)} was the wrong answer.`;
-    case 'late': return `${N(e.id)} comes too late.`;
+    case 'late': return `${N(e.id, e.at)} comes too late.`;
     case 'hit': return e.dmg ? `${HIT(e)} lands: ${e.dmg} ${ZONE[e.zone]}${e.crit ? '. CLEAN HIT, half as hard again' : ''}.` : `${HIT(e)} lands on the guard: no damage.`;
     case 'hurt': return e.why === 'cut' ? `${mine ? 'Your' : 'His'} cut bleeds: ${e.n}.` : e.why === 'slam' ? `${S} hit${s} the mat: ${e.n} to the body.` : e.why === 'counter' ? `The counter lands: ${e.n} to the head.` : null;
-    case 'stop': { const what = e.kind === 'elbow' && HIT(e) !== N(e.card) ? 'elbow' : e.card && e.kind !== 'pass' ? N(e.card) : KIND[e.kind]; return `${S} stop${s} the ${what}${e.clean ? '. Clean: the turn is over' : ''}.`; }
+    case 'stop': { const what = e.kind === 'elbow' && HIT(e) === 'The elbow' ? 'elbow' : e.card && e.kind !== 'pass' ? N(e.card, e.at) : KIND[e.kind]; return `${S} stop${s} the ${what}${e.clean ? '. Clean: the turn is over' : ''}.`; }
     case 'sure': return e.kind === 'set' ? null : `${mine ? 'He' : 'You'} cannot answer this one.`;
     case 'draw': return mine ? `You draw ${e.n === 1 ? N(e.ids[0]) : e.n + ' cards'}.` : null;
     case 'breath': return e.why === 'turn' ? `${S} get${s} ${e.n} breath back.` : ['step', 'getup', 'break', 'feint', 'cradle'].includes(e.why) ? null : e.n > 0 ? `${S} get${s} ${e.n} breath back.` : `${S} lose${s} ${-e.n} breath.`;
     case 'mark': return `${S} ${got('have')} ${e.k === 'dead' ? 'a Dead Leg' : 'been Winded'} (${e.at}).`;
     case 'lock': return e.n > 0 ? `The Lock on ${mine ? 'you' : S} goes up to ${e.at} of 6.` : `The Lock on ${mine ? 'you' : S} goes down to ${e.at}.`;
-    case 'ground': return e.why === 'up' || e.why === 'back' ? `${S} move${s} up: ${PL[e.place]}.` : e.why === 'hips' ? `Back to guard.` : `${S} land${s} on top, ${PL[e.place]}.`;
+    case 'ground': return e.why === 'up' || e.why === 'back' ? `${S} move${s} up: ${PL[e.place]}.` : e.why === 'hips' ? `Back to guard.` : e.why === 'shrimp' ? `${mine ? 'He slides' : 'You slide'} out: ${PL[e.place]}.` : `${S} land${s} on top, ${PL[e.place]}.`;
     case 'stand': return e.why === 'letup' ? `${S} let${s} ${mine ? 'him' : 'you'} up.` : `${S} get${s} back to ${his} feet.`;
     case 'step': return e.d === 'knocked' ? `${S} ${mine ? 'are' : 'is'} knocked back.` : e.w === null ? null : `${S} step${s} ${e.d === 'in' ? 'in' : 'out'} (${e.range} range).`;
     case 'clinch': return `${S} tie${s} ${mine ? 'him' : 'you'} up in the clinch.`;
     case 'free': return `${S} break${s} the clinch.`;
-    case 'feint': return e.paid ? `${S} react${s} to the feint (${mine ? 'your' : 'his'} breath pays).` : `${S} do${mine ? '' : 'es'} not react: ${mine ? 'you' : 'he'} cannot answer the next one.`;
+    case 'room': return `${S} make${s} room: getting up costs ${e.n} less this turn.`;
+    case 'feint': if (e.buck) return e.paid ? `${S} ${mine ? 'ride' : 'rides'} it out (${mine ? 'your' : 'his'} breath pays).` : `${S} ${mine ? 'are' : 'is'} off balance: ${mine ? 'you' : 'he'} cannot stop the next get-up.`;
+      return e.paid ? `${S} react${s} to the feint (${mine ? 'your' : 'his'} breath pays).` : `${S} do${mine ? '' : 'es'} not react: ${mine ? 'you' : 'he'} cannot answer the next one.`;
     case 'return': return `${N(e.id)} comes back to ${his} hand, free this turn.`;
     case 'fetch': return mine || e.from === 'disc' ? `${N(e.id)} goes back to ${his} hand.` : `${S} find${s} a kick.`;
     case 'throw': return mine ? `You throw away ${N(e.id)}.` : null;
     case 'snap': return e.id ? `${S} lose${s} ${N(e.id)}.` : `${S} had no answer card to lose.`;
-    case 'liver': return `${S} start${s} the next turn with 2 less breath.`;
+    case 'liver': return `${S} start${s} the next turn with 1 less breath.`;
     case 'push': return `${S} ${mine ? 'are' : 'is'} pushed back. ${mine ? 'Your' : 'His'} next attack costs 1 more.`;
     case 'cut': return `${S} ${mine ? 'are' : 'is'} cut.`;
     case 'fence': return `${S} walk${s} ${mine ? 'him' : 'you'} to the fence.`;

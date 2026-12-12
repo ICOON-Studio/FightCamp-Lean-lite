@@ -15,8 +15,13 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
   Boxer v Wrestler, both ways round; a fighter you make (3 won cards from any style, 6 points, 1 perk).
 - He approved the 61 cards ("Fine as is, build it"). Ten were changed after measuring and playing: Slip, One-Two, Overhand, Double Leg, Single Leg, Ground and Pound,
   Grind, Pass, Mat Return, Heavy Hips; the perk Every Third Punch (1 breath off); Power +1 every 3 points, Fight IQ +1 card every 4.
-- Rules added while playing it by hand: a fresh hand every turn (unused answers stay), an all-out defence for 3 breath, getting up at most 4 (5 under Heavy Hips),
+- Rules added while playing it by hand: a fresh hand every turn (unused answers stay), resisting hard for 3 breath,
   no breath back on the first turn of a round. A man on 0 breath against a grappler can lose 16 in one turn: watch what he says about that.
+- EVERY CARD IS HONEST WHERE THE MAN IS (his "first time i see someone considering a fient while lying on his back"): three versions - on the feet, on top,
+  underneath - each with its own name, words and picture (cards.json 10th field; words.mjs N(id, at); scene.mjs TOPART / LOWART). Underneath, the big punches are
+  Elbow from Below (1 breath, makes Get Up 1 cheaper), the feint is Buck (he pays or cannot stop the get-up), shots become coming up on a leg.
+  Getting up 4 (5 from worse), Liver Shot takes 1 breath, Double Leg 3 damage. Level 4 Boxer v Wrestler 59-41: tune after he has played.
+- A button or label says what the man DOES (his "wtf is everything ?" on a button called Everything).
 - .exe v0.609.33 still plays the OLD fight.
 
 ## HOW IT IS BUILT (all in proto/mmaduel/fight2)

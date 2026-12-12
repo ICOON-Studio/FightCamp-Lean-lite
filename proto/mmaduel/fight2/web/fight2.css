@@ -133,6 +133,7 @@ h1 small, h2 small, h3 small { font: 17px Barlow; letter-spacing: 0; color: var(
 #pick .card:hover { border-color: #fff; }
 #tip { position: absolute; width: 330px; background: #0d1422; border: 2px solid #5a6d92; padding: 10px 14px; pointer-events: none; font-size: 16px; z-index: 7; }
 #tip h4 { font-size: 26px; }
+#tip h4 small { font: 15px Barlow; letter-spacing: 0; color: var(--mut); }
 #tip p { margin: 4px 0; }
 #tip p b { display: block; font-size: 13px; color: var(--mut); }
 #tip .why { color: #ffcf8a; }
