@@ -52,15 +52,14 @@ What one reward is worth to a plain man (90 bouts a row, both men think, noise a
 - Faults found and fixed: a clean Lean Back moved him out of reach without a line; "+" on a stronger card was not explained.
 
 ## Open (next, in this order)
-1. **The cards you can win are weak.** Three won cards are the worst reward for every style, and the Kickboxer's own won cards
-   (Elbow, Question Mark Kick, Thai Clinch, Kick Off the Jab, Conditioned Shins) all measure below zero. This is his "your cards do
-   not seem to ... have any real impact". Rework them, measured with `runlab.mjs won`.
+1. DONE the same day: the cards you can win were reworked (docs/fight2/CARDS_S618.md). Three won cards are now worth about what
+   three stronger cards are (Boxer 59 % v 62 %, Kickboxer 70 % v 72 %); the table and the ladder above are from BEFORE that rework,
+   the new ones are in CARDS_S618.md.
 2. **Read Him is a dud** in three of four starting decks (throwing it out is worth +15 to +25).
 3. **A thin deck is far too strong** (three cards out: 39 % -> 95 %), and answer cards that stay in the hand crowd out attacks.
    The deck rules need a counterweight before decks are built in the career (a floor, or a price for a reshuffle).
-4. The level 4 Kickboxer test fighter holds two cards that measure as a loss (Kick Off the Jab, Superman Punch).
-5. From BALANCE_S618.md, unchanged: level 4 Kickboxer v BJJ 71, plain Kickboxer v Wrestler 27, hits from underneath, uneven perks.
-6. Being held down by the Wrestler (a stopped get-up costs 4 breath and the turn) is the hardest thing for a new player; the
+4. Level 4: BJJ v Wrestler 64, Kickboxer v BJJ 65; plain Kickboxer v Wrestler 27; hits from underneath; uneven perks.
+5. Being held down by the Wrestler (a stopped get-up costs 4 breath and the turn) is the hardest thing for a new player; the
    bots are even at it (Boxer v Wrestler 50), so nothing was changed. His call once he has met the Novice and Amateur Wrestler.
 
 ## How to run it

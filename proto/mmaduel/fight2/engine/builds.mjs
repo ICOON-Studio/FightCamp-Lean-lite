@@ -3,9 +3,9 @@ import { deckOf } from './decks.mjs';
 
 export const POINTS = 6, EXTRAS = 3, STATS = ['power', 'speed', 'tech', 'iq', 'cond'];
 export const BUILDS = {
-  box: { extra: ['one-two', 'liver-shot', 'overhand'], attrs: { power: 0, speed: 2, tech: 2, iq: 0, cond: 2 }, perk: 'Every Third Punch' },
+  box: { extra: ['uppercut', 'liver-shot', 'overhand'], attrs: { power: 0, speed: 0, tech: 2, iq: 0, cond: 4 }, perk: 'Every Third Punch' },
   wres: { extra: ['mat-return', 'heavy-hips', 'second-wind'], attrs: { power: 0, speed: 0, tech: 0, iq: 4, cond: 2 }, perk: 'Chain Wrestler' },
-  kick: { extra: ['kick-off-the-jab', 'superman-punch', 'second-wind'], attrs: { power: 3, speed: 0, tech: 0, iq: 0, cond: 3 }, perk: 'Chopping Wood' },
+  kick: { extra: ['question-mark-kick', 'superman-punch', 'second-wind'], attrs: { power: 3, speed: 1, tech: 2, iq: 0, cond: 0 }, perk: 'Chopping Wood' },
   bjj: { extra: ['switch-the-attack', 'old-trick', 'rubber-guard'], attrs: { power: 0, speed: 2, tech: 2, iq: 0, cond: 2 }, perk: 'Spider' },
 };
 export const fighter = (art, b = BUILDS[art], name = art) => ({ name, art, deck: [...deckOf(art), ...b.extra],

@@ -11,13 +11,13 @@ const pips = (n, max) => Array.from({ length: max }, (_, i) => `<i class="${i < 
 // what the bars show: follows the log while it plays, then is set to the real state
 export const snapMan = f => ({ hp: f.hp, breath: f.breath, dead: f.dead, wind: f.wind, lock: f.lock, rhythm: f.rhythm, cut: f.cut, hand: f.hand.length });
 
-const POWERS = [['hips', 'Heavy Hips', 'Escapes cost 1 more.'], ['rubber', 'Rubber Guard', 'Ground punches hit 1 softer and tighten the Lock.'], ['shins', 'Conditioned Shins', 'Each Dead Leg gives 1 breath.'], ['trick', 'Old Trick', 'A stopped card draws a card.']];
+const POWERS = [['hips', 'Heavy Hips', 'Hits from the top 1 harder, 1 more breath a turn on top, escapes cost 1 more.'], ['rubber', 'Rubber Guard', 'Ground punches hit 1 softer and tighten the Lock.'], ['shins', 'Conditioned Shins', 'Every Low Kick that lands gives 1 breath back.'], ['trick', 'Old Trick', 'Once a turn a stopped card draws a card and gives 1 breath back.']];
 function man(s, v, w) {
   const f = s.f[w], x = v[w], me = w === 'A', marks = [];
   if (x.dead) marks.push(['Dead Leg', x.dead, `Getting up costs ${me ? 'you' : 'him'} ${x.dead} more, a takedown ${Math.min(2, x.dead)} more, and it is easier to resist.`]);
   if (x.wind) marks.push(['Winded', x.wind, `${me ? 'You get' : 'He gets'} ${x.wind} less breath back each turn.`]);
   if (x.lock) marks.push(['Lock', x.lock + ' of 6', 'At 6 it is a tap.']);
-  if (x.cut) marks.push(['Cut', x.cut, 'Bleeds at the start of the turn.']);
+  if (x.cut) marks.push(['Cut', x.cut, `Bleeds ${x.cut} at the start of each of ${me ? 'your' : 'his'} turns, for the rest of the fight.`]);
   if (x.rhythm && f.art === 'box') marks.push(['Rhythm', x.rhythm, 'Punches landed in a row. Lead Hook hits 1 harder for each.']);
   for (const [k, n, t] of POWERS) if (f.powers[k]) marks.push([n, '', t]);
   for (const p of f.perks) marks.push([p, '', 'Perk']);

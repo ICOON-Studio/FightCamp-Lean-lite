@@ -9,14 +9,13 @@ import { makeRng } from './rng.mjs';
 export const BOUTS = 4, PTS = 2, PERK_AT = 3, MAXPT = 6, MINDECK = 9;
 export const RANK = ['Novice', 'Amateur', 'Contender', 'Champion'], MIND = ['novice', 'amateur', 'contender', 'champion'];   // MIND = a bot of bots.mjs
 export const RANKSAYS = ['Plays the first card he sees.', 'Thinks about half of what he does.', 'Thinks nearly every move through.', 'Thinks every move through.'];
-// The cards a run offers: only those measured as a gain for a plain man of that style, his own style's or another's (runlab.mjs won / far,
-// 12 Dec 2026, 90 bouts a card; a card under +2 makes him worse or does nothing). The Kickboxer has none above +1: his list is the
-// least bad three and the rest of his own cards, until his cards are reworked.
+// The cards a run offers: those measured as a gain of 3 points or more for a plain man of that style, his own style's, any style's or
+// another's, best first (runlab.mjs won / far after the S618 card rework, 12 Dec 2026, 120-150 bouts a card, noise about 4 points).
 export const GOOD = {
-  box: ['liver-shot', 'overhand', 'flying-knee', 'question-mark-kick', 'one-two', 'pour-it-on', 'superman-punch', 'second-wind', 'switch-the-attack', 'uppercut'],
-  kick: ['flying-knee', 'second-wind', 'liver-shot', 'elbow', 'conditioned-shins', 'thai-clinch'],
-  wres: ['second-wind', 'switch-the-attack', 'old-trick', 'overhand', 'mat-return', 'liver-shot', 'heavy-hips', 'flying-knee', 'choke'],
-  bjj: ['liver-shot', 'second-wind', 'flying-knee', 'switch-the-attack', 'old-trick', 'choke', 'rubber-guard', 'thai-clinch', 'mat-return', 'corner-advice'] };
+  box: ['switch-the-attack', 'uppercut', 'question-mark-kick', 'liver-shot', 'elbow', 'overhand', 'cradle', 'corner-advice', 'counter-right', 'superman-punch', 'cage-pressure', 'one-two', 'dirty-boxing', 'flying-knee', 'pour-it-on', 'second-wind'],
+  kick: ['kick-off-the-jab', 'counter-right', 'question-mark-kick', 'thai-clinch', 'conditioned-shins', 'second-wind', 'switch-the-attack', 'corner-advice'],
+  wres: ['cage-pressure', 'second-wind', 'switch-the-attack', 'heavy-hips', 'counter-right', 'old-trick', 'thai-clinch', 'body-lock', 'mat-return', 'flying-knee', 'overhand', 'cradle'],
+  bjj: ['switch-the-attack', 'back-take', 'choke', 'corner-advice', 'liver-shot', 'old-trick', 'elbow', 'rubber-guard', 'second-wind', 'question-mark-kick', 'cradle'] };
 const ARTS = ['box', 'kick', 'wres', 'bjj'], NAMES = ['Blake', 'Dario', 'Kessler', 'Okoro', 'Varga', 'Molina', 'Ilves', 'Tanaka'];
 const mix = (r, a) => { for (let i = a.length - 1; i > 0; i--) { const j = r.int(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 

@@ -50,11 +50,11 @@ export function words(e, me, names) {
     case 'feint': if (e.buck) return e.paid ? `${S} ${mine ? 'ride' : 'rides'} it out (${mine ? 'your' : 'his'} breath pays).` : `${S} ${mine ? 'are' : 'is'} off balance: ${mine ? 'you' : 'he'} cannot stop the next get-up.`;
       return e.paid ? `${S} react${s} to the feint (${mine ? 'your' : 'his'} breath pays).` : `${S} do${mine ? '' : 'es'} not react: ${mine ? 'you' : 'he'} cannot answer the next one.`;
     case 'return': return `${N(e.id)} comes back to ${his} hand, free this turn.`;
-    case 'fetch': return mine || e.from === 'disc' ? `${N(e.id)} goes back to ${his} hand.` : `${S} find${s} a kick.`;
+    case 'fetch': return e.from === 'disc' ? `${N(e.id)} goes back to ${his} hand.` : mine ? `You take ${N(e.id)} from your draw pile.` : `${S} take${s} a card from ${his} draw pile.`;
     case 'throw': return mine ? `You throw away ${N(e.id)}.` : null;
     case 'snap': return e.id ? `${S} lose${s} ${N(e.id)}.` : `${S} had no answer card to lose.`;
     case 'liver': return `${S} start${s} the next turn with 1 less breath.`;
-    case 'push': return `${S} ${mine ? 'are' : 'is'} pushed back. ${mine ? 'Your' : 'His'} next attack costs 1 more.`;
+    case 'push': return e.why === 'elbow' ? `${S} ${mine ? 'are' : 'is'} pushed off to mid range.` : `${S} ${mine ? 'are' : 'is'} pushed back. ${mine ? 'Your' : 'His'} next attack costs 1 more.`;
     case 'cut': return `${S} ${mine ? 'are' : 'is'} cut.`;
     case 'fence': return `${S} walk${s} ${mine ? 'him' : 'you'} to the fence.`;
     case 'wait': return `${S} wait${s} for ${mine ? 'him' : 'you'} to get up.`;

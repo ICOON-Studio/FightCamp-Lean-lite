@@ -50,7 +50,7 @@ function check() {
   console.log(bad ? `FAIL: ${bad} of ${n}` : `PASS: ${n} checks of the run`); process.exit(bad ? 1 : 0);
 }
 if (!isMainThread) { for (const j of workerData) parentPort.postMessage({ row: j.row, s: play(j) }); } else {
-  const [mode = 'ladder', x = '40', y = '40'] = process.argv.slice(2), rows = [];
+  const [mode = 'ladder', x = '40', y = '40', only = ''] = process.argv.slice(2), rows = [], pickd = id => !only || only.split(',').includes(id);
   if (mode === 'check') check();
   else if (mode === 'ladder') {
     const N = +x;
@@ -65,9 +65,9 @@ if (!isMainThread) { for (const j of workerData) parentPort.postMessage({ row: j
     const me = x, N = +y, base = deckOf(me), plain = { extra: [], attrs: {}, perk: null }, ids = [...new Set(base)];
     const row = (name, deck) => { for (const him of ARTS.filter(a => a !== me)) rows.push({ name, A: mk(me, plain, deck), B: mk(him, plain) }); };
     row('plain', base);
-    if (mode === 'far') { for (const id of Object.keys(TEXT)) if (!TEXT[id].start && ![me, 'any'].includes(TEXT[id].art)) row('+ ' + TEXT[id].name + ' (' + id + ')', [...base, id]); }
+    if (mode === 'far') { for (const id of Object.keys(TEXT)) if (!TEXT[id].start && ![me, 'any'].includes(TEXT[id].art) && pickd(id)) row('+ ' + TEXT[id].name + ' (' + id + ')', [...base, id]); }
     else if (mode === 'mix') { for (const r of JSON.parse(process.env.ROWS || '[]')) { const d = base.map(id => ({ id, up: false })); for (const id of r.cut || []) d.splice(d.findIndex(c => c.id === id), 1); for (const id of r.up || []) d.find(c => c.id === id && !c.up).up = true; row(r.name, [...d, ...(r.add || [])]); } }
-    else if (mode === 'won') { for (const id of Object.keys(TEXT)) if (!TEXT[id].start && [me, 'any'].includes(TEXT[id].art)) row('+ ' + TEXT[id].name + ' (' + id + ')', [...base, id]); }
+    else if (mode === 'won') { for (const id of Object.keys(TEXT)) if (!TEXT[id].start && [me, 'any'].includes(TEXT[id].art) && pickd(id)) row('+ ' + TEXT[id].name + ' (' + id + ')', [...base, id]); }
     else     for (const id of ids) { const i = base.indexOf(id); row('throw out ' + TEXT[id].name, base.filter((_, k) => k !== i)); row('stronger ' + TEXT[id].name, base.map((c, k) => (k === i ? { id: c, up: true } : c))); }
     run(rows, N, got => { const names = [...new Set(rows.map(r => r.name))], avg = n => Math.round(rows.map((r, k) => [r, got[k]]).filter(([r]) => r.name === n).reduce((a, [, g]) => a + g, 0) / 3), p = avg('plain');
       console.log(`${me}: a plain man against the three plain others, ${N} bouts a style. Plain ${p}%.`);

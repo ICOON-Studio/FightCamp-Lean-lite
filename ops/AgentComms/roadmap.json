@@ -6,10 +6,10 @@
   "id": "S618",
   "owner": "claude",
   "updated": "2026-12-12",
-  "summary": "S618 (12 Dec): the Kickboxer and the BJJ fighter are in the new fight - TEST 3.1 (proto/mmaduel/fight2, board button TRY TEST 3.1, online): all four fighters on the fighter screen, any of the other three as the opponent. Before: Kickboxer beat the Boxer 67 % and lost to the Wrestler 95 %, BJJ won 2-12 % against anyone. Now, 150 bouts a cell, level 4 / plain decks: Boxer v Wrestler 50 / 41, Kickboxer v Boxer 50 / 60, Kickboxer v Wrestler 47 / 27, BJJ v Boxer 51 / 56, BJJ v Wrestler 57 / 46, Kickboxer v BJJ 71 / 55; thinking beats careless play 80-100 % in every pairing. Rules that did it (docs/fight2/BALANCE_S618.md): a Dead Leg taxes takedowns and getting up, not steps; low kick 1; Teep's tax on the next attack only; Check and Lean Back work from your back; Hip Escape catches a kick and puts him down; a stopped Trip pulls guard if you hold Pull Guard; Trip lands in side control; Arm Triangle from the top; the tighter the Lock the dearer to pull free or stand up, and the judges score holds; Squeeze ties him up from close range; resisting a takedown 40 %. 524 + 43 checks, 1,200 random bouts. Played by hand: one whole bout as the Kickboxer v the Wrestler (lost 28-29, 30 damage each) and a round and a half as BJJ v the Boxer; that found four faults (a hint that he reaches to tie you up when he already holds you, a covered low kick 'on the guard', grappling cards with ground names on the feet, a BJJ turn on the feet with nothing to play), all fixed. Two edges left for after his play: level 4 Kickboxer v BJJ 71, plain Kickboxer v Wrestler 27. The Wrestler's level 4 preset now holds Second Wind instead of Body Lock (he was winning 35-40 %). Arena: RUNPROBE2 restarted to write its result, NWMAP1 parked (old fight). LATER THE SAME DAY: he played TEST 3.1 (\"i played it it feels good , however i got wrecked by the wrestler\"). TEST 3.2 is built, measured and online: the page's opponent had always played at full strength (a careless player wins 0-32 % against it, as the Boxer v the Wrestler 5 %), so there are now four opponent levels (Novice, Amateur, Contender, Champion) and a RUN of four bouts: start with the starting deck, after each win one move on the deck (take one of three cards / make one stronger / throw one out), 2 points, a perk at level 3; a lost bout is fought again. Measured (24 bouts a cell and style): a player who thinks wins bout 1 80-92 % and bout 4 42-59 %, a half-careful one 56-85 % down to 26-30 %, a careless one 16-65 % down to 8-22 %. Found by the bench: three cards thrown out take a plain Boxer from 39 % to 95 % (three won cards 52 %, three stronger 67 %), so one card may be thrown out in a run; only cards measured as a gain are offered; the Kickboxer's own won cards all measure below zero and Read Him is a dud (the next work: docs/fight2/RUN_S618.md). Also: every label on a card is explained in its tooltip (his rule), the page opens on a phone. Played by hand as the Boxer: bout 1 won in round 3 with 6 health left, the reward, bout 2 lost 28-29 to the Amateur Wrestler.",
+  "summary": "S618 (12 Dec): the Kickboxer and the BJJ fighter are in the new fight - TEST 3.1 (proto/mmaduel/fight2, board button TRY TEST 3.1, online): all four fighters on the fighter screen, any of the other three as the opponent. Before: Kickboxer beat the Boxer 67 % and lost to the Wrestler 95 %, BJJ won 2-12 % against anyone. Now, 150 bouts a cell, level 4 / plain decks: Boxer v Wrestler 50 / 41, Kickboxer v Boxer 50 / 60, Kickboxer v Wrestler 47 / 27, BJJ v Boxer 51 / 56, BJJ v Wrestler 57 / 46, Kickboxer v BJJ 71 / 55; thinking beats careless play 80-100 % in every pairing. Rules that did it (docs/fight2/BALANCE_S618.md): a Dead Leg taxes takedowns and getting up, not steps; low kick 1; Teep's tax on the next attack only; Check and Lean Back work from your back; Hip Escape catches a kick and puts him down; a stopped Trip pulls guard if you hold Pull Guard; Trip lands in side control; Arm Triangle from the top; the tighter the Lock the dearer to pull free or stand up, and the judges score holds; Squeeze ties him up from close range; resisting a takedown 40 %. 524 + 43 checks, 1,200 random bouts. Played by hand: one whole bout as the Kickboxer v the Wrestler (lost 28-29, 30 damage each) and a round and a half as BJJ v the Boxer; that found four faults (a hint that he reaches to tie you up when he already holds you, a covered low kick 'on the guard', grappling cards with ground names on the feet, a BJJ turn on the feet with nothing to play), all fixed. Two edges left for after his play: level 4 Kickboxer v BJJ 71, plain Kickboxer v Wrestler 27. The Wrestler's level 4 preset now holds Second Wind instead of Body Lock (he was winning 35-40 %). Arena: RUNPROBE2 restarted to write its result, NWMAP1 parked (old fight). LATER THE SAME DAY: he played TEST 3.1 (\"i played it it feels good , however i got wrecked by the wrestler\"). TEST 3.2 is built, measured and online: the page's opponent had always played at full strength (a careless player wins 0-32 % against it, as the Boxer v the Wrestler 5 %), so there are now four opponent levels (Novice, Amateur, Contender, Champion) and a RUN of four bouts: start with the starting deck, after each win one move on the deck (take one of three cards / make one stronger / throw one out), 2 points, a perk at level 3; a lost bout is fought again. Measured (24 bouts a cell and style): a player who thinks wins bout 1 80-92 % and bout 4 42-59 %, a half-careful one 56-85 % down to 26-30 %, a careless one 16-65 % down to 8-22 %. Found by the bench: three cards thrown out take a plain Boxer from 39 % to 95 % (three won cards 52 %, three stronger 67 %), so one card may be thrown out in a run; only cards measured as a gain are offered; the Kickboxer's own won cards all measure below zero and Read Him is a dud (the next work: docs/fight2/RUN_S618.md). Also: every label on a card is explained in its tooltip (his rule), the page opens on a phone. Played by hand as the Boxer: bout 1 won in round 3 with 6 health left, the reward, bout 2 lost 28-29 to the Amateur Wrestler. THEN (his \"make the cards you can win worth taking\"): 19 of the 26 winnable cards reworked and measured one by one (docs/fight2/CARDS_S618.md) - Counter Right meets any attack on the feet, Kick Off the Jab is a free Boost that fetches a kick, Thai Clinch brings a free knee, the Elbow's cut lasts the fight, Back Take works from underneath, and so on. Three won cards are now worth about three stronger ones (Boxer 59 % v 62 %, Kickboxer 70 % v 72 %; before 52 v 67 and 51 v 72); every card is a measured gain for at least one style and the run offers only those. Level 4 table after re-picking the Boxer and the Kickboxer: 49-52 in four pairings, BJJ v Wrestler 64, Kickboxer v BJJ 65. Checks: 550 card checks, 672 run checks, 43, 1,200 bouts.",
   "last_working_commit": "2e190d908",
   "verified_playable": "Builds/FightCamp.exe v0.609.33 (12 Dec 07:43), one turn played by hand in it",
-  "next_action": "He plays TEST 3.2 (the run). Take his faults first. Then rework the cards you can win (weakest reward for every style; the Kickboxer's all below zero; Read Him a dud; a thin deck far too strong) with runlab.mjs as the ruler, then the table edges, then port fight + cards + run to the .exe on today's 3D.",
+  "next_action": "He plays TEST 3.2 (the run, the reworked cards). Take his faults first. Then the open list in CARDS_S618.md / RUN_S618.md (Read Him, the thin-deck rule, the two BJJ pairings), then port fight + cards + run to the .exe on today's 3D.",
   "next_acceptance": "He plays TEST 3.1 and says whether the fight is worth building on.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
@@ -2788,7 +2788,7 @@
    "id": "S618",
    "date": "2026-12-12",
    "model": "Fable 5.2",
-   "summary": "S618 (12 Dec): the Kickboxer and the BJJ fighter are in the new fight - TEST 3.1 (proto/mmaduel/fight2, board button TRY TEST 3.1, online): all four fighters on the fighter screen, any of the other three as the opponent. Before: Kickboxer beat the Boxer 67 % and lost to the Wrestler 95 %, BJJ won 2-12 % against anyone. Now, 150 bouts a cell, level 4 / plain decks: Boxer v Wrestler 50 / 41, Kickboxer v Boxer 50 / 60, Kickboxer v Wrestler 47 / 27, BJJ v Boxer 51 / 56, BJJ v Wrestler 57 / 46, Kickboxer v BJJ 71 / 55; thinking beats careless play 80-100 % in every pairing. Rules that did it (docs/fight2/BALANCE_S618.md): a Dead Leg taxes takedowns and getting up, not steps; low kick 1; Teep's tax on the next attack only; Check and Lean Back work from your back; Hip Escape catches a kick and puts him down; a stopped Trip pulls guard if you hold Pull Guard; Trip lands in side control; Arm Triangle from the top; the tighter the Lock the dearer to pull free or stand up, and the judges score holds; Squeeze ties him up from close range; resisting a takedown 40 %. 524 + 43 checks, 1,200 random bouts. Played by hand: one whole bout as the Kickboxer v the Wrestler (lost 28-29, 30 damage each) and a round and a half as BJJ v the Boxer; that found four faults (a hint that he reaches to tie you up when he already holds you, a covered low kick 'on the guard', grappling cards with ground names on the feet, a BJJ turn on the feet with nothing to play), all fixed. Two edges left for after his play: level 4 Kickboxer v BJJ 71, plain Kickboxer v Wrestler 27. The Wrestler's level 4 preset now holds Second Wind instead of Body Lock (he was winning 35-40 %). Arena: RUNPROBE2 restarted to write its result, NWMAP1 parked (old fight). Later: he played 3.1 (\"it feels good , however i got wrecked by the wrestler\"); TEST 3.2 = four opponent levels + a run of four bouts with rewards (docs/fight2/RUN_S618.md): thinking player 80-92 % at bout 1 to 42-59 % at bout 4; three cards thrown out took a Boxer from 39 % to 95 % so one a run; won cards are the weakest reward (next work). Tooltips explain every card label; the page opens on a phone."
+   "summary": "S618 (12 Dec): the Kickboxer and the BJJ fighter are in the new fight - TEST 3.1 (proto/mmaduel/fight2, board button TRY TEST 3.1, online): all four fighters on the fighter screen, any of the other three as the opponent. Before: Kickboxer beat the Boxer 67 % and lost to the Wrestler 95 %, BJJ won 2-12 % against anyone. Now, 150 bouts a cell, level 4 / plain decks: Boxer v Wrestler 50 / 41, Kickboxer v Boxer 50 / 60, Kickboxer v Wrestler 47 / 27, BJJ v Boxer 51 / 56, BJJ v Wrestler 57 / 46, Kickboxer v BJJ 71 / 55; thinking beats careless play 80-100 % in every pairing. Rules that did it (docs/fight2/BALANCE_S618.md): a Dead Leg taxes takedowns and getting up, not steps; low kick 1; Teep's tax on the next attack only; Check and Lean Back work from your back; Hip Escape catches a kick and puts him down; a stopped Trip pulls guard if you hold Pull Guard; Trip lands in side control; Arm Triangle from the top; the tighter the Lock the dearer to pull free or stand up, and the judges score holds; Squeeze ties him up from close range; resisting a takedown 40 %. 524 + 43 checks, 1,200 random bouts. Played by hand: one whole bout as the Kickboxer v the Wrestler (lost 28-29, 30 damage each) and a round and a half as BJJ v the Boxer; that found four faults (a hint that he reaches to tie you up when he already holds you, a covered low kick 'on the guard', grappling cards with ground names on the feet, a BJJ turn on the feet with nothing to play), all fixed. Two edges left for after his play: level 4 Kickboxer v BJJ 71, plain Kickboxer v Wrestler 27. The Wrestler's level 4 preset now holds Second Wind instead of Body Lock (he was winning 35-40 %). Arena: RUNPROBE2 restarted to write its result, NWMAP1 parked (old fight). Later: he played 3.1 (\"it feels good , however i got wrecked by the wrestler\"); TEST 3.2 = four opponent levels + a run of four bouts with rewards (docs/fight2/RUN_S618.md): thinking player 80-92 % at bout 1 to 42-59 % at bout 4; three cards thrown out took a Boxer from 39 % to 95 % so one a run; won cards are the weakest reward (next work). Tooltips explain every card label; the page opens on a phone. Then his \"make the cards you can win worth taking\": 19 winnable cards reworked and measured (docs/fight2/CARDS_S618.md); three won cards now worth about three stronger ones; level 4 table 49-52 in four pairings, 64 and 65 in the two BJJ ones."
   }
  ],
  "blocked_on_operator": [],
@@ -6006,7 +6006,7 @@
    {
     "id": "FIGHT2",
     "who": "operator, then Claude",
-    "title": "The new fight, TEST 3.2: a run of four bouts where your fighter grows - your play, then the cards you can win made worth taking",
+    "title": "The new fight, TEST 3.2: a run of four bouts, the cards you can win reworked - your play, then your faults fixed one at a time",
     "after": ""
    },
    {
@@ -6967,6 +6967,11 @@
   },
   "done_recently": [
    {
+    "title": "The cards you can win made worth taking: 19 cards reworked, each measured",
+    "who": "Claude",
+    "when": "2026-12-12"
+   },
+   {
     "title": "A run of four bouts (Novice to Champion), rewards after each win, opponent levels: TEST 3.2, measured and played by hand",
     "who": "Claude",
     "when": "2026-12-12"
@@ -6999,11 +7004,6 @@
    {
     "title": "The four new fighters (full decks): the full instrument - premiums, policies, the fixed-plan grid, top plans; tables sent back by message",
     "who": "Claude session \"Test\" on the laptop Impact (Remote Control)",
-    "when": "2026-12-12"
-   },
-   {
-    "title": "Four new fighters with full decks: Muay Thai, Judo, Karate, Sambo (your \"its ok to change the order\")",
-    "who": "Antigravity agy headless (free seat), background job of the S616 session",
     "when": "2026-12-12"
    }
   ],
@@ -7160,6 +7160,10 @@
     },
     {
      "text": "TEST 3.2: the run of four bouts",
+     "who": "claude"
+    },
+    {
+     "text": "Winnable cards reworked, measured",
      "who": "claude"
     }
    ],
@@ -7372,10 +7376,6 @@
     },
     {
      "text": "A run of 4 bouts, new fight",
-     "who": "claude"
-    },
-    {
-     "text": "Rework the cards you can win",
      "who": "claude"
     }
    ],

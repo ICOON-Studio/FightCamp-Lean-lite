@@ -1,5 +1,8 @@
 # The four fighters in the new fight: the table and what changed (S618, 12 Dec 2026)
 
+> LATER THE SAME DAY the cards you can win were reworked and two level 4 test fighters re-picked: the current table is in
+> docs/fight2/CARDS_S618.md (level 4: 49-52 in four pairings, BJJ v Wrestler 64, Kickboxer v BJJ 65). The rules below still hold.
+
 TEST 3.1 = proto/mmaduel/fight2 with the Kickboxer and the BJJ fighter open on the fighter screen.
 Instrument: `node proto/mmaduel/fight2/engine/matrix.mjs 150 '{}' all both` (both men think, sides swap, the same seeds in every row; noise about +-5).
 

@@ -32,3 +32,12 @@ His play of TEST 3.1 -> his faults one at a time -> the two edges and the Wrestl
   Three cards thrown out: a plain Boxer 39 % -> 95 %; three won cards 52 %; so ONE thrown out a run and only measured-gain cards offered.
   The Kickboxer's own won cards all measure below zero; Read Him is a dud in three starting decks.
 - Verdict for the next work: the cards you can win are the weakest reward for every style - rework them with `runlab.mjs won` as the ruler.
+
+## Then: "make the cards you can win worth taking"
+- Ruler: runlab.mjs won / far (one card added to a plain deck, 120-150 bouts, noise about 4 points), mix for sets of three.
+- Why cards were weak, found by watching the bot: Kick Off the Jab was a head punch a Boxer slipped 4 in 10 (a clean stop ends the
+  turn); Counter Right, Dirty Boxing, Cradle, Back Take were dead in most positions; several cost more than a starting card that did more.
+- 19 cards changed (docs/fight2/CARDS_S618.md). Three won cards: Boxer 52 -> 59 %, Kickboxer 51 -> 70 % (three stronger: 62 / 72).
+- Level 4 test fighters re-picked (Boxer, Kickboxer): 49-52 in four pairings; BJJ v Wrestler 64, Kickboxer v BJJ 65 left open.
+- Verdict for later work: a card is judged with the ruler BEFORE it is written into the list; a situational card is a dead card
+  under the fresh-hand rule; power beats speed / technique as a place for points (a Boxer with Power 7 beat the Wrestler 80 %).
