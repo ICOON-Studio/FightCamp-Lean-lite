@@ -109,7 +109,7 @@ export function counts(h, n) { return ['tap', 'ko', 'points', 'draw'].map(k => f
 export function avg(values) { return values.reduce((a, b) => a + b, 0) / values.length; }
 export function averageStats(values) {
   const n = values.reduce((a, x) => a + x.n, 0), wins = values.reduce((a, x) => a + x.wins, 0), losses = values.reduce((a, x) => a + x.losses, 0), draws = values.reduce((a, x) => a + x.draws, 0);
-  return { n, wins, losses, draws, rate: 100 * (wins + draws / 2) / n, ci: ci(wins + draws / 2, n) };
+  return { n, wins, losses, draws, rate: n ? 100 * (wins + draws / 2) / n : 0, ci: ci(wins + draws / 2, n) };
 }
 export function legalPerks(art) { return PERKS.filter(p => p[1] === 'Any' || p[1].split(', ').includes({ box: 'Boxing', kick: 'Kickboxing', wres: 'Wrestling', bjj: 'BJJ' }[art])).map(p => p[0]); }
 export function canonical(b) { return { extra: [...b.extra].sort(), attrs: Object.fromEntries(STATS.map(k => [k, b.attrs[k] || 0])), perk: b.perk }; }
