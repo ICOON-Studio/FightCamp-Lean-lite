@@ -84,6 +84,50 @@
    "title": "The new fight's rules in the game's language (GDScript), matched to the web page move for move - the first step of the new fight in the .exe",
    "brief": "ops/research/TASK_FIGHT2PORT1.md",
    "note": "S619: Arena finished in 35 min (PR 495, 104 fixture bouts, JS replay 0 differences) but could not run Godot. On the PC: log() clash renamed logev, class_name removed, explicit preloads - it compiles (branch fight2port1 ed1d648fc). NEXT: tests/fight2_rules_test.gd fails on per-turn fields read before they exist (f.t.cards: use .get), then tests/fight2_rules_match_test.gd; then port the S619 JS changes (Read Him draws 2, minNew 4, any Wrestler rebalance), re-dump compact fixtures (7.9 MB indented now), add both tests to run_tests.sh."
+  },
+  "TOURNEY2A": {
+   "id": "TOURNEY2A",
+   "status": "running",
+   "seat": "arena",
+   "agent": "Arena (cloud, lite mirror, chat 01a26c5f-f05a-7bdf-92bc-e1b80a0d1520, branch arena/0a0d1520-fightcamp-lean-lite)",
+   "started": "2026-12-13T00:30",
+   "eta": "1-3 h",
+   "title": "A bot tournament on the new fight: the balance at every level, the best build by search, fixed plans, ranked findings",
+   "brief": "ops/research/TASK_TOURNEY2A.md",
+   "note": "S620: measurement only, new files under proto/mmaduel/fight2/engine/tourney2/ + docs/TOURNEY2A_RESULT.md"
+  },
+  "TOURNEY2B_P1": {
+   "id": "TOURNEY2B_P1",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c1, main checkout, own folder docs/tourney2/P1)",
+   "started": "2026-12-13T00:30",
+   "eta": "2-4 h",
+   "title": "AI player P1 plays two runs of the new fight by hand (BJJ first) and lists every moment the screen did not say what happened",
+   "brief": "ops/research/TASK_TOURNEY2B.md",
+   "note": "S620: launch scripts E:/FightCamp/wt_tmp/launch/launch_TOURNEY2B_*.ps1; commits only docs/tourney2/<name> by pathspec, never pushes. An app restart kills the tab: relaunch with the same script."
+  },
+  "TOURNEY2B_P2": {
+   "id": "TOURNEY2B_P2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Sonnet 5.5 console worker (PC, tab c2, main checkout, own folder docs/tourney2/P2)",
+   "started": "2026-12-13T00:30",
+   "eta": "2-4 h",
+   "title": "AI player P2 plays two runs of the new fight by hand (Boxer first) and lists every moment the screen did not say what happened",
+   "brief": "ops/research/TASK_TOURNEY2B.md",
+   "note": "S620: launch scripts E:/FightCamp/wt_tmp/launch/launch_TOURNEY2B_*.ps1; commits only docs/tourney2/<name> by pathspec, never pushes. An app restart kills the tab: relaunch with the same script."
+  },
+  "TOURNEY2B_P3": {
+   "id": "TOURNEY2B_P3",
+   "status": "running",
+   "seat": "cursor",
+   "agent": "Cursor (free plan, model auto, hidden console, main checkout, own folder docs/tourney2/P3)",
+   "started": "2026-12-13T00:38",
+   "eta": "1-3 h",
+   "title": "AI player P3 (Cursor) plays two runs by the WORDS on the screen only (Wrestler first): every moment the text did not say what happened",
+   "brief": "ops/research/TASK_TOURNEY2B.md",
+   "note": "S620, his \"can cursor join ?\". Prompt E:/FightCamp/wt_tmp/launch/TOURNEY2B_P3_prompt.txt, out E:/FightCamp/wt/TOURNEY2B_P3_out.txt. No LOOK score, no phone check; section 6 is words, not a drawing."
   }
  },
  "codex_budget": {

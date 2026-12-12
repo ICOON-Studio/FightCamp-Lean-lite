@@ -1,13 +1,13 @@
 {
  "_note": "SINGLE SOURCE OF TRUTH for the roadmap. The ops board reads this file directly and ROADMAP.md is GENERATED from it by Tools/render_roadmap.py. Do not hand-maintain a second copy anywhere - that is the defect R136/U62 named and it has cost this project eight times.",
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "author": "claude S294",
  "now": {
   "id": "S620",
   "owner": "claude",
   "updated": "2026-12-13",
   "summary": "S620 (13 Dec): his verdict on TEST 3.3: \"i played the v3.3 it plays ok\". THE PORT WORKS: the new fight's rules in GDScript replay the page's bouts move for move (tests/fight2_rules_match_test.gd: 104 bouts, 0 failures; it was 104 of 104 failing - Arena's card files had kicks with no kind, Short Knee in the wrong clinch, Body Lock from underneath, Triangle out of range); card facts are written by the dumper, never typed by hand. Arena then ported the opponent's brain and the run (FIGHT2PORT2) and it passed on the PC as it came: 112 bouts, 7139 picks, 0 failures; 12 runs, 456 calls, 0 failures. TEST 3.4 (page + port): Heavy Hips takes 1 off every hold put on its owner from underneath - level 4 BJJ v Wrestler 77 -> 65 (200 bouts), 62 in the full table, all twelve cells 41-63; 2 off was even (52) but made an Armbar do nothing, a pass shaking 1 Lock off added a point: both dropped. Found playing by hand as the Wrestler: Deep Breath before a hand of attacks kills the turn - the card now warns before it is played. TOURNEY2 briefed in two halves: A = a bot tournament for balance (TASK_TOURNEY2A, Arena), B = AI players play runs by hand for the HUD (TASK_TOURNEY2B, console workers). The new fight is in the critic pack. Write-up: docs/fight2/TEST34_S620.md, docs/FIGHT2PORT1_RESULT.md, docs/FIGHT2PORT2_RESULT.md. His answer to Q-S294-470 (deck changes inside a run): \"for now rewards only and will see later how it goes\".",
-  "last_working_commit": "2e190d908",
+  "last_working_commit": "98026e6df",
   "verified_playable": "Builds/FightCamp.exe v0.609.33 (12 Dec 07:43), one turn played by hand in it",
   "next_action": "Collect TOURNEY2A (Arena) and the TOURNEY2B players when they land: rank their findings, fix what is a defect the same hour, put taste / scope picks to him. Then the .exe plays the new fight: FIGHT2PORT3 = the fight screen in Godot on F2Fight / F2Bots / F2Run (brief it: the page's HUD is the spec; scripts/ui/fight4 is the old screen), split F2Fight.gd first (it is at the 500-line limit). Q-S294-470 answered on the board (13 Dec): \"for now rewards only and will see later how it goes\" - a run changes the deck by rewards only, as built. Open from hand play: the hold box does not say how much Lock taking it adds; the Kickboxer's 1-breath get-up; a thin deck's counterweight.",
   "next_acceptance": "He plays TEST 3.1 and says whether the fight is worth building on.",
@@ -2795,6 +2795,12 @@
    "date": "2026-12-12",
    "model": "Fable 5.2",
    "summary": "S619 (12 Dec): he played TEST 3.2 as BJJ: \"make clear indication for lock-in in the hud . i can't play anything here , is it possible before the fight to remove /add cards from other arts ?\" TEST 3.3 answers it the same hour (proto/mmaduel/fight2, board button, online): the Lock is a six-step bar under the ground position and hold cards show what they add; a turn with no card to play says why (one line, each greyed card, End turn pulses); on the fighter screen the whole deck can be changed for one bout (12 to 18 cards, two of a card, any style); answer cards he kept no longer eat the hand (at least 4 new cards a turn; 5 and 6 measured far too strong for BJJ); Read Him is 1 breath, his hand on show and 2 cards (as it was it cost a plain man 9-20 points of win rate, free or not). That helped the Boxer and BJJ more than the Wrestler (Boxer v Wrestler 66 / 60), so the same day Level Change draws a card and a dead leg resists takedowns better (25, was 10); less breath underneath was measured and dropped (BJJ v Boxer 69 / 80). Table and every measurement: docs/fight2/TEST33_S619.md. Played by hand: BJJ v the Amateur Kickboxer, a tap in round 2. Arena: RUNPROBE2 collected (PR 494, verdict NOT YET, ideas only); FIGHT2PORT1 - the new fight's rules in GDScript - written by Arena in 35 minutes (PR 495), run on the PC: it compiles after three fixes, its tests do not pass yet (branch fight2port1). Board Q-S294-470: deck changes inside a run."
+  },
+  {
+   "id": "S620",
+   "date": "2026-12-13",
+   "model": "Fable 5.2",
+   "summary": "S620 (13 Dec): his verdict on TEST 3.3: \"i played the v3.3 it plays ok\". THE PORT WORKS: the new fight's rules in GDScript replay the page's bouts move for move (tests/fight2_rules_match_test.gd: 104 bouts, 0 failures; it was 104 of 104 failing - Arena's card files had kicks with no kind, Short Knee in the wrong clinch, Body Lock from underneath, Triangle out of range); card facts are written by the dumper, never typed by hand. Arena then ported the opponent's brain and the run (FIGHT2PORT2) and it passed on the PC as it came: 112 bouts, 7139 picks, 0 failures; 12 runs, 456 calls, 0 failures. TEST 3.4 (page + port): Heavy Hips takes 1 off every hold put on its owner from underneath - level 4 BJJ v Wrestler 77 -> 65 (200 bouts), 62 in the full table, all twelve cells 41-63; 2 off was even (52) but made an Armbar do nothing, a pass shaking 1 Lock off added a point: both dropped. Found playing by hand as the Wrestler: Deep Breath before a hand of attacks kills the turn - the card now warns before it is played. TOURNEY2 briefed in two halves: A = a bot tournament for balance (TASK_TOURNEY2A, Arena), B = AI players play runs by hand for the HUD (TASK_TOURNEY2B, console workers). The new fight is in the critic pack. Write-up: docs/fight2/TEST34_S620.md, docs/FIGHT2PORT1_RESULT.md, docs/FIGHT2PORT2_RESULT.md. His answer to Q-S294-470 (deck changes inside a run): \"for now rewards only and will see later how it goes\"."
   }
  ],
  "blocked_on_operator": [],
@@ -5713,7 +5719,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-13",
+  "updated": "2026-12-13 00:37 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6001,10 +6007,28 @@
   },
   "working_now": [
    {
-    "title": "The new fight's bots and the run of four bouts in GDScript, matching the page pick for pick",
-    "who": "Arena (cloud, lite mirror, chat 01a26c4d-936d-793f-aac4-02254971b36f)",
-    "started": "2026-12-13T00:09",
-    "run": "FIGHT2PORT2"
+    "title": "A bot tournament on the new fight: the balance at every level, the best build by search, fixed plans, ranked findings",
+    "who": "Arena (cloud, lite mirror, chat 01a26c5f-f05a-7bdf-92bc-e1b80a0d1520, branch arena/0a0d1520-fightcamp-lean-lite)",
+    "started": "2026-12-13T00:30",
+    "run": "TOURNEY2A"
+   },
+   {
+    "title": "AI player P1 plays two runs of the new fight by hand (BJJ first) and lists every moment the screen did not say what happened",
+    "who": "Opus 5.5 console worker (PC, tab c1, main checkout, own folder docs/tourney2/P1)",
+    "started": "2026-12-13T00:30",
+    "run": "TOURNEY2B_P1"
+   },
+   {
+    "title": "AI player P2 plays two runs of the new fight by hand (Boxer first) and lists every moment the screen did not say what happened",
+    "who": "Sonnet 5.5 console worker (PC, tab c2, main checkout, own folder docs/tourney2/P2)",
+    "started": "2026-12-13T00:30",
+    "run": "TOURNEY2B_P2"
+   },
+   {
+    "title": "AI player P3 (Cursor) plays two runs by the words on the screen only (Wrestler first)",
+    "who": "Cursor (free plan)",
+    "started": "2026-12-13T00:38",
+    "run": "TOURNEY2B_P3"
    }
   ],
   "next": [
@@ -7422,14 +7446,6 @@
     {
      "text": "Tournament on the new fight",
      "who": "claude"
-    },
-    {
-     "text": "Bot tournament (Arena)",
-     "who": "agent"
-    },
-    {
-     "text": "AI players play runs (HUD)",
-     "who": "agent"
     }
    ],
    "session": "S620",
@@ -8064,7 +8080,7 @@
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
- "last_working_commit": "Lean 6a0350166",
+ "last_working_commit": "98026e6df",
  "next_action": "Collect TOURNEY2A (Arena) and the TOURNEY2B players when they land: rank their findings, fix what is a defect the same hour, put taste / scope picks to him. Then the .exe plays the new fight: FIGHT2PORT3 = the fight screen in Godot on F2Fight / F2Bots / F2Run (brief it: the page's HUD is the spec; scripts/ui/fight4 is the old screen), split F2Fight.gd first (it is at the 500-line limit). Q-S294-470 answered on the board (13 Dec): \"for now rewards only and will see later how it goes\" - a run changes the deck by rewards only, as built. Open from hand play: the hold box does not say how much Lock taking it adds; the Kickboxer's 1-breath get-up; a thin deck's counterweight.",
  "next_acceptance": "He plays TEST 3.1 and says whether the fight is worth building on.",
  "superseded_archive": [

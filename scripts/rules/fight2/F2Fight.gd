@@ -195,138 +195,17 @@ static func finish(s: Dictionary, w, how: String) -> void:
 		s.pend = null
 		logev(s, {"t":"over","w":w,"how":how})
 
+static func _turns():
+	return load("res://scripts/rules/fight2/F2Turns.gd")
+
 static func _bell(s: Dictionary) -> void:
-	if s.round > 0:
-		var a: int = int(s.f.A.dmg) + int(s.f.A.ctrl) + 6 * int(s.f.A.downs)
-		var b: int = int(s.f.B.dmg) + int(s.f.B.ctrl) + 6 * int(s.f.B.downs)
-		var gap: int = 8 if absi(a - b) >= 16 else 9
-		if a == b:
-			s.score.append([10, 10])
-		elif a > b:
-			s.score.append([10, gap])
-		else:
-			s.score.append([gap, 10])
-		logev(s, {"t":"bell","score":s.score.back(),"dmg":[s.f.A.dmg,s.f.B.dmg]})
-		if s.round >= s.R.rounds:
-			var ta: int = 0
-			var tb: int = 0
-			for row in s.score:
-				ta += int(row[0])
-				tb += int(row[1])
-			if ta == tb:
-				s.over = {"w":null,"how":"draw","round":s.round,"total":[ta,tb]}
-				s.phase = "over"
-				logev(s, {"t":"over","w":null,"how":"draw","total":[ta,tb]})
-				return
-			finish(s, "A" if ta > tb else "B", "points")
-			s.over.total = [ta, tb]
-			return
-	s.round += 1
-	s.n = 0
-	s.ground = null
-	s.clinch = null
-	s.fence = null
-	s.range = "mid"
-	if s.round > 1:
-		s.first = other(s.first)
-	for w in ["A", "B"]:
-		var f: Dictionary = s.f[w]
-		var opponent: Dictionary = s.f[other(w)]
-		if not has(opponent, "Chopping Wood"):
-			f.dead = 0
-		f.wind = 0
-		f.lock = 0
-		f.rhythm = 0
-		f.dmg = 0
-		f.ctrl = 0
-		f.downs = 0
-		f.chin = false
-		f.shotLast = false
-		f.next = {}
-		f.t = {}
-		f.breath = mini(int(f.max), maxi(int(f.breath), int(s.R.start)) + (2 if attr(f, "cond") >= 10 else 0))
-		var combined: Array = []
-		combined.append_array(f.pile)
-		combined.append_array(f.hand)
-		combined.append_array(f.disc)
-		f.pile = shuffle(s, combined)
-		f.hand = []
-		f.disc = []
-		for card in f.pile:
-			card.erase("off")
-	logev(s, {"t":"round","n":s.round,"first":s.first})
-	draw(s, other(s.first), hand_max(s, s.f[other(s.first)]))
-	start_turn(s, s.first)
+	_turns().bell(s)
 
 static func start_turn(s: Dictionary, w: String) -> void:
-	var f: Dictionary = s.f[w]
-	var opponent: Dictionary = s.f[other(w)]
-	var nx: Dictionary = f.next
-	s.turn = w
-	s.phase = "main"
-	s.pend = null
-	f.next = {}
-	s.n += 1
-	f.t = {"cards":0,"landed":0,"head":0,"last":null,"kicked":false,"shot":false,"free":int(nx.get("freePunch", 0)),"slipCrit":bool(nx.get("slipCrit", false)),"cradle":int(nx.get("cradle", 0)),"dear":int(nx.get("dear", 0))}
-	f.matReturn = false
-	f.reading = false
-	logev(s, {"t":"turn","w":w,"n":s.n})
-	if int(f.cut) != 0:
-		hurt(s, w, int(f.cut), "head", "cut")
-		if s.over != null:
-			return
-	var keep: int = 2 if has(f, "In the Pocket") else 0
-	if f.rhythm > keep:
-		f.rhythm = keep
-	if opponent.lock > 0 and not has(f, "Spider"):
-		add_lock(s, other(w), -1, "slack")
-	if s.n > 1 or int(s.R.slowStart) == 0:
-		var breath: int = int(s.R.back) + step2(attr(f, "cond")) - int(f.wind) - int(nx.get("lessBreath", 0)) - (int(s.R.under) if under(s, w) else 0) + (2 if under(s, w) and has(f, "Comfortable Down There") else 0) + (1 if top(s, w) and int(f.powers.get("hips", 0)) != 0 else 0)
-		gain(s, w, maxi(0, breath), "turn")
-	var want: int = hand_max(s, f) + (1 if top(s, w) and has(f, "Mat Boss") else 0) + int(nx.get("cards", 0))
-	var fresh_cards: int = 0
-	for held in f.hand:
-		if _cards().card_data(held.id).type != "Answer":
-			fresh_cards += 1
-	draw(s, w, maxi(want - f.hand.size(), mini(int(s.R.get("minNew", 0)), want) - fresh_cards), true)
+	_turns().start_turn(s, w)
 
 static func end_turn(s: Dictionary, why: String) -> void:
-	var w: String = s.turn
-	var f: Dictionary = s.f[w]
-	if s.over != null:
-		return
-	for c in f.hand:
-		c.erase("off")
-	if int(s.R.fresh) != 0:
-		var kept: Array = []
-		var discarded: Array = []
-		for c in f.hand:
-			if _cards().card_data(c.id).type == "Answer":
-				kept.append(c)
-			else:
-				discarded.append(c)
-		f.hand = kept
-		f.disc.append_array(discarded)
-	if num(f.t, "cards") >= 6 and has(f, "Crowd Favourite"):
-		f.next.cards = 2
-	if f.t.get("empty", false):
-		f.breath = 0
-	if s.fence != null and s.fence.by == w:
-		var old_turns: int = int(s.fence.turns)
-		s.fence.turns = old_turns - 1
-		if old_turns <= 0:
-			s.fence = null
-	if top(s, w):
-		f.ctrl += int(s.R.ctrl)
-	elif s.clinch == w:
-		f.ctrl += 1
-	f.shotLast = bool(f.t.get("shot", false))
-	f.pour = false
-	logev(s, {"t":"end","w":w,"why":why,"cards":f.t.get("cards"),"breath":f.breath})
-	if s.n >= int(s.R.turns) * 2:
-		_bell(s)
-	else:
-		start_turn(s, other(w))
+	_turns().end_turn(s, why)
 
 static func hurt(s: Dictionary, w: String, n: int, zone: String, why: String) -> void:
 	var f: Dictionary = s.f[w]
