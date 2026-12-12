@@ -547,3 +547,38 @@ duel (a deckbuilder fight). The gym career is SHELVED (dimmed on the title) - do
   have no black plate (readable numbers).
 - LOOK: the MMA kit (own open-finger gloves in the corner colour, bare feet, short trunks) on every move and the ground; the
   waiting fighters between exchanges may still show boxing gear (being re-rendered: MMAGEAR1D).
+
+## Added S620: THE NEW FIGHT (TEST 3.3, 12 Dec) - where this and the Puncher's Chance sections above disagree on the FIGHT, this wins
+The fight was redesigned in S617-S619 and the owner plays it on a web page (proto/mmaduel/fight2; the .exe still shows the old
+one; its rules are ported to GDScript and match the page move for move since S620). His verdicts: TEST 3.1 "it feels good";
+TEST 3.3 "it plays ok".
+- FOUR FIGHTERS, four styles: Boxer, Kickboxer, Wrestler, BJJ. Each has a starting deck of his style's cards + a few shared ones;
+  61 cards in all. No "?" strip, no hidden first punch, no cage: those belonged to the old fight.
+- A BOUT: 3 rounds, each man 3 turns a round. Health 36 (0 = knockout; body or legs can also finish). Breath pays for
+  everything: you start a bout with 7, get 5 back a turn (less when winded or underneath), hold 10 at most.
+- YOUR TURN: a fresh hand of 6 (cards you did not play are used up; ANSWER cards stay for his turn, and you still get at
+  least 4 new cards). Play as many cards as your breath pays for; step in or out (long / mid / close range, 1 breath);
+  end the turn keeping breath to defend with. Card types: Attack, Boost, Answer, Power (stays the whole bout).
+- HIS ATTACK, YOUR ANSWER: every attack waits for the other man: play an Answer card that fits it (75 % to stop it, some
+  always; a clean stop ENDS the attacker's turn and gives the card its extra), cover up (1 breath: a strike does less; a
+  takedown / clinch / escape is resisted on a roll, "resist hard" costs 3 and is likelier), or take it. A feint makes you pay
+  or lose your answer to his next punch.
+- WHERE THE FIGHT IS: on the feet (range matters: a hook needs close, a kick mid), in the clinch, against the fence, or on
+  the ground (guard -> side -> mount / the back; on top you hit harder and score control; underneath you have less breath,
+  big punches become a short elbow, getting up costs breath and can be held down).
+- THE LOCK: holds put Lock on the other man, 0 to 6; at 6 he taps. It slips 1 a turn, covering a hold costs more the higher
+  it is. The HUD shows it as a six-step bar under the ground position.
+- MARKS: a dead leg (low kicks: steps and takedowns suffer), wind (body shots: less breath back), a cut (elbows: bleeds each turn).
+- THE JUDGES: a round goes to the man with more damage + control + 6 a knockdown (10-9, 10-8 on a gap of 16).
+- NUMBERS AND PERKS: Power, Speed, Technique, Fight IQ, Conditioning (4 to 10) and one perk; level 4 test fighters have 3 won
+  cards, 6 points and a perk.
+- A RUN: four bouts against a Novice, an Amateur, a Contender and a Champion (a careless opponent to one who thinks every move
+  through, each better built). After a win: ONE move on your deck (take one of three cards / make a card stronger / throw one
+  out), 2 points, a perk at level 3. A lost bout is fought again.
+- ONE BOUT: pick both fighters and the opponent's level; on the fighter screen your whole deck can be changed for that bout
+  (12 to 18 cards, two of a card, any style).
+- THE SCREEN: the two men in our 3D ring pictures, each man's health / breath / marks, the range or the ground position with
+  the Lock bar, your hand (cost, what it does now, why a grey card is grey), his attack with your answers, the log (always
+  open), one line when no card can be played. No glow; tooltips explain every label on a card.
+- BALANCE as measured (100 bouts a cell, both think): eleven of twelve cells 41-63 %; the level 4 BJJ man beats the Wrestler 79.
+- Documents: docs/fight2/CARDS_S618.md (every card), RUN_S618.md (the run), BALANCE_S618.md, TEST33_S619.md (the last changes).

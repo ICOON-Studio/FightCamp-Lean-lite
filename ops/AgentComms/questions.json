@@ -11742,10 +11742,11 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-470_0_deck_editor.jpg"
       ],
-      "answer": null,
+      "answer": "for now rewards only and will see later how it goes",
       "note": null,
-      "answered_at": null,
-      "seen_by_claude": false
+      "answered_at": "2026-12-12T22:13:33Z",
+      "seen_by_claude": false,
+      "comment_only": true
     }
   ]
 }

@@ -37,5 +37,6 @@
   "tripSide": 1,
   "catch": 1,
   "tripPull": 1,
-  "minNew": 4
+  "minNew": 4,
+  "hipsLock": 1
 }

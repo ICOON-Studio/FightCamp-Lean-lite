@@ -1,7 +1,7 @@
 // What is drawn around the men: both fighters, the place they are in, the log, your hand, this turn's cards, the buttons.
 import { TEXT } from '../engine/cards_text.mjs';
 import { actor, options, cost, blocked, stepCost, getupCost, letupCost, coverCost, coverSays, wrestled, stopPct, answerWhy, top, handMax, has, where as spot } from '../engine/fight.mjs';
-import { peek } from '../engine/peek.mjs';
+import { peek, trap } from '../engine/peek.mjs';
 import { HINT, N } from '../engine/words.mjs';
 import { artOf } from './scene.mjs';
 
@@ -11,7 +11,7 @@ const pips = (n, max) => Array.from({ length: max }, (_, i) => `<i class="${i < 
 // what the bars show: follows the log while it plays, then is set to the real state
 export const snapMan = f => ({ hp: f.hp, breath: f.breath, dead: f.dead, wind: f.wind, lock: f.lock, rhythm: f.rhythm, cut: f.cut, hand: f.hand.length });
 
-const POWERS = [['hips', 'Heavy Hips', 'Hits from the top 1 harder, 1 more breath a turn on top, escapes cost 1 more.'], ['rubber', 'Rubber Guard', 'Ground punches hit 1 softer and tighten the Lock.'], ['shins', 'Conditioned Shins', 'Every Low Kick that lands gives 1 breath back.'], ['trick', 'Old Trick', 'Once a turn a stopped card draws a card and gives 1 breath back.']];
+const POWERS = [['hips', 'Heavy Hips', 'On top: hits 1 harder, 1 more breath a turn, his holds put 1 less Lock on you, his escapes cost 1 more.'], ['rubber', 'Rubber Guard', 'Ground punches hit 1 softer and tighten the Lock.'], ['shins', 'Conditioned Shins', 'Every Low Kick that lands gives 1 breath back.'], ['trick', 'Old Trick', 'Once a turn a stopped card draws a card and gives 1 breath back.']];
 function man(s, v, w) {
   const f = s.f[w], x = v[w], me = w === 'A', marks = [];
   if (x.dead) marks.push(['Dead Leg', x.dead, `Getting up costs ${me ? 'you' : 'him'} ${x.dead} more, a takedown ${Math.min(2, x.dead)} more, and it is easier to resist.`]);
@@ -50,7 +50,7 @@ export function face(s, w, c, o = {}) {
   const lk = p && p.lock ? `<div class="lkb">+${p.lock}<small>${p.lockAt >= s.R.lock ? 'TAP' : `Lock ${p.lockAt - p.lock} to ${p.lockAt}`}</small></div>` : '';
   const big = lk ? lk : p && p.dmg ? `<div class="dm">${p.dmg}${p.crit ? '<small>sure crit</small>' : p.sure ? '<small>no answer</small>' : ''}</div>` : '';
   return `<div class="card ${t.art} ${o.off ? 'off' : ''} ${o.live ? 'live' : ''} ${n < t.cost ? 'cheap' : ''}" ${o.attr || ''} data-u="${c.u}" data-id="${c.id}"><div class="pic" style="background-image:url(${artOf(c.id, at)})"></div><div class="co">${n}</div>${big}
-  <div class="cn">${N(c.id, at)}${c.up ? '+' : ''}</div><div class="ty">${t.type}${!g && !ans && t.where !== '-' && t.where !== 'any' ? ` <i>${t.where}</i>` : ''}</div><div class="tx">${line}</div><div class="help"></div>${o.why ? `<div class="whyno">${esc(o.why)}</div>` : ''}</div>`;
+  <div class="cn">${N(c.id, at)}${c.up ? '+' : ''}</div><div class="ty">${t.type}${!g && !ans && t.where !== '-' && t.where !== 'any' ? ` <i>${t.where}</i>` : ''}</div><div class="tx">${line}</div><div class="help"></div>${o.why ? `<div class="whyno">${esc(o.why)}</div>` : o.warn ? `<div class="whyno warn">${esc(o.warn)}</div>` : ''}</div>`;
 }
 function askBox(s, f, can) {
   const p = s.pend, know = has(f, 'Film Study') || (f.attrs.iq || 4) >= 10;
@@ -83,11 +83,11 @@ export function hud(s, v, U) {
   h += `<button id="stop" class="${main && !opts.some(o => o.k === 'card') ? 'next' : ''}" data-o="end" ${main ? '' : 'disabled'}>End turn<small>${main ? `keep ${f.breath} breath to defend with` : ask ? 'answer him first' : U.turn === 'B' ? 'his turn' : ''}</small></button></div>`;
   // the hand
   const H = f.hand, n = H.length, W = n <= 7 ? 252 : 214, gap = Math.min(W + 12, (1880 - W) / Math.max(1, n - 1)), x0 = 960 - (gap * (n - 1) + W) / 2;
-  h += `<div id="hand" class="${ask ? 'asking' : ''}">${H.map((c, i) => { const ok = opts.some(o => (o.k === 'answer' || o.k === 'card') && o.u === c.u); return face(s, 'A', c, { peek: s.phase === 'main' && s.turn === 'A' ? peek(s, 'A', c) : null, live: ok, off: !ok, why: main && !ok ? blocked(s, 'A', c) : null, attr: `style="left:${(x0 + i * gap).toFixed(0)}px;width:${W}px"` }); }).join('')}</div>`;
+  h += `<div id="hand" class="${ask ? 'asking' : ''}">${H.map((c, i) => { const ok = opts.some(o => (o.k === 'answer' || o.k === 'card') && o.u === c.u); return face(s, 'A', c, { peek: s.phase === 'main' && s.turn === 'A' ? peek(s, 'A', c) : null, live: ok, off: !ok, why: main && !ok ? blocked(s, 'A', c) : null, warn: main && ok ? trap(s, 'A', c) : null, attr: `style="left:${(x0 + i * gap).toFixed(0)}px;width:${W}px"` }); }).join('')}</div>`;
   // a turn with nothing left to play says so, and why (owner S619, a hand of three answers and an Armbar he could not pay: "i can't play anything here")
   if (main && !opts.some(o => o.k === 'card')) {
     const att = H.filter(c => TEXT[c.id].type !== 'Answer'), ans = H.length - att.length, short = att.filter(c => cost(s, 'A', c) > f.breath);
-    const bits = [short.length ? `${short.map(c => `${N(c.id, spot(s, 'A'))} needs ${cost(s, 'A', c)} breath`).join(', ')} and you have ${f.breath}` : att.length ? 'the cards you hold do not work from here (point at one to see why)' : '', ans ? `your ${ans === 1 ? 'answer card is' : ans + ' answer cards are'} for his turn` : ''].filter(Boolean);
+    const bits = [short.length ? `${short.map(c => `${N(c.id, spot(s, 'A'))} needs ${cost(s, 'A', c)} breath`).join(', ')} and you have ${f.breath}` : att.length && f.t.calm ? 'you are catching your breath after Deep Breath, so your attacks wait until next turn' : att.length ? 'the cards you hold do not work from here (point at one to see why)' : '', ans ? `your ${ans === 1 ? 'answer card is' : ans + ' answer cards are'} for his turn` : ''].filter(Boolean);
     h += `<div id="nomove">No card to play now${bits.length ? ': ' + bits.join('; ') : ''}. ${opts.some(o => o.k === 'in' || o.k === 'out') ? 'Step in or out, or end your turn.' : 'End your turn.'}</div>`;
   }
   h += `<div id="piles">${f.pile.length} cards to draw, ${f.disc.length} used, hand of ${handMax(s, f)}</div>`;

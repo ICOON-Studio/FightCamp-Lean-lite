@@ -14,7 +14,10 @@ export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, s
   // S619: answer cards he kept are set aside when his hand is filled, down to a hand of minNew new cards (4 = only a man holding three
   // answers gets one more; 5 and 6 made the styles with many answers far too strong: BJJ v Wrestler 87 and 96, matrix 100)
   // deadStuff 10 -> 25 the same day: a plain Kickboxer beat the Wrestler 30 % of the time, 41 % now
-  minNew: 4 };
+  minNew: 4,
+  // S620: Heavy Hips also blunts a hold put on from underneath by this much (level 4 BJJ v Wrestler 77 -> 65 at 1, 52 at 2; at 2 an
+  // Armbar from underneath does nothing, so 1). Measured and dropped: a pass on top shaking 1 Lock off (70 alone, 64 with this)
+  hipsLock: 1 };
 export const other = w => (w === 'A' ? 'B' : 'A');
 export const PLACES = ['guard', 'side', 'mount', 'back'];
 export const log = (s, e) => { e.round = s.round; s.log.push(e); return e; };
@@ -55,8 +58,11 @@ export function draw(s, w, n, refill = false) {
 export function gain(s, w, n, why) { const f = s.f[w], b = f.breath; f.breath = Math.max(0, Math.min(f.max, b + n)); if (f.breath !== b) log(s, { t: 'breath', w, n: f.breath - b, why }); return f.breath - b; }
 export function mark(s, w, k, n) { const f = s.f[w], b = f[k]; f[k] = Math.min(3, b + n); if (f[k] !== b) log(s, { t: 'mark', w, k, n: f[k] - b, at: f[k] }); return f[k] - b; }
 export function addLock(s, on, n, why) {
-  const f = s.f[on], by = s.f[other(on)]; if (n > 0 && attr(by, 'tech') >= 10 && !by.t.double) { by.t.double = 1; n *= 2; }
-  const b = f.lock; f.lock = Math.max(0, Math.min(s.R.lock, b + n)); if (f.lock !== b) log(s, { t: 'lock', w: on, n: f.lock - b, at: f.lock, why });
+  const f = s.f[on], by = s.f[other(on)];
+  let less = 0; if (n > 0 && why === 'hold' && s.R.hipsLock && top(s, on) && f.powers.hips) { less = Math.min(n, s.R.hipsLock); n -= less; }   // Heavy Hips: a heavy man on top is harder to hold
+  if (n > 0 && attr(by, 'tech') >= 10 && !by.t.double) { by.t.double = 1; n *= 2; }
+  const b = f.lock; f.lock = Math.max(0, Math.min(s.R.lock, b + n));
+  if (f.lock !== b || less) log(s, { t: 'lock', w: on, n: f.lock - b, at: f.lock, why, ...(less ? { less } : {}) });   // the log says what Heavy Hips took off
   if (f.lock > b && s.R.lockScore) by.ctrl += (f.lock - b) * s.R.lockScore;   // the judges see a hold being put on
   if (f.lock >= s.R.lock) finish(s, other(on), 'tap');
 }

@@ -18,6 +18,16 @@ export function peek(s, w, card) {
   if (r.p && r.p.crit) out.crit = true;
   return out;
 }
+// A card that would leave him nothing to play although he could pay for more (S620, found playing by hand: Deep Breath before a hand
+// of attacks kills the turn): what to tell him ON the card before he plays it, or null.
+export function trap(s, w, card) {
+  if (blocked(s, w, card)) return null;
+  const now = s.f[w].hand.filter(x => x.u !== card.u && !blocked(s, w, x)); if (!now.length) return null;
+  const { c } = playOut(s, w, card.u); if (c.over || c.turn !== w || c.phase !== 'main') return null;
+  if (c.f[w].hand.some(x => !blocked(c, w, x))) return null;
+  const why = now.map(x => (c.f[w].hand.some(h => h.u === x.u) ? blocked(c, w, x) : null)).find(r => r && !/^Needs \d+ breath/.test(r));
+  return !why ? null : /catching your breath/.test(why) ? 'No other card to play first: after it your attacks wait until next turn.' : 'After it you can play nothing else this turn.';
+}
 // playing `card` first: how every other card in the hand changes. { u: ['1 breath cheaper', '+2 damage', ...] }
 export function helps(s, w, card) {
   const out = {}, f = s.f[w]; if (blocked(s, w, card)) return out;

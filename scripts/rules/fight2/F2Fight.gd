@@ -4,7 +4,6 @@ const MDRng = preload("res://scripts/rules/mmaduel/MDRng.gd")
 
 const PLACES := ["guard", "side", "mount", "back"]
 const WRESTLE := {"shot":["Resist","Resist hard","Go down","to stay on your feet"],"clinch":["Push him off","Push him hard","Let him hold you","to stay free"],"grip":["Fight his grip","Fight it hard","Let him lock his hands","to break his grip"],"escape":["Hold him down","Hold him hard","Let him up","to keep him down"],"pass":["Block him","Block him hard","Let him past","to keep him there"],"sweep":["Keep your balance","Fight the roll","Let him roll you","to stay on top"]}
-const BASE_R := {"health":36,"max":10,"back":5,"hand":6,"rounds":3,"turns":3,"start":7,"stop":75,"crit":10,"kd":9,"lock":6,"fightShot":40,"hang":50,"hard":30,"hardCost":3,"slowStart":1,"fresh":1,"worse":1,"guard":1,"getup":4,"under":2,"ctrl":1,"pow":3,"iq":4,"deadShot":2,"deadStuff":10,"deadStep":0,"lowKick":1,"lockScore":1,"freeUp":1,"lockUp":1,"underHit":0,"kickUnder":1,"topTri":1,"dearOnce":1,"tripSide":1,"catch":1,"tripPull":1}
 
 static func _cards():
 	return load("res://scripts/rules/fight2/F2Cards.gd")
@@ -15,9 +14,10 @@ static func _actions():
 static func rules_data() -> Dictionary:
 	var file := FileAccess.open("res://assets/data/fight2_rules.json", FileAccess.READ)
 	if file == null:
-		return BASE_R.duplicate(true)
+		push_error("FIGHT2: assets/data/fight2_rules.json is missing (node tools/fight2/dump_fixtures.mjs writes it)")
+		return {}
 	var parsed = JSON.parse_string(file.get_as_text())
-	return _int_tree(parsed) if typeof(parsed) == TYPE_DICTIONARY else BASE_R.duplicate(true)
+	return _int_tree(parsed) if typeof(parsed) == TYPE_DICTIONARY else {}
 
 static func _int_tree(value):
 	if typeof(value) == TYPE_DICTIONARY:
@@ -149,13 +149,15 @@ static func mark(s: Dictionary, w: String, key: String, n: int) -> int:
 static func add_lock(s: Dictionary, on: String, n: int, why: String) -> void:
 	var f: Dictionary = s.f[on]
 	var by: Dictionary = s.f[other(on)]
+	var less: int = mini(n, num(s.R, "hipsLock")) if n > 0 and why == "hold" and top(s, on) and num(f.powers, "hips") != 0 else 0
+	n -= less   # Heavy Hips: a heavy man on top is harder to hold
 	if n > 0 and attr(by, "tech") >= 10 and int(by.t.get("double", 0)) == 0:
 		by.t.double = 1
 		n *= 2
 	var before: int = int(f.lock)
 	f.lock = clampi(before + n, 0, int(s.R.lock))
-	if f.lock != before:
-		logev(s, {"t":"lock","w":on,"n":int(f.lock) - before,"at":f.lock,"why":why})
+	if f.lock != before or less != 0:
+		logev(s, {"t":"lock","w":on,"n":int(f.lock) - before,"at":f.lock,"why":why} if less == 0 else {"t":"lock","w":on,"n":int(f.lock) - before,"at":f.lock,"why":why,"less":less})
 	if f.lock > before and int(s.R.lockScore) != 0:
 		by.ctrl += (int(f.lock) - before) * int(s.R.lockScore)
 	if f.lock >= s.R.lock:
@@ -163,8 +165,7 @@ static func add_lock(s: Dictionary, on: String, n: int, why: String) -> void:
 
 static func down(s: Dictionary, w: String, pl: String, why: String) -> void:
 	s.ground = {"top":w,"place":pl}
-	s.clinch = null
-	s.fence = null
+	s.clinch = null; s.fence = null
 	s.range = "close"
 	logev(s, {"t":"ground","w":w,"place":pl,"why":why})
 
@@ -172,13 +173,11 @@ static func stand(s: Dictionary, range: String, why: String, w: String) -> void:
 	s.ground = null
 	s.clinch = null
 	s.range = range
-	s.f.A.lock = 0
-	s.f.B.lock = 0
+	s.f.A.lock = 0; s.f.B.lock = 0
 	logev(s, {"t":"stand","range":range,"why":why,"w":w})
 
 static func tie(s: Dictionary, w: String) -> void:
-	s.f.A.thai = false
-	s.f.B.thai = false
+	s.f.A.thai = false; s.f.B.thai = false
 	s.clinch = w
 	s.range = "close"
 	logev(s, {"t":"clinch","w":w})
