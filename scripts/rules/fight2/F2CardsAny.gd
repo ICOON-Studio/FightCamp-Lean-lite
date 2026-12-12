@@ -10,14 +10,14 @@ static func has_hook(id: String, hook: String) -> bool:
 	return false
 static func can(id: String, s: Dictionary, w: String, c: Dictionary):
 	if id == "superman-punch":
-		if s.ground: return "Only on the feet."
+		if s.ground != null: return "Only on the feet."
 		if s.clinch != null: return "Not in the clinch."
 		return "Too close: it is a leap from range." if s.range == "close" else ""
 	if id == "dirty-boxing":
-		if s.ground: return "Only on the feet."
+		if s.ground != null: return "Only on the feet."
 		return F2Cards.near(s,["close"])
 	if id == "flying-knee":
-		if s.ground: return "Only on the feet."
+		if s.ground != null: return "Only on the feet."
 		return F2Cards.near(s,["mid"])
 	return ""
 static func price(id: String, s: Dictionary, w: String, n: int, c: Dictionary) -> int:
@@ -43,13 +43,13 @@ static func use(id: String, s: Dictionary, w: String, c: Dictionary) -> void:
 		"second-wind":
 			F2Fight.gain(s,w,int(f.breath),"card")
 			if c.up:
-				if f.wind: f.wind -= 1
-				elif f.dead: f.dead -= 1
+				if int(f.wind) != 0: f.wind -= 1
+				elif int(f.dead) != 0: f.dead -= 1
 		"corner-advice": F2Fight.draw(s,w,3 if c.up else 2)
 		"old-trick": f.powers.trick = 2 if c.up else 1
 static func land(id: String, s: Dictionary, w: String, p: Dictionary) -> void:
 	if id == "superman-punch":
-		if not s.ground and s.clinch == null and s.range == "long":
+		if s.ground == null and s.clinch == null and s.range == "long":
 			s.range = "mid"; F2Fight.log(s,{"t":"step","w":null,"d":"in","range":"mid"})
 	elif id == "dirty-boxing":
 		s.f[w].t.dirty = true; F2Fight.draw(s,w,1)
