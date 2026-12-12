@@ -9,8 +9,12 @@ export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, s
   // S618, with the Kickboxer and BJJ in: a Dead Leg makes his takedowns dearer (up to deadShot) and easier to resist (deadStuff), not his steps (deadStep);
   // the judges score a hold (lockScore); pulling free costs 1 more for every 2 Lock (freeUp) and so does standing up out of it (lockUp);
   // hits from underneath are not softened yet (underHit 0: Boxer v Wrestler is being played as it is)
-  deadShot: 2, deadStuff: 10, deadStep: 0, lowKick: 1, lockScore: 1, freeUp: 1, lockUp: 1, underHit: 0,
-  kickUnder: 1, topTri: 1, dearOnce: 1, tripSide: 1, catch: 1, tripPull: 1 };
+  deadShot: 2, deadStuff: 25, deadStep: 0, lowKick: 1, lockScore: 1, freeUp: 1, lockUp: 1, underHit: 0,
+  kickUnder: 1, topTri: 1, dearOnce: 1, tripSide: 1, catch: 1, tripPull: 1,
+  // S619: answer cards he kept are set aside when his hand is filled, down to a hand of minNew new cards (4 = only a man holding three
+  // answers gets one more; 5 and 6 made the styles with many answers far too strong: BJJ v Wrestler 87 and 96, matrix 100)
+  // deadStuff 10 -> 25 the same day: a plain Kickboxer beat the Wrestler 30 % of the time, 41 % now
+  minNew: 4 };
 export const other = w => (w === 'A' ? 'B' : 'A');
 export const PLACES = ['guard', 'side', 'mount', 'back'];
 export const log = (s, e) => { e.round = s.round; s.log.push(e); return e; };
@@ -97,7 +101,9 @@ function startTurn(s, w) {
   if (o.lock > 0 && !has(f, 'Spider')) addLock(s, other(w), -1, 'slack');
   if (s.n > 1 || !s.R.slowStart) gain(s, w, Math.max(0, s.R.back + step2(attr(f, 'cond')) - f.wind - (nx.lessBreath || 0) - (under(s, w) ? s.R.under : 0) + (under(s, w) && has(f, 'Comfortable Down There') ? 2 : 0) + (top(s, w) && f.powers.hips ? 1 : 0)), 'turn');
   const want = handMax(s, f) + (top(s, w) && has(f, 'Mat Boss') ? 1 : 0) + (nx.cards || 0);
-  draw(s, w, want - f.hand.length, true);
+  // answer cards he kept must not eat his turn: with them set aside he holds at least minNew cards (owner S619, three answers in a hand of six:
+  // "i can't play anything here")
+  draw(s, w, Math.max(want - f.hand.length, Math.min(s.R.minNew || 0, want) - f.hand.filter(c => def(c).type !== 'Answer').length), true);
 }
 export function endTurn(s, why) {
   const w = s.turn, f = s.f[w]; if (s.over) return;

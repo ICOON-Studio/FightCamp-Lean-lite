@@ -8,5 +8,6 @@ export const BUILDS = {
   kick: { extra: ['question-mark-kick', 'superman-punch', 'second-wind'], attrs: { power: 3, speed: 1, tech: 2, iq: 0, cond: 0 }, perk: 'Chopping Wood' },
   bjj: { extra: ['switch-the-attack', 'old-trick', 'rubber-guard'], attrs: { power: 0, speed: 2, tech: 2, iq: 0, cond: 2 }, perk: 'Spider' },
 };
-export const fighter = (art, b = BUILDS[art], name = art) => ({ name, art, deck: [...deckOf(art), ...b.extra],
+// b.deck = a whole deck picked by hand on the fighter screen (it replaces the starting deck + the three won cards)
+export const fighter = (art, b = BUILDS[art], name = art) => ({ name, art, deck: b.deck ? [...b.deck] : [...deckOf(art), ...b.extra],
   attrs: Object.fromEntries(STATS.map(k => [k, 4 + (b.attrs[k] || 0)])), perks: b.perk ? [b.perk] : [] });

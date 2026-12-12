@@ -10,11 +10,11 @@ export function playOut(s, w, u) { // a copy of the fight after the card landed,
   return { c, p, log: c.log };
 }
 export function peek(s, w, card) {
-  const d = CARDS[card.id], n = cost(s, w, card), why = blocked(s, w, card), out = { cost: n, base: d.cost, why, dmg: 0, breath: 0, draw: 0, sure: false, crit: false };
+  const d = CARDS[card.id], n = cost(s, w, card), why = blocked(s, w, card), out = { cost: n, base: d.cost, why, dmg: 0, breath: 0, draw: 0, sure: false, crit: false, lock: 0, lockAt: 0 };
   // a card he cannot pay for right now still shows what it would do
   const c = clone(s), f = c.f[w], short = why && n > s.f[w].breath && d.type !== 'Answer'; if (why && !short) return out; if (short) f.breath = f.max;
   const r = playOut(c, w, card.u);
-  for (const e of r.log) { if (e.t === 'hit' && e.w === w) out.dmg += e.dmg; if (e.t === 'hurt' && e.w !== w && e.why === 'slam') out.dmg += e.n; if (e.t === 'breath' && e.w === w) out.breath += e.n; if (e.t === 'draw' && e.w === w) out.draw += e.n; if (e.t === 'sure') out.sure = true; }
+  for (const e of r.log) { if (e.t === 'hit' && e.w === w) out.dmg += e.dmg; if (e.t === 'hurt' && e.w !== w && e.why === 'slam') out.dmg += e.n; if (e.t === 'breath' && e.w === w) out.breath += e.n; if (e.t === 'draw' && e.w === w) out.draw += e.n; if (e.t === 'sure') out.sure = true; if (e.t === 'lock' && e.w !== w && e.n > 0) { out.lock += e.n; out.lockAt = e.at; } }
   if (r.p && r.p.crit) out.crit = true;
   return out;
 }

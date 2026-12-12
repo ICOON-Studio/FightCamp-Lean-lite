@@ -13,11 +13,11 @@ import { STATS } from './builds.mjs';
 import { TEXT, PERKS } from './cards_text.mjs';
 import { rung, RANK, MIND, BOUTS, MINDECK, GOOD, newRun, foe, man, result, take, spend, perk, ready, next, offer } from './run.mjs';
 
-const ARTS = ['box', 'kick', 'wres', 'bjj'];
+const ARTS = ['box', 'kick', 'wres', 'bjj'], RULES = JSON.parse(process.env.RULES || '{}');   // RULES='{"rule":value}' tries a rule on every row
 const mk = (art, b, deck) => ({ art, deck: deck || [...deckOf(art), ...b.extra], attrs: Object.fromEntries(STATS.map(k => [k, 4 + (b.attrs[k] || 0)])), perks: b.perk ? [b.perk] : [] });
 function play({ A, B, pa, pb, i }) {   // A is "our" man; he sits in either corner. 1 = he won, 0.5 = a draw
   const swap = i % 2, [p, q] = swap ? [B, A] : [A, B];
-  const s = bout(p.art, q.art, 1000 + (i >> 1), bots[swap ? pb : pa], bots[swap ? pa : pb], { da: p.deck, db: q.deck, aa: p.attrs, ab: q.attrs, ka: p.perks, kb: q.perks });
+  const s = bout(p.art, q.art, 1000 + (i >> 1), bots[swap ? pb : pa], bots[swap ? pa : pb], { da: p.deck, db: q.deck, aa: p.attrs, ab: q.attrs, ka: p.perks, kb: q.perks, rules: RULES });
   return s.over.w === null ? 0.5 : (s.over.w === 'A') !== !!swap ? 1 : 0;
 }
 function run(rows, N, done) {

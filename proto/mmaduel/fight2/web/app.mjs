@@ -64,7 +64,8 @@ async function show(e, L, i) {
     case 'breath': V.breath = Math.max(0, V.breath + e.n); if (tile && e.why === 'card' && tile.w === e.w) { tile.r = (tile.r ? tile.r + ' ' : '') + '+' + e.n + ' breath'; tile.c = tile.c || 'g'; } draw(); await wait(e.why === 'turn' ? 200 : 170); break;
     case 'draw': V.hand += e.n; draw(); await wait(120); break;
     case 'mark': V[e.k] = e.at; draw(); pop(e.k === 'dead' ? 'DEAD LEG' : 'WINDED', spot(e.w, e.k === 'dead' ? 'legs' : 'body'), 'mk'); await wait(350); break;
-    case 'lock': V.lock = e.at; draw(); if (e.n > 0) { pop('LOCK ' + e.at, spot(e.w, 'body'), 'mk'); await wait(450); } break;
+    case 'lock': V.lock = e.at; draw(); { const row = document.querySelector(e.w === 'B' ? '.lk.lkme' : '.lk.lkhim'); if (row) row.classList.add(e.n > 0 ? 'bump' : 'slip'); }
+      if (e.n > 0) { pop(`LOCK ${e.at} OF ${s.R.lock}`, spot(e.w, 'body'), 'mk'); await wait(450); } else await wait(200); break;
     case 'cut': V.cut = e.n; draw(); await wait(200); break;
     case 'ground': {
       const fall = { shot: 'TAKEDOWN', trip: 'TAKEDOWN', slam: 'SLAM', sprawl: 'SPRAWL', sweep: 'SWEEP', pull: 'PULLS GUARD', matreturn: 'BACK DOWN' }[e.why];
@@ -122,6 +123,7 @@ function labels(c, T, up, card) {
   // a price or a damage number that is not the one in the card's words says why (owner S618: "is headkick cost calculayted correctly ?")
   const cw = costWhy(s, 'A', card), dm = c.querySelector('.dm'), dw = dm ? dmgWhy(s, 'A', card) : [], cap = t => t[0].toUpperCase() + t.slice(1);
   if (cw.why.length && n) out.push([`${n.textContent} breath`, `Normally ${cw.base}. ` + cw.why.map(([k, t]) => `${cap(t)}: ${Math.abs(k)} ${k < 0 ? 'less' : 'more'}`).join('. ') + '.']);
+  const lb = c.querySelector('.lkb'); if (lb) { const to = +(lb.querySelector('small').textContent.match(/to (\d+)/) || [0, s.R.lock])[1]; out.push([`Lock ${lb.firstChild.textContent.trim()}`, `A hold. If it lands his Lock goes to ${to} of ${s.R.lock}; at ${s.R.lock} he taps out. He can pull free for breath: then it does not go up.`]); }
   if (dw.length) out.push([`${dm.firstChild.textContent.trim()} damage`, dw.map(([k, t]) => `${k > 0 ? '+' : ''}${k} from ${t}`).join(', ') + '.']);
   return out.map(([k, v]) => `<p class="lab"><b>${esc(k)}</b>${esc(v)}</p>`).join('');
 }

@@ -86,7 +86,7 @@ const WRES = {
   'ground-and-pound': { art: 'wres', cost: 2, type: 'Attack', kind: (s, w) => (under(s, w) ? 'elbow' : s.ground ? 'punch' : 'knee'), can: s => (s.ground ? null : near(s, 'close')), price: lowCost(), land: (s, w, p) => { if (p.below) room(s, w, 1); },
     attack: (s, w, c) => (under(s, w) ? below(s, w) : s.ground ? { kind: 'punch', zone: 'head', dmg: c.up ? 5 : 4 } : { kind: 'knee', zone: 'body', dmg: 2 }) },
   'grind': boost('wres', 0, (s, w, c) => { if (!s.ground) { gain(s, w, 1, 'card'); return; } if (under(s, w)) { gain(s, w, 1, 'card'); gain(s, other(w), c.up ? -2 : -1, 'grind'); return; } gain(s, w, 2, 'card'); draw(s, w, 1); gain(s, other(w), c.up ? -2 : -1, 'grind'); }, { can: s => (s.ground ? null : near(s, 'close')) }),
-  'level-change': boost('wres', 0, (s, w, c) => { const t = s.f[w].t; t.level = true; t.shotOff = (t.shotOff || 0) + 1; if (c.up) draw(s, w, 1); }, { can: feetOnly }),
+  'level-change': boost('wres', 0, (s, w, c) => { const t = s.f[w].t; t.level = true; t.shotOff = (t.shotOff || 0) + 1; draw(s, w, c.up ? 2 : 1); }, { can: feetOnly }),   // S619: it draws (the Wrestler gained least from Read Him's two cards)
   'pass': { art: 'wres', cost: 2, upCost: 1, type: 'Attack', kind: (s, w) => (under(s, w) ? 'escape' : gk('clinch')(s, w)), can: s => (s.ground ? null : near(s, 'close')), attack: (s, w) => (under(s, w) ? { kind: 'escape', hint: 'shrimp' } : s.ground ? climb(1)(s) : { kind: 'clinch' }),
     land: (s, w, p) => { if (p.kind === 'escape') { const i = place(s); if (i === 0) room(s, w, 2); else { s.ground.place = i === 3 ? 'mount' : i === 2 ? 'side' : 'guard'; log(s, { t: 'ground', w: other(w), place: s.ground.place, why: 'shrimp' }); } return; } if (p.kind === 'pass') up(s, w); if (p.kind !== 'clinch') { draw(s, w, 1); return; } const f = v(s, w), A = f.hand.filter(x => CARDS[x.id].type === 'Answer'); if (!A.length) { log(s, { t: 'snap', w: other(w), id: null }); return; }
       const c = A[randInt(s, A.length)]; f.hand.splice(f.hand.indexOf(c), 1); f.disc.push(c); log(s, { t: 'snap', w: other(w), id: c.id }); } },
@@ -133,7 +133,9 @@ function fed(s, w, id, n) { return s.ground && s.f[w].t['free_' + id] ? 0 : n; }
 
 const ANY = {
   'deep-breath': boost('any', 0, (s, w, c) => { gain(s, w, c.up ? 4 : 3, 'card'); s.f[w].t.calm = true; }),
-  'read-him': boost('any', 1, (s, w) => { s.f[w].reading = true; log(s, { t: 'read', w }); }, { upCost: 0 }),
+  // 1 breath for his hand on show and two new cards: as a card that only showed his hand it cost a plain man 9 to 20 points of win
+  // rate, free or not (S619, runlab mix: the slot in a hand of six is the price); with two cards drawn it is a small gain for every style
+  'read-him': boost('any', 1, (s, w, c) => { s.f[w].reading = true; log(s, { t: 'read', w }); draw(s, w, c.up ? 3 : 2); }),
   'second-wind': boost('any', 0, (s, w, c) => { gain(s, w, s.f[w].breath, 'card'); const f = s.f[w]; if (c.up) { if (f.wind) f.wind--; else if (f.dead) f.dead--; } }, { once: true }),
   'corner-advice': boost('any', 0, (s, w, c) => { draw(s, w, c.up ? 3 : 2); }),
   'old-trick': power('any', 1, (s, w, c) => { s.f[w].powers.trick = c.up ? 2 : 1; }),

@@ -38,7 +38,7 @@
 ["Single Leg",2,2,"Attack","mid, close","Takedown into guard, 1 to the body. If he stops it, it comes back to your hand and costs 0 this turn.","Move one place up. From mount: elbow, 1 to the head.","Level Change. He needs two answers to stop you.","Comes back every time it is stopped.",{"top":"Knee Slice","un":"Come Up on One Leg","under":"Grab a leg and come up: you end on top, in his guard."}],
 ["Ground and Pound",2,2,"Attack","close","Body blows: 2.","4 to the head, +1 for each place above guard.","Pass, Grind","5 to the head.",{"top":"Ground and Pound","un":"Elbow from Below","under":"Elbow from your back: 1 to the head. Your next Get Up this turn costs 1 less.","ft":"Body Blows"}],
 ["Grind",1,0,"Boost","close","Lean on him: +1 breath.","On top: +2 breath and draw a card. He loses 1 breath.","Everything on top","He loses 2 breath.",{"top":"Grind","un":"Hold Him Close","under":"+1 breath, and he loses 1.","ft":"Lean on Him"}],
-["Level Change",1,0,"Boost","feet","Your next shot costs 1 less. Or your next punch hits 2 harder: he does not know which.","-","Double Leg, Overhand","Also draw a card."],
+["Level Change",1,0,"Boost","feet","Your next shot costs 1 less. Or your next punch hits 2 harder: he does not know which. Draw a card.","-","Double Leg, Overhand","Draw 2 cards."],
 ["Pass",1,2,"Attack","close","Snap down: he loses an answer card from his hand.","Move one place up and draw a card. From mount: elbow, 1 to the head, and draw.","Ground and Pound","Costs 1.",{"top":"Pass","un":"Shrimp Out","under":"Slide out from under him: one place better. From guard: your next Get Up this turn costs 2 less.","ft":"Snap Down"}],
 ["Sprawl",1,1,"Answer","-","Stops a takedown. Clean: you land on top in his guard.","Stops him getting up.","Ground and Pound next turn","You land in side control.",{"top":"Sit Heavy","un":"Sprawl","under":"-"}],
 ["Underhook",1,1,"Answer","-","Stops a clinch or a knee. Clean: you have the clinch.","Stops a sweep.","Body Lock","Also +1 breath.",{"top":"Underhook","un":"Underhook","under":"-"}],
@@ -67,7 +67,7 @@
 {"id":"any","name":"Any fighter","engine":"Cards every style can win after a fight. They are the glue between two arts.","turn":[],"turnnote":"",
 "cards":[
 ["Deep Breath",1,0,"Boost","any","+3 breath. Your turn goes on, but you cannot attack with the next card.","+3 breath. Your turn goes on, but you cannot attack with the next card.","A big hand and an empty tank","+4 breath."],
-["Read Him",1,1,"Boost","any","See all the cards in his hand until your next turn.","See all the cards in his hand until your next turn.","Feints, Question Mark Kick, knowing when to stop","Costs 0."],
+["Read Him",1,1,"Boost","any","See all the cards in his hand until your next turn. Draw 2 cards.","See all the cards in his hand until your next turn. Draw 2 cards.","Feints, Question Mark Kick, knowing when to stop","Draw 3 cards."],
 ["Second Wind",0,0,"Boost","any","Double your breath. Once a fight.","Double your breath. Once a fight.","Keep it for the turn you want to finish him","Also take one Winded or Dead Leg off."],
 ["Corner Advice",0,0,"Boost","any","Draw 2 cards.","Draw 2 cards.","A turn you want to make long","Draw 3."],
 ["Old Trick",0,1,"Power","any","Once a turn, when he stops a card of yours, draw a card and get 1 breath back.","Once a turn, when he stops a card of yours, draw a card and get 1 breath back.","Single Leg, Armbar, Feints","Draw 2."],

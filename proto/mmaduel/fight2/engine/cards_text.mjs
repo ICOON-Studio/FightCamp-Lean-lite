@@ -433,10 +433,10 @@ export const TEXT = {
 "cost": 0,
 "type": "Boost",
 "where": "feet",
-"feet": "Your next shot costs 1 less. Or your next punch hits 2 harder: he does not know which.",
+"feet": "Your next shot costs 1 less. Or your next punch hits 2 harder: he does not know which. Draw a card.",
 "ground": "-",
 "goes": "Double Leg, Overhand",
-"up": "Also draw a card."
+"up": "Draw 2 cards."
 },
 "pass": {
 "name": "Pass",
@@ -747,10 +747,10 @@ export const TEXT = {
 "cost": 1,
 "type": "Boost",
 "where": "any",
-"feet": "See all the cards in his hand until your next turn.",
-"ground": "See all the cards in his hand until your next turn.",
+"feet": "See all the cards in his hand until your next turn. Draw 2 cards.",
+"ground": "See all the cards in his hand until your next turn. Draw 2 cards.",
 "goes": "Feints, Question Mark Kick, knowing when to stop",
-"up": "Costs 0."
+"up": "Draw 3 cards."
 },
 "second-wind": {
 "name": "Second Wind",

@@ -71,6 +71,19 @@
    "title": "Your build mapping measured (your \"yes take my mapping with your five changes\"): five attributes, cards that scale, the four fighters as presets, perks as abilities",
    "brief": "ops/research/TASK_NWMAP1.md",
    "note": "S618: stopped at the tool-call limit on 11 Dec 16:49 after step 1 (one commit, 1e118742, on the mirror branch). Measures the old fight; not continued."
+  },
+  "FIGHT2PORT1": {
+   "id": "FIGHT2PORT1",
+   "status": "collecting",
+   "seat": "claude",
+   "agent": "Claude (the PC run of Arena PR 495; branch fight2port1)",
+   "worktree": "",
+   "branch": "fight2port1",
+   "started": "2026-12-12T22:55",
+   "eta": "next session, 1-2 h",
+   "title": "The new fight's rules in the game's language (GDScript), matched to the web page move for move - the first step of the new fight in the .exe",
+   "brief": "ops/research/TASK_FIGHT2PORT1.md",
+   "note": "S619: Arena finished in 35 min (PR 495, 104 fixture bouts, JS replay 0 differences) but could not run Godot. On the PC: log() clash renamed logev, class_name removed, explicit preloads - it compiles (branch fight2port1 ed1d648fc). NEXT: tests/fight2_rules_test.gd fails on per-turn fields read before they exist (f.t.cards: use .get), then tests/fight2_rules_match_test.gd; then port the S619 JS changes (Read Him draws 2, minNew 4, any Wrestler rebalance), re-dump compact fixtures (7.9 MB indented now), add both tests to run_tests.sh."
   }
  },
  "codex_budget": {
