@@ -5,7 +5,7 @@ import { helps } from '../engine/peek.mjs';
 import { think } from '../engine/bots.mjs';
 import { makeRng } from '../engine/rng.mjs';
 import { TEXT } from '../engine/cards_text.mjs';
-import { words, HINT, N } from '../engine/words.mjs';
+import { words, HINT, N, LABEL, RANGE } from '../engine/words.mjs';
 import { fighter, BUILDS } from '../engine/builds.mjs';
 import { Scene } from './scene.mjs';
 import { hud, snapMan, esc, says } from './hud.mjs';
@@ -110,6 +110,14 @@ $('#hud').addEventListener('click', ev => {
   if (!c) return; const u = +c.dataset.u; if (c.dataset.pick) { choose({ k: 'pick', u }); return; }
   const o = options(s).find(x => x.u === u); if (o) choose(o); else { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); }
 });
+// every label printed on the card he points at, with what it means: read off the card itself, so the two cannot disagree
+function labels(c, T) {
+  const out = [[T.type, LABEL[T.type]]], r = c.querySelector('.ty i'), d = c.querySelector('.dm small'), n = c.querySelector('.co');
+  if (r) out.push([r.textContent, RANGE(r.textContent)]);
+  if (d && LABEL[d.textContent]) out.push([d.textContent, LABEL[d.textContent]]);
+  if (c.classList.contains('cheap') && n) out.push([`${n.textContent} breath`, `Cheaper right now: it normally costs ${T.cost}.`]);
+  return out.map(([k, v]) => `<p class="lab"><b>${esc(k)}</b>${esc(v)}</p>`).join('');
+}
 $('#hud').addEventListener('mouseover', ev => {
   const c = ev.target.closest('#hand .card'), t = ev.target.closest('[data-tip]');
   for (const h of document.querySelectorAll('#hand .fed')) { h.classList.remove('fed'); h.querySelector('.help').textContent = ''; }
@@ -117,7 +125,7 @@ $('#hud').addEventListener('mouseover', ev => {
   const card = c && s && s.f.A.hand.find(h => h.u === +c.dataset.u); if (!card) { tip(null); return; }
   const T = TEXT[card.id], [x, y] = inFrame(c), main = s.phase === 'main' && s.turn === 'A', why = main && T.type !== 'Answer' ? blocked(s, 'A', card) : null;
   if (U.live && main) for (const [k, l] of Object.entries(helps(s, 'A', card))) { const n = document.querySelector(`#hand .card[data-u="${k}"]`); if (n) { n.classList.add('fed'); n.querySelector('.help').textContent = l.join(', '); } }
-  const at = where(s, 'A'); tip(`<h4>${N(card.id, at)}${card.up ? '+' : ''}${N(card.id, at) !== T.name ? ` <small>${T.name}</small>` : ''}</h4>${why ? `<p class="why">${esc(why)}</p>` : ''}${[['feet', 'On the feet'], ['top', 'On top'], ['under', 'Underneath']].filter(([k]) => k !== at && says(T, k) !== '-' && says(T, k) !== says(T, at)).map(([k, n]) => `<p><b>${n}${N(card.id, k) !== N(card.id, at) ? ': ' + N(card.id, k) : ''}</b>${esc(says(T, k))}</p>`).join('')}<p><b>Goes with</b>${esc(T.goes)}</p>`, x - 40, y);
+  const at = where(s, 'A'); tip(`<h4>${N(card.id, at)}${card.up ? '+' : ''}${N(card.id, at) !== T.name ? ` <small>${T.name}</small>` : ''}</h4>${why ? `<p class="why">${esc(why)}</p>` : ''}${[['feet', 'On the feet'], ['top', 'On top'], ['under', 'Underneath']].filter(([k]) => k !== at && says(T, k) !== '-' && says(T, k) !== says(T, at)).map(([k, n]) => `<p><b>${n}${N(card.id, k) !== N(card.id, at) ? ': ' + N(card.id, k) : ''}</b>${esc(says(T, k))}</p>`).join('')}${labels(c, T)}<p><b>Goes with</b>${esc(T.goes)}</p>`, x - 40, y);
 });
 $('#hud').addEventListener('mouseleave', () => tip(null));
 addEventListener('keydown', e => {

@@ -4,6 +4,17 @@ import { TEXT } from './cards_text.mjs';
 export const N = (id, at) => (!id ? null : at === 'top' ? TEXT[id].top || TEXT[id].name : at === 'under' ? TEXT[id].un || TEXT[id].name : at === 'feet' ? TEXT[id].ft || TEXT[id].name : TEXT[id].name);
 const PL = { guard: 'in guard', side: 'in side control', mount: 'in mount', back: 'on the back' };
 const ZONE = { head: 'to the head', body: 'to the body', legs: 'to the legs' };
+// what every label printed on a card means, for the tooltip (owner S618: "when you put a label in the card like boost you
+// need to explain what it does in the tooltip")
+export const LABEL = {
+  Attack: 'Aimed at him. He may play an Answer to stop it.',
+  Answer: 'Played in HIS turn, to stop his attack. It stays in your hand when your turn ends.',
+  Boost: 'Works the moment you play it. No Answer stops it.',
+  Power: 'Played once a bout. It does not come back to your deck.',
+  'sure crit': 'This hit is certain to be a big one: half as much damage again.',
+  'no answer': 'He cannot stop this one.' };
+export const RANGE = w => (w === 'clinch' ? 'Only while you hold him in the clinch.' : w === 'feet' ? 'Only standing up.'
+  : `Only from ${w.replace(', ', ' or ')} range. Step in or back to change it.`);
 export const HINT = { head: 'He goes for your HEAD', body: 'He goes for your BODY', legs: 'He goes for your LEGS', shot: 'He SHOOTS for a takedown', clinch: 'He reaches to TIE YOU UP', grip: 'He LOCKS HIS HANDS round you', hold: 'He goes for a HOLD', pass: 'He tries to get PAST YOUR LEGS', sweep: 'He tries to ROLL YOU OVER', escape: 'He tries to GET UP', shrimp: 'He SLIDES OUT from under you' };
 // a takedown card used from mount is an elbow: the line says what was thrown, not the card's name
 const HIT = e => (e.kind === 'elbow' && ['double-leg', 'single-leg', 'pass'].includes(e.card) && e.at !== 'under' ? 'The elbow' : N(e.card, e.at));

@@ -2,7 +2,7 @@
 import { TEXT, PERKS, ATTRS } from '../engine/cards_text.mjs';
 import { deckOf } from '../engine/decks.mjs';
 import { BUILDS, POINTS, EXTRAS, STATS } from '../engine/builds.mjs';
-import { N } from '../engine/words.mjs';
+import { N, LABEL } from '../engine/words.mjs';
 import { artOf } from './scene.mjs';
 import { ARTN, esc, says } from './hud.mjs';
 
@@ -59,7 +59,7 @@ export function buildScreen(host, go) {
   host.onmouseover = ev => {
     const c = ev.target.closest('[data-card]'), d = host.querySelector('#cd'); if (!d || !c) return;
     const t = TEXT[c.dataset.card];
-    d.innerHTML = `<h3>${t.name} <small>${t.cost} breath, ${ARTN[t.art]}</small></h3>${t.feet !== '-' ? `<p><b>On the feet</b>${esc(t.feet)}</p>` : ''}${[['top', 'On top'], ['under', 'Underneath']].filter(([k]) => says(t, k) !== '-').map(([k, n]) => `<p><b>${n}</b>${N(c.dataset.card, k) !== t.name ? N(c.dataset.card, k) + '. ' : ''}${esc(says(t, k))}</p>`).join('')}<p><b>Goes with</b>${esc(t.goes)}</p>`;
+    d.innerHTML = `<h3>${t.name} <small>${t.type}, ${t.cost} breath, ${ARTN[t.art]}</small></h3>${t.feet !== '-' ? `<p><b>On the feet</b>${esc(t.feet)}</p>` : ''}${[['top', 'On top'], ['under', 'Underneath']].filter(([k]) => says(t, k) !== '-').map(([k, n]) => `<p><b>${n}</b>${N(c.dataset.card, k) !== t.name ? N(c.dataset.card, k) + '. ' : ''}${esc(says(t, k))}</p>`).join('')}<p><b>${t.type}</b>${esc(LABEL[t.type])}</p><p><b>Goes with</b>${esc(t.goes)}</p>`;
   };
   paint();
 }

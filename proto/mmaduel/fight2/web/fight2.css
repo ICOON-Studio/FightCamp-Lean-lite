@@ -139,6 +139,7 @@ h1 small, h2 small, h3 small { font: 17px Barlow; letter-spacing: 0; color: var(
 #tip p { margin: 4px 0; }
 #tip p b { display: block; font-size: 13px; color: var(--mut); }
 #tip .why { color: #ffcf8a; }
+#tip .lab b { display: inline; margin-right: 7px; font-size: 14px; color: #9fb4dc; text-transform: capitalize; }
 .pop { position: absolute; font: 74px Bebas; color: var(--dmg); transform: translate(-50%,-50%); -webkit-text-stroke: 2px #0a0a0a; paint-order: stroke; animation: pop 1.2s forwards; }
 .pop.big { font-size: 124px; color: #fff; }
 .pop.grey { font-size: 40px; color: #c8d0dc; }
