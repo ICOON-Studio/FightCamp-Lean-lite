@@ -15,20 +15,20 @@ static func has_hook(id: String, hook: String) -> bool:
 static func can(id: String, s: Dictionary, w: String, c: Dictionary):
 	var other: Dictionary = s.f[F2Fight.other(w)]
 	if id == "trip":
-		if s.ground: return "" if F2Fight.under(s,w) else "A sweep only works from underneath."
+		if s.ground != null: return "" if F2Fight.under(s,w) else "A sweep only works from underneath."
 		return F2Cards.near(s,["close"])
 	if id == "armbar": return F2Cards.near(s,["close"])
 	if id == "triangle":
-		if s.ground:
-			if F2Fight.under(s,w) or (s.R.topTri and F2Fight.place(s) >= 1): return ""
-			return "From on top you need side control or better." if s.R.topTri else "Only from underneath."
+		if s.ground != null:
+			if F2Fight.under(s,w) or (int(s.R.topTri) != 0 and F2Fight.place(s) >= 1): return ""
+			return "From on top you need side control or better." if int(s.R.topTri) != 0 else "Only from underneath."
 		var distance: String = F2Cards.near(s,["close"])
 		if distance == "" or other.shotLast or s.clinch == w: return ""
 		return "Only when he shot at you on his last turn, or when you hold him in the clinch."
-	if id == "squeeze": return "" if s.ground else F2Cards.near(s,["close"])
-	if id == "rubber-guard": return "" if s.ground else "Only on the ground."
+	if id == "squeeze": return "" if s.ground != null else F2Cards.near(s,["close"])
+	if id == "rubber-guard": return "" if s.ground != null else "Only on the ground."
 	if id == "back-take":
-		if s.ground: return "You already have his back." if F2Fight.top(s,w) and s.ground.place == "back" else ""
+		if s.ground != null: return "You already have his back." if F2Fight.top(s,w) and s.ground.place == "back" else ""
 		return F2Cards.near(s,["close"])
 	if id == "choke": return F2Cards.near(s,["close"])
 	if id == "switch-the-attack":
@@ -36,8 +36,8 @@ static func can(id: String, s: Dictionary, w: String, c: Dictionary):
 		return "" if not s.f[w].disc.is_empty() else "Your discard pile is empty."
 	return ""
 static func price(id: String, s: Dictionary, w: String, n: int, c: Dictionary) -> int:
-	if id == "armbar" and s.ground and s.f[w].t.get("free_armbar",false): return 0
-	if id == "triangle" and s.ground and s.f[w].t.get("free_triangle",false): return 0
+	if id == "armbar" and s.ground != null and s.f[w].t.get("free_armbar",false): return 0
+	if id == "triangle" and s.ground != null and s.f[w].t.get("free_triangle",false): return 0
 	return n
 static func kind(id: String, s: Dictionary, w: String, c: Dictionary) -> String:
 	var g: bool = s.ground != null
@@ -45,7 +45,9 @@ static func kind(id: String, s: Dictionary, w: String, c: Dictionary) -> String:
 		"trip": return "sweep" if g else "shot"
 		"armbar","squeeze": return "hold" if g else "clinch"
 		"triangle","choke": return "hold"
-		"back-take": return "clinch" if not g else "sweep" if F2Fight.under(s,w) else "pass"
+		"back-take":
+			if not g: return "clinch"
+			return "sweep" if F2Fight.under(s,w) else "pass"
 	return ""
 static func _hold(n: int, chain: bool = false) -> Dictionary:
 	var p: Dictionary = {"kind":"hold","hint":"hold","lock":n}
@@ -62,7 +64,9 @@ static func attack(id: String, s: Dictionary, w: String, c: Dictionary) -> Dicti
 			var lock_n: int = (3 if c.up else 2) if g else 1
 			return _hold(lock_n,g)
 		"squeeze": return _hold(1 + (1 if v.breath <= 3 else 0) + (2 if c.up else 0)) if g else {"kind":"clinch"}
-		"back-take": return {"kind":"clinch"} if not g else {"kind":"sweep"} if under else {"kind":"pass"}
+		"back-take":
+			if not g: return {"kind":"clinch"}
+			return {"kind":"sweep"} if under else {"kind":"pass"}
 		"choke":
 			var lock: int = (5 if c.up else 4) if g and s.ground.place == "back" and F2Fight.top(s,w) else 2 + (1 if v.lock >= 3 else 0)
 			return _hold(lock)
@@ -71,7 +75,7 @@ static func use(id: String, s: Dictionary, w: String, c: Dictionary) -> void:
 	var f: Dictionary = s.f[w]
 	match id:
 		"angle":
-			if s.ground:
+			if s.ground != null:
 				F2Fight.add_lock(s,F2Fight.other(w),2 if c.up else 1,"angle"); f.t.angle = 1; return
 			if s.clinch == null and s.range != "close":
 				s.range = "mid" if s.range == "long" else "close"
@@ -82,7 +86,7 @@ static func use(id: String, s: Dictionary, w: String, c: Dictionary) -> void:
 			var ids: Array = []
 			for card in f.hand: ids.append(card.u)
 			F2Fight.ask(s,w,"throw",ids,true)
-			if s.pend: s.pend.up = c.up
+			if s.pend != null: s.pend.up = c.up
 		"rubber-guard": f.powers.rubber = 1
 		"switch-the-attack":
 			f.t.switched = true
@@ -90,13 +94,13 @@ static func use(id: String, s: Dictionary, w: String, c: Dictionary) -> void:
 			for card in f.disc:
 				if card.id != "switch-the-attack": ids2.append(card.u)
 			F2Fight.ask(s,w,"disc",ids2)
-			if s.pend: s.pend.off = 2 if c.up else 1
+			if s.pend != null: s.pend.off = 2 if c.up else 1
 static func stops(id: String, s: Dictionary, w: String, p: Dictionary, c: Dictionary) -> bool:
 	match id:
-		"pull-guard": return (p.kind == "shot" or p.kind == "clinch") and not s.ground
+		"pull-guard": return (p.kind == "shot" or p.kind == "clinch") and s.ground == null
 		"hip-escape":
-			if s.ground: return F2Fight.under(s,w) and p.kind in ["pass","punch","elbow"]
-			return p.kind == "kick" and (p.get("zone") == "legs" or (s.R.catch and p.get("zone") == "body"))
+			if s.ground != null: return F2Fight.under(s,w) and p.kind in ["pass","punch","elbow"]
+			return p.kind == "kick" and (p.get("zone") == "legs" or (int(s.R.catch) != 0 and p.get("zone") == "body"))
 		"post-and-frame": return F2Fight.is_strike(p)
 	return false
 static func soft(id: String, s: Dictionary, w: String, p: Dictionary, c: Dictionary):
@@ -109,19 +113,19 @@ static func clean(id: String, s: Dictionary, w: String, p: Dictionary, c: Dictio
 	if id == "pull-guard":
 		F2Fight.down(s,str(p.by),"guard","pull")
 		F2Fight.add_lock(s,str(p.by),3 if c.up else 2,"pull")
-		if not s.over: F2Fight.draw(s,w,2)
+		if s.over == null: F2Fight.draw(s,w,2)
 	elif id == "hip-escape":
-		if not s.ground and s.R.catch:
+		if s.ground == null and int(s.R.catch) != 0:
 			F2Fight.down(s,w,"guard","catch"); return
-		if s.ground and s.ground.place != "guard":
+		if s.ground != null and s.ground.place != "guard":
 			s.ground.place = "guard"
 			F2Fight.log(s,{"t":"ground","w":str(p.by),"place":"guard","why":"hips"})
-		if c.up and s.ground: F2Fight.add_lock(s,str(p.by),1,"card")
+		if c.up and s.ground != null: F2Fight.add_lock(s,str(p.by),1,"card")
 static func land(id: String, s: Dictionary, w: String, p: Dictionary) -> void:
 	var other: String = F2Fight.other(w)
 	match id:
 		"trip":
-			F2Fight.down(s,w,"side" if p.kind == "sweep" or s.R.tripSide else "guard","sweep" if p.kind == "sweep" else "trip")
+			F2Fight.down(s,w,"side" if p.kind == "sweep" or int(s.R.tripSide) != 0 else "guard","sweep" if p.kind == "sweep" else "trip")
 			if p.get("up",false): F2Fight.add_lock(s,other,1,"card")
 		"armbar":
 			if p.kind == "hold": F2Fight.add_lock(s,other,int(p.lock),"hold"); return
@@ -137,14 +141,14 @@ static func land(id: String, s: Dictionary, w: String, p: Dictionary) -> void:
 		"choke": F2Fight.add_lock(s,other,int(p.lock),"hold")
 static func on_stop(id: String, s: Dictionary, w: String, p: Dictionary) -> void:
 	if id == "trip":
-		if not s.R.tripPull or p.kind != "shot" or s.ground: return
+		if int(s.R.tripPull) == 0 or p.kind != "shot" or s.ground != null: return
 		var f: Dictionary = s.f[w]
 		for i in f.hand.size():
 			if f.hand[i].id == "pull-guard":
 				var c: Dictionary = f.hand[i]; f.hand.remove_at(i); f.disc.append(c)
 				F2Fight.log(s,{"t":"pull","w":w}); F2Fight.down(s,F2Fight.other(w),"guard","pull")
 				F2Fight.add_lock(s,F2Fight.other(w),3 if c.up else 2,"pull")
-				if not s.over: F2Fight.draw(s,w,2)
+				if s.over == null: F2Fight.draw(s,w,2)
 				return
 	elif id == "armbar" and p.kind == "hold": s.f[w].t.free_triangle = true
 	elif id == "triangle" and p.kind == "hold": s.f[w].t.free_armbar = true
