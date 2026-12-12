@@ -12,6 +12,7 @@ static func has_hook(id: String, hook: String) -> bool:
 	return false
 static func can(id: String, s: Dictionary, w: String, c: Dictionary):
 	if id == "switch-stance": return F2Cards.feet_only(s)
+	if id in ["head-kick","question-mark-kick"] and s.ground: return "Only on the feet."
 	if id == "elbow": return "" if s.ground else F2Cards.near(s, ["close"])
 	if id == "short-knee":
 		if s.ground: return "" if F2Fight.top(s,w) and F2Fight.place(s) >= 1 else "On the ground it needs side control."
