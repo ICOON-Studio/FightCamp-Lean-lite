@@ -1,0 +1,295 @@
+{
+  "BOUTS": 4,
+  "PTS": 2,
+  "PERK_AT": 3,
+  "MAXPT": 6,
+  "MINDECK": 9,
+  "RANK": [
+    "Novice",
+    "Amateur",
+    "Contender",
+    "Champion"
+  ],
+  "MIND": [
+    "novice",
+    "amateur",
+    "contender",
+    "champion"
+  ],
+  "RANKSAYS": [
+    "Plays by habit, never looks ahead.",
+    "Thinks about a third of his moves through.",
+    "Thinks most of his moves through.",
+    "Thinks every move through."
+  ],
+  "RANKWHY": [
+    "He plays by habit: an attack when he has the breath, an answer now and then, a step in when he is too far. He never looks ahead, so he does not set anything up, does not save breath for your turn on purpose, and walks into the same thing twice.",
+    "About one move in three he thinks through: he tries every move he could make, plays the rest of his turn and your next turn out in his head, and takes the best one. The other two are habit, so he still leaves openings.",
+    "About seven moves in ten he thinks through: he tries every move he could make, plays the rest of his turn and your next turn out in his head, and takes the best one. He keeps breath to answer you, sets his big cards up, and goes where your deck is weak.",
+    "Every move he thinks through: he tries every move he could make, plays the rest of his turn and your next turn out in his head, and takes the best one. He makes no careless move. He still cannot see your hand or the order of the cards: he guesses, as you do."
+  ],
+  "GOOD": {
+    "box": [
+      "switch-the-attack",
+      "uppercut",
+      "question-mark-kick",
+      "liver-shot",
+      "elbow",
+      "overhand",
+      "cradle",
+      "corner-advice",
+      "counter-right",
+      "superman-punch",
+      "cage-pressure",
+      "one-two",
+      "dirty-boxing",
+      "flying-knee",
+      "pour-it-on",
+      "second-wind"
+    ],
+    "kick": [
+      "kick-off-the-jab",
+      "counter-right",
+      "question-mark-kick",
+      "thai-clinch",
+      "conditioned-shins",
+      "second-wind",
+      "switch-the-attack",
+      "corner-advice"
+    ],
+    "wres": [
+      "cage-pressure",
+      "second-wind",
+      "switch-the-attack",
+      "heavy-hips",
+      "counter-right",
+      "old-trick",
+      "thai-clinch",
+      "body-lock",
+      "mat-return",
+      "flying-knee",
+      "overhand",
+      "cradle"
+    ],
+    "bjj": [
+      "switch-the-attack",
+      "back-take",
+      "choke",
+      "corner-advice",
+      "liver-shot",
+      "old-trick",
+      "elbow",
+      "rubber-guard",
+      "second-wind",
+      "question-mark-kick",
+      "cradle"
+    ]
+  },
+  "ARTS": [
+    "box",
+    "kick",
+    "wres",
+    "bjj"
+  ],
+  "NAMES": [
+    "Blake",
+    "Dario",
+    "Kessler",
+    "Okoro",
+    "Varga",
+    "Molina",
+    "Ilves",
+    "Tanaka"
+  ],
+  "POINTS": 6,
+  "EXTRAS": 3,
+  "STATS": [
+    "power",
+    "speed",
+    "tech",
+    "iq",
+    "cond"
+  ],
+  "BUILDS": {
+    "box": {
+      "extra": [
+        "uppercut",
+        "liver-shot",
+        "overhand"
+      ],
+      "attrs": {
+        "power": 0,
+        "speed": 0,
+        "tech": 2,
+        "iq": 0,
+        "cond": 4
+      },
+      "perk": "Every Third Punch"
+    },
+    "wres": {
+      "extra": [
+        "mat-return",
+        "heavy-hips",
+        "second-wind"
+      ],
+      "attrs": {
+        "power": 0,
+        "speed": 0,
+        "tech": 0,
+        "iq": 4,
+        "cond": 2
+      },
+      "perk": "Chain Wrestler"
+    },
+    "kick": {
+      "extra": [
+        "question-mark-kick",
+        "superman-punch",
+        "second-wind"
+      ],
+      "attrs": {
+        "power": 3,
+        "speed": 1,
+        "tech": 2,
+        "iq": 0,
+        "cond": 0
+      },
+      "perk": "Chopping Wood"
+    },
+    "bjj": {
+      "extra": [
+        "switch-the-attack",
+        "old-trick",
+        "rubber-guard"
+      ],
+      "attrs": {
+        "power": 0,
+        "speed": 2,
+        "tech": 2,
+        "iq": 0,
+        "cond": 2
+      },
+      "perk": "Spider"
+    }
+  },
+  "START": {
+    "box": [
+      "jab",
+      "jab",
+      "cross",
+      "cross",
+      "lead-hook",
+      "body-hook",
+      "breathe-behind-the-jab",
+      "shoulder-feint",
+      "slip",
+      "high-guard"
+    ],
+    "kick": [
+      "low-kick",
+      "low-kick",
+      "teep",
+      "teep",
+      "roundhouse",
+      "roundhouse",
+      "head-kick",
+      "switch-stance",
+      "check",
+      "lean-back",
+      "short-knee"
+    ],
+    "wres": [
+      "double-leg",
+      "double-leg",
+      "single-leg",
+      "single-leg",
+      "ground-and-pound",
+      "ground-and-pound",
+      "grind",
+      "level-change",
+      "pass",
+      "sprawl",
+      "underhook"
+    ],
+    "bjj": [
+      "pull-guard",
+      "trip",
+      "trip",
+      "armbar",
+      "armbar",
+      "triangle",
+      "angle",
+      "squeeze",
+      "patience",
+      "hip-escape",
+      "post-and-frame"
+    ],
+    "any": [
+      "deep-breath",
+      "read-him"
+    ]
+  },
+  "TEXT": [
+    "jab",
+    "cross",
+    "lead-hook",
+    "body-hook",
+    "breathe-behind-the-jab",
+    "shoulder-feint",
+    "slip",
+    "high-guard",
+    "one-two",
+    "uppercut",
+    "overhand",
+    "liver-shot",
+    "pour-it-on",
+    "counter-right",
+    "low-kick",
+    "teep",
+    "roundhouse",
+    "head-kick",
+    "switch-stance",
+    "check",
+    "lean-back",
+    "short-knee",
+    "elbow",
+    "question-mark-kick",
+    "thai-clinch",
+    "kick-off-the-jab",
+    "conditioned-shins",
+    "double-leg",
+    "single-leg",
+    "ground-and-pound",
+    "grind",
+    "level-change",
+    "pass",
+    "sprawl",
+    "underhook",
+    "body-lock",
+    "mat-return",
+    "cage-pressure",
+    "heavy-hips",
+    "cradle",
+    "pull-guard",
+    "trip",
+    "armbar",
+    "triangle",
+    "angle",
+    "squeeze",
+    "patience",
+    "hip-escape",
+    "post-and-frame",
+    "back-take",
+    "choke",
+    "rubber-guard",
+    "switch-the-attack",
+    "deep-breath",
+    "read-him",
+    "second-wind",
+    "corner-advice",
+    "old-trick",
+    "superman-punch",
+    "dirty-boxing",
+    "flying-knee"
+  ]
+}
