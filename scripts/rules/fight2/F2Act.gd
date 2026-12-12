@@ -36,16 +36,16 @@ static func options(s: Dictionary) -> Array:
 	for c in f.hand:
 		if F2Fight.blocked(s, w, c) == null:
 			out.append({"k":"card","u":c.u})
-	if f.t.get("cradle", 0):
+	if int(f.t.get("cradle", 0)) != 0:
 		if int(f.breath) >= int(f.t.cradle):
 			out.append({"k":"uncradle"})
-	elif not s.ground:
-		if s.clinch and int(f.breath) >= 2 + int(f.dead):
+	elif s.ground == null:
+		if s.clinch != null and int(f.breath) >= 2 + int(f.dead):
 			out.append({"k":"break"})
-		if not s.clinch and int(f.breath) >= F2Fight.step_cost(s, w):
+		if s.clinch == null and int(f.breath) >= F2Fight.step_cost(s, w):
 			if s.range != "close" and f.t.get("step") != "out":
 				out.append({"k":"in"})
-			if s.range != "long" and f.t.get("step") != "in" and not (s.fence and s.fence.by != w):
+			if s.range != "long" and f.t.get("step") != "in" and not (s.fence != null and s.fence.by != w):
 				out.append({"k":"out"})
 	elif F2Fight.top(s, w):
 		if int(f.breath) >= F2Fight.letup_cost(s, w):
@@ -124,11 +124,11 @@ static func play(s: Dictionary, w: String, c: Dictionary) -> void:
 	if d.art != f.art and d.art != "any":
 		f.t.second = true
 	if d.type == "Attack":
-		if kind == "punch" and f.t.get("free", 0):
+		if kind == "punch" and int(f.t.get("free", 0)) != 0:
 			f.t.free -= 1
 		if kind == "kick":
 			f.t.kickFree = false
-		if s.R.dearOnce:
+		if int(s.R.dearOnce) != 0:
 			f.t.dear = 0
 	if d.get("once", false) or d.type == "Power":
 		f.gone.append(c)
@@ -149,8 +149,8 @@ static func offer(s: Dictionary, w: String, p: Dictionary, c: Dictionary = {}, p
 	p.up = c.get("up", false) if not c.is_empty() else false
 	if not p.has("paid") or p.paid == null:
 		p.paid = paid
-	if not p.get("hint", ""):
-		if p.get("zone", "") != "":
+	if p.get("hint", "") == null or p.get("hint", "") == "":
+		if p.get("zone", "") != null and p.get("zone", "") != "":
 			p.hint = p.zone
 		elif p.kind == "clinch" and s.clinch == w:
 			p.hint = "grip"
@@ -164,12 +164,12 @@ static func offer(s: Dictionary, w: String, p: Dictionary, c: Dictionary = {}, p
 		if not c.is_empty() and int(F2Cards.card_data(c.id).cost) >= 3:
 			p.dmg += maxi(0, floori(float(F2Fight.attr(f, "power") - 4) / float(s.R.pow)))
 		if F2Fight.top(s, w):
-			p.dmg += mini(2, F2Fight.place(s)) + (1 if f.powers.get("hips", 0) else 0)
-		if F2Fight.under(s, other) and s.f[other].powers.get("rubber", 0):
+			p.dmg += mini(2, F2Fight.place(s)) + (1 if int(f.powers.get("hips", 0)) != 0 else 0)
+		if F2Fight.under(s, other) and int(s.f[other].powers.get("rubber", 0)) != 0:
 			p.dmg = maxi(0, int(p.dmg) - 1)
 		if F2Fight.under(s, w) and not p.get("below", false) and int(p.dmg) > 1:
 			p.dmg = maxi(1, int(p.dmg) - int(s.R.underHit))
-	if (p.kind == "punch" or (s.ground and F2Fight.is_strike(p))) and f.t.get("feint", false):
+	if (p.kind == "punch" or (s.ground != null and F2Fight.is_strike(p))) and f.t.get("feint", false):
 		p.sure = true
 		f.t.feint = false
 	if p.kind == "kick" and F2Fight.has(f, "Sniper") and s.range == "long" and not f.t.get("sniped", false):
@@ -184,7 +184,7 @@ static func offer(s: Dictionary, w: String, p: Dictionary, c: Dictionary = {}, p
 		if s.clinch == w and f.get("bodyLock", false):
 			p.sure = true
 			f.bodyLock = false
-	if p.kind == "hold" and f.t.get("angle", 0):
+	if p.kind == "hold" and int(f.t.get("angle", 0)) != 0:
 		p.dearDef = int(p.get("dearDef", 0)) + int(f.t.angle)
 		f.t.angle = 0
 	if p.hint != "feint" and p.get("sure", false):
@@ -239,7 +239,7 @@ static func answer(s: Dictionary, w: String, o: Dictionary) -> Dictionary:
 			return s
 		if F2Cards.has_hook(c.id, "soft") and F2Cards.soft(c.id, s, w, p, c) != false:
 			p.soft = true
-			if not s.over:
+			if s.over == null:
 				land(s, p)
 			return s
 		var pct: int = 100 if d.get("sure", false) else F2Fight.stop_pct(s, w)
@@ -261,7 +261,7 @@ static func stopped(s: Dictionary, p: Dictionary, c: Dictionary, clean: bool) ->
 	F2Fight.log(s, {"t":"stop","w":defender,"by":c.id if not c.is_empty() else null,"card":p.card,"kind":p.kind,"clean":clean,"at":F2Fight.where(s, attacker)})
 	if p.kind == "punch":
 		f.rhythm = 0
-	if f.powers.get("trick", 0) and f.t.get("trick") != s.n:
+	if int(f.powers.get("trick", 0)) != 0 and f.t.get("trick") != s.n:
 		f.t.trick = s.n
 		F2Fight.draw(s, attacker, int(f.powers.trick))
 		F2Fight.gain(s, attacker, 1, "trick")
@@ -269,13 +269,13 @@ static func stopped(s: Dictionary, p: Dictionary, c: Dictionary, clean: bool) ->
 		f.t.chainW = true
 		F2Fight.gain(s, attacker, 2, "chain")
 		clean = false
-	if p.kind == "escape" and s.f[defender].powers.get("hips", 0):
+	if p.kind == "escape" and int(s.f[defender].powers.get("hips", 0)) != 0:
 		F2Fight.gain(s, defender, 1, "hips")
 	if p.get("card") != null and F2Cards.has_hook(str(p.card), "on_stop"):
 		F2Cards.on_stop(str(p.card), s, attacker, p)
 	if not c.is_empty() and F2Cards.has_hook(c.id, "clean") and (clean or F2Cards.card_data(c.id).get("always", false)):
 		F2Cards.clean(c.id, s, defender, p, c)
-	if clean and not s.over:
+	if clean and s.over == null:
 		F2Fight.end_turn(s, "stopped")
 
 static func land(s: Dictionary, p: Dictionary) -> void:
@@ -299,7 +299,7 @@ static func land(s: Dictionary, p: Dictionary) -> void:
 		if n > 0:
 			f.dmg += n
 			F2Fight.hurt(s, defender, n, str(p.zone), "hit")
-			if s.over:
+			if s.over != null:
 				return
 		f.t.landed += 1
 		if p.kind == "punch" and (s.clinch == null or f.t.get("dirty", false) or p.get("card") == "dirty-boxing"):
@@ -311,14 +311,14 @@ static func land(s: Dictionary, p: Dictionary) -> void:
 		if p.zone == "body" and F2Fight.has(f, "Body Snatcher"):
 			F2Fight.gain(s, defender, -1, "snatch")
 			F2Fight.gain(s, attacker, 1, "snatch")
-		if F2Fight.under(s, defender) and victim.powers.get("rubber", 0):
+		if F2Fight.under(s, defender) and int(victim.powers.get("rubber", 0)) != 0:
 			F2Fight.add_lock(s, attacker, 1, "rubber")
-		if crit and not s.ground and F2Fight.attr(f, "power") >= 10 and s.range != "long":
+		if crit and s.ground == null and F2Fight.attr(f, "power") >= 10 and s.range != "long":
 			s.range = "mid" if s.range == "close" else "long"
 			F2Fight.log(s, {"t":"step","w":defender,"d":"knocked","range":s.range})
 		if p.zone == "head":
 			f.t.head += n
-			if not s.ground and int(f.t.head) >= int(s.R.kd) and not f.t.get("kd", false):
+			if s.ground == null and int(f.t.head) >= int(s.R.kd) and not f.t.get("kd", false):
 				F2Fight._knock(s, attacker)
 	f.t.last = p.get("card")
 	if p.kind == "escape" and p.get("card") == null:
@@ -359,7 +359,7 @@ static func pick(s: Dictionary, w: String, o: Dictionary) -> Dictionary:
 			break
 	var card: Dictionary = _find_uid(src, int(o.u))
 	src.remove_at(src.find(card))
-	if p.get("off", 0):
+	if int(p.get("off", 0)) != 0:
 		card.off = -int(p.off)
 	elif p.get("up", false):
 		card.off = -1
