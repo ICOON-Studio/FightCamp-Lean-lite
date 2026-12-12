@@ -15,7 +15,8 @@ export function words(e, me, names) {
     case 'play': return `${S} play${s} ${N(e.id)}${e.cost ? ` (${e.cost} breath)` : ' (free)'}.`;
     case 'try': return `${S} tr${mine ? 'y' : 'ies'} to get up (${e.cost} breath).`;
     case 'answer': return `${S} answer${s} with ${N(e.id)}.`;
-    case 'cover': return { hold: `${S} pull${s} free (${e.cost} breath).`, shot: `${S} fight${s} the takedown (${e.cost} breath).`, clinch: `${S} push${mine ? '' : 'es'} off (${e.cost} breath).`, escape: `${S} hang${s} on (${e.cost} breath).`, pass: `${S} hold${s} ${his} place (${e.cost} breath).`, sweep: `${S} hold${s} ${his} place (${e.cost} breath).` }[e.kind] || `${S} cover${s} up (1 breath): 1 less damage.`;
+    case 'cover': { const h = e.hard ? ' hard' : '', b = ` (${e.cost} breath).`, him = mine ? 'him' : 'you';
+      return { hold: `${S} pull${s} free${b}`, shot: `${S} resist${s} the takedown${h}${b}`, clinch: `${S} push${mine ? '' : 'es'} ${him} off${h}${b}`, escape: `${S} hold${s} ${him} down${h}${b}`, pass: `${S} block${s} ${him}${h}${b}`, sweep: `${S} fight${s} the roll${h}${b}` }[e.kind] || `${S} cover${s} up (1 breath): 1 less damage.`; }
     case 'fooled': return e.trick ? `${S} went for the legs: the kick goes high.` : `${N(e.id)} was the wrong answer.`;
     case 'late': return `${N(e.id)} comes too late.`;
     case 'hit': return e.dmg ? `${HIT(e)} lands: ${e.dmg} ${ZONE[e.zone]}${e.crit ? '. CLEAN HIT, half as hard again' : ''}.` : `${HIT(e)} lands on the guard: no damage.`;

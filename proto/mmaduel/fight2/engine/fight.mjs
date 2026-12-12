@@ -184,14 +184,15 @@ export const isStrike = p => STRIKE.includes(p.kind);
 export const wrestled = p => !isStrike(p) && p.kind !== 'hold' && p.kind !== 'feint';
 export const holdPct = (s, hard) => (s.pend.kind === 'shot' ? s.R.fightShot : s.R.hang) + (hard ? s.R.hard : 0);
 export const coverCost = s => (s.pend.kind === 'hold' ? 2 + (s.pend.dearDef || 0) : 1);
+// the three buttons when he tries to take you down, tie you up, get past your legs, roll you or stand up: what you DO, dearer, and not at all,
+// and the one thing both chances are about (owner S617 on a button called Everything: "wtf is this akward labelling")
+export const WRESTLE = { shot: ['Resist', 'Resist hard', 'Go down', 'to stay on your feet'], clinch: ['Push him off', 'Push him hard', 'Let him hold you', 'to stay free'], escape: ['Hold him down', 'Hold him hard', 'Let him up', 'to keep him down'],
+  pass: ['Block him', 'Block him hard', 'Let him past', 'to keep him there'], sweep: ['Keep your balance', 'Fight the roll', 'Let him roll you', 'to stay on top'] };
 export function coverSays(s) {
   const k = s.pend.kind, r = s.R;
   if (isStrike(s.pend)) return ['Cover up', `${r.guard} less damage`];
   if (k === 'hold') return ['Pull free', 'the Lock does not go up'];
-  if (k === 'shot') return ['Fight the shot', `${holdPct(s)}% to stay on your feet`];
-  if (k === 'clinch') return ['Push him off', `${r.hang}% to stay free`];
-  if (k === 'escape') return ['Hang on', `${r.hang}% to keep him down`];
-  return ['Hold your place', `${r.hang}% to stop it`];
+  const w = WRESTLE[k] || WRESTLE.pass; return [w[0], `${holdPct(s)}% ${w[3]}`, w[1], `${holdPct(s, true)}% ${w[3]}`, w[2]];
 }
 export const critPct = (s, p) => (p.crit ? 100 : s.R.crit + 5 * step2(attr(s.f[p.by], 'tech')));
 
@@ -250,7 +251,7 @@ function answer(s, w, o) {
     return s;
   }
   if (o.k === 'cover' || o.k === 'hard') {
-    const hard = o.k === 'hard', n = hard ? s.R.hardCost : p.kind === 'hold' ? 2 + (p.dearDef || 0) : 1; f.breath -= n; log(s, { t: 'cover', w, kind: p.kind, cost: n });
+    const hard = o.k === 'hard', n = hard ? s.R.hardCost : p.kind === 'hold' ? 2 + (p.dearDef || 0) : 1; f.breath -= n; log(s, { t: 'cover', w, kind: p.kind, cost: n, hard });
     if (isStrike(p)) { p.less = s.R.guard; land(s, p); }
     else if (p.kind === 'hold' || randInt(s, 100) < (p.kind === 'shot' ? s.R.fightShot : s.R.hang) + (hard ? s.R.hard : 0)) stopped(s, p, null, false);
     else land(s, p);

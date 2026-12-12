@@ -1,6 +1,6 @@
 // What is drawn around the men: both fighters, the place they are in, the log, your hand, this turn's cards, the buttons.
 import { TEXT } from '../engine/cards_text.mjs';
-import { actor, options, cost, stepCost, getupCost, coverCost, coverSays, wrestled, holdPct, stopPct, answerWhy, top, handMax, has } from '../engine/fight.mjs';
+import { actor, options, cost, stepCost, getupCost, coverCost, coverSays, wrestled, stopPct, answerWhy, top, handMax, has } from '../engine/fight.mjs';
 import { peek } from '../engine/peek.mjs';
 import { HINT } from '../engine/words.mjs';
 import { artOf } from './scene.mjs';
@@ -47,10 +47,10 @@ export function face(s, w, c, o = {}) {
 function askBox(s, f, can) {
   const p = s.pend, know = has(f, 'Film Study') || (f.attrs.iq || 4) >= 10;
   if (p.kind === 'feint') return `<div id="ask"><h2>He FAKES with the shoulder</h2><p>Pay ${p.pay} breath, or you cannot answer his next punch.</p><div>${can('pay') ? `<button data-o="pay">React <b>${p.pay} breath</b></button>` : ''}<button data-o="take">Stay still</button></div></div>`;
-  const [cn, cs] = coverSays(s), n = f.hand.filter(c => answerWhy(s, 'A', c) === null).length, cover = can('cover');
+  const [cn, cs, hn, hs, tn] = coverSays(s), n = f.hand.filter(c => answerWhy(s, 'A', c) === null).length, cover = can('cover');
   return `<div id="ask"><h2>${know && p.card ? `${TEXT[p.card].name}: ` : ''}${HINT[p.hint] || 'He attacks'}</h2>
   <p>${p.paid ? `He paid <b>${p.paid} breath</b> for it.` : 'It cost him nothing.'} ${n ? `An answer card stops it ${stopPct(s, 'A')}% of the time${p.chain ? '' : ' and ends his turn'}.` : 'You hold no answer card for it.'}</p>
-  <div><button data-o="cover" ${cover ? '' : 'disabled'}>${cn} <b>${coverCost(s)} breath</b><small>${cover ? cs : 'not enough breath'}</small></button>${wrestled(p) ? `<button data-o="hard" ${can('hard') ? '' : 'disabled'}>Everything <b>${s.R.hardCost} breath</b><small>${can('hard') ? holdPct(s, true) + '% to stop it' : 'not enough breath'}</small></button>` : ''}<button data-o="take">${wrestled(p) ? 'Let him' : 'Take it'}<small>keep your breath</small></button></div></div>`;
+  <div><button data-o="cover" ${cover ? '' : 'disabled'}>${cn} <b>${coverCost(s)} breath</b><small>${cover ? cs : 'not enough breath'}</small></button>${wrestled(p) ? `<button data-o="hard" ${can('hard') ? '' : 'disabled'}>${hn} <b>${s.R.hardCost} breath</b><small>${can('hard') ? hs : 'not enough breath'}</small></button>` : ''}<button data-o="take">${tn || 'Take it'}<small>keep your breath</small></button></div></div>`;
 }
 export function hud(s, v, U) {
   const f = s.f.A, opts = U.live ? options(s) : [], mine = U.live && actor(s) === 'A', ask = mine && s.phase === 'answer', can = k => opts.some(o => o.k === k);
@@ -68,7 +68,7 @@ export function hud(s, v, U) {
   const main = mine && s.phase === 'main', B = (o, t, n, tip) => `<button data-o="${o}" ${can(o) && main ? '' : 'disabled'} data-tip="${esc(tip)}">${t} <b>${n}</b></button>`;
   h += '<div id="acts">';
   if (f.t.cradle) h += B('uncradle', 'Break the cradle', f.t.cradle, 'You cannot play a card until you do.');
-  else if (s.ground) h += top(s, 'A') ? B('letup', 'Let him up', 0, 'Back to the feet at mid range.') : B('getup', 'Get up', getupCost(s, 'A'), 'He may hang on (1 breath, half the time) or sprawl.');
+  else if (s.ground) h += top(s, 'A') ? B('letup', 'Let him up', 0, 'Back to the feet at mid range.') : B('getup', 'Get up', getupCost(s, 'A'), 'He can try to hold you down, or sprawl.');
   else if (s.clinch) h += B('break', 'Break free', 2 + f.dead, 'Out of the clinch, back to mid range.');
   else h += B('in', 'Step in', stepCost(s, 'A'), 'One range closer.') + B('out', 'Step out', stepCost(s, 'A'), 'One range back. Takedowns and most punches do not reach long range.');
   h += `<button id="stop" data-o="end" ${main ? '' : 'disabled'}>End turn<small>${main ? `keep ${f.breath} breath to defend with` : ask ? 'answer him first' : U.turn === 'B' ? 'his turn' : ''}</small></button></div>`;
