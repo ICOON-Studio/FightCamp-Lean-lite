@@ -6,7 +6,7 @@ import { N, LABEL } from '../engine/words.mjs';
 import { artOf } from './scene.mjs';
 import { ARTN, esc, says } from './hud.mjs';
 import { WHO } from './run.mjs';
-import { RANK, MIND, BOUTS } from '../engine/run.mjs';
+import { RANK, MIND, BOUTS, RANKWHY } from '../engine/run.mjs';
 
 const SN = { power: ATTRS[0], speed: ATTRS[1], tech: ATTRS[2], iq: ATTRS[3], cond: ATTRS[4] };
 const load = () => { try { return JSON.parse(localStorage.getItem('f2_build') || '{}'); } catch (e) { return {}; } };
@@ -57,7 +57,9 @@ export function buildScreen(host, go, run = null) {
     return paint();
   };
   host.onmouseover = ev => {
-    const c = ev.target.closest('[data-card]'), d = host.querySelector('#cd'); if (!d || !c) return;
+    const c = ev.target.closest('[data-card]'), d = host.querySelector('#cd'), l = ev.target.closest('[data-lvl]'); if (!d) return;
+    if (l) { d.innerHTML = `<h3>${RANK[+l.dataset.lvl]} <small>the same fighter at every level: only how well he plays changes</small></h3><p>${esc(RANKWHY[+l.dataset.lvl])}</p>`; return; }
+    if (!c) return;
     const t = TEXT[c.dataset.card];
     d.innerHTML = `<h3>${t.name} <small>${t.type}, ${t.cost} breath, ${ARTN[t.art]}</small></h3>${t.feet !== '-' ? `<p><b>On the feet</b>${esc(t.feet)}</p>` : ''}${[['top', 'On top'], ['under', 'Underneath']].filter(([k]) => says(t, k) !== '-').map(([k, n]) => `<p><b>${n}</b>${N(c.dataset.card, k) !== t.name ? N(c.dataset.card, k) + '. ' : ''}${esc(says(t, k))}</p>`).join('')}<p><b>${t.type}</b>${esc(LABEL[t.type])}</p><p><b>Goes with</b>${esc(t.goes)}</p>`;
   };

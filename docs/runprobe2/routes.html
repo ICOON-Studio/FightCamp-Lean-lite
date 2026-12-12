@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8"><title>RUNPROBE2 - the branched run on route bots</title><style>
+body{margin:0;width:1920px;height:1080px;background:#14181e;color:#e6e6e6;font:18px Segoe UI,Arial;overflow:hidden}
+h1{margin:22px 40px 4px;font-size:34px} .sub{margin:0 40px 14px;color:#9aa;font-size:18px}
+.g{display:grid;grid-template-columns:400px 700px 660px;gap:22px;padding:0 30px}
+.c{background:#1d232b;border-radius:10px;padding:14px 18px} h3{margin:4px 0 10px;font-size:22px;color:#f0c060}
+.b{display:flex;align-items:center;margin:3px 0;font-size:15px} .l{width:110px} .t{flex:1;height:16px;background:#2a323c;position:relative;border-radius:3px}
+.t i{display:block;height:100%;border-radius:3px} .v{width:104px;text-align:right}
+.d{font-size:14px;color:#889;margin:0 0 4px 110px} .ok{color:#7c7} .no{color:#e66} .rep{color:#9aa}
+.bars td{padding:2px 8px;font-size:15px;border-bottom:1px solid #2a323c} .P{color:#7c7;font-weight:bold} .F{color:#e66;font-weight:bold} .R{color:#9aa;font-weight:bold}
+.t2{position:relative;height:18px;background:#2a323c;border-radius:3px;margin:3px 0} .t2 i{position:absolute;top:0;height:100%;background:#7a8ca0;border-radius:3px}
+.t2 b{position:absolute;top:6px;height:6px;background:#889;border-radius:2px} .t2 u{position:absolute;top:0;width:2px;height:100%;background:#e6e6e6}
+.t2 em{position:absolute;top:0;height:100%;background:#2e5a3a} .t2 s{position:absolute;top:0;width:1px;height:100%;background:#666;text-decoration:none}
+.k{font-size:14px;color:#889;margin-top:6px}
+</style></head><body>
+<h1>RUNPROBE2 - the branched run, round 2 beside round 1</h1>
+<div class="sub">Champion win chance a run (%), LOOKAHEAD fights every bout, the same seeds in every arm. Swings: points of champion wins from paired runs, 95% band. Green zone = the bar.</div>
+<div class="g">
+
+<div class="c"><h3>Champion wins by route bot</h3>
+<div class="b"><span class="l">HARD</span><span class="t"><i style="width:53.75%;background:#7a8ca0"></i></span><span class="v">53.8 &#177;2.9</span></div><div class="d">round 1: 55.6</div>
+<div class="b"><span class="l">SAFE</span><span class="t"><i style="width:50.75%;background:#7a8ca0"></i></span><span class="v">50.8 &#177;3.1</span></div><div class="d">round 1: 51.0</div>
+<div class="b"><span class="l">RANDOM</span><span class="t"><i style="width:52.58%;background:#7a8ca0"></i></span><span class="v">52.6 &#177;3.1</span></div><div class="d">round 1: 52.9</div>
+<div class="b"><span class="l">READER</span><span class="t"><i style="width:59.58%;background:#e0a030"></i></span><span class="v">59.6 &#177;3.1</span></div><div class="d">round 1: 61.5 (lever-off arm this round: 60.3)</div>
+<div class="b"><span class="l">BLIND</span><span class="t"><i style="width:55.58%;background:#7a8ca0"></i></span><span class="v">55.6 &#177;3.2</span></div><div class="d">round 1: 57.4</div>
+<div class="b"><span class="l">CASHMAX</span><span class="t"><i style="width:55.0%;background:#7a8ca0"></i></span><span class="v">55.0 &#177;3.2</span></div><div class="d">round 1: 53.7 - the caps bot</div>
+<div class="k">300 runs a bot, every lever as kept (the section 2 keys). The reader beats random by +7.0 &#177;3.9.</div>
+<h3 style="margin-top:16px">Which road the reader takes</h3>
+<div class="b"><span class="l">hard fight</span><span class="t"><i style="width:84.3%;background:#e66"></i></span><span class="v">84.3%</span></div><div class="d">round 1: 76% - bar: no road above 70%</div>
+<div class="b"><span class="l">tournament</span><span class="t"><i style="width:56.0%;background:#7c7"></i></span><span class="v">56.0%</span></div><div class="d">round 1: 100% (81.7% with the round-1 reader in this layer) - bar: 30-70%</div>
+<div class="b"><span class="l">rest</span><span class="t"><i style="width:38.8%;background:#7a8ca0"></i></span><span class="v">38.8%</span></div><div class="d">gym 99.1% / camp 100%</div>
+</div>
+
+<div class="c"><h3>Seven bars</h3><table class="bars">
+<tr><td>1 the road matters</td><td class="F">FAIL</td><td>round 1 FAIL</td><td>reader +7.0 &#177;3.9 over random (passes); hard v safe +3.0 (passes); <b>a road card above 70%: hard 84.3%</b> (placeCarry 3 on 200 seeds: 77.4% v 78.2% kept - the key does not move it)</td></tr>
+<tr><td>2 sight pays</td><td class="P">PASS</td><td>round 1 PASS</td><td>reader v blind +4.0 &#177;3.3 (300 paired)</td></tr>
+<tr><td>3 places +1..+5</td><td class="F">FAIL</td><td>round 1 FAIL</td><td>rest -4.9 &#177;3.7, shop -3.8 &#177;3.5, gym -2.0 &#177;3.3; the best is doctor +1.4 &#177;2.8 - nothing reaches +1..+5 but the two band edges</td></tr>
+<tr><td>4 gear 2-4, pair&lt;7</td><td class="F">FAIL</td><td>round 1 FAIL</td><td>shins +3.2 / cutman +2.5 / guard +2.6 / gloves +1.4 (bar 2), <b>cutman+guard +6.9 &#177;3.1</b> on 400 (+7.4 on 200)</td></tr>
+<tr><td>5 tournament 30-70%</td><td class="F">FAIL</td><td>round 1 FAIL</td><td>entered 56.0% - the range passes; <b>the same seed always answers</b>: forced avoid 59.7 v forced take 58.7, +1.0 &#177;3.8 on 150 each - the reader still prices the night ~2 points too high</td></tr>
+<tr><td>6 caps</td><td class="P">PASS</td><td>round 1 PASS</td><td>0 breaches in 300 cash-max runs; cuts 5.04 a run v 4.80 plain (+0.24)</td></tr>
+<tr><td>7 14 steps</td><td class="R">report</td><td>round 1 +3.5 &#177;4.2</td><td>14 v 12: +0.4 &#177;4.2 kept, +3.5 &#177;4.2 lever-off</td></tr>
+</table>
+<h3 style="margin-top:14px">The spiral (rest 100% -> 90% kept, 80% re-sized)</h3>
+<table class="bars">
+<tr><td>runs at the floor by step 6</td><td>rest 100%</td><td>rest 90% (kept)</td><td>rest 80%</td></tr>
+<tr><td>reader, 200 a column</td><td>37.5%</td><td>35.0%</td><td>39.0%</td></tr>
+<tr><td>down to the floor at any step</td><td>80.0%</td><td>82.3%</td><td>88.0%</td></tr>
+<tr><td>champion, the reader</td><td>59.9</td><td>59.6</td><td>57.5</td></tr>
+<tr><td>always-hard v always-safe at the floor</td><td>83.7% v 64.0%</td><td colspan="2">the brake bites</td></tr>
+</table>
+<div class="k">The stop line (above 40% at the floor by step 6) is not crossed. 80% costs -2.4 &#177;3.2 a champion: it buys 2.2 points of floor time, and it is the second of the two re-sizings.</div>
+</div>
+
+<div class="c"><h3>Place swings</h3>
+<div class="b"><span class="l">rest</span><span class="t2"><em style="left:50%;width:9.8%"></em><b style="left:0%;width:20.4%"></b><u style="left:50%"></u></span><span class="v">-4.9 &#177;3.7</span></div>
+<div class="b"><span class="l">shop</span><span class="t2"><em style="left:50%;width:7.6%"></em><b style="left:0%;width:14.6%"></b><u style="left:50%"></u></span><span class="v">-3.8 &#177;3.5</span></div>
+<div class="b"><span class="l">gym</span><span class="t2"><em style="left:50%;width:4%"></em><b style="left:0%;width:13.8%"></b><u style="left:50%"></u></span><span class="v">-2.0 &#177;3.3</span></div>
+<div class="b"><span class="l">tournament</span><span class="t2"><em style="left:50%;width:3.6%"></em><b style="left:0%;width:14.2%"></b><u style="left:50%"></u></span><span class="v">-1.8 &#177;3.4</span></div>
+<div class="b"><span class="l">hard fight</span><span class="t2"><em style="left:50%;width:1%"></em><b style="left:0%;width:20%"></b><u style="left:50%"></u></span><span class="v">-0.5 &#177;4.8</span></div>
+<div class="b"><span class="l">belt</span><span class="t2"><em style="left:50%;width:0.4%"></em><b style="left:0%;width:13.8%"></b><u style="left:50%"></u></span><span class="v">-0.2 &#177;3.3</span></div>
+<div class="b"><span class="l">event</span><span class="t2"><em style="left:50%;width:0.2%"></em><b style="left:0%;width:17.8%"></b><u style="left:50%"></u></span><span class="v">-0.1 &#177;4.3</span></div>
+<div class="b"><span class="l">teacher</span><span class="t2"><em style="left:57.3%;width:2.2%"></em><b style="left:57.3%;width:10.8%"></b></span><span class="v">+1.1 &#177;2.6</span></div>
+<div class="b"><span class="l">doctor</span><span class="t2"><em style="left:56.3%;width:2.8%"></em><b style="left:54.9%;width:11.6%"></b></span><span class="v">+1.4 &#177;2.8</span></div>
+<div class="k">The reader's run with that kind taken out of the map, v the kept run, 200 paired runs. Nothing reaches the +1..+5 band except by its band's lower edge (doctor, teacher). What a kind is worth WHEN THE READER'S OWN PLAN PICKS IT is the row below.</div>
+<h3 style="margin-top:12px">Place swings, an always-taker</h3>
+<div class="b"><span class="l">gym</span><span class="t2"><em style="left:50%;width:8.2%"></em><b style="left:0%;width:13.8%"></b><u style="left:50%"></u></span><span class="v">-4.1 &#177;3.4</span></div>
+<div class="b"><span class="l">rest</span><span class="t2"><em style="left:50%;width:8%"></em><b style="left:0%;width:13.8%"></b><u style="left:50%"></u></span><span class="v">-4.0 &#177;3.3</span></div>
+<div class="b"><span class="l">doctor</span><span class="t2"><em style="left:50%;width:1.6%"></em><b style="left:0%;width:13.8%"></b><u style="left:50%"></u></span><span class="v">-0.8 &#177;1.3</span></div>
+<div class="b"><span class="l">shop</span><span class="t2"><em style="left:56%;width:6%"></em></span><span class="v">+3.0 &#177;2.9</span></div>
+<div class="k">HARD (gym, doctor, shop) and SAFE (rest) with that kind taken out of the map. Either read the bar says the same: places do not pay +1..+5.</div>
+
+<h3 style="margin-top:10px">Gear: item(s) carried v none</h3>
+<div class="b"><span class="l">guard</span><span class="t2"><em style="left:50%;width:2.2%"></em><b style="left:0%;width:13.8%"></b><u style="left:50%"></u></span><span class="v">+2.6 &#177;3.1</span></div>
+<div class="b"><span class="l">gloves</span><span class="t2"><em style="left:51.4%;width:1.4%"></em><b style="left:0%;width:14.6%"></b><u style="left:50%"></u></span><span class="v">+1.4 &#177;3.2</span></div>
+<div class="b"><span class="l">cutman</span><span class="t2"><em style="left:55%;width:5%"></em></span><span class="v">+2.5 &#177;4.0</span></div>
+<div class="b"><span class="l">shins</span><span class="t2"><em style="left:56.4%;width:6.4%"></em></span><span class="v">+3.2 &#177;3.8</span></div>
+<div class="b"><span class="l">gloves+shins</span><span class="t2"><em style="left:59.6%;width:9.6%"></em></span><span class="v">+4.8 &#177;4.3</span></div>
+<div class="b"><span class="l">gloves+guard</span><span class="t2"><em style="left:60.8%;width:10.8%"></em></span><span class="v">+5.4 &#177;4.3</span></div>
+<div class="b"><span class="l">guard+shins</span><span class="t2"><em style="left:64.2%;width:14.2%"></em></span><span class="v">+7.1 &#177;4.4</span></div>
+<div class="b"><span class="l">cutman+guard</span><span class="t2"><em style="left:64.8%;width:14.8%"></em></span><span class="v">+6.9 &#177;3.1</span></div>
+<div class="k">200 paired runs each, the mouthguard at head +1. Bars: each item alone +2..+4; the best pair under +7. Guard, gloves and cutman+guard are 400-run reads; the rest 200. On 200 runs the guard read +1.1 &#177;4.1 and cutman+guard +7.4 &#177;4.2 - the band is the honest answer on both.</div>
+</div>
+
+</div>
+</body></html>
