@@ -12,22 +12,22 @@ static func has_hook(id: String, hook: String) -> bool:
 		"on_stop": return ["single-leg"].has(id)
 	return false
 static func can(id: String, s: Dictionary, w: String, c: Dictionary):
-	if id == "ground-and-pound": return "" if s.ground else F2Cards.near(s,["close"])
-	if id in ["double-leg","single-leg"]: return "" if s.ground else F2Cards.near(s,["mid","close"])
-	if id == "pass": return "" if s.ground else F2Cards.near(s,["close"])
+	if id == "ground-and-pound": return "" if s.ground != null else F2Cards.near(s,["close"])
+	if id in ["double-leg","single-leg"]: return "" if s.ground != null else F2Cards.near(s,["mid","close"])
+	if id == "pass": return "" if s.ground != null else F2Cards.near(s,["close"])
 	if id == "body-lock":
-		if s.ground:
+		if s.ground != null:
 			if F2Fight.top(s,w): return ""
 			if F2Fight.place(s) < 1: return "You need side control or better."
 			if s.ground.place == "back": return "You already have his back."
 			return ""
 		return F2Cards.near(s,["close"])
-	if id == "mat-return": return F2Cards.on_top(s,w) if s.ground else F2Cards.near(s,["close"])
-	if id == "cradle": return F2Cards.on_top(s,w) if s.ground else F2Cards.near(s,["mid","close"])
-	if id == "grind": return "" if s.ground else F2Cards.near(s,["close"])
+	if id == "mat-return": return F2Cards.on_top(s,w) if s.ground != null else F2Cards.near(s,["close"])
+	if id == "cradle": return F2Cards.on_top(s,w) if s.ground != null else F2Cards.near(s,["mid","close"])
+	if id == "grind": return "" if s.ground != null else F2Cards.near(s,["close"])
 	if id == "level-change": return F2Cards.feet_only(s)
 	if id == "cage-pressure":
-		if s.ground: return F2Cards.on_top(s,w)
+		if s.ground != null: return F2Cards.on_top(s,w)
 		return "Too far away: step in first." if s.range == "long" else ""
 	return ""
 static func price(id: String, s: Dictionary, w: String, n: int, c: Dictionary) -> int:
@@ -35,9 +35,17 @@ static func price(id: String, s: Dictionary, w: String, n: int, c: Dictionary) -
 static func kind(id: String, s: Dictionary, w: String, c: Dictionary) -> String:
 	var g: bool = s.ground != null
 	match id:
-		"double-leg","single-leg": return "shot" if not g else "sweep" if F2Fight.under(s,w) else "elbow" if F2Fight.place(s) >= 2 else "pass"
-		"ground-and-pound": return "elbow" if F2Fight.under(s,w) else "punch" if g else "knee"
-		"pass": return "escape" if F2Fight.under(s,w) else "clinch" if not g else "elbow" if F2Fight.place(s) >= 2 else "pass"
+		"double-leg","single-leg":
+			if not g: return "shot"
+			if F2Fight.under(s,w): return "sweep"
+			return "elbow" if F2Fight.place(s) >= 2 else "pass"
+		"ground-and-pound":
+			if F2Fight.under(s,w): return "elbow"
+			return "punch" if g else "knee"
+		"pass":
+			if F2Fight.under(s,w): return "escape"
+			if not g: return "clinch"
+			return "elbow" if F2Fight.place(s) >= 2 else "pass"
 		"body-lock": return "pass" if g else "clinch"
 		"mat-return": return "set" if g else "shot"
 		"cradle": return "pass" if g else "shot"
@@ -74,7 +82,7 @@ static func use(id: String, s: Dictionary, w: String, c: Dictionary) -> void:
 	var f: Dictionary = s.f[w]
 	match id:
 		"grind":
-			if not s.ground: F2Fight.gain(s,w,1,"card"); return
+			if s.ground == null: F2Fight.gain(s,w,1,"card"); return
 			if F2Fight.under(s,w):
 				F2Fight.gain(s,w,1,"card"); F2Fight.gain(s,F2Fight.other(w),-2 if c.up else -1,"grind"); return
 			F2Fight.gain(s,w,2,"card"); F2Fight.draw(s,w,1); F2Fight.gain(s,F2Fight.other(w),-2 if c.up else -1,"grind")
@@ -87,7 +95,7 @@ static func use(id: String, s: Dictionary, w: String, c: Dictionary) -> void:
 		"heavy-hips": f.powers.hips = 1
 static func stops(id: String, s: Dictionary, w: String, p: Dictionary, c: Dictionary) -> bool:
 	if id == "sprawl": return p.kind == "shot" or (p.kind == "escape" and F2Fight.top(s,w))
-	if id == "underhook": return ((p.kind == "clinch" or p.kind == "knee") and not s.ground) or p.kind == "sweep"
+	if id == "underhook": return ((p.kind == "clinch" or p.kind == "knee") and s.ground == null) or p.kind == "sweep"
 	return false
 static func clean(id: String, s: Dictionary, w: String, p: Dictionary, c: Dictionary) -> void:
 	if id == "sprawl" and p.kind == "shot": F2Fight.down(s,w,"side" if c.up else "guard","sprawl")
