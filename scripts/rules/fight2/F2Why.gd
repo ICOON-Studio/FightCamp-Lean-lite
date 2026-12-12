@@ -50,7 +50,11 @@ static func cost_why(s: Dictionary, w: String, c: Dictionary) -> Dictionary:
 	var d: Dictionary = F2Cards.card_data(str(c.get("id", "")))
 	var k: String = F2Fight.kind_of(s, w, c)
 	var why: Array = []
-	var base: int = int(d.get("up_cost", 0)) if c.get("up", false) and d.has("up_cost") else int(d.get("cost", 0))
+	var base: int = (
+		int(d.get("up_cost", 0))
+		if c.get("up", false) and d.has("up_cost")
+		else int(d.get("cost", 0))
+	)
 	var n: int = base
 	if c.has("off"):
 		var off: int = int(c.off)
@@ -82,7 +86,12 @@ static func cost_why(s: Dictionary, w: String, c: Dictionary) -> Dictionary:
 	if k == "hold" and s.ground != null and str(s.ground.place) == "back" and F2Fight.top(s, w):
 		n = _to(why, n, n - 1, "you have his back")
 	n = _to(why, n, n + F2Fight.num(f.t, "dear"), "his Teep pushed you back")
-	if F2Fight.has(f, "Two Worlds") and str(d.get("art", "")) != str(f.art) and str(d.get("art", "")) != "any" and not bool(f.t.get("second", false)):
+	if (
+		F2Fight.has(f, "Two Worlds")
+		and str(d.get("art", "")) != str(f.art)
+		and str(d.get("art", "")) != "any"
+		and not bool(f.t.get("second", false))
+	):
 		n = _to(why, n, n - 1, "Two Worlds")
 	n = _first(why, n, f)
 	return {"base": base, "now": F2Fight.cost(s, w, c), "why": why, "sum": maxi(0, n)}

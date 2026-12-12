@@ -37,7 +37,18 @@ static func peek(s: Dictionary, w: String, card: Dictionary) -> Dictionary:
 	var d: Dictionary = F2Cards.card_data(str(card.get("id", "")))
 	var n: int = F2Fight.cost(s, w, card)
 	var why = F2Fight.blocked(s, w, card)
-	var out: Dictionary = {"cost": n, "base": int(d.get("cost", 0)), "why": why, "dmg": 0, "breath": 0, "draw": 0, "sure": false, "crit": false, "lock": 0, "lockAt": 0}
+	var out: Dictionary = {
+		"cost": n,
+		"base": int(d.get("cost", 0)),
+		"why": why,
+		"dmg": 0,
+		"breath": 0,
+		"draw": 0,
+		"sure": false,
+		"crit": false,
+		"lock": 0,
+		"lockAt": 0
+	}
 	var c: Dictionary = F2Fight.clone(s)
 	var f: Dictionary = c.f[w]
 	var short: bool = why != null and n > int(s.f[w].breath) and str(d.get("type", "")) != "Answer"
@@ -133,7 +144,10 @@ static func helps(s: Dictionary, w: String, card: Dictionary) -> Dictionary:
 	for x in f.hand:
 		if int(x.get("u", 0)) == int(card.get("u", 0)):
 			continue
-		if str(F2Cards.card_data(str(x.id)).get("type", "")) == "Answer" and F2Fight.cost(c, w, x) == F2Fight.cost(s, w, x):
+		if (
+			str(F2Cards.card_data(str(x.id)).get("type", "")) == "Answer"
+			and F2Fight.cost(c, w, x) == F2Fight.cost(s, w, x)
+		):
 			continue
 		var still: bool = false
 		for h in c.f[w].hand:
@@ -146,7 +160,9 @@ static func helps(s: Dictionary, w: String, card: Dictionary) -> Dictionary:
 		var b: Dictionary = peek(c, w, x)
 		var t: Array = []
 		if int(b.cost) < int(a.cost):
-			t.append("FREE" if int(b.cost) == 0 else "%d breath cheaper" % (int(a.cost) - int(b.cost)))
+			t.append(
+				"FREE" if int(b.cost) == 0 else "%d breath cheaper" % (int(a.cost) - int(b.cost))
+			)
 		var a_why: bool = a.why != null and str(a.why) != ""
 		var b_why: bool = b.why != null and str(b.why) != ""
 		if a_why and not b_why:

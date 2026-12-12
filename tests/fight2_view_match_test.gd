@@ -94,7 +94,9 @@ func _replay(filename: String, fixture: Dictionary) -> void:
 			by_step[int(view.get("step", -1))] = [str(seat_views[0]), view]
 	var state: Dictionary = Fight.new_fight(fixture.A, fixture.B, seed, fixture.get("rules", {}))
 	if state.first != fixture.first:
-		_fail(label, "initial", -1, "first %s != fixture %s" % [str(state.first), str(fixture.first)])
+		_fail(
+			label, "initial", -1, "first %s != fixture %s" % [str(state.first), str(fixture.first)]
+		)
 		return
 	var steps: Array = fixture.get("steps", [])
 	for i in steps.size():
@@ -186,7 +188,9 @@ func _lines(label: String, fixture: Dictionary, state: Dictionary) -> bool:
 		return false
 	for i in recorded.size():
 		lines += 1
-		var got: Array = [Words.words(state.log[i], "A", names), Words.words(state.log[i], "B", names)]
+		var got: Array = [
+			Words.words(state.log[i], "A", names), Words.words(state.log[i], "B", names)
+		]
 		if not _same(got, recorded[i]):
 			_fail(
 				label,
@@ -194,7 +198,12 @@ func _lines(label: String, fixture: Dictionary, state: Dictionary) -> bool:
 				i,
 				(
 					"log line %d:\n    GD: %s\n    JS: %s\n    event: %s"
-					% [i, JSON.stringify(got), JSON.stringify(recorded[i]), JSON.stringify(state.log[i])]
+					% [
+						i,
+						JSON.stringify(got),
+						JSON.stringify(recorded[i]),
+						JSON.stringify(state.log[i])
+					]
 				)
 			)
 			return false
@@ -223,25 +232,39 @@ func _tally(label: String, fixture: Dictionary, state: Dictionary) -> void:
 ## F2Text on its own: the words every card and every tooltip is built from.
 func _unit() -> void:
 	var cross: Dictionary = Text.card("cross")  # under text, top name, feet name
-	_check(Text.says(cross, "feet") == "3 to the head. Costs 1 less straight after a Jab.", "says cross feet")
+	_check(
+		Text.says(cross, "feet") == "3 to the head. Costs 1 less straight after a Jab.",
+		"says cross feet"
+	)
 	_check(Text.says(cross, "top") == "3 to the head.", "says cross top")
 	_check(
-		Text.says(cross, "under") == "Elbow from your back: 1 to the head. Your next Get Up this turn costs 1 less.",
+		(
+			Text.says(cross, "under")
+			== "Elbow from your back: 1 to the head. Your next Get Up this turn costs 1 less."
+		),
 		"says cross under"
 	)
 	var jab: Dictionary = Text.card("jab")  # no under text: underneath he reads the ground words
-	_check(Text.says(jab, "under") == "1 to the head, draw a card.", "says jab under reads the ground words")
+	_check(
+		Text.says(jab, "under") == "1 to the head, draw a card.",
+		"says jab under reads the ground words"
+	)
 	var superman: Dictionary = Text.card("superman-punch")  # its ground text is "-"
 	_check(Text.says(superman, "top") == "-", "says superman top is -")
 	_check(
-		Text.says(superman, "feet")
-		== "A leap from long or mid range: 4 to the head. From long range you land at mid. After a kick that landed it costs 1.",
+		(
+			Text.says(superman, "feet")
+			== "A leap from long or mid range: 4 to the head. From long range you land at mid. After a kick that landed it costs 1."
+		),
 		"says superman feet"
 	)
 	_check(Text.range_says("clinch") == "Only while you hold him in the clinch.", "range clinch")
 	_check(Text.range_says("feet") == "Only standing up.", "range feet")
 	_check(
-		Text.range_says("mid, close") == "Only from mid or close range. Step in or back to change it.",
+		(
+			Text.range_says("mid, close")
+			== "Only from mid or close range. Step in or back to change it."
+		),
 		"range mid, close"
 	)
 	_check(Text.name("cross") == "Cross", "name cross")
@@ -252,11 +275,16 @@ func _unit() -> void:
 	_check(Text.name("slip", "top") == "Frame", "name slip top")
 	_check(Text.name("") == null, "name of an empty id is null")
 	_check(Text.name(null) == null, "name of null is null")
-	_check(Text.label("Attack") == "Aimed at him. He may play an Answer to stop it.", "label Attack")
+	_check(
+		Text.label("Attack") == "Aimed at him. He may play an Answer to stop it.", "label Attack"
+	)
 	_check(Text.label("no answer") == "He cannot stop this one.", "label no answer")
 	_check(Text.label("nonsense") == null, "label of an unknown key is null")
 	_check(
-		Text.label_his("Answer") == "He plays it in YOUR turn, to stop your attack. It stays in his hand.",
+		(
+			Text.label_his("Answer")
+			== "He plays it in YOUR turn, to stop your attack. It stays in his hand."
+		),
 		"label_his Answer"
 	)
 	_check(Text.hint("shot") == "He SHOOTS for a takedown", "hint shot")

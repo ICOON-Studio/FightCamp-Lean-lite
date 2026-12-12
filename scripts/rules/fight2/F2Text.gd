@@ -11,7 +11,9 @@ static func data() -> Dictionary:
 	if _data.is_empty():
 		var file := FileAccess.open("res://assets/data/fight2_text.json", FileAccess.READ)
 		if file == null:
-			push_error("FIGHT2: assets/data/fight2_text.json is missing (node tools/fight2/dump_fixtures.mjs writes it)")
+			push_error(
+				"FIGHT2: assets/data/fight2_text.json is missing (node tools/fight2/dump_fixtures.mjs writes it)"
+			)
 			return {}
 		var parsed = JSON.parse_string(file.get_as_text())
 		if typeof(parsed) == TYPE_DICTIONARY:

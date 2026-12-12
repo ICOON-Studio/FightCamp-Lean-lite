@@ -3,10 +3,25 @@ extends RefCounted
 ## (you = the side he plays); null means there is nothing to say. Plus screens.mjs tally() (the end screen's best turn).
 ## Every case of the JS switch, to the letter: upper case, full stops, "tr" + "y"/"ies", "catch"/"catches".
 const F2Text = preload("res://scripts/rules/fight2/F2Text.gd")
-const PL := {"guard": "in guard", "side": "in side control", "mount": "in mount", "back": "on the back"}
+const PL := {
+	"guard": "in guard", "side": "in side control", "mount": "in mount", "back": "on the back"
+}
 const ZONE := {"head": "to the head", "body": "to the body", "legs": "to the legs"}
-const KIND := {"shot": "takedown", "clinch": "clinch", "hold": "hold", "pass": "pass", "sweep": "sweep", "escape": "getting up"}
-const HOW := {"ko": "by knockout", "body": "by a body shot", "legs": "on leg kicks", "tap": "by submission", "points": "on points"}
+const KIND := {
+	"shot": "takedown",
+	"clinch": "clinch",
+	"hold": "hold",
+	"pass": "pass",
+	"sweep": "sweep",
+	"escape": "getting up"
+}
+const HOW := {
+	"ko": "by knockout",
+	"body": "by a body shot",
+	"legs": "on leg kicks",
+	"tap": "by submission",
+	"points": "on points"
+}
 const ELBOW_CARDS := ["double-leg", "single-leg", "pass"]
 const QUIET_BREATH := ["step", "getup", "break", "feint", "cradle", "letup"]
 
@@ -62,7 +77,15 @@ static func words(e: Dictionary, me: String, names: Dictionary):
 			return "YOUR TURN" if mine else "%s'S TURN" % S.to_upper()
 		"play":
 			var play_cost: int = _n(e, "cost")
-			return "%s play%s %s%s." % [S, s, _name(e.get("id"), _s(e, "where")), " (%d breath)" % play_cost if play_cost != 0 else " (free)"]
+			return (
+				"%s play%s %s%s."
+				% [
+					S,
+					s,
+					_name(e.get("id"), _s(e, "where")),
+					" (%d breath)" % play_cost if play_cost != 0 else " (free)"
+				]
+			)
 		"try":
 			return "%s tr%s to get up (%d breath)." % [S, "y" if mine else "ies", _n(e, "cost")]
 		"answer":
@@ -87,15 +110,23 @@ static func words(e: Dictionary, me: String, names: Dictionary):
 					return "%s keep %s balance%s" % [cover_tr, his, cover_b]
 			return "%s cover%s up (1 breath): 1 less damage." % [S, s]
 		"fooled":
-			return "%s went for the legs: the kick goes high." % S if bool(e.get("trick", false)) else "%s was the wrong answer." % _name(e.get("id"))
+			return (
+				"%s went for the legs: the kick goes high." % S
+				if bool(e.get("trick", false))
+				else "%s was the wrong answer." % _name(e.get("id"))
+			)
 		"late":
 			return "%s comes too late." % _name(e.get("id"), _s(e, "at"))
 		"hit":
 			var hit_name: String = _hit(e)
 			var hit_dmg: int = _n(e, "dmg")
 			if hit_dmg != 0:
-				var hit_crit: String = ". CLEAN HIT, half as hard again" if bool(e.get("crit", false)) else ""
-				return "%s lands: %d %s%s." % [hit_name, hit_dmg, _look(ZONE, _s(e, "zone")), hit_crit]
+				var hit_crit: String = (
+					". CLEAN HIT, half as hard again" if bool(e.get("crit", false)) else ""
+				)
+				return (
+					"%s lands: %d %s%s." % [hit_name, hit_dmg, _look(ZONE, _s(e, "zone")), hit_crit]
+				)
 			if _s(e, "zone") == "legs":
 				return "%s is taken on the shin: no damage." % hit_name
 			return "%s lands on the guard: no damage." % hit_name
@@ -115,7 +146,15 @@ static func words(e: Dictionary, me: String, names: Dictionary):
 				stop_what = _name(e.get("card"), _s(e, "at"))
 			else:
 				stop_what = _look(KIND, _s(e, "kind"))
-			return "%s stop%s the %s%s." % [S, s, stop_what, ". Clean: the turn is over" if bool(e.get("clean", false)) else ""]
+			return (
+				"%s stop%s the %s%s."
+				% [
+					S,
+					s,
+					stop_what,
+					". Clean: the turn is over" if bool(e.get("clean", false)) else ""
+				]
+			)
 		"sure":
 			if _s(e, "kind") == "set":
 				return null
@@ -137,19 +176,44 @@ static func words(e: Dictionary, me: String, names: Dictionary):
 				return "%s get%s %d breath back." % [S, s, br_n]
 			return "%s lose%s %d breath." % [S, s, -br_n]
 		"mark":
-			return "%s %s %s (%s)." % [S, got_have, "a Dead Leg" if _s(e, "k") == "dead" else "been Winded", _text(e.get("at"))]
+			return (
+				"%s %s %s (%s)."
+				% [
+					S,
+					got_have,
+					"a Dead Leg" if _s(e, "k") == "dead" else "been Winded",
+					_text(e.get("at"))
+				]
+			)
 		"lock":
 			var lock_who: String = "you" if mine else S
-			var lock_by: String = _look({"rubber": "Rubber Guard: the hit tightens it. ", "frame": "Post and Frame: the hit tightens it. ", "pull": "", "slack": "The hold slips: "}, _s(e, "why"))
+			var lock_by: String = _look(
+				{
+					"rubber": "Rubber Guard: the hit tightens it. ",
+					"frame": "Post and Frame: the hit tightens it. ",
+					"pull": "",
+					"slack": "The hold slips: "
+				},
+				_s(e, "why")
+			)
 			if lock_by == "undefined":
 				lock_by = ""
 			if e.get("less") != null and _n(e, "less") != 0:
 				if _n(e, "n") > 0:
-					return "Heavy Hips takes %d off the hold: the Lock on %s goes up to %d of 6." % [_n(e, "less"), lock_who, _n(e, "at")]
-				return "Heavy Hips: the hold does not tighten (the Lock on %s stays at %d)." % [lock_who, _n(e, "at")]
+					return (
+						"Heavy Hips takes %d off the hold: the Lock on %s goes up to %d of 6."
+						% [_n(e, "less"), lock_who, _n(e, "at")]
+					)
+				return (
+					"Heavy Hips: the hold does not tighten (the Lock on %s stays at %d)."
+					% [lock_who, _n(e, "at")]
+				)
 			if _n(e, "n") > 0:
 				return "%sThe Lock on %s goes up to %d of 6." % [lock_by, lock_who, _n(e, "at")]
-			return "%s%she Lock on %s goes down to %d." % [lock_by, "t" if lock_by != "" else "T", lock_who, _n(e, "at")]
+			return (
+				"%s%she Lock on %s goes down to %d."
+				% [lock_by, "t" if lock_by != "" else "T", lock_who, _n(e, "at")]
+			)
 		"ground":
 			var g_why: String = _s(e, "why")
 			var g_place: String = _look(PL, _s(e, "place"))
@@ -160,12 +224,20 @@ static func words(e: Dictionary, me: String, names: Dictionary):
 			if g_why == "shrimp":
 				return "%s out: %s." % ["He slides" if mine else "You slide", g_place]
 			if g_why == "catch":
-				return "%s catch%s the kick and put%s %s down: on top, %s." % [S, "" if mine else "es", s, "him" if mine else "you", g_place]
+				return (
+					"%s catch%s the kick and put%s %s down: on top, %s."
+					% [S, "" if mine else "es", s, "him" if mine else "you", g_place]
+				)
 			return "%s land%s on top, %s." % [S, s, g_place]
 		"pull":
-			return "The trip fails: %s into the guard." % ("you sit back and pull him" if mine else "%s sits back and pulls you" % S)
+			return (
+				"The trip fails: %s into the guard."
+				% ("you sit back and pull him" if mine else "%s sits back and pulls you" % S)
+			)
 		"tear":
-			return "%s tear%s free of the hold and stand%s up (%d breath)." % [S, s, s, _n(e, "cost")]
+			return (
+				"%s tear%s free of the hold and stand%s up (%d breath)." % [S, s, s, _n(e, "cost")]
+			)
 		"stand":
 			if _s(e, "why") == "tear":
 				return null
@@ -179,7 +251,10 @@ static func words(e: Dictionary, me: String, names: Dictionary):
 				return null
 			if _s(e, "d") == "lean":
 				return "%s lean%s back out of reach (long range)." % [S, s]
-			return "%s step%s %s (%s range)." % [S, s, "in" if _s(e, "d") == "in" else "out", _text(e.get("range"))]
+			return (
+				"%s step%s %s (%s range)."
+				% [S, s, "in" if _s(e, "d") == "in" else "out", _text(e.get("range"))]
+			)
 		"clinch":
 			return "%s tie%s %s up in the clinch." % [S, s, "him" if mine else "you"]
 		"free":
@@ -189,11 +264,22 @@ static func words(e: Dictionary, me: String, names: Dictionary):
 		"feint":
 			if bool(e.get("buck", false)):
 				if bool(e.get("paid", false)):
-					return "%s %s it out (%s breath pays)." % [S, "ride" if mine else "rides", "your" if mine else "his"]
-				return "%s %s off balance: %s cannot stop the next get-up." % [S, "are" if mine else "is", "you" if mine else "he"]
+					return (
+						"%s %s it out (%s breath pays)."
+						% [S, "ride" if mine else "rides", "your" if mine else "his"]
+					)
+				return (
+					"%s %s off balance: %s cannot stop the next get-up."
+					% [S, "are" if mine else "is", "you" if mine else "he"]
+				)
 			if bool(e.get("paid", false)):
-				return "%s react%s to the feint (%s breath pays)." % [S, s, "your" if mine else "his"]
-			return "%s do%s not react: %s cannot answer the next one." % [S, "" if mine else "es", "you" if mine else "he"]
+				return (
+					"%s react%s to the feint (%s breath pays)." % [S, s, "your" if mine else "his"]
+				)
+			return (
+				"%s do%s not react: %s cannot answer the next one."
+				% [S, "" if mine else "es", "you" if mine else "he"]
+			)
 		"return":
 			return "%s comes back to %s hand, free this turn." % [_name(e.get("id")), his]
 		"fetch":
@@ -205,13 +291,20 @@ static func words(e: Dictionary, me: String, names: Dictionary):
 		"throw":
 			return "You throw away %s." % _name(e.get("id")) if mine else null
 		"snap":
-			return "%s lose%s %s." % [S, s, _name(e.get("id"))] if e.get("id") != null else "%s had no answer card to lose." % S
+			return (
+				"%s lose%s %s." % [S, s, _name(e.get("id"))]
+				if e.get("id") != null
+				else "%s had no answer card to lose." % S
+			)
 		"liver":
 			return "%s start%s the next turn with 1 less breath." % [S, s]
 		"push":
 			if _s(e, "why") == "elbow":
 				return "%s %s pushed off to mid range." % [S, "are" if mine else "is"]
-			return "%s %s pushed back. %s next attack costs 1 more." % [S, "are" if mine else "is", "Your" if mine else "His"]
+			return (
+				"%s %s pushed back. %s next attack costs 1 more."
+				% [S, "are" if mine else "is", "Your" if mine else "His"]
+			)
 		"cut":
 			return "%s %s cut." % [S, "are" if mine else "is"]
 		"fence":
@@ -221,7 +314,10 @@ static func words(e: Dictionary, me: String, names: Dictionary):
 		"matreturn":
 			return "%s drag%s %s straight back down." % [S, s, "him" if mine else "you"]
 		"cradle":
-			return "%s %s held in the cradle: %d breath to play a card." % [S, "are" if mine else "is", _n(e, "n")]
+			return (
+				"%s %s held in the cradle: %d breath to play a card."
+				% [S, "are" if mine else "is", _n(e, "n")]
+			)
 		"uncradle":
 			return "%s break%s the cradle." % [S, s]
 		"read":
