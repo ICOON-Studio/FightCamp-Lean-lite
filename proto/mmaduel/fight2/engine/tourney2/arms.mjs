@@ -10,16 +10,19 @@ export const ARMS = {
   guard2: { rules: { guard: 2 }, why: 'Cover takes 2 instead of 1 from a strike; dearest-attack/no-answer plan', focus: 'dearest' },
   stop65: { rules: { stop: 65 }, why: 'Answer cards stop 65% instead of 75%; defensive no-attack plan', focus: 'defence' },
   fightShot50: { rules: { fightShot: 50 }, why: 'A normal takedown resist is 50% instead of 40%; ground-first plan', focus: 'grounder' },
+  fightShot30: { rules: { fightShot: 30 }, why: 'A normal takedown resist is 30% instead of 40%; weak found Wrestler', focus: 'search', style: 'wres' },
   getup5: { rules: { getup: 5 }, why: 'The base get-up costs 5 instead of 4; never-ground plan', focus: 'upright' },
   hardCost4: { rules: { hardCost: 4 }, why: 'Resist hard costs 4 instead of 3; hard/cover-only plan', focus: 'cover' },
   hand5: { rules: { hand: 5 }, why: 'Hand size 5 instead of 6; a counterweight to 9-card concentration and cheap-card plan', focus: 'cheap/deck' },
   hipsLock2: { rules: { hipsLock: 2 }, why: 'Heavy Hips blunts 2 instead of 1 Lock from underneath; BJJ vs Wrestler', focus: 'matrix' },
-  lock7: { rules: { lock: 7 }, why: 'A tap needs 7 Lock instead of 6; submission-heavy found builds', focus: 'search' },
+  lock7: { rules: { lock: 7 }, why: 'A tap needs 7 Lock instead of 6; submission-heavy found builds', focus: 'search', style: 'bjj' },
+  lock5: { rules: { lock: 5 }, why: 'A tap needs 5 Lock instead of 6; weak found BJJ', focus: 'search', style: 'bjj' },
   start6: { rules: { start: 6 }, why: 'Start breath 6 instead of 7; first-move advantage', focus: 'first' },
   slowStart0: { rules: { slowStart: 0 }, why: 'The round starter gets normal turn breath instead of being suppressed; second-move advantage', focus: 'first' },
   tripPull0: { rules: { tripPull: 0 }, why: 'A stopped Trip no longer auto-pulls guard; ground-first BJJ plan', focus: 'grounder' },
   deadStuff35: { rules: { deadStuff: 35 }, why: 'Dead Leg adds 35 instead of 25 to takedown resistance; Kickboxer vs Wrestler', focus: 'matrix' },
   lowKick0: { rules: { lowKick: 0 }, why: 'Low Kick does 0 instead of 1 damage; it still applies Dead Leg', focus: 'matrix' },
+  lowKick2: { rules: { lowKick: 2 }, why: 'Low Kick does 2 instead of 1 damage; weak found Kickboxer', focus: 'search', style: 'kick' },
   lockScore0: { rules: { lockScore: 0 }, why: 'Lock gains no longer add judge control; submission and points balance', focus: 'matrix' },
   under3: { rules: { under: 3 }, why: 'The man underneath gets 3 instead of 2 less breath per turn', focus: 'matrix' },
   back4: { rules: { back: 4 }, why: 'Turn breath 4 instead of 5; cheap-card plan', focus: 'cheap' },
@@ -43,7 +46,10 @@ async function targeted(arm, n, opt) {
   }
   if (a.focus === 'search') {
     const s = await load(`results/search-${n}.json`);
-    if (s) for (const r of s.fixed.filter(x => x.extremeFixed || x.extremeFound)) for (const c of r.cells) rows.push({ a: r.art, b: c.him, A: r.build, B: BUILDS[c.him], target: 'search', control: c.rate, controlCI: c.ci, me: r.art, him: c.him });
+    if (s) for (const r of s.fixed.filter(x => (x.extremeFixed || x.extremeFound) && (!a.style || x.art === a.style))) for (const c of r.cells) rows.push({ a: r.art, b: c.him, A: r.build, B: BUILDS[c.him], target: 'search', control: c.rate, controlCI: c.ci, me: r.art, him: c.him });
+  }
+  if (arm === 'guard2' || arm === 'lock7') {
+    const l = await load(`results/ladder-${n}.json`); if (l) for (const r of l.rows) if ((arm === 'guard2' && r.level === 2 && r.pair === 'kick-box') || (arm === 'lock7' && ((r.level === 1 && r.pair === 'bjj-box') || (r.level === 2 && ['bjj-box', 'bjj-wres', 'kick-bjj'].includes(r.pair))))) rows.push({ a: r.a, b: r.b, A: r.A, B: r.B, level: r.level, pair: r.pair, target: 'ladder', control: r.rate, controlCI: r.ci });
   }
   return rows;
 }
