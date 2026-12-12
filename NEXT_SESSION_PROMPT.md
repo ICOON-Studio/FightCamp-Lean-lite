@@ -36,7 +36,13 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
    b. tests/fight2_rules_match_test.gd until `FIGHT2 MATCH: 104 bouts ... 0 failures` (the fixtures are from the engine BEFORE S619's changes: keep them until it matches).
    c. Port S619's JS changes (Read Him draws 2 / 3, `minNew`, any rebalance below), write `R` from the dumper, re-dump COMPACT fixtures (7.9 MB indented now), add both tests to tools/run_tests.sh, merge, close PR 495.
    d. Then the bots (bots.mjs: quick / think, clone = duplicate(true)) and run.mjs - a second Arena task once (b) is green.
-3. The open list in docs/fight2/TEST33_S619.md: level 4 BJJ v Wrestler, the Kickboxer's 1-breath get-up from underneath, the BJJ man's thin turns on top, a real counterweight for thin decks.
+3. TOURNEY2 - HE QUEUED IT (12 Dec, his "would it be a good moment to play tournament after the wrestler rebalance to see where balance stands
+   and improve hud etc ?", then "Queue the tournament"). Order: (a) fix level 4 BJJ v Wrestler 79 first; (b) read proto/mmaduel/engine/tourney1 +
+   ops/research/TASK_TOURNEY1.md / TASK_LEAGUECLAUDE.md (built for the OLD fight; not opened in S619) and write TASK_TOURNEY2.md for fight2;
+   (c) a BOT tournament for balance (four fighters, plain and level 4, the four opponent levels, a search for the best fixed plan) on Arena or
+   the laptop; (d) a PLAYED tournament for the HUD: two or three AI players each play a run by hand on the page and list every moment the
+   screen did not say what happened, each ending with its list to reach 10 (they played it, so PLAY is scored too). It runs BESIDE the port.
+4. The open list in docs/fight2/TEST33_S619.md: level 4 BJJ v Wrestler, the Kickboxer's 1-breath get-up from underneath, the BJJ man's thin turns on top, a real counterweight for thin decks.
 
 ## HOW IT IS BUILT (all in proto/mmaduel/fight2)
 - docs/fight2/cards.json = the words (one card a line); `python docs/fight2/make.py` writes the list page AND engine/cards_text.mjs. engine/cards.mjs = what each card does.

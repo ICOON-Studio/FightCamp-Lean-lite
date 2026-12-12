@@ -9,7 +9,7 @@
   "summary": "S619 (12 Dec): he played TEST 3.2 as BJJ: \"make clear indication for lock-in in the hud . i can't play anything here , is it possible before the fight to remove /add cards from other arts ?\" TEST 3.3 answers it the same hour (proto/mmaduel/fight2, board button, online): the Lock is a six-step bar under the ground position and hold cards show what they add; a turn with no card to play says why (one line, each greyed card, End turn pulses); on the fighter screen the whole deck can be changed for one bout (12 to 18 cards, two of a card, any style); answer cards he kept no longer eat the hand (at least 4 new cards a turn; 5 and 6 measured far too strong for BJJ); Read Him is 1 breath, his hand on show and 2 cards (as it was it cost a plain man 9-20 points of win rate, free or not). That helped the Boxer and BJJ more than the Wrestler (Boxer v Wrestler 66 / 60), so the same day Level Change draws a card and a dead leg resists takedowns better (25, was 10); less breath underneath was measured and dropped (BJJ v Boxer 69 / 80). Table and every measurement: docs/fight2/TEST33_S619.md. Played by hand: BJJ v the Amateur Kickboxer, a tap in round 2. Arena: RUNPROBE2 collected (PR 494, verdict NOT YET, ideas only); FIGHT2PORT1 - the new fight's rules in GDScript - written by Arena in 35 minutes (PR 495), run on the PC: it compiles after three fixes, its tests do not pass yet (branch fight2port1). Board Q-S294-470: deck changes inside a run.",
   "last_working_commit": "2e190d908",
   "verified_playable": "Builds/FightCamp.exe v0.609.33 (12 Dec 07:43), one turn played by hand in it",
-  "next_action": "His play of TEST 3.3 and his answer to Q-S294-470 first. Then the port on branch fight2port1: tests/fight2_rules_test.gd (per-turn fields read before they exist), then tests/fight2_rules_match_test.gd to 0 failures, then S619's JS changes ported and the fixtures re-dumped, then merge PR 495; then the bots and the run as a second Arena task. Open balance: level 4 BJJ v Wrestler, the Kickboxer's 1-breath get-up.",
+  "next_action": "His play of TEST 3.3 and his answer to Q-S294-470 first. Then the port on branch fight2port1: tests/fight2_rules_test.gd (per-turn fields read before they exist), then tests/fight2_rules_match_test.gd to 0 failures, then S619's JS changes ported and the fixtures re-dumped, then merge PR 495; then the bots and the run as a second Arena task. Open balance: level 4 BJJ v Wrestler, the Kickboxer's 1-breath get-up. QUEUED BY HIM (12 Dec, asked \"would it be a good moment to play tournament after the wrestler rebalance to see where balance stands and improve hud etc ?\": \"Queue the tournament\"): TOURNEY2, after the level 4 BJJ v Wrestler fix, beside the port.",
   "next_acceptance": "He plays TEST 3.1 and says whether the fight is worth building on.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
@@ -5713,7 +5713,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-12",
+  "updated": "2026-12-12 23:10 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5999,20 +5999,19 @@
    "RULEIDEAS1": "Four of your rule ideas, measured one at a time",
    "CLINCHTOOL1": "The clinch as cards only: the measuring tool first"
   },
-  "working_now": [
-   {
-    "title": "The new fight's rules in the game's language: Arena wrote them, they compile on the PC, their tests do not pass yet",
-    "who": "Claude (branch fight2port1, PR 495)",
-    "started": "2026-12-12T22:55",
-    "run": "FIGHT2PORT1"
-   }
-  ],
+  "working_now": [],
   "next": [
    {
     "id": "FIGHT2",
     "who": "operator, then Claude",
     "title": "The new fight, TEST 3.3: the Lock meter, your own deck for one bout, a turn with no card says why - your play, then your faults fixed one at a time",
     "after": ""
+   },
+   {
+    "id": "TOURNEY2",
+    "who": "Arena / the laptop (bots), the league seats (played), Claude",
+    "title": "A tournament on the new fight: bots for balance at every level, AI players playing runs by hand for the HUD - after the BJJ v Wrestler fix",
+    "after": "BJJ v Wrestler fixed"
    },
    {
     "id": "PRACTICE3",
@@ -7398,6 +7397,10 @@
     },
     {
      "text": "Port debug: the match test",
+     "who": "claude"
+    },
+    {
+     "text": "Tournament on the new fight",
      "who": "claude"
     }
    ],
