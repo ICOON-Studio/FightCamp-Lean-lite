@@ -1,0 +1,3788 @@
+{
+ "bots": {
+  "K_14": {
+   "n": 300,
+   "champ": 60.0,
+   "ci": 3.1,
+   "floorBy6": 27.0,
+   "floorAny": 63.33,
+   "champAtFloor": 18.67,
+   "cash": 179.53,
+   "cuts": 4.31,
+   "art": 1.81,
+   "items": 0.42,
+   "tEntered": 61.67,
+   "tFinal": 24.67,
+   "outsideMax": 200,
+   "breaches": 0,
+   "eventCash": 67.86,
+   "gambles": 0.4,
+   "events": 1.63,
+   "freeCuts": 0.0,
+   "heal": 0.08,
+   "artEvents": 0.5,
+   "teacherTried": 0.3,
+   "teacherPassed": 0.21,
+   "picks": {
+    "belt": {
+     "offered": 216,
+     "taken": 136,
+     "share": 62.96
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 485,
+     "taken": 80,
+     "share": 16.49
+    },
+    "event": {
+     "offered": 535,
+     "taken": 366,
+     "share": 68.41
+    },
+    "fight": {
+     "offered": 1021,
+     "taken": 300,
+     "share": 29.38
+    },
+    "gym": {
+     "offered": 174,
+     "taken": 168,
+     "share": 96.55
+    },
+    "hard": {
+     "offered": 628,
+     "taken": 528,
+     "share": 84.08
+    },
+    "rest": {
+     "offered": 481,
+     "taken": 189,
+     "share": 39.29
+    },
+    "shop": {
+     "offered": 147,
+     "taken": 102,
+     "share": 69.39
+    },
+    "teacher": {
+     "offered": 110,
+     "taken": 61,
+     "share": 55.45
+    },
+    "tourney": {
+     "offered": 172,
+     "taken": 146,
+     "share": 84.88
+    }
+   }
+  },
+  "K_BLIND": {
+   "n": 300,
+   "champ": 55.58,
+   "ci": 3.21,
+   "floorBy6": 34.67,
+   "floorAny": 82.0,
+   "champAtFloor": 49.33,
+   "cash": 182.3,
+   "cuts": 4.1,
+   "art": 1.11,
+   "items": 0.32,
+   "tEntered": 50.33,
+   "tFinal": 14.0,
+   "outsideMax": 185,
+   "breaches": 0,
+   "eventCash": 33.94,
+   "gambles": 0.28,
+   "events": 1.23,
+   "freeCuts": 0.0,
+   "heal": 0.06,
+   "artEvents": 0.19,
+   "teacherTried": 0.21,
+   "teacherPassed": 0.12,
+   "picks": {
+    "belt": {
+     "offered": 216,
+     "taken": 183,
+     "share": 84.72
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 351,
+     "taken": 69,
+     "share": 19.66
+    },
+    "event": {
+     "offered": 388,
+     "taken": 295,
+     "share": 76.03
+    },
+    "fight": {
+     "offered": 980,
+     "taken": 227,
+     "share": 23.16
+    },
+    "gym": {
+     "offered": 106,
+     "taken": 89,
+     "share": 83.96
+    },
+    "hard": {
+     "offered": 540,
+     "taken": 524,
+     "share": 97.04
+    },
+    "rest": {
+     "offered": 334,
+     "taken": 78,
+     "share": 23.35
+    },
+    "shop": {
+     "offered": 112,
+     "taken": 92,
+     "share": 82.14
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 62,
+     "share": 78.48
+    },
+    "tourney": {
+     "offered": 137,
+     "taken": 116,
+     "share": 84.67
+    }
+   }
+  },
+  "K_CASHMAX": {
+   "n": 300,
+   "champ": 55.0,
+   "ci": 3.19,
+   "floorBy6": 35.33,
+   "floorAny": 84.67,
+   "champAtFloor": 47.33,
+   "cash": 168.78,
+   "cuts": 5.04,
+   "art": 0.59,
+   "items": 0.0,
+   "tEntered": 52.0,
+   "tFinal": 16.33,
+   "outsideMax": 200,
+   "breaches": 0,
+   "eventCash": 52.67,
+   "gambles": 0.2,
+   "events": 1.21,
+   "freeCuts": 0.04,
+   "heal": 0.05,
+   "artEvents": 0.16,
+   "teacherTried": 0.2,
+   "teacherPassed": 0.12,
+   "picks": {
+    "belt": {
+     "offered": 216,
+     "taken": 60,
+     "share": 27.78
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 352,
+     "taken": 80,
+     "share": 22.73
+    },
+    "event": {
+     "offered": 401,
+     "taken": 304,
+     "share": 75.81
+    },
+    "fight": {
+     "offered": 991,
+     "taken": 358,
+     "share": 36.13
+    },
+    "gym": {
+     "offered": 105,
+     "taken": 85,
+     "share": 80.95
+    },
+    "hard": {
+     "offered": 539,
+     "taken": 510,
+     "share": 94.62
+    },
+    "rest": {
+     "offered": 349,
+     "taken": 76,
+     "share": 21.78
+    },
+    "shop": {
+     "offered": 116,
+     "taken": 97,
+     "share": 83.62
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 59,
+     "share": 74.68
+    },
+    "tourney": {
+     "offered": 130,
+     "taken": 130,
+     "share": 100.0
+    }
+   }
+  },
+  "K_HARD": {
+   "n": 300,
+   "champ": 53.75,
+   "ci": 2.95,
+   "floorBy6": 34.33,
+   "floorAny": 83.67,
+   "champAtFloor": 57.33,
+   "cash": 190.68,
+   "cuts": 4.27,
+   "art": 0.99,
+   "items": 0.4,
+   "tEntered": 46.67,
+   "tFinal": 11.67,
+   "outsideMax": 200,
+   "breaches": 0,
+   "eventCash": 40.84,
+   "gambles": 0.3,
+   "events": 1.4,
+   "freeCuts": 0.03,
+   "heal": 0.06,
+   "artEvents": 0.14,
+   "teacherTried": 0.19,
+   "teacherPassed": 0.12,
+   "picks": {
+    "belt": {
+     "offered": 216,
+     "taken": 178,
+     "share": 82.41
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 368,
+     "taken": 68,
+     "share": 18.48
+    },
+    "event": {
+     "offered": 410,
+     "taken": 320,
+     "share": 78.05
+    },
+    "fight": {
+     "offered": 1016,
+     "taken": 184,
+     "share": 18.11
+    },
+    "gym": {
+     "offered": 113,
+     "taken": 98,
+     "share": 86.73
+    },
+    "hard": {
+     "offered": 619,
+     "taken": 619,
+     "share": 100.0
+    },
+    "rest": {
+     "offered": 346,
+     "taken": 76,
+     "share": 21.97
+    },
+    "shop": {
+     "offered": 112,
+     "taken": 95,
+     "share": 84.82
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 57,
+     "share": 72.15
+    },
+    "tourney": {
+     "offered": 137,
+     "taken": 105,
+     "share": 76.64
+    }
+   }
+  },
+  "K_RANDOM": {
+   "n": 300,
+   "champ": 52.58,
+   "ci": 3.12,
+   "floorBy6": 28.67,
+   "floorAny": 73.0,
+   "champAtFloor": 29.0,
+   "cash": 178.99,
+   "cuts": 3.68,
+   "art": 0.57,
+   "items": 0.09,
+   "tEntered": 29.67,
+   "tFinal": 9.33,
+   "outsideMax": 200,
+   "breaches": 0,
+   "eventCash": 9.33,
+   "gambles": 0.06,
+   "events": 0.87,
+   "freeCuts": 0.01,
+   "heal": 0.08,
+   "artEvents": 0.03,
+   "teacherTried": 0.12,
+   "teacherPassed": 0.08,
+   "picks": {
+    "belt": {
+     "offered": 211,
+     "taken": 85,
+     "share": 40.28
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 350,
+     "taken": 170,
+     "share": 48.57
+    },
+    "event": {
+     "offered": 400,
+     "taken": 199,
+     "share": 49.75
+    },
+    "fight": {
+     "offered": 987,
+     "taken": 683,
+     "share": 69.2
+    },
+    "gym": {
+     "offered": 106,
+     "taken": 62,
+     "share": 58.49
+    },
+    "hard": {
+     "offered": 547,
+     "taken": 224,
+     "share": 40.95
+    },
+    "rest": {
+     "offered": 343,
+     "taken": 175,
+     "share": 51.02
+    },
+    "shop": {
+     "offered": 108,
+     "taken": 52,
+     "share": 48.15
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 35,
+     "share": 44.3
+    },
+    "tourney": {
+     "offered": 134,
+     "taken": 58,
+     "share": 43.28
+    }
+   }
+  },
+  "K_READER": {
+   "n": 300,
+   "champ": 59.58,
+   "ci": 3.07,
+   "floorBy6": 35.0,
+   "floorAny": 82.33,
+   "champAtFloor": 22.0,
+   "cash": 184.04,
+   "cuts": 4.19,
+   "art": 1.1,
+   "items": 0.26,
+   "tEntered": 56.0,
+   "tFinal": 16.67,
+   "outsideMax": 175,
+   "breaches": 0,
+   "eventCash": 42.38,
+   "gambles": 0.25,
+   "events": 0.94,
+   "freeCuts": 0.0,
+   "heal": 0.06,
+   "artEvents": 0.2,
+   "teacherTried": 0.19,
+   "teacherPassed": 0.13,
+   "picks": {
+    "belt": {
+     "offered": 216,
+     "taken": 153,
+     "share": 70.83
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 368,
+     "taken": 71,
+     "share": 19.29
+    },
+    "event": {
+     "offered": 416,
+     "taken": 266,
+     "share": 63.94
+    },
+    "fight": {
+     "offered": 1006,
+     "taken": 302,
+     "share": 30.02
+    },
+    "gym": {
+     "offered": 111,
+     "taken": 110,
+     "share": 99.1
+    },
+    "hard": {
+     "offered": 594,
+     "taken": 501,
+     "share": 84.34
+    },
+    "rest": {
+     "offered": 358,
+     "taken": 139,
+     "share": 38.83
+    },
+    "shop": {
+     "offered": 120,
+     "taken": 82,
+     "share": 68.33
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 58,
+     "share": 73.42
+    },
+    "tourney": {
+     "offered": 156,
+     "taken": 131,
+     "share": 83.97
+    }
+   }
+  },
+  "K_SAFE": {
+   "n": 300,
+   "champ": 50.75,
+   "ci": 3.07,
+   "floorBy6": 26.0,
+   "floorAny": 64.0,
+   "champAtFloor": 18.67,
+   "cash": 166.69,
+   "cuts": 3.18,
+   "art": 0.35,
+   "items": 0.16,
+   "tEntered": 20.0,
+   "tFinal": 7.0,
+   "outsideMax": 65,
+   "breaches": 0,
+   "eventCash": 2.57,
+   "gambles": 0.0,
+   "events": 0.67,
+   "freeCuts": 0.0,
+   "heal": 0.09,
+   "artEvents": 0.0,
+   "teacherTried": 0.12,
+   "teacherPassed": 0.08,
+   "picks": {
+    "belt": {
+     "offered": 206,
+     "taken": 27,
+     "share": 13.11
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 356,
+     "taken": 225,
+     "share": 63.2
+    },
+    "event": {
+     "offered": 403,
+     "taken": 141,
+     "share": 34.99
+    },
+    "fight": {
+     "offered": 993,
+     "taken": 993,
+     "share": 100.0
+    },
+    "gym": {
+     "offered": 107,
+     "taken": 37,
+     "share": 34.58
+    },
+    "hard": {
+     "offered": 527,
+     "taken": 0,
+     "share": 0.0
+    },
+    "rest": {
+     "offered": 343,
+     "taken": 218,
+     "share": 63.56
+    },
+    "shop": {
+     "offered": 110,
+     "taken": 43,
+     "share": 39.09
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 35,
+     "share": 44.3
+    },
+    "tourney": {
+     "offered": 136,
+     "taken": 28,
+     "share": 20.59
+    }
+   }
+  },
+  "K_e100": {
+   "n": 80,
+   "champ": 63.12,
+   "ci": 6.22,
+   "floorBy6": 33.75,
+   "floorAny": 66.25,
+   "champAtFloor": 10.0,
+   "cash": 187.32,
+   "cuts": 4.3,
+   "art": 0.9,
+   "items": 0.15,
+   "tEntered": 73.75,
+   "tFinal": 30.0,
+   "outsideMax": 175,
+   "breaches": 0,
+   "eventCash": 32.56,
+   "gambles": 0.25,
+   "events": 0.69,
+   "freeCuts": 0.0,
+   "heal": 0.08,
+   "artEvents": 0.15,
+   "teacherTried": 0.14,
+   "teacherPassed": 0.09,
+   "picks": {
+    "belt": {
+     "offered": 63,
+     "taken": 41,
+     "share": 65.08
+    },
+    "camp": {
+     "offered": 80,
+     "taken": 80,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 103,
+     "taken": 41,
+     "share": 39.81
+    },
+    "event": {
+     "offered": 113,
+     "taken": 51,
+     "share": 45.13
+    },
+    "fight": {
+     "offered": 270,
+     "taken": 90,
+     "share": 33.33
+    },
+    "gym": {
+     "offered": 30,
+     "taken": 23,
+     "share": 76.67
+    },
+    "hard": {
+     "offered": 158,
+     "taken": 121,
+     "share": 76.58
+    },
+    "rest": {
+     "offered": 92,
+     "taken": 56,
+     "share": 60.87
+    },
+    "shop": {
+     "offered": 29,
+     "taken": 13,
+     "share": 44.83
+    },
+    "teacher": {
+     "offered": 23,
+     "taken": 11,
+     "share": 47.83
+    },
+    "tourney": {
+     "offered": 49,
+     "taken": 47,
+     "share": 95.92
+    }
+   }
+  }
+ },
+ "round1": {
+  "rows_B_14": {
+   "n": 300,
+   "champ": 63.83,
+   "ci": 3.04,
+   "floorBy6": 20.33,
+   "floorAny": 49.0,
+   "champAtFloor": 8.67,
+   "cash": 204.14,
+   "cuts": 4.29,
+   "art": 1.56,
+   "items": 0.38,
+   "tEntered": 74.0,
+   "tFinal": 27.0,
+   "outsideMax": 350,
+   "breaches": 0,
+   "eventCash": 55.08,
+   "gambles": 0.31,
+   "events": 1.24,
+   "freeCuts": 0.0,
+   "heal": 0.09,
+   "artEvents": 0.31,
+   "teacherTried": 0.27,
+   "teacherPassed": 0.19,
+   "picks": {
+    "belt": {
+     "offered": 207,
+     "taken": 124,
+     "share": 59.9
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 480,
+     "taken": 144,
+     "share": 30.0
+    },
+    "event": {
+     "offered": 533,
+     "taken": 262,
+     "share": 49.16
+    },
+    "fight": {
+     "offered": 1013,
+     "taken": 374,
+     "share": 36.92
+    },
+    "gym": {
+     "offered": 173,
+     "taken": 143,
+     "share": 82.66
+    },
+    "hard": {
+     "offered": 619,
+     "taken": 438,
+     "share": 70.76
+    },
+    "rest": {
+     "offered": 483,
+     "taken": 281,
+     "share": 58.18
+    },
+    "shop": {
+     "offered": 148,
+     "taken": 81,
+     "share": 54.73
+    },
+    "teacher": {
+     "offered": 109,
+     "taken": 52,
+     "share": 47.71
+    },
+    "tourney": {
+     "offered": 182,
+     "taken": 170,
+     "share": 93.41
+    }
+   }
+  },
+  "rows_B_BLIND": {
+   "n": 300,
+   "champ": 57.67,
+   "ci": 3.08,
+   "floorBy6": 28.33,
+   "floorAny": 74.0,
+   "champAtFloor": 29.67,
+   "cash": 193.26,
+   "cuts": 4.09,
+   "art": 0.89,
+   "items": 0.2,
+   "tEntered": 57.33,
+   "tFinal": 19.67,
+   "outsideMax": 330,
+   "breaches": 0,
+   "eventCash": 25.49,
+   "gambles": 0.21,
+   "events": 0.86,
+   "freeCuts": 0.0,
+   "heal": 0.1,
+   "artEvents": 0.11,
+   "teacherTried": 0.15,
+   "teacherPassed": 0.09,
+   "picks": {
+    "belt": {
+     "offered": 216,
+     "taken": 178,
+     "share": 82.41
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 347,
+     "taken": 177,
+     "share": 51.01
+    },
+    "event": {
+     "offered": 386,
+     "taken": 196,
+     "share": 50.78
+    },
+    "fight": {
+     "offered": 976,
+     "taken": 234,
+     "share": 23.98
+    },
+    "gym": {
+     "offered": 106,
+     "taken": 56,
+     "share": 52.83
+    },
+    "hard": {
+     "offered": 529,
+     "taken": 497,
+     "share": 93.95
+    },
+    "rest": {
+     "offered": 337,
+     "taken": 154,
+     "share": 45.7
+    },
+    "shop": {
+     "offered": 113,
+     "taken": 57,
+     "share": 50.44
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 44,
+     "share": 55.7
+    },
+    "tourney": {
+     "offered": 137,
+     "taken": 137,
+     "share": 100.0
+    }
+   }
+  },
+  "rows_B_HARD": {
+   "n": 300,
+   "champ": 55.58,
+   "ci": 3.16,
+   "floorBy6": 29.0,
+   "floorAny": 73.33,
+   "champAtFloor": 25.0,
+   "cash": 195.87,
+   "cuts": 4.19,
+   "art": 0.75,
+   "items": 0.24,
+   "tEntered": 46.67,
+   "tFinal": 13.33,
+   "outsideMax": 350,
+   "breaches": 0,
+   "eventCash": 24.99,
+   "gambles": 0.24,
+   "events": 0.87,
+   "freeCuts": 0.03,
+   "heal": 0.1,
+   "artEvents": 0.09,
+   "teacherTried": 0.13,
+   "teacherPassed": 0.09,
+   "picks": {
+    "belt": {
+     "offered": 216,
+     "taken": 178,
+     "share": 82.41
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 368,
+     "taken": 189,
+     "share": 51.36
+    },
+    "event": {
+     "offered": 410,
+     "taken": 205,
+     "share": 50.0
+    },
+    "fight": {
+     "offered": 1016,
+     "taken": 184,
+     "share": 18.11
+    },
+    "gym": {
+     "offered": 113,
+     "taken": 64,
+     "share": 56.64
+    },
+    "hard": {
+     "offered": 619,
+     "taken": 619,
+     "share": 100.0
+    },
+    "rest": {
+     "offered": 346,
+     "taken": 160,
+     "share": 46.24
+    },
+    "shop": {
+     "offered": 112,
+     "taken": 57,
+     "share": 50.89
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 39,
+     "share": 49.37
+    },
+    "tourney": {
+     "offered": 137,
+     "taken": 105,
+     "share": 76.64
+    }
+   }
+  },
+  "rows_B_RANDOM": {
+   "n": 300,
+   "champ": 52.92,
+   "ci": 3.18,
+   "floorBy6": 30.33,
+   "floorAny": 68.67,
+   "champAtFloor": 24.0,
+   "cash": 182.97,
+   "cuts": 3.72,
+   "art": 0.5,
+   "items": 0.07,
+   "tEntered": 32.33,
+   "tFinal": 11.0,
+   "outsideMax": 320,
+   "breaches": 0,
+   "eventCash": 13.13,
+   "gambles": 0.06,
+   "events": 0.86,
+   "freeCuts": 0.02,
+   "heal": 0.09,
+   "artEvents": 0.02,
+   "teacherTried": 0.13,
+   "teacherPassed": 0.09,
+   "picks": {
+    "belt": {
+     "offered": 207,
+     "taken": 74,
+     "share": 35.75
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 354,
+     "taken": 175,
+     "share": 49.44
+    },
+    "event": {
+     "offered": 394,
+     "taken": 196,
+     "share": 49.75
+    },
+    "fight": {
+     "offered": 981,
+     "taken": 702,
+     "share": 71.56
+    },
+    "gym": {
+     "offered": 107,
+     "taken": 60,
+     "share": 56.07
+    },
+    "hard": {
+     "offered": 540,
+     "taken": 207,
+     "share": 38.33
+    },
+    "rest": {
+     "offered": 337,
+     "taken": 177,
+     "share": 52.52
+    },
+    "shop": {
+     "offered": 111,
+     "taken": 44,
+     "share": 39.64
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 39,
+     "share": 49.37
+    },
+    "tourney": {
+     "offered": 133,
+     "taken": 62,
+     "share": 46.62
+    }
+   }
+  },
+  "rows_B_READER": {
+   "n": 300,
+   "champ": 60.33,
+   "ci": 3.18,
+   "floorBy6": 32.33,
+   "floorAny": 74.0,
+   "champAtFloor": 11.67,
+   "cash": 205.33,
+   "cuts": 4.28,
+   "art": 0.9,
+   "items": 0.15,
+   "tEntered": 81.67,
+   "tFinal": 27.67,
+   "outsideMax": 350,
+   "breaches": 0,
+   "eventCash": 28.38,
+   "gambles": 0.18,
+   "events": 0.63,
+   "freeCuts": 0.0,
+   "heal": 0.08,
+   "artEvents": 0.1,
+   "teacherTried": 0.15,
+   "teacherPassed": 0.1,
+   "picks": {
+    "belt": {
+     "offered": 208,
+     "taken": 118,
+     "share": 56.73
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 364,
+     "taken": 140,
+     "share": 38.46
+    },
+    "event": {
+     "offered": 412,
+     "taken": 170,
+     "share": 41.26
+    },
+    "fight": {
+     "offered": 1020,
+     "taken": 341,
+     "share": 33.43
+    },
+    "gym": {
+     "offered": 113,
+     "taken": 98,
+     "share": 86.73
+    },
+    "hard": {
+     "offered": 604,
+     "taken": 458,
+     "share": 75.83
+    },
+    "rest": {
+     "offered": 358,
+     "taken": 219,
+     "share": 61.17
+    },
+    "shop": {
+     "offered": 118,
+     "taken": 51,
+     "share": 43.22
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 44,
+     "share": 55.7
+    },
+    "tourney": {
+     "offered": 194,
+     "taken": 194,
+     "share": 100.0
+    }
+   }
+  },
+  "rows_B_READER_off": {
+   "n": 300,
+   "champ": 60.33,
+   "ci": 3.18,
+   "floorBy6": 32.33,
+   "floorAny": 74.0,
+   "champAtFloor": 11.67,
+   "cash": 205.33,
+   "cuts": 4.28,
+   "art": 0.9,
+   "items": 0.15,
+   "tEntered": 81.67,
+   "tFinal": 27.67,
+   "outsideMax": 350,
+   "breaches": 0,
+   "eventCash": 28.38,
+   "gambles": 0.18,
+   "events": 0.63,
+   "freeCuts": 0.0,
+   "heal": 0.08,
+   "artEvents": 0.1,
+   "teacherTried": 0.15,
+   "teacherPassed": 0.1,
+   "picks": {
+    "belt": {
+     "offered": 208,
+     "taken": 118,
+     "share": 56.73
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 364,
+     "taken": 140,
+     "share": 38.46
+    },
+    "event": {
+     "offered": 412,
+     "taken": 170,
+     "share": 41.26
+    },
+    "fight": {
+     "offered": 1020,
+     "taken": 341,
+     "share": 33.43
+    },
+    "gym": {
+     "offered": 113,
+     "taken": 98,
+     "share": 86.73
+    },
+    "hard": {
+     "offered": 604,
+     "taken": 458,
+     "share": 75.83
+    },
+    "rest": {
+     "offered": 358,
+     "taken": 219,
+     "share": 61.17
+    },
+    "shop": {
+     "offered": 118,
+     "taken": 51,
+     "share": 43.22
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 44,
+     "share": 55.7
+    },
+    "tourney": {
+     "offered": 194,
+     "taken": 194,
+     "share": 100.0
+    }
+   }
+  },
+  "rows_B_SAFE": {
+   "n": 300,
+   "champ": 51.0,
+   "ci": 3.2,
+   "floorBy6": 27.67,
+   "floorAny": 64.67,
+   "champAtFloor": 23.67,
+   "cash": 171.73,
+   "cuts": 3.23,
+   "art": 0.41,
+   "items": 0.16,
+   "tEntered": 20.0,
+   "tFinal": 7.0,
+   "outsideMax": 265,
+   "breaches": 0,
+   "eventCash": 2.9,
+   "gambles": 0.0,
+   "events": 0.84,
+   "freeCuts": 0.0,
+   "heal": 0.07,
+   "artEvents": 0.0,
+   "teacherTried": 0.13,
+   "teacherPassed": 0.1,
+   "picks": {
+    "belt": {
+     "offered": 206,
+     "taken": 27,
+     "share": 13.11
+    },
+    "camp": {
+     "offered": 300,
+     "taken": 300,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 356,
+     "taken": 172,
+     "share": 48.31
+    },
+    "event": {
+     "offered": 403,
+     "taken": 192,
+     "share": 47.64
+    },
+    "fight": {
+     "offered": 993,
+     "taken": 993,
+     "share": 100.0
+    },
+    "gym": {
+     "offered": 107,
+     "taken": 57,
+     "share": 53.27
+    },
+    "hard": {
+     "offered": 527,
+     "taken": 0,
+     "share": 0.0
+    },
+    "rest": {
+     "offered": 343,
+     "taken": 187,
+     "share": 54.52
+    },
+    "shop": {
+     "offered": 110,
+     "taken": 52,
+     "share": 47.27
+    },
+    "teacher": {
+     "offered": 79,
+     "taken": 39,
+     "share": 49.37
+    },
+    "tourney": {
+     "offered": 136,
+     "taken": 28,
+     "share": 20.59
+    }
+   }
+  }
+ },
+ "places": {
+  "belt": {
+   "row": {
+    "n": 200,
+    "champ": 59.62,
+    "ci": 3.7,
+    "floorBy6": 37.5,
+    "floorAny": 83.5,
+    "champAtFloor": 27.0,
+    "cash": 183.16,
+    "cuts": 4.38,
+    "art": 0.85,
+    "items": 0.2,
+    "tEntered": 83.0,
+    "tFinal": 29.5,
+    "outsideMax": 175,
+    "breaches": 0,
+    "eventCash": 43.85,
+    "gambles": 0.23,
+    "events": 0.93,
+    "freeCuts": 0.0,
+    "heal": 0.06,
+    "artEvents": 0.19,
+    "teacherTried": 0.14,
+    "teacherPassed": 0.1,
+    "picks": {
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 242,
+      "taken": 49,
+      "share": 20.25
+     },
+     "event": {
+      "offered": 280,
+      "taken": 171,
+      "share": 61.07
+     },
+     "fight": {
+      "offered": 709,
+      "taken": 304,
+      "share": 42.88
+     },
+     "gym": {
+      "offered": 84,
+      "taken": 83,
+      "share": 98.81
+     },
+     "hard": {
+      "offered": 402,
+      "taken": 302,
+      "share": 75.12
+     },
+     "rest": {
+      "offered": 245,
+      "taken": 109,
+      "share": 44.49
+     },
+     "shop": {
+      "offered": 78,
+      "taken": 48,
+      "share": 61.54
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 27,
+      "share": 60.0
+     },
+     "tourney": {
+      "offered": 136,
+      "taken": 136,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_kept": {
+    "n": 200,
+    "d": -0.2,
+    "ci": 3.3
+   }
+  },
+  "doctor": {
+   "row": {
+    "n": 200,
+    "champ": 61.25,
+    "ci": 3.67,
+    "floorBy6": 33.5,
+    "floorAny": 78.0,
+    "champAtFloor": 14.5,
+    "cash": 198.83,
+    "cuts": 4.32,
+    "art": 1.04,
+    "items": 0.17,
+    "tEntered": 81.0,
+    "tFinal": 24.5,
+    "outsideMax": 175,
+    "breaches": 0,
+    "eventCash": 41.27,
+    "gambles": 0.23,
+    "events": 0.82,
+    "freeCuts": 0.0,
+    "heal": 0.01,
+    "artEvents": 0.2,
+    "teacherTried": 0.11,
+    "teacherPassed": 0.08,
+    "picks": {
+     "belt": {
+      "offered": 145,
+      "taken": 81,
+      "share": 55.86
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "event": {
+      "offered": 286,
+      "taken": 156,
+      "share": 54.55
+     },
+     "fight": {
+      "offered": 673,
+      "taken": 240,
+      "share": 35.66
+     },
+     "gym": {
+      "offered": 81,
+      "taken": 78,
+      "share": 96.3
+     },
+     "hard": {
+      "offered": 392,
+      "taken": 289,
+      "share": 73.72
+     },
+     "rest": {
+      "offered": 490,
+      "taken": 193,
+      "share": 39.39
+     },
+     "shop": {
+      "offered": 78,
+      "taken": 41,
+      "share": 52.56
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 22,
+      "share": 48.89
+     },
+     "tourney": {
+      "offered": 132,
+      "taken": 132,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_kept": {
+    "n": 200,
+    "d": 1.4,
+    "ci": 2.8
+   }
+  },
+  "event": {
+   "row": {
+    "n": 200,
+    "champ": 59.75,
+    "ci": 3.72,
+    "floorBy6": 30.0,
+    "floorAny": 88.0,
+    "champAtFloor": 61.5,
+    "cash": 177.79,
+    "cuts": 3.85,
+    "art": 2.49,
+    "items": 0.21,
+    "tEntered": 66.0,
+    "tFinal": 19.5,
+    "outsideMax": 0,
+    "breaches": 0,
+    "eventCash": 0.0,
+    "gambles": 0.0,
+    "events": 0.0,
+    "freeCuts": 0.0,
+    "heal": 0.01,
+    "artEvents": 0.0,
+    "teacherTried": 0.15,
+    "teacherPassed": 0.12,
+    "picks": {
+     "belt": {
+      "offered": 142,
+      "taken": 79,
+      "share": 55.63
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 241,
+      "taken": 10,
+      "share": 4.15
+     },
+     "fight": {
+      "offered": 681,
+      "taken": 177,
+      "share": 25.99
+     },
+     "gym": {
+      "offered": 355,
+      "taken": 349,
+      "share": 98.31
+     },
+     "hard": {
+      "offered": 409,
+      "taken": 368,
+      "share": 89.98
+     },
+     "rest": {
+      "offered": 235,
+      "taken": 38,
+      "share": 16.17
+     },
+     "shop": {
+      "offered": 76,
+      "taken": 49,
+      "share": 64.47
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 30,
+      "share": 66.67
+     },
+     "tourney": {
+      "offered": 111,
+      "taken": 111,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_kept": {
+    "n": 200,
+    "d": -0.1,
+    "ci": 4.3
+   }
+  },
+  "gym": {
+   "row": {
+    "n": 200,
+    "champ": 57.88,
+    "ci": 3.86,
+    "floorBy6": 37.5,
+    "floorAny": 83.5,
+    "champAtFloor": 19.5,
+    "cash": 184.07,
+    "cuts": 4.25,
+    "art": 0.57,
+    "items": 0.28,
+    "tEntered": 78.0,
+    "tFinal": 22.5,
+    "outsideMax": 175,
+    "breaches": 0,
+    "eventCash": 43.27,
+    "gambles": 0.26,
+    "events": 0.94,
+    "freeCuts": 0.0,
+    "heal": 0.06,
+    "artEvents": 0.22,
+    "teacherTried": 0.39,
+    "teacherPassed": 0.27,
+    "picks": {
+     "belt": {
+      "offered": 146,
+      "taken": 89,
+      "share": 60.96
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 244,
+      "taken": 51,
+      "share": 20.9
+     },
+     "event": {
+      "offered": 282,
+      "taken": 177,
+      "share": 62.77
+     },
+     "fight": {
+      "offered": 677,
+      "taken": 229,
+      "share": 33.83
+     },
+     "hard": {
+      "offered": 396,
+      "taken": 294,
+      "share": 74.24
+     },
+     "rest": {
+      "offered": 244,
+      "taken": 126,
+      "share": 51.64
+     },
+     "shop": {
+      "offered": 98,
+      "taken": 57,
+      "share": 58.16
+     },
+     "teacher": {
+      "offered": 108,
+      "taken": 77,
+      "share": 71.3
+     },
+     "tourney": {
+      "offered": 130,
+      "taken": 130,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_kept": {
+    "n": 200,
+    "d": -2.0,
+    "ci": 3.3
+   }
+  },
+  "hard": {
+   "row": {
+    "n": 200,
+    "champ": 59.38,
+    "ci": 4.07,
+    "floorBy6": 35.5,
+    "floorAny": 76.0,
+    "champAtFloor": 15.5,
+    "cash": 188.07,
+    "cuts": 4.04,
+    "art": 0.95,
+    "items": 0.1,
+    "tEntered": 85.0,
+    "tFinal": 30.5,
+    "outsideMax": 185,
+    "breaches": 0,
+    "eventCash": 54.11,
+    "gambles": 0.26,
+    "events": 0.97,
+    "freeCuts": 0.0,
+    "heal": 0.07,
+    "artEvents": 0.23,
+    "teacherTried": 0.15,
+    "teacherPassed": 0.1,
+    "picks": {
+     "belt": {
+      "offered": 140,
+      "taken": 67,
+      "share": 47.86
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 239,
+      "taken": 60,
+      "share": 25.1
+     },
+     "event": {
+      "offered": 280,
+      "taken": 180,
+      "share": 64.29
+     },
+     "fight": {
+      "offered": 693,
+      "taken": 525,
+      "share": 75.76
+     },
+     "gym": {
+      "offered": 81,
+      "taken": 69,
+      "share": 85.19
+     },
+     "rest": {
+      "offered": 244,
+      "taken": 120,
+      "share": 49.18
+     },
+     "shop": {
+      "offered": 77,
+      "taken": 23,
+      "share": 29.87
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 31,
+      "share": 68.89
+     },
+     "tourney": {
+      "offered": 138,
+      "taken": 138,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_kept": {
+    "n": 200,
+    "d": -0.5,
+    "ci": 4.8
+   }
+  },
+  "rest": {
+   "row": {
+    "n": 200,
+    "champ": 55.0,
+    "ci": 4.1,
+    "floorBy6": 37.5,
+    "floorAny": 89.0,
+    "champAtFloor": 48.5,
+    "cash": 164.56,
+    "cuts": 4.25,
+    "art": 1.16,
+    "items": 0.34,
+    "tEntered": 68.5,
+    "tFinal": 22.5,
+    "outsideMax": 185,
+    "breaches": 0,
+    "eventCash": 40.41,
+    "gambles": 0.27,
+    "events": 1.18,
+    "freeCuts": 0.0,
+    "heal": 0.1,
+    "artEvents": 0.22,
+    "teacherTried": 0.18,
+    "teacherPassed": 0.13,
+    "picks": {
+     "belt": {
+      "offered": 147,
+      "taken": 90,
+      "share": 61.22
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 477,
+      "taken": 90,
+      "share": 18.87
+     },
+     "event": {
+      "offered": 277,
+      "taken": 207,
+      "share": 74.73
+     },
+     "fight": {
+      "offered": 679,
+      "taken": 179,
+      "share": 26.36
+     },
+     "gym": {
+      "offered": 81,
+      "taken": 81,
+      "share": 100.0
+     },
+     "hard": {
+      "offered": 408,
+      "taken": 353,
+      "share": 86.52
+     },
+     "shop": {
+      "offered": 74,
+      "taken": 62,
+      "share": 83.78
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 37,
+      "share": 82.22
+     },
+     "tourney": {
+      "offered": 115,
+      "taken": 115,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_kept": {
+    "n": 200,
+    "d": -4.9,
+    "ci": 3.7
+   }
+  },
+  "shop": {
+   "row": {
+    "n": 200,
+    "champ": 56.12,
+    "ci": 3.84,
+    "floorBy6": 37.0,
+    "floorAny": 86.0,
+    "champAtFloor": 36.5,
+    "cash": 184.43,
+    "cuts": 4.39,
+    "art": 1.6,
+    "items": 0.0,
+    "tEntered": 73.5,
+    "tFinal": 23.5,
+    "outsideMax": 175,
+    "breaches": 0,
+    "eventCash": 44.17,
+    "gambles": 0.26,
+    "events": 0.93,
+    "freeCuts": 0.0,
+    "heal": 0.06,
+    "artEvents": 0.21,
+    "teacherTried": 0.14,
+    "teacherPassed": 0.1,
+    "picks": {
+     "belt": {
+      "offered": 145,
+      "taken": 82,
+      "share": 56.55
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 244,
+      "taken": 41,
+      "share": 16.8
+     },
+     "event": {
+      "offered": 285,
+      "taken": 176,
+      "share": 61.75
+     },
+     "fight": {
+      "offered": 682,
+      "taken": 216,
+      "share": 31.67
+     },
+     "gym": {
+      "offered": 156,
+      "taken": 153,
+      "share": 98.08
+     },
+     "hard": {
+      "offered": 403,
+      "taken": 323,
+      "share": 80.15
+     },
+     "rest": {
+      "offered": 242,
+      "taken": 87,
+      "share": 35.95
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 29,
+      "share": 64.44
+     },
+     "tourney": {
+      "offered": 121,
+      "taken": 121,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_kept": {
+    "n": 200,
+    "d": -3.8,
+    "ci": 3.5
+   }
+  },
+  "teacher": {
+   "row": {
+    "n": 200,
+    "champ": 61.0,
+    "ci": 3.57,
+    "floorBy6": 37.0,
+    "floorAny": 81.0,
+    "champAtFloor": 24.0,
+    "cash": 184.16,
+    "cuts": 4.21,
+    "art": 1.35,
+    "items": 0.22,
+    "tEntered": 72.5,
+    "tFinal": 24.5,
+    "outsideMax": 175,
+    "breaches": 0,
+    "eventCash": 42.55,
+    "gambles": 0.26,
+    "events": 0.93,
+    "freeCuts": 0.0,
+    "heal": 0.06,
+    "artEvents": 0.21,
+    "teacherTried": 0.0,
+    "teacherPassed": 0.0,
+    "picks": {
+     "belt": {
+      "offered": 145,
+      "taken": 88,
+      "share": 60.69
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 243,
+      "taken": 45,
+      "share": 18.52
+     },
+     "event": {
+      "offered": 281,
+      "taken": 175,
+      "share": 62.28
+     },
+     "fight": {
+      "offered": 674,
+      "taken": 217,
+      "share": 32.2
+     },
+     "gym": {
+      "offered": 126,
+      "taken": 123,
+      "share": 97.62
+     },
+     "hard": {
+      "offered": 392,
+      "taken": 311,
+      "share": 79.34
+     },
+     "rest": {
+      "offered": 241,
+      "taken": 93,
+      "share": 38.59
+     },
+     "shop": {
+      "offered": 77,
+      "taken": 48,
+      "share": 62.34
+     },
+     "tourney": {
+      "offered": 120,
+      "taken": 120,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_kept": {
+    "n": 200,
+    "d": 1.1,
+    "ci": 2.6
+   }
+  },
+  "tourney": {
+   "row": {
+    "n": 200,
+    "champ": 58.12,
+    "ci": 3.77,
+    "floorBy6": 37.0,
+    "floorAny": 74.0,
+    "champAtFloor": 22.5,
+    "cash": 180.59,
+    "cuts": 4.03,
+    "art": 1.25,
+    "items": 0.23,
+    "tEntered": 0.0,
+    "tFinal": 0.0,
+    "outsideMax": 175,
+    "breaches": 0,
+    "eventCash": 44.05,
+    "gambles": 0.24,
+    "events": 0.92,
+    "freeCuts": 0.0,
+    "heal": 0.06,
+    "artEvents": 0.2,
+    "teacherTried": 0.14,
+    "teacherPassed": 0.1,
+    "picks": {
+     "belt": {
+      "offered": 152,
+      "taken": 124,
+      "share": 81.58
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 245,
+      "taken": 49,
+      "share": 20.0
+     },
+     "event": {
+      "offered": 278,
+      "taken": 168,
+      "share": 60.43
+     },
+     "fight": {
+      "offered": 723,
+      "taken": 245,
+      "share": 33.89
+     },
+     "gym": {
+      "offered": 82,
+      "taken": 81,
+      "share": 98.78
+     },
+     "hard": {
+      "offered": 413,
+      "taken": 354,
+      "share": 85.71
+     },
+     "rest": {
+      "offered": 237,
+      "taken": 105,
+      "share": 44.3
+     },
+     "shop": {
+      "offered": 77,
+      "taken": 50,
+      "share": 64.94
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 29,
+      "share": 64.44
+     }
+    }
+   },
+   "vs_kept": {
+    "n": 200,
+    "d": -1.8,
+    "ci": 3.4
+   }
+  }
+ },
+ "replica": {
+  "doctor": {
+   "row": {
+    "n": 200,
+    "champ": 52.5,
+    "ci": 3.54,
+    "floorBy6": 32.0,
+    "floorAny": 82.0,
+    "champAtFloor": 55.5,
+    "cash": 188.79,
+    "cuts": 4.32,
+    "art": 0.99,
+    "items": 0.4,
+    "tEntered": 47.5,
+    "tFinal": 12.0,
+    "outsideMax": 200,
+    "breaches": 0,
+    "eventCash": 37.31,
+    "gambles": 0.3,
+    "events": 1.42,
+    "freeCuts": 0.04,
+    "heal": 0.04,
+    "artEvents": 0.14,
+    "teacherTried": 0.16,
+    "teacherPassed": 0.12,
+    "picks": {
+     "belt": {
+      "offered": 146,
+      "taken": 118,
+      "share": 80.82
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "event": {
+      "offered": 273,
+      "taken": 214,
+      "share": 78.39
+     },
+     "fight": {
+      "offered": 680,
+      "taken": 122,
+      "share": 17.94
+     },
+     "gym": {
+      "offered": 84,
+      "taken": 71,
+      "share": 84.52
+     },
+     "hard": {
+      "offered": 416,
+      "taken": 416,
+      "share": 100.0
+     },
+     "rest": {
+      "offered": 474,
+      "taken": 97,
+      "share": 20.46
+     },
+     "shop": {
+      "offered": 72,
+      "taken": 60,
+      "share": 83.33
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 32,
+      "share": 71.11
+     },
+     "tourney": {
+      "offered": 96,
+      "taken": 74,
+      "share": 77.08
+     }
+    }
+   },
+   "vs_same_bot": {
+    "n": 200,
+    "d": -0.8,
+    "ci": 1.3
+   }
+  },
+  "gym": {
+   "row": {
+    "n": 200,
+    "champ": 49.12,
+    "ci": 3.83,
+    "floorBy6": 36.0,
+    "floorAny": 85.0,
+    "champAtFloor": 57.0,
+    "cash": 169.0,
+    "cuts": 4.25,
+    "art": 0.51,
+    "items": 0.57,
+    "tEntered": 47.5,
+    "tFinal": 10.5,
+    "outsideMax": 200,
+    "breaches": 0,
+    "eventCash": 38.31,
+    "gambles": 0.31,
+    "events": 1.42,
+    "freeCuts": 0.04,
+    "heal": 0.05,
+    "artEvents": 0.14,
+    "teacherTried": 0.41,
+    "teacherPassed": 0.27,
+    "picks": {
+     "belt": {
+      "offered": 146,
+      "taken": 118,
+      "share": 80.82
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 243,
+      "taken": 46,
+      "share": 18.93
+     },
+     "event": {
+      "offered": 273,
+      "taken": 214,
+      "share": 78.39
+     },
+     "fight": {
+      "offered": 680,
+      "taken": 122,
+      "share": 17.94
+     },
+     "hard": {
+      "offered": 416,
+      "taken": 416,
+      "share": 100.0
+     },
+     "rest": {
+      "offered": 231,
+      "taken": 51,
+      "share": 22.08
+     },
+     "shop": {
+      "offered": 93,
+      "taken": 81,
+      "share": 87.1
+     },
+     "teacher": {
+      "offered": 108,
+      "taken": 82,
+      "share": 75.93
+     },
+     "tourney": {
+      "offered": 96,
+      "taken": 74,
+      "share": 77.08
+     }
+    }
+   },
+   "vs_same_bot": {
+    "n": 200,
+    "d": -4.1,
+    "ci": 3.4
+   }
+  },
+  "rest": {
+   "row": {
+    "n": 200,
+    "champ": 44.88,
+    "ci": 3.84,
+    "floorBy6": 30.5,
+    "floorAny": 74.5,
+    "champAtFloor": 24.0,
+    "cash": 147.4,
+    "cuts": 3.06,
+    "art": 0.36,
+    "items": 0.12,
+    "tEntered": 18.0,
+    "tFinal": 6.0,
+    "outsideMax": 65,
+    "breaches": 0,
+    "eventCash": 2.27,
+    "gambles": 0.0,
+    "events": 0.69,
+    "freeCuts": 0.0,
+    "heal": 0.15,
+    "artEvents": 0.0,
+    "teacherTried": 0.09,
+    "teacherPassed": 0.07,
+    "picks": {
+     "belt": {
+      "offered": 139,
+      "taken": 21,
+      "share": 15.11
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 468,
+      "taken": 306,
+      "share": 65.38
+     },
+     "event": {
+      "offered": 271,
+      "taken": 94,
+      "share": 34.69
+     },
+     "fight": {
+      "offered": 666,
+      "taken": 666,
+      "share": 100.0
+     },
+     "gym": {
+      "offered": 82,
+      "taken": 27,
+      "share": 32.93
+     },
+     "hard": {
+      "offered": 358,
+      "taken": 0,
+      "share": 0.0
+     },
+     "shop": {
+      "offered": 70,
+      "taken": 24,
+      "share": 34.29
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 17,
+      "share": 37.78
+     },
+     "tourney": {
+      "offered": 91,
+      "taken": 17,
+      "share": 18.68
+     }
+    }
+   },
+   "vs_same_bot": {
+    "n": 200,
+    "d": -4.0,
+    "ci": 3.3
+   }
+  },
+  "shop": {
+   "row": {
+    "n": 200,
+    "champ": 56.25,
+    "ci": 3.77,
+    "floorBy6": 34.5,
+    "floorAny": 86.5,
+    "champAtFloor": 58.0,
+    "cash": 203.74,
+    "cuts": 4.45,
+    "art": 1.5,
+    "items": 0.0,
+    "tEntered": 47.5,
+    "tFinal": 10.5,
+    "outsideMax": 200,
+    "breaches": 0,
+    "eventCash": 39.09,
+    "gambles": 0.32,
+    "events": 1.42,
+    "freeCuts": 0.04,
+    "heal": 0.05,
+    "artEvents": 0.14,
+    "teacherTried": 0.16,
+    "teacherPassed": 0.12,
+    "picks": {
+     "belt": {
+      "offered": 146,
+      "taken": 118,
+      "share": 80.82
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 243,
+      "taken": 46,
+      "share": 18.93
+     },
+     "event": {
+      "offered": 273,
+      "taken": 214,
+      "share": 78.39
+     },
+     "fight": {
+      "offered": 680,
+      "taken": 122,
+      "share": 17.94
+     },
+     "gym": {
+      "offered": 156,
+      "taken": 131,
+      "share": 83.97
+     },
+     "hard": {
+      "offered": 416,
+      "taken": 416,
+      "share": 100.0
+     },
+     "rest": {
+      "offered": 231,
+      "taken": 51,
+      "share": 22.08
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 32,
+      "share": 71.11
+     },
+     "tourney": {
+      "offered": 96,
+      "taken": 74,
+      "share": 77.08
+     }
+    }
+   },
+   "vs_same_bot": {
+    "n": 200,
+    "d": 3.0,
+    "ci": 2.9
+   }
+  }
+ },
+ "gear": {
+  "base": {
+   "row": {
+    "n": 200,
+    "champ": 58.75,
+    "ci": 3.69,
+    "floorBy6": 37.5,
+    "floorAny": 84.0,
+    "champAtFloor": 25.5,
+    "cash": 181.28,
+    "cuts": 4.26,
+    "art": 1.08,
+    "items": 0.21,
+    "tEntered": 75.0,
+    "tFinal": 23.5,
+    "outsideMax": 175,
+    "breaches": 0,
+    "eventCash": 43.5,
+    "gambles": 0.26,
+    "events": 0.94,
+    "freeCuts": 0.0,
+    "heal": 0.06,
+    "artEvents": 0.21,
+    "teacherTried": 0.15,
+    "teacherPassed": 0.11,
+    "picks": {
+     "belt": {
+      "offered": 144,
+      "taken": 87,
+      "share": 60.42
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 242,
+      "taken": 45,
+      "share": 18.6
+     },
+     "event": {
+      "offered": 280,
+      "taken": 176,
+      "share": 62.86
+     },
+     "fight": {
+      "offered": 673,
+      "taken": 216,
+      "share": 32.1
+     },
+     "gym": {
+      "offered": 81,
+      "taken": 79,
+      "share": 97.53
+     },
+     "hard": {
+      "offered": 395,
+      "taken": 309,
+      "share": 78.23
+     },
+     "rest": {
+      "offered": 242,
+      "taken": 105,
+      "share": 43.39
+     },
+     "shop": {
+      "offered": 78,
+      "taken": 49,
+      "share": 62.82
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 30,
+      "share": 66.67
+     },
+     "tourney": {
+      "offered": 123,
+      "taken": 123,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_none": {
+    "n": 200,
+    "d": 0.0,
+    "ci": 0.0
+   }
+  },
+  "cutman+gloves": {
+   "row": {
+    "n": 200,
+    "champ": 60.75,
+    "ci": 3.68,
+    "floorBy6": 15.0,
+    "floorAny": 59.0,
+    "champAtFloor": 12.0,
+    "cash": 195.72,
+    "cuts": 4.45,
+    "art": 1.15,
+    "items": 2.0,
+    "tEntered": 79.5,
+    "tFinal": 28.5,
+    "outsideMax": 175,
+    "breaches": 0,
+    "eventCash": 45.14,
+    "gambles": 0.24,
+    "events": 0.96,
+    "freeCuts": 0.0,
+    "heal": 0.07,
+    "artEvents": 0.2,
+    "teacherTried": 0.15,
+    "teacherPassed": 0.12,
+    "picks": {
+     "belt": {
+      "offered": 145,
+      "taken": 85,
+      "share": 58.62
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 244,
+      "taken": 58,
+      "share": 23.77
+     },
+     "event": {
+      "offered": 278,
+      "taken": 174,
+      "share": 62.59
+     },
+     "fight": {
+      "offered": 680,
+      "taken": 229,
+      "share": 33.68
+     },
+     "gym": {
+      "offered": 83,
+      "taken": 79,
+      "share": 95.18
+     },
+     "hard": {
+      "offered": 392,
+      "taken": 300,
+      "share": 76.53
+     },
+     "rest": {
+      "offered": 242,
+      "taken": 107,
+      "share": 44.21
+     },
+     "shop": {
+      "offered": 80,
+      "taken": 38,
+      "share": 47.5
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 30,
+      "share": 66.67
+     },
+     "tourney": {
+      "offered": 132,
+      "taken": 132,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_none": {
+    "n": 200,
+    "d": 2.0,
+    "ci": 4.3
+   }
+  },
+  "cutman+guard": {
+   "row": {
+    "n": 200,
+    "champ": 66.12,
+    "ci": 3.59,
+    "floorBy6": 12.0,
+    "floorAny": 47.5,
+    "champAtFloor": 12.5,
+    "cash": 206.96,
+    "cuts": 4.47,
+    "art": 1.19,
+    "items": 2.0,
+    "tEntered": 79.5,
+    "tFinal": 27.0,
+    "outsideMax": 185,
+    "breaches": 0,
+    "eventCash": 45.77,
+    "gambles": 0.25,
+    "events": 0.96,
+    "freeCuts": 0.0,
+    "heal": 0.07,
+    "artEvents": 0.21,
+    "teacherTried": 0.15,
+    "teacherPassed": 0.12,
+    "picks": {
+     "belt": {
+      "offered": 146,
+      "taken": 85,
+      "share": 58.22
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 247,
+      "taken": 64,
+      "share": 25.91
+     },
+     "event": {
+      "offered": 281,
+      "taken": 175,
+      "share": 62.28
+     },
+     "fight": {
+      "offered": 676,
+      "taken": 226,
+      "share": 33.43
+     },
+     "gym": {
+      "offered": 81,
+      "taken": 77,
+      "share": 95.06
+     },
+     "hard": {
+      "offered": 397,
+      "taken": 301,
+      "share": 75.82
+     },
+     "rest": {
+      "offered": 241,
+      "taken": 104,
+      "share": 43.15
+     },
+     "shop": {
+      "offered": 81,
+      "taken": 37,
+      "share": 45.68
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 31,
+      "share": 68.89
+     },
+     "tourney": {
+      "offered": 133,
+      "taken": 133,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_none": {
+    "n": 200,
+    "d": 7.4,
+    "ci": 4.2
+   }
+  },
+  "cutman+shins": {
+   "row": {
+    "n": 200,
+    "champ": 60.5,
+    "ci": 3.75,
+    "floorBy6": 3.5,
+    "floorAny": 23.5,
+    "champAtFloor": 6.0,
+    "cash": 195.17,
+    "cuts": 4.42,
+    "art": 1.25,
+    "items": 2.0,
+    "tEntered": 76.5,
+    "tFinal": 28.5,
+    "outsideMax": 185,
+    "breaches": 0,
+    "eventCash": 44.48,
+    "gambles": 0.27,
+    "events": 0.99,
+    "freeCuts": 0.0,
+    "heal": 0.06,
+    "artEvents": 0.22,
+    "teacherTried": 0.15,
+    "teacherPassed": 0.12,
+    "picks": {
+     "belt": {
+      "offered": 146,
+      "taken": 87,
+      "share": 59.59
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 243,
+      "taken": 62,
+      "share": 25.51
+     },
+     "event": {
+      "offered": 276,
+      "taken": 172,
+      "share": 62.32
+     },
+     "fight": {
+      "offered": 680,
+      "taken": 220,
+      "share": 32.35
+     },
+     "gym": {
+      "offered": 83,
+      "taken": 82,
+      "share": 98.8
+     },
+     "hard": {
+      "offered": 400,
+      "taken": 312,
+      "share": 78.0
+     },
+     "rest": {
+      "offered": 240,
+      "taken": 99,
+      "share": 41.25
+     },
+     "shop": {
+      "offered": 79,
+      "taken": 38,
+      "share": 48.1
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 30,
+      "share": 66.67
+     },
+     "tourney": {
+      "offered": 128,
+      "taken": 128,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_none": {
+    "n": 200,
+    "d": 1.8,
+    "ci": 4.1
+   }
+  },
+  "cutman": {
+   "row": {
+    "n": 200,
+    "champ": 61.25,
+    "ci": 3.83,
+    "floorBy6": 12.0,
+    "floorAny": 54.0,
+    "champAtFloor": 17.0,
+    "cash": 191.12,
+    "cuts": 4.33,
+    "art": 1.2,
+    "items": 1.21,
+    "tEntered": 75.5,
+    "tFinal": 27.0,
+    "outsideMax": 185,
+    "breaches": 0,
+    "eventCash": 44.77,
+    "gambles": 0.26,
+    "events": 0.95,
+    "freeCuts": 0.0,
+    "heal": 0.06,
+    "artEvents": 0.22,
+    "teacherTried": 0.14,
+    "teacherPassed": 0.1,
+    "picks": {
+     "belt": {
+      "offered": 146,
+      "taken": 87,
+      "share": 59.59
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 242,
+      "taken": 49,
+      "share": 20.25
+     },
+     "event": {
+      "offered": 279,
+      "taken": 173,
+      "share": 62.01
+     },
+     "fight": {
+      "offered": 673,
+      "taken": 214,
+      "share": 31.8
+     },
+     "gym": {
+      "offered": 81,
+      "taken": 79,
+      "share": 97.53
+     },
+     "hard": {
+      "offered": 393,
+      "taken": 312,
+      "share": 79.39
+     },
+     "rest": {
+      "offered": 239,
+      "taken": 103,
+      "share": 43.1
+     },
+     "shop": {
+      "offered": 76,
+      "taken": 48,
+      "share": 63.16
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 29,
+      "share": 64.44
+     },
+     "tourney": {
+      "offered": 123,
+      "taken": 123,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_none": {
+    "n": 200,
+    "d": 2.5,
+    "ci": 4.0
+   }
+  },
+  "gloves+guard": {
+   "row": {
+    "n": 200,
+    "champ": 64.12,
+    "ci": 3.81,
+    "floorBy6": 29.0,
+    "floorAny": 76.0,
+    "champAtFloor": 20.0,
+    "cash": 202.72,
+    "cuts": 4.47,
+    "art": 1.15,
+    "items": 2.0,
+    "tEntered": 80.0,
+    "tFinal": 29.0,
+    "outsideMax": 185,
+    "breaches": 0,
+    "eventCash": 46.55,
+    "gambles": 0.24,
+    "events": 0.96,
+    "freeCuts": 0.0,
+    "heal": 0.07,
+    "artEvents": 0.21,
+    "teacherTried": 0.15,
+    "teacherPassed": 0.12,
+    "picks": {
+     "belt": {
+      "offered": 145,
+      "taken": 84,
+      "share": 57.93
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 243,
+      "taken": 56,
+      "share": 23.05
+     },
+     "event": {
+      "offered": 280,
+      "taken": 175,
+      "share": 62.5
+     },
+     "fight": {
+      "offered": 675,
+      "taken": 226,
+      "share": 33.48
+     },
+     "gym": {
+      "offered": 79,
+      "taken": 75,
+      "share": 94.94
+     },
+     "hard": {
+      "offered": 392,
+      "taken": 299,
+      "share": 76.28
+     },
+     "rest": {
+      "offered": 240,
+      "taken": 109,
+      "share": 45.42
+     },
+     "shop": {
+      "offered": 79,
+      "taken": 38,
+      "share": 48.1
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 30,
+      "share": 66.67
+     },
+     "tourney": {
+      "offered": 132,
+      "taken": 132,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_none": {
+    "n": 200,
+    "d": 5.4,
+    "ci": 4.3
+   }
+  },
+  "gloves+shins": {
+   "row": {
+    "n": 200,
+    "champ": 63.5,
+    "ci": 3.47,
+    "floorBy6": 7.5,
+    "floorAny": 45.0,
+    "champAtFloor": 10.0,
+    "cash": 193.93,
+    "cuts": 4.43,
+    "art": 1.18,
+    "items": 2.0,
+    "tEntered": 78.0,
+    "tFinal": 29.5,
+    "outsideMax": 175,
+    "breaches": 0,
+    "eventCash": 45.99,
+    "gambles": 0.24,
+    "events": 0.96,
+    "freeCuts": 0.0,
+    "heal": 0.06,
+    "artEvents": 0.21,
+    "teacherTried": 0.15,
+    "teacherPassed": 0.12,
+    "picks": {
+     "belt": {
+      "offered": 145,
+      "taken": 85,
+      "share": 58.62
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 246,
+      "taken": 60,
+      "share": 24.39
+     },
+     "event": {
+      "offered": 278,
+      "taken": 174,
+      "share": 62.59
+     },
+     "fight": {
+      "offered": 679,
+      "taken": 228,
+      "share": 33.58
+     },
+     "gym": {
+      "offered": 82,
+      "taken": 79,
+      "share": 96.34
+     },
+     "hard": {
+      "offered": 399,
+      "taken": 303,
+      "share": 75.94
+     },
+     "rest": {
+      "offered": 241,
+      "taken": 105,
+      "share": 43.57
+     },
+     "shop": {
+      "offered": 82,
+      "taken": 38,
+      "share": 46.34
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 31,
+      "share": 68.89
+     },
+     "tourney": {
+      "offered": 130,
+      "taken": 130,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_none": {
+    "n": 200,
+    "d": 4.8,
+    "ci": 4.3
+   }
+  },
+  "gloves": {
+   "row": {
+    "n": 200,
+    "champ": 58.75,
+    "ci": 4.08,
+    "floorBy6": 34.0,
+    "floorAny": 81.5,
+    "champAtFloor": 24.0,
+    "cash": 191.73,
+    "cuts": 4.36,
+    "art": 1.16,
+    "items": 1.2,
+    "tEntered": 76.0,
+    "tFinal": 26.5,
+    "outsideMax": 185,
+    "breaches": 0,
+    "eventCash": 46.77,
+    "gambles": 0.24,
+    "events": 0.96,
+    "freeCuts": 0.0,
+    "heal": 0.06,
+    "artEvents": 0.2,
+    "teacherTried": 0.15,
+    "teacherPassed": 0.11,
+    "picks": {
+     "belt": {
+      "offered": 144,
+      "taken": 85,
+      "share": 59.03
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 238,
+      "taken": 44,
+      "share": 18.49
+     },
+     "event": {
+      "offered": 275,
+      "taken": 174,
+      "share": 63.27
+     },
+     "fight": {
+      "offered": 677,
+      "taken": 216,
+      "share": 31.91
+     },
+     "gym": {
+      "offered": 84,
+      "taken": 82,
+      "share": 97.62
+     },
+     "hard": {
+      "offered": 397,
+      "taken": 313,
+      "share": 78.84
+     },
+     "rest": {
+      "offered": 242,
+      "taken": 104,
+      "share": 42.98
+     },
+     "shop": {
+      "offered": 76,
+      "taken": 46,
+      "share": 60.53
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 30,
+      "share": 66.67
+     },
+     "tourney": {
+      "offered": 125,
+      "taken": 125,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_none": {
+    "n": 200,
+    "d": 0.0,
+    "ci": 4.4
+   }
+  },
+  "guard+shins": {
+   "row": {
+    "n": 200,
+    "champ": 65.88,
+    "ci": 3.61,
+    "floorBy6": 6.5,
+    "floorAny": 38.0,
+    "champAtFloor": 10.0,
+    "cash": 203.5,
+    "cuts": 4.51,
+    "art": 1.21,
+    "items": 2.0,
+    "tEntered": 77.0,
+    "tFinal": 28.5,
+    "outsideMax": 185,
+    "breaches": 0,
+    "eventCash": 47.1,
+    "gambles": 0.27,
+    "events": 1.01,
+    "freeCuts": 0.0,
+    "heal": 0.06,
+    "artEvents": 0.22,
+    "teacherTried": 0.15,
+    "teacherPassed": 0.12,
+    "picks": {
+     "belt": {
+      "offered": 146,
+      "taken": 87,
+      "share": 59.59
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 244,
+      "taken": 58,
+      "share": 23.77
+     },
+     "event": {
+      "offered": 278,
+      "taken": 179,
+      "share": 64.39
+     },
+     "fight": {
+      "offered": 670,
+      "taken": 215,
+      "share": 32.09
+     },
+     "gym": {
+      "offered": 78,
+      "taken": 75,
+      "share": 96.15
+     },
+     "hard": {
+      "offered": 395,
+      "taken": 307,
+      "share": 77.72
+     },
+     "rest": {
+      "offered": 236,
+      "taken": 98,
+      "share": 41.53
+     },
+     "shop": {
+      "offered": 79,
+      "taken": 39,
+      "share": 49.37
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 31,
+      "share": 68.89
+     },
+     "tourney": {
+      "offered": 128,
+      "taken": 128,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_none": {
+    "n": 200,
+    "d": 7.1,
+    "ci": 4.4
+   }
+  },
+  "guard": {
+   "row": {
+    "n": 200,
+    "champ": 59.88,
+    "ci": 3.8,
+    "floorBy6": 26.0,
+    "floorAny": 76.0,
+    "champAtFloor": 22.5,
+    "cash": 186.19,
+    "cuts": 4.42,
+    "art": 1.16,
+    "items": 1.15,
+    "tEntered": 77.0,
+    "tFinal": 25.5,
+    "outsideMax": 185,
+    "breaches": 0,
+    "eventCash": 42.91,
+    "gambles": 0.26,
+    "events": 0.94,
+    "freeCuts": 0.0,
+    "heal": 0.06,
+    "artEvents": 0.21,
+    "teacherTried": 0.15,
+    "teacherPassed": 0.12,
+    "picks": {
+     "belt": {
+      "offered": 145,
+      "taken": 84,
+      "share": 57.93
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 242,
+      "taken": 48,
+      "share": 19.83
+     },
+     "event": {
+      "offered": 280,
+      "taken": 174,
+      "share": 62.14
+     },
+     "fight": {
+      "offered": 677,
+      "taken": 220,
+      "share": 32.5
+     },
+     "gym": {
+      "offered": 81,
+      "taken": 79,
+      "share": 97.53
+     },
+     "hard": {
+      "offered": 397,
+      "taken": 311,
+      "share": 78.34
+     },
+     "rest": {
+      "offered": 240,
+      "taken": 105,
+      "share": 43.75
+     },
+     "shop": {
+      "offered": 76,
+      "taken": 46,
+      "share": 60.53
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 30,
+      "share": 66.67
+     },
+     "tourney": {
+      "offered": 126,
+      "taken": 126,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_none": {
+    "n": 200,
+    "d": 1.1,
+    "ci": 4.1
+   }
+  },
+  "shins": {
+   "row": {
+    "n": 200,
+    "champ": 62.0,
+    "ci": 3.66,
+    "floorBy6": 7.5,
+    "floorAny": 42.0,
+    "champAtFloor": 12.5,
+    "cash": 192.66,
+    "cuts": 4.3,
+    "art": 1.19,
+    "items": 1.21,
+    "tEntered": 75.0,
+    "tFinal": 26.0,
+    "outsideMax": 185,
+    "breaches": 0,
+    "eventCash": 43.12,
+    "gambles": 0.27,
+    "events": 0.97,
+    "freeCuts": 0.0,
+    "heal": 0.06,
+    "artEvents": 0.22,
+    "teacherTried": 0.15,
+    "teacherPassed": 0.12,
+    "picks": {
+     "belt": {
+      "offered": 146,
+      "taken": 86,
+      "share": 58.9
+     },
+     "camp": {
+      "offered": 200,
+      "taken": 200,
+      "share": 100.0
+     },
+     "doctor": {
+      "offered": 244,
+      "taken": 53,
+      "share": 21.72
+     },
+     "event": {
+      "offered": 279,
+      "taken": 174,
+      "share": 62.37
+     },
+     "fight": {
+      "offered": 675,
+      "taken": 213,
+      "share": 31.56
+     },
+     "gym": {
+      "offered": 80,
+      "taken": 79,
+      "share": 98.75
+     },
+     "hard": {
+      "offered": 398,
+      "taken": 316,
+      "share": 79.4
+     },
+     "rest": {
+      "offered": 236,
+      "taken": 96,
+      "share": 40.68
+     },
+     "shop": {
+      "offered": 76,
+      "taken": 47,
+      "share": 61.84
+     },
+     "teacher": {
+      "offered": 45,
+      "taken": 31,
+      "share": 68.89
+     },
+     "tourney": {
+      "offered": 124,
+      "taken": 124,
+      "share": 100.0
+     }
+    }
+   },
+   "vs_none": {
+    "n": 200,
+    "d": 3.2,
+    "ci": 3.8
+   }
+  }
+ },
+ "bars": {
+  "1_reader_v_random": {
+   "n": 300,
+   "d": 7.0,
+   "ci": 3.9
+  },
+  "1_hard_v_safe": {
+   "n": 300,
+   "d": 3.0,
+   "ci": 3.8
+  },
+  "2_sight_reader_v_blind": {
+   "n": 300,
+   "d": 4.0,
+   "ci": 3.3
+  },
+  "7_14_v_12_kept": {
+   "n": 300,
+   "d": 0.4,
+   "ci": 4.2
+  },
+  "7_14_v_12_leveroff": {
+   "n": 300,
+   "d": 3.5,
+   "ci": 4.2
+  },
+  "kept_v_leveroff_12": {
+   "n": 300,
+   "d": -0.8,
+   "ci": 3.3
+  },
+  "kept_v_leveroff_blind": {
+   "n": 300,
+   "d": -2.1,
+   "ci": 3.4
+  },
+  "kept_v_leveroff_hard": {
+   "n": 300,
+   "d": -1.8,
+   "ci": 3.2
+  },
+  "kept_v_leveroff_random": {
+   "n": 300,
+   "d": -0.3,
+   "ci": 3.6
+  },
+  "kept_v_leveroff_safe": {
+   "n": 300,
+   "d": -0.2,
+   "ci": 3.1
+  }
+ },
+ "rounds": {
+  "R3_none": {
+   "n": 200,
+   "champ": 59.88,
+   "ci": 3.82,
+   "floorBy6": 37.5,
+   "floorAny": 80.0,
+   "champAtFloor": 17.5,
+   "cash": 184.45,
+   "cuts": 4.25,
+   "art": 1.03,
+   "items": 0.2,
+   "tEntered": 76.0,
+   "tFinal": 23.5,
+   "outsideMax": 175,
+   "breaches": 0,
+   "eventCash": 43.92,
+   "gambles": 0.26,
+   "events": 0.9,
+   "freeCuts": 0.0,
+   "heal": 0.06,
+   "artEvents": 0.2,
+   "teacherTried": 0.14,
+   "teacherPassed": 0.1,
+   "picks": {
+    "belt": {
+     "offered": 143,
+     "taken": 84,
+     "share": 58.74
+    },
+    "camp": {
+     "offered": 200,
+     "taken": 200,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 242,
+     "taken": 44,
+     "share": 18.18
+    },
+    "event": {
+     "offered": 281,
+     "taken": 170,
+     "share": 60.5
+    },
+    "fight": {
+     "offered": 672,
+     "taken": 233,
+     "share": 34.67
+    },
+    "gym": {
+     "offered": 84,
+     "taken": 72,
+     "share": 85.71
+    },
+    "hard": {
+     "offered": 392,
+     "taken": 295,
+     "share": 75.26
+    },
+    "rest": {
+     "offered": 246,
+     "taken": 126,
+     "share": 51.22
+    },
+    "shop": {
+     "offered": 78,
+     "taken": 48,
+     "share": 61.54
+    },
+    "teacher": {
+     "offered": 45,
+     "taken": 28,
+     "share": 62.22
+    },
+    "tourney": {
+     "offered": 123,
+     "taken": 123,
+     "share": 100.0
+    }
+   }
+  },
+  "R3_oneRest": {
+   "n": 200,
+   "champ": 59.88,
+   "ci": 3.82,
+   "floorBy6": 37.5,
+   "floorAny": 80.0,
+   "champAtFloor": 17.5,
+   "cash": 184.45,
+   "cuts": 4.25,
+   "art": 1.03,
+   "items": 0.2,
+   "tEntered": 76.0,
+   "tFinal": 23.5,
+   "outsideMax": 175,
+   "breaches": 0,
+   "eventCash": 43.92,
+   "gambles": 0.26,
+   "events": 0.9,
+   "freeCuts": 0.0,
+   "heal": 0.06,
+   "artEvents": 0.2,
+   "teacherTried": 0.14,
+   "teacherPassed": 0.1,
+   "picks": {
+    "belt": {
+     "offered": 143,
+     "taken": 84,
+     "share": 58.74
+    },
+    "camp": {
+     "offered": 200,
+     "taken": 200,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 242,
+     "taken": 44,
+     "share": 18.18
+    },
+    "event": {
+     "offered": 281,
+     "taken": 170,
+     "share": 60.5
+    },
+    "fight": {
+     "offered": 672,
+     "taken": 233,
+     "share": 34.67
+    },
+    "gym": {
+     "offered": 84,
+     "taken": 72,
+     "share": 85.71
+    },
+    "hard": {
+     "offered": 392,
+     "taken": 295,
+     "share": 75.26
+    },
+    "rest": {
+     "offered": 246,
+     "taken": 126,
+     "share": 51.22
+    },
+    "shop": {
+     "offered": 78,
+     "taken": 48,
+     "share": 61.54
+    },
+    "teacher": {
+     "offered": 45,
+     "taken": 28,
+     "share": 62.22
+    },
+    "tourney": {
+     "offered": 123,
+     "taken": 123,
+     "share": 100.0
+    }
+   }
+  },
+  "R3_rest80": {
+   "n": 200,
+   "champ": 57.5,
+   "ci": 3.96,
+   "floorBy6": 39.0,
+   "floorAny": 88.0,
+   "champAtFloor": 29.0,
+   "cash": 180.15,
+   "cuts": 4.26,
+   "art": 1.1,
+   "items": 0.23,
+   "tEntered": 73.0,
+   "tFinal": 22.5,
+   "outsideMax": 175,
+   "breaches": 0,
+   "eventCash": 43.73,
+   "gambles": 0.26,
+   "events": 0.96,
+   "freeCuts": 0.0,
+   "heal": 0.06,
+   "artEvents": 0.21,
+   "teacherTried": 0.17,
+   "teacherPassed": 0.12,
+   "picks": {
+    "belt": {
+     "offered": 145,
+     "taken": 88,
+     "share": 60.69
+    },
+    "camp": {
+     "offered": 200,
+     "taken": 200,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 242,
+     "taken": 46,
+     "share": 19.01
+    },
+    "event": {
+     "offered": 279,
+     "taken": 179,
+     "share": 64.16
+    },
+    "fight": {
+     "offered": 676,
+     "taken": 213,
+     "share": 31.51
+    },
+    "gym": {
+     "offered": 80,
+     "taken": 80,
+     "share": 100.0
+    },
+    "hard": {
+     "offered": 398,
+     "taken": 315,
+     "share": 79.15
+    },
+    "rest": {
+     "offered": 237,
+     "taken": 89,
+     "share": 37.55
+    },
+    "shop": {
+     "offered": 75,
+     "taken": 50,
+     "share": 66.67
+    },
+    "teacher": {
+     "offered": 45,
+     "taken": 35,
+     "share": 77.78
+    },
+    "tourney": {
+     "offered": 122,
+     "taken": 122,
+     "share": 100.0
+    }
+   }
+  },
+  "R3_rest85": {
+   "n": 200,
+   "champ": 59.38,
+   "ci": 3.73,
+   "floorBy6": 38.5,
+   "floorAny": 85.0,
+   "champAtFloor": 27.0,
+   "cash": 180.62,
+   "cuts": 4.25,
+   "art": 1.09,
+   "items": 0.23,
+   "tEntered": 74.0,
+   "tFinal": 23.5,
+   "outsideMax": 175,
+   "breaches": 0,
+   "eventCash": 42.85,
+   "gambles": 0.26,
+   "events": 0.94,
+   "freeCuts": 0.0,
+   "heal": 0.06,
+   "artEvents": 0.21,
+   "teacherTried": 0.17,
+   "teacherPassed": 0.12,
+   "picks": {
+    "belt": {
+     "offered": 144,
+     "taken": 87,
+     "share": 60.42
+    },
+    "camp": {
+     "offered": 200,
+     "taken": 200,
+     "share": 100.0
+    },
+    "doctor": {
+     "offered": 243,
+     "taken": 46,
+     "share": 18.93
+    },
+    "event": {
+     "offered": 280,
+     "taken": 177,
+     "share": 63.21
+    },
+    "fight": {
+     "offered": 678,
+     "taken": 218,
+     "share": 32.15
+    },
+    "gym": {
+     "offered": 81,
+     "taken": 80,
+     "share": 98.77
+    },
+    "hard": {
+     "offered": 398,
+     "taken": 312,
+     "share": 78.39
+    },
+    "rest": {
+     "offered": 241,
+     "taken": 95,
+     "share": 39.42
+    },
+    "shop": {
+     "offered": 78,
+     "taken": 51,
+     "share": 65.38
+    },
+    "teacher": {
+     "offered": 45,
+     "taken": 35,
+     "share": 77.78
+    },
+    "tourney": {
+     "offered": 123,
+     "taken": 123,
+     "share": 100.0
+    }
+   }
+  }
+ },
+ "plain": {
+  "n": 300,
+  "cuts": 4.8,
+  "wins": 4.87
+ },
+ "caps": {
+  "rows_K_READER": {
+   "events": 3,
+   "gambles": 1,
+   "eventCash": 175,
+   "eventArt": 2,
+   "freeCuts": 0,
+   "heal": 0.2,
+   "outside": 175,
+   "breaches": 0,
+   "artPlaces": 3,
+   "cuts": 6,
+   "cutsMean": 4.19
+  },
+  "rows_K_CASHMAX": {
+   "events": 3,
+   "gambles": 1,
+   "eventCash": 200,
+   "eventArt": 1,
+   "freeCuts": 1,
+   "heal": 0.2,
+   "outside": 200,
+   "breaches": 0,
+   "artPlaces": 3,
+   "cuts": 7,
+   "cutsMean": 5.04
+  },
+  "rows_B_READER": {
+   "events": 2,
+   "gambles": 1,
+   "eventCash": 175,
+   "eventArt": 2,
+   "freeCuts": 0,
+   "heal": 0.2,
+   "outside": 350,
+   "breaches": 0,
+   "artPlaces": 4,
+   "cuts": 6,
+   "cutsMean": 4.28
+  }
+ },
+ "worth": {
+  "lever_off": {
+   "forks": 300,
+   "tourney": 7,
+   "bestOther": 4.6,
+   "diff": 2.4,
+   "readerWouldEnter": 100
+  },
+  "kept": {
+   "forks": 300,
+   "tourney": 5.6,
+   "bestOther": 4.6,
+   "diff": 1,
+   "readerWouldEnter": 100
+  }
+ },
+ "gear400": {
+  "guard": {
+   "n": 400,
+   "d": 2.6,
+   "ci": 3.1,
+   "champWith": 60.9,
+   "champNone": 58.3
+  },
+  "gloves": {
+   "n": 400,
+   "d": 1.4,
+   "ci": 3.2,
+   "champWith": 59.7,
+   "champNone": 58.3
+  },
+  "cutman+guard": {
+   "n": 400,
+   "d": 6.9,
+   "ci": 3.1,
+   "champWith": 65.2,
+   "champNone": 58.3
+  }
+ },
+ "tourney": {
+  "take": {
+   "n": 150,
+   "champ": 58.7,
+   "ci": 4.3,
+   "entered": 75.3,
+   "trophy": 25.3
+  },
+  "avoid": {
+   "n": 150,
+   "champ": 59.7,
+   "ci": 4.2,
+   "entered": 12.7,
+   "trophy": 4.0
+  },
+  "paired": {
+   "n": 150,
+   "d": -1.0,
+   "ci": 3.8
+  }
+ },
+ "carry3": {
+  "kept200": {
+   "n": 200,
+   "champ": 58.8,
+   "ci": 3.7,
+   "hardShare": 78.2,
+   "hardForks": 395,
+   "entered": 75.0
+  },
+  "carry3": {
+   "n": 200,
+   "champ": 60.5,
+   "ci": 3.8,
+   "hardShare": 77.4,
+   "hardForks": 398,
+   "entered": 77.0
+  },
+  "paired_kept_minus_carry3": {
+   "n": 200,
+   "d": -1.8,
+   "ci": 3.9
+  }
+ },
+ "notes": {
+  "seeds": "run k plays fighter k % 4 with seed hashSeed('rp1', k); every arm pairs run for run",
+  "bars": "bars as written in docs/CAREERMODES1_DESIGN.md section 9; +- is a 95% band",
+  "carry3": "placeCarry 3, READER, 200 paired runs against the kept arm (the second sizing round of bar 1b)",
+  "tourney": "bar 5, the reader forced to take the tournament where it can v forced to avoid it: 150 runs each, paired by k",
+  "gear400": "the 400-run confirmation of bar 4 (the 200-run read is under gear)"
+ }
+}

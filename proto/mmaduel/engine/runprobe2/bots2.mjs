@@ -33,9 +33,9 @@ export function worth2(RP, run, fightsLeft) {
 export function predict2(RP, RR, ctx, run, stop, s) {
   const r = clone(run), m = RP.reader, st = ctx.steps, n = fightNo(st, s), last = ctx.M.length - 1, map = ctx.M[s].map, cf = (m.carryFactor ?? 1) * (RP.levers?.placeCarry ? 3 : 1);
   let pts = 0;
-  // one bout of the plan. lookBefore / lookAfter: the win chance of a LATER bout of the night on the health this bout
-  // leaves and on the health it found - their difference is what this bout's win buys or costs for that later bout
-  // (r1SemiLook 0 = none of it, the round-1 model).
+  // one bout of the plan. 'later' = a LATER bout of the night (the tournament's final): its win chance is read on the health
+  // this bout leaves and on the health it found, and the difference is what this bout's win costs it (r1SemiLook 0 = none
+  // of it, the round-1 model; the winner pays the health cost as dollars do - p x the drop).
   const fight = (b, { hard = false, champ = false, winPts = m.win, later = null } = {}) => {
     const p = winP(RP, r, b, champ) / 100;
     if (champ) pts += 100 * p; else pts += winPts * p;
@@ -43,9 +43,7 @@ export function predict2(RP, RR, ctx, run, stop, s) {
     r.cash += Math.round(p * (hard ? RP.hard.win[map] : RR.rules.purseWin) + (1 - p) * (hard ? RP.hard.loss : RR.rules.purseLoss));
     const lostE = m.lostBase + m.lostPerOpp * (b.health + b.breath) - m.lostPerWin * p;
     r.h = Math.max(RP.health.floor, r.h - RP.health.wearCarry * lostE);
-    // the look is charged to the day's LAST non-final win (winPts), and only to it: the earlier one buys nothing for the
-    // final past its own win, and charging both would count the same semi twice (Q1 pins this - every key off is round 1)
-    if (later && m.r1SemiLook && winPts === m.win + (m.r1WinLong || 0)) pts += p * (winP(RP, { ...r }, later) - winP(RP, { ...r, h: h0 }, later));
+    if (later && m.r1SemiLook) pts += p * (winP(RP, { ...r }, later) - winP(RP, { ...r, h: h0 }, later)) * m.r1SemiLook;
     r.next = { reads: 0, breath: 0 };
     return p;
   };
@@ -55,7 +53,7 @@ export function predict2(RP, RR, ctx, run, stop, s) {
       const fee = Math.round((RP.levers?.tourneyEntry || 0) * RP.tournament.purse);
       const semiOpp = oppB(RP, RR, r, { form: stop.form[0] }, n, r.reveal), fin = oppB(RP, RR, r, { form: stop.form[1] }, n, r.reveal, RP.tournament.finalBoosters);
       const p1 = fight(semiOpp, { winPts: m.win + (m.r1WinShort || 0) });
-      const p2b = fight(fin, { winPts: m.win + (m.r1WinLong || 0), later: semiOpp });
+      const p2b = fight(fin, { winPts: m.win + (m.r1WinLong || 0) });
       r.cash += Math.round(p1 * p2b * (RP.tournament.purse - fee - RR.rules.purseWin));
       pts += p1 * p2b * m.perRead * (1 + cf * m.edgeCarry * (8 - n));
     } else {
@@ -88,9 +86,13 @@ export function shopPick2(RP, run) {
 function readerRoute2(RP, sight) {
   const plan = (RR, ctx, run, s, i) => {
     const { M } = ctx, a = predict2(RP, RR, ctx, run, M[s].stops[i], s);
-    if (s + 1 >= M.length || M[s + 1].map !== M[s].map) return a.pts;
-    const nx = sight ? M[s].links[i] : M[s + 1].stops.map((_, j) => j);
-    const vals = nx.map((j) => plan(RR, ctx, a.r, s + 1, j));
+    // tourneyRoadBare makes the tournament stop's road run past the place step: the plan jumps with it (it is what makes
+    // the reader see that the tournament costs him a place - without the jump the road would look free; check Q1 keeps it dead
+    // when the key is off, since no stop carries skipPlace then)
+    const ns = M[s].stops[i].skipPlace ? s + 2 : s + 1;
+    if (ns >= M.length || M[ns].map !== M[s].map) return a.pts;
+    const nx = sight ? (ns === s + 1 ? M[s].links[i] : M[ns].stops.map((_, j) => j)) : M[ns].stops.map((_, j) => j);
+    const vals = nx.map((j) => plan(RR, ctx, a.r, ns, j));
     return a.pts + RP.reader.ahead * (sight ? Math.max(...vals) : vals.reduce((x, y) => x + y, 0) / vals.length);
   };
   return (run, ctx) => {

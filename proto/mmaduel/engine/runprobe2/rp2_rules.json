@@ -1,5 +1,5 @@
 {
- "about": "RUNPROBE2 (S616): the run, round 2. The RUNPROBE1 greybox (proto/mmaduel/engine/runprobe1/, its rp_rules.json unchanged) plus the four levers of ops/research/TASK_RUNPROBE2.md as keys under levers; every lever off = RUNPROBE1's runs byte-identical (check_runprobe2 P1/P2). Every other number is RUNPROBE1's kept number (place stops 2, wearCarry 0.25).",
+ "about": "RUNPROBE2 (S616): the run, round 2. The RUNPROBE1 greybox (proto/mmaduel/engine/runprobe1/, its rp_rules.json unchanged) plus the four levers of ops/research/TASK_RUNPROBE2.md as keys under levers, and the state-reader's corrected tournament estimate (reader.r1SemiLook). Every lever off and that reader key at 0 = RUNPROBE1's runs byte-identical (check_runprobe2 Q1/Q2). Every other number is RUNPROBE1's kept number (place stops 2, wearCarry 0.25).",
  "keys": {
   "content": "the bout rules: TEST 2.1 = KD20 arm BRM+SND+FLS+BRE (rules_v19 + rulings + kd_test.json + test21.json)",
   "steps": "the 12-step run: map and kind of each step (fight / place / boss / camp); a fight step's bout number is its place among the fights",
@@ -484,7 +484,7 @@
   "edgeCarry": 0.1,
   "r1WinShort": 0,
   "r1WinLong": 0,
-  "r1SemiLook": 0,
+  "r1SemiLook": 1,
   "carryFactor": 1,
   "cash": 0.03,
   "health": 26,
@@ -500,12 +500,12 @@
   "itemTrust": 1
  },
  "levers": {
-  "hardSkipsHeal": false,
+  "hardSkipsHeal": true,
   "tourneyRoadBare": false,
-  "tourneyEntry": 0,
-  "restHeal": 1,
+  "tourneyEntry": 0.75,
+  "restHeal": 0.9,
   "restOnePerMap": false,
-  "placeCarry": false,
-  "mouthguardHead": 2
+  "placeCarry": 0,
+  "mouthguardHead": 1
  }
 }
