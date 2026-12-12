@@ -21,9 +21,9 @@ if (!isMainThread) {
     else parentPort.postMessage({ row: j.row, s: play(j) });
   }
 } else if (process.argv[1]?.endsWith('/worker.mjs')) {
-  const q = args(100), rows = [{ kind: 'bout', a: 'box', b: 'wres', A: PLAIN, B: PLAIN, pa: 'dearest', pb: 'think' }];
+  const q = args(100), rows = [{ kind: 'bout', a: 'bjj', b: 'wres', A: PLAIN, B: PLAIN, pa: 'grounder', pb: 'think' }];
   const data = await laneRows(rows, q.n, { ...q, which: 'worker' }), m = measure(data[0]);
   await save(q.out || `results/worker-${q.n}.json`, { n: q.n, seed: q.seed, result: m });
-  console.log(`worker: dearest Boxer vs thinking plain Wrestler ${pct(m)}; ${m.n} bouts`);
+  console.log(`worker: grounder BJJ vs thinking plain Wrestler ${pct(m)}; ${m.n} bouts`);
   last('worker', `${m.n} bouts; extended lane terminated; no engine edits`);
 }

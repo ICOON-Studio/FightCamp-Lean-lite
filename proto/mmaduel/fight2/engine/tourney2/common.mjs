@@ -34,7 +34,7 @@ export function args(def = 200) {
     else if (key === 'restarts') out.restarts = +a[++i]; else if (key === 'steps') out.steps = +a[++i];
     else if (key === 'eval-seed') out.evalSeed = +a[++i]; else if (key === 'plan') (out.plans ||= []).push(a[++i]);
     else if (key === 'style') (out.styles ||= []).push(a[++i]); else if (key === 'size') (out.sizes ||= []).push(+a[++i]);
-    else if (key === 'rank-only') out.rankOnly = true; else if (key === 'check') out.check = true;
+    else if (key === 'rank-only') out.rankOnly = true; else if (key === 'adaptive') out.adaptive = true; else if (key === 'check') out.check = true;
     else if (key === 'help') out.help = true; else throw new Error('unknown option: ' + a[i]);
   }
   if (!Number.isInteger(out.n) || out.n < 1) throw new Error('bout count must be a positive integer');
