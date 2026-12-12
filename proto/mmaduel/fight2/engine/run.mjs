@@ -1,0 +1,71 @@
+// The short run: four bouts against better and better men. After every win your fighter grows: one move on his deck (take one of three
+// cards, make a card stronger, or throw one out), 2 points for his numbers, and a perk at level 3. By the last bout he is what the
+// level 4 test fighters are. Pure rules: the page (web/run.mjs) and the bench (runlab.mjs) use the same ones, and they port as they are.
+import { deckOf } from './decks.mjs';
+import { BUILDS, STATS } from './builds.mjs';
+import { TEXT } from './cards_text.mjs';
+import { makeRng } from './rng.mjs';
+
+export const BOUTS = 4, PTS = 2, PERK_AT = 3, MAXPT = 6, MINDECK = 9;
+export const RANK = ['Novice', 'Amateur', 'Contender', 'Champion'], MIND = ['novice', 'amateur', 'contender', 'champion'];   // MIND = a bot of bots.mjs
+export const RANKSAYS = ['Plays the first card he sees.', 'Thinks about half of what he does.', 'Thinks nearly every move through.', 'Thinks every move through.'];
+// The cards a run offers: only those measured as a gain for a plain man of that style, his own style's or another's (runlab.mjs won / far,
+// 12 Dec 2026, 90 bouts a card; a card under +2 makes him worse or does nothing). The Kickboxer has none above +1: his list is the
+// least bad three and the rest of his own cards, until his cards are reworked.
+export const GOOD = {
+  box: ['liver-shot', 'overhand', 'flying-knee', 'question-mark-kick', 'one-two', 'pour-it-on', 'superman-punch', 'second-wind', 'switch-the-attack', 'uppercut'],
+  kick: ['flying-knee', 'second-wind', 'liver-shot', 'elbow', 'conditioned-shins', 'thai-clinch'],
+  wres: ['second-wind', 'switch-the-attack', 'old-trick', 'overhand', 'mat-return', 'liver-shot', 'heavy-hips', 'flying-knee', 'choke'],
+  bjj: ['liver-shot', 'second-wind', 'flying-knee', 'switch-the-attack', 'old-trick', 'choke', 'rubber-guard', 'thai-clinch', 'mat-return', 'corner-advice'] };
+const ARTS = ['box', 'kick', 'wres', 'bjj'], NAMES = ['Blake', 'Dario', 'Kessler', 'Okoro', 'Varga', 'Molina', 'Ilves', 'Tanaka'];
+const mix = (r, a) => { for (let i = a.length - 1; i > 0; i--) { const j = r.int(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// a man of this art after i wins, grown the way the test fighter was: his won cards one by one, 2 points a win, his perk at level 3
+export function rung(art, i) {
+  const B = BUILDS[art], seq = [], attrs = {};
+  for (let n = 0; n < MAXPT; n++) for (const k of STATS) if ((B.attrs[k] || 0) > n) seq.push(k);
+  for (const k of seq.slice(0, PTS * i)) attrs[k] = (attrs[k] || 0) + 1;
+  return { extra: B.extra.slice(0, i), attrs, perk: i >= PERK_AT - 1 ? B.perk : null };
+}
+export function newRun(me, seed) {
+  const r = makeRng(seed), others = mix(r, ARTS.filter(a => a !== me)), names = mix(r, [...NAMES]);
+  // the three other styles in any order, then the champion: one of the first two again (never the man you just fought)
+  return { me, seed, bout: 0, level: 1, deck: deckOf(me).map(id => ({ id, up: false })), attrs: {}, perks: [], points: 0, owe: null, lost: 0, done: false, cut: false,
+    foes: [...others, others[r.int(2)]].map((art, i) => ({ art, name: names[i] })) };
+}
+export const foe = (run, i = run.bout) => ({ ...run.foes[i], rank: RANK[i], mind: MIND[i], says: RANKSAYS[i], build: rung(run.foes[i].art, i) });
+export const man = run => ({ name: 'You', art: run.me, deck: run.deck.map(c => ({ ...c })), attrs: Object.fromEntries(STATS.map(k => [k, 4 + (run.attrs[k] || 0)])), perks: [...run.perks] });
+
+// three cards to choose from, out of the ones that are a gain for his style and that he does not hold yet
+export function offer(run) {
+  const r = makeRng((run.seed ^ (run.level * 0x9e3779b1)) >>> 0), have = new Set(run.deck.map(c => c.id));
+  return mix(r, GOOD[run.me].filter(id => TEXT[id] && !have.has(id))).slice(0, 3);
+}
+// the bout is over: a win moves him up and owes him his rewards; a loss or a draw is fought again
+export function result(run, won) {
+  if (!won) { run.lost++; return run; }
+  run.bout++; if (run.bout >= BOUTS) { run.done = true; return run; }
+  run.level++; run.points += PTS; run.owe = { offer: offer(run), card: true, perk: run.level === PERK_AT };
+  return run;
+}
+// the one move on his deck: { k: 'card', id } | { k: 'up', i } | { k: 'cut', i } | { k: 'skip' }.  Returns why not, or null.
+export function take(run, c) {
+  const o = run.owe; if (!o || !o.card) return 'Nothing to pick now.';
+  if (c.k === 'card') { if (!o.offer.includes(c.id)) return 'That card is not offered.'; run.deck.push({ id: c.id, up: false }); }
+  else if (c.k === 'up') { const d = run.deck[c.i]; if (!d) return 'No such card.'; if (d.up) return 'That card is already stronger.'; d.up = true; }
+  else if (c.k === 'cut') { if (!run.deck[c.i]) return 'No such card.'; const no = cutWhy(run); if (no) return no; run.deck.splice(c.i, 1); run.cut = true; }
+  else if (c.k !== 'skip') return 'No such move.';
+  o.card = false; return null;
+}
+// ONE card thrown out in a run: three thrown out took a plain Boxer from 39 % to 95 % (three won cards: 52 %, three made stronger: 67 %;
+// runlab.mjs mix), so without the cap throwing out is the only pick. A thinner deck deals his best cards every turn.
+export const cutWhy = run => (run.cut ? 'You have thrown a card out already in this run.' : run.deck.length <= MINDECK ? `A deck needs ${MINDECK} cards.` : null);
+export function spend(run, k, n = 1) {
+  const now = run.attrs[k] || 0; if (!STATS.includes(k)) return 'No such number.';
+  if (n > 0 && (run.points < n || now + n > MAXPT)) return run.points < n ? 'No points left.' : 'That number is as high as it goes.';
+  if (n < 0 && now + n < 0) return 'Nothing to take back.';
+  run.attrs[k] = now + n; run.points -= n; return null;
+}
+export function perk(run, name) { const o = run.owe; if (!o || !o.perk) return 'No perk to pick now.'; run.perks = [name]; o.perk = false; return null; }
+export const ready = run => !run.owe || (!run.owe.card && !run.owe.perk);
+export const next = run => { if (ready(run)) run.owe = null; return run; };

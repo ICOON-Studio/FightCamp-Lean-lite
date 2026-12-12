@@ -43,7 +43,7 @@ export function words(e, me, names) {
     case 'pull': return `The trip fails: ${mine ? 'you sit back and pull him' : `${S} sits back and pulls you`} into the guard.`;
     case 'tear': return `${S} tear${s} free of the hold and stand${s} up (${e.cost} breath).`;
     case 'stand': return e.why === 'tear' ? null : e.why === 'letup' ? `${S} let${s} ${mine ? 'him' : 'you'} up.` : `${S} get${s} back to ${his} feet.`;
-    case 'step': return e.d === 'knocked' ? `${S} ${mine ? 'are' : 'is'} knocked back.` : e.w === null ? null : `${S} step${s} ${e.d === 'in' ? 'in' : 'out'} (${e.range} range).`;
+    case 'step': return e.d === 'knocked' ? `${S} ${mine ? 'are' : 'is'} knocked back.` : e.w === null ? null : e.d === 'lean' ? `${S} lean${s} back out of reach (long range).` : `${S} step${s} ${e.d === 'in' ? 'in' : 'out'} (${e.range} range).`;
     case 'clinch': return `${S} tie${s} ${mine ? 'him' : 'you'} up in the clinch.`;
     case 'free': return `${S} break${s} the clinch.`;
     case 'room': return `${S} make${s} room: getting up costs ${e.n} less this turn.`;

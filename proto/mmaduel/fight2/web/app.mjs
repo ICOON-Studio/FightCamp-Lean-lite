@@ -2,7 +2,7 @@
 // ?go=1 starts at once, ?me= ?him= ?seed= pick the bout, ?auto=1 lets the bot play your side, ?fast=1 for the tools.
 import { newFight, act, actor, options, blocked, has, where } from '../engine/fight.mjs';
 import { helps } from '../engine/peek.mjs';
-import { think } from '../engine/bots.mjs';
+import * as bots from '../engine/bots.mjs';
 import { makeRng } from '../engine/rng.mjs';
 import { TEXT } from '../engine/cards_text.mjs';
 import { words, HINT, N, LABEL, RANGE } from '../engine/words.mjs';
@@ -10,6 +10,8 @@ import { fighter, BUILDS } from '../engine/builds.mjs';
 import { Scene } from './scene.mjs';
 import { hud, snapMan, esc, says } from './hud.mjs';
 import { buildScreen, rulesPanel, endScreen } from './screens.mjs';
+import { roadScreen, rewardScreen, loadRun, saveRun } from './run.mjs';
+import { newRun, foe, man, result } from '../engine/run.mjs';
 
 const $ = q => document.querySelector(q), frame = $('#frame'), NAMES = { A: 'You', B: 'Blake' }, Q = new URLSearchParams(location.search);
 // the screen's real size: a phone reports innerWidth / innerHeight of a zoomed-out page while the 1920 frame is wider than its screen,
@@ -20,7 +22,7 @@ addEventListener('resize', fit); addEventListener('orientationchange', () => set
 const keep = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } };
 const scene = new Scene($('#stage'), frame), wait = ms => scene.wait(ms);
 const U = { live: false, lines: [], chain: [], turn: 'A', speed: 1, scene: scene.s };
-let s = null, v = null, rng = null, at = 0, gen = 0, last = null;
+let s = null, v = null, rng = null, at = 0, gen = 0, last = null, mind = bots.champion;
 function setSpeed(n) { U.speed = n; scene.speed = n; try { localStorage.setItem('f2_speed', n); } catch (e) { /* private window */ } }
 if (Q.has('fast')) { U.speed = 8; scene.speed = 8; } else setSpeed(+keep('f2_speed', 1) || 1);
 
@@ -68,7 +70,7 @@ async function show(e, L, i) {
       if (fall) { if (tile && !tile.r && e.w === U.turn) mark('takedown', 'g'); scene.sound('fall', 0.6); stamp(fall, side); } else if (tile && !tile.r) mark({ side: 'side control', mount: 'mount', back: 'the back', guard: 'guard' }[e.place], 'g');
       await scene.place({ ground: { top: e.w, place: e.place }, clinch: null, range: 'close' }); draw(); break; }
     case 'stand': if (tile && tile.name === 'Get up') mark('up', 'g'); await scene.place({ ground: null, clinch: null, range: e.range }); draw(); break;
-    case 'step': if (e.w && e.d !== 'knocked') { scene.s = { ...scene.s, range: e.range }; V.breath = s.f[e.w].breath; await scene.move(e.w, e.d === 'in' ? 'step_in' : 'back_off'); } await scene.place({ range: e.range }); draw(); await wait(120); break;
+    case 'step': if (e.w && e.d !== 'knocked') { scene.s = { ...scene.s, range: e.range }; if (e.d !== 'lean') V.breath = s.f[e.w].breath; await scene.move(e.w, e.d === 'in' ? 'step_in' : 'back_off'); } await scene.place({ range: e.range }); draw(); await wait(120); break;
     case 'push': await scene.place({ range: e.range }); draw(); await wait(250); break;
     case 'clinch': await scene.move(e.w, 'clinch'); await scene.place({ clinch: e.w, range: 'close' }); if (tile && !tile.r) mark('clinch', 'g'); draw(); await wait(350); break;
     case 'free': await scene.place({ clinch: null, range: 'mid' }); draw(); break;
@@ -88,9 +90,9 @@ async function pump() {
     const L = s.log.slice(at); at = s.log.length;
     for (let i = 0; i < L.length; i++) { await show(L[i], L, i); if (g !== gen) return; }
     for (const w of ['A', 'B']) v[w] = snapMan(s.f[w]);
-    if (s.over) { draw(); endScreen($('#screen'), s, () => start(last), menu); window.f2done = true; return; }
+    if (s.over) { draw(); finish(); window.f2done = true; return; }
     const w = actor(s);
-    if (w === 'B' || auto) { await wait(w === 'B' && s.phase === 'main' ? 260 : 60); if (g !== gen) return; act(s, think(s, rng, { n: auto ? 16 : 48 })); continue; }
+    if (w === 'B' || auto) { await wait(w === 'B' && s.phase === 'main' ? 260 : 60); if (g !== gen) return; act(s, w === 'B' ? mind(s, rng) : bots.think(s, rng, { n: 16 })); continue; }
     if (s.phase === 'answer' && options(s).length === 1) { say(s.pend.kind === 'feint' ? 'You have no breath to react with.' : 'You have no breath and no card to answer with.', 'you'); draw(); await wait(700); if (g !== gen) return; act(s, { k: 'take' }); continue; }
     break;
   }
@@ -111,8 +113,8 @@ $('#hud').addEventListener('click', ev => {
   const o = options(s).find(x => x.u === u); if (o) choose(o); else { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); }
 });
 // every label printed on the card he points at, with what it means: read off the card itself, so the two cannot disagree
-function labels(c, T) {
-  const out = [[T.type, LABEL[T.type]]], r = c.querySelector('.ty i'), d = c.querySelector('.dm small'), n = c.querySelector('.co');
+function labels(c, T, up) {
+  const out = [...(up ? [['+ stronger', T.up]] : []), [T.type, LABEL[T.type]]], r = c.querySelector('.ty i'), d = c.querySelector('.dm small'), n = c.querySelector('.co');
   if (r) out.push([r.textContent, RANGE(r.textContent)]);
   if (d && LABEL[d.textContent]) out.push([d.textContent, LABEL[d.textContent]]);
   if (c.classList.contains('cheap') && n) out.push([`${n.textContent} breath`, `Cheaper right now: it normally costs ${T.cost}.`]);
@@ -125,7 +127,7 @@ $('#hud').addEventListener('mouseover', ev => {
   const card = c && s && s.f.A.hand.find(h => h.u === +c.dataset.u); if (!card) { tip(null); return; }
   const T = TEXT[card.id], [x, y] = inFrame(c), main = s.phase === 'main' && s.turn === 'A', why = main && T.type !== 'Answer' ? blocked(s, 'A', card) : null;
   if (U.live && main) for (const [k, l] of Object.entries(helps(s, 'A', card))) { const n = document.querySelector(`#hand .card[data-u="${k}"]`); if (n) { n.classList.add('fed'); n.querySelector('.help').textContent = l.join(', '); } }
-  const at = where(s, 'A'); tip(`<h4>${N(card.id, at)}${card.up ? '+' : ''}${N(card.id, at) !== T.name ? ` <small>${T.name}</small>` : ''}</h4>${why ? `<p class="why">${esc(why)}</p>` : ''}${[['feet', 'On the feet'], ['top', 'On top'], ['under', 'Underneath']].filter(([k]) => k !== at && says(T, k) !== '-' && says(T, k) !== says(T, at)).map(([k, n]) => `<p><b>${n}${N(card.id, k) !== N(card.id, at) ? ': ' + N(card.id, k) : ''}</b>${esc(says(T, k))}</p>`).join('')}${labels(c, T)}<p><b>Goes with</b>${esc(T.goes)}</p>`, x - 40, y);
+  const at = where(s, 'A'); tip(`<h4>${N(card.id, at)}${card.up ? '+' : ''}${N(card.id, at) !== T.name ? ` <small>${T.name}</small>` : ''}</h4>${why ? `<p class="why">${esc(why)}</p>` : ''}${[['feet', 'On the feet'], ['top', 'On top'], ['under', 'Underneath']].filter(([k]) => k !== at && says(T, k) !== '-' && says(T, k) !== says(T, at)).map(([k, n]) => `<p><b>${n}${N(card.id, k) !== N(card.id, at) ? ': ' + N(card.id, k) : ''}</b>${esc(says(T, k))}</p>`).join('')}${labels(c, T, card.up)}<p><b>Goes with</b>${esc(T.goes)}</p>`, x - 40, y);
 });
 $('#hud').addEventListener('mouseleave', () => tip(null));
 addEventListener('keydown', e => {
@@ -134,12 +136,28 @@ addEventListener('keydown', e => {
 });
 
 // ---- start -------------------------------------------------------------------------------------------------------------
+const newSeed = () => +(Q.get('seed') || 0) || (Date.now() % 1e9);
 function start(cfg) {
-  last = cfg; gen++; const seed = +(Q.get('seed') || 0) || (Date.now() % 1e9); $('#screen').innerHTML = '';
-  s = newFight({ A: fighter(cfg.me, cfg.build, 'You'), B: fighter(cfg.him, BUILDS[cfg.him], NAMES.B), seed }); rng = makeRng(seed ^ 0x55aa);
+  if (cfg.runNew) return runOn(newRun(cfg.runNew, newSeed())); if (cfg.runOn) return runOn(cfg.runOn);
+  last = cfg; gen++; const seed = newSeed(), x = cfg.run ? foe(cfg.run) : null; $('#screen').innerHTML = '';
+  NAMES.B = x ? x.name : 'Blake'; mind = bots[x ? x.mind : cfg.mind || 'champion'];   // how well he plays: a run's man, or the level picked for one bout
+  s = newFight({ A: x ? man(cfg.run) : fighter(cfg.me, cfg.build, 'You'), B: x ? fighter(x.art, x.build, x.name) : fighter(cfg.him, BUILDS[cfg.him], NAMES.B), seed }); rng = makeRng(seed ^ 0x55aa);
   at = 0; U.lines = []; U.chain = []; v = { A: snapMan(s.f.A), B: snapMan(s.f.B) }; scene.down = null; scene.sync({ range: 'mid', ground: null, clinch: null });
   scene.warm(['jab', 'cross', 'lead-hook', 'body-hook', 'overhand'], ['jab', 'cross', 'lead-hook', 'body-hook']);
   window.f2 = { s, U, scene, choose, get v() { return v; } }; window.f2done = false; pump();
 }
-function menu() { gen++; U.live = false; s = null; $('#hud').innerHTML = ''; tip(null); buildScreen($('#screen'), start); }
-scene.ready.then(() => { const me = Q.get('me') || 'box'; if (Q.has('go')) start({ me, him: Q.get('him') || (me === 'box' ? 'wres' : 'box'), build: BUILDS[me] }); else menu(); window.f2ready = true; });
+const clear = () => { gen++; U.live = false; s = null; $('#hud').innerHTML = ''; tip(null); };
+function menu() { clear(); buildScreen($('#screen'), start, loadRun()); }
+// the bout is over: one bout offers it again; in a run a win pays out and a loss is fought again
+function finish() {
+  const run = last.run, host = $('#screen');
+  if (!run) return endScreen(host, s, [['Fight again', () => start(last), 1], ['Change my fighter', menu]]);
+  const won = s.over.w === 'A'; run.fresh = null; result(run, won); saveRun(run);
+  return endScreen(host, s, won ? [[run.done ? 'The run is won' : 'Your reward', () => runOn(run), 1]] : [['Fight him again', () => start({ run }), 1], ['Give up the run', () => { saveRun(null); menu(); }]]);
+}
+function runOn(run) {
+  clear(); saveRun(run); const host = $('#screen');
+  if (run.owe) rewardScreen(host, run, runOn);
+  else roadScreen(host, run, r => start({ run: r }), me => { saveRun(null); if (me) runOn(newRun(me, newSeed())); else menu(); });
+}
+scene.ready.then(() => { const me = Q.get('me') || 'box'; if (Q.has('run')) start({ runNew: Q.get('run') || 'box' }); else if (Q.has('go')) start({ me, him: Q.get('him') || (me === 'box' ? 'wres' : 'box'), build: BUILDS[me], mind: Q.get('mind') || 'champion' }); else menu(); window.f2ready = true; });

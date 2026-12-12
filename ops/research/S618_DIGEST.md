@@ -20,3 +20,15 @@
 
 ## Next
 His play of TEST 3.1 -> his faults one at a time -> the two edges and the Wrestler preset -> a 4-bout run -> the .exe.
+
+## Later the same day: his play, TEST 3.2 (the run)
+- He played TEST 3.1: "i played it it feels good , however i got wrecked by the wrestler. what should we do next ?" Before that: "3.1 doesn't open
+  on my phone" (fixed: the page measured a phone's screen wrongly) and "when you put a label in the card like boost you need to explain what it
+  does in the tooltip" (done: LABEL / RANGE in engine/words.mjs, read off the card by web/app.mjs labels()).
+- Why he was wrecked: the page's opponent always thought every move through; a careless player wins 0-32 % against it.
+- Built: four opponent levels (bots.mjs novice / amateur / contender / champion) and a run of four bouts (engine/run.mjs, web/run.mjs):
+  starting deck, after each win one move on the deck + 2 points + a perk at level 3, a lost bout fought again.
+- Measured (engine/runlab.mjs; the table and the open list: docs/fight2/RUN_S618.md): thinking player 80-92 % -> 42-59 % over the four bouts.
+  Three cards thrown out: a plain Boxer 39 % -> 95 %; three won cards 52 %; so ONE thrown out a run and only measured-gain cards offered.
+  The Kickboxer's own won cards all measure below zero; Read Him is a dud in three starting decks.
+- Verdict for the next work: the cards you can win are the weakest reward for every style - rework them with `runlab.mjs won` as the ruler.

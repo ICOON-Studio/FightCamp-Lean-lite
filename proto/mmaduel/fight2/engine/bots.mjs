@@ -67,3 +67,8 @@ export function think(s, rng, { n = 14, horizon = 2 } = {}) {
 const IDLE = 2.5;
 const turnKey = s => s.round * 100 + s.n;
 export const random = (s, rng) => { const o = options(s); return o[rng.int(o.length)]; };
+// The men of a run, from a careless novice to a champion (engine/run.mjs MIND): how often a man thinks a move through instead of
+// playing the first thing he sees. The page's opponent and the bench use the same four, so what is measured is what is played.
+const some = pct => (s, rng) => (rng.int(100) < pct ? think(s, rng) : quick(s, rng));
+export const novice = quick, amateur = some(35), contender = some(70), champion = think;
+

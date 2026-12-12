@@ -5,12 +5,9 @@ import { BUILDS, POINTS, EXTRAS, STATS } from '../engine/builds.mjs';
 import { N, LABEL } from '../engine/words.mjs';
 import { artOf } from './scene.mjs';
 import { ARTN, esc, says } from './hud.mjs';
+import { WHO } from './run.mjs';
+import { RANK, MIND, BOUTS } from '../engine/run.mjs';
 
-const WHO = {
-  box: { pic: 'cross', name: 'Boxer', line: 'Every punch that lands makes the next one better. Cheap punches feed the big ones.' },
-  kick: { pic: 'low-kick', name: 'Kickboxer', line: 'Kicks leave marks that last the round. Dead legs and a winded man make the big kicks cheap.' },
-  wres: { pic: 'double-leg', name: 'Wrestler', line: 'Take him down, climb, get breath back while he loses it. A stopped shot feeds the next.' },
-  bjj: { pic: 'armbar', name: 'BJJ', line: 'The Lock. Every hold tightens it, at 6 he taps. Being underneath is fine.' } };
 const SN = { power: ATTRS[0], speed: ATTRS[1], tech: ATTRS[2], iq: ATTRS[3], cond: ATTRS[4] };
 const load = () => { try { return JSON.parse(localStorage.getItem('f2_build') || '{}'); } catch (e) { return {}; } };
 const save = x => { try { localStorage.setItem('f2_build', JSON.stringify(x)); } catch (e) { /* private window */ } };
@@ -20,24 +17,25 @@ const mini = (id, o = {}) => {
   return `<div class="mc ${t.art} ${o.on ? 'on' : ''}" ${o.add ? `data-add="${id}"` : o.rem ? `data-rem="${id}"` : ''} data-card="${id}"><div class="pic" style="background-image:url(${artOf(id)})"></div><i>${t.cost}</i><b>${t.name}${o.n > 1 ? ' x' + o.n : ''}</b></div>`;
 };
 
-export function buildScreen(host, go) {
+export function buildScreen(host, go, run = null) {
   const mem = load(), all = { ...copy(BUILDS), ...(mem.all || {}) };
-  let me = mem.me || 'box', tab = 'own';
+  let me = mem.me || 'box', tab = 'own', lvl = mem.lvl ?? 1;
   const paint = () => {
     const b = all[me], spent = STATS.reduce((n, k) => n + (b.attrs[k] || 0), 0), left = POINTS - spent, count = {};
-    save({ me, all });
+    save({ me, all, lvl });
     const pool = Object.keys(TEXT).filter(id => (tab === 'own' ? TEXT[id].art === me : TEXT[id].art === tab));
     for (const id of deckOf(me)) count[id] = (count[id] || 0) + 1;
     const who = Object.entries(WHO).map(([k, w]) => `<button data-me="${k}" class="${k === me ? 'on' : ''}"><div class="pic" style="background-image:url(${artOf(w.pic)})"></div><span><b>${w.name}</b>${w.line}</span></button>`).join('');
     const tabs = [['own', ARTN[me]], ...['box', 'kick', 'wres', 'bjj', 'any'].filter(x => x !== me).map(x => [x, ARTN[x]])].map(([k, n]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}">${n}</button>`).join('');
     const stats = STATS.map(k => `<div class="sr"><b>${SN[k][0]}</b><button data-dn="${k}" ${b.attrs[k] ? '' : 'disabled'}>-</button><em>${4 + (b.attrs[k] || 0)}</em><button data-up="${k}" ${left && (b.attrs[k] || 0) < 6 ? '' : 'disabled'}>+</button><span>${SN[k][2]}</span></div>`).join('');
     const perks = PERKS.filter(p => new RegExp(ARTN[me] + '|Any').test(p[1])).map(p => `<button data-perk="${esc(p[0])}" class="${b.perk === p[0] ? 'on' : ''}"><b>${p[0]}</b>${p[2]}</button>`).join('');
-    host.innerHTML = `<div class="scr build"><h1>Puncher's Chance <small>the new fight, TEST 3.1</small></h1><div class="who">${who}</div>
+    host.innerHTML = `<div class="scr build"><h1>Puncher's Chance <small>the new fight, TEST 3.2</small></h1>
+    <button class="go runb" data-run="${run ? 'on' : 'new'}">${run ? 'Go on with your run' : 'Start a run'}<small>${run ? `bout ${run.bout + 1} of ${BOUTS}, your ${WHO[run.me].name} is level ${run.level}` : `four bouts as the ${WHO[me].name}, from the starting deck: you win the rest`}</small></button><div class="who">${who}</div>
     <div class="col deck"><h2>Your deck <small>${deckOf(me).length + b.extra.length} cards</small></h2><div class="mcs">${Object.entries(count).map(([id, n]) => mini(id, { n })).join('')}</div>
       <h3>Three cards you won <small>click one to take it out</small></h3><div class="mcs won">${b.extra.map(id => mini(id, { rem: true, on: true })).join('')}${'<div class="mc empty"><b>pick a card</b></div>'.repeat(EXTRAS - b.extra.length)}</div></div>
     <div class="col pool"><h2>Cards you can win <small>from any style</small></h2><div class="tabs">${tabs}</div><div class="mcs">${pool.map(id => mini(id, { add: true, on: b.extra.includes(id) })).join('')}</div><div id="cd"><p>Point at a card to read it.</p></div></div>
     <div class="col mine"><h2>Your numbers <small>${left ? left + ' points left' : 'all points spent'}</small></h2>${stats}<h2>One perk</h2><div class="pks">${perks}</div></div>
-    <div class="ft"><button data-reset="1">Back to the standard fighter</button><button data-rules="1">How it plays</button><span class="vs">Fight the</span>${Object.keys(WHO).filter(k => k !== me).map(k => `<button class="go" ${b.extra.length === EXTRAS ? '' : 'disabled'} data-go="${k}">${WHO[k].name}</button>`).join('')}</div></div>`;
+    <div class="ft"><button data-reset="1">Back to the standard fighter</button><button data-rules="1">How it plays</button><span class="vs">One bout against a</span><span class="lv">${RANK.map((r, i) => `<button data-lvl="${i}" class="${i === lvl ? 'on' : ''}">${r}</button>`).join('')}</span>${Object.keys(WHO).filter(k => k !== me).map(k => `<button class="go" ${b.extra.length === EXTRAS ? '' : 'disabled'} data-go="${k}">${WHO[k].name}</button>`).join('')}</div></div>`;
   };
   host.onclick = ev => {
     const q = n => ev.target.closest(`[data-${n}]`), b = all[me]; let x;
@@ -51,8 +49,10 @@ export function buildScreen(host, go) {
     else if ((x = q('dn'))) { if (!x.disabled) b.attrs[x.dataset.dn]--; }
     else if ((x = q('perk'))) b.perk = x.dataset.perk;
     else if (q('reset')) all[me] = copy(BUILDS[me]);
+    else if ((x = q('lvl'))) lvl = +x.dataset.lvl;
+    else if ((x = q('run'))) { host.onclick = host.onmouseover = null; return go(x.dataset.run === 'on' ? { runOn: run } : { runNew: me }); }
     else if (q('rules')) return rulesPanel(host);
-    else if ((x = q('go'))) { if (x.disabled) return undefined; host.onclick = host.onmouseover = null; return go({ me, him: x.dataset.go, build: copy(all[me]) }); }
+    else if ((x = q('go'))) { if (x.disabled) return undefined; host.onclick = host.onmouseover = null; return go({ me, him: x.dataset.go, build: copy(all[me]), mind: MIND[lvl] }); }
     else return undefined;
     return paint();
   };
@@ -88,13 +88,14 @@ function tally(s, x) {
   }
   return { dmg, best: T.reduce((a, b) => (b[1] > a[1] ? b : a), [0, 0]) };
 }
-export function endScreen(host, s, again, menu) {
+// btns: [[words, what it does, is it the main one]]
+export function endScreen(host, s, btns) {
   const w = s.over.w, pts = s.over.how === 'points' || s.over.how === 'draw', a = tally(s, 'A'), b = tally(s, 'B');
   const how = { ko: 'Knockout', body: 'Stopped by a body shot', legs: 'Stopped on leg kicks', tap: 'Submission', points: 'On points', draw: 'On points' }[s.over.how];
   host.onclick = host.onmouseover = null;
   host.innerHTML = `<div class="scr end ${w === 'A' ? 'win' : 'loss'}"><h1>${w === 'A' ? 'You win' : w ? 'You lose' : 'A draw'}</h1><h2>${how}${pts ? ' ' + s.over.total.join(' to ') : `, round ${s.over.round}`}</h2>
   <table><tr><th></th><th>You</th><th>${esc(s.f.B.name)}</th></tr>${s.score.map((r, i) => `<tr><td>Round ${i + 1}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}
   <tr><td>Damage done</td><td>${a.dmg}</td><td>${b.dmg}</td></tr><tr><td>Best turn</td><td>${a.best[0]} cards, ${a.best[1]} damage</td><td>${b.best[0]} cards, ${b.best[1]} damage</td></tr></table>
-  <div><button class="go" data-again="1">Fight again</button><button data-menu="1">Change my fighter</button></div></div>`;
-  host.onclick = e => { if (e.target.closest('[data-again]')) again(); else if (e.target.closest('[data-menu]')) menu(); };
+  <div>${btns.map((b, i) => `<button ${b[2] ? 'class="go"' : ''} data-b="${i}">${b[0]}</button>`).join('')}</div></div>`;
+  host.onclick = e => { const x = e.target.closest('[data-b]'); if (x) btns[+x.dataset.b][1](); };
 }

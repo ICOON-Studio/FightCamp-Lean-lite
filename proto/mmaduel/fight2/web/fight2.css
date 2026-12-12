@@ -201,4 +201,30 @@ h1 small, h2 small, h3 small { font: 17px Barlow; letter-spacing: 0; color: var(
 .end td, .end th { padding: 3px 22px; }
 .end td:first-child { text-align: left; color: var(--mut); }
 .end div { display: flex; gap: 14px; justify-content: center; }
+/* the run: the road of four men and the reward after a win */
+.runb { position: absolute; right: 34px; top: 10px; font-size: 30px; padding: 4px 30px; border-color: var(--gold); text-align: left; }
+.lv { display: flex; align-self: center; } .lv button { font-size: 20px; padding: 7px 10px; border-radius: 0; } .lv .on { background: var(--gold); color: #141414; }
+.build .ft .go { font-size: 28px; padding: 8px 26px; }
+.road { display: flex; gap: 16px; margin: 14px 0 0; }
+.rf { flex: 1; height: 318px; background: #131c2e; border: 3px solid #2a3a56; position: relative; overflow: hidden; }
+.rf .pic { height: 128px; background: center 25% / cover; }
+.rf em { position: absolute; left: 0; top: 0; background: #0d1422; font: 20px/26px Bebas; letter-spacing: 1px; padding: 2px 10px; font-style: normal; }
+.rf b { display: block; font: 40px/40px Bebas; padding: 8px 14px 0; }
+.rf span { display: block; padding: 0 14px; font: 24px/26px Bebas; color: var(--gold); letter-spacing: 1px; }
+.rf p { margin: 4px 14px 0; font-size: 17px; line-height: 21px; } .rf .bd { color: var(--mut); }
+.rf.now { border-color: var(--gold); background: #22304e; }
+.rf.won { border-color: var(--sta); } .rf.won .pic, .rf.later { opacity: .45; } .rf.won em { background: var(--sta); color: #08130c; }
+.run .you { position: absolute; left: 34px; top: 446px; width: 1200px; }
+.run .mcs { grid-template-columns: repeat(9, 1fr); }
+.run #cd { position: absolute; right: 34px; top: 446px; width: 600px; }
+.nums { display: flex; gap: 22px; margin: 4px 0 6px; color: var(--mut); font-size: 17px; } .nums b { font: 30px/30px Bebas; color: var(--gold); margin-right: 6px; } .nums .pk b { color: var(--txt); }
+.rew .col { top: 96px; } .rew .left { left: 34px; width: 1200px; } .rew #cd { position: static; width: auto; }
+.offer { display: flex; gap: 22px; margin-top: 12px; }
+.rc { position: relative; width: 300px; height: 330px; cursor: pointer; } .rc .pic { height: 150px; } .rc:hover { border-color: #fff; } .rc.on { border-color: var(--gold); outline: 3px solid var(--gold); }
+.mc.pk { cursor: pointer; } .mc.pk:hover { border-color: #fff; } .run .mc:not(.pk) { cursor: default; }
+.hint { color: var(--mut); font-size: 19px; margin: 10px 0 0; }
+.mc u { position: absolute; right: 0; top: 0; background: var(--gold); color: #141414; font: 17px/21px Bebas; padding: 1px 6px; text-decoration: none; letter-spacing: 1px; }
+.nums .new { color: var(--gold); } .nums .new b { color: #fff; }
+#cd .has b { color: var(--gold); }
+.ft .go small, .runb small { font-size: 15px; color: #c9d4e6; }
 @media (prefers-reduced-motion: reduce) { .pop, .stamp { animation-duration: .01s; animation-delay: 1s; } }
