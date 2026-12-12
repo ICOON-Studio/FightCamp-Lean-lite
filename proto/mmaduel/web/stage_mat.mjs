@@ -117,7 +117,16 @@ export class GroundArt {
     this.img = document.createElement('img'); this.img.id = 'gimg'; this.img.alt = ''; this.img.draggable = false;
     this.wrap.appendChild(this.mat);
     art.ring.insertBefore(this.img, art.ring.firstChild); art.ring.insertBefore(this.wrap, art.ring.firstChild);
-    this.img.addEventListener('error', () => { if (this.img.getAttribute('src')) { console.warn('GROUNDART1: picture missing, the mat stands in:', this.img.getAttribute('src')); this.fail(); } });
+    // S621 (player P1, TOURNEY2B: "the two men disappeared: an empty standing ring", then standing men over "Side control" for the
+    // rest of the bout): ONE picture that did not arrive switched the ground off for good. A missed picture now keeps the last one
+    // that did arrive and is asked for again next time round; the ground gives up only when no picture of it ever came.
+    this.img.addEventListener('load', () => { this.good = this.img.getAttribute('src'); });
+    this.img.addEventListener('error', () => {
+      const u = this.img.getAttribute('src'); if (!u) return;
+      console.warn('GROUNDART1: picture missing:', u); delete this.art.PRE[u];
+      if (this.good && u !== this.good) { this.img.src = this.good; return; }
+      console.warn('GROUNDART1: no ground picture arrived, the mat stands in'); this.fail();
+    });
     this.ready = this.load();
   }
   async load() {
