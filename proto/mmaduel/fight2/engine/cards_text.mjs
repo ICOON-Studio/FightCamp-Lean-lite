@@ -200,7 +200,7 @@ export const TEXT = {
 "cost": 1,
 "type": "Attack",
 "where": "mid",
-"feet": "2 to the legs. Dead Leg (1).",
+"feet": "1 to the legs. Dead Leg (1).",
 "ground": "Heel to the thigh: 1, Dead Leg (1).",
 "goes": "Head Kick, Question Mark Kick",
 "up": "Dead Leg (2).",
@@ -268,9 +268,10 @@ export const TEXT = {
 "type": "Answer",
 "where": "-",
 "feet": "Stops a low or body kick. Clean: he takes the Dead Leg (1) instead.",
-"ground": "-",
+"ground": "Underneath it is a Knee Shield: stops a pass or a shot to the body.",
 "goes": "Head Kick on your turn",
-"up": "Dead Leg (2)."
+"up": "Dead Leg (2).",
+"un": "Knee Shield"
 },
 "lean-back": {
 "name": "Lean Back",
@@ -280,9 +281,10 @@ export const TEXT = {
 "type": "Answer",
 "where": "-",
 "feet": "Stops a head punch or head kick. Clean: you end at long range.",
-"ground": "-",
+"ground": "Underneath you roll with it: stops a punch or elbow to the head.",
 "goes": "Teep",
-"up": "Also draw a card."
+"up": "Also draw a card.",
+"un": "Roll with It"
 },
 "short-knee": {
 "name": "Short Knee",
@@ -405,7 +407,8 @@ export const TEXT = {
 "up": "5 to the head.",
 "top": "Ground and Pound",
 "un": "Elbow from Below",
-"under": "Elbow from your back: 1 to the head. Your next Get Up this turn costs 1 less."
+"under": "Elbow from your back: 1 to the head. Your next Get Up this turn costs 1 less.",
+"ft": "Body Blows"
 },
 "grind": {
 "name": "Grind",
@@ -420,7 +423,8 @@ export const TEXT = {
 "up": "He loses 2 breath.",
 "top": "Grind",
 "un": "Hold Him Close",
-"under": "+1 breath, and he loses 1."
+"under": "+1 breath, and he loses 1.",
+"ft": "Lean on Him"
 },
 "level-change": {
 "name": "Level Change",
@@ -447,7 +451,8 @@ export const TEXT = {
 "up": "Costs 1.",
 "top": "Pass",
 "un": "Shrimp Out",
-"under": "Slide out from under him: one place better. From guard: your next Get Up this turn costs 2 less."
+"under": "Slide out from under him: one place better. From guard: your next Get Up this turn costs 2 less.",
+"ft": "Snap Down"
 },
 "sprawl": {
 "name": "Sprawl",
@@ -551,7 +556,8 @@ export const TEXT = {
 "up": "He pays 4.",
 "top": "Cradle",
 "un": "Cradle",
-"under": "-"
+"under": "-",
+"ft": "Knee Pick"
 },
 "pull-guard": {
 "name": "Pull Guard",
@@ -560,7 +566,7 @@ export const TEXT = {
 "cost": 1,
 "type": "Answer",
 "where": "-",
-"feet": "Only when he shoots a takedown or ties you up: you go down on your own terms. Closed guard, Lock 2, draw 2 cards.",
+"feet": "Only when he shoots a takedown or ties you up: you go down on your own terms. Closed guard, Lock 2, draw 2 cards. Also played free when your own Trip is stopped.",
 "ground": "-",
 "goes": "Armbar, Triangle",
 "up": "Lock 3."
@@ -572,7 +578,7 @@ export const TEXT = {
 "cost": 2,
 "type": "Attack",
 "where": "close",
-"feet": "Takedown from the clinch or close range: half guard, you on top.",
+"feet": "Takedown from the clinch or close range: you on top, in side control. If he stops it and you hold Pull Guard, you pull him into your guard instead.",
 "ground": "Sweep: from underneath to on top, one place up.",
 "goes": "Grind, Choke",
 "up": "Also Lock 1.",
@@ -589,7 +595,8 @@ export const TEXT = {
 "feet": "Arm drag: draw a card, you are at his side (your next takedown costs 1 less).",
 "ground": "Lock +2. If he defends it, a Triangle costs 0 this turn.",
 "goes": "Triangle. They feed each other.",
-"up": "Lock +3."
+"up": "Lock +3.",
+"ft": "Arm Drag"
 },
 "triangle": {
 "name": "Triangle",
@@ -598,12 +605,13 @@ export const TEXT = {
 "cost": 3,
 "type": "Attack",
 "where": "-",
-"feet": "Guillotine grip when he shoots: Lock 1.",
-"ground": "From underneath: Lock +2. If he defends it, an Armbar costs 0 this turn.",
+"feet": "Guillotine grip when he shot on his last turn or when you hold the clinch: Lock 1.",
+"ground": "From underneath, or on top from side control or better (Arm Triangle): Lock +2. If he defends it, an Armbar costs 0 this turn.",
 "goes": "Armbar",
 "up": "Lock +3.",
-"top": "Triangle",
-"un": "Triangle"
+"top": "Arm Triangle",
+"un": "Triangle",
+"ft": "Guillotine Grip"
 },
 "angle": {
 "name": "Angle",
@@ -623,11 +631,12 @@ export const TEXT = {
 "start": 1,
 "cost": 2,
 "type": "Attack",
-"where": "-",
-"feet": "Clinch squeeze: he loses 2 breath.",
+"where": "close",
+"feet": "Clinch squeeze from close range: you tie him up and he loses 2 breath.",
 "ground": "Lock +1, +1 more if he has 3 breath or less.",
 "goes": "A tired man. Grind, Roundhouse, Liver Shot",
-"up": "+2 more."
+"up": "+2 more.",
+"ft": "Clinch Squeeze"
 },
 "patience": {
 "name": "Patience",
@@ -648,7 +657,7 @@ export const TEXT = {
 "cost": 1,
 "type": "Answer",
 "where": "-",
-"feet": "Step off the line of a kick: stops a low kick.",
+"feet": "Catch the kick: stops a low or body kick. Clean: he goes down, you on top in his guard.",
 "ground": "Stops a pass or ground punches. Clean: back to closed guard.",
 "goes": "Armbar next turn",
 "up": "Also Lock 1."
@@ -675,7 +684,7 @@ export const TEXT = {
 "type": "Attack",
 "where": "-",
 "feet": "Go round him: 1 to the body, clinch from behind.",
-"ground": "From half guard or better: you have his back. Holds cost 1 less there.",
+"ground": "From side control or better: you have his back. Holds cost 1 less there.",
 "goes": "Choke",
 "up": "Costs 1.",
 "top": "Take the Back",
@@ -692,7 +701,8 @@ export const TEXT = {
 "feet": "Standing guillotine: Lock 1.",
 "ground": "From the back: Lock +3. From anywhere else: Lock +1.",
 "goes": "Back Take",
-"up": "Lock +4 from the back."
+"up": "Lock +4 from the back.",
+"ft": "Standing Guillotine"
 },
 "rubber-guard": {
 "name": "Rubber Guard",

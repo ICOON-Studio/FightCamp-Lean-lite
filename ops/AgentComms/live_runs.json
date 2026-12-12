@@ -62,7 +62,7 @@
   },
   "NWMAP1": {
    "id": "NWMAP1",
-   "status": "running",
+   "status": "parked",
    "seat": "arena",
    "agent": "Arena agent (cloud, free; chat 01a2649f-830b-7ec2-ae0f-86627fa6d6cd)",
    "branch": "arena/7fa6d6cd-fightcamp-lean-lite (public mirror)",
@@ -70,7 +70,7 @@
    "eta": "2-4 h",
    "title": "Your build mapping measured (your \"yes take my mapping with your five changes\"): five attributes, cards that scale, the four fighters as presets, perks as abilities",
    "brief": "ops/research/TASK_NWMAP1.md",
-   "note": "https://arena.ai/agent/01a2649f-830b-7ec2-ae0f-86627fa6d6cd . Collect: relay, read the diff and CI yourself, re-run its checks and the full-sample measurements on the PC."
+   "note": "S618: stopped at the tool-call limit on 11 Dec 16:49 after step 1 (one commit, 1e118742, on the mirror branch). Measures the old fight; not continued."
   },
   "RUNPROBE2": {
    "id": "RUNPROBE2",
@@ -83,46 +83,7 @@
    "eta": "1-3 h",
    "title": "The run, round 2: a hard road skips healing, a tournament price, places with stakes, mouthguard +1 - the seven bars again",
    "brief": "ops/research/TASK_RUNPROBE2.md",
-   "note": "https://arena.ai/agent/01a2651e-2d7b-7d5e-9089-e035a66a4262 . Collect: relay, read the diff and CI yourself, re-run its checks and the full-sample bars on the PC; two fresh critics (Dola / Antigravity) only if bars 1-5 pass."
-  },
-  "ARTDECKS1": {
-   "id": "ARTDECKS1",
-   "status": "done",
-   "seat": "antigravity",
-   "agent": "Antigravity agy headless (free seat), background job of the S616 session",
-   "worktree": "E:/FightCamp/wt/artdecks1 (sparse)",
-   "branch": "artdecks1",
-   "started": "2026-12-11T15:40",
-   "eta": "15-40 min (part A)",
-   "title": "Four new fighters with full decks: Muay Thai, Judo, Karate, Sambo (your \"its ok to change the order\")",
-   "brief": "ops/research/TASK_ARTDECKS1.md",
-   "note": "Design + engine + both arms screened (S616). Part A design on Antigravity; part B (wire + full field 8x8 + critics) to Arena from 10:46 on 12 Dec or a PC console worker. Collect: open both files, JSON parses, every card id exists, git add --sparse."
-  },
-  "ARTDECKS1B": {
-   "id": "ARTDECKS1B",
-   "status": "done",
-   "seat": "laptop",
-   "agent": "Claude session \"Test\" on the laptop Impact (Remote Control)",
-   "worktree": "C:/FightCamp/Lean (lite clone, laptop)",
-   "branch": "-",
-   "started": "2026-12-11T21:20",
-   "eta": "1-3 h",
-   "title": "The four new fighters (full decks): the full instrument - premiums, policies, the fixed-plan grid, top plans; tables sent back by message",
-   "brief": "ops/research/TASK_ARTDECKS1.md (part B)",
-   "note": "Full instrument in: docs/artdecks1/full_instrument_r2m.md. Rows on the laptop at C:/FightCamp/rows; it replies with kd20/tables_k20.mjs ad_ON_r2m. Then two critics (DEPTH 7) and his board."
-  },
-  "MENUFILM2": {
-   "id": "MENUFILM2",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (tab c9 of S616)",
-   "worktree": "E:/FightCamp/wt/menufilm2",
-   "branch": "menufilm2",
-   "started": "2026-12-11T20:20",
-   "eta": "2-4 h",
-   "title": "The menu film shows hits: short cuts of landed shots, slow motion on the knockouts (your C607)",
-   "brief": "ops/research/TASK_MENUFILM2.md",
-   "note": "Worker DONE 955f3a055, branch pushed, NOT merged (S617 collects). Collect: the sheets and the reel opened, check_web + mmaduel_screen_test, publish the page, his eye."
+   "note": "S618 12 Dec 16:45: had stopped at the tool-call limit (02:00), 5 commits pushed; told to finish docs/RUNPROBE2_RESULT.md from the tables it has and open the one PR. Collect: read the diff and CI yourself; ideas for the run only (old fight). https://arena.ai/agent/01a2651e-2d7b-7d5e-9089-e035a66a4262"
   }
  },
  "codex_budget": {

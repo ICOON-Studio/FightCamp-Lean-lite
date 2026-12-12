@@ -1,6 +1,6 @@
 // What is drawn around the men: both fighters, the place they are in, the log, your hand, this turn's cards, the buttons.
 import { TEXT } from '../engine/cards_text.mjs';
-import { actor, options, cost, stepCost, getupCost, coverCost, coverSays, wrestled, stopPct, answerWhy, top, handMax, has, where as spot } from '../engine/fight.mjs';
+import { actor, options, cost, stepCost, getupCost, letupCost, coverCost, coverSays, wrestled, stopPct, answerWhy, top, handMax, has, where as spot } from '../engine/fight.mjs';
 import { peek } from '../engine/peek.mjs';
 import { HINT, N } from '../engine/words.mjs';
 import { artOf } from './scene.mjs';
@@ -14,7 +14,7 @@ export const snapMan = f => ({ hp: f.hp, breath: f.breath, dead: f.dead, wind: f
 const POWERS = [['hips', 'Heavy Hips', 'Escapes cost 1 more.'], ['rubber', 'Rubber Guard', 'Ground punches hit 1 softer and tighten the Lock.'], ['shins', 'Conditioned Shins', 'Each Dead Leg gives 1 breath.'], ['trick', 'Old Trick', 'A stopped card draws a card.']];
 function man(s, v, w) {
   const f = s.f[w], x = v[w], me = w === 'A', marks = [];
-  if (x.dead) marks.push(['Dead Leg', x.dead, `${me ? 'Your' : 'His'} steps and getting up cost ${x.dead} more.`]);
+  if (x.dead) marks.push(['Dead Leg', x.dead, `Getting up costs ${me ? 'you' : 'him'} ${x.dead} more, a takedown ${Math.min(2, x.dead)} more, and it is easier to resist.`]);
   if (x.wind) marks.push(['Winded', x.wind, `${me ? 'You get' : 'He gets'} ${x.wind} less breath back each turn.`]);
   if (x.lock) marks.push(['Lock', x.lock + ' of 6', 'At 6 it is a tap.']);
   if (x.cut) marks.push(['Cut', x.cut, 'Bleeds at the start of the turn.']);
@@ -69,7 +69,7 @@ export function hud(s, v, U) {
   const main = mine && s.phase === 'main', B = (o, t, n, tip) => `<button data-o="${o}" ${can(o) && main ? '' : 'disabled'} data-tip="${esc(tip)}">${t} <b>${n}</b></button>`;
   h += '<div id="acts">';
   if (f.t.cradle) h += B('uncradle', 'Break the cradle', f.t.cradle, 'You cannot play a card until you do.');
-  else if (s.ground) h += top(s, 'A') ? B('letup', 'Let him up', 0, 'Back to the feet at mid range.') : B('getup', 'Get up', getupCost(s, 'A'), s.f.A.t.buck ? 'He cannot stop this one.' : 'He can try to hold you down, or sprawl.');
+  else if (s.ground) h += top(s, 'A') ? (letupCost(s, 'A') ? B('letup', 'Tear free and stand up', letupCost(s, 'A'), 'He has a hold on you: standing up out of it costs 1 breath for every 2 Lock.') : B('letup', 'Let him up', 0, 'Back to the feet at mid range.')) : B('getup', 'Get up', getupCost(s, 'A'), s.f.A.t.buck ? 'He cannot stop this one.' : 'He can try to hold you down, or sprawl.');
   else if (s.clinch) h += B('break', 'Break free', 2 + f.dead, 'Out of the clinch, back to mid range.');
   else h += B('in', 'Step in', stepCost(s, 'A'), 'One range closer.') + B('out', 'Step out', stepCost(s, 'A'), 'One range back. Takedowns and most punches do not reach long range.');
   h += `<button id="stop" data-o="end" ${main ? '' : 'disabled'}>End turn<small>${main ? `keep ${f.breath} breath to defend with` : ask ? 'answer him first' : U.turn === 'B' ? 'his turn' : ''}</small></button></div>`;

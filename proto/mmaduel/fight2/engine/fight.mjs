@@ -5,7 +5,12 @@ import { shuffle, randInt } from './rng.mjs';
 import { CARDS } from './cards.mjs';
 
 export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, start: 7, stop: 75, crit: 10, kd: 9, lock: 6,
-  fightShot: 35, hang: 50, hard: 30, hardCost: 3, slowStart: 1, fresh: 1, worse: 1, guard: 1, getup: 4, under: 2, ctrl: 1, pow: 3, iq: 4 };
+  fightShot: 40, hang: 50, hard: 30, hardCost: 3, slowStart: 1, fresh: 1, worse: 1, guard: 1, getup: 4, under: 2, ctrl: 1, pow: 3, iq: 4,
+  // S618, with the Kickboxer and BJJ in: a Dead Leg makes his takedowns dearer (up to deadShot) and easier to resist (deadStuff), not his steps (deadStep);
+  // the judges score a hold (lockScore); pulling free costs 1 more for every 2 Lock (freeUp) and so does standing up out of it (lockUp);
+  // hits from underneath are not softened yet (underHit 0: Boxer v Wrestler is being played as it is)
+  deadShot: 2, deadStuff: 10, deadStep: 0, lowKick: 1, lockScore: 1, freeUp: 1, lockUp: 1, underHit: 0,
+  kickUnder: 1, topTri: 1, dearOnce: 1, tripSide: 1, catch: 1, tripPull: 1 };
 export const other = w => (w === 'A' ? 'B' : 'A');
 export const PLACES = ['guard', 'side', 'mount', 'back'];
 export const log = (s, e) => { e.round = s.round; s.log.push(e); return e; };
@@ -48,6 +53,7 @@ export function mark(s, w, k, n) { const f = s.f[w], b = f[k]; f[k] = Math.min(3
 export function addLock(s, on, n, why) {
   const f = s.f[on], by = s.f[other(on)]; if (n > 0 && attr(by, 'tech') >= 10 && !by.t.double) { by.t.double = 1; n *= 2; }
   const b = f.lock; f.lock = Math.max(0, Math.min(s.R.lock, b + n)); if (f.lock !== b) log(s, { t: 'lock', w: on, n: f.lock - b, at: f.lock, why });
+  if (f.lock > b && s.R.lockScore) by.ctrl += (f.lock - b) * s.R.lockScore;   // the judges see a hold being put on
   if (f.lock >= s.R.lock) finish(s, other(on), 'tap');
 }
 export function down(s, w, pl, why) { s.ground = { top: w, place: pl }; s.clinch = null; s.fence = null; s.range = 'close'; log(s, { t: 'ground', w, place: pl, why }); }
@@ -115,7 +121,7 @@ export function cost(s, w, c) {
   if (c.off !== undefined) n = Math.min(n, c.off < 0 ? Math.max(0, n + c.off) : c.off);
   if (d.price) n = d.price(s, w, n, c);
   if (d.type !== 'Attack') return w === s.turn && f.t.cards === 0 && attr(f, 'speed') >= 10 ? Math.max(0, n - 1) : Math.max(0, n);
-  if (k === 'shot') n -= (f.t.shotOff || 0) + (s.fence && s.fence.by === w ? 1 : 0);
+  if (k === 'shot') n -= (f.t.shotOff || 0) + (s.fence && s.fence.by === w ? 1 : 0) - Math.min(f.dead, s.R.deadShot);
   if (k === 'kick' && f.t.kickFree) n = 0;
   if ((k === 'knee' || k === 'elbow') && s.clinch === w && f.t.thai) n -= 1;
   if (k === 'punch' && f.t.free) n = 0;
@@ -137,8 +143,9 @@ export function blocked(s, w, c) {
   const n = cost(s, w, c); if (n > f.breath) return `Needs ${n} breath, you have ${f.breath}.`;
   return null;
 }
-export const stepCost = (s, w) => 1 + s.f[w].dead;
-export const getupCost = (s, w) => Math.max(1, -(s.f[w].t.room || 0) + s.R.getup + s.f[w].dead + Math.min(s.R.worse, place(s)) + (s.f[other(w)].powers.hips ? 1 : 0) + (s.fence ? 1 : 0));
+export const stepCost = (s, w) => 1 + Math.min(s.f[w].dead, s.R.deadStep);
+export const getupCost = (s, w) => Math.max(1, -(s.f[w].t.room || 0) + s.R.getup + s.f[w].dead + Math.min(s.R.worse, place(s)) + (s.f[other(w)].powers.hips ? 1 : 0) + (s.fence ? 1 : 0) + s.R.lockUp * Math.ceil(s.f[w].lock / 2));
+export const letupCost = (s, w) => s.R.lockUp * Math.ceil(s.f[w].lock / 2);   // a hold on the man on top: he pays to stand out of it
 export const actor = s => (s.phase === 'answer' ? other(s.turn) : s.turn);
 
 export function options(s) {
@@ -163,7 +170,7 @@ export function options(s) {
       if (s.range !== 'close' && f.t.step !== 'out') out.push({ k: 'in' });
       if (s.range !== 'long' && f.t.step !== 'in' && !(s.fence && s.fence.by !== w)) out.push({ k: 'out' });
     }
-  } else if (top(s, w)) out.push({ k: 'letup' });
+  } else if (top(s, w)) { if (f.breath >= letupCost(s, w)) out.push({ k: 'letup' }); }
   else if (f.breath >= getupCost(s, w)) out.push({ k: 'getup' });
   out.push({ k: 'end' });
   return out;
@@ -182,17 +189,17 @@ export function answerWhy(s, w, c) {
 const STRIKE = ['punch', 'kick', 'knee', 'elbow'];
 export const isStrike = p => STRIKE.includes(p.kind);
 export const wrestled = p => !isStrike(p) && p.kind !== 'hold' && p.kind !== 'feint';
-export const holdPct = (s, hard) => (s.pend.kind === 'shot' ? s.R.fightShot : s.R.hang) + (hard ? s.R.hard : 0);
-export const coverCost = s => (s.pend.kind === 'hold' ? 2 + (s.pend.dearDef || 0) : 1);
+export const holdPct = (s, hard, p = s.pend) => Math.min(95, (p.kind === 'shot' ? s.R.fightShot + (s.f[p.by].dead ? s.R.deadStuff : 0) : s.R.hang) + (hard ? s.R.hard : 0));
+export const coverCost = (s, p = s.pend) => (p.kind === 'hold' ? 2 + (p.dearDef || 0) + s.R.freeUp * Math.floor(s.f[other(p.by)].lock / 2) : 1);
 // the three buttons when he tries to take you down, tie you up, get past your legs, roll you or stand up: what you DO, dearer, and not at all,
 // and the one thing both chances are about (owner S617 on a button called Everything: "wtf is this akward labelling")
-export const WRESTLE = { shot: ['Resist', 'Resist hard', 'Go down', 'to stay on your feet'], clinch: ['Push him off', 'Push him hard', 'Let him hold you', 'to stay free'], escape: ['Hold him down', 'Hold him hard', 'Let him up', 'to keep him down'],
+export const WRESTLE = { shot: ['Resist', 'Resist hard', 'Go down', 'to stay on your feet'], clinch: ['Push him off', 'Push him hard', 'Let him hold you', 'to stay free'], grip: ['Fight his grip', 'Fight it hard', 'Let him lock his hands', 'to break his grip'], escape: ['Hold him down', 'Hold him hard', 'Let him up', 'to keep him down'],
   pass: ['Block him', 'Block him hard', 'Let him past', 'to keep him there'], sweep: ['Keep your balance', 'Fight the roll', 'Let him roll you', 'to stay on top'] };
 export function coverSays(s) {
   const k = s.pend.kind, r = s.R;
   if (isStrike(s.pend)) return ['Cover up', `${r.guard} less damage`];
   if (k === 'hold') return ['Pull free', 'the Lock does not go up'];
-  const w = WRESTLE[k] || WRESTLE.pass; return [w[0], `${holdPct(s)}% ${w[3]}`, w[1], `${holdPct(s, true)}% ${w[3]}`, w[2]];
+  const w = WRESTLE[s.pend.hint === 'grip' ? 'grip' : k] || WRESTLE.pass; return [w[0], `${holdPct(s)}% ${w[3]}`, w[1], `${holdPct(s, true)}% ${w[3]}`, w[2]];
 }
 export const critPct = (s, p) => (p.crit ? 100 : s.R.crit + 5 * step2(attr(s.f[p.by], 'tech')));
 
@@ -210,7 +217,7 @@ export function act(s, o) {
     gain(s, w, -stepCost(s, w), 'step'); s.range = R3[i]; f.t.step = o.k; log(s, { t: 'step', w, d: o.k, range: s.range });
   } else if (o.k === 'break') { gain(s, w, -2 - f.dead, 'break'); s.clinch = null; s.range = 'mid'; log(s, { t: 'free', w }); }
   else if (o.k === 'uncradle') { gain(s, w, -f.t.cradle, 'cradle'); f.t.cradle = 0; log(s, { t: 'uncradle', w }); }
-  else if (o.k === 'letup') stand(s, 'mid', 'letup', w);
+  else if (o.k === 'letup') { const n = letupCost(s, w); if (n) { gain(s, w, -n, 'letup'); log(s, { t: 'tear', w, cost: n }); } stand(s, 'mid', n ? 'tear' : 'letup', w); }
   else if (o.k === 'getup') { const n = getupCost(s, w); gain(s, w, -n, 'getup'); log(s, { t: 'try', w, cost: n }); const sure = !!f.t.buck; f.t.buck = false; f.t.room = 0; offer(s, w, { kind: 'escape', card: null, paid: n, sure }); }
   return s;
 }
@@ -219,7 +226,7 @@ export function play(s, w, c) {
   f.hand.splice(f.hand.indexOf(c), 1); f.breath -= n;
   log(s, { t: 'play', w, id: c.id, u: c.u, cost: n, breath: f.breath, where: where(s, w), kind: k });
   f.t.cards++; f.t.calm = false; f.t.step = null; if (d.art !== f.art && d.art !== 'any') f.t.second = true;
-  if (d.type === 'Attack') { if (k === 'punch' && f.t.free) f.t.free--; if (k === 'kick') f.t.kickFree = false; }
+  if (d.type === 'Attack') { if (k === 'punch' && f.t.free) f.t.free--; if (k === 'kick') f.t.kickFree = false; if (s.R.dearOnce) f.t.dear = 0; }
   if (d.once) f.gone.push(c); else if (d.type === 'Power') f.gone.push(c); else f.disc.push(c);
   delete c.off;
   if (d.type === 'Attack') offer(s, w, d.attack(s, w, c), c, n); else d.use(s, w, c);
@@ -229,12 +236,13 @@ const HINT = { punch: 'head', kick: 'legs', knee: 'body', elbow: 'head', shot: '
 export function offer(s, w, p, c = null, paid = 0) {
   const f = s.f[w], o = other(w);
   p.by = w; p.card = c ? c.id : null; p.u = c ? c.u : 0; p.up = c ? c.up : false; p.paid = p.paid ?? paid;
-  if (!p.hint) p.hint = p.zone || HINT[p.kind];
+  if (!p.hint) p.hint = p.zone || (p.kind === 'clinch' && s.clinch === w ? 'grip' : HINT[p.kind]);
   if (p.dmg !== undefined) {
     if (f.t.level && p.kind === 'punch') { p.dmg += 2; f.t.level = false; f.t.shotOff = Math.max(0, (f.t.shotOff || 0) - 1); }
     if (c && def(c).cost >= 3) p.dmg += Math.max(0, Math.floor((attr(f, 'power') - 4) / s.R.pow));
     if (top(s, w)) p.dmg += Math.min(2, place(s)) + (f.powers.hips ? 1 : 0);
     if (under(s, o) && s.f[o].powers.rubber) p.dmg = Math.max(0, p.dmg - 1);
+    if (under(s, w) && !p.below && p.dmg > 1) p.dmg = Math.max(1, p.dmg - s.R.underHit);   // no room to swing from your back
   }
   if ((p.kind === 'punch' || (s.ground && isStrike(p))) && f.t.feint) { p.sure = true; f.t.feint = false; }
   if (p.kind === 'kick' && has(f, 'Sniper') && s.range === 'long' && !f.t.sniped) { p.sure = true; f.t.sniped = true; }
@@ -251,9 +259,9 @@ function answer(s, w, o) {
     return s;
   }
   if (o.k === 'cover' || o.k === 'hard') {
-    const hard = o.k === 'hard', n = hard ? s.R.hardCost : p.kind === 'hold' ? 2 + (p.dearDef || 0) : 1; f.breath -= n; log(s, { t: 'cover', w, kind: p.kind, cost: n, hard });
+    const hard = o.k === 'hard', n = hard ? s.R.hardCost : coverCost(s, p); f.breath -= n; log(s, { t: 'cover', w, kind: p.kind, cost: n, hard });
     if (isStrike(p)) { p.less = s.R.guard; land(s, p); }
-    else if (p.kind === 'hold' || randInt(s, 100) < (p.kind === 'shot' ? s.R.fightShot : s.R.hang) + (hard ? s.R.hard : 0)) stopped(s, p, null, false);
+    else if (p.kind === 'hold' || randInt(s, 100) < holdPct(s, hard, p)) stopped(s, p, null, false);
     else land(s, p);
     return s;
   }

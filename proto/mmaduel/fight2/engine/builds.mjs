@@ -5,8 +5,8 @@ export const POINTS = 6, EXTRAS = 3, STATS = ['power', 'speed', 'tech', 'iq', 'c
 export const BUILDS = {
   box: { extra: ['one-two', 'liver-shot', 'overhand'], attrs: { power: 0, speed: 2, tech: 2, iq: 0, cond: 2 }, perk: 'Every Third Punch' },
   wres: { extra: ['mat-return', 'heavy-hips', 'body-lock'], attrs: { power: 0, speed: 0, tech: 0, iq: 4, cond: 2 }, perk: 'Chain Wrestler' },
-  kick: { extra: ['kick-off-the-jab', 'question-mark-kick', 'conditioned-shins'], attrs: { power: 2, speed: 2, tech: 2, iq: 0, cond: 0 }, perk: 'Sniper' },
-  bjj: { extra: ['back-take', 'rubber-guard', 'switch-the-attack'], attrs: { power: 0, speed: 2, tech: 2, iq: 0, cond: 2 }, perk: 'Comfortable Down There' },
+  kick: { extra: ['kick-off-the-jab', 'superman-punch', 'second-wind'], attrs: { power: 3, speed: 0, tech: 0, iq: 0, cond: 3 }, perk: 'Chopping Wood' },
+  bjj: { extra: ['switch-the-attack', 'old-trick', 'rubber-guard'], attrs: { power: 0, speed: 2, tech: 2, iq: 0, cond: 2 }, perk: 'Spider' },
 };
 export const fighter = (art, b = BUILDS[art], name = art) => ({ name, art, deck: [...deckOf(art), ...b.extra],
   attrs: Object.fromEntries(STATS.map(k => [k, 4 + (b.attrs[k] || 0)])), perks: b.perk ? [b.perk] : [] });

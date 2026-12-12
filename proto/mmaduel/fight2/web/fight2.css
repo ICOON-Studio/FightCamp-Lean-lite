@@ -155,8 +155,8 @@ h1 small, h2 small, h3 small { font: 17px Barlow; letter-spacing: 0; color: var(
 .scr h3 { font-size: 23px; margin-top: 8px; }
 .who { display: flex; gap: 16px; margin: 10px 0 14px; }
 .who button { flex: 1; display: flex; padding: 0; text-align: left; height: 128px; border-width: 3px; font: 18px/23px Barlow; letter-spacing: 0; overflow: hidden; }
-.who .pic { width: 300px; height: 100%; background: center 25% / cover; }
-.who span { padding: 12px 18px; flex: 1; }
+.who .pic { width: 150px; flex: none; height: 100%; background: center 25% / cover; }
+.who span { padding: 10px 14px; flex: 1; font-size: 16px; line-height: 20px; }
 .who span b { display: block; font: 38px/38px Bebas; color: var(--txt); }
 .who .on { border-color: var(--gold); background: #22304e; }
 .col { position: absolute; top: 236px; bottom: 100px; overflow: hidden; }
@@ -186,6 +186,7 @@ h1 small, h2 small, h3 small { font: 17px Barlow; letter-spacing: 0; color: var(
 .pks button { font: 17px/20px Barlow; letter-spacing: 0; text-align: left; padding: 6px 10px; }
 .pks b { display: block; font: 23px Bebas; color: var(--txt); }
 .pks .on { border-color: var(--gold); background: #2b3a5c; }
+.ft .vs { align-self: center; margin-left: 18px; font: 26px/26px Bebas; letter-spacing: 1px; opacity: .8; }
 .ft { position: absolute; left: 34px; right: 34px; bottom: 22px; display: flex; gap: 12px; justify-content: flex-end; }
 .go { background: #2b4d8c; border-color: #5f8fdd; font-size: 34px; padding: 10px 44px; }
 .rules { inset: 120px 260px; border: 3px solid var(--gold); z-index: 9; }
