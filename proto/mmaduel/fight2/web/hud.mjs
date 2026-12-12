@@ -57,7 +57,7 @@ export function hud(s, v, U) {
   const f = s.f.A, opts = U.live ? options(s) : [], mine = U.live && actor(s) === 'A', ask = mine && s.phase === 'answer', can = k => opts.some(o => o.k === k);
   let h = man(s, v, 'A') + man(s, v, 'B') + where(s, U.scene);
   h += `<div id="log"><div class="lt">FIGHT LOG</div><div class="ll">${U.lines.slice(-90).map(l => `<p class="${l.c}">${esc(l.t)}</p>`).join('')}</div></div>`;
-  if (f.reading) h += `<div id="his"><div class="lt">HIS HAND</div>${s.f.B.hand.map(c => `<p>${TEXT[c.id].name} <b>${TEXT[c.id].cost}</b></p>`).join('')}</div>`;
+  if (f.reading) h += `<div id="his"><div class="lt">HIS HAND</div>${s.f.B.hand.map(c => `<p data-hu="${c.u}">${N(c.id, spot(s, 'B'))}${c.up ? '+' : ''} <b>${cost(s, 'B', c)}</b></p>`).join('')}</div>`;
   const C = U.chain.slice(-9), n0 = U.chain.filter(c => c.id).length;
   h += `<div id="chain" class="${U.turn === 'A' ? 'you' : 'him'}"><div class="ct">${U.turn === 'A' ? 'YOUR TURN' : 'HIS TURN'}</div>${C.map(c => `<div class="st"><div class="pic" style="${c.hide ? '' : `background-image:url(${artOf(c.id || 'hip-escape', c.at)})`}">${c.hide ? '?' : ''}</div><b>${c.hide ? c.hint : c.name}</b><em class="${c.c || ''}">${c.r || ''}</em></div>`).join('')}${n0 ? `<div class="sum"><b>${U.chain.reduce((a, c) => a + (c.d || 0), 0)}</b> damage<br>${n0} card${n0 > 1 ? 's' : ''}</div>` : ''}</div>`;
   if (ask) h += askBox(s, f, can);

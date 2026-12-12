@@ -74,7 +74,7 @@
   },
   "RUNPROBE2": {
    "id": "RUNPROBE2",
-   "status": "running",
+   "status": "landed",
    "seat": "arena",
    "agent": "Arena agent (cloud, free; chat 01a2651e-2d7b-7d5e-9089-e035a66a4262)",
    "worktree": "",
@@ -83,7 +83,8 @@
    "eta": "1-3 h",
    "title": "The run, round 2: a hard road skips healing, a tournament price, places with stakes, mouthguard +1 - the seven bars again",
    "brief": "ops/research/TASK_RUNPROBE2.md",
-   "note": "S618 12 Dec 16:45: had stopped at the tool-call limit (02:00), 5 commits pushed; told to finish docs/RUNPROBE2_RESULT.md from the tables it has and open the one PR. Collect: read the diff and CI yourself; ideas for the run only (old fight). https://arena.ai/agent/01a2651e-2d7b-7d5e-9089-e035a66a4262"
+   "note": "S618 12 Dec 16:45: had stopped at the tool-call limit (02:00), 5 commits pushed; told to finish docs/RUNPROBE2_RESULT.md from the tables it has and open the one PR. Collect: read the diff and CI yourself; ideas for the run only (old fight). https://arena.ai/agent/01a2651e-2d7b-7d5e-9089-e035a66a4262",
+   "reconciled": "2026-12-12 18:40 board_reconcile: PR #494 open - collect it"
   }
  },
  "codex_budget": {

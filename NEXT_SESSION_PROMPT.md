@@ -16,6 +16,8 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
   NEW: a RUN of four bouts (Novice, Amateur, Contender, Champion; start with the starting deck; after each win one move on the deck,
   2 points, a perk at level 3; a lost bout is fought again) and an opponent level for single bouts. Everything measured and the open
   list: docs/fight2/RUN_S618.md. The older table: docs/fight2/BALANCE_S618.md.
+- A price or a damage number that differs from the card's words says why in the tooltip (engine/why.mjs mirrors cost(); check_flow holds
+  the reasons to the real price in every state). His question that led to it: "is headkick cost calculayted correctly ?" (it was: 5 - 2 Dead Legs).
 - Every label on a card is explained in its tooltip (his rule, 12 Dec); the page opens on a phone (sideways); check both before a publish.
 - THE CARDS YOU CAN WIN WERE REWORKED the same day (his "make the cards you can win worth taking"): 19 cards changed, every one now a
   measured gain for at least one style, three won cards worth about three stronger ones; two level 4 test fighters re-picked. What
@@ -39,7 +41,8 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
    counterweight; level 4 BJJ v Wrestler 64 and Kickboxer v BJJ 65, plain Kickboxer v Wrestler 27; the Elbow alone does nothing for
    the Kickboxer. Ruler: `node runlab.mjs won|far <art> 50 [only,ids]`, `mix` with ROWS, `node matrix.mjs 150 '{}' all both`.
 3. The .exe: port fight.mjs + cards.mjs + run.mjs to GDScript with golden traces; MDBeatList / MDChunk already take one card at a time.
-4. Arena RUNPROBE2 (chat 01a2651e-..., restarted 12 Dec 16:45 to write its result and open one PR): collect when the PR is up - ideas for the run only.
+4. Arena RUNPROBE2 HAS LANDED: PR #494 is open (board, 12 Dec 18:40). Collect it first thing: read the diff and docs/RUNPROBE2_RESULT.md,
+   check it deleted no test (ops/Tools/ci_arena.py guard), merge by diff. It is the OLD fight's run probe: ideas for the run only.
 
 ## PARKED (not lost)
 - PRACTICE3 (branch practice3), MENUFILM2 (branch menufilm2), FENCEFIX1, CIFIX1. Arena NWMAP1: parked (old fight, one step of six, mirror branch kept).

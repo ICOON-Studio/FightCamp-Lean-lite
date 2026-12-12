@@ -76,7 +76,8 @@ h1 small, h2 small, h3 small { font: 17px Barlow; letter-spacing: 0; color: var(
 .ll .th { border-top: 2px solid var(--him); }
 .ll .rnd { color: var(--gold); }
 #his { left: 450px; top: 190px; width: 200px; height: auto; }
-#his p { margin: 2px 0; }
+#his p { margin: 0; padding: 2px 4px; cursor: help; }
+#his p:hover { background: #22304e; }
 #his b { color: var(--sta); }
 
 /* this turn's cards */

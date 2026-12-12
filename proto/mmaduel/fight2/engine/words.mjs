@@ -13,6 +13,8 @@ export const LABEL = {
   Power: 'Played once a bout. It does not come back to your deck.',
   'sure crit': 'This hit is certain to be a big one: half as much damage again.',
   'no answer': 'He cannot stop this one.' };
+// the same labels on HIS cards (his hand, shown by Read Him)
+export const LABEL_HIS = { Attack: 'Aimed at you. You may answer it.', Answer: 'He plays it in YOUR turn, to stop your attack. It stays in his hand.', Boost: 'Works the moment he plays it. You cannot answer it.', Power: 'Played once a bout. It does not come back to his deck.' };
 export const RANGE = w => (w === 'clinch' ? 'Only while you hold him in the clinch.' : w === 'feet' ? 'Only standing up.'
   : `Only from ${w.replace(', ', ' or ')} range. Step in or back to change it.`);
 export const HINT = { head: 'He goes for your HEAD', body: 'He goes for your BODY', legs: 'He goes for your LEGS', shot: 'He SHOOTS for a takedown', clinch: 'He reaches to TIE YOU UP', grip: 'He LOCKS HIS HANDS round you', hold: 'He goes for a HOLD', pass: 'He tries to get PAST YOUR LEGS', sweep: 'He tries to ROLL YOU OVER', escape: 'He tries to GET UP', shrimp: 'He SLIDES OUT from under you' };

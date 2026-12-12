@@ -1,11 +1,12 @@
 // FIGHT2 test page: the flow. The rules decide (engine/), this plays what they decided one thing at a time and waits for the player.
 // ?go=1 starts at once, ?me= ?him= ?seed= pick the bout, ?auto=1 lets the bot play your side, ?fast=1 for the tools.
-import { newFight, act, actor, options, blocked, has, where } from '../engine/fight.mjs';
+import { newFight, act, actor, options, blocked, has, where, cost } from '../engine/fight.mjs';
 import { helps } from '../engine/peek.mjs';
+import { costWhy, dmgWhy } from '../engine/why.mjs';
 import * as bots from '../engine/bots.mjs';
 import { makeRng } from '../engine/rng.mjs';
 import { TEXT } from '../engine/cards_text.mjs';
-import { words, HINT, N, LABEL, RANGE } from '../engine/words.mjs';
+import { words, HINT, N, LABEL, LABEL_HIS, RANGE } from '../engine/words.mjs';
 import { fighter, BUILDS } from '../engine/builds.mjs';
 import { Scene } from './scene.mjs';
 import { hud, snapMan, esc, says } from './hud.mjs';
@@ -101,7 +102,8 @@ async function pump() {
 function choose(o) { if (!U.live) return; U.live = false; tip(null); act(s, o); pump(); }
 
 // ---- clicks and hover --------------------------------------------------------------------------------------------------
-function tip(html, x = 0, y = 0) { const t = $('#tip'); t.hidden = !html; if (!html) return; t.innerHTML = html; t.style.left = Math.max(10, Math.min(1910 - t.offsetWidth, x)) + 'px'; t.style.top = Math.max(10, y - t.offsetHeight - 14) + 'px'; }
+// above the thing he points at; side = beside it, its top level with the thing
+function tip(html, x = 0, y = 0, side = false) { const t = $('#tip'); t.hidden = !html; if (!html) return; t.innerHTML = html; t.style.left = Math.max(10, Math.min(1910 - t.offsetWidth, x)) + 'px'; t.style.top = (side ? Math.max(10, Math.min(1070 - t.offsetHeight, y)) : Math.max(10, y - t.offsetHeight - 14)) + 'px'; }
 const inFrame = el => { const r = frame.getBoundingClientRect(), e = el.getBoundingClientRect(); return [(e.left - r.left) / r.width * 1920, (e.top - r.top) / r.height * 1080]; };
 $('#hud').addEventListener('click', ev => {
   const sys = ev.target.closest('[data-sys]');
@@ -113,21 +115,32 @@ $('#hud').addEventListener('click', ev => {
   const o = options(s).find(x => x.u === u); if (o) choose(o); else { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); }
 });
 // every label printed on the card he points at, with what it means: read off the card itself, so the two cannot disagree
-function labels(c, T, up) {
+function labels(c, T, up, card) {
   const out = [...(up ? [['+ stronger', T.up]] : []), [T.type, LABEL[T.type]]], r = c.querySelector('.ty i'), d = c.querySelector('.dm small'), n = c.querySelector('.co');
   if (r) out.push([r.textContent, RANGE(r.textContent)]);
   if (d && LABEL[d.textContent]) out.push([d.textContent, LABEL[d.textContent]]);
-  if (c.classList.contains('cheap') && n) out.push([`${n.textContent} breath`, `Cheaper right now: it normally costs ${T.cost}.`]);
+  // a price or a damage number that is not the one in the card's words says why (owner S618: "is headkick cost calculayted correctly ?")
+  const cw = costWhy(s, 'A', card), dm = c.querySelector('.dm'), dw = dm ? dmgWhy(s, 'A', card) : [], cap = t => t[0].toUpperCase() + t.slice(1);
+  if (cw.why.length && n) out.push([`${n.textContent} breath`, `Normally ${cw.base}. ` + cw.why.map(([k, t]) => `${cap(t)}: ${Math.abs(k)} ${k < 0 ? 'less' : 'more'}`).join('. ') + '.']);
+  if (dw.length) out.push([`${dm.firstChild.textContent.trim()} damage`, dw.map(([k, t]) => `${k > 0 ? '+' : ''}${k} from ${t}`).join(', ') + '.']);
   return out.map(([k, v]) => `<p class="lab"><b>${esc(k)}</b>${esc(v)}</p>`).join('');
 }
+// one of HIS cards (his hand is on show after Read Him): what it does where he is now, then elsewhere, and what its label means for you
+function hisTip(card) {
+  const T = TEXT[card.id], at = where(s, 'B'), POS = { feet: 'On the feet', top: 'On top', under: 'Underneath' }, seen = new Set();
+  const rows = [at, ...['feet', 'top', 'under'].filter(k => k !== at)].filter(k => { const x = says(T, k); if (x === '-' || seen.has(x)) return false; seen.add(x); return true; });
+  return `<h4>${N(card.id, at)}${card.up ? '+' : ''} <small>${cost(s, 'B', card)} breath for him now</small></h4><p class="why">His card: in its words "you" is ${esc(s.f.B.name)}.</p>${rows.length ? '' : '<p>Nothing where he is now.</p>'}${rows.map(k => `<p><b>${POS[k]}${k === at ? ', where he is now' : ''}${N(card.id, k) !== N(card.id, at) ? ': ' + N(card.id, k) : ''}</b>${esc(says(T, k))}</p>`).join('')}
+  ${card.up ? `<p class="lab"><b>+ stronger</b>${esc(T.up)}</p>` : ''}<p class="lab"><b>${T.type}</b>${esc(LABEL_HIS[T.type])}</p>${T.where !== '-' && T.where !== 'any' && T.type !== 'Answer' ? `<p class="lab"><b>${esc(T.where)}</b>${esc(RANGE(T.where).replace('Step in or back to change it.', ''))}</p>` : ''}`;
+}
 $('#hud').addEventListener('mouseover', ev => {
-  const c = ev.target.closest('#hand .card'), t = ev.target.closest('[data-tip]');
+  const c = ev.target.closest('#hand .card'), t = ev.target.closest('[data-tip]'), hu = ev.target.closest('[data-hu]');
+  if (hu && s) { const card = s.f.B.hand.find(h => h.u === +hu.dataset.hu), [x, y] = inFrame(hu); if (card) { tip(hisTip(card), x + 196, y - 8, true); return; } }
   for (const h of document.querySelectorAll('#hand .fed')) { h.classList.remove('fed'); h.querySelector('.help').textContent = ''; }
   if (t) { const [x, y] = inFrame(t); tip(`<p>${esc(t.dataset.tip)}</p>`, x, y < 200 ? y + 130 : y); return; }
   const card = c && s && s.f.A.hand.find(h => h.u === +c.dataset.u); if (!card) { tip(null); return; }
   const T = TEXT[card.id], [x, y] = inFrame(c), main = s.phase === 'main' && s.turn === 'A', why = main && T.type !== 'Answer' ? blocked(s, 'A', card) : null;
   if (U.live && main) for (const [k, l] of Object.entries(helps(s, 'A', card))) { const n = document.querySelector(`#hand .card[data-u="${k}"]`); if (n) { n.classList.add('fed'); n.querySelector('.help').textContent = l.join(', '); } }
-  const at = where(s, 'A'); tip(`<h4>${N(card.id, at)}${card.up ? '+' : ''}${N(card.id, at) !== T.name ? ` <small>${T.name}</small>` : ''}</h4>${why ? `<p class="why">${esc(why)}</p>` : ''}${[['feet', 'On the feet'], ['top', 'On top'], ['under', 'Underneath']].filter(([k]) => k !== at && says(T, k) !== '-' && says(T, k) !== says(T, at)).map(([k, n]) => `<p><b>${n}${N(card.id, k) !== N(card.id, at) ? ': ' + N(card.id, k) : ''}</b>${esc(says(T, k))}</p>`).join('')}${labels(c, T, card.up)}<p><b>Goes with</b>${esc(T.goes)}</p>`, x - 40, y);
+  const at = where(s, 'A'); tip(`<h4>${N(card.id, at)}${card.up ? '+' : ''}${N(card.id, at) !== T.name ? ` <small>${T.name}</small>` : ''}</h4>${why ? `<p class="why">${esc(why)}</p>` : ''}${[['feet', 'On the feet'], ['top', 'On top'], ['under', 'Underneath']].filter(([k]) => k !== at && says(T, k) !== '-' && says(T, k) !== says(T, at)).map(([k, n]) => `<p><b>${n}${N(card.id, k) !== N(card.id, at) ? ': ' + N(card.id, k) : ''}</b>${esc(says(T, k))}</p>`).join('')}${labels(c, T, card.up, card)}<p><b>Goes with</b>${esc(T.goes)}</p>`, x - 40, y);
 });
 $('#hud').addEventListener('mouseleave', () => tip(null));
 addEventListener('keydown', e => {
