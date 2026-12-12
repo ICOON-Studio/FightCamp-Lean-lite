@@ -23,7 +23,7 @@ that already existed is `tools/fight2/dump_fixtures.mjs` (it now also writes the
 | File | Lines | |
 | --- | ---: | --- |
 | `scripts/rules/fight2/F2Text.gd` | 92 | new |
-| `scripts/rules/fight2/F2Peek.gd` | 182 | new |
+| `scripts/rules/fight2/F2Peek.gd` | 183 | new |
 | `scripts/rules/fight2/F2Why.gd` | 124 | new |
 | `scripts/rules/fight2/F2Words.gd` | 379 | new |
 | `tests/fight2_view_match_test.gd` | 375 | new (RED_TEST) |

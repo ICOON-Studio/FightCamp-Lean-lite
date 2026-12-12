@@ -89,7 +89,8 @@ static func trap(s: Dictionary, w: String, card: Dictionary):
 			now.append(x)
 	if now.is_empty():
 		return null
-	var c: Dictionary = play_out(s, w, int(card.get("u", 0))).c
+	var played: Dictionary = play_out(s, w, int(card.get("u", 0)))
+	var c: Dictionary = played.c
 	if c.over != null or str(c.turn) != w or str(c.phase) != "main":
 		return null
 	for x in c.f[w].hand:
