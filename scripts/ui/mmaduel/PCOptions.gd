@@ -131,6 +131,14 @@ static func rely_on(st: Dictionary, pi: int, plan: Array, c: Dictionary, P = nul
 		P = projections(st, pi, plan)
 	if plan.is_empty() or P[1].over != null or O.can_play(P[1], pi, c) or P[0].over != null or not O.can_play(P[0], pi, c):
 		return null
+	# S617 (owner on Follow Down "ONLY IF STUDY HIM WORKS": "wtf is follow down doing here ?"): a card for a man who is DOWN names the
+	# strike that would drop him, never the last card on the strip
+	if (P[0].kd == null) != (P[1].kd == null):
+		for i in range(plan.size() - 1, -1, -1):
+			var K0: Array = projections(st, pi, plan.slice(0, i + 1))
+			var K1: Array = projections(st, pi, plan.slice(0, i))
+			if (K0[0].kd == null) != (K1[0].kd == null):
+				return {"name": str(O.card_of(st, plan[i].iid).name).trim_suffix(" (basic)"), "chance": null, "drops": true}
 	for i in range(plan.size() - 1, -1, -1):
 		var Q: Array = projections(st, pi, plan.slice(0, i + 1))
 		if S.pos_of(Q[0], pi) != S.pos_of(Q[1], pi) or Q[0].range != Q[1].range or bool(Q[0].clinch) != bool(Q[1].clinch):

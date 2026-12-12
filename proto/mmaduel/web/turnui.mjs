@@ -72,7 +72,7 @@ export function bandOf(R, x, card) {
 }
 // ---- the left panel
 // A card that only works if an earlier strip card works says so (else it fizzles: no breath spent, the card is lost).
-const ifLine = (o) => o.ifWorks ? ' <span class="oif">ONLY IF ' + o.ifWorks.name.toUpperCase() + ' WORKS' + (o.ifWorks.chance != null ? ' ' + pct(o.ifWorks.chance) : '') + '</span>' : '';
+const ifLine = (o) => o.ifWorks && o.ifWorks.drops ? ' <span class="oif">IF YOUR ' + o.ifWorks.name.toUpperCase() + ' DROPS HIM</span>' : o.ifWorks ? ' <span class="oif">ONLY IF ' + o.ifWorks.name.toUpperCase() + ' WORKS' + (o.ifWorks.chance != null ? ' ' + pct(o.ifWorks.chance) : '') + '</span>' : '';
 const HTAG = '<span class="htag" data-tip="res:HINT">HINT</span>';   // S607: the card the HINT names (only with HINT on)
 const same = (a, b) => !!a && !!b && a.iid === b.iid && a.zone === b.zone;
 function optRow(o, act, sel, extra = '', tag = false) {
@@ -130,7 +130,7 @@ function leftPanel0(U, s, q) {
   }
   if (U.focus >= 0 && U.draft[U.focus]) {
     const k = U.focus, d = U.draft[k], all = planOptions(st, pi, U.draft.slice(0, k)), alts = targetOpts(all, d.target, U.hints), best = U.hints ? bestFor(all, d.target) : null;
-    return '<div class="ptitle">' + TARGET[d.target] + ' · SLOT ' + (slotStart(st, U.draft, k) + 1) + '</div><div class="pnote">' + (alts[0] && alts[0].ifWorks ? '<span class="oif">Only if ' + alts[0].ifWorks.name + ' works' + (alts[0].ifWorks.chance != null ? ' (' + pct(alts[0].ifWorks.chance) + ')' : '') + ' - if it fails, this card fizzles: no breath spent, the card is lost.</span> ' : '') + SWAP_LINE + '</div>'
+    return '<div class="ptitle">' + TARGET[d.target] + ' · SLOT ' + (slotStart(st, U.draft, k) + 1) + '</div><div class="pnote">' + (alts[0] && alts[0].ifWorks && alts[0].ifWorks.drops ? '<span class="oif">Only if your ' + alts[0].ifWorks.name + ' knocks him down - if he stays up, this card fizzles: no breath spent, the card is lost.</span> ' : alts[0] && alts[0].ifWorks ? '<span class="oif">Only if ' + alts[0].ifWorks.name + ' works' + (alts[0].ifWorks.chance != null ? ' (' + pct(alts[0].ifWorks.chance) + ')' : '') + ' - if it fails, this card fizzles: no breath spent, the card is lost.</span> ' : '') + SWAP_LINE + '</div>'
       + list(alts.map((o, i) => optRow(o, 'alt:' + i, o.iid === d.iid && o.zone === d.zone || (o.id === cardOf(st, d.iid).id && o.zone === d.zone), '', same(o, best)))) + '<div class="pbtns"><span class="btn ghost" data-act="back">BACK</span><span class="btn ghost" data-act="remove">TAKE IT OFF</span></div>';   // S608 owner: "add a back button to this menu"
   }
   if (U.pickT) {   // S607: HINT off - the cards that reach this target, in a plain order; the player picks one

@@ -22,6 +22,13 @@ export const ARMS = {
   C2: { wr_pullPrice: 2 }, // second size: off-balance, not sitting
   ABC: { wr_pullNeedsGrip: 1, wr_pullAnswered: 1, wr_pullPrice: 1 },
   ABC2: { wr_pullNeedsGrip: 1, wr_pullAnswered: 1, wr_pullPrice: 2 },
+  // GRIP2 (S617): Pull Guard ONLY from the clinch. G2 = the rule alone (with B and the off-balance price); + a compensation:
+  //   D1 = the BJJ man's deck swaps one of his two Pull Guards for a second Clinch Entry; D2 = his Single Leg for it
+  //   E = Clinch Entry costs 1 breath (WRESTLE0's named next compensation)
+  G2: { wr_pullNeedsGrip: 2, wr_pullAnswered: 1, wr_pullPrice: 2 },
+  D1: { x_swap: 'pull_guard' },
+  D2: { x_swap: 'single_leg' },
+  E: { x_entrySta: 1 },
 };
 
 export function armKeys(name) {
@@ -33,7 +40,11 @@ export function armKeys(name) {
 export function loadWR(name = 'CTL') {
   const j = loadRulesV15(join(ENGINE, 'rules_v19.json'));
   const raw = readJson(j.content.file);
-  const C = contentV15From(raw, { ...rulingsOn(j.rules), ...BASE_KEYS, ...armKeys(name) }, j.content.decks);
+  const keys = armKeys(name), x = { swap: keys.x_swap, sta: keys.x_entrySta };
+  delete keys.x_swap; delete keys.x_entrySta;
+  const C = contentV15From(raw, { ...rulingsOn(j.rules), ...BASE_KEYS, ...keys }, j.content.decks);
+  if (x.swap) { const d = [...C.decks.fighter_bjj_technician]; d[d.indexOf(x.swap)] = 'clinch_entry'; C.decks.fighter_bjj_technician = d; }
+  if (x.sta) C.cards.clinch_entry = { ...C.cards.clinch_entry, sta: x.sta, cost_stamina: x.sta };
   // breathe basic (test21.breathe = 2) - same as kd20 loader's BRE
   const rb = Object.values(C.cards).find((c) => c.kind === 'RECOVERY');
   if (rb && !C.cards.breathe_basic) {

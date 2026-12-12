@@ -265,7 +265,7 @@ func on_question(qq) -> void:
 	var mine: bool = pending != null and pending.act == st.actNo and pending.k == q.k
 	if q.t == "read":
 		var s: Dictionary = st.plan.cards[q.k]
-		if mine or st.f[q.pi].token <= 0 or (s.tell != "ATTACK" and q.k > 0):
+		if mine or st.f[q.pi].token <= 0 or (s.tell != "ATTACK" and (q.k > 0 or int(st.f[q.pi].reads) <= 0)):   # S617: no stop on a card with nothing to answer and no Read to spend
 			answer(null)
 			return
 	if q.t == "react" and mine:

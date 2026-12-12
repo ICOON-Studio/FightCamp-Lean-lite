@@ -48,6 +48,21 @@ static func answer_word(slot: Dictionary, rc) -> String:
 	return w + (", hit back " + str(slot.back) if int(slot.get("back", 0)) > 0 else "")
 
 
+## S617 (the owner: "there is no log to explain the action"): a card with no contest says what changed between its first line and the next
+static func did_word(a: Dictionary, b: Dictionary, p: int) -> String:
+	var fa: Dictionary = a.f[p]
+	var fb: Dictionary = b.f[p]
+	if str(a.get("range", "")) != str(b.get("range", "")) and a.ground == null and b.ground == null:
+		return "now at " + str(b.range)
+	if int(fb.reads) > int(fa.reads):
+		return "+" + str(int(fb.reads) - int(fa.reads)) + " Read"
+	if int(fb.sta) > int(fa.sta):
+		return "+" + str(int(fb.sta) - int(fa.sta)) + " breath"
+	if int(fb.get("mom", 0)) > int(fa.get("mom", 0)):
+		return "+" + str(int(fb.mom) - int(fa.mom)) + " momentum"
+	return ""
+
+
 ## [{cls, bb}] - the page's lines (cls: turn you / him, good, bad, big, round, meter). REVIEWFIX1: (D1) his card shows only once
 ## it resolves or as "Read: <card>" - before that "ATTACK ?" / "NO ATTACK ?"; (D2/D3) one outcome a card, never an empty word;
 ## (D5) a fizzled card gets its own line with why; (D8) a pass at 0 breath says so. snaps: the screen's per-event snapshots.
@@ -83,6 +98,10 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 			var ew: String = RF.empty_why(c, slot.sn.f[slot.p], ctx.last.f[slot.p], RR)
 			if ew != "":
 				slot.out = ew
+		if not open and not slot.has("out") and slot.has("p") and slot.get("sn") != null and ctx.last != null:   # S617: what a step, a breath, a study did
+			slot.out = did_word(slot.sn, ctx.last, int(slot.p))
+			if slot.out == "":
+				slot.erase("out")
 		var ans: String = ""
 		if slot.has("react"):
 			ans = ("your " if slot.react.p == H else "his ") + nm.call(slot.react.card) + (" (read)" if slot.react.read else "") + ": " + answer_word(slot, C.get(slot.react.card))
@@ -197,11 +216,11 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 			"MISS":
 				if ctx.slot != null:
 					ctx.slot.miss = true
-					ctx.slot.out = "missed: " + str(e.hit) + "% to hit, the " + str(100 - int(e.hit)) + "% came up"
+					ctx.slot.out = "missed (" + str(e.hit) + "% to hit)"
 			"FAILED":
 				if ctx.slot != null:
 					ctx.slot.failed = true
-					ctx.slot.out = "failed: " + str(e.ch) + "% to work, the " + str(100 - int(e.ch)) + "% came up"
+					ctx.slot.out = "failed (" + str(e.ch) + "%)"
 			"CONTROL_OK":
 				if ctx.slot != null:
 					ctx.slot.ok = true
@@ -235,6 +254,9 @@ static func lines(log: Array, upto: int, u, snaps = null) -> Array:
 				open = false
 				break
 			j -= 1
+	var asked = u.get("q")   # S617: open only while the player is asked about THIS card; a card that plays is named
+	if open and (asked == null or n < log.size() or not (str(asked.t) in ["read", "react"]) or int(asked.k) != int(ctx.slot.k)):
+		open = false
 	ctx.last = snaps[n - 1] if snaps != null and n > 0 and n - 1 < snaps.size() else null
 	flush.call(open)
 	return out

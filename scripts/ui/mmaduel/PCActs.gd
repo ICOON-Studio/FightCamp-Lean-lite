@@ -244,7 +244,7 @@ static func on_key(u, e: InputEventKey) -> bool:
 	if u.edit != null and u.edit.key(e):
 		return true
 	if e.keycode == KEY_L and u.st != null and u.pick_ov == null and u.help_ov == null:   # HUDCLEAN1: the log window
-		preload("res://scripts/ui/mmaduel/PCClean.gd").set_log(u, not bool(u.get_meta("log_open", false)))
+		preload("res://scripts/ui/mmaduel/PCClean.gd").set_log(u, not bool(u.get_meta("log_open", true)))
 		return true
 	if e.keycode == KEY_E and not e.ctrl_pressed and u.st != null and u.pick_ov == null:
 		u.edit_hud(u.edit == null)

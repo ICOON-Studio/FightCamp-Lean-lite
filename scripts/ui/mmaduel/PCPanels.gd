@@ -97,7 +97,7 @@ static func opt_row(u, o: Dictionary, act: String, sel: bool, tag: bool = false,
 			name_bb += K.cl(" basic", K.MUT, 13)
 		var iw = o.get("ifWorks")
 		if iw != null:
-			name_bb += K.cl(" ONLY IF " + str(iw.name).to_upper() + " WORKS" + (" " + W.pct(iw.chance) if iw.chance != null else ""), K.GOLD, 13)
+			name_bb += K.cl(" IF YOUR " + str(iw.name).to_upper() + " DROPS HIM", K.GOLD, 13) if iw.get("drops", false) else K.cl(" ONLY IF " + str(iw.name).to_upper() + " WORKS" + (" " + W.pct(iw.chance) if iw.chance != null else ""), K.GOLD, 13)
 		if not _rc.is_empty() and O.stretched(_rc.st, _rc.pi, c):
 			name_bb += K.cl(" OFF RANGE", K.GOLD, 13)   # DEADTURN2: its breath and hit % already carry the price (MDOdds)
 		K.rt(row, name_bb, Rect2(tx, 2, w - tx - 4, 26), 15, K.TXT, 0, false)
@@ -183,7 +183,7 @@ static func left(holder: Control, u, s: Dictionary, q) -> void:
 		var note: String = ""
 		if not alts.is_empty() and alts[0].ifWorks != null:
 			var iw: Dictionary = alts[0].ifWorks
-			note = K.cl("Only if " + str(iw.name) + " works" + (" (" + W.pct(iw.chance) + ")" if iw.chance != null else "") + " - if it fails, this card fizzles: no breath spent, the card is lost. ", K.GOLD)
+			note = K.cl("Only if your " + str(iw.name) + " knocks him down - if he stays up, this card fizzles: no breath spent, the card is lost. ", K.GOLD) if iw.get("drops", false) else K.cl("Only if " + str(iw.name) + " works" + (" (" + W.pct(iw.chance) + ")" if iw.chance != null else "") + " - if it fails, this card fizzles: no breath spent, the card is lost. ", K.GOLD)
 		_line(v, note + preload("res://scripts/ui/mmaduel/PCFix2.gd").SWAP_LINE)   # REVIEWFIX2 5
 		var cur_id: String = O.card_of(st, d.iid).id
 		var rows3: Array = []

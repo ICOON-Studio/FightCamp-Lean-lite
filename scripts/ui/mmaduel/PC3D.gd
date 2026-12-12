@@ -17,6 +17,7 @@ const CR := preload("res://scripts/fight3d/v2/ChoreoRules.gd")
 const FightClips := preload("res://scripts/fight3d/FightClips.gd")
 const FightSfx := preload("res://scripts/audio/FightSfx.gd")
 const MDBeatList := preload("res://scripts/fight3d/md/MDBeatList.gd")
+const MDChunk := preload("res://scripts/fight3d/md/MDChunk.gd")   # S617: a card that waits for the player's answer plays with its result
 const MDTakes := preload("res://scripts/fight3d/md/MDTakes.gd")
 const Kick := preload("res://scripts/ui/mmaduel/PC3DKick.gd")   # FIGHT3D2: each kick's own range, the turn's range
 const PCStage := preload("res://scripts/ui/mmaduel/PCStage.gd")
@@ -64,6 +65,8 @@ var hover := ""
 var _tint: Control
 var _close_left := 0.0
 var _feet_y := 600.0
+var _new_round := false
+var _held := [-1, -1]      # S617: [the bout, the SLOT line waiting for the player's answer]
 var _last_ct := [-9.0, -9.0]   # each man's last strike contact on the clock (a knockdown falls on it)
 
 
@@ -149,7 +152,7 @@ func sync(s: Dictionary) -> void:
 		return
 	on = stage != null   # GROUND3D1: the ground is 3D too
 	visible = on
-	ground.sync(s)
+	ground.sync(s, not u.busy or _new_round)
 	cage.see(s)
 	u.stage.visible = not on
 	for n in ["RingBg", "Shade", "Cam"]:
@@ -284,12 +287,14 @@ func contact_pt(victim: int, zone: String) -> Vector2:
 func run(_host = null) -> void:
 	var gen: int = u.play_gen
 	var log: Array = u.st.log
-	var from: int = u.shown
+	var cut: Dictionary = MDChunk.cut(log, u.shown, int(_held[1]) if int(_held[0]) == gen else -1, u.q)
+	_held = [gen, cut.held]
+	var from: int = cut.from
 	var s0: Dictionary = u.snaps[from] if from < u.snaps.size() else {}
 	var pos0: String = "STANDING" if s0.is_empty() or (s0.ground == null and s0.kd == null) else (str(s0.ground.pos) if s0.ground != null else "KNOCKDOWN")
 	ticking = true
 	Engine.time_scale = float(u.speed)
-	var B: Dictionary = MDBeatList.build(log, from, log.size(), u.names, t + 0.15, pos0)
+	var B: Dictionary = MDBeatList.build(log, from, int(cut.to), u.names, t + 0.15, pos0)
 	var by: Dictionary = {}
 	for b in B.beats:
 		if not by.has(int(b.line)):
@@ -299,6 +304,11 @@ func run(_host = null) -> void:
 		var rg: String = Kick.turn_range(u.snaps, from, log.size())   # FIGHT3D2: the pair rests at the rules' range
 		CR.rest_m = CR.rest_for(rg) if rg != "" else CR.rest_m
 		stage.v2.queue(B.beats.filter(func(b): return str(b.kind) in ["punch", "step"]), t, float(B.seconds))
+	var wait_b: Array = []   # S617: a card's beats, held until its answer is on the screen (MDChunk.PRE), then played, then its result
+	if from < u.shown:       # ... the card the player has just answered: turned over, then played with what came of it
+		wait_b = by.get(from, [])
+		MDChunk.reveal(log, u.snaps, from)
+		u.render(u.snaps[from], null)
 	while u.shown < log.size():
 		await _hold()
 		if not is_instance_valid(u) or gen != u.play_gen or not is_inside_tree():
@@ -307,6 +317,12 @@ func run(_host = null) -> void:
 		var ev: Dictionary = log[i]
 		var s: Dictionary = u.snaps[i]
 		var live: bool = not u.skip
+		if not wait_b.is_empty() and not MDChunk.PRE.has(str(ev.t)):
+			for b in wait_b:
+				await _show(b, log)
+			wait_b = []
+			if not is_instance_valid(u) or gen != u.play_gen:
+				return
 		if ev.t == "START" and u.bell and live:
 			u.render(s, null)
 			ticking = false
@@ -317,20 +333,18 @@ func run(_host = null) -> void:
 			u.bell = false
 		if ev.t == "START":
 			u.opening = false
-		if live:
+		_new_round = ev.t in ["START", "ROUND_END", "OVER"]
+		if live and wait_b.is_empty():
 			await _until(float(B.at.get(i, t)))
+		if ev.t == "SLOT" and int(_held[1]) != i:
+			MDChunk.reveal(log, u.snaps, i)
 		D.apply(u, ev, s, false)
 		u.render(s, null)
-		for b in by.get(i, []):
-			if not u.skip:
-				await _until(float(b.t))
-			var ct := fire(b)
-			if ev.t == "SLOT" and str(b.kind) in ["punch", "kick", "ground"] and str(b.get("card", "")) != "counter":
-				var hj: Dictionary = HF.slot_hit(log, i)
-				if not hj.is_empty() and not u.skip:
-					await _until(ct)
-					u.decor.fx_done[hj.j] = true
-					fx(hj)
+		if ev.t == "SLOT":
+			wait_b = by.get(i, [])
+		else:
+			for b in by.get(i, []):
+				await _show(b, log)
 		if ev.t == "ROUND_END" and live:
 			ticking = false
 			await SHOW.round_card(u, s, int(ev.r))
@@ -343,6 +357,8 @@ func run(_host = null) -> void:
 		if gen != u.play_gen:
 			return
 		u.shown += 1
+	for b in wait_b:
+		await _show(b, log)
 	if not u.skip:
 		await _until(float(B.seconds))   # the next turn's choices open when the beats end
 		await _art_quiet(3000)
@@ -350,6 +366,19 @@ func run(_host = null) -> void:
 	u.skip = false
 	if gen == u.play_gen:
 		u._done_playing()
+
+
+## one beat on its time, its hit shown where and when it lands
+func _show(b: Dictionary, log: Array) -> void:
+	if not u.skip:
+		await _until(float(b.t))
+	var ct := fire(b)
+	if str(log[int(b.line)].t) == "SLOT" and str(b.kind) in ["punch", "kick", "ground"] and str(b.get("card", "")) != "counter":
+		var hj: Dictionary = HF.slot_hit(log, int(b.line))
+		if not hj.is_empty() and not u.skip:
+			await _until(ct)
+			u.decor.fx_done[hj.j] = true
+			fx(hj)
 
 
 func _hold() -> void:
@@ -389,7 +418,7 @@ func _fire(b: Dictionary) -> float:
 			_beat.fire(self, bf)
 			if str(b.kind) != "punch":
 				return t
-			var ct: float = float(bf.get("contact_t", _v2_contact(b)))
+			var ct: float = float(bf.get("contact_t", MDChunk.v2_contact(stage, b)))
 			_last_ct[k] = ct
 			if bool(b.big) and str(b.result) == "lands":
 				_close(1 - k, ct)
@@ -455,17 +484,6 @@ func _fall(down: int, stop: String) -> float:
 func _down(i: int) -> bool:
 	var clip := str((stage.boxers[i]["ap"] as AnimationPlayer).current_animation)
 	return clip.contains("knockout") or clip.contains("countdown")
-
-
-## the v2 player's own contact for a punch beat (its plan may slide a punch: ChoreoRules)
-func _v2_contact(b: Dictionary) -> float:
-	if stage.v2 == null or (stage.v2.plan as Dictionary).is_empty():
-		return float(b.t) + 0.35
-	var best := INF
-	for e in stage.v2.plan["tracks"][str(b.who)]:
-		if str(e.get("kind", "")) == "punch" and e.has("contact_t") and float(e.contact_t) >= float(b.t) - 0.05 and float(e.contact_t) < best:
-			best = float(e.contact_t)
-	return best if best < INF else float(b.t) + 0.35
 
 
 ## a crit's close-up: the side lens on the hit man's head from its contact, CLOSE_UP_S long

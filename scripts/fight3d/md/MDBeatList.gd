@@ -76,13 +76,13 @@ const ANSWER_GAP := {"parry": "no parry take: the guard catches it", "check_kick
 	"frame_and_circle": "no frame take: a step back", "intercept_teep": "no catch take: the guard"}
 
 ## seconds on the 3D clock (REPLAY3D1's pace: 0.48 s a punch, 1.3 s an exchange, a knockdown with its slow replay)
-const LEAD_S := 0.5
+const LEAD_S := 0.25    # S617: played through, GO to the first move took 2.3 s (was 0.5 + 1.3)
 const PUNCH_S := 0.48
 const KICK_S := 0.95
 const BIG_S := 0.9
 const STEP_S := 0.7
 const CLINCH_S := 2.6
-const EX_GAP_S := 1.3
+const EX_GAP_S := 0.5
 const KD_S := 6.5
 const RISE_S := 1.2
 const BELL_S := 1.5
@@ -341,7 +341,7 @@ static func _fin(L: Array, i: int, to: int) -> bool:
 ## the lines after a SLOT up to the next card: {result, def, answer, crit, dmg, counter, ok, pos}
 static func _outcome(L: Array, i: int, to: int, att: int) -> Dictionary:
 	var o := {"result": "misses", "def": "", "answer": "", "crit": false, "dmg": 0, "counter": 0, "ok": false, "landed": false,
-		"res": "", "soak": false}
+		"res": "", "soak": false, "missed": false}
 	var j := i + 1
 	while j < to:
 		var x: Dictionary = L[j]
@@ -358,7 +358,7 @@ static func _outcome(L: Array, i: int, to: int, att: int) -> Dictionary:
 				o.soak = true
 			"MISS":
 				if int(x.get("p", -1)) == att:
-					o.result = "misses"
+					o.missed = true
 			"CRIT":
 				if int(x.get("p", -1)) == att:
 					o.crit = true
@@ -378,6 +378,9 @@ static func _outcome(L: Array, i: int, to: int, att: int) -> Dictionary:
 		var blocked: bool = int(o.dmg) == 0 or (ak == "block" and str(o.res) in ["FULL", "PARTIAL"]) or (bool(o.soak) and int(o.dmg) <= 1)
 		o.result = "blocked" if blocked and not bool(o.crit) else "lands"
 		o.def = "block" if str(o.result) == "blocked" else ""
+	elif bool(o.missed):   # S617: the rules say it missed - a guard that was up did not block it
+		o.result = "misses"
+		o.def = ak if ak != "" and ak != "block" else "pull"
 	elif str(o.res) == "FULL" and ak != "":
 		o.result = "blocked" if ak == "block" else "misses"
 		o.def = ak

@@ -13,6 +13,7 @@ const Graph := preload("res://scripts/grapple/GrappleGraph.gd")
 const GrappleDrawn := preload("res://scripts/grapple/GrappleDrawn.gd")
 const GrappleLimbs := preload("res://scripts/grapple/GrappleLimbs.gd")
 const Kit := preload("res://scripts/grapple/GrapplePlayerKit.gd")
+const Seat := preload("res://scripts/grapple/GrappleSeat.gd")
 const DATA_LEG_M := 0.86
 const BREATH_M := 0.012
 ## S371 BJJ9 (Argon: takedowns are "weightless, no impact on the mat"): a landed throw shakes the body - a short
@@ -70,6 +71,9 @@ var _impact_on := on("impact")
 var _limbs_on := on("limbs")
 var _place_on := on("place")   # S399 GRAPPLEFIX1 control arm: `noplace` = no GrappleDrawn.track (no whole-body shift)
 var _limbs := GrappleLimbs.fresh()
+## FLOATFIX1 (S617): each man on the canvas by his own skin (GrappleSeat), set by the fight screen (PC3DGround); `-- noseat` = control
+var seat := false
+var _seat := Seat.fresh()
 ## S399 GRAPPLEFIX1: how far the recording's lowest joint drops over the next LOOK_S (<= 0), off the baked curve.
 const LOOK_S := 0.25
 const LIFT_UP_S := 0.08
@@ -142,6 +146,7 @@ func play(sequence: Dictionary, poses: Array, pair_scale: float, place: Transfor
 	scale = pair_scale
 	at = place
 	_t = 0.0
+	_seat = Seat.fresh()
 	var f0: Array = (seq["frames"] as Array)[0]
 	var c := ((f0[0] as PackedVector3Array)[DB.joint("Core")] + (f0[1] as PackedVector3Array)[DB.joint("Core")]) * 0.5
 	_centre = Vector3(c.x, 0.0, c.z)
@@ -263,6 +268,11 @@ func _push_display_shift() -> void:
 	var j0: PackedVector3Array = (men[0] as Node).get("joints") as PackedVector3Array
 	var j1: PackedVector3Array = (men[1] as Node).get("joints") as PackedVector3Array
 	var dt := step_dt if step_dt >= 0.0 else get_process_delta_time()
+	if seat and on("seat"):
+		var seen := Seat.apply(men, j0, j1, _seat, dt, scale, at.origin.y)
+		if seen.size() == 2:
+			GrappleLimbs.solve(men, seen, [{}, {}], [j0, j1], _limbs, dt)   # the heads clear of the other man (no limb is the recording's here)
+		return
 	_place["ahead"] = _low_ahead()
 	var drawn := GrappleDrawn.track(men, j0, j1, _place, dt if _place_on else 0.0)
 	# Eased on the way to the screen and outside the loop: track's steps are corners, and every joint of both women showed them as jerk.

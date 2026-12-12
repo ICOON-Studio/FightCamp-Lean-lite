@@ -85,6 +85,11 @@ export function planOptions(st, pi, plan) {
 // places, with that card's chance. Legality is unchanged (checkPlan); this only labels it. If that card fails, this one fizzles.
 export function relyOn(st, pi, plan, c, P = projections(st, pi, plan)) {
   if (!plan.length || P[1].over || canPlay(P[1], pi, c) || P[0].over || !canPlay(P[0], pi, c)) return null;
+  // S617 (owner on Follow Down "ONLY IF STUDY HIM WORKS": "wtf is follow down doing here ?"): a card for a man who is DOWN names the
+  // strike that would drop him, never the last card on the strip
+  if (!P[0].kd !== !P[1].kd) for (let i = plan.length - 1; i >= 0; i--) {
+    if (!projections(st, pi, plan.slice(0, i + 1))[0].kd !== !projections(st, pi, plan.slice(0, i))[0].kd) return { name: cardOf(st, plan[i].iid).name.replace(/ \(basic\)$/, ''), chance: null, drops: true };
+  }
   for (let i = plan.length - 1; i >= 0; i--) {
     const Q = projections(st, pi, plan.slice(0, i + 1));
     if (posOf(Q[0], pi) !== posOf(Q[1], pi) || Q[0].range !== Q[1].range || !!Q[0].clinch !== !!Q[1].clinch) {

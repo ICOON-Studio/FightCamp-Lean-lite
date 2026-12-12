@@ -204,7 +204,7 @@ static func setup(u) -> void:
 
 
 static func log_open(u) -> bool:
-	return bool(u.get_meta("log_open", false))
+	return bool(u.get_meta("log_open", true))   # S617: open until he shuts it (L, its X)
 
 
 static func set_log(u, on: bool) -> void:
@@ -214,21 +214,14 @@ static func set_log(u, on: bool) -> void:
 	if f == null or sc == null:
 		return
 	f.visible = on
-	sc.visible = on
 	if on:
-		u.move_child(sc, -1)
-		u.move_child(f, -1)
 		_dress_log(f)
-		if u.has_method("_raise"):
-			u._raise()
 
 
 ## the window's own look over PCLog's: an opaque ground, the close mark
 static func _dress_log(f: Control) -> void:
 	if f.get_node_or_null("LClose") != null:
 		return
-	var bg := K.box(f, Rect2(Vector2.ZERO, f.size), Color("#05070c"), Color("#3a4a66"), [6, 2, 2, 2])
-	f.move_child(bg, 0)
 	var x := K.lab(f, "X", Vector2(f.size.x - 40, 6), Vector2(30, 30), "b", 26, K.MUT)
 	x.name = "LClose"
 	x.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -241,7 +234,7 @@ static func render(u, s: Dictionary, upto: int) -> void:
 	var bout: int = int(u.get("play_gen")) if u.get("play_gen") != null else 0   # a new bout (start) counts play_gen up
 	if int(u.get_meta("log_bout", -1)) != bout or (u.st != null and u.st.over != null):
 		u.set_meta("log_bout", bout)
-		set_log(u, false)
+		set_log(u, u.st == null or u.st.over == null)
 	if f != null:
 		f.visible = log_open(u)
 		if f.visible:
@@ -256,7 +249,7 @@ static func render(u, s: Dictionary, upto: int) -> void:
 				t = re.sub(str(L[i].bb), "", true)
 				break
 		last.get_node("Text").text = t
-		last.visible = u.pick_ov == null
+		last.visible = u.pick_ov == null and not log_open(u)   # S617: the way back to a shut log
 	_guard(u, s, upto)
 
 

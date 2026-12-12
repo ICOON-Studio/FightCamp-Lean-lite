@@ -261,6 +261,9 @@ func _ground_all() -> void:
 	await _ground_from("MOUNT", 0)
 	var G = pc.ground
 	G.player.paused = true
+	G.player.seat = false   # FLOATFIX1: the fitting step keeps two bodies apart by itself - the control draws the fault without it
+	for gp in G.poses:
+		gp.fit_joints = PackedVector3Array()
 	inside = 0
 	worst = ""
 	for f in 20:
@@ -269,6 +272,7 @@ func _ground_all() -> void:
 		if _ground_inside():
 			inside += 1
 	G.player.paused = false
+	G.player.seat = true
 	_check(inside > 0, "CONTROL GROUND both men on one man's joints read inside (%d frames): the ruler sees the fault" % inside)
 	var total := 0
 	var by := {}

@@ -89,6 +89,7 @@ func _ensure() -> bool:
 	player = Player.new()
 	player.name = "GrapplePlayer"
 	player.set("contact", false)
+	player.set("seat", true)   # FLOATFIX1: each man on the canvas by his own skin
 	add_child(player)
 	player.men = poses
 	player.scale = Player.pair_scale(legs)
@@ -394,13 +395,16 @@ func bone(i: int, name_: String) -> Vector3:
 
 
 ## the screen's state after a line: standing again (a stand-up played out, the bell, a stand-up by the referee)
-func sync(s: Dictionary) -> void:
+func sync(s: Dictionary, settled: bool = true) -> void:
 	if ladder != null:
 		ladder.show_state(s, int(pc.u.human))
 	var art = pc.u.get("art") if pc.u != null else null
 	if art != null and art.get("ground") != null:
 		art.ground.visible = not pc.on   # the 2D ground pictures stay the PICTURES view's
-	if active and s.get("ground") == null and (player == null or player.seq.is_empty() or player.done() or not _release):
+	# S617 (played through: a takedown put them down and the next line of the same card - its answer, its odds, still "standing" in the
+	# rules - stood them up again, the fight going on on the ground with two men on their feet): while the cards play, only a stand-up
+	# beat (_release) or a new round gets them up
+	if active and s.get("ground") == null and (settled or _release) and (player == null or player.seq.is_empty() or player.done() or not _release):
 		release()
 
 
@@ -445,9 +449,14 @@ func place_cam(delta: float, human: int = 0) -> bool:
 	if cam_mode == "C":
 		var y := deg_to_rad(YAW_C_DEG)
 		dir = (side * cos(y) + ax * sin(y)).normalized()
-	var want := Vector3(mid.x, 0.0, mid.z) + dir * float(spec.back) + Vector3.UP * float(spec.up)
-	var look := Vector3(mid.x, float(spec.look_y), mid.z)
-	var k := 1.0 if delta <= 0.0 or not cam.has_meta("pc3d_gcam") else 1.0 - exp(-delta / EASE_S)
+	# S617 (played through: a stand-up or a shot from the feet had both heads cut off): the taller they stand, the further back and up
+	var tall := 0.0
+	for gp in poses:
+		tall = maxf(tall, (gp.joints as PackedVector3Array)[DB.joint("Head")].y)
+	var k_up := smoothstep(0.85, 1.45, tall)
+	var want := Vector3(mid.x, 0.0, mid.z) + dir * lerpf(float(spec.back), maxf(float(spec.back), 4.3), k_up) + Vector3.UP * lerpf(float(spec.up), maxf(float(spec.up), 1.3), k_up)
+	var look := Vector3(mid.x, lerpf(float(spec.look_y), 0.95, k_up), mid.z)
+	var k := 1.0 if delta <= 0.0 or not cam.has_meta("pc3d_gcam") else 1.0 - exp(-delta / lerpf(EASE_S, 0.12, k_up))
 	var p: Vector3 = (cam.get_meta("pc3d_gcam", want) as Vector3).lerp(want, k)
 	var lk: Vector3 = (cam.get_meta("pc3d_glook", look) as Vector3).lerp(look, k)
 	cam.set_meta("pc3d_gcam", p)

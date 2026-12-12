@@ -67,12 +67,17 @@ const STAND_IN := {
 
 ## keyframes dropped at a sequence's start (measured by tests/md_clip_test.gd: on our men the first keys put the top man's head
 ## into the guard player's belly; the blend from the position held goes straight to the clean key)
-const TRIM := {693: 2}
+const TRIM := {693: 2, 624: 2}   # S617: 624 opens with the top man flung flat through the air (played through: he flew over the other for half a second)
 
 ## ladder: the top man's road (GROUNDLADDER1, his picture docs/mockups/s611/ground_ladder.png)
 const ROAD := ["OPEN_GUARD", "HALF_GUARD", "SIDE_CONTROL", "MOUNT", "BACK_CONTROL"]
 const ROAD_WORDS := {"OPEN_GUARD": "GUARD", "CLOSED_GUARD": "GUARD", "HALF_GUARD": "HALF GUARD", "SIDE_CONTROL": "SIDE CONTROL",
 	"MOUNT": "MOUNT", "BACK_CONTROL": "BACK"}
+
+## FLOATFIX1 (S617): the cleaned copy of these pushed the two men apart by hand, up and down (244: one man 17 cm through the mat, the
+## other 17 cm into the air), because the pair was then drawn at one height. GrappleSeat puts each man on the canvas itself: the map's
+## own recording is played.
+const RAW := [244]
 
 static var _cache := {}
 
@@ -112,7 +117,7 @@ static func frames_of(db: Array, id: int) -> Array:
 		return _cache[id]
 	var path := AUTH + ("pos_%d.json" % id if id < 601 else "%d.json" % id)
 	var out: Array = []
-	if FileAccess.file_exists(path):
+	if FileAccess.file_exists(path) and not RAW.has(id):
 		var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 		if typeof(j) == TYPE_DICTIONARY and int(j.get("source_id", -1)) == id:
 			for kf in j.get("frames", []):

@@ -17,7 +17,7 @@ const MIN := 40
 static func defaults(v15: bool) -> Dictionary:
 	var ph: float = 162.0 if v15 else 132.0
 	return {"pYou": Rect2(14, 10, 720, ph), "mid": Rect2(760, 10, 400, ph), "pHim": Rect2(1186, 10, 720, ph),
-		"badge": Rect2(24, 190, 900, 34), "flog": Rect2(460, 140, 1000, 760),   # HUDCLEAN1: a slim position line; the log a window (L)
+		"badge": Rect2(24, 190, 900, 34), "flog": Rect2(24, 232, 440, 362),   # HUDCLEAN1: a slim position line; S617 (his "Log always open"): the log stands open at the left of the picture
 		"hdr": Rect2(24, 648, 1872, 30), "left": Rect2(20, 686, 560, 384), "rows": Rect2(596, 686, 772, 378), "right": Rect2(1380, 686, 520, 384)}
 
 

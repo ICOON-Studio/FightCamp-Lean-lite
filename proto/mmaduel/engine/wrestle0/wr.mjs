@@ -1,5 +1,6 @@
 // WRESTLE0 (S615): guard pull needs a grip. Three keys, all off by default:
 //   rules.wr_pullNeedsGrip  - Pull Guard legal only at CLOSE or in the clinch (standing MID = blocked)
+//                             size 2 (GRIP2, S617, his "how can he pull guard when standing up ?"): only from the clinch, never from STANDING
 //   rules.wr_pullAnswered   - Sprawl fits a guard pull (CLINCH_ENTRY) as a reaction
 //   rules.wr_pullPrice      - a stopped/failed pull leaves the puller sitting (1, default) or off-balance (2)
 // Every hook is a no-op when its key is off, so baseline bout logs stay byte-identical.
@@ -13,7 +14,7 @@ export const GRIP_WHY = 'you need a hand on him: step in first';
 
 // Key A: Pull Guard from standing is legal only at CLOSE. (Clinch is a different position and stays legal.)
 export function gripBlocked(st, pi, c) {
-  return gripOn(st) && c.kind === 'PULL_GUARD' && posOf(st, pi) === 'STANDING' && st.range !== 'CLOSE';
+  return gripOn(st) && c.kind === 'PULL_GUARD' && posOf(st, pi) === 'STANDING' && (st.rules.wr_pullNeedsGrip === 2 || st.range !== 'CLOSE');
 }
 
 // Key B: Sprawl answers a guard pull (family CLINCH_ENTRY) even though it only lists TAKEDOWN.

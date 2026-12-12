@@ -61,6 +61,8 @@ static func _arg_f(prefix: String, fallback: float) -> float:
 	return fallback
 
 var joints := PackedVector3Array()
+## FLOATFIX1: the same joints fitted to this body on the canvas (GrappleSeat), drawn instead when given; `joints` stays the recording's.
+var fit_joints := PackedVector3Array()
 ## World-space offset applied to every drawn bone after the solve (partner overlap fix — joints stay on the data).
 var world_shift := Vector3.ZERO
 ## Two-bone IK on the wrists and ankles after the aim solve (off = the aim solve alone, the control arm)
@@ -312,7 +314,7 @@ func _process_modification() -> void:
 		return
 	var inv := skel.global_transform.affine_inverse()
 	var j := PackedVector3Array()
-	for v in joints:
+	for v in (fit_joints if fit_joints.size() == joints.size() else joints):
 		j.append(inv * v)
 	var glob := pose_globals(skel, j, _mem, step_dt if step_dt >= 0.0 else get_process_delta_time())
 	if world_shift.length_squared() > 1e-12:
