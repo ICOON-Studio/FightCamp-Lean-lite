@@ -1,0 +1,325 @@
+// FIGHT2 (S618): the new card fight. One card at a time, breath is the only limit, the man attacked answers card by card.
+// The state is plain data (JSON-safe, its own RNG inside): options(s) lists what the man to decide may do, act(s, o) does it.
+// The approved card list is docs/fight2/cards.json; what each card DOES is cards.mjs; this file is the flow of a bout.
+import { shuffle, randInt } from './rng.mjs';
+import { CARDS } from './cards.mjs';
+
+export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, start: 7, stop: 75, crit: 10, kd: 9, lock: 6,
+  fightShot: 35, hang: 50, hard: 30, hardCost: 3, slowStart: 1, guard: 1, getup: 3, under: 2, ctrl: 1, pow: 3, iq: 4 };
+export const other = w => (w === 'A' ? 'B' : 'A');
+export const PLACES = ['guard', 'side', 'mount', 'back'];
+export const log = (s, e) => { e.round = s.round; s.log.push(e); return e; };
+export const def = c => CARDS[c.id];
+export const attr = (f, k) => f.attrs[k] ?? 4;
+const step2 = v => Math.floor((v - 4) / 2);
+
+export function newFight({ A, B, seed = 1, rules = {} }) {
+  const s = { rng: seed >>> 0, R: { ...R, ...rules }, round: 0, n: 0, turn: 'A', first: 'A', phase: 'main', range: 'mid', clinch: null, ground: null,
+    fence: null, pend: null, log: [], over: null, score: [], uid: 1, f: {} };
+  for (const [w, d] of [['A', A], ['B', B]]) {
+    const f = s.f[w] = { name: d.name || w, art: d.art, attrs: { ...(d.attrs || {}) }, perks: [...(d.perks || [])], hp: s.R.health, breath: s.R.start,
+      max: s.R.max + ((d.perks || []).includes('Deep Tank') ? 3 : 0), dead: 0, wind: 0, lock: 0, rhythm: 0, cut: 0, powers: {}, used: {}, t: {}, next: {},
+      hand: [], pile: [], disc: [], gone: [], dmg: 0, shotLast: false, chin: false, downs: 0, ctrl: 0 };
+    for (const c of d.deck) { const id = typeof c === 'string' ? c : c.id; if (!CARDS[id]) throw new Error('no card ' + id); f.pile.push({ u: s.uid++, id, up: !!c.up }); }
+  }
+  s.first = randInt(s, 2) ? 'A' : 'B';
+  bell(s);
+  return s;
+}
+export const clone = s => { const l = s.log; s.log = []; const c = JSON.parse(JSON.stringify(s)); s.log = l; return c; };
+export const has = (f, p) => f.perks.includes(p);
+export const top = (s, w) => !!s.ground && s.ground.top === w;
+export const under = (s, w) => !!s.ground && s.ground.top !== w;
+export const place = s => (s.ground ? PLACES.indexOf(s.ground.place) : 0);
+export const handMax = (s, f) => s.R.hand + Math.max(0, Math.floor((attr(f, 'iq') - 4) / s.R.iq));
+
+// ---- piles -------------------------------------------------------------------------------------------------------------
+export function draw(s, w, n, refill = false) {
+  const f = s.f[w], got = [];
+  while (got.length < n && f.hand.length < 10) {
+    if (!f.pile.length) { if (!refill || !f.disc.length) break; f.pile = shuffle(s, f.disc); f.disc = []; for (const c of f.pile) delete c.off; }
+    const c = f.pile.pop(); f.hand.push(c); got.push(c.id);
+  }
+  if (got.length) log(s, { t: 'draw', w, n: got.length, ids: got });
+  return got;
+}
+export function gain(s, w, n, why) { const f = s.f[w], b = f.breath; f.breath = Math.max(0, Math.min(f.max, b + n)); if (f.breath !== b) log(s, { t: 'breath', w, n: f.breath - b, why }); return f.breath - b; }
+export function mark(s, w, k, n) { const f = s.f[w], b = f[k]; f[k] = Math.min(3, b + n); if (f[k] !== b) log(s, { t: 'mark', w, k, n: f[k] - b, at: f[k] }); return f[k] - b; }
+export function addLock(s, on, n, why) {
+  const f = s.f[on], by = s.f[other(on)]; if (n > 0 && attr(by, 'tech') >= 10 && !by.t.double) { by.t.double = 1; n *= 2; }
+  const b = f.lock; f.lock = Math.max(0, Math.min(s.R.lock, b + n)); if (f.lock !== b) log(s, { t: 'lock', w: on, n: f.lock - b, at: f.lock, why });
+  if (f.lock >= s.R.lock) finish(s, other(on), 'tap');
+}
+export function down(s, w, pl, why) { s.ground = { top: w, place: pl }; s.clinch = null; s.fence = null; s.range = 'close'; log(s, { t: 'ground', w, place: pl, why }); }
+export function stand(s, range, why, w) { s.ground = null; s.clinch = null; s.range = range; s.f.A.lock = 0; s.f.B.lock = 0; log(s, { t: 'stand', range, why, w }); }
+export function tie(s, w) { s.clinch = w; s.range = 'close'; log(s, { t: 'clinch', w }); }
+export function up(s, w) { const i = Math.min(2, place(s) + 1); if (s.ground.place !== 'back' && i !== place(s)) { s.ground.place = PLACES[i]; log(s, { t: 'ground', w, place: PLACES[i], why: 'up' }); } }
+export function finish(s, w, how) { if (!s.over) { s.over = { w, how, round: s.round }; s.phase = 'over'; s.pend = null; log(s, { t: 'over', w, how }); } }
+
+// ---- rounds and turns --------------------------------------------------------------------------------------------------
+function bell(s) {
+  if (s.round > 0) {
+    const a = s.f.A.dmg + s.f.A.ctrl + 6 * s.f.A.downs, b = s.f.B.dmg + s.f.B.ctrl + 6 * s.f.B.downs, gap = Math.abs(a - b) >= 16 ? 8 : 9;
+    s.score.push(a === b ? [10, 10] : a > b ? [10, gap] : [gap, 10]);
+    log(s, { t: 'bell', score: s.score[s.score.length - 1], dmg: [s.f.A.dmg, s.f.B.dmg] });
+    if (s.round >= s.R.rounds) {
+      const [ta, tb] = s.score.reduce((x, y) => [x[0] + y[0], x[1] + y[1]], [0, 0]);
+      if (ta === tb) { s.over = { w: null, how: 'draw', round: s.round, total: [ta, tb] }; s.phase = 'over'; log(s, { t: 'over', w: null, how: 'draw', total: [ta, tb] }); return; }
+      finish(s, ta > tb ? 'A' : 'B', 'points'); s.over.total = [ta, tb]; return;
+    }
+  }
+  s.round++; s.n = 0; s.ground = null; s.clinch = null; s.fence = null; s.range = 'mid';
+  if (s.round > 1) s.first = other(s.first);
+  for (const w of ['A', 'B']) {
+    const f = s.f[w], o = s.f[other(w)];
+    if (!has(o, 'Chopping Wood')) f.dead = 0;
+    f.wind = 0; f.lock = 0; f.rhythm = 0; f.cut = 0; f.dmg = 0; f.ctrl = 0; f.downs = 0; f.chin = false; f.shotLast = false; f.next = {}; f.t = {};
+    f.breath = Math.min(f.max, Math.max(f.breath, s.R.start) + (attr(f, 'cond') >= 10 ? 2 : 0));
+    f.pile = shuffle(s, [...f.pile, ...f.hand, ...f.disc]); f.hand = []; f.disc = []; for (const c of f.pile) delete c.off;
+  }
+  log(s, { t: 'round', n: s.round, first: s.first });
+  draw(s, other(s.first), handMax(s, s.f[other(s.first)]));
+  startTurn(s, s.first);
+}
+function startTurn(s, w) {
+  const f = s.f[w], o = s.f[other(w)], nx = f.next; s.turn = w; s.phase = 'main'; s.pend = null; f.next = {}; s.n++;
+  f.t = { cards: 0, landed: 0, head: 0, last: null, kicked: false, shot: false, free: nx.freePunch || 0, slipCrit: !!nx.slipCrit, cradle: nx.cradle || 0, dear: nx.dear || 0 };
+  f.matReturn = false; f.reading = false;
+  log(s, { t: 'turn', w, n: s.n });
+  if (f.cut) { hurt(s, w, f.cut, 'head', 'cut'); if (s.over) return; }
+  const keep = has(f, 'In the Pocket') ? 2 : 0; if (f.rhythm > keep) f.rhythm = keep;
+  if (o.lock > 0 && !has(f, 'Spider')) addLock(s, other(w), -1, 'slack');
+  if (s.n > 1 || !s.R.slowStart) gain(s, w, Math.max(0, s.R.back + step2(attr(f, 'cond')) - f.wind - (nx.lessBreath || 0) - (under(s, w) ? s.R.under : 0) + (under(s, w) && has(f, 'Comfortable Down There') ? 2 : 0)), 'turn');
+  const want = handMax(s, f) + (top(s, w) && has(f, 'Mat Boss') ? 1 : 0) + (nx.cards || 0);
+  draw(s, w, want - f.hand.length, true);
+}
+export function endTurn(s, why) {
+  const w = s.turn, f = s.f[w]; if (s.over) return;
+  for (const c of f.hand) delete c.off;
+  if (f.t.cards >= 6 && has(f, 'Crowd Favourite')) f.next.cards = 2;
+  if (f.t.empty) f.breath = 0;
+  if (s.fence && s.fence.by === w && s.fence.turns-- <= 0) s.fence = null;
+  if (top(s, w)) f.ctrl += s.R.ctrl; else if (s.clinch === w) f.ctrl += 1;
+  f.shotLast = f.t.shot; f.pour = false;
+  log(s, { t: 'end', w, why, cards: f.t.cards, breath: f.breath });
+  if (s.n >= s.R.turns * 2) bell(s); else startTurn(s, other(w));
+}
+export function hurt(s, w, n, zone, why) { const f = s.f[w]; f.hp = Math.max(0, f.hp - n); log(s, { t: 'hurt', w, n, zone, hp: f.hp, why }); if (f.hp <= 0) finish(s, other(w), zone === 'legs' ? 'legs' : zone === 'body' ? 'body' : 'ko'); }
+
+// ---- what a card costs now ---------------------------------------------------------------------------------------------
+export function where(s, w) { return s.ground ? (top(s, w) ? 'top' : 'under') : 'feet'; }
+export function cost(s, w, c) {
+  const f = s.f[w], d = def(c), g = !!s.ground, k = kindOf(s, w, c); let n = c.up && d.upCost !== undefined ? d.upCost : d.cost;
+  if (c.off !== undefined) n = Math.min(n, c.off < 0 ? Math.max(0, n + c.off) : c.off);
+  if (d.price) n = d.price(s, w, n, c);
+  if (d.type !== 'Attack') return w === s.turn && f.t.cards === 0 && attr(f, 'speed') >= 10 ? Math.max(0, n - 1) : Math.max(0, n);
+  if (k === 'shot') n -= (f.t.shotOff || 0) + (s.fence && s.fence.by === w ? 1 : 0);
+  if (k === 'kick' && f.t.kickFree) n = 0;
+  if ((k === 'knee' || k === 'elbow') && s.clinch === w && f.t.thai) n -= 1;
+  if (k === 'punch' && f.t.free) n = 0;
+  if (k === 'punch' && has(f, 'Every Third Punch') && f.t.landed % 3 === 2) n -= 2;
+  if (k === 'hold' && g && s.ground.place === 'back' && top(s, w)) n -= 1;
+  n += f.t.dear || 0;
+  if (has(f, 'Two Worlds') && d.art !== f.art && d.art !== 'any' && !f.t.second) n -= 1;
+  if (f.t.cards === 0 && attr(f, 'speed') >= 10) n -= 1;
+  return Math.max(0, n);
+}
+export function kindOf(s, w, c) { const k = def(c).kind; return typeof k === 'function' ? k(s, w, c) : k; }
+// why a card cannot be played now (null = it can)
+export function blocked(s, w, c) {
+  const f = s.f[w], d = def(c);
+  if (d.type === 'Answer') return 'An answer. Keep it for his turn.';
+  if (f.t.cradle) return 'He holds you in the cradle. Break it first.';
+  if (d.type === 'Attack' && f.t.calm) return 'You are catching your breath: play another card first.';
+  const why = d.can ? d.can(s, w, c) : null; if (why) return why;
+  const n = cost(s, w, c); if (n > f.breath) return `Needs ${n} breath, you have ${f.breath}.`;
+  return null;
+}
+export const stepCost = (s, w) => 1 + s.f[w].dead;
+export const getupCost = (s, w) => s.R.getup + s.f[w].dead + place(s) + (s.f[other(w)].powers.hips ? 1 : 0) + (s.fence ? 1 : 0);
+export const actor = s => (s.phase === 'answer' ? other(s.turn) : s.turn);
+
+export function options(s) {
+  if (s.phase === 'over') return [];
+  const w = actor(s), f = s.f[w], out = [];
+  if (s.phase === 'pick') { for (const u of s.pend.from) out.push({ k: 'pick', u }); if (s.pend.done) out.push({ k: 'done' }); return out; }
+  if (s.phase === 'answer') {
+    const p = s.pend;
+    if (p.kind === 'feint') { if (f.breath >= p.pay) out.push({ k: 'pay' }); out.push({ k: 'take' }); return out; }
+    if (!p.sure) {
+      for (const c of f.hand) if (answerWhy(s, w, c) === null) out.push({ k: 'answer', u: c.u });
+      if (coverCost(s) <= f.breath) out.push({ k: 'cover' });
+      if (wrestled(p) && s.R.hardCost <= f.breath) out.push({ k: 'hard' });   // everything into it: dearer, and far more likely
+    }
+    out.push({ k: 'take' }); return out;
+  }
+  for (const c of f.hand) if (blocked(s, w, c) === null) out.push({ k: 'card', u: c.u });
+  if (f.t.cradle) { if (f.breath >= f.t.cradle) out.push({ k: 'uncradle' }); }
+  else if (!s.ground) {
+    if (s.clinch && f.breath >= 2 + f.dead) out.push({ k: 'break' });
+    if (!s.clinch && f.breath >= stepCost(s, w)) {
+      if (s.range !== 'close' && f.t.step !== 'out') out.push({ k: 'in' });
+      if (s.range !== 'long' && f.t.step !== 'in' && !(s.fence && s.fence.by !== w)) out.push({ k: 'out' });
+    }
+  } else if (top(s, w)) out.push({ k: 'letup' });
+  else if (f.breath >= getupCost(s, w)) out.push({ k: 'getup' });
+  out.push({ k: 'end' });
+  return out;
+}
+
+// ---- answering ---------------------------------------------------------------------------------------------------------
+export const stopPct = (s, w) => Math.min(95, s.R.stop + 5 * step2(attr(s.f[w], 'speed')));
+export function answerWhy(s, w, c) {
+  const d = def(c), p = s.pend; if (d.type !== 'Answer') return 'Not an answer.';
+  // he decides on what he SEES: a kick that looks like a leg kick may be answered as one, or as a head kick if he smells the trick
+  const seen = p.kind === 'kick' && p.hint === 'legs' ? ['legs', 'head'] : [null];
+  if (!seen.some(z => d.stops(s, w, z ? { ...p, zone: z } : p, c))) return 'Does not stop this.';
+  if (cost(s, w, c) > s.f[w].breath) return `Needs ${cost(s, w, c)} breath.`;
+  return null;
+}
+const STRIKE = ['punch', 'kick', 'knee', 'elbow'];
+export const isStrike = p => STRIKE.includes(p.kind);
+export const wrestled = p => !isStrike(p) && p.kind !== 'hold' && p.kind !== 'feint';
+export const holdPct = (s, hard) => (s.pend.kind === 'shot' ? s.R.fightShot : s.R.hang) + (hard ? s.R.hard : 0);
+export const coverCost = s => (s.pend.kind === 'hold' ? 2 + (s.pend.dearDef || 0) : 1);
+export function coverSays(s) {
+  const k = s.pend.kind, r = s.R;
+  if (isStrike(s.pend)) return ['Cover up', `${r.guard} less damage`];
+  if (k === 'hold') return ['Pull free', 'the Lock does not go up'];
+  if (k === 'shot') return ['Fight the shot', `${holdPct(s)}% to stay on your feet`];
+  if (k === 'clinch') return ['Push him off', `${r.hang}% to stay free`];
+  if (k === 'escape') return ['Hang on', `${r.hang}% to keep him down`];
+  return ['Hold your place', `${r.hang}% to stop it`];
+}
+export const critPct = (s, p) => (p.crit ? 100 : s.R.crit + 5 * step2(attr(s.f[p.by], 'tech')));
+
+// ---- acting ------------------------------------------------------------------------------------------------------------
+export function act(s, o) {
+  const w = actor(s), f = s.f[w];
+  if (s.phase === 'over') return s;
+  if (!options(s).some(x => x.k === o.k && x.u === o.u)) return s;
+  if (s.phase === 'pick') return pick(s, w, o);
+  if (s.phase === 'answer') return answer(s, w, o);
+  if (o.k === 'end') { endTurn(s, 'stop'); return s; }
+  if (o.k === 'card') { play(s, w, f.hand.find(c => c.u === o.u)); return s; }
+  if (o.k === 'in' || o.k === 'out') {
+    const R3 = ['close', 'mid', 'long'], i = R3.indexOf(s.range) + (o.k === 'in' ? -1 : 1);
+    gain(s, w, -stepCost(s, w), 'step'); s.range = R3[i]; f.t.step = o.k; log(s, { t: 'step', w, d: o.k, range: s.range });
+  } else if (o.k === 'break') { gain(s, w, -2 - f.dead, 'break'); s.clinch = null; s.range = 'mid'; log(s, { t: 'free', w }); }
+  else if (o.k === 'uncradle') { gain(s, w, -f.t.cradle, 'cradle'); f.t.cradle = 0; log(s, { t: 'uncradle', w }); }
+  else if (o.k === 'letup') stand(s, 'mid', 'letup', w);
+  else if (o.k === 'getup') { const n = getupCost(s, w); gain(s, w, -n, 'getup'); log(s, { t: 'try', w, cost: n }); offer(s, w, { kind: 'escape', card: null, paid: n }); }
+  return s;
+}
+export function play(s, w, c) {
+  const f = s.f[w], d = def(c), n = cost(s, w, c), k = kindOf(s, w, c);
+  f.hand.splice(f.hand.indexOf(c), 1); f.breath -= n;
+  log(s, { t: 'play', w, id: c.id, u: c.u, cost: n, breath: f.breath, where: where(s, w), kind: k });
+  f.t.cards++; f.t.calm = false; f.t.step = null; if (d.art !== f.art && d.art !== 'any') f.t.second = true;
+  if (d.type === 'Attack') { if (k === 'punch' && f.t.free) f.t.free--; if (k === 'kick') f.t.kickFree = false; }
+  if (d.once) f.gone.push(c); else if (d.type === 'Power') f.gone.push(c); else f.disc.push(c);
+  delete c.off;
+  if (d.type === 'Attack') offer(s, w, d.attack(s, w, c), c, n); else d.use(s, w, c);
+}
+const HINT = { punch: 'head', kick: 'legs', knee: 'body', elbow: 'head', shot: 'shot', clinch: 'clinch', hold: 'hold', pass: 'pass', sweep: 'sweep', escape: 'escape', feint: 'feint' };
+// an attack waits for the other man's answer
+export function offer(s, w, p, c = null, paid = 0) {
+  const f = s.f[w], o = other(w);
+  p.by = w; p.card = c ? c.id : null; p.u = c ? c.u : 0; p.up = c ? c.up : false; p.paid = p.paid ?? paid;
+  if (!p.hint) p.hint = p.zone || HINT[p.kind];
+  if (p.dmg !== undefined) {
+    if (f.t.level && p.kind === 'punch') { p.dmg += 2; f.t.level = false; f.t.shotOff = Math.max(0, (f.t.shotOff || 0) - 1); }
+    if (c && def(c).cost >= 3) p.dmg += Math.max(0, Math.floor((attr(f, 'power') - 4) / s.R.pow));
+    if (top(s, w)) p.dmg += Math.min(2, place(s)) + (f.powers.hips ? 1 : 0);
+    if (under(s, o) && s.f[o].powers.rubber) p.dmg = Math.max(0, p.dmg - 1);
+  }
+  if (p.kind === 'punch' && f.t.feint) { p.sure = true; f.t.feint = false; }
+  if (p.kind === 'kick' && has(f, 'Sniper') && s.range === 'long' && !f.t.sniped) { p.sure = true; f.t.sniped = true; }
+  if (p.kind === 'shot') { f.t.shot = true; if (c) { if (f.t.level) f.t.level = false; f.t.shotOff = 0; } if (s.clinch === w && f.bodyLock) { p.sure = true; f.bodyLock = false; } }
+  if (p.kind === 'hold' && f.t.angle) { p.dearDef = (p.dearDef || 0) + f.t.angle; f.t.angle = 0; }
+  if (p.hint !== 'feint' && p.sure) log(s, { t: 'sure', w, kind: p.kind });
+  s.pend = p; s.phase = 'answer';
+  if (p.sure) { s.phase = 'main'; s.pend = null; land(s, p); }
+}
+function answer(s, w, o) {
+  const p = s.pend, f = s.f[w], a = other(w); s.phase = 'main'; s.pend = null;
+  if (p.kind === 'feint') {
+    if (o.k === 'pay') { gain(s, w, -p.pay, 'feint'); log(s, { t: 'feint', w, paid: true }); } else { s.f[a].t.feint = true; log(s, { t: 'feint', w, paid: false }); }
+    return s;
+  }
+  if (o.k === 'cover' || o.k === 'hard') {
+    const hard = o.k === 'hard', n = hard ? s.R.hardCost : p.kind === 'hold' ? 2 + (p.dearDef || 0) : 1; f.breath -= n; log(s, { t: 'cover', w, kind: p.kind, cost: n });
+    if (isStrike(p)) { p.less = s.R.guard; land(s, p); }
+    else if (p.kind === 'hold' || randInt(s, 100) < (p.kind === 'shot' ? s.R.fightShot : s.R.hang) + (hard ? s.R.hard : 0)) stopped(s, p, null, false);
+    else land(s, p);
+    return s;
+  }
+  if (o.k === 'answer') {
+    const c = f.hand.find(x => x.u === o.u), d = def(c), n = cost(s, w, c);
+    f.hand.splice(f.hand.indexOf(c), 1); f.disc.push(c); f.breath -= n;
+    log(s, { t: 'answer', w, id: c.id, u: c.u, cost: n });
+    if (!d.stops(s, w, p, c)) { if (p.trick) p.crit = true; log(s, { t: 'fooled', w, id: c.id, trick: !!p.trick }); land(s, p); return s; }
+    if (d.soft) { p.soft = true; d.soft(s, w, p, c); land(s, p); return s; }
+    const pct = d.sure ? 100 : stopPct(s, w), ok = randInt(s, 100) < pct;
+    if (!ok) { log(s, { t: 'late', w, id: c.id }); land(s, p); return s; }
+    stopped(s, p, c, !p.chain); return s;
+  }
+  log(s, { t: 'take', w }); land(s, p); return s;
+}
+// he stopped it. A clean stop ends the attacker's turn and gives the answer card its extra.
+function stopped(s, p, c, clean) {
+  const a = p.by, w = other(a), f = s.f[a];
+  log(s, { t: 'stop', w, by: c ? c.id : null, card: p.card, kind: p.kind, clean });
+  if (p.kind === 'punch') f.rhythm = 0;
+  if (f.powers.trick && f.t.trick !== s.n) { f.t.trick = s.n; draw(s, a, f.powers.trick); }
+  if (p.kind === 'shot' && has(f, 'Chain Wrestler') && !f.t.chainW) { f.t.chainW = true; gain(s, a, 2, 'chain'); clean = false; }
+  if (p.kind === 'escape' && s.f[w].powers.hips) gain(s, w, 1, 'hips');
+  const cd = p.card ? CARDS[p.card] : null; if (cd && cd.onStop) cd.onStop(s, a, p);
+  if (c && def(c).clean && (clean || def(c).always)) def(c).clean(s, w, p, c);
+  if (clean && !s.over) endTurn(s, 'stopped');
+}
+function land(s, p) {
+  const a = p.by, w = other(a), f = s.f[a], v = s.f[w], d = p.card ? CARDS[p.card] : null;
+  if (p.dmg !== undefined) {
+    let n = p.dmg; const crit = randInt(s, 100) < critPct(s, p); if (crit) n = Math.ceil(n * 1.5);
+    n = Math.max(0, n - (p.less || 0));
+    // an answer card that takes all of it off means nothing landed; a cover-up only softens the hit: the card still does what it does
+    log(s, { t: 'hit', w: a, card: p.card, dmg: n, zone: p.zone, crit: crit && n > 0, less: p.less || 0, kind: p.kind });
+    if (n <= 0 && p.soft) { f.t.last = p.card; f.rhythm = 0; return; }
+    if (n > 0) { f.dmg += n; hurt(s, w, n, p.zone, 'hit'); if (s.over) return; }
+    f.t.landed++;
+    if (p.kind === 'punch' && (s.clinch === null || f.t.dirty || p.card === 'dirty-boxing')) f.rhythm++;
+    if (p.kind === 'kick') f.t.kicked = true;
+    if (f.pour && p.kind === 'punch') gain(s, a, 1, 'pour');
+    if (p.zone === 'body' && has(f, 'Body Snatcher')) { gain(s, w, -1, 'snatch'); gain(s, a, 1, 'snatch'); }
+    if (under(s, w) && v.powers.rubber) addLock(s, a, 1, 'rubber');
+    if (crit && !s.ground && attr(f, 'power') >= 10 && s.range !== 'long') { s.range = s.range === 'close' ? 'mid' : 'long'; log(s, { t: 'step', w, d: 'knocked', range: s.range }); }
+    if (p.zone === 'head') { f.t.head += n; if (!s.ground && f.t.head >= s.R.kd && !f.t.kd) knock(s, a); }
+  }
+  f.t.last = p.card;
+  if (p.kind === 'escape' && !p.card) { getUp(s, a); return; }
+  if (d && d.land && !s.over) d.land(s, a, p);
+}
+export function getUp(s, a) {
+  if (s.f[other(a)].matReturn) { s.f[other(a)].matReturn = false; log(s, { t: 'matreturn', w: other(a) }); down(s, other(a), 'guard', 'matreturn'); return; }
+  stand(s, 'mid', 'getup', a);
+}
+function knock(s, a) {
+  const w = other(a), v = s.f[w]; s.f[a].t.kd = true;
+  if (has(v, 'Iron Chin') && !v.chin) { v.chin = true; log(s, { t: 'stumble', w }); return; }
+  s.f[a].downs++; log(s, { t: 'down', w }); gain(s, w, -2, 'down'); down(s, a, 'guard', 'knockdown');
+}
+// ---- a card that lets you choose other cards ---------------------------------------------------------------------------
+export function ask(s, w, kind, from, done = false) { if (!from.length) return; s.phase = 'pick'; s.pend = { kind, from, done, n: 0 }; }
+function pick(s, w, o) {
+  const p = s.pend, f = s.f[w];
+  if (p.kind === 'throw') {
+    if (o.k === 'done') { s.phase = 'main'; s.pend = null; draw(s, w, p.n + (p.up ? 1 : 0)); return s; }
+    const c = f.hand.find(x => x.u === o.u); f.hand.splice(f.hand.indexOf(c), 1); f.disc.push(c); p.n++; log(s, { t: 'throw', w, id: c.id });
+    p.from = f.hand.map(x => x.u); if (!p.from.length) return pick(s, w, { k: 'done' });
+    return s;
+  }
+  const src = p.kind === 'kick' ? f.pile : f.disc, c = src.find(x => x.u === o.u); src.splice(src.indexOf(c), 1);
+  if (p.up) c.off = -1; f.hand.push(c); log(s, { t: 'fetch', w, id: c.id, from: p.kind === 'kick' ? 'pile' : 'disc' });
+  s.phase = 'main'; s.pend = null; return s;
+}

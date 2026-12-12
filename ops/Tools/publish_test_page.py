@@ -7,13 +7,14 @@ main - nothing a worker has not had checked, because it copies from main's commi
     python ops/Tools/publish_test_page.py            # copy, verify, commit, push (= a Render deploy), update the board
     python ops/Tools/publish_test_page.py --dry-run  # say what would change, change nothing
 
-What goes up: proto/mmaduel/web + proto/mmaduel/engine (pages, modules, styles, rules data, pictures, fonts, sounds; not the check_*
+What goes up: proto/mmaduel/web + proto/mmaduel/engine + proto/mmaduel/fight2 (S618, the new fight) (pages, modules, styles, rules data, pictures, fonts, sounds; not the check_*
 tools, .py, .sh), into <site>/mmaduel/ (mirrored: a file removed on main is removed there), plus the shared art the page loads
 from the site root, listed in proto/mmaduel/web/online_assets.json ({"shared": ["img/layers", "snd", ...]}, paths under
 proto/twohands; copied, never deleted). The site checkout: E:/FightCamp/tmp/pct_s607 (the private test repo
 ICOON-Studio/punchers-chance-test, pushed to main; the gate asks every visitor for a personal code before any file).
 """
 import json
+import posixpath
 import re
 import subprocess
 import sys
@@ -39,10 +40,10 @@ def wanted(path: str) -> bool:
 
 def main() -> None:
     dry = "--dry-run" in sys.argv
-    files = [p for p in git("ls-files", "proto/mmaduel/web", "proto/mmaduel/engine").splitlines() if wanted(p)]
+    files = [p for p in git("ls-files", "proto/mmaduel/web", "proto/mmaduel/engine", "proto/mmaduel/fight2").splitlines() if wanted(p)]
     out: dict[str, bytes] = {}
     for p in files:   # main's committed bytes, never the working tree
-        out["mmaduel/" + p[len("proto/mmaduel/"):]] = git("show", f"HEAD:{p}", raw=True)
+        out[p[len("proto/"):]] = git("show", f"HEAD:{p}", raw=True)
     cfg = LEAN / "proto" / "mmaduel" / "web" / "online_assets.json"
     shared = json.loads(git("show", "HEAD:proto/mmaduel/web/online_assets.json")).get("shared", []) if cfg.exists() and "online_assets.json" in git("ls-files", "proto/mmaduel/web/online_assets.json") else []
     for s in shared:
@@ -52,13 +53,12 @@ def main() -> None:
     # verify: every relative module import and every fetched data file of the page is in the copy
     missing = []
     for k, b in out.items():
-        if k.startswith("mmaduel/web/") and k.endswith(".mjs"):
+        if k.startswith(("mmaduel/web/", "mmaduel/fight2/")) and k.endswith(".mjs"):
             for ref in re.findall(r"from '(\.{1,2}/[^']+\.mjs)'", b.decode("utf8", "replace")):
-                tgt = (Path(k).parent / ref).as_posix()
-                tgt = re.sub(r"[^/]+/\.\./", "", tgt).replace("/./", "/")
+                tgt = posixpath.normpath(posixpath.join(posixpath.dirname(k), ref))
                 if tgt not in out:
                     missing.append(f"{k} imports {ref}")
-    for need in ["mmaduel/web/mmaduel.html", "mmaduel/engine/rulings.json", "mmaduel/engine/rules_v14.json", "mmaduel/engine/rules_v15.json"]:
+    for need in ["mmaduel/web/mmaduel.html", "mmaduel/engine/rulings.json", "mmaduel/engine/rules_v14.json", "mmaduel/engine/rules_v15.json", "mmaduel/fight2/web/index.html", "mmaduel/fight2/engine/fight.mjs"]:
         if need not in out:
             missing.append(f"{need} not on main")
     if missing:

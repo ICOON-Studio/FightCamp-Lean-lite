@@ -89,11 +89,14 @@ table.waitt td{border-left:4px solid var(--wait)}
      the online page, the .exe. The rules set is picked on the page itself. -->
 <section id="topPlay" style="margin:10px 0 14px;padding:14px 18px;border:2px solid #e3ab45;border-radius:10px;background:#1b1610;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
   <b style="color:#e3ab45;font-size:22px;letter-spacing:1px;margin-right:6px">PLAY PUNCHER'S CHANCE</b>
+  <a id="tpNew" class="playbtn quick" style="text-decoration:none;font-size:17px;padding:8px 16px;border-color:#3ecf6e;color:#3ecf6e;font-weight:700" target="_blank" rel="noopener">TRY TEST 3.0: THE NEW FIGHT</a>
+  <a id="tpNewOn" class="playbtn quick" style="text-decoration:none;font-size:17px;padding:8px 16px" target="_blank" rel="noopener" href="https://punchers-chance-test.onrender.com/mmaduel/fight2/web/index.html">TEST 3.0 ONLINE</a>
   <a id="tpPage" class="playbtn quick" style="text-decoration:none;font-size:17px;padding:8px 16px;border-color:#e3ab45;color:#e3ab45;font-weight:700" target="_blank" rel="noopener">PAGE (this PC)</a>
   <a id="tpOnline" class="playbtn quick" style="text-decoration:none;font-size:17px;padding:8px 16px" target="_blank" rel="noopener">ONLINE</a>
   <button id="tpExe" type="button" class="playbtn quick" style="font-size:17px;padding:8px 16px">THE .EXE</button>
 </section>
 <script>(function(){ var h=location.hostname;
+  document.getElementById("tpNew").href="http://"+h+":8797/mmaduel/fight2/web/index.html";
   document.getElementById("tpPage").href="http://"+h+":8797/mmaduel/web/mmaduel.html";
   fetch("/api/launch").then(function(r){return r.json();}).then(function(i){ var g=(i&&i.game)||{}, w=g.web||{}, on=w.online||{};
     if(w.local) document.getElementById("tpPage").textContent="PAGE (this PC) v"+w.local;

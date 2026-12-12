@@ -1,0 +1,34 @@
+// What a card would really do if played now, and what it would do for the other cards in the hand: worked out by playing it on a copy
+// (no crits, he lets it land). Nothing here knows any card by name, so a card can never promise what the rules do not give.
+import { clone, act, cost, blocked } from './fight.mjs';
+import { CARDS } from './cards.mjs';
+
+function dry(s) { const c = clone(s); c.R = { ...c.R, crit: -9999, kd: 9999 }; for (const w of ['A', 'B']) { c.f[w].hp += 500; } return c; }
+export function playOut(s, w, u) { // a copy of the fight after the card landed, and what happened
+  const c = dry(s); act(c, { k: 'card', u }); const p = c.phase === 'answer' ? { ...c.pend } : null; let n = 0;
+  while (c.phase === 'answer' && n++ < 4) act(c, { k: 'take' });
+  return { c, p, log: c.log };
+}
+export function peek(s, w, card) {
+  const d = CARDS[card.id], n = cost(s, w, card), why = blocked(s, w, card), out = { cost: n, base: d.cost, why, dmg: 0, breath: 0, draw: 0, sure: false, crit: false };
+  // a card he cannot pay for right now still shows what it would do
+  const c = clone(s), f = c.f[w], short = why && n > s.f[w].breath && d.type !== 'Answer'; if (why && !short) return out; if (short) f.breath = f.max;
+  const r = playOut(c, w, card.u);
+  for (const e of r.log) { if (e.t === 'hit' && e.w === w) out.dmg += e.dmg; if (e.t === 'hurt' && e.w !== w && e.why === 'slam') out.dmg += e.n; if (e.t === 'breath' && e.w === w) out.breath += e.n; if (e.t === 'draw' && e.w === w) out.draw += e.n; if (e.t === 'sure') out.sure = true; }
+  if (r.p && r.p.crit) out.crit = true;
+  return out;
+}
+// playing `card` first: how every other card in the hand changes. { u: ['1 breath cheaper', '+2 damage', ...] }
+export function helps(s, w, card) {
+  const out = {}, f = s.f[w]; if (blocked(s, w, card)) return out;
+  const { c, p } = playOut(s, w, card.u), maybe = p && p.kind === 'feint' ? ' if he stays still' : ''; if (c.over || c.turn !== w || c.phase !== 'main') return out;
+  c.R = s.R; for (const x of f.hand) {
+    if (x.u === card.u || CARDS[x.id].type === 'Answer' && cost(c, w, x) === cost(s, w, x)) continue; if (!c.f[w].hand.some(h => h.u === x.u)) continue;
+    const a = peek(s, w, x), b = peek(c, w, x), t = [];
+    if (b.cost < a.cost) t.push(b.cost === 0 ? 'FREE' : `${a.cost - b.cost} breath cheaper`);
+    if (a.why && !b.why) { if (!/breath/.test(a.why)) t.push('can be played'); } else if (!a.why) {
+      if (b.dmg > a.dmg && a.dmg) t.push(`+${b.dmg - a.dmg} damage`); if (b.sure && !a.sure) t.push('no answer' + maybe); if (b.crit && !a.crit) t.push('sure crit'); if (b.breath > a.breath && s.f[w].breath < f.max - a.breath) t.push(`+${b.breath - a.breath} breath`); }
+    if (t.length) out[x.u] = t;
+  }
+  return out;
+}

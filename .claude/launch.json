@@ -39,6 +39,16 @@
         "boxcards"
       ],
       "port": 8796
+    },
+    {
+      "name": "fight2",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "proto/cardgame/serve.py",
+        "8795",
+        "twohands"
+      ],
+      "port": 8795
     }
   ]
 }

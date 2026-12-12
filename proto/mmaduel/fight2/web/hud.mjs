@@ -1,0 +1,80 @@
+// What is drawn around the men: both fighters, the place they are in, the log, your hand, this turn's cards, the buttons.
+import { TEXT } from '../engine/cards_text.mjs';
+import { actor, options, cost, stepCost, getupCost, coverCost, coverSays, wrestled, holdPct, stopPct, answerWhy, top, handMax, has } from '../engine/fight.mjs';
+import { peek } from '../engine/peek.mjs';
+import { HINT } from '../engine/words.mjs';
+import { artOf } from './scene.mjs';
+
+export const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const ARTN = { box: 'Boxing', kick: 'Kickboxing', wres: 'Wrestling', bjj: 'BJJ', any: 'Any style' };
+const pips = (n, max) => Array.from({ length: max }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
+// what the bars show: follows the log while it plays, then is set to the real state
+export const snapMan = f => ({ hp: f.hp, breath: f.breath, dead: f.dead, wind: f.wind, lock: f.lock, rhythm: f.rhythm, cut: f.cut, hand: f.hand.length });
+
+const POWERS = [['hips', 'Heavy Hips', 'Escapes cost 1 more.'], ['rubber', 'Rubber Guard', 'Ground punches hit 1 softer and tighten the Lock.'], ['shins', 'Conditioned Shins', 'Each Dead Leg gives 1 breath.'], ['trick', 'Old Trick', 'A stopped card draws a card.']];
+function man(s, v, w) {
+  const f = s.f[w], x = v[w], me = w === 'A', marks = [];
+  if (x.dead) marks.push(['Dead Leg', x.dead, `${me ? 'Your' : 'His'} steps and getting up cost ${x.dead} more.`]);
+  if (x.wind) marks.push(['Winded', x.wind, `${me ? 'You get' : 'He gets'} ${x.wind} less breath back each turn.`]);
+  if (x.lock) marks.push(['Lock', x.lock + ' of 6', 'At 6 it is a tap.']);
+  if (x.cut) marks.push(['Cut', x.cut, 'Bleeds at the start of the turn.']);
+  if (x.rhythm && f.art === 'box') marks.push(['Rhythm', x.rhythm, 'Punches landed in a row. Lead Hook hits 1 harder for each.']);
+  for (const [k, n, t] of POWERS) if (f.powers[k]) marks.push([n, '', t]);
+  for (const p of f.perks) marks.push([p, '', 'Perk']);
+  return `<div class="man ${me ? 'you' : 'him'}"><div class="nm">${esc(f.name)} <small>${ARTN[f.art]}</small></div>
+  <div class="hp"><i style="width:${100 * x.hp / s.R.health}%"></i><b>${x.hp}</b></div>
+  <div class="br"><span>BREATH</span><em>${pips(x.breath, f.max)}</em><b>${x.breath}</b></div>
+  <div class="mk">${marks.map(m => `<span data-tip="${esc(m[2])}">${m[0]}${m[1] !== '' ? ` <b>${m[1]}</b>` : ''}</span>`).join('')}${me ? '' : `<span class="plain" data-tip="Some of them are answers.">${x.hand} cards in hand</span>`}</div></div>`;
+}
+const PLACE = { guard: 'In guard', side: 'Side control', mount: 'Mount', back: 'Back', long: 'Long', mid: 'Mid', close: 'Close' };
+function where(s, sc) {
+  const g = sc.ground, L = g ? ['guard', 'side', 'mount', 'back'] : ['long', 'mid', 'close'], at = g ? g.place : sc.range;
+  const who = g ? (g.top === 'A' ? 'You are on top' : 'You are underneath') : sc.clinch ? (sc.clinch === 'A' ? 'You hold the clinch' : 'He holds you in the clinch')
+    : s.fence ? (s.fence.by === 'B' ? 'Your back is on the fence' : 'He is on the fence') : 'On the feet';
+  return `<div class="mid"><div class="rd">ROUND ${s.round} <small>of ${s.R.rounds}</small></div><div class="tn">turn ${Math.min(s.R.turns, Math.ceil(s.n / 2))} of ${s.R.turns}</div>
+  <div class="pl ${g ? (g.top === 'A' ? 'good' : 'bad') : ''}">${L.map(x => `<span class="${x === at ? 'on' : ''}">${PLACE[x]}</span>`).join('')}</div><div class="wh">${who}</div></div>`;
+}
+// the card list says "the same" where the ground changes nothing: in the hand the words are written out
+export const says = (t, ground) => (!ground ? t.feet : /^The same(\.| on the ground\.| for)/.test(t.ground) && !/for your next/.test(t.ground) ? t.feet : t.ground.replace(/, the same\.$/, '. ' + t.feet).replace(/: the same\.$/, '. ' + t.feet));
+// one card, with what it does HERE and NOW (o.peek = engine/peek.mjs)
+export function face(s, w, c, o = {}) {
+  const t = TEXT[c.id], g = !!s.ground, txt = says(t, g), p = o.peek, ans = t.type === 'Answer', n = p ? p.cost : cost(s, w, c);
+  const line = txt === '-' ? `<span class="na">${g ? 'Nothing on the ground' : 'Only on the ground'}</span>` : esc(txt);
+  const big = p && p.dmg ? `<div class="dm">${p.dmg}${p.crit ? '<small>sure crit</small>' : p.sure ? '<small>no answer</small>' : ''}</div>` : '';
+  return `<div class="card ${t.art} ${o.off ? 'off' : ''} ${o.live ? 'live' : ''} ${n < t.cost ? 'cheap' : ''}" ${o.attr || ''} data-u="${c.u}" data-id="${c.id}"><div class="pic" style="background-image:url(${artOf(c.id)})"></div><div class="co">${n}</div>${big}
+  <div class="cn">${t.name}${c.up ? '+' : ''}</div><div class="ty">${t.type}${!g && !ans && t.where !== '-' && t.where !== 'any' ? ` <i>${t.where}</i>` : ''}</div><div class="tx">${line}</div><div class="help"></div></div>`;
+}
+function askBox(s, f, can) {
+  const p = s.pend, know = has(f, 'Film Study') || (f.attrs.iq || 4) >= 10;
+  if (p.kind === 'feint') return `<div id="ask"><h2>He FAKES with the shoulder</h2><p>Pay ${p.pay} breath, or you cannot answer his next punch.</p><div>${can('pay') ? `<button data-o="pay">React <b>${p.pay} breath</b></button>` : ''}<button data-o="take">Stay still</button></div></div>`;
+  const [cn, cs] = coverSays(s), n = f.hand.filter(c => answerWhy(s, 'A', c) === null).length, cover = can('cover');
+  return `<div id="ask"><h2>${know && p.card ? `${TEXT[p.card].name}: ` : ''}${HINT[p.hint] || 'He attacks'}</h2>
+  <p>${p.paid ? `He paid <b>${p.paid} breath</b> for it.` : 'It cost him nothing.'} ${n ? `An answer card stops it ${stopPct(s, 'A')}% of the time${p.chain ? '' : ' and ends his turn'}.` : 'You hold no answer card for it.'}</p>
+  <div><button data-o="cover" ${cover ? '' : 'disabled'}>${cn} <b>${coverCost(s)} breath</b><small>${cover ? cs : 'not enough breath'}</small></button>${wrestled(p) ? `<button data-o="hard" ${can('hard') ? '' : 'disabled'}>Everything <b>${s.R.hardCost} breath</b><small>${can('hard') ? holdPct(s, true) + '% to stop it' : 'not enough breath'}</small></button>` : ''}<button data-o="take">${wrestled(p) ? 'Let him' : 'Take it'}<small>keep your breath</small></button></div></div>`;
+}
+export function hud(s, v, U) {
+  const f = s.f.A, opts = U.live ? options(s) : [], mine = U.live && actor(s) === 'A', ask = mine && s.phase === 'answer', can = k => opts.some(o => o.k === k);
+  let h = man(s, v, 'A') + man(s, v, 'B') + where(s, U.scene);
+  h += `<div id="log"><div class="lt">FIGHT LOG</div><div class="ll">${U.lines.slice(-90).map(l => `<p class="${l.c}">${esc(l.t)}</p>`).join('')}</div></div>`;
+  if (f.reading) h += `<div id="his"><div class="lt">HIS HAND</div>${s.f.B.hand.map(c => `<p>${TEXT[c.id].name} <b>${TEXT[c.id].cost}</b></p>`).join('')}</div>`;
+  const C = U.chain.slice(-9), n0 = U.chain.filter(c => c.id).length;
+  h += `<div id="chain" class="${U.turn === 'A' ? 'you' : 'him'}"><div class="ct">${U.turn === 'A' ? 'YOUR TURN' : 'HIS TURN'}</div>${C.map(c => `<div class="st"><div class="pic" style="${c.hide ? '' : `background-image:url(${artOf(c.id || 'hip-escape')})`}">${c.hide ? '?' : ''}</div><b>${c.hide ? c.hint : c.name}</b><em class="${c.c || ''}">${c.r || ''}</em></div>`).join('')}${n0 ? `<div class="sum"><b>${U.chain.reduce((a, c) => a + (c.d || 0), 0)}</b> damage<br>${n0} card${n0 > 1 ? 's' : ''}</div>` : ''}</div>`;
+  if (ask) h += askBox(s, f, can);
+  if (mine && s.phase === 'pick') {
+    const p = s.pend, src = u => ['hand', 'disc', 'pile'].map(k => f[k].find(c => c.u === u)).find(Boolean);
+    h += `<div id="pick"><h2>${{ throw: 'Throw away what you do not need', kick: 'Take any kick', disc: 'Take any card back' }[p.kind]}</h2><div class="row">${p.from.map(u => face(s, 'A', src(u), { live: true, attr: 'data-pick="1"' })).join('')}</div>${p.done ? '<button data-o="done">Done: draw</button>' : ''}</div>`;
+  }
+  // the buttons that are not cards
+  const main = mine && s.phase === 'main', B = (o, t, n, tip) => `<button data-o="${o}" ${can(o) && main ? '' : 'disabled'} data-tip="${esc(tip)}">${t} <b>${n}</b></button>`;
+  h += '<div id="acts">';
+  if (f.t.cradle) h += B('uncradle', 'Break the cradle', f.t.cradle, 'You cannot play a card until you do.');
+  else if (s.ground) h += top(s, 'A') ? B('letup', 'Let him up', 0, 'Back to the feet at mid range.') : B('getup', 'Get up', getupCost(s, 'A'), 'He may hang on (1 breath, half the time) or sprawl.');
+  else if (s.clinch) h += B('break', 'Break free', 2 + f.dead, 'Out of the clinch, back to mid range.');
+  else h += B('in', 'Step in', stepCost(s, 'A'), 'One range closer.') + B('out', 'Step out', stepCost(s, 'A'), 'One range back. Takedowns and most punches do not reach long range.');
+  h += `<button id="stop" data-o="end" ${main ? '' : 'disabled'}>End turn<small>${main ? `keep ${f.breath} breath to defend with` : ask ? 'answer him first' : U.turn === 'B' ? 'his turn' : ''}</small></button></div>`;
+  // the hand
+  const H = f.hand, n = H.length, W = n <= 7 ? 252 : 214, gap = Math.min(W + 12, (1880 - W) / Math.max(1, n - 1)), x0 = 960 - (gap * (n - 1) + W) / 2;
+  h += `<div id="hand" class="${ask ? 'asking' : ''}">${H.map((c, i) => { const ok = opts.some(o => (o.k === 'answer' || o.k === 'card') && o.u === c.u); return face(s, 'A', c, { peek: s.phase === 'main' && s.turn === 'A' ? peek(s, 'A', c) : null, live: ok, off: !ok, attr: `style="left:${(x0 + i * gap).toFixed(0)}px;width:${W}px"` }); }).join('')}</div>`;
+  h += `<div id="piles">${f.pile.length} cards to draw, ${f.disc.length} used, hand of ${handMax(s, f)}</div>`;
+  return h + `<div id="top"><button data-sys="speed">Speed ${U.speed}x</button><button data-sys="rules">How it plays</button><button data-sys="quit">Leave</button></div>`;
+}

@@ -1,0 +1,69 @@
+// Bots. `quick` plays by simple rules (used inside the search); `think` tries every move it may make, plays the rest of his turn and the
+// other man's next turn out with `quick` on shuffled unknown cards, and keeps the best. It never looks at cards it could not know.
+import { options, act, clone, other, actor, top, under, isStrike, kindOf, where, coverCost } from './fight.mjs';
+import { CARDS } from './cards.mjs';
+import { makeRng, shuffle } from './rng.mjs';
+
+export const score = (s, w) => { // how good a position is for w, in points of health
+  const f = s.f[w], v = s.f[other(w)]; if (s.over) return s.over.w === w ? 200 : s.over.w ? -200 : 0;
+  let n = f.hp - v.hp + 0.3 * (f.breath - v.breath) + 0.9 * (v.dead - f.dead) + 1.3 * (v.wind - f.wind) + 0.28 * ((v.lock ** 2) - (f.lock ** 2)) + 0.15 * (f.hand.length - v.hand.length);
+  if (s.ground) { const m = top(s, w) ? 1 : -1, t = s.f[s.ground.top], g = ground(t) - ground(s.f[other(s.ground.top)]) * 0.5; n += m * (1 + 1.4 * ['guard', 'side', 'mount', 'back'].indexOf(s.ground.place) + g); }
+  return n;
+};
+const ground = f => (f.art === 'wres' ? 4 : f.art === 'bjj' ? 5 : 0);
+
+export function quick(s, rng) {
+  const o = options(s), w = actor(s), f = s.f[w]; if (o.length === 1) return o[0];
+  if (s.phase === 'pick') return s.pend.done ? (rng.int(2) ? o[o.length - 1] : o[0]) : o[rng.int(o.length)];
+  if (s.phase === 'answer') {
+    const a = o.filter(x => x.k === 'answer'), p = s.pend;
+    if (p.kind === 'feint') return rng.int(2) ? o[0] : o[o.length - 1];
+    if (a.length && (p.paid >= 2 || p.kind === 'hold' || p.kind === 'shot' || rng.int(3) === 0)) return a[rng.int(a.length)];
+    const h = o.find(x => x.k === 'hard'); if (h && f.breath >= 4 && rng.int(3) === 0) return h;
+    const c = o.find(x => x.k === 'cover'); if (c && (p.paid >= 2 || p.kind === 'hold' || f.breath >= 5)) return c;
+    return o[o.length - 1];
+  }
+  let best = null, bs = -1e9;
+  for (const x of o) {
+    let n = 0;
+    if (x.k === 'card') {
+      const c = f.hand.find(h => h.u === x.u), d = CARDS[c.id], k = kindOf(s, w, c);
+      n = d.type === 'Attack' ? 5 : d.type === 'Power' ? 3 : 4;
+      if (d.type === 'Attack') n += f.breath >= 3 ? 1 : -3;
+      if (k === 'shot' && f.art === 'box') n -= 2;
+      if (c.id === 'breathe-behind-the-jab') n = f.t.landed * 2 + (f.breath < 3 ? 2 : -2);
+      if (c.id === 'deep-breath') n = f.breath <= 3 ? 6 : 0; if (c.id === 'second-wind') n = f.breath >= 4 && f.breath <= 6 ? 7 : -5;
+      if (c.id === 'corner-advice') n = 1; if (c.id === 'jab') n += 1.5; if (c.id === 'level-change') n = 6;
+    } else if (x.k === 'in') n = !s.ground && s.range === 'long' ? 4 : f.hand.some(c => ['lead-hook', 'body-hook', 'uppercut', 'liver-shot', 'trip', 'armbar', 'body-lock', 'short-knee'].includes(c.id)) ? 3.2 : 0;
+    else if (x.k === 'getup') n = f.art === 'bjj' ? 1 : 5.5; else if (x.k === 'uncradle') n = 5; else if (x.k === 'break') n = s.clinch === w ? -3 : 2.5;
+    else if (x.k === 'letup') n = ['box', 'kick'].includes(f.art) ? 2 : -5; else if (x.k === 'out') n = -2; else if (x.k === 'end') n = f.breath <= 2 ? 3 : 1;
+    n += rng.float() * 2.5; if (n > bs) { bs = n; best = x; }
+  }
+  return best;
+}
+// cards w cannot know (the other man's hand, both piles) are dealt again
+export function hide(s, w, rng) {
+  const o = s.f[other(w)], f = s.f[w]; s.rng = rng.u32(); shuffle(s, f.pile);
+  if (!f.reading) { const n = o.hand.length, all = shuffle(s, [...o.hand, ...o.pile]); o.hand = all.slice(0, n); o.pile = all.slice(n); } else shuffle(s, o.pile);
+}
+export function think(s, rng, { n = 14, horizon = 2 } = {}) {
+  const o = options(s); if (o.length === 1) return o[0];
+  const w = actor(s), seen = new Set(), tries = [];
+  for (const x of o) { if (x.k === 'letup' && !['box', 'kick'].includes(s.f[w].art)) continue;   // a grappler never gives the top away
+    const c = x.u !== undefined ? ['hand', 'disc', 'pile'].map(k => s.f[w][k].find(h => h.u === x.u)).find(Boolean) : null, key = c ? x.k + c.id + (c.up ? '+' : '') + (c.off ?? '') : x.k; if (!seen.has(key)) { seen.add(key); tries.push({ x, sum: 0 }); } }
+  if (tries.length === 1) return tries[0].x;
+  for (let i = 0; i < n; i++) {
+    const base = clone(s); hide(base, w, rng); const seed = rng.u32(), bn = turnKey(base);
+    for (const t of tries) {
+      const c = clone(base), r = makeRng(seed ^ (i * 7919)); act(c, t.x);
+      let guard = 0; while (!c.over && turnKey(c) < bn + horizon && guard++ < 90) act(c, quick(c, r));
+      t.sum += score(c, w);
+    }
+  }
+  // a man who waits a whole turn out makes a dull fight: he needs a good reason to play nothing
+  if (s.phase === 'main' && !s.f[w].t.cards) for (const t of tries) if (t.x.k === 'end') t.sum -= IDLE * n;
+  return tries.reduce((a, b) => (b.sum > a.sum ? b : a)).x;
+}
+const IDLE = 2.5;
+const turnKey = s => s.round * 100 + s.n;
+export const random = (s, rng) => { const o = options(s); return o[rng.int(o.length)]; };
