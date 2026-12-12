@@ -35,6 +35,18 @@ static func _int_tree(value):
 		return int(value)
 	return value
 
+static func num(data: Dictionary, key: String) -> int:
+	if not data.has(key):
+		return 0
+	var value = data[key]
+	if value == null or (typeof(value) == TYPE_BOOL and not value):
+		return 0
+	if (typeof(value) == TYPE_INT or typeof(value) == TYPE_FLOAT) and value == 0:
+		return 0
+	if typeof(value) == TYPE_STRING and value == "":
+		return 0
+	return int(value)
+
 static func new_fight(a: Dictionary, b: Dictionary, seed: int, rules: Dictionary = {}) -> Dictionary:
 	var r: Dictionary = rules_data()
 	for key in rules:
@@ -138,14 +150,14 @@ static func mark(s: Dictionary, w: String, key: String, n: int) -> int:
 static func add_lock(s: Dictionary, on: String, n: int, why: String) -> void:
 	var f: Dictionary = s.f[on]
 	var by: Dictionary = s.f[other(on)]
-	if n > 0 and attr(by, "tech") >= 10 and not by.t.get("double", false):
+	if n > 0 and attr(by, "tech") >= 10 and int(by.t.get("double", 0)) == 0:
 		by.t.double = 1
 		n *= 2
 	var before: int = int(f.lock)
 	f.lock = clampi(before + n, 0, int(s.R.lock))
 	if f.lock != before:
 		log(s, {"t":"lock","w":on,"n":int(f.lock) - before,"at":f.lock,"why":why})
-	if f.lock > before and s.R.lockScore:
+	if f.lock > before and int(s.R.lockScore) != 0:
 		by.ctrl += (int(f.lock) - before) * int(s.R.lockScore)
 	if f.lock >= s.R.lock:
 		finish(s, other(on), "tap")
@@ -179,7 +191,7 @@ static func up(s: Dictionary, w: String) -> void:
 		log(s, {"t":"ground","w":w,"place":PLACES[i],"why":"up"})
 
 static func finish(s: Dictionary, w, how: String) -> void:
-	if not s.over:
+	if s.over == null:
 		s.over = {"w":w,"how":how,"round":s.round}
 		s.phase = "over"
 		s.pend = null
@@ -261,17 +273,17 @@ static func start_turn(s: Dictionary, w: String) -> void:
 	f.matReturn = false
 	f.reading = false
 	log(s, {"t":"turn","w":w,"n":s.n})
-	if f.cut:
+	if int(f.cut) != 0:
 		hurt(s, w, int(f.cut), "head", "cut")
-		if s.over:
+		if s.over != null:
 			return
 	var keep: int = 2 if has(f, "In the Pocket") else 0
 	if f.rhythm > keep:
 		f.rhythm = keep
 	if opponent.lock > 0 and not has(f, "Spider"):
 		add_lock(s, other(w), -1, "slack")
-	if s.n > 1 or not s.R.slowStart:
-		var breath: int = int(s.R.back) + step2(attr(f, "cond")) - int(f.wind) - int(nx.get("lessBreath", 0)) - (int(s.R.under) if under(s, w) else 0) + (2 if under(s, w) and has(f, "Comfortable Down There") else 0) + (1 if top(s, w) and f.powers.get("hips", 0) else 0)
+	if s.n > 1 or int(s.R.slowStart) == 0:
+		var breath: int = int(s.R.back) + step2(attr(f, "cond")) - int(f.wind) - int(nx.get("lessBreath", 0)) - (int(s.R.under) if under(s, w) else 0) + (2 if under(s, w) and has(f, "Comfortable Down There") else 0) + (1 if top(s, w) and int(f.powers.get("hips", 0)) != 0 else 0)
 		gain(s, w, maxi(0, breath), "turn")
 	var want: int = hand_max(s, f) + (1 if top(s, w) and has(f, "Mat Boss") else 0) + int(nx.get("cards", 0))
 	draw(s, w, want - f.hand.size(), true)
@@ -279,11 +291,11 @@ static func start_turn(s: Dictionary, w: String) -> void:
 static func end_turn(s: Dictionary, why: String) -> void:
 	var w: String = s.turn
 	var f: Dictionary = s.f[w]
-	if s.over:
+	if s.over != null:
 		return
 	for c in f.hand:
 		c.erase("off")
-	if s.R.fresh:
+	if int(s.R.fresh) != 0:
 		var kept: Array = []
 		var discarded: Array = []
 		for c in f.hand:
@@ -297,7 +309,7 @@ static func end_turn(s: Dictionary, why: String) -> void:
 		f.next.cards = 2
 	if f.t.get("empty", false):
 		f.breath = 0
-	if s.fence and s.fence.by == w:
+	if s.fence != null and s.fence.by == w:
 		var old_turns: int = int(s.fence.turns)
 		s.fence.turns = old_turns - 1
 		if old_turns <= 0:
@@ -319,7 +331,10 @@ static func hurt(s: Dictionary, w: String, n: int, zone: String, why: String) ->
 	f.hp = maxi(0, int(f.hp) - n)
 	log(s, {"t":"hurt","w":w,"n":n,"zone":zone,"hp":f.hp,"why":why})
 	if f.hp <= 0:
-		finish(s, other(w), "legs" if zone == "legs" else "body" if zone == "body" else "ko")
+		var how: String = "ko"
+		if zone == "legs": how = "legs"
+		elif zone == "body": how = "body"
+		finish(s, other(w), how)
 
 static func where(s: Dictionary, w: String) -> String:
 	if top(s, w): return "top"
@@ -338,16 +353,16 @@ static func cost(s: Dictionary, w: String, c: Dictionary) -> int:
 	if d.type != "Attack":
 		return maxi(0, n - 1) if w == s.turn and int(f.t.cards) == 0 and attr(f, "speed") >= 10 else maxi(0, n)
 	if k == "shot":
-		n -= int(f.t.get("shotOff", 0)) + (1 if s.fence and s.fence.by == w else 0) - mini(int(f.dead), int(s.R.deadShot))
+		n -= num(f.t, "shotOff") + (1 if s.fence != null and s.fence.by == w else 0) - mini(int(f.dead), int(s.R.deadShot))
 	if k == "kick" and f.t.get("kickFree", false):
 		n = 0
 	if (k == "knee" or k == "elbow") and s.clinch == w and f.get("thai", false):
 		n -= 1
-	if k == "punch" and f.t.get("free", 0):
+	if k == "punch" and num(f.t, "free") != 0:
 		n = 0
 	if k == "punch" and has(f, "Every Third Punch") and int(f.t.landed) % 3 == 2:
 		n -= 1
-	if k == "hold" and s.ground and s.ground.place == "back" and top(s, w):
+	if k == "hold" and s.ground != null and s.ground.place == "back" and top(s, w):
 		n -= 1
 	n += int(f.t.get("dear", 0))
 	if has(f, "Two Worlds") and d.art != f.art and d.art != "any" and not f.t.get("second", false):
@@ -364,7 +379,7 @@ static func blocked(s: Dictionary, w: String, c: Dictionary):
 	var d: Dictionary = _cards().card_data(c.id)
 	if d.type == "Answer":
 		return "An answer. Keep it for his turn."
-	if f.t.get("cradle", 0):
+	if int(f.t.get("cradle", 0)) != 0:
 		return "He holds you in the cradle. Break it first."
 	if d.type == "Attack" and f.t.get("calm", false):
 		return "You are catching your breath: play another card first."
@@ -383,7 +398,7 @@ static func getup_cost(s: Dictionary, w: String) -> int:
 	var f: Dictionary = s.f[w]
 	var room: int = int(f.t.get("room", 0))
 	var lock_cost: int = int(s.R.lockUp) * ceili(float(f.lock) / 2.0)
-	return maxi(1, -room + int(s.R.getup) + int(f.dead) + mini(int(s.R.worse), place(s)) + (1 if s.f[other(w)].powers.get("hips", 0) else 0) + (1 if s.fence else 0) + lock_cost)
+	return maxi(1, -room + int(s.R.getup) + int(f.dead) + mini(int(s.R.worse), place(s)) + (1 if int(s.f[other(w)].powers.get("hips", 0)) != 0 else 0) + (1 if s.fence != null else 0) + lock_cost)
 
 static func letup_cost(s: Dictionary, w: String) -> int:
 	return int(s.R.lockUp) * ceili(float(s.f[w].lock) / 2.0)
@@ -425,7 +440,7 @@ static func answer_why(s: Dictionary, w: String, c: Dictionary):
 
 static func hold_pct(s: Dictionary, hard: bool, p: Dictionary = {}) -> int:
 	var pending: Dictionary = p if not p.is_empty() else s.pend
-	var base: int = int(s.R.fightShot) + (int(s.R.deadStuff) if s.f[pending.by].dead else 0) if pending.kind == "shot" else int(s.R.hang)
+	var base: int = int(s.R.fightShot) + (int(s.R.deadStuff) if int(s.f[pending.by].dead) != 0 else 0) if pending.kind == "shot" else int(s.R.hang)
 	return mini(95, base + (int(s.R.hard) if hard else 0))
 
 static func cover_cost(s: Dictionary, p: Dictionary = {}) -> int:
