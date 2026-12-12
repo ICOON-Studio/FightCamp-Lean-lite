@@ -9,7 +9,7 @@
 ["Body Hook",1,2,"Attack","close","2 to the body. He is Winded (1).","2 to the ribs. Winded (1).","Liver Shot, Uppercut","Winded (2)."],
 ["Breathe Behind the Jab",1,0,"Boost","any","+1 breath, and +1 for every punch that landed this turn (up to +5).","The same on the ground.","A long combination. Play it late, not first.","Also draw a card."],
 ["Shoulder Feint",1,0,"Boost","any","He must spend 1 breath now, or he cannot answer your next punch.","Fake the pass: the same for your next ground card.","Overhand, Uppercut","Costs him 2 breath."],
-["Slip",1,1,"Answer","-","Stops a head punch. Clean: his turn ends and your first punch next turn is free.","Frame: stops a ground punch.","Overhand, One-Two","Also stops head kicks."],
+["Slip",1,1,"Answer","-","Stops a head punch. Clean: his turn ends and your first punch next turn is free.","Frame: stops a punch or an elbow on the ground.","Overhand, One-Two","Also stops head kicks."],
 ["High Guard",1,1,"Answer","-","Takes 3 off any hit to the head, and his turn goes on.","The same.","Keeps you alive when you cannot read him","Takes 4 off, head or body."],
 ["One-Two",0,1,"Boost","any","Take your last Jab and your last Cross back from the discard pile into your hand.","The same.","Jab, Cross, Breathe Behind the Jab","Costs 0."],
 ["Uppercut",0,3,"Attack","close","4 to the head. If he is Winded his hands are low: he cannot answer it.","Elbow from the top: 3.","Body Hook","5 to the head."],
@@ -80,7 +80,7 @@
 ["Flying Knee",0,4,"Attack","mid","6 to the head. If he shot a takedown on his last turn it cannot be stopped.","-","Against wrestlers","7 to the head."]]}],
 "perks":[
 ["In the Pocket","Boxing","Keep 2 Rhythm from one turn to the next.","Makes Lead Hook and Counter Right dangerous from your first card"],
-["Every Third Punch","Boxing","Every third punch you land in a turn costs 2 less.","Long combinations"],
+["Every Third Punch","Boxing","Every third punch you land in a turn costs 1 less.","Long combinations"],
 ["Body Snatcher","Boxing, Kickboxing","Every hit to the body takes 1 breath from him and gives it to you.","Body Hook, Roundhouse"],
 ["Chopping Wood","Kickboxing","Dead Leg never heals between rounds.","A plan over three rounds"],
 ["Sniper","Kickboxing","Your first kick each turn from long range cannot be answered.","Teep, Superman Punch"],

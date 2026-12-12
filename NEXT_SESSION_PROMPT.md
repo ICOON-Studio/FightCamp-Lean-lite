@@ -2,37 +2,45 @@
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 
 ## METHOD lines (quote them in the first message)
-- THE FIGHT IS BEING REDESIGNED (his "redesign the fight ... i am not satisfied with the current mechanisms"): ops/research/FIGHT_REDESIGN_SCOPE_S617.md.
-  No new card, number, synergy, perk or art in the OLD fight (proto/mmaduel, scripts/rules/mmaduel); only a fault he meets while playing it.
-- PLAY IT YOURSELF FIRST (his "you need to play it through yourself to find these mistakes"): whole bouts on the real screen
-  (tools/play_through.gd + tools/play_sheets.py; the built .exe by hand: tools/hidden_play.py) before any build goes to him.
-- "grill me when you are unsure": ask him with AskUserQuestion, plain words, 2-4 options, the pick first.
+- THE FIGHT IS REDESIGNED AND PLAYABLE (TEST 3.0, proto/mmaduel/fight2): ops/research/FIGHT_REDESIGN_SCOPE_S617.md. No new card, number, synergy,
+  perk or art in the OLD fight (proto/mmaduel/engine, scripts/rules/mmaduel); only a fault he meets while playing it.
+- PLAY IT YOURSELF FIRST (his "you need to play it through yourself to find these mistakes"): whole bouts by hand on the page before he gets a version.
+  Playing found what 500 checks did not: two turns on your back with nothing to play, a knocked-down man standing up again.
+- "grill me when you are unsure": AskUserQuestion, plain words, 2-4 options, the pick first.
 - ONE AREA: "The card fight". Practice, the run map, the arts, the menu film, the clinch wait for his word.
 - GO 3D (Q-456); no correction layer in scripts/fight3d. THE NAME: Puncher's Chance.
 
 ## WHERE IT STANDS
-- .exe v0.609.33 (12 Dec 07:43) and the online page. Fixed: his turn plays (MDChunk), takedowns stay down, the log always open, men on the canvas
-  (GrappleSeat), Follow Down's words. His saved rules are TEST 2.0: the grip rule he approved is on TEST 2.1 only - tell him if he asks.
-- docs/fight2/: the new fight's 61 cards, 14 perks, 5 attributes (cards.json is the source, make.py builds index.html). His page:
-  https://claude.ai/artifact/1fvoqQV2NGHLPpB5r8nKK4 (slug 056f6c5d-bf38-4a70-804a-07e2926931b7). He marks keep / change / out and pastes his corrections.
+- TEST 3.0: http://127.0.0.1:8797/mmaduel/fight2/web/index.html (green button on the board), online under /mmaduel/fight2/web/index.html on the test site.
+  Boxer v Wrestler, both ways round; a fighter you make (3 won cards from any style, 6 points, 1 perk).
+- He approved the 61 cards ("Fine as is, build it"). Ten were changed after measuring and playing: Slip, One-Two, Overhand, Double Leg, Single Leg, Ground and Pound,
+  Grind, Pass, Mat Return, Heavy Hips; the perk Every Third Punch (1 breath off); Power +1 every 3 points, Fight IQ +1 card every 4.
+- Rules added while playing it by hand: a fresh hand every turn (unused answers stay), an all-out defence for 3 breath, getting up at most 4 (5 under Heavy Hips),
+  no breath back on the first turn of a round. A man on 0 breath against a grappler can lose 16 in one turn: watch what he says about that.
+- .exe v0.609.33 still plays the OLD fight.
+
+## HOW IT IS BUILT (all in proto/mmaduel/fight2)
+- docs/fight2/cards.json = the words; `python docs/fight2/make.py` writes the list page AND engine/cards_text.mjs. engine/cards.mjs = what each card does.
+- engine/fight.mjs = the flow: `options(s)`, `act(s, o)`; plain JSON state with its own RNG; every number in `R`. engine/peek.mjs = what a card would do
+  now and what it does for the others (by playing it on a copy). engine/bots.mjs = quick / think (never looks at hidden cards).
+- Checks: node check_cards.mjs, check_build.mjs, check_flow.mjs. Read a bout: node show.mjs box wres 3.
+- Bench, 5 cores, 20-90 s: node lab.mjs vs|add|out box wres 100 '{"rule":value}' . `add` = what one card / perk / number is worth.
+- Page: ?go=1&me=box|wres&seed=N&auto=1&fast=1.
 
 ## DO FIRST
-1. His corrections: put them into docs/fight2/cards.json, rebuild, republish the same page, show him what changed.
-2. FIGHT2 engine + a plain test page, Boxer v Wrestler: breath, one card at a time, answers card by card, marks, two-faced cards. A one-rep trial
-   first (the scope's feedback loops), play whole bouts yourself, then give it to him.
-3. Arena (free seat): NWMAP1 and RUNPROBE2 were never collected (chats 01a2649f-830b-7ec2-ae0f-86627fa6d6cd, 01a2651e-2d7b-7d5e-9089-e035a66a4262; no
-   branch seen under their ids on 12 Dec). Both measure the OLD fight: read them for ideas only.
+1. His play of TEST 3.0: every fault he names, fixed the same hour, then played again.
+2. Kickboxer and BJJ: the cards work, the balance does not (before tuning: Kickboxer beat the others 75-90 %, BJJ won 0-7 %). Tune with lab.mjs, play by hand,
+   then open them on the fighter screen (web/screens.mjs WHO, builds.mjs). The Kickboxer has no kick pictures but low kick and teep.
+3. A short run: 4 bouts, after each win 1 of 3 cards / one made stronger (the upgrades work: up) / one thrown out, points, a perk every third level.
+4. The .exe: port fight.mjs + cards.mjs to GDScript with golden traces; MDBeatList / MDChunk already take one card at a time.
 
 ## PARKED (not lost)
-- PRACTICE3, branch practice3 (pushed): walking 1.5-2.2 m a second (was 0.35), punches on the click with the legs carrying him in (FreeLunge), the
-  dummy at full speed. Not done: the standing foot slides 0.2-0.7 m a second while walking (the join into each step), circling drifts.
-  Also asked there: the takes panel (T) shows every old motion file - list only the moves the game plays, in plain names.
-- MENUFILM2 (branch menufilm2), FENCEFIX1 (foot through the wire), CIFIX1 (CI import times out), PROPCARDS1 / ONETWO2 / ARTDECKS1 / clinch: into the new fight.
-- The old fight, measured 12 Dec: cardaudit1 rows E:/FightCamp/wt_tmp/CARDAUDIT1, GRIP2 rows E:/FightCamp/wt_tmp/GRIP2.
+- PRACTICE3 (branch practice3, pushed): walking speed, punches on the click, the dummy at full speed; the standing foot still slides. The takes panel (T)
+  shows every old motion file: list only the moves the game plays, in plain names.
+- MENUFILM2 (branch menufilm2), FENCEFIX1 (foot through the wire), CIFIX1 (CI import times out). Arena NWMAP1 / RUNPROBE2 measure the old fight: ideas only.
 
-## TRAPS (S617)
-- The screen plays the log in pieces, one up to each question: a test that cuts bouts by whole turns cannot see it (tests/md_chunk_test.gd does).
-- Removing animation tracks renumbers those after them: remove all, then add.
-- A cleaned GrappleMap copy can hold hand offsets (pos_244: 17 cm up / down); MDGround.RAW plays the map's own.
-- The Bash tool is refused when a command starts with ls / cat (a hook rewrites it): use Read / Grep or lead with another command.
+## TRAPS
+- A Bash call over ~25 KB is refused on Windows: write files with the Write tool. A call sent beside one a hook rewrites (ls, cat) is refused: send it alone.
+- The browser pane: navigate and the first script in separate calls; a script there has 30 s.
+- Online publish: 8 s of reading now (one git call), the push is the slow part.
 - The nightly run of 12 Dec was cut by a Windows restart; read ops/AgentComms/nightly/latest.txt for 13 Dec.

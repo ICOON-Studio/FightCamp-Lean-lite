@@ -1,6 +1,6 @@
 // Every card does what its text on the approved page says, on the feet and on the ground, and its stronger version too.
 // node proto/mmaduel/fight2/engine/check_cards.mjs   (exit 1 on any miss; each card must be touched at least once)
-import { newFight, act, options, cost, blocked, CARDS } from './api.mjs';
+import { newFight, act, options, cost, blocked, getupCost, CARDS } from './api.mjs';
 import { deckOf, START } from './decks.mjs';
 import { TEXT } from './cards_text.mjs';
 let n = 0, bad = 0; const seen = new Set();
@@ -36,7 +36,8 @@ hit('lead-hook', 2, CL); hit('lead-hook', 4, { ...CL, pre: s => { s.f.A.rhythm =
 eq(hit('body-hook', 2, CL).f.B.wind, 1, 'body hook winds'); eq(hit('body-hook', 2, UN).f.B.wind, 1, 'body hook from underneath'); eq(hit('body-hook', 2, CL, true).f.B.wind, 2, 'body hook+');
 { const s = set({ breath: 2 }); s.f.A.t.landed = 3; go(s, 'breathe-behind-the-jab'); eq(s.f.A.breath, 6, 'breathe: 1 + 3'); const z = set({ breath: 1 }); z.f.A.t.landed = 9; go(z, 'breathe-behind-the-jab'); eq(z.f.A.breath, 6, 'breathe: up to 5'); }
 { const s = set({ range: 'mid' }); go(s, 'shoulder-feint'); eq(options(s).map(x => x.k), ['pay', 'take'], 'feint asks him'); act(s, { k: 'take' }); give(s, 'B', 'sprawl'); go(s, 'overhand'); eq([hp(s), s.phase], [6, 'main'], 'overhand after a feint he ignored: sure crit, no answer'); const z = set(); go(z, 'shoulder-feint', true); act(z, { k: 'pay' }); eq(z.f.B.breath, 8, 'feint+ costs him 2'); go(z, 'jab'); eq(z.phase, 'answer', 'he paid, so he may answer'); }
-{ let r = def('jab', 'slip'); eq([r.can, r.s.turn, hp(r.s, 'A')], [true, 'A', 0], 'slip ends his turn'); const c = give(r.s, 'A', 'cross'); eq(cost(r.s, 'A', c), 0, 'first punch free after a slip'); act(r.s, { k: 'card', u: c.u }); take(r.s); eq(cost(r.s, 'A', give(r.s, 'A', 'cross')), 3, 'only the first one'); r = def('body-hook', 'slip', CL); ok(!r.can, 'slip does not stop a body punch'); ok(def('head-kick', 'slip', {}, true).can, 'slip+ stops a head kick'); ok(!def('head-kick', 'slip').can, 'slip does not stop a head kick'); ok(def('ground-and-pound', 'slip', UN).can, 'slip is a frame on the ground'); }
+{ const s = set(UN); go(s, 'shoulder-feint'); act(s, { k: 'take' }); go(s, 'liver-shot'); eq([s.phase, hp(s)], ['main', 3], 'the fake works on the ground too, for any hit'); }
+{ let r = def('jab', 'slip'); eq([r.can, r.s.turn, hp(r.s, 'A')], [true, 'A', 0], 'slip ends his turn'); const c = give(r.s, 'A', 'cross'); eq(cost(r.s, 'A', c), 0, 'first punch free after a slip'); act(r.s, { k: 'card', u: c.u }); take(r.s); eq(cost(r.s, 'A', give(r.s, 'A', 'cross')), 3, 'only the first one'); r = def('body-hook', 'slip', CL); ok(!r.can, 'slip does not stop a body punch'); ok(def('head-kick', 'slip', {}, true).can, 'slip+ stops a head kick'); ok(!def('head-kick', 'slip').can, 'slip does not stop a head kick'); ok(def('ground-and-pound', 'slip', UN).can, 'slip is a frame on the ground'); ok(def('double-leg', 'slip', { ground: ['B', 'mount'] }).can, 'and stops an elbow from mount'); }
 { let r = def('cross', 'high-guard'); eq([hp(r.s, 'A'), r.s.turn], [0, 'B'], 'high guard takes 3 off, his turn goes on'); r = def('body-hook', 'high-guard', CL); ok(!r.can, 'high guard is for the head'); r = def('body-hook', 'high-guard', CL, true); ok(r.can, 'high guard+ covers the body'); r = def('flying-knee', 'high-guard', { breath: 10 }, true); eq(hp(r.s, 'A'), 2, 'high guard+ takes 4 off'); }
 { const s = set({ breath: 9 }); go(s, 'jab'); take(s); s.f.A.hand = []; go(s, 'cross'); take(s); go(s, 'one-two'); eq(s.f.A.hand.map(c => c.id).sort(), ['cross', 'jab'], 'one-two brings them back'); price('one-two', 0, {}, null, true); }
 hit('uppercut', 4, CL); hit('uppercut', 5, CL, true); hit('uppercut', 3, G); { const s = set(CL); s.f.B.wind = 1; go(s, 'uppercut'); eq([s.phase, hp(s)], ['main', 4], 'uppercut on a winded man cannot be answered'); }
@@ -93,5 +94,9 @@ hit('ground-and-pound', 2, CL); hit('ground-and-pound', 4, G); hit('ground-and-p
 { const s = hit('superman-punch', 4, { range: 'long' }); eq(s.range, 'close', 'superman punch'); price('superman-punch', 1, { range: 'long' }, x => { x.f.A.t.kicked = true; }); no('superman-punch', {}, 'from mid'); }
 { const s = hit('dirty-boxing', 2, { ...CL, clinch: 'A' }); eq(s.f.A.rhythm, 1, 'dirty boxing counts'); hit('dirty-boxing', 3, { ...CL, clinch: 'B' }, true); no('dirty-boxing', CL, 'outside the clinch'); }
 hit('flying-knee', 6); { const s = set(); s.f.B.shotLast = true; go(s, 'flying-knee', true); eq([s.phase, hp(s)], ['main', 7], 'flying knee v a man who shot'); }
+// ---- the turn ----
+{ const s = set(); for (const id of ['jab', 'cross', 'slip', 'high-guard', 'sprawl']) give(s, 'A', id); act(s, { k: 'end' }); eq([s.f.A.hand.map(c => c.id), s.f.A.disc.length], [['slip', 'high-guard', 'sprawl'], 2], 'a fresh hand every turn, the answers stay'); }
+{ for (const [pl, n2] of [['guard', 3], ['side', 4], ['mount', 4], ['back', 4]]) eq(getupCost(set({ ground: ['B', pl] }), 'A'), n2, 'getting up from ' + pl); }
+{ const s = set(); s.turn = 'B'; s.f.B.t = { cards: 0 }; const a = give(s, 'B', 'double-leg'); s.R.hard = 100; act(s, { k: 'card', u: a.u }); ok(options(s).some(x => x.k === 'hard'), 'everything into a takedown'); act(s, { k: 'hard' }); eq([s.ground, s.f.A.breath], [null, 5], 'it costs 3'); }
 for (const id of Object.keys(CARDS)) ok(seen.has(id), id + ' is never tested');
 console.log(bad ? `FAIL: ${bad} of ${n} checks wrong` : `PASS: ${n} checks, 61 cards`); process.exit(bad ? 1 : 0);

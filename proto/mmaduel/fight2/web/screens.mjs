@@ -66,10 +66,10 @@ export function rulesPanel(host) {
   if (!h) { h = document.createElement('div'); h.id = 'screen2'; host.parentElement.appendChild(h); }
   h.innerHTML = `<div class="scr rules"><h1>How it plays</h1><div class="rg">
   <div><h3>Breath is everything</h3><p>Cards cost breath. You get 5 back at the start of your turn, 3 when you are underneath, and hold up to 10. What you leave is what you defend with.</p></div>
-  <div><h3>One card at a time</h3><p>Play a card, see what it does, play the next. Point at a card: the cards it would make better light up and say how.</p></div>
+  <div><h3>One card at a time</h3><p>Play a card, see what it does, play the next. Point at a card: the cards it would make better light up and say how. Every turn you get a fresh hand; unused answer cards stay.</p></div>
   <div><h3>He answers</h3><p>He can cover up for 1 breath: the hit is 1 softer, but your card still does what it does. An answer card stops it, and a clean stop ends your turn.</p></div>
   <div><h3>His turn</h3><p>You see where it is going and what he paid for it. Use an answer card, cover up, or take it and keep your breath.</p></div>
-  <div><h3>The ground</h3><p>Guard, side, mount: every step up makes ground hits 1 harder. Getting up costs 3 breath, more from a worse place, and he may hang on.</p></div>
+  <div><h3>The ground</h3><p>Guard, side, mount: every step up makes ground hits 1 harder. Getting up costs 3 breath, 4 from a worse place than guard, and he may hang on.</p></div>
   <div><h3>Winning</h3><p>Empty his health, or win the rounds. A round goes to the man who did more damage and spent more time on top. 9 or more to the head in one turn drops a man.</p></div></div><button data-x="1">Close</button></div>`;
   h.onclick = e => { if (e.target.closest('[data-x]')) h.innerHTML = ''; };
 }

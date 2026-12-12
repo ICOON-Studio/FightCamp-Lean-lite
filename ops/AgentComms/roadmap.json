@@ -6,14 +6,14 @@
   "id": "S617",
   "owner": "claude",
   "updated": "2026-12-12",
-  "summary": "S617 (12 Dec): he played v0.609.32 and found six faults in an hour. v0.609.33: his turn plays (every attack he was asked about had been shown as a miss before its result existed), a takedown no longer stands back up, the fight log always open, the men on the canvas (C611), Follow Down names the punch, GO is 1 s quicker - checked by playing whole bouts on the real screen and one turn in the built .exe. His 'redesign the fight' -> docs/fight2: 61 cards, 14 perks, 5 attributes on one page for his corrections (his picks: one card at a time, answer card by card, all four ways to shape the fighter, card list first). Measured: cardaudit1 (2-3 cards decide each fighter), GRIP2 (Pull Guard from the clinch only: BJJ 47 -> 20%). Practice parked on branch practice3.",
-  "last_working_commit": "66a77a0b6",
+  "summary": "S617 (12 Dec): he approved the card list ('Fine as is, build it') and the redesigned fight is playable as TEST 3.0 (proto/mmaduel/fight2, board button TRY TEST 3.0): breath is the only limit, one card at a time, answers card by card, Boxer v Wrestler, your own fighter (three won cards from any style, six points, one perk). All 61 cards, 14 perks and five numbers checked (462 + 43 checks, 300 random bouts). Measured level 4 Boxer v Wrestler 54-46, going first 50 %, good play about 90 % v careless play, about half of the bouts end by knockout or body shot for each man. Played by hand: one whole bout as the Boxer (lost in the last turn) and parts of three more; that found and fixed four faults 500 checks had not (no way out from underneath, dead hands, Slip refused against an elbow, the fake not working on the ground). Earlier the same day: .exe v0.609.33 (his turn plays, the log always open, the men on the canvas).",
+  "last_working_commit": "2e190d908",
   "verified_playable": "Builds/FightCamp.exe v0.609.33 (12 Dec 07:43), one turn played by hand in it",
-  "next_action": "FIGHT2, the redesigned fight: take his corrections to the card list (docs/fight2, https://claude.ai/artifact/1fvoqQV2NGHLPpB5r8nKK4), change cards.json, then build the engine and a plain test page, Boxer v Wrestler first (ops/research/FIGHT_REDESIGN_SCOPE_S617.md). Play whole bouts yourself before he gets it. Everything else stays stopped until he says so.",
-  "next_acceptance": "He plays the new fight on the test page.",
+  "next_action": "He plays TEST 3.0. Take his faults and wishes first, one at a time. Then Kickboxer and BJJ (their cards work, their balance does not: Kickboxer wins 75-100 %, BJJ 0-7 % against the others before tuning), then a short run of 4 bouts with a won card, an upgrade and points after each win, then the .exe on today's 3D.",
+  "next_acceptance": "He plays TEST 3.0 and says whether the fight is worth building on.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
-   "his hands on the rebuilt practice room (PRACTICE on the main menu, .exe v0.609.32)"
+   "his play of TEST 3.0 (the green button at the top of the board)"
   ]
  },
  "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
@@ -2782,7 +2782,7 @@
    "id": "S617",
    "date": "2026-12-12",
    "model": "Opus 5.5",
-   "summary": "S617 (12 Dec): he played v0.609.32 and found six faults in an hour. v0.609.33: his turn plays (every attack he was asked about had been shown as a miss before its result existed), a takedown no longer stands back up, the fight log always open, the men on the canvas (C611), Follow Down names the punch, GO is 1 s quicker - checked by playing whole bouts on the real screen and one turn in the built .exe. His 'redesign the fight' -> docs/fight2: 61 cards, 14 perks, 5 attributes on one page for his corrections (his picks: one card at a time, answer card by card, all four ways to shape the fighter, card list first). Measured: cardaudit1 (2-3 cards decide each fighter), GRIP2 (Pull Guard from the clinch only: BJJ 47 -> 20%). Practice parked on branch practice3."
+   "summary": "S617 (12 Dec): he approved the card list ('Fine as is, build it') and the redesigned fight is playable as TEST 3.0 (proto/mmaduel/fight2, board button TRY TEST 3.0): breath is the only limit, one card at a time, answers card by card, Boxer v Wrestler, your own fighter (three won cards from any style, six points, one perk). All 61 cards, 14 perks and five numbers checked (462 + 43 checks, 300 random bouts). Measured level 4 Boxer v Wrestler 54-46, going first 50 %, good play about 90 % v careless play, about half of the bouts end by knockout or body shot for each man. Played by hand: one whole bout as the Boxer (lost in the last turn) and parts of three more; that found and fixed four faults 500 checks had not (no way out from underneath, dead hands, Slip refused against an elbow, the fake not working on the ground). Earlier the same day: .exe v0.609.33 (his turn plays, the log always open, the men on the canvas)."
   }
  ],
  "blocked_on_operator": [],
@@ -7168,6 +7168,14 @@
     {
      "text": "New fight: full card list",
      "who": "claude"
+    },
+    {
+     "text": "His turn plays, log open",
+     "who": "claude"
+    },
+    {
+     "text": "The new fight: playable, TEST 3.0",
+     "who": "claude"
     }
    ],
    "now": [
@@ -7367,6 +7375,14 @@
     },
     {
      "text": "New fight: a page to play",
+     "who": "claude"
+    },
+    {
+     "text": "He plays TEST 3.0",
+     "who": "operator"
+    },
+    {
+     "text": "Kickboxer and BJJ in the new fight",
      "who": "claude"
     }
    ],

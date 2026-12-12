@@ -414,5 +414,6 @@
    "date": "2026-12-12"
   }
  },
- "_s208": "S208: the OFF-switch census these routes were 'carried_by' is DONE (SWITCHALL1, 174f3a23): every shipped switch ON in the game through Godot/scripts/GameSwitches.gd (bench1 + debug overlays stay OFF). Strike-motion routes are now carried by ANIMSOURCE1 (Cascadeur authoring on the MetaHuman skeleton; 1A motion rejected on the sheets, 1B running with shape gates)."
+ "_s208": "S208: the OFF-switch census these routes were 'carried_by' is DONE (SWITCHALL1, 174f3a23): every shipped switch ON in the game through Godot/scripts/GameSwitches.gd (bench1 + debug overlays stay OFF). Strike-motion routes are now carried by ANIMSOURCE1 (Cascadeur authoring on the MetaHuman skeleton; 1A motion rejected on the sheets, 1B running with shape gates).",
+ "D-S617-FIGHT2-LIST": "S617 (12 Dec): the owner approved the 61-card list of docs/fight2 without changes ('Fine as is, build it'). Built as TEST 3.0. Claude changed nine cards after measuring (One-Two, Overhand, Double Leg, Single Leg, Ground and Pound, Grind, Pass, Mat Return, Heavy Hips), the perk Every Third Punch and the steps of Power and Fight IQ; he was told."
 }

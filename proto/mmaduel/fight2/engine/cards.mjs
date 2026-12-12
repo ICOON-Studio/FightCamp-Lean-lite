@@ -24,7 +24,7 @@ const BOX = {
   'body-hook': punch('box', 2, ['close'], () => 2, { zone: 'body', rest: { land: (s, w, p) => mark(s, other(w), 'wind', p.up ? 2 : 1) } }),
   'breathe-behind-the-jab': boost('box', 0, (s, w, c) => { gain(s, w, Math.min(5, 1 + s.f[w].t.landed), 'card'); if (c.up) draw(s, w, 1); }),
   'shoulder-feint': boost('box', 0, (s, w, c) => { s.phase = 'answer'; s.pend = { kind: 'feint', hint: 'feint', by: w, pay: c.up ? 2 : 1, card: c.id }; s.f[w].t.feinted = true; }),
-  'slip': ans('box', 1, (s, w, p, c) => p.kind === 'punch' && p.zone === 'head' || (c.up && p.kind === 'kick' && p.zone === 'head'), (s, w) => { s.f[w].next.freePunch = 1; s.f[w].next.slipCrit = true; }),
+  'slip': ans('box', 1, (s, w, p, c) => (p.kind === 'punch' || (s.ground && p.kind === 'elbow')) && p.zone === 'head' || (c.up && p.kind === 'kick' && p.zone === 'head'), (s, w) => { s.f[w].next.freePunch = 1; s.f[w].next.slipCrit = true; }),
   'high-guard': ans('box', 1, (s, w, p, c) => strike(p) && (p.zone === 'head' || c.up), null, { soft: (s, w, p, c) => { p.less = c.up ? 4 : 3; } }),
   'one-two': boost('box', 1, (s, w) => { const f = s.f[w], P = ['jab', 'cross'].map(id => f.disc.filter(x => x.id === id).pop()).filter(Boolean);
     for (const x of P) { f.disc.splice(f.disc.indexOf(x), 1); f.hand.push(x); log(s, { t: 'fetch', w, id: x.id, from: 'disc' }); } }, { upCost: 0,

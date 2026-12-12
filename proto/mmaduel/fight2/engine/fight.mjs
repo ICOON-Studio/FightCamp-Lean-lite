@@ -5,7 +5,7 @@ import { shuffle, randInt } from './rng.mjs';
 import { CARDS } from './cards.mjs';
 
 export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, start: 7, stop: 75, crit: 10, kd: 9, lock: 6,
-  fightShot: 35, hang: 50, hard: 30, hardCost: 3, slowStart: 1, guard: 1, getup: 3, under: 2, ctrl: 1, pow: 3, iq: 4 };
+  fightShot: 35, hang: 50, hard: 30, hardCost: 3, slowStart: 1, fresh: 1, worse: 1, guard: 1, getup: 3, under: 2, ctrl: 1, pow: 3, iq: 4 };
 export const other = w => (w === 'A' ? 'B' : 'A');
 export const PLACES = ['guard', 'side', 'mount', 'back'];
 export const log = (s, e) => { e.round = s.round; s.log.push(e); return e; };
@@ -96,6 +96,8 @@ function startTurn(s, w) {
 export function endTurn(s, why) {
   const w = s.turn, f = s.f[w]; if (s.over) return;
   for (const c of f.hand) delete c.off;
+  // a fresh hand every turn: what he did not play is used up, his answers stay for the other man's turn (no hand of dead cards)
+  if (s.R.fresh) { const keep = f.hand.filter(c => def(c).type === 'Answer'), gone = f.hand.filter(c => def(c).type !== 'Answer'); f.hand = keep; f.disc.push(...gone); }
   if (f.t.cards >= 6 && has(f, 'Crowd Favourite')) f.next.cards = 2;
   if (f.t.empty) f.breath = 0;
   if (s.fence && s.fence.by === w && s.fence.turns-- <= 0) s.fence = null;
@@ -117,7 +119,7 @@ export function cost(s, w, c) {
   if (k === 'kick' && f.t.kickFree) n = 0;
   if ((k === 'knee' || k === 'elbow') && s.clinch === w && f.t.thai) n -= 1;
   if (k === 'punch' && f.t.free) n = 0;
-  if (k === 'punch' && has(f, 'Every Third Punch') && f.t.landed % 3 === 2) n -= 2;
+  if (k === 'punch' && has(f, 'Every Third Punch') && f.t.landed % 3 === 2) n -= 1;
   if (k === 'hold' && g && s.ground.place === 'back' && top(s, w)) n -= 1;
   n += f.t.dear || 0;
   if (has(f, 'Two Worlds') && d.art !== f.art && d.art !== 'any' && !f.t.second) n -= 1;
@@ -136,7 +138,7 @@ export function blocked(s, w, c) {
   return null;
 }
 export const stepCost = (s, w) => 1 + s.f[w].dead;
-export const getupCost = (s, w) => s.R.getup + s.f[w].dead + place(s) + (s.f[other(w)].powers.hips ? 1 : 0) + (s.fence ? 1 : 0);
+export const getupCost = (s, w) => s.R.getup + s.f[w].dead + Math.min(s.R.worse, place(s)) + (s.f[other(w)].powers.hips ? 1 : 0) + (s.fence ? 1 : 0);
 export const actor = s => (s.phase === 'answer' ? other(s.turn) : s.turn);
 
 export function options(s) {
@@ -233,7 +235,7 @@ export function offer(s, w, p, c = null, paid = 0) {
     if (top(s, w)) p.dmg += Math.min(2, place(s)) + (f.powers.hips ? 1 : 0);
     if (under(s, o) && s.f[o].powers.rubber) p.dmg = Math.max(0, p.dmg - 1);
   }
-  if (p.kind === 'punch' && f.t.feint) { p.sure = true; f.t.feint = false; }
+  if ((p.kind === 'punch' || (s.ground && isStrike(p))) && f.t.feint) { p.sure = true; f.t.feint = false; }
   if (p.kind === 'kick' && has(f, 'Sniper') && s.range === 'long' && !f.t.sniped) { p.sure = true; f.t.sniped = true; }
   if (p.kind === 'shot') { f.t.shot = true; if (c) { if (f.t.level) f.t.level = false; f.t.shotOff = 0; } if (s.clinch === w && f.bodyLock) { p.sure = true; f.bodyLock = false; } }
   if (p.kind === 'hold' && f.t.angle) { p.dearDef = (p.dearDef || 0) + f.t.angle; f.t.angle = 0; }

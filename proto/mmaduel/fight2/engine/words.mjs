@@ -20,7 +20,7 @@ export function words(e, me, names) {
     case 'late': return `${N(e.id)} comes too late.`;
     case 'hit': return e.dmg ? `${HIT(e)} lands: ${e.dmg} ${ZONE[e.zone]}${e.crit ? '. CLEAN HIT, half as hard again' : ''}.` : `${HIT(e)} lands on the guard: no damage.`;
     case 'hurt': return e.why === 'cut' ? `${mine ? 'Your' : 'His'} cut bleeds: ${e.n}.` : e.why === 'slam' ? `${S} hit${s} the mat: ${e.n} to the body.` : e.why === 'counter' ? `The counter lands: ${e.n} to the head.` : null;
-    case 'stop': { const what = e.card && e.kind !== 'pass' ? N(e.card) : KIND[e.kind]; return `${S} stop${s} the ${what}${e.clean ? '. Clean: the turn is over' : ''}.`; }
+    case 'stop': { const what = e.kind === 'elbow' && HIT(e) !== N(e.card) ? 'elbow' : e.card && e.kind !== 'pass' ? N(e.card) : KIND[e.kind]; return `${S} stop${s} the ${what}${e.clean ? '. Clean: the turn is over' : ''}.`; }
     case 'sure': return e.kind === 'set' ? null : `${mine ? 'He' : 'You'} cannot answer this one.`;
     case 'draw': return mine ? `You draw ${e.n === 1 ? N(e.ids[0]) : e.n + ' cards'}.` : null;
     case 'breath': return e.why === 'turn' ? `${S} get${s} ${e.n} breath back.` : ['step', 'getup', 'break', 'feint', 'cradle'].includes(e.why) ? null : e.n > 0 ? `${S} get${s} ${e.n} breath back.` : `${S} lose${s} ${-e.n} breath.`;
@@ -31,7 +31,7 @@ export function words(e, me, names) {
     case 'step': return e.d === 'knocked' ? `${S} ${mine ? 'are' : 'is'} knocked back.` : e.w === null ? null : `${S} step${s} ${e.d === 'in' ? 'in' : 'out'} (${e.range} range).`;
     case 'clinch': return `${S} tie${s} ${mine ? 'him' : 'you'} up in the clinch.`;
     case 'free': return `${S} break${s} the clinch.`;
-    case 'feint': return e.paid ? `${S} react${s} to the feint (${mine ? 'your' : 'his'} breath pays).` : `${S} do${mine ? '' : 'es'} not react: ${mine ? 'you' : 'he'} cannot answer the next punch.`;
+    case 'feint': return e.paid ? `${S} react${s} to the feint (${mine ? 'your' : 'his'} breath pays).` : `${S} do${mine ? '' : 'es'} not react: ${mine ? 'you' : 'he'} cannot answer the next one.`;
     case 'return': return `${N(e.id)} comes back to ${his} hand, free this turn.`;
     case 'fetch': return mine || e.from === 'disc' ? `${N(e.id)} goes back to ${his} hand.` : `${S} find${s} a kick.`;
     case 'throw': return mine ? `You throw away ${N(e.id)}.` : null;

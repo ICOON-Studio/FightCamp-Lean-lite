@@ -33,6 +33,21 @@ def git(*a, cwd=LEAN, check=True, raw=False):
     return r.stdout if raw else r.stdout.decode("utf8", "replace")
 
 
+def committed(paths: list[str]) -> dict[str, bytes]:
+    """main's committed bytes of many files in one git call (S617: one `git show` a file took over 10 minutes for 10,000 pictures)."""
+    r = subprocess.run(["git", "cat-file", "--batch"], cwd=LEAN, input="".join(f"HEAD:{p}\n" for p in paths).encode("utf8"), capture_output=True, check=True).stdout
+    out, at = {}, 0
+    for p in paths:
+        end = r.index(b"\n", at)
+        head = r[at:end].split()
+        if head[-1] == b"missing":
+            raise SystemExit(f"{p} is not on main")
+        size = int(head[-1])
+        out[p] = r[end + 1:end + 1 + size]
+        at = end + size + 2
+    return out
+
+
 def wanted(path: str) -> bool:
     name = path.rsplit("/", 1)[-1]
     return Path(path).suffix.lower() in EXT and not name.startswith("check_") and not name.endswith("_mask.png")   # masks: never loaded by the page (MMAART1)
@@ -42,14 +57,13 @@ def main() -> None:
     dry = "--dry-run" in sys.argv
     files = [p for p in git("ls-files", "proto/mmaduel/web", "proto/mmaduel/engine", "proto/mmaduel/fight2").splitlines() if wanted(p)]
     out: dict[str, bytes] = {}
-    for p in files:   # main's committed bytes, never the working tree
-        out[p[len("proto/"):]] = git("show", f"HEAD:{p}", raw=True)
+    for p, b in committed(files).items():   # main's committed bytes, never the working tree
+        out[p[len("proto/"):]] = b
     cfg = LEAN / "proto" / "mmaduel" / "web" / "online_assets.json"
     shared = json.loads(git("show", "HEAD:proto/mmaduel/web/online_assets.json")).get("shared", []) if cfg.exists() and "online_assets.json" in git("ls-files", "proto/mmaduel/web/online_assets.json") else []
     for s in shared:
-        for p in git("ls-files", f"proto/twohands/{s}").splitlines():
-            if wanted(p):
-                out[p[len("proto/twohands/"):]] = git("show", f"HEAD:{p}", raw=True)
+        for p, b in committed([p for p in git("ls-files", f"proto/twohands/{s}").splitlines() if wanted(p)]).items():
+            out[p[len("proto/twohands/"):]] = b
     # verify: every relative module import and every fetched data file of the page is in the copy
     missing = []
     for k, b in out.items():
