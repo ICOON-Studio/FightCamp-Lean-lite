@@ -2,8 +2,8 @@ extends RefCounted
 ## Boxing card hooks.
 static func has_hook(id: String, hook: String) -> bool:
 	match hook:
-		"can": return ["one-two"].has(id)
-		"price": return ["cross"].has(id)
+		"can": return ["jab","cross","lead-hook","body-hook","one-two","uppercut","overhand","liver-shot"].has(id)
+		"price": return ["cross","lead-hook","uppercut","overhand"].has(id)
 		"attack": return ["jab","cross","lead-hook","body-hook","uppercut","overhand","liver-shot"].has(id)
 		"use": return ["breathe-behind-the-jab","shoulder-feint","one-two","pour-it-on"].has(id)
 		"stops": return ["slip","high-guard","counter-right"].has(id)
@@ -72,9 +72,9 @@ static func use(id: String, s: Dictionary, w: String, c: Dictionary) -> void:
 static func stops(id: String, s: Dictionary, w: String, p: Dictionary, c: Dictionary) -> bool:
 	var strike: bool = F2Cards.is_strike(p)
 	match id:
-		"slip": return ((p.kind == "punch" or (s.ground and p.kind == "elbow")) and p.get("zone") == "head") or (c.up and p.kind == "kick" and p.get("zone") == "head")
+		"slip": return ((p.kind == "punch" or (s.ground != null and p.kind == "elbow")) and p.get("zone") == "head") or (c.up and p.kind == "kick" and p.get("zone") == "head")
 		"high-guard": return strike and (p.get("zone") == "head" or c.up)
-		"counter-right": return not s.ground and (strike or p.kind == "shot" or p.kind == "clinch")
+		"counter-right": return s.ground == null and (strike or p.kind == "shot" or p.kind == "clinch")
 	return false
 static func soft(id: String, s: Dictionary, w: String, p: Dictionary, c: Dictionary):
 	if id == "high-guard": p.less = 4 if c.up else 3; return true
