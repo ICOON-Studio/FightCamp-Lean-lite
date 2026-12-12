@@ -6,9 +6,9 @@ Instrument: `node proto/mmaduel/fight2/engine/matrix.mjs 150 '{}' all both` (bot
 ## The table (how often the first-named man wins; a draw counts half)
 | Pairing | Before, level 4 | Now, level 4 | Now, plain decks |
 |---|---|---|---|
-| Boxer v Wrestler | 57 | 65 | 41 |
+| Boxer v Wrestler | 57 | 50 | 41 |
 | Kickboxer v Boxer | 67 (plain 98) | 50 | 60 |
-| Kickboxer v Wrestler | 5 | 60 | 27 |
+| Kickboxer v Wrestler | 5 | 47 | 27 |
 | BJJ v Boxer | 2 | 51 | 56 |
 | BJJ v Wrestler | 12 | 57 | 46 |
 | Kickboxer v BJJ | 98 | 71 | 55 |
@@ -39,7 +39,8 @@ Population: the four test fighters of builds.mjs (starting deck + three won card
 | Resisting a takedown: 40 % (was 35), 70 % resisting hard | fightShot 40 |
 
 Test fighters changed: Kickboxer = Kick Off the Jab, Superman Punch, Second Wind; Power +3, Conditioning +3; Chopping Wood.
-BJJ = Switch the Attack, Old Trick, Rubber Guard; Speed +2, Technique +2, Conditioning +2; Spider. (The first picks added nothing:
+BJJ = Switch the Attack, Old Trick, Rubber Guard; Speed +2, Technique +2, Conditioning +2; Spider.
+Wrestler = Mat Return, Heavy Hips, Second Wind (was Body Lock, worth -4): with Body Lock he won only 35-40 % against each of the others. (The first picks added nothing:
 what one card, point or perk is worth is `node lab.mjs add kick wres 80`.)
 
 ## Played by hand before he gets it
@@ -52,7 +53,7 @@ what one card, point or perk is worth is `node lab.mjs add kick wres 80`.)
 
 ## Left open (after his play)
 1. Level 4 Kickboxer v BJJ 71 and plain Kickboxer v Wrestler 27 are outside 35-65.
-2. The level 4 Wrestler preset is the weakest of the four (35-40 % against each). More Conditioning did not help (tried).
+2. (Done) The level 4 Wrestler preset was the weakest (35-40 % against each); Second Wind for Body Lock brought Boxer v Wrestler to 50 and Kickboxer v Wrestler to 47.
 3. A man on his back still hits as hard as on his feet with body punches (a Liver Shot from underneath did 5). Softening it by 1 is
    honest but drops Boxer v Wrestler to 34 (measured, `underHit 1`); it needs the Boxer to get something back standing.
 4. Perks are uneven: Chopping Wood and Body Snatcher are worth far more than Sniper (lab add).

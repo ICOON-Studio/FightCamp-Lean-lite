@@ -12,8 +12,11 @@ import { hud, snapMan, esc, says } from './hud.mjs';
 import { buildScreen, rulesPanel, endScreen } from './screens.mjs';
 
 const $ = q => document.querySelector(q), frame = $('#frame'), NAMES = { A: 'You', B: 'Blake' }, Q = new URLSearchParams(location.search);
-const fit = () => { const k = Math.min(innerWidth / 1920, innerHeight / 1080); frame.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px,${(innerHeight - 1080 * k) / 2}px) scale(${k})`; };
-addEventListener('resize', fit); fit();
+// the screen's real size: a phone reports innerWidth / innerHeight of a zoomed-out page while the 1920 frame is wider than its screen,
+// and the game was then drawn off the screen (owner S618: "3.1 doesn't open on my phone"). Held upright the game sits at the top.
+const fit = () => { const d = document.documentElement, W = d.clientWidth || innerWidth, H = d.clientHeight || innerHeight, k = Math.min(W / 1920, H / 1080), tall = H > W * 1.2;
+  frame.style.transform = `translate(${(W - 1920 * k) / 2}px,${tall ? 0 : (H - 1080 * k) / 2}px) scale(${k})`; document.body.classList.toggle('tall', tall); };
+addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 300)); fit(); setTimeout(fit, 500);
 const keep = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch (e) { return d; } };
 const scene = new Scene($('#stage'), frame), wait = ms => scene.wait(ms);
 const U = { live: false, lines: [], chain: [], turn: 'A', speed: 1, scene: scene.s };

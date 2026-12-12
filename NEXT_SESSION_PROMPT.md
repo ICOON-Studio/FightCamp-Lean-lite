@@ -13,7 +13,7 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 ## WHERE IT STANDS
 - TEST 3.1: http://127.0.0.1:8797/mmaduel/fight2/web/index.html (green button on the board), online under /mmaduel/fight2/web/index.html on the test site.
   Boxer, Kickboxer, Wrestler, BJJ; you pick your man and which of the other three to fight; a fighter you make (3 won cards, 6 points, 1 perk).
-- The table and every rule that changed: docs/fight2/BALANCE_S618.md (level 4: 50-71, plain decks: 27-60).
+- The table and every rule that changed: docs/fight2/BALANCE_S618.md (level 4: 47-71, plain decks: 27-60).
 - He has NOT played TEST 3.0 or 3.1 yet (nothing on the board at the start of S618). His play is the gate.
 - .exe v0.609.33 still plays the OLD fight.
 
@@ -28,7 +28,7 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 
 ## DO FIRST
 1. His play of TEST 3.1: every fault he names, fixed the same hour, then played again by hand.
-2. The open list in BALANCE_S618.md: level 4 Kickboxer v BJJ 71, plain Kickboxer v Wrestler 27, the weak level 4 Wrestler preset,
+2. The open list in BALANCE_S618.md: level 4 Kickboxer v BJJ 71, plain Kickboxer v Wrestler 27,
    hits from underneath (underHit 1 is honest but sinks the Boxer to 34 v the Wrestler), uneven perks.
 3. A short run: 4 bouts, after each win 1 of 3 cards / one made stronger (the upgrades work: up) / one thrown out, points, a perk every third level.
 4. The .exe: port fight.mjs + cards.mjs to GDScript with golden traces; MDBeatList / MDChunk already take one card at a time.

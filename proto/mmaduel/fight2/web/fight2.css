@@ -4,7 +4,9 @@
 :root { --you: #3d7fe0; --him: #d9534a; --gold: #f2c230; --sta: #3ecf6e; --dmg: #ff5a4f; --txt: #e8edf5; --mut: #9aa6ba; --line: #2a3a56;
   --box: #e0a43a; --kick: #e06a3a; --wres: #4f8fd0; --bjj: #8a6fd8; --any: #7d8aa0; }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: #05080d; overflow: hidden; }
+html, body { margin: 0; height: 100%; width: 100%; background: #05080d; overflow: hidden; }
+html { position: fixed; }
+body.tall::after { content: 'Turn your phone sideways to play'; position: fixed; left: 0; right: 0; top: calc(56.25vw + 28px); text-align: center; color: #c9d4e6; font: 600 20px/1.3 system-ui, sans-serif; }
 #frame { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; color: var(--txt); font: 18px/1.35 Barlow, sans-serif; background: #0a0f18; user-select: none; }
 #frame::after { content: ''; position: absolute; left: 0; right: 0; top: 652px; bottom: 0; background: #0a0f18; z-index: 1; }
 button { font: 24px Bebas; letter-spacing: 1px; color: var(--txt); background: #1c2840; border: 1px solid #3a4d70; padding: 8px 16px; cursor: pointer; border-radius: 4px; }
