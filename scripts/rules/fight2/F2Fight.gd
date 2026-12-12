@@ -2,11 +2,16 @@ extends RefCounted
 class_name F2Fight
 ## FIGHT2 rules port. State is JSON-safe plain data; rule values live in assets/data/fight2_rules.json.
 const MDRng = preload("res://scripts/rules/mmaduel/MDRng.gd")
-const F2Cards = preload("res://scripts/rules/fight2/F2Cards.gd")
-const F2Act = preload("res://scripts/rules/fight2/F2Act.gd")
+
 const PLACES := ["guard", "side", "mount", "back"]
 const WRESTLE := {"shot":["Resist","Resist hard","Go down","to stay on your feet"],"clinch":["Push him off","Push him hard","Let him hold you","to stay free"],"grip":["Fight his grip","Fight it hard","Let him lock his hands","to break his grip"],"escape":["Hold him down","Hold him hard","Let him up","to keep him down"],"pass":["Block him","Block him hard","Let him past","to keep him there"],"sweep":["Keep your balance","Fight the roll","Let him roll you","to stay on top"]}
 const BASE_R := {"health":36,"max":10,"back":5,"hand":6,"rounds":3,"turns":3,"start":7,"stop":75,"crit":10,"kd":9,"lock":6,"fightShot":40,"hang":50,"hard":30,"hardCost":3,"slowStart":1,"fresh":1,"worse":1,"guard":1,"getup":4,"under":2,"ctrl":1,"pow":3,"iq":4,"deadShot":2,"deadStuff":10,"deadStep":0,"lowKick":1,"lockScore":1,"freeUp":1,"lockUp":1,"underHit":0,"kickUnder":1,"topTri":1,"dearOnce":1,"tripSide":1,"catch":1,"tripPull":1}
+
+static func _cards():
+	return load("res://scripts/rules/fight2/F2Cards.gd")
+
+static func _actions():
+	return load("res://scripts/rules/fight2/F2Act.gd")
 
 static func rules_data() -> Dictionary:
 	var file := FileAccess.open("res://assets/data/fight2_rules.json", FileAccess.READ)
@@ -47,7 +52,7 @@ static func new_fight(a: Dictionary, b: Dictionary, seed: int, rules: Dictionary
 		s.f[w] = f
 		for card in d.get("deck", []):
 			var id: String = str(card) if typeof(card) == TYPE_STRING else str(card.get("id", ""))
-			if not F2Cards.has_card(id):
+			if not _cards().has_card(id):
 				push_error("FIGHT2: unknown card " + id)
 				continue
 			f.pile.append({"u":int(s.uid),"id":id,"up":bool(card.get("up", false)) if typeof(card) == TYPE_DICTIONARY else false})
@@ -282,7 +287,7 @@ static func end_turn(s: Dictionary, why: String) -> void:
 		var kept: Array = []
 		var discarded: Array = []
 		for c in f.hand:
-			if F2Cards.card_data(c.id).type == "Answer":
+			if _cards().card_data(c.id).type == "Answer":
 				kept.append(c)
 			else:
 				discarded.append(c)
@@ -323,13 +328,13 @@ static func where(s: Dictionary, w: String) -> String:
 
 static func cost(s: Dictionary, w: String, c: Dictionary) -> int:
 	var f: Dictionary = s.f[w]
-	var d: Dictionary = F2Cards.card_data(c.id)
+	var d: Dictionary = _cards().card_data(c.id)
 	var k: String = kind_of(s, w, c)
 	var n: int = int(d.get("up_cost", d.cost)) if c.get("up", false) and d.has("up_cost") else int(d.cost)
 	if c.has("off"):
 		n = mini(n, maxi(0, n + int(c.off)) if int(c.off) < 0 else int(c.off))
-	if F2Cards.has_hook(c.id, "price"):
-		n = F2Cards.price(c.id, s, w, n, c)
+	if _cards().has_hook(c.id, "price"):
+		n = _cards().price(c.id, s, w, n, c)
 	if d.type != "Attack":
 		return maxi(0, n - 1) if w == s.turn and int(f.t.cards) == 0 and attr(f, "speed") >= 10 else maxi(0, n)
 	if k == "shot":
@@ -352,18 +357,18 @@ static func cost(s: Dictionary, w: String, c: Dictionary) -> int:
 	return maxi(0, n)
 
 static func kind_of(s: Dictionary, w: String, c: Dictionary) -> String:
-	return F2Cards.kind(c.id, s, w, c)
+	return _cards().kind(c.id, s, w, c)
 
 static func blocked(s: Dictionary, w: String, c: Dictionary):
 	var f: Dictionary = s.f[w]
-	var d: Dictionary = F2Cards.card_data(c.id)
+	var d: Dictionary = _cards().card_data(c.id)
 	if d.type == "Answer":
 		return "An answer. Keep it for his turn."
 	if f.t.get("cradle", 0):
 		return "He holds you in the cradle. Break it first."
 	if d.type == "Attack" and f.t.get("calm", false):
 		return "You are catching your breath: play another card first."
-	var reason = F2Cards.can(c.id, s, w, c)
+	var reason = _cards().can(c.id, s, w, c)
 	if reason != null and reason != "":
 		return reason
 	var n: int = cost(s, w, c)
@@ -396,7 +401,7 @@ static func wrestled(p: Dictionary) -> bool:
 	return not is_strike(p) and p.get("kind", "") != "hold" and p.get("kind", "") != "feint"
 
 static func answer_why(s: Dictionary, w: String, c: Dictionary):
-	var d: Dictionary = F2Cards.card_data(c.id)
+	var d: Dictionary = _cards().card_data(c.id)
 	var p: Dictionary = s.pend
 	if d.type != "Answer":
 		return "Not an answer."
@@ -408,7 +413,7 @@ static func answer_why(s: Dictionary, w: String, c: Dictionary):
 		var copy: Dictionary = p.duplicate(true)
 		if z != null:
 			copy.zone = z
-		if F2Cards.stops(c.id, s, w, copy, c):
+		if _cards().stops(c.id, s, w, copy, c):
 			can_stop = true
 			break
 	if not can_stop:
@@ -441,10 +446,10 @@ static func crit_pct(s: Dictionary, p: Dictionary) -> int:
 	return 100 if p.get("crit", false) else int(s.R.crit) + 5 * step2(attr(s.f[p.by], "tech"))
 
 static func options(s: Dictionary) -> Array:
-	return F2Act.options(s)
+	return _actions().options(s)
 
 static func act(s: Dictionary, o: Dictionary) -> Dictionary:
-	return F2Act.act(s, o)
+	return _actions().act(s, o)
 
 static func ask(s: Dictionary, w: String, kind: String, from: Array, done: bool = false) -> void:
 	if from.is_empty():
