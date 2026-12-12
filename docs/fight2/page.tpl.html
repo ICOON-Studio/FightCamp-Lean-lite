@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puncher's Chance: the new fight, every card</title>
+<meta name="claude:search" content="The full card list for the redesigned card fight in Puncher's Chance: 61 cards in four arts, 14 perks and five attributes, each with cost, effect on the feet and on the ground, and what it works with. The reader marks every card keep, change or out, adds notes and copies the corrections. Poster-like page with art colours and worked example turns.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15110f);--ink:light-dark(#17110f,#f6efe9);--soft:light-dark(#f3ece6,#231c19);--mute:light-dark(#5d514b,#b9aba2);--line:light-dark(#d9cdc4,#3c322d);--go:#0f7d3c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.cost,.num{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px);max-width:16ch}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:22px}
+p{margin:0;max-width:68ch}.w{max-width:1240px;margin:auto;padding:0 20px}
+header{background:#b3171c;color:#fff;padding:36px 0 40px}
+header .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+header p{margin-top:14px;font-size:18px}
+.turn{background:#17110f;color:#f6efe9;padding:20px;border-radius:6px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 16px;border:2px solid currentColor;background:none;color:inherit;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:#f6efe9;color:#17110f;border-color:#f6efe9}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #2b7bff;outline-offset:2px}
+.st{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 12px;padding:7px 0;border-top:1px solid #4a3d37;align-items:center}
+.st b{font-size:17px}.bar{display:flex;gap:3px;align-items:center}.bar i{width:16px;height:16px;border-radius:50%;background:#4a3d37}.bar i.on{background:#3ecf78}.bar span{margin-left:6px;font-weight:600}
+.st small{grid-column:1/-1;font-size:15px;color:#d9cbc2}
+.note{margin-top:12px;font-size:16px}
+nav{position:sticky;top:0;background:var(--ink);color:var(--bg);z-index:3}nav .w{display:flex;gap:22px;overflow-x:auto;padding-block:12px}nav a{flex:none;color:inherit;font-weight:600;text-decoration:none;min-height:24px}
+section{padding:48px 0}.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 34px;margin-top:22px}.rules h3{margin-bottom:6px}
+.art{color:#fff;padding:26px 0}.art p{font-size:18px;margin-top:8px}
+.box{background:#b3171c}.kick{background:#c25a00}.wres{background:#1b52b8}.bjj{background:#5b2ca0}.any{background:#3b332f}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:24px}
+.c{background:var(--soft);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.c.out{opacity:.5}.c.chg{outline:3px solid #c25a00}.c.keep{outline:3px solid var(--go)}
+.top{display:flex;gap:12px;align-items:flex-start}.cost{font-size:26px;width:44px;height:44px;flex:none;border-radius:50%;background:var(--go);color:#fff;display:grid;place-items:center}
+.k{font-size:15px;color:var(--mute);font-weight:600}.c p{font-size:16px}.c p b{display:block;font-size:14px;color:var(--mute)}
+.m{margin-top:auto;display:flex;gap:6px;padding-top:8px}.m button{flex:1;min-height:44px;padding:0 4px;font-size:15px;border-width:1px}.m button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+textarea{width:100%;font:500 16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px;min-height:60px}
+.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:22px}
+.at{display:grid;gap:0;margin-top:20px}.at>div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1.4fr);gap:6px 20px;padding:14px 0;border-top:2px solid var(--line)}
+footer{background:#17110f;color:#f6efe9;padding:34px 0 60px}footer button{background:#f6efe9;color:#17110f;border-color:#f6efe9;margin-top:14px}footer pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px/1.5 Barlow,sans-serif;margin:16px 0 0}
+@media(max-width:820px){header .w,.rules,.at>div{grid-template-columns:minmax(0,1fr)}section{padding:34px 0}}
+</style></head><body>
+<header><div class="w"><div><h1>The new fight: keep going while you have breath</h1>
+<p>You play one card, see what it does, and play the next. Good cards pay for the next card. What you spend now, you cannot defend with on his turn.</p>
+<p>Below is every card, perk and point of the first version. Mark each one keep, change or out, write what you want, then copy your corrections at the bottom and paste them to Claude. Nothing is built yet. The numbers are a first draft to be measured.</p></div>
+<div class="turn"><h3>A turn that keeps going</h3><div class="pick" id="pick"></div><div id="turn"></div><p class="note" id="tnote"></p></div></div></header>
+<nav><div class="w" id="nav"></div></nav>
+<section id="rules"><div class="w"><h2>How it plays</h2><div class="rules">
+<div><h3>Breath</h3><p>You hold up to 10. You get 5 back at the start of your turn. Cards cost breath, some give it back. Whatever you leave is what you defend with.</p></div>
+<div><h3>Your turn</h3><p>Draw up to 6 cards. Play them one at a time. Stop when you want, when you are out of breath, or when he stops a card cleanly: then it is his turn.</p></div>
+<div><h3>His turn</h3><p>His attacks come one at a time with a hint: head, body, legs or a shot. Spend an answer card, cover up for 1 breath, or take it. A clean answer ends his turn.</p></div>
+<div><h3>Feet and ground</h3><p>Every card works in both places, so no card is dead in your hand. The ground has four places: guard, side, mount, back.</p></div>
+<div><h3>Stepping is not a card</h3><p>Step in or out is a button that costs 1 breath. The three cards that only stepped closer are gone. Cover and Get Up are buttons too.</p></div>
+<div><h3>Pull Guard</h3><p>Only when the fight is already going to the ground: he shoots or ties you up, and you choose to go down on your own terms.</p></div>
+<div><h3>Marks on him</h3><p>Dead Leg: his steps and escapes cost 1 more. Winded: he gets 1 breath less back. Both stack to 3 and stay all round. The Lock: at 6 he taps.</p></div>
+<div><h3>Chance</h3><p>An attack lands unless he answers it. Each answer shows its chance to stop you, each attack its chance to be a crit. No more plain misses on an open man.</p></div>
+<div><h3>Your own fighter</h3><p>Pick a main art and a second one: 12 or 13 starting cards. After every win take 1 of 3 cards, make one stronger, or throw one out. Each level gives 2 points, every third level a perk.</p></div>
+</div></div></section>
+<main id="arts"></main>
+<section id="perks"><div class="w"><h2>Perks: one every third level</h2><div class="pk" id="pk"></div></div></section>
+<section id="points"><div class="w"><h2>Five numbers you raise yourself</h2><p style="margin-top:10px">Everyone starts at 4. Two points a level. At 10 each one gives something special.</p><div class="at" id="at"></div></div></section>
+<footer><div class="w"><h2>Your corrections</h2><p id="count" style="margin-top:8px"></p><button id="copy">Copy my corrections</button><pre id="out"></pre></div></footer>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={};try{S=JSON.parse(localStorage.getItem('fight2')||'{}')}catch(x){}
+const save=()=>{try{localStorage.setItem('fight2',JSON.stringify(S))}catch(x){}};
+const marks=k=>`<div class="m">${[['keep','Keep'],['chg','Change'],['out','Out']].map(([m,t])=>`<button data-k="${e(k)}" data-m="${m}" aria-pressed="${S[k]?.m===m}">${t}</button>`).join('')}</div><textarea data-n="${e(k)}" aria-label="Your note on ${e(k.split('|')[1])}" placeholder="What would you change?" ${S[k]?.m==='chg'||S[k]?.n?'':'hidden'}>${e(S[k]?.n||'')}</textarea>`;
+const cls=k=>'c '+(S[k]?.m||'');
+const links=[['rules','How it plays'],...D.arts.map(a=>[a.id,a.name]),['perks','Perks'],['points','Your points']];
+$('nav').innerHTML=links.map(l=>`<a href="#${l[0]}">${l[1]}</a>`).join('');
+const T=D.arts.filter(a=>a.turn.length);
+const turn=i=>{const a=T[i];$('pick').innerHTML=T.map((b,j)=>`<button data-t="${j}" aria-pressed="${j===i}">${b.name}</button>`).join('');
+$('turn').innerHTML=a.turn.map(t=>`<div class="st"><b>${e(t[0])}</b><div class="bar">${Array.from({length:10},(_,n)=>`<i class="${n<t[2]?'on':''}"></i>`).join('')}<span>${t[2]}</span></div><small>${e(t[3])}</small></div>`).join('');$('tnote').textContent=a.turnnote};
+turn(0);$('pick').addEventListener('click',v=>{const b=v.target.closest('button');if(b)turn(+b.dataset.t)});
+$('arts').innerHTML=D.arts.map(a=>`<div id="${a.id}"><div class="art ${a.id}"><div class="w"><h2>${a.name}</h2><p>${e(a.engine)}</p></div></div><div class="w"><div class="cards" style="padding-bottom:44px">${a.cards.map(c=>{const k=a.name+'|'+c[0];return `<article class="${cls(k)}" data-c="${e(k)}"><div class="top"><div class="cost" title="breath">${c[2]}</div><div><h3>${e(c[0])}</h3><div class="k">${c[3]}${c[4]!=='-'&&c[4]!=='any'?' · '+c[4]:''} · ${c[1]?(c[1]>1?c[1]+' in':'in')+' the starting deck':'win it'}</div></div></div>${c[5]!=='-'?`<p><b>On the feet</b>${e(c[5])}</p>`:''}${c[6]!=='-'?`<p><b>On the ground</b>${e(c[6])}</p>`:''}<p><b>Goes with</b>${e(c[7])}</p><p><b>Made stronger</b>${e(c[8])}</p>${marks(k)}</article>`}).join('')}</div></div></div>`).join('');
+$('pk').innerHTML=D.perks.map(p=>{const k='Perk|'+p[0];return `<article class="${cls(k)}" data-c="${e(k)}"><h3>${e(p[0])}</h3><div class="k">${e(p[1])}</div><p>${e(p[2])}</p><p><b>Goes with</b>${e(p[3])}</p>${marks(k)}</article>`}).join('');
+$('at').innerHTML=D.attributes.map(a=>`<div><h3>${a[0]}</h3><span>${e(a[1])}</span><span>${e(a[2])}</span><span>${e(a[3])}</span></div>`).join('');
+const total=D.arts.reduce((n,a)=>n+a.cards.length,0)+D.perks.length;
+const text=()=>{const N={keep:'KEEP',chg:'CHANGE',out:'OUT'},L=[];for(const m of['out','chg','keep']){const r=Object.entries(S).filter(([,v])=>v.m===m||(m==='chg'&&!v.m&&v.n));if(r.length)L.push(m==='keep'?'KEEP: '+r.map(([k,v])=>k.split('|')[1]+(v.n?' ('+v.n+')':'')).join(', '):r.map(([k,v])=>N[m]+' '+k.replace('|',' / ')+(v.n?': '+v.n:'')).join('\n'))}return L.join('\n')};
+const foot=()=>{const n=Object.values(S).filter(v=>v.m||v.n).length;$('count').textContent=n?`${n} of ${total} marked.`:'Nothing marked yet. Anything you leave unmarked counts as fine.';$('out').textContent=text()};foot();
+document.body.addEventListener('click',v=>{const b=v.target.closest('[data-m]');if(!b)return;const k=b.dataset.k,c=b.closest('[data-c]');S[k]=S[k]||{};S[k].m=S[k].m===b.dataset.m?'':b.dataset.m;save();c.className=cls(k);for(const x of c.querySelectorAll('[data-m]'))x.setAttribute('aria-pressed',S[k].m===x.dataset.m);const t=c.querySelector('textarea');t.hidden=!(S[k].m==='chg'||S[k].m==='out'||S[k].n);if(S[k].m==='chg')t.focus();foot()});
+document.body.addEventListener('input',v=>{const k=v.target.dataset?.n;if(k){S[k]=S[k]||{};S[k].n=v.target.value.trim();save();foot()}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('My corrections to the new fight:\n'+text());$('copy').textContent='Copied. Paste it to Claude.'}catch(x){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copy').textContent='Select and copy the text below'}});
+}</script></body></html>

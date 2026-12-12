@@ -3,14 +3,14 @@
  "updated": "2026-12-11",
  "author": "claude S294",
  "now": {
-  "id": "S616",
+  "id": "S617",
   "owner": "claude",
-  "updated": "2026-12-11",
-  "summary": "S616 (11 Dec): his C608 'they are flying ?' fixed (takedown falls like the theatre); C609 -> FENCE2 part 4, C607 -> MENUFILM2; TEXTFIX1 fatigue tips (v0.609.30 online); rulebook tab on his Sheet; GUARDCOST1 merged (paid Guard worse on TEST 2.1); CIFIX1 (CI skips the 2D fight art); RULEIDEAS1 run here on his 'do it here' -> one survivor, the Boxer's One-Two at 3 breath; his 'its ok to change the order' + 'defined by perks and traits' -> ARTDECKS1 four new fighters in two arms, built and measured (new four in band with full decks); WRESTLE0B: the grip rule reads well at full sample. LATE (20:00-21:40 + 12 Dec): PRACTICE2 and FENCE2 merged, .exe v0.609.32; his 'yes put the grip rule on TEST' done on the page and in the .exe; the laptop Impact measured the four new fighters (9/10 gates, 8 lopsided pairings); MENUFILM2 finished, not merged. His C611 'they still float i can see their shadow' - S616's C608 fix corrected the fall's speed, not the height. Windows Update restarted the PC 05:29 and cut the nightly.",
-  "last_working_commit": "Lean abb6165c0",
-  "verified_playable": "Builds/FightCamp.exe v0.609.32 (11 Dec 20:00): the rebuilt practice room, the grip rule on TEST 2.1. Not in it: FENCE2, MENUFILM2. Known: the men float on the ground (FLOATFIX1).",
-  "next_action": "FLOATFIX1 first (the men hang above the mat on the ground, his C611; measure the drawn bodies, fix the height at its source). Then collect MENUFILM2 (branch menufilm2), FENCEFIX1 (a back dodge on the fence puts a foot through the wire), export the .exe. ONETWO2 (his 'Redesign it'). Arena from 10:46: NWMAP1, RUNPROBE2, then PROPCARDS1. ARTDECKS1: the traits arm's full run on the laptop, critics, his board. CIFIX1 is still open. NEXT_SESSION_PROMPT.md has the details.",
-  "next_acceptance": "His hands on the practice room: he can move, punch and land every punch with the controls of a shipped fighting game. The guard pull needs a grip and the BJJ man stays 45+ (WRESTLE0). The three night workers collected.",
+  "updated": "2026-12-12",
+  "summary": "S617 (12 Dec): he played v0.609.32 and found six faults in an hour. v0.609.33: his turn plays (every attack he was asked about had been shown as a miss before its result existed), a takedown no longer stands back up, the fight log always open, the men on the canvas (C611), Follow Down names the punch, GO is 1 s quicker - checked by playing whole bouts on the real screen and one turn in the built .exe. His 'redesign the fight' -> docs/fight2: 61 cards, 14 perks, 5 attributes on one page for his corrections (his picks: one card at a time, answer card by card, all four ways to shape the fighter, card list first). Measured: cardaudit1 (2-3 cards decide each fighter), GRIP2 (Pull Guard from the clinch only: BJJ 47 -> 20%). Practice parked on branch practice3.",
+  "last_working_commit": "66a77a0b6",
+  "verified_playable": "Builds/FightCamp.exe v0.609.33 (12 Dec 07:43), one turn played by hand in it",
+  "next_action": "FIGHT2, the redesigned fight: take his corrections to the card list (docs/fight2, https://claude.ai/artifact/1fvoqQV2NGHLPpB5r8nKK4), change cards.json, then build the engine and a plain test page, Boxer v Wrestler first (ops/research/FIGHT_REDESIGN_SCOPE_S617.md). Play whole bouts yourself before he gets it. Everything else stays stopped until he says so.",
+  "next_acceptance": "He plays the new fight on the test page.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
    "his hands on the rebuilt practice room (PRACTICE on the main menu, .exe v0.609.32)"
@@ -2777,6 +2777,12 @@
    "date": "2026-12-11",
    "model": "Opus 5.5",
    "summary": "S616 (11 Dec): his C608 'they are flying ?' fixed (takedown falls like the theatre); C609 -> FENCE2 part 4, C607 -> MENUFILM2; TEXTFIX1 fatigue tips (v0.609.30 online); rulebook tab on his Sheet; GUARDCOST1 merged (paid Guard worse on TEST 2.1); CIFIX1 (CI skips the 2D fight art); RULEIDEAS1 run here on his 'do it here' -> one survivor, the Boxer's One-Two at 3 breath; his 'its ok to change the order' + 'defined by perks and traits' -> ARTDECKS1 four new fighters in two arms, built and measured (new four in band with full decks); WRESTLE0B: the grip rule reads well at full sample. LATE (20:00-21:40 + 12 Dec): PRACTICE2 and FENCE2 merged, .exe v0.609.32; his 'yes put the grip rule on TEST' done on the page and in the .exe; the laptop Impact measured the four new fighters (9/10 gates, 8 lopsided pairings); MENUFILM2 finished, not merged. His C611 'they still float i can see their shadow' - S616's C608 fix corrected the fall's speed, not the height. Windows Update restarted the PC 05:29 and cut the nightly."
+  },
+  {
+   "id": "S617",
+   "date": "2026-12-12",
+   "model": "Opus 5.5",
+   "summary": "S617 (12 Dec): he played v0.609.32 and found six faults in an hour. v0.609.33: his turn plays (every attack he was asked about had been shown as a miss before its result existed), a takedown no longer stands back up, the fight log always open, the men on the canvas (C611), Follow Down names the punch, GO is 1 s quicker - checked by playing whole bouts on the real screen and one turn in the built .exe. His 'redesign the fight' -> docs/fight2: 61 cards, 14 perks, 5 attributes on one page for his corrections (his picks: one card at a time, answer card by card, all four ways to shape the fighter, card list first). Measured: cardaudit1 (2-3 cards decide each fighter), GRIP2 (Pull Guard from the clinch only: BJJ 47 -> 20%). Practice parked on branch practice3."
   }
  ],
  "blocked_on_operator": [],
@@ -5695,7 +5701,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-11 21:41 board_sync",
+  "updated": "2026-12-12",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5993,32 +5999,20 @@
     "who": "Arena agent (cloud, free; chat 01a2651e-2d7b-7d5e-9089-e035a66a4262)",
     "started": "2026-12-11T14:45",
     "run": "RUNPROBE2"
-   },
-   {
-    "title": "Four new fighters with full decks: Muay Thai, Judo, Karate, Sambo (your \"its ok to change the order\")",
-    "who": "Antigravity agy headless (free seat), background job of the S616 session",
-    "started": "2026-12-11T15:40",
-    "run": "ARTDECKS1"
-   },
-   {
-    "title": "The four new fighters (full decks): the full instrument - premiums, policies, the fixed-plan grid, top plans; tables sent back by message",
-    "who": "Claude session \"Test\" on the laptop Impact (Remote Control)",
-    "started": "2026-12-11T21:20",
-    "run": "ARTDECKS1B"
-   },
-   {
-    "title": "The menu film shows hits: short cuts of landed shots, slow motion on the knockouts (your C607)",
-    "who": "Opus 5.5 console worker (tab c9 of S616)",
-    "started": "2026-12-11T20:20",
-    "run": "MENUFILM2"
    }
   ],
   "next": [
    {
-    "id": "FLOATFIX1",
-    "who": "Claude",
-    "title": "The men still hang above the mat on the ground - you saw the shadow. Bring both bodies down onto the canvas in every position",
+    "id": "FIGHT2",
+    "who": "operator, then Claude",
+    "title": "The new fight: your corrections to the full card list, then a page you can play (Boxer v Wrestler first)",
     "after": ""
+   },
+   {
+    "id": "PRACTICE3",
+    "who": "Claude",
+    "title": "Practice like a fighting game: fast walking and punches on the click work, the feet still slide (parked, branch practice3)",
+    "after": "FIGHT2 playable"
    },
    {
     "id": "MENUFILM2",
@@ -6033,34 +6027,10 @@
     "after": ""
    },
    {
-    "id": "ONETWO2",
-    "who": "Claude, then two critics",
-    "title": "Your One-Two card redesigned so it gives you a real choice",
-    "after": "your \"Redesign it\""
-   },
-   {
-    "id": "ARTCRIT1",
-    "who": "The laptop, then two critics",
-    "title": "Four new fighters: the traits version measured in full, then critics on both versions, then your pick",
-    "after": ""
-   },
-   {
-    "id": "CLINCHCRIT1",
-    "who": "Claude + two critics",
-    "title": "Knees and elbows in the clinch: one balance round, then two critics",
-    "after": ""
-   },
-   {
     "id": "CIFIX1",
     "who": "Claude or Arena",
     "title": "GitHub checks: every run re-imports all ~26,000 pictures (hours) and is cancelled - since 9 Dec about 35 runs x 32 minutes were wasted. Stopped the bleeding (a doomed run now costs ~6 min); the real fix: run the tests on your PC runner or keep the import valid between runs",
     "after": "next session - before any script push matters"
-   },
-   {
-    "id": "PROPCARDS1",
-    "who": "Arena (cloud, free) + two critics",
-    "title": "Four cards and three answer additions from your proposal workbook, measured one at a time at our numbers (your \"yes queue them after ruleideas1\"): Check Hook, Double Jab, Angle Step, Feint to Level Change; Slip, Sprawl and the stand-up that pay",
-    "after": "RULEIDEAS1 collected"
    },
    {
     "id": "RUNMAP1",
@@ -6069,21 +6039,10 @@
     "after": "RUNPROBE2 passes + critics at 7 + your yes"
    },
    {
-    "id": "CLINCH2",
-    "who": "console worker",
-    "title": "The clinch on the page and in the 3D game - after your call on Q-465 and a clinch that critics score 7 (the measuring tool first)",
-    "after": "CLINCHTOOL1 at depth 7"
-   },
-   {
     "id": "REVIEW609",
     "who": "Ziva (the fixed .exe)",
     "title": "A fresh critic round on the 3D .exe (Ziva plays it) once the fence walk and the clinch are in - the old brief judged v0.609.9",
     "after": "CLINCH2"
-   },
-   {
-    "id": "NWBUILD1",
-    "who": "John (facts) + Kalli, Fable console, Opus console (designs, blind)",
-    "title": "Your New World idea: attributes you spend, arts as weapons with skill trees and abilities, a Gauntlet map - designs on paper, built after the fight is locked"
    },
    {
     "id": "ANIM30C",
@@ -6790,6 +6749,41 @@
     "who": "goose",
     "title": "Pads view is broken (coach holds gloves not pads, sleeve tears through the arm, poses do not meet): fix when the pads mechanic is built",
     "after": "the pads mechanic"
+   },
+   {
+    "id": "ONETWO2",
+    "who": "Claude, then two critics",
+    "title": "Your One-Two card redesigned so it gives you a real choice (goes into the new fight)",
+    "after": "your \"Redesign it\""
+   },
+   {
+    "id": "ARTCRIT1",
+    "who": "The laptop, then two critics",
+    "title": "Four new fighters: the traits version measured in full, then critics on both versions, then your pick (goes into the new fight)",
+    "after": ""
+   },
+   {
+    "id": "CLINCHCRIT1",
+    "who": "Claude + two critics",
+    "title": "Knees and elbows in the clinch: one balance round, then two critics (goes into the new fight)",
+    "after": ""
+   },
+   {
+    "id": "PROPCARDS1",
+    "who": "Arena (cloud, free) + two critics",
+    "title": "Four cards and three answer additions from your proposal workbook, measured one at a time at our numbers (your \"yes queue them after ruleideas1\"): Check Hook, Double Jab, Angle Step, Feint to Level Change; Slip, Sprawl and the stand-up that pay (goes into the new fight)",
+    "after": "RULEIDEAS1 collected"
+   },
+   {
+    "id": "CLINCH2",
+    "who": "console worker",
+    "title": "The clinch on the page and in the 3D game - after your call on Q-465 and a clinch that critics score 7 (the measuring tool first) (goes into the new fight)",
+    "after": "CLINCHTOOL1 at depth 7"
+   },
+   {
+    "id": "NWBUILD1",
+    "who": "John (facts) + Kalli, Fable console, Opus console (designs, blind)",
+    "title": "Your New World idea: attributes you spend, arts as weapons with skill trees and abilities, a Gauntlet map - designs on paper, built after the fight is locked (goes into the new fight)"
    }
   ],
   "agents": {
@@ -6964,6 +6958,31 @@
   },
   "done_recently": [
    {
+    "title": "Your turn and his turn play every card with its result, log always open, men on the canvas (v0.609.33)",
+    "who": "Claude",
+    "when": "2026-12-12"
+   },
+   {
+    "title": "The full card list of the new fight, for your corrections",
+    "who": "Claude",
+    "when": "2026-12-12"
+   },
+   {
+    "title": "The menu film shows hits: short cuts of landed shots, slow motion on the knockouts (your C607)",
+    "who": "Opus 5.5 console worker (tab c9 of S616)",
+    "when": "2026-12-12"
+   },
+   {
+    "title": "The four new fighters (full decks): the full instrument - premiums, policies, the fixed-plan grid, top plans; tables sent back by message",
+    "who": "Claude session \"Test\" on the laptop Impact (Remote Control)",
+    "when": "2026-12-12"
+   },
+   {
+    "title": "Four new fighters with full decks: Muay Thai, Judo, Karate, Sambo (your \"its ok to change the order\")",
+    "who": "Antigravity agy headless (free seat), background job of the S616 session",
+    "when": "2026-12-12"
+   },
+   {
     "title": "The guard pull on the full instrument: 4,800 bouts an arm (CTL, A grip, ABC, ABC2) + the fixed-plan grid on CTL and ABC2",
     "who": "Claude (S616) - two node lanes in terminal tabs c2 / c3 of the S616 session",
     "when": "2026-12-11"
@@ -6996,31 +7015,6 @@
    {
     "title": "Our rulebook now says what the game really does on 13 points, 48 lines each with a check; eight places where the in-game words are out of date found",
     "who": "Arena (cloud, free) + Claude (checked, merged)",
-    "when": "2026-12-11"
-   },
-   {
-    "title": "The guard pull needs a grip, built behind switches (off): from a distance it is gone; it costs the BJJ man 6 points alone - small sample, full re-measure next",
-    "who": "Arena (cloud, free) + Claude (checked, merged)",
-    "when": "2026-12-11"
-   },
-   {
-    "title": "The clinch measuring tool works (proved on rigged cases): a cards-only clinch shows a real read on a small sample - full-sample run and critics next (off in the game)",
-    "who": "Arena (cloud, free) + Claude (checked, merged)",
-    "when": "2026-12-11"
-   },
-   {
-    "title": "A landed jab or cross now arrives with its arm out (the nightly's one red test is green: 99% straight, bar 90) - the puncher stands at that punch's own reach",
-    "who": "Ziva + Claude (merge)",
-    "when": "2026-12-11"
-   },
-   {
-    "title": "Builds round 4 on one budget: the skill trees no longer win by themselves (best boxer 86% -> 67%), but the strongest builds still win 79% (cap 70) - now it is the bars: Ring IQ is too good a buy, Ground and Cardio too poor (off in the game)",
-    "who": "Opus 5.5 console worker + Claude (merge)",
-    "when": "2026-12-11"
-   },
-   {
-    "title": "Your proposal workbook and Octagon Tactics read: verdicts card by card, four cards + three answer additions queued, seven ideas noted",
-    "who": "Claude",
     "when": "2026-12-11"
    }
   ],
@@ -7110,64 +7104,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "PRACTICE on the main menu",
-     "who": "claude"
-    },
-    {
-     "text": "Proposal workbook: verdicts",
-     "who": "claude"
-    },
-    {
-     "text": "Guard pull scope (your yes)",
-     "who": "claude"
-    },
-    {
-     "text": "Octagon Tactics read + played",
-     "who": "claude"
-    },
-    {
-     "text": "Practice control card (Q-467)",
-     "who": "claude"
-    },
-    {
-     "text": "Builds round 4 merged (cap fails)",
-     "who": "agent"
-    },
-    {
-     "text": "Bent-arm punch fixed (Ziva)",
-     "who": "agent"
-    },
-    {
-     "text": "Run design measured: not yet",
-     "who": "agent"
-    },
-    {
-     "text": "Men walk to the fence (merged)",
-     "who": "agent"
-    },
-    {
-     "text": "Clinch built: critics 5, your call",
-     "who": "agent"
-    },
-    {
-     "text": "Career map with branches",
-     "who": "claude"
-    },
-    {
-     "text": "Menu film of our fighters (merged)",
-     "who": "agent"
-    },
-    {
-     "text": "Clinch: fix failed, cards only",
-     "who": "agent"
-    },
-    {
-     "text": "Rulebook tabs on your Sheet",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "Takedown falls at real speed",
      "who": "claude"
     },
@@ -7221,6 +7157,16 @@
     },
     {
      "text": "Laptop measures beside the PC",
+     "who": "claude"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "Men on the canvas (C611)",
+     "who": "claude"
+    },
+    {
+     "text": "New fight: full card list",
      "who": "claude"
     }
    ],
@@ -7404,15 +7350,7 @@
      "who": "agent"
     },
     {
-     "text": "Men float on the ground (C611)",
-     "who": "claude"
-    },
-    {
      "text": "Menu film of hits: check + merge",
-     "who": "claude"
-    },
-    {
-     "text": "One-Two card redesigned",
      "who": "claude"
     },
     {
@@ -7422,9 +7360,17 @@
     {
      "text": "Foot through the fence wire",
      "who": "claude"
+    },
+    {
+     "text": "New fight: your corrections",
+     "who": "operator"
+    },
+    {
+     "text": "New fight: a page to play",
+     "who": "claude"
     }
    ],
-   "session": "S616",
+   "session": "S617",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [

@@ -4682,7 +4682,8 @@
       "path": "media:_sent/2026-12-11_1438_c608_fix_the_takedown_lands_on_the_mat_w/takedown_lands.png",
       "text": "MARKUP: 1 marks -> Feedback/2026-12-11-02/README.md",
       "at": "2026-12-11T18:02:35Z",
-      "seen_by_claude": false
+      "seen_by_claude": true,
+      "addressed": "cited by 79a55eacf 2026-12-12"
     }
   ]
 }
