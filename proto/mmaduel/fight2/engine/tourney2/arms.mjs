@@ -39,7 +39,7 @@ async function targeted(arm, n, opt) {
     const p = await load(`results/plans-${n}.json`), flagged = p?.rows.filter(r => r.plan === 'cheap' && r.rate > 50) || [];
     for (const r of flagged) { const q = planRows(['cheap'], [r.me]).find(x => x.him === r.him && x.level === r.level); if (q) rows.push({ ...q, control: r.rate, controlCI: r.ci, target: 'plan' }); }
     const d = await load(`results/decks-${n}.json`), worth = await load(`results/worth-${n === 10 ? 10 : 100}.json`);
-    if (d && worth) for (const me of opt.styles || ARTS) { const rs = d.field.filter(r => r.me === me && [9, 18].includes(r.size)); for (const r of rs) for (const c of r.cells) { const q = deckRows(worth.rows, [r.size], [me]).find(x => x.him === c.him); if (q) rows.push({ ...q, target: 'deck', control: c.rate, controlCI: c.ci }); } }
+    if (d && worth) for (const me of opt.styles || ARTS) { const rs = d.field.filter(r => r.me === me && [9, 18].includes(r.size)); const gap = (rs.find(r => r.size === 9)?.field.rate || 0) - (rs.find(r => r.size === 18)?.field.rate || 0); if (Math.abs(gap) < 10 && (rs.find(r => r.size === 9)?.field.rate || 0) <= 65) continue; for (const r of rs) for (const c of r.cells) { const q = deckRows(worth.rows, [r.size], [me]).find(x => x.him === c.him); if (q) rows.push({ ...q, target: 'deck', control: c.rate, controlCI: c.ci }); } }
   }
   if (a.focus === 'search') {
     const s = await load(`results/search-${n}.json`);

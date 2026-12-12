@@ -10,6 +10,7 @@ export const POLICIES = ['first', 'dearest', 'cut'];
 export const MINDS = ['quick', 'think'];
 export const ATTEMPTS = 3;
 const fallback = { box: 'read-him', kick: 'read-him', wres: 'underhook', bjj: 'read-him' };
+const cache = new Map();
 
 export async function ranking(n, opt = {}) {
   if (opt.rank) return JSON.parse(await readFile(path.isAbsolute(opt.rank) ? opt.rank : path.join(HERE, opt.rank), 'utf8')).rows;
@@ -38,9 +39,9 @@ export function simulateRun(j) {
     const f = foe(r), A = man(r), B = mk(f.art, f.build), outcomes = [], entry = { bout: k + 1, foe: f.art, mind: f.mind, reached: true, first: false, won: false, attempts: 0, outcomes };
     for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
       const [p, q] = swap ? [B, A] : [A, B], [pa, pb] = swap ? [bots[f.mind], bots[mind]] : [bots[mind], bots[f.mind]];
-      const s = bout(p.art, q.art, BASE + (i >> 1) + k * 1000 + attempt * 10000, pa, pb, { da: p.deck, db: q.deck, aa: p.attrs, ab: q.attrs, ka: p.perks, kb: q.perks, rules: j.rules || {} });
-      const w = swap ? (s.over.w === 'A' ? 'B' : s.over.w === 'B' ? 'A' : null) : s.over.w, won = w === 'A';
-      outcomes.push({ w, how: s.over.how }); entry.attempts++; if (!attempt) entry.first = won; if (won) { entry.won = true; break; }
+      const ck = k === 0 ? JSON.stringify([art, mind, i, attempt, j.rules || {}]) : null; let x = ck && cache.get(ck);
+      if (!x) { const s = bout(p.art, q.art, BASE + (i >> 1) + k * 1000 + attempt * 10000, pa, pb, { da: p.deck, db: q.deck, aa: p.attrs, ab: q.attrs, ka: p.perks, kb: q.perks, rules: j.rules || {} }); const w = swap ? (s.over.w === 'A' ? 'B' : s.over.w === 'B' ? 'A' : null) : s.over.w; x = { w, how: s.over.how }; if (ck) cache.set(ck, x); }
+      const won = x.w === 'A'; outcomes.push(x); entry.attempts++; if (!attempt) entry.first = won; if (won) { entry.won = true; break; }
       result(r, false);
     }
     if (!entry.first) clean = false; if (entry.won) { result(r, true); if (k < 3) reward(r, policy, rank); }
