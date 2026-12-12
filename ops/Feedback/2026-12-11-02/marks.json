@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-11-02",
+  "title": "",
+  "source": "media:_sent/2026-12-11_1438_c608_fix_the_takedown_lands_on_the_mat_w/takedown_lands.png",
+  "saved": "2026-12-11T20:02:35",
+  "image": {
+    "file": "original.png",
+    "width": 1920,
+    "height": 1080
+  },
+  "marked": "marked.png",
+  "coordinates": "percent of image size, origin top-left, x right, y down",
+  "marks": [
+    {
+      "n": 1,
+      "tool": "box",
+      "intent": "wrong",
+      "note": "they still float i can see their shadow",
+      "x": 34.1,
+      "y": 34.4,
+      "w": 32.8,
+      "h": 21.2
+    }
+  ]
+}

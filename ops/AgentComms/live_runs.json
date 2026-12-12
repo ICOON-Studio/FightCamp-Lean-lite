@@ -60,19 +60,6 @@
    "title": "Defence 7: silk habits that fire, a readable COVER at the right size, the learner at 960 bouts",
    "brief": "ops/research/TASK_DEFENCE7.md"
   },
-  "RULEIDEAS1": {
-   "id": "RULEIDEAS1",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Claude S616 (owner: \"do it here do not count on worker\") - lanes in terminal tabs c5 / c6, guard as a background job",
-   "worktree": "E:/FightCamp/wt/ruleideas1",
-   "branch": "ruleideas1",
-   "started": "2026-12-11T02:36",
-   "eta": "5-8 h",
-   "title": "Four of your rule ideas measured one at a time: kept counters, pair returns, the corner at the bell, Seen it",
-   "brief": "ops/research/TASK_RULEIDEAS1.md",
-   "note": "S616 took over the queue at 15:25 (the worker stood down). A2 (keptCounters pw4 rib1 chop1 tape2) queued as the last re-size round. S615: stopped for low memory TWICE (~08:00 and 09:10); each restart needs the owner's word typed in its console (tab c8 of the S614 session) - restarted 08:37 and 10:35. Lanes resume from kept rows; guard3 pauses under 3 GB free RAM. Estimate from 10:35: 6-7 h of runs, then the critics. Watch for a stall (no file under wt_tmp/RULEIDEAS1 for 20 min)."
-  },
   "NWMAP1": {
    "id": "NWMAP1",
    "status": "running",
@@ -84,18 +71,6 @@
    "title": "Your build mapping measured (your \"yes take my mapping with your five changes\"): five attributes, cards that scale, the four fighters as presets, perks as abilities",
    "brief": "ops/research/TASK_NWMAP1.md",
    "note": "https://arena.ai/agent/01a2649f-830b-7ec2-ae0f-86627fa6d6cd . Collect: relay, read the diff and CI yourself, re-run its checks and the full-sample measurements on the PC."
-  },
-  "GUARDCOST1": {
-   "id": "GUARDCOST1",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Claude (S616) - node lane in terminal tab c4 of the S616 session (Arena part merged, PR 493)",
-   "branch": "arena/a10501ed-fightcamp-lean-lite (public mirror)",
-   "started": "2026-12-11T14:50",
-   "eta": "1-2 h",
-   "title": "The free Guard against a Guard that costs 1 breath (your \"yes measure the guard at 1 breath on arena\")",
-   "brief": "ops/research/TASK_GUARDCOST1.md",
-   "note": "S616: Arena stopped on the 8% stuck line; the control showed it was LIVE 1.9s own 12.6% (free Guard) - merged, full pairs n=300 x 3 arms x 2 rule sets in E:/FightCamp/wt_tmp/GUARDCOST1 (lane1.log). Tables: node guardcost1/tables_gc1.mjs. https://arena.ai/agent/01a26507-997e-7de7-84d2-595da10501ed . Collect: relay, read the diff, re-run its check here, re-measure on the full instrument before a number reaches him."
   },
   "RUNPROBE2": {
    "id": "RUNPROBE2",
@@ -110,35 +85,9 @@
    "brief": "ops/research/TASK_RUNPROBE2.md",
    "note": "https://arena.ai/agent/01a2651e-2d7b-7d5e-9089-e035a66a4262 . Collect: relay, read the diff and CI yourself, re-run its checks and the full-sample bars on the PC; two fresh critics (Dola / Antigravity) only if bars 1-5 pass."
   },
-  "FENCE2": {
-   "id": "FENCE2",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, terminal tab c1 of the S616 session)",
-   "worktree": "E:/FightCamp/wt/fence2",
-   "branch": "fence2",
-   "started": "2026-12-11T14:47",
-   "eta": "4-8 h",
-   "title": "On the fence: ground stays inside, a lean on the wire, a push on the Cage Cut, more step variations with lean and head movement (your C609)",
-   "brief": "ops/research/TASK_FENCE2.md",
-   "note": "S616 launch; MENUFILM2 waits for it (one filmer of the fight screen at a time). Collect: branch diff, md_fence2_test red-then-green, stills + films opened, then his eye."
-  },
-  "WRESTLE0B": {
-   "id": "WRESTLE0B",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Claude (S616) - two node lanes in terminal tabs c2 / c3 of the S616 session",
-   "worktree": "E:/FightCamp/Lean (proto/mmaduel/engine/wrestle0b)",
-   "branch": "main",
-   "started": "2026-12-11T14:57",
-   "eta": "3-6 h",
-   "title": "The guard pull on the full instrument: 4,800 bouts an arm (CTL, A grip, ABC, ABC2) + the fixed-plan grid on CTL and ABC2",
-   "brief": "docs/WRESTLE0_RESULT.md (owed: the full sample)",
-   "note": "Rows E:/FightCamp/wt_tmp/WRESTLE0B/rows, logs lane1.log / lane2.log; tables with MMA_ROWS=... node kd20/tables_k20.mjs w0b_CTL,w0b_A,... ; 3 GB free-RAM rule in the lane."
-  },
   "ARTDECKS1": {
    "id": "ARTDECKS1",
-   "status": "running",
+   "status": "done",
    "seat": "antigravity",
    "agent": "Antigravity agy headless (free seat), background job of the S616 session",
    "worktree": "E:/FightCamp/wt/artdecks1 (sparse)",
@@ -147,11 +96,11 @@
    "eta": "15-40 min (part A)",
    "title": "Four new fighters with full decks: Muay Thai, Judo, Karate, Sambo (your \"its ok to change the order\")",
    "brief": "ops/research/TASK_ARTDECKS1.md",
-   "note": "Part A design on Antigravity; part B (wire + full field 8x8 + critics) to Arena from 10:46 on 12 Dec or a PC console worker. Collect: open both files, JSON parses, every card id exists, git add --sparse."
+   "note": "Design + engine + both arms screened (S616). Part A design on Antigravity; part B (wire + full field 8x8 + critics) to Arena from 10:46 on 12 Dec or a PC console worker. Collect: open both files, JSON parses, every card id exists, git add --sparse."
   },
   "ARTDECKS1B": {
    "id": "ARTDECKS1B",
-   "status": "running",
+   "status": "done",
    "seat": "laptop",
    "agent": "Claude session \"Test\" on the laptop Impact (Remote Control)",
    "worktree": "C:/FightCamp/Lean (lite clone, laptop)",
@@ -160,11 +109,11 @@
    "eta": "1-3 h",
    "title": "The four new fighters (full decks): the full instrument - premiums, policies, the fixed-plan grid, top plans; tables sent back by message",
    "brief": "ops/research/TASK_ARTDECKS1.md (part B)",
-   "note": "Rows on the laptop at C:/FightCamp/rows; it replies with kd20/tables_k20.mjs ad_ON_r2m. Then two critics (DEPTH 7) and his board."
+   "note": "Full instrument in: docs/artdecks1/full_instrument_r2m.md. Rows on the laptop at C:/FightCamp/rows; it replies with kd20/tables_k20.mjs ad_ON_r2m. Then two critics (DEPTH 7) and his board."
   },
   "MENUFILM2": {
    "id": "MENUFILM2",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (tab c9 of S616)",
    "worktree": "E:/FightCamp/wt/menufilm2",
@@ -173,7 +122,7 @@
    "eta": "2-4 h",
    "title": "The menu film shows hits: short cuts of landed shots, slow motion on the knockouts (your C607)",
    "brief": "ops/research/TASK_MENUFILM2.md",
-   "note": "Collect: the sheets and the reel opened, check_web + mmaduel_screen_test, publish the page, his eye."
+   "note": "Worker DONE 955f3a055, branch pushed, NOT merged (S617 collects). Collect: the sheets and the reel opened, check_web + mmaduel_screen_test, publish the page, his eye."
   }
  },
  "codex_budget": {

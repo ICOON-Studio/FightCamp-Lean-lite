@@ -4643,6 +4643,46 @@
       "seen_by_claude": true,
       "id": "C606",
       "addressed": "cited by 34154ce81 2026-12-11"
+    },
+    {
+      "path": "_sent/2026-12-11_0129_our_3d_fighters_behind_the_menus_v0_609_/menu_web.mp4",
+      "text": "you need to show hits not movement , write short clips to highlight the hits and maybe slow mo KOs",
+      "at": "2026-12-11T08:39:07Z",
+      "seen_by_claude": true,
+      "at_s": 10.0,
+      "id": "C607",
+      "addressed": "cited by 6d8804170 2026-12-11"
+    },
+    {
+      "id": "C608",
+      "path": "media:_sent/2026-12-11_0034_the_men_walk_to_the_fence_v0_609_28_on_t/takedown_fence.png",
+      "text": "MARKUP: 1 marks -> Feedback/2026-12-11-01/README.md",
+      "at": "2026-12-11T08:39:39Z",
+      "seen_by_claude": true,
+      "addressed": "cited by 5820a7938 2026-12-11"
+    },
+    {
+      "path": "_sent/2026-12-11_0034_the_men_walk_to_the_fence_v0_609_28_on_t/walk.mp4",
+      "text": "looks better , the forward and backward lunges look good , nbeed more variations of that and add leaning in and head movement simultaneously too.",
+      "at": "2026-12-11T08:40:56Z",
+      "seen_by_claude": true,
+      "at_s": 12.0,
+      "id": "C609",
+      "addressed": "cited by 6d8804170 2026-12-11"
+    },
+    {
+      "path": "_sent/2026-12-10_2115_ground_ladder_words_before_after_each_wo/ladder_words_before_after.png",
+      "text": "Looks fine",
+      "at": "2026-12-11T08:41:52Z",
+      "seen_by_claude": true,
+      "id": "C610"
+    },
+    {
+      "id": "C611",
+      "path": "media:_sent/2026-12-11_1438_c608_fix_the_takedown_lands_on_the_mat_w/takedown_lands.png",
+      "text": "MARKUP: 1 marks -> Feedback/2026-12-11-02/README.md",
+      "at": "2026-12-11T18:02:35Z",
+      "seen_by_claude": false
     }
   ]
 }

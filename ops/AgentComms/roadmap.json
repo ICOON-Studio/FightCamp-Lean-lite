@@ -6,15 +6,14 @@
   "id": "S616",
   "owner": "claude",
   "updated": "2026-12-11",
-  "summary": "S616 (11 Dec): his C608 'they are flying ?' fixed (takedown falls like the theatre); C609 -> FENCE2 part 4, C607 -> MENUFILM2; TEXTFIX1 fatigue tips (v0.609.30 online); rulebook tab on his Sheet; GUARDCOST1 merged (paid Guard worse on TEST 2.1); CIFIX1 (CI skips the 2D fight art); RULEIDEAS1 run here on his 'do it here' -> one survivor, the Boxer's One-Two at 3 breath; his 'its ok to change the order' + 'defined by perks and traits' -> ARTDECKS1 four new fighters in two arms, built and measured (new four in band with full decks); WRESTLE0B: the grip rule reads well at full sample.",
-  "last_working_commit": "Lean e3ba22115",
-  "verified_playable": "Builds/FightCamp.exe v0.609.29 REBUILT Fri 11 Dec 09:55 (export rc 0; PRACTICE on the main menu - mmaduel_screen_test PASS 167 s on main before it; the .exe itself was not opened).",
-  "next_action": "Collect in this order as they land (S616 session tabs c1-c4, c7, c8 + background jobs; keep that session open): RULEIDEAS1's two critics (Antigravity) -> merge branch ruleideas1, his board: One-Two to TEST. WRESTLE0B (ABC, premiums, grid) -> docs/WRESTLE0B_RESULT.md, his board: the grip rule to TEST. GUARDCOST1 LIVE 1.9 -> result (the free Guard stays unless LIVE says otherwise) + the CLINCHTOOL1B read in the same lane. ARTDECKS1: full instrument (premium, grid) on the full-deck arm, then two critics, then his board (which form, which fighters). FENCE2 -> MENUFILM2 (wt/menufilm2 ready). PRACTICE2 (Ziva) -> merge, export the .exe, his hands. Arena from 10:46 on 12 Dec: NWMAP1, RUNPROBE2, then PROPCARDS1.",
+  "summary": "S616 (11 Dec): his C608 'they are flying ?' fixed (takedown falls like the theatre); C609 -> FENCE2 part 4, C607 -> MENUFILM2; TEXTFIX1 fatigue tips (v0.609.30 online); rulebook tab on his Sheet; GUARDCOST1 merged (paid Guard worse on TEST 2.1); CIFIX1 (CI skips the 2D fight art); RULEIDEAS1 run here on his 'do it here' -> one survivor, the Boxer's One-Two at 3 breath; his 'its ok to change the order' + 'defined by perks and traits' -> ARTDECKS1 four new fighters in two arms, built and measured (new four in band with full decks); WRESTLE0B: the grip rule reads well at full sample. LATE (20:00-21:40 + 12 Dec): PRACTICE2 and FENCE2 merged, .exe v0.609.32; his 'yes put the grip rule on TEST' done on the page and in the .exe; the laptop Impact measured the four new fighters (9/10 gates, 8 lopsided pairings); MENUFILM2 finished, not merged. His C611 'they still float i can see their shadow' - S616's C608 fix corrected the fall's speed, not the height. Windows Update restarted the PC 05:29 and cut the nightly.",
+  "last_working_commit": "Lean abb6165c0",
+  "verified_playable": "Builds/FightCamp.exe v0.609.32 (11 Dec 20:00): the rebuilt practice room, the grip rule on TEST 2.1. Not in it: FENCE2, MENUFILM2. Known: the men float on the ground (FLOATFIX1).",
+  "next_action": "FLOATFIX1 first (the men hang above the mat on the ground, his C611; measure the drawn bodies, fix the height at its source). Then collect MENUFILM2 (branch menufilm2), FENCEFIX1 (a back dodge on the fence puts a foot through the wire), export the .exe. ONETWO2 (his 'Redesign it'). Arena from 10:46: NWMAP1, RUNPROBE2, then PROPCARDS1. ARTDECKS1: the traits arm's full run on the laptop, critics, his board. CIFIX1 is still open. NEXT_SESSION_PROMPT.md has the details.",
   "next_acceptance": "His hands on the practice room: he can move, punch and land every punch with the controls of a shipped fighting game. The guard pull needs a grip and the BJJ man stays 45+ (WRESTLE0). The three night workers collected.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
-   "his eye on docs/s616_fall (the takedown lands)",
-   "his eye on the practice room after PRACTICE2 lands (the .exe)"
+   "his hands on the rebuilt practice room (PRACTICE on the main menu, .exe v0.609.32)"
   ]
  },
  "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
@@ -2777,7 +2776,7 @@
    "id": "S616",
    "date": "2026-12-11",
    "model": "Opus 5.5",
-   "summary": "S616 (11 Dec): his C608 'they are flying ?' fixed (takedown falls like the theatre); C609 -> FENCE2 part 4, C607 -> MENUFILM2; TEXTFIX1 fatigue tips (v0.609.30 online); rulebook tab on his Sheet; GUARDCOST1 merged (paid Guard worse on TEST 2.1); CIFIX1 (CI skips the 2D fight art); RULEIDEAS1 run here on his 'do it here' -> one survivor, the Boxer's One-Two at 3 breath; his 'its ok to change the order' + 'defined by perks and traits' -> ARTDECKS1 four new fighters in two arms, built and measured (new four in band with full decks); WRESTLE0B: the grip rule reads well at full sample."
+   "summary": "S616 (11 Dec): his C608 'they are flying ?' fixed (takedown falls like the theatre); C609 -> FENCE2 part 4, C607 -> MENUFILM2; TEXTFIX1 fatigue tips (v0.609.30 online); rulebook tab on his Sheet; GUARDCOST1 merged (paid Guard worse on TEST 2.1); CIFIX1 (CI skips the 2D fight art); RULEIDEAS1 run here on his 'do it here' -> one survivor, the Boxer's One-Two at 3 breath; his 'its ok to change the order' + 'defined by perks and traits' -> ARTDECKS1 four new fighters in two arms, built and measured (new four in band with full decks); WRESTLE0B: the grip rule reads well at full sample. LATE (20:00-21:40 + 12 Dec): PRACTICE2 and FENCE2 merged, .exe v0.609.32; his 'yes put the grip rule on TEST' done on the page and in the .exe; the laptop Impact measured the four new fighters (9/10 gates, 8 lopsided pairings); MENUFILM2 finished, not merged. His C611 'they still float i can see their shadow' - S616's C608 fix corrected the fall's speed, not the height. Windows Update restarted the PC 05:29 and cut the nightly."
   }
  ],
  "blocked_on_operator": [],
@@ -5696,7 +5695,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-11 15:41 board_sync",
+  "updated": "2026-12-11 21:41 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -5984,22 +5983,10 @@
   },
   "working_now": [
    {
-    "title": "Four of your rule ideas measured one at a time: kept counters, pair returns, the corner at the bell, Seen it",
-    "who": "Claude S616 (owner: \"do it here do not count on worker\") - lanes in terminal tabs c5 / c6, guard as a background job",
-    "started": "2026-12-11T02:36",
-    "run": "RULEIDEAS1"
-   },
-   {
     "title": "Your build mapping measured (your \"yes take my mapping with your five changes\"): five attributes, cards that scale, the four fighters as presets, perks as abilities",
     "who": "Arena agent (cloud, free; chat 01a2649f-830b-7ec2-ae0f-86627fa6d6cd)",
     "started": "2026-12-11T12:25",
     "run": "NWMAP1"
-   },
-   {
-    "title": "The free Guard against a Guard that costs 1 breath (your \"yes measure the guard at 1 breath on arena\")",
-    "who": "Claude (S616) - node lane in terminal tab c4 of the S616 session (Arena part merged, PR 493)",
-    "started": "2026-12-11T14:50",
-    "run": "GUARDCOST1"
    },
    {
     "title": "The run, round 2: a hard road skips healing, a tournament price, places with stakes, mouthguard +1 - the seven bars again",
@@ -6008,25 +5995,61 @@
     "run": "RUNPROBE2"
    },
    {
-    "title": "On the fence: ground stays inside, a lean on the wire, a push on the Cage Cut, more step variations with lean and head movement (your C609)",
-    "who": "Opus 5.5 console worker (PC, terminal tab c1 of the S616 session)",
-    "started": "2026-12-11T14:47",
-    "run": "FENCE2"
-   },
-   {
-    "title": "The guard pull on the full instrument: 4,800 bouts an arm (CTL, A grip, ABC, ABC2) + the fixed-plan grid on CTL and ABC2",
-    "who": "Claude (S616) - two node lanes in terminal tabs c2 / c3 of the S616 session",
-    "started": "2026-12-11T14:57",
-    "run": "WRESTLE0B"
-   },
-   {
     "title": "Four new fighters with full decks: Muay Thai, Judo, Karate, Sambo (your \"its ok to change the order\")",
     "who": "Antigravity agy headless (free seat), background job of the S616 session",
     "started": "2026-12-11T15:40",
     "run": "ARTDECKS1"
+   },
+   {
+    "title": "The four new fighters (full decks): the full instrument - premiums, policies, the fixed-plan grid, top plans; tables sent back by message",
+    "who": "Claude session \"Test\" on the laptop Impact (Remote Control)",
+    "started": "2026-12-11T21:20",
+    "run": "ARTDECKS1B"
+   },
+   {
+    "title": "The menu film shows hits: short cuts of landed shots, slow motion on the knockouts (your C607)",
+    "who": "Opus 5.5 console worker (tab c9 of S616)",
+    "started": "2026-12-11T20:20",
+    "run": "MENUFILM2"
    }
   ],
   "next": [
+   {
+    "id": "FLOATFIX1",
+    "who": "Claude",
+    "title": "The men still hang above the mat on the ground - you saw the shadow. Bring both bodies down onto the canvas in every position",
+    "after": ""
+   },
+   {
+    "id": "MENUFILM2",
+    "who": "Claude",
+    "title": "The menu film of hits and slow-motion knockouts: finished, to be checked and put in the game",
+    "after": ""
+   },
+   {
+    "id": "FENCEFIX1",
+    "who": "Claude",
+    "title": "On the fence a back dodge puts a foot through the wire",
+    "after": ""
+   },
+   {
+    "id": "ONETWO2",
+    "who": "Claude, then two critics",
+    "title": "Your One-Two card redesigned so it gives you a real choice",
+    "after": "your \"Redesign it\""
+   },
+   {
+    "id": "ARTCRIT1",
+    "who": "The laptop, then two critics",
+    "title": "Four new fighters: the traits version measured in full, then critics on both versions, then your pick",
+    "after": ""
+   },
+   {
+    "id": "CLINCHCRIT1",
+    "who": "Claude + two critics",
+    "title": "Knees and elbows in the clinch: one balance round, then two critics",
+    "after": ""
+   },
    {
     "id": "CIFIX1",
     "who": "Claude or Arena",
@@ -6034,46 +6057,10 @@
     "after": "next session - before any script push matters"
    },
    {
-    "id": "WRESTLE0B",
-    "who": "PC node lanes (Claude) or Arena",
-    "title": "The guard pull re-measured on the full instrument (4,800 pairs, the grid search): which price keeps the BJJ man at 45 or more",
-    "after": "a free pair of node lanes (RUNPROBE1 or RULEIDEAS1 done)"
-   },
-   {
-    "id": "CLINCHTOOL1B",
-    "who": "PC node lanes + two critics (Dola / Antigravity)",
-    "title": "The cards-only clinch on the new tool at full sample, then two fresh critics (bar 7)",
-    "after": "WRESTLE0B"
-   },
-   {
-    "id": "TEXTFIX1",
-    "who": "Claude (page words + the port)",
-    "title": "Eight in-game lines that no longer match the rules (answers a turn, the cage \"does nothing until 3\", when fatigue is charged) - found by RULEBOOK2",
-    "after": "his look at the list"
-   },
-   {
-    "id": "RULEBOOK3",
-    "who": "Claude",
-    "title": "Our new rulebook tab uploaded to your ALL_CARDS Google Sheet",
-    "after": "this session or the next"
-   },
-   {
     "id": "PROPCARDS1",
     "who": "Arena (cloud, free) + two critics",
     "title": "Four cards and three answer additions from your proposal workbook, measured one at a time at our numbers (your \"yes queue them after ruleideas1\"): Check Hook, Double Jab, Angle Step, Feint to Level Change; Slip, Sprawl and the stand-up that pay",
     "after": "RULEIDEAS1 collected"
-   },
-   {
-    "id": "FENCE2",
-    "who": "console worker",
-    "title": "On the fence, next: a lean on the wire, a clinch push on the Cage Cut, ground moves near the fence kept inside",
-    "after": "PRACTICE2 (one worker films the 3D scenes at a time); Ziva when it is free"
-   },
-   {
-    "id": "RUNPROBE2",
-    "who": "Arena (cloud, free), then two critics",
-    "title": "The run, round 2: a hard road skips the place that heals, the tournament gets a real price, fewer and bigger places, the mouthguard halved - then critics (bar 7) before the map screen",
-    "after": "next session (free seat first)"
    },
    {
     "id": "RUNMAP1",
@@ -6977,6 +6964,26 @@
   },
   "done_recently": [
    {
+    "title": "The guard pull on the full instrument: 4,800 bouts an arm (CTL, A grip, ABC, ABC2) + the fixed-plan grid on CTL and ABC2",
+    "who": "Claude (S616) - two node lanes in terminal tabs c2 / c3 of the S616 session",
+    "when": "2026-12-11"
+   },
+   {
+    "title": "On the fence: ground stays inside, a lean on the wire, a push on the Cage Cut, more step variations with lean and head movement (your C609)",
+    "who": "Opus 5.5 console worker (PC, terminal tab c1 of the S616 session)",
+    "when": "2026-12-11"
+   },
+   {
+    "title": "The free Guard against a Guard that costs 1 breath (your \"yes measure the guard at 1 breath on arena\")",
+    "who": "Claude (S616) - node lane in terminal tab c4 of the S616 session (Arena part merged, PR 493)",
+    "when": "2026-12-11"
+   },
+   {
+    "title": "Four of your rule ideas measured one at a time: kept counters, pair returns, the corner at the bell, Seen it",
+    "who": "Claude S616 (owner: \"do it here do not count on worker\") - lanes in terminal tabs c5 / c6, guard as a background job",
+    "when": "2026-12-11"
+   },
+   {
     "title": "The practice room rebuilt (v0.609.30, 16:17): every punch reaches (the uppercut lands), punches on the mouse, two cameras with V, keys that follow the picture - waiting for your hands",
     "who": "Ziva + Claude (checked, merged, exported)",
     "when": "2026-12-11"
@@ -7014,26 +7021,6 @@
    {
     "title": "Your proposal workbook and Octagon Tactics read: verdicts card by card, four cards + three answer additions queued, seven ideas noted",
     "who": "Claude",
-    "when": "2026-12-11"
-   },
-   {
-    "title": "Your guard-pull finding scoped: the way to the ground is one card and one roll - the guard pull first (your \"Yes, in that order\")",
-    "who": "Claude",
-    "when": "2026-12-11"
-   },
-   {
-    "title": "The direct control mode is back on the main menu (PRACTICE); its controls, camera and reach are being rebuilt from shipped fighting games - control card on your board",
-    "who": "Claude",
-    "when": "2026-12-11"
-   },
-   {
-    "title": "The clinch's one fix tried and failed (reading the grip still pays nothing); knees, elbows and cuts as cards only balance better - your call (Q-465)",
-    "who": "Opus 5.5 console worker + Claude (merge)",
-    "when": "2026-12-11"
-   },
-   {
-    "title": "Our 3D fighters behind the menus: a 20 s film in the cage, FILM / PAINTED / STILL in SETTINGS (v0.609.29, page + game)",
-    "who": "Opus 5.5 console worker + Claude (merge)",
     "when": "2026-12-11"
    }
   ],
@@ -7181,7 +7168,7 @@
    ],
    "done_session": [
     {
-     "text": "Takedown lands (no flying, C608)",
+     "text": "Takedown falls at real speed",
      "who": "claude"
     },
     {
@@ -7193,7 +7180,7 @@
      "who": "claude"
     },
     {
-     "text": "CI: 2D art left out of import",
+     "text": "CI: first try, still times out",
      "who": "claude"
     },
     {
@@ -7218,6 +7205,22 @@
     },
     {
      "text": "Paid Guard: worse on TEST 2.1",
+     "who": "claude"
+    },
+    {
+     "text": "Grip rule on TEST (both homes)",
+     "who": "claude"
+    },
+    {
+     "text": "Practice room rebuilt, in the .exe",
+     "who": "claude"
+    },
+    {
+     "text": "Fence: shell + more steps, merged",
+     "who": "claude"
+    },
+    {
+     "text": "Laptop measures beside the PC",
      "who": "claude"
     }
    ],
@@ -7263,28 +7266,8 @@
      "who": "claude"
     },
     {
-     "text": "Fence: lean, push, step variety",
-     "who": "agent"
-    },
-    {
      "text": "Run round 2 (RUNPROBE2, Arena)",
      "who": "agent"
-    },
-    {
-     "text": "Guard pull full sample (WRESTLE0B)",
-     "who": "claude"
-    },
-    {
-     "text": "4 arts: full measure + critics",
-     "who": "claude"
-    },
-    {
-     "text": "Rule ideas: two critics",
-     "who": "agent"
-    },
-    {
-     "text": "Guard at 1 breath on LIVE 1.9",
-     "who": "claude"
     }
    ],
    "next": [
@@ -7417,16 +7400,28 @@
      "who": "agent"
     },
     {
-     "text": "Practice room rebuild (PRACTICE2)",
+     "text": "Your 7 card ideas (PROPCARDS1)",
+     "who": "agent"
+    },
+    {
+     "text": "Men float on the ground (C611)",
      "who": "claude"
     },
     {
-     "text": "Menu film: hits, slow-mo KOs",
+     "text": "Menu film of hits: check + merge",
+     "who": "claude"
+    },
+    {
+     "text": "One-Two card redesigned",
+     "who": "claude"
+    },
+    {
+     "text": "4 arts: traits run, critics",
      "who": "agent"
     },
     {
-     "text": "Your 7 card ideas (PROPCARDS1)",
-     "who": "agent"
+     "text": "Foot through the fence wire",
+     "who": "claude"
     }
    ],
    "session": "S616",
@@ -8062,7 +8057,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "Lean 6a0350166",
- "next_action": "Collect in this order as they land (S616 session tabs c1-c4, c7, c8 + background jobs; keep that session open): RULEIDEAS1's two critics (Antigravity) -> merge branch ruleideas1, his board: One-Two to TEST. WRESTLE0B (ABC, premiums, grid) -> docs/WRESTLE0B_RESULT.md, his board: the grip rule to TEST. GUARDCOST1 LIVE 1.9 -> result (the free Guard stays unless LIVE says otherwise) + the CLINCHTOOL1B read in the same lane. ARTDECKS1: full instrument (premium, grid) on the full-deck arm, then two critics, then his board (which form, which fighters). FENCE2 -> MENUFILM2 (wt/menufilm2 ready). PRACTICE2 (Ziva) -> merge, export the .exe, his hands. Arena from 10:46 on 12 Dec: NWMAP1, RUNPROBE2, then PROPCARDS1.",
+ "next_action": "FLOATFIX1 first (the men hang above the mat on the ground, his C611; measure the drawn bodies, fix the height at its source). Then collect MENUFILM2 (branch menufilm2), FENCEFIX1 (a back dodge on the fence puts a foot through the wire), export the .exe. ONETWO2 (his 'Redesign it'). Arena from 10:46: NWMAP1, RUNPROBE2, then PROPCARDS1. ARTDECKS1: the traits arm's full run on the laptop, critics, his board. CIFIX1 is still open. NEXT_SESSION_PROMPT.md has the details.",
  "next_acceptance": "The card pictures as he likes them and on the page; the pack's slips and blocks in play; both design maps at 8 / 8 from two fresh critics or revised.",
  "superseded_archive": [
   {

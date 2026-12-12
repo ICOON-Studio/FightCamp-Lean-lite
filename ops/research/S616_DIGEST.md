@@ -64,3 +64,12 @@
   BJJ does), strikers v grapplers 50.8 (control 47.5); fails Kickboxer v BJJ 61.3. ABC, premiums, grid still running.
 - GUARDCOST1 full on TEST 2.1: a paid Guard is WORSE (finishes 59.5 -> 62, BJJ still beats all three, gates 7/9 -> 5/9). LIVE
   1.9 runs going (stop line 35%: LIVE's own free-Guard stuck level is 11-26%). Arena's tables_gc1.mjs is broken - kd20 tables.
+
+## End of S616 (20:00 on 11 Dec to 06:40 on 12 Dec) - corrections first
+- C608 was NOT fixed: 5820a7938 corrected the fall's timing; both men still hang above the mat (his C611 "they still float i can see
+  their shadow"). The probe's low / spine columns read the standing skeleton, not the drawn one. FLOATFIX1 is S617's first task.
+- CIFIX1 is NOT fixed: the 2D art is left out, but the import still times out at 14 min (69%) and every script push since failed.
+- Done: the grip rule on TEST in both homes (1f8ac8a67), PRACTICE2 + FENCE2 merged, .exe v0.609.32, WRESTLE0B / GUARDCOST1 /
+  CLINCHTOOL1B read in full, RULEIDEAS1 merged (One-Two: his "Redesign it"), ARTDECKS1's full run on the laptop Impact, MENUFILM2
+  finished by its worker (branch menufilm2, not merged).
+- Open on main: md_fence2_test 2 FAILs. Windows Update restarted the PC at 05:29 on 12 Dec and cut the nightly at 510 tests.
