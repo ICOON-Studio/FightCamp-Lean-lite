@@ -1,7 +1,6 @@
 extends SceneTree
 ## Focused Fight2 rule checks not dependent on the recorded replay corpus.
 const Fight = preload("res://scripts/rules/fight2/F2Fight.gd")
-const Act = preload("res://scripts/rules/fight2/F2Act.gd")
 const MDRng = preload("res://scripts/rules/mmaduel/MDRng.gd")
 var checks: int = 0
 var bad: int = 0
@@ -61,11 +60,22 @@ func _jab_draws() -> void:
 	_check(drew, "a landed Jab draws a card")
 
 func _stopped_attack_ends_turn() -> void:
-	var state: Dictionary = _new_state()
+	var state: Dictionary = Fight.new_fight(_fighter("box",["jab","cross","slip","high-guard","deep-breath","second-wind"]),_fighter("bjj",["pull-guard","trip","armbar","triangle","angle","squeeze"]),17)
+	var guard: Dictionary = {}
+	for card in state.f.B.hand:
+		if card.id == "pull-guard": guard = card; break
+	if guard.is_empty():
+		for i in state.f.B.pile.size():
+			if state.f.B.pile[i].id == "pull-guard":
+				guard = state.f.B.pile[i]
+				state.f.B.pile.remove_at(i)
+				state.f.B.hand.append(guard)
+				break
 	state.turn = "A"
-	state.phase = "main"
-	var pending: Dictionary = {"by":"A","kind":"shot","card":"double-leg"}
-	Act.stopped(state,pending,{},true)
+	state.phase = "answer"
+	state.pend = {"by":"A","card":"double-leg","u":1,"up":false,"kind":"shot","hint":"shot","paid":3}
+	_check(not guard.is_empty(), "test has Pull Guard answer")
+	Fight.act(state,{"k":"answer","u":guard.u})
 	_check(state.turn == "B", "a clean stop gives the turn to defender")
 	var stopped_end: bool = false
 	for event in state.log:
