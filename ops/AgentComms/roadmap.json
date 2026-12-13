@@ -9,10 +9,11 @@
   "summary": "S621 (13 Dec, night): THE .EXE PORT IS UNDER WAY. FIGHT2PORT3A (Arena, 10 minutes of work) ported what the new fight's screen says - what a card would do now, why a price or damage differs, the log's line for every event - and passed on the PC as it came: tests/fight2_view_match_test.gd 16 bouts, 342 states, 1620 card views, 4596 log lines, 0 failures (a one-word mutant reads 4). FIGHT2PORT3B (console worker, worktree fight2port3b) is building the screen in Godot with the page as the spec; FIGHT2PORT3C (the men play each exchange in 3D) is drafted. TOURNEY2B: P1 landed - overall 6 (clarity 5, control 5, look 5, depth 7, play 7), BJJ won 4 of 4 with one plan, the Boxer lost three times to the BJJ man, 101 unclear moments, 12 defects, its 10/10 drawn. Cursor (P3) stopped 10 minutes in on its weekly limit (out until 16 Dec). The worst defect is fixed and online: ONE ground picture that failed to arrive switched the ground view off for the bout (empty ring, then standing men over \"Side control\"). Six batches of page fixes from the players' notes sit on branch s621_page (worktree E:/FightCamp/wt/s621_page), checked at 1920x1080 on a side server (8795), their port changes green - NOT merged while P2 still plays the page. P2 and the bot tournament (Arena) still run; a bench session on this PC re-runs Arena's tables at full size. His laptop: the session he opened (\"Laptop\") ran on this PC; the laptop's own session \"Test\" was offline. THE LAPTOP WORKS as a bench (session \"Test\"): its ladder at 200 bouts equals Arena's row for row - levels 1 and 4 hold, the run's level 2 and 3 men do not (BJJ 75-80 against the Boxer, the level 3 Kickboxer 19.5). TEST 3.5 is named and noted on the branch (docs/fight2/TEST35_S621.md).",
   "last_working_commit": "a0857e1fa",
   "verified_playable": "Builds/FightCamp.exe v0.609.33 (12 Dec 07:43), one turn played by hand in it",
-  "next_action": "1. When P2 lands (docs/tourney2/P2/REVIEW.md): merge branch s621_page into main (git merge or checkout the 8 changed paths), re-run tests/fight2_view_match_test.gd + fight2_rules_test.gd + node check_cards / check_flow, check the page at 375x812 and 812x375, bump the page to TEST 3.5, publish (ops/Tools/publish_test_page.py), tell the FIGHT2PORT3B worker the page words changed (it reads them through tools/fight2/dump_art.mjs). 2. Collect TOURNEY2A (Arena branch arena/0a0d1520-fightcamp-lean-lite: docs/TOURNEY2A_RESULT.md) and the bench session's full-size tables (E:/FightCamp/wt_tmp/tourney2/*.txt); its scripts need a Windows guard fix (argv[1].endsWith(\"/x.mjs\")). 3. ONE ranked list for him with stills (P1 ten.png, P2's drawing): the design asks no defect fix covers - his chance on my own moves, a round score top centre, what happens if I stop a takedown (he may pull guard), ground names hiding the deck, Angle+ with Switch the Attack (Lock 3 to 6 for 1 breath, no answer), BJJ beating every plan, a phone layout. 4. Collect FIGHT2PORT3B when it prints DONE: run tests/fight2_screen_test.gd here, open its ten stills, merge by diff, then launch FIGHT2PORT3C.",
+  "next_action": "0. Collect FIGHT2LEAGUE1 (Arena) and run the agents' league on the new fight the same hour: the table and every agent's review to him. 1. When P2 lands (docs/tourney2/P2/REVIEW.md): merge branch s621_page into main (git merge or checkout the 8 changed paths), re-run tests/fight2_view_match_test.gd + fight2_rules_test.gd + node check_cards / check_flow, check the page at 375x812 and 812x375, bump the page to TEST 3.5, publish (ops/Tools/publish_test_page.py), tell the FIGHT2PORT3B worker the page words changed (it reads them through tools/fight2/dump_art.mjs). 2. Collect TOURNEY2A (Arena branch arena/0a0d1520-fightcamp-lean-lite: docs/TOURNEY2A_RESULT.md) and the bench session's full-size tables (E:/FightCamp/wt_tmp/tourney2/*.txt); its scripts need a Windows guard fix (argv[1].endsWith(\"/x.mjs\")). 3. ONE ranked list for him with stills (P1 ten.png, P2's drawing): the design asks no defect fix covers - his chance on my own moves, a round score top centre, what happens if I stop a takedown (he may pull guard), ground names hiding the deck, Angle+ with Switch the Attack (Lock 3 to 6 for 1 breath, no answer), BJJ beating every plan, a phone layout. 4. Collect FIGHT2PORT3B when it prints DONE: run tests/fight2_screen_test.gd here, open its ten stills, merge by diff, then launch FIGHT2PORT3C.",
   "next_acceptance": "He plays TEST 3.1 and says whether the fight is worth building on.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
+   "HE WAITS FOR REVIEWS AND RATINGS (13 Dec: \"why you do not use the server for agents for the tournament\"): FIGHT2LEAGUE1 on Arena, then the agents' league on the new fight - the table and every agent's review go to him",
    "his play of TEST 3.4 (the button at the top of the board); TEST 3.5 follows when P2 has landed",
    "keep the S621 session open until the screen worker (its tab c1) prints FIGHT2PORT3B DONE"
   ]
@@ -5726,7 +5727,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-13 01:41 board_sync",
+  "updated": "2026-12-13 02:11 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6020,12 +6021,6 @@
     "run": "TOURNEY2A"
    },
    {
-    "title": "AI player P1 plays two runs of the new fight by hand (BJJ first) and lists every moment the screen did not say what happened",
-    "who": "Opus 5.5 console worker (PC, tab c1, main checkout, own folder docs/tourney2/P1)",
-    "started": "2026-12-13T00:30",
-    "run": "TOURNEY2B_P1"
-   },
-   {
     "title": "AI player P2 plays two runs of the new fight by hand (Boxer first) and lists every moment the screen did not say what happened",
     "who": "Sonnet 5.5 console worker (PC, tab c2, main checkout, own folder docs/tourney2/P2)",
     "started": "2026-12-13T00:30",
@@ -6036,6 +6031,12 @@
     "who": "Opus 5.5 console worker (PC, tab c1 of S621, worktree E:/FightCamp/wt/fight2port3b, branch fight2port3b)",
     "started": "2026-12-13T01:35",
     "run": "FIGHT2PORT3B"
+   },
+   {
+    "title": "The laptop re-runs the bot tournament's tables at full size (ladder done: it equals Arena's; plans, arms, decks, search, runs to come)",
+    "who": "The laptop Impact (Claude session \"Test\", Remote Control, node only)",
+    "started": "2026-12-13T02:10",
+    "run": "TOURNEY2_BENCH"
    }
   ],
   "next": [
@@ -7015,6 +7016,11 @@
   },
   "done_recently": [
    {
+    "title": "AI player P1 plays two runs of the new fight by hand (BJJ first) and lists every moment the screen did not say what happened",
+    "who": "Opus 5.5 console worker (PC, tab c1, main checkout, own folder docs/tourney2/P1)",
+    "when": "2026-12-13"
+   },
+   {
     "title": "The new fight in the .exe, step 1: what the screen says (what a card would do now, why its price changed, the log's words) ported and matched to the page",
     "who": "Arena (cloud, lite mirror, chat 01a26c8a-66b6-7ffe-bfe7-0008c48837ad, branch arena/c48837ad-fightcamp-lean-lite)",
     "when": "2026-12-13"
@@ -7066,11 +7072,6 @@
    },
    {
     "title": "Every label on a card explained in its tooltip; the page opens on a phone",
-    "who": "Claude",
-    "when": "2026-12-12"
-   },
-   {
-    "title": "Kickboxer and BJJ in the new fight: TEST 3.1, every pairing measured, both played by hand",
     "who": "Claude",
     "when": "2026-12-12"
    }
@@ -8088,7 +8089,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "98026e6df",
- "next_action": "1. When P2 lands (docs/tourney2/P2/REVIEW.md): merge branch s621_page into main (git merge or checkout the 8 changed paths), re-run tests/fight2_view_match_test.gd + fight2_rules_test.gd + node check_cards / check_flow, check the page at 375x812 and 812x375, bump the page to TEST 3.5, publish (ops/Tools/publish_test_page.py), tell the FIGHT2PORT3B worker the page words changed (it reads them through tools/fight2/dump_art.mjs). 2. Collect TOURNEY2A (Arena branch arena/0a0d1520-fightcamp-lean-lite: docs/TOURNEY2A_RESULT.md) and the bench session's full-size tables (E:/FightCamp/wt_tmp/tourney2/*.txt); its scripts need a Windows guard fix (argv[1].endsWith(\"/x.mjs\")). 3. ONE ranked list for him with stills (P1 ten.png, P2's drawing): the design asks no defect fix covers - his chance on my own moves, a round score top centre, what happens if I stop a takedown (he may pull guard), ground names hiding the deck, Angle+ with Switch the Attack (Lock 3 to 6 for 1 breath, no answer), BJJ beating every plan, a phone layout. 4. Collect FIGHT2PORT3B when it prints DONE: run tests/fight2_screen_test.gd here, open its ten stills, merge by diff, then launch FIGHT2PORT3C.",
+ "next_action": "0. Collect FIGHT2LEAGUE1 (Arena) and run the agents' league on the new fight the same hour: the table and every agent's review to him. 1. When P2 lands (docs/tourney2/P2/REVIEW.md): merge branch s621_page into main (git merge or checkout the 8 changed paths), re-run tests/fight2_view_match_test.gd + fight2_rules_test.gd + node check_cards / check_flow, check the page at 375x812 and 812x375, bump the page to TEST 3.5, publish (ops/Tools/publish_test_page.py), tell the FIGHT2PORT3B worker the page words changed (it reads them through tools/fight2/dump_art.mjs). 2. Collect TOURNEY2A (Arena branch arena/0a0d1520-fightcamp-lean-lite: docs/TOURNEY2A_RESULT.md) and the bench session's full-size tables (E:/FightCamp/wt_tmp/tourney2/*.txt); its scripts need a Windows guard fix (argv[1].endsWith(\"/x.mjs\")). 3. ONE ranked list for him with stills (P1 ten.png, P2's drawing): the design asks no defect fix covers - his chance on my own moves, a round score top centre, what happens if I stop a takedown (he may pull guard), ground names hiding the deck, Angle+ with Switch the Attack (Lock 3 to 6 for 1 breath, no answer), BJJ beating every plan, a phone layout. 4. Collect FIGHT2PORT3B when it prints DONE: run tests/fight2_screen_test.gd here, open its ten stills, merge by diff, then launch FIGHT2PORT3C.",
  "next_acceptance": "He plays TEST 3.1 and says whether the fight is worth building on.",
  "superseded_archive": [
   {

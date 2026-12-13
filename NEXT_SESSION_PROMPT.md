@@ -16,15 +16,17 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
      warning on a card that kills the turn), F2Why.gd (why a price / damage differs), F2Words.gd (the log's line for every event, the
      end tally), F2Text.gd (the cards' words from assets/data/fight2_text.json). tests/fight2_view_match_test.gd: 16 bouts, 342
      states, 1620 card views, 4596 log lines, 0 failures (in tools/run_tests.sh). Arena did it in ten minutes, right first time.
-  B. FIGHT2PORT3B RUNNING: Opus 5.5 console worker, terminal tab c1 OF THE S621 SESSION (that session must stay open; an app
-     restart kills it - relaunch: run_in_terminal, cwd E:\FightCamp\Lean, `powershell -NoProfile -ExecutionPolicy Bypass -File
-     E:\FightCamp\wt_tmp\launch\launch_FIGHT2PORT3B.ps1`), worktree E:\FightCamp\wt\fight2port3b, branch fight2port3b (pushed after
-     each step). The screen in Godot (scenes/fight2/Fight2.tscn, scripts/ui/fight2/), the page as the spec, the two men standing in
-     the 3D cage. Collect when it prints FIGHT2PORT3B DONE: read docs/FIGHT2PORT3B_RESULT.md, run tests/fight2_screen_test.gd here,
-     open its ten stills (docs/fight2port3/), check the three screen rules (CLAUDE.md S544), merge by diff.
-  C. FIGHT2PORT3C DRAFTED (the men PLAY each exchange in 3D: a pure beat list scripts/fight3d/md/F2Beats.gd + the ring adapter +
-     films). Update its card -> take map from B's result page, then launch one console worker. The title gets a new first item
-     "PUNCHER'S CHANCE - THE NEW FIGHT"; the old one stays under it until he has played the new one in the .exe.
+  B. FIGHT2PORT3B DONE and on main (merge 2e7f2cdc7; 58 minutes): scenes/fight2/Fight2.tscn, scripts/ui/fight2/ (14 files), the
+     title's new first item, the men standing in the 3D cage and laid on the ground by the rules. tests/fight2_screen_test.gd
+     2516 checks, 0 failures (in tools/run_tests.sh). Stills beside the page's: docs/fight2port3/. docs/FIGHT2PORT3B_RESULT.md.
+     OPEN: the .exe still STARTS on the old fight's front menu (scripts/ui/TitleScreen.gd `_open_pc`); the new item is on the
+     title behind it. Decide where the .exe opens before he gets a build (my lean: the title, the new fight first).
+  C. FIGHT2PORT3C RUNNING: Opus 5.5 console worker, terminal tab c2 OF THE S621 SESSION (keep that session open; an app restart
+     kills it - relaunch: run_in_terminal, cwd E:\FightCamp\Lean, `powershell -NoProfile -ExecutionPolicy Bypass -File
+     E:\FightCamp\wt_tmp\launch\launch_FIGHT2PORT3C.ps1`), worktree E:\FightCamp\wt\fight2port3b, branch fight2port3c. The men
+     PLAY each exchange (scripts/fight3d/md/F2Beats.gd, F2Ring through PC3D.fire, films). Collect when it prints FIGHT2PORT3C
+     DONE: run tests/fight2_beats_test.gd and fight2_screen_test.gd here, OPEN the films and contact sheets, merge by diff, then
+     `sh tools/export.sh`, play whole bouts in the .exe yourself, WHAT_TO_TRY.txt.
 - THE TOURNAMENT:
   P1 (Opus) LANDED: docs/tourney2/P1/REVIEW.md, ten.png. OVERALL 6 (clarity 5, control 5, look 5, depth 7, play 7). BJJ won 4 of 4
      with one plan (Trip, empty his breath, hold); the Boxer lost bout 3 three times to the BJJ man. 101 unclear moments, 12 defects.
@@ -60,6 +62,14 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 - .exe v0.609.33 still plays the OLD fight (not exported in S621: nothing the player sees in the .exe changed).
 
 ## DO NEXT
+0. HIS ASK, 13 Dec 02:30: "why you do not use the server for agents for the tournament, i still wait for reviews and ratings".
+   The agents' server only spoke the old fights. FIGHT2LEAGUE1 is on Arena (chat 01a26cd2-fc2a-78b3-8bf3-8b23e537843a, branch
+   arena/e537843a-fightcamp-lean-lite, brief ops/research/TASK_FIGHT2LEAGUE1.md): the match server for the NEW fight under
+   proto/mmaduel/fight2/site/. Collect it (run `node proto/mmaduel/fight2/site/check_server.mjs`: 0 leaks, 0 differences), start
+   the server in a terminal tab, then RUN THE LEAGUE the same hour: Fable, Opus and Sonnet as console workers, Ziva, Gemma
+   (local), each through `play.mjs`, every pair twice; each agent writes its own review with scores (clarity, control, depth,
+   play, overall, to reach 10). He gets the table (Elo, W-L, finishes, by agent and by style) and every review. This is what
+   he is waiting for: say in the first message where it stands. So far he has ONE review (P1, overall 6).
 1. When P2's REVIEW.md is written: read it, open its drawing; then MERGE s621_page into main (`git merge s621_page`, or checkout
    its changed paths: `git diff --name-only d48766dff s621_page`), run `node tools/fight2/dump_fixtures.mjs check`, the view match
    and rules tests, node check_cards / check_flow / check_build; check the page at 375x812 and 812x375; set the page's version to

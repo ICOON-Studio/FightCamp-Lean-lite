@@ -96,17 +96,6 @@
    "brief": "ops/research/TASK_TOURNEY2A.md",
    "note": "S620: measurement only, new files under proto/mmaduel/fight2/engine/tourney2/ + docs/TOURNEY2A_RESULT.md"
   },
-  "TOURNEY2B_P1": {
-   "id": "TOURNEY2B_P1",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c1, main checkout, own folder docs/tourney2/P1)",
-   "started": "2026-12-13T00:30",
-   "eta": "2-4 h",
-   "title": "AI player P1 plays two runs of the new fight by hand (BJJ first) and lists every moment the screen did not say what happened",
-   "brief": "ops/research/TASK_TOURNEY2B.md",
-   "note": "S621: landed 2026-12-13T01:50 (4e5bf3bd6): docs/tourney2/P1/REVIEW.md - BJJ run won 4 of 4 with one plan (Trip, empty his breath, hold), Boxer run lost bout 3 three times to the BJJ man; OVERALL 6 (clarity 5, control 5, look 5, depth 7, play 7); 101 unclear moments, 12 defects, its 10/10 drawn (ten.png). The defects are fixed on branch s621_page (merge when P2 is done); the design asks go to the owner."
-  },
   "TOURNEY2B_P2": {
    "id": "TOURNEY2B_P2",
    "status": "running",
@@ -131,7 +120,7 @@
   },
   "FIGHT2PORT3B": {
    "id": "FIGHT2PORT3B",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c1 of S621, worktree E:/FightCamp/wt/fight2port3b, branch fight2port3b)",
    "worktree": "E:/FightCamp/wt/fight2port3b",
@@ -140,7 +129,7 @@
    "eta": "4-8 h",
    "title": "The .exe plays the new fight, step 2: its screen in Godot - the flow of a bout, the HUD, the fighter and run screens, the two men standing in our 3D cage (the page is the spec)",
    "brief": "ops/research/TASK_FIGHT2PORT3B.md",
-   "note": "S621: launch script E:/FightCamp/wt_tmp/launch/launch_FIGHT2PORT3B.ps1 (run_in_terminal, cwd E:/FightCamp/Lean). The S621 session must stay open: closing it or an app restart kills the tab - relaunch with the same script (the worktree keeps its commits). Collect: read docs/FIGHT2PORT3B_RESULT.md, run tests/fight2_screen_test.gd here, open the ten stills, merge by diff. Next: FIGHT2PORT3C (the men play each exchange)."
+   "note": "S621: landed 02:32 after 58 minutes, collected 2026-12-13T02:38 (merge 2e7f2cdc7): tests/fight2_screen_test.gd run here 2516 checks, 0 failures; stills opened (fight, ground, road, reward). Open: the .exe still STARTS on the old fight's front (TitleScreen._open_pc) - the new item shows on the title behind it."
   },
   "TOURNEY2_BENCH": {
    "id": "TOURNEY2_BENCH",
@@ -152,6 +141,30 @@
    "title": "The laptop re-runs the bot tournament's tables at full size (ladder done: it equals Arena's; plans, arms, decks, search, runs to come)",
    "brief": "ops/research/TASK_TOURNEY2A.md",
    "note": "S621: his 'you can also use the laptop'. Tables come back as messages to the asking session and stay in C:/FightCamp/rows/tourney2/ on the laptop; table 1: docs/tourney2/bench/ladder-200.txt. Ask \"Test\" by SendMessage for the rest."
+  },
+  "FIGHT2LEAGUE1": {
+   "id": "FIGHT2LEAGUE1",
+   "status": "running",
+   "seat": "arena",
+   "agent": "Arena (cloud, lite mirror, chat 01a26cd2-fc2a-78b3-8bf3-8b23e537843a, branch arena/e537843a-fightcamp-lean-lite)",
+   "started": "2026-12-13T02:35",
+   "eta": "1-2 h",
+   "title": "The agents' match server speaks the new fight: agents play EACH OTHER, with a table and ratings (your \"why you do not use the server for agents for the tournament\")",
+   "brief": "ops/research/TASK_FIGHT2LEAGUE1.md",
+   "note": "S621: node only, new files under proto/mmaduel/fight2/site/. Collect: fetch the branch by URL, run `node proto/mmaduel/fight2/site/check_server.mjs` here (0 leaks, 0 differences), merge by diff. THEN RUN THE LEAGUE: seat Fable, Opus, Sonnet (console workers), Ziva, Gemma (local) through play.mjs; each writes its review with scores; table in ops/research/agent_league/fight2/LEAGUE.md; send him the table and the reviews."
+  },
+  "FIGHT2PORT3C": {
+   "id": "FIGHT2PORT3C",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 console worker (PC, tab c2 of S621, worktree E:/FightCamp/wt/fight2port3b, branch fight2port3c)",
+   "worktree": "E:/FightCamp/wt/fight2port3b",
+   "branch": "fight2port3c",
+   "started": "2026-12-13T02:38",
+   "eta": "3-6 h",
+   "title": "The .exe plays the new fight, step 3: the two men PLAY each exchange in our 3D cage (punches, kicks, takedowns, the ground), with films",
+   "brief": "ops/research/TASK_FIGHT2PORT3C.md",
+   "note": "S621: launch script E:/FightCamp/wt_tmp/launch/launch_FIGHT2PORT3C.ps1 (run_in_terminal, cwd E:/FightCamp/Lean). The S621 session must stay open. The ONLY worker filming the fight screen. Collect: run tests/fight2_beats_test.gd + fight2_screen_test.gd here, OPEN its films and contact sheets (a punch that lands is seen landing; no float on the ground), merge by diff, then export the .exe and play whole bouts in it before he gets it."
   }
  },
  "codex_budget": {

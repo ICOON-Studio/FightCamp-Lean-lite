@@ -1,7 +1,7 @@
-# TASK FIGHT2PORT3C - the men PLAY the new fight in our 3D cage (S621, DRAFT until FIGHT2PORT3B lands)
+# TASK FIGHT2PORT3C - the men PLAY the new fight in our 3D cage (S621)
 
-Kind: 3D view on settled rules (a pure beat list + the ring adapter + films). Starts only after FIGHT2PORT3B is merged:
-update "The map" below from docs/FIGHT2PORT3B_RESULT.md ("what is NOT built") before launching.
+Kind: 3D view on settled rules (a pure beat list + the ring adapter + films). FIGHT2PORT3B is merged (S621): FIRST read
+docs/FIGHT2PORT3B_RESULT.md ("Not built": its table of events and what each needs) and correct "The map" below from it.
 Model: Opus 5.5 (console worker on the PC). Discipline: Godot 4.7.2, the fight3d v2 player, GrappleMap on our men.
 Seat: one console worker, worktree on E:\FightCamp\wt (seeded), branch `fight2port3c`. The ONLY worker filming the fight screen.
 

@@ -42,6 +42,7 @@ func build(main: Node) -> void:
 	col.add_child(gap)
 	var saved := SaveGame.summary(main.save_path)
 	var items: Array = [line]
+	items.append(_item("Fight2", "PUNCHER'S CHANCE - THE NEW FIGHT", "four styles, a run of four bouts: breath, answers, the Lock", true, func(): main.add_child(load("res://scenes/fight2/Fight2.tscn").instantiate()), 1120.0))   # FIGHT2PORT3B (S621): the web page's TEST 3.4 in the game; Back on its fighter screen frees it
 	items.append(_item("PunchersChance", "PUNCHER'S CHANCE", "the fight: read him, answer him, land the one that counts", true, func(): main.add_child(load("res://scenes/mmaduel/PunchersChance.tscn").instantiate())))   # MMAPORT4: opens its front end (intro, menu, settings, the Gauntlet); MMAPORT3: the page in the game; BACK on its pick screen frees it
 	items.append(_item("FreePlay", "FREE PLAY", "the practice room: a sparring dummy, every punch and slip on a key", false, func(): load("res://scripts/freeplay/FreePlay.gd").open(main, {"room": "practice"})))   # FREEPLAY1: ESC frees it; PRACTICE1: the practice room
 	var shelf := UI.label("SHELVED - THE OLD CARD FIGHT AND THE GYM CAREER", 18, UI.FG, "bold")   # S607 owner: "we stick to the latest design" - Puncher's Chance is the fight
@@ -106,15 +107,15 @@ func _dim(b: Button) -> Button:
 
 
 ## One menu line: a slanted plate; under the mouse a red plate sweeps across it, the words step right and the note fades in.
-func _item(id: String, big: String, note: String, lead: bool, cb: Callable) -> Button:
+func _item(id: String, big: String, note: String, lead: bool, cb: Callable, wide: float = ITEM.x) -> Button:
 	var b := UI.button("", "", cb)
 	b.name = id
-	b.custom_minimum_size = ITEM
+	b.custom_minimum_size = Vector2(wide, ITEM.y)
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var none := StyleBoxEmpty.new()
 	for s in ["normal", "hover", "pressed", "focus", "disabled"]:
 		b.add_theme_stylebox_override(s, none)
-	var points := PackedVector2Array([Vector2.ZERO, Vector2(ITEM.x, 0), Vector2(ITEM.x - SLANT, ITEM.y), Vector2(0, ITEM.y)])
+	var points := PackedVector2Array([Vector2.ZERO, Vector2(wide, 0), Vector2(wide - SLANT, ITEM.y), Vector2(0, ITEM.y)])
 	var plate := Polygon2D.new()
 	plate.polygon = points
 	plate.color = UI.RED if lead else NAVY
@@ -130,7 +131,7 @@ func _item(id: String, big: String, note: String, lead: bool, cb: Callable) -> B
 	b.add_child(words)
 	var small := UI.label(note, 19, Palette.TEXT, "semi")
 	small.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
-	small.offset_left = -300
+	small.offset_left = -300 - (wide - ITEM.x) / 2.0
 	small.offset_right = -44
 	small.grow_vertical = Control.GROW_DIRECTION_BOTH
 	small.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

@@ -1,0 +1,204 @@
+{
+ "ART": {
+  "jab": "mma_jab",
+  "cross": "mma_cross",
+  "lead-hook": "mma_hook",
+  "body-hook": "mma_bhook",
+  "breathe-behind-the-jab": "bjab",
+  "shoulder-feint": "feint",
+  "slip": "slip",
+  "high-guard": "blockhigh",
+  "one-two": "cross",
+  "uppercut": "mma_upper",
+  "overhand": "mma_over",
+  "liver-shot": "bhook",
+  "pour-it-on": "rhook",
+  "counter-right": "kb_cross",
+  "low-kick": "mma_lowk",
+  "teep": "mma_teep",
+  "roundhouse": "mma_bodyk",
+  "head-kick": "mma_headk",
+  "switch-stance": "kb_lowk",
+  "check": "check",
+  "lean-back": "back",
+  "short-knee": "mma_knee",
+  "elbow": "mma_elbow",
+  "question-mark-kick": "kb_headk",
+  "thai-clinch": "mt_tie",
+  "kick-off-the-jab": "kb_jab",
+  "conditioned-shins": "kb_bodyk",
+  "double-leg": "wr_shot",
+  "single-leg": "mma_shot",
+  "ground-and-pound": "mma_gpunch",
+  "grind": "mma_gbody",
+  "level-change": "stiff",
+  "pass": "mma_bpunch",
+  "sprawl": "wr_lock",
+  "underhook": "wr_tie",
+  "body-lock": "mma_lock",
+  "mat-return": "wr_lock",
+  "cage-pressure": "stepin",
+  "heavy-hips": "mma_gbody",
+  "cradle": "mma_hhit",
+  "pull-guard": "mma_pull",
+  "trip": "mma_tie",
+  "armbar": "mma_gsub",
+  "triangle": "mma_tsub",
+  "angle": "circle",
+  "squeeze": "bjj_tsub",
+  "patience": "guard",
+  "hip-escape": "bjj_pull",
+  "post-and-frame": "blocklow",
+  "back-take": "mma_hhit",
+  "choke": "bjj_gsub",
+  "rubber-guard": "bjj_pull",
+  "switch-the-attack": "bjj_tsub",
+  "deep-breath": "guard",
+  "read-him": "takeit",
+  "second-wind": "kb_over",
+  "corner-advice": "back",
+  "old-trick": "roll",
+  "superman-punch": "kb_over",
+  "dirty-boxing": "clinch",
+  "flying-knee": "mma_hknee"
+ },
+ "TOPART": {
+  "jab": "mma_gpunch",
+  "cross": "mma_gpunch",
+  "lead-hook": "mma_gpunch",
+  "uppercut": "mma_gpunch",
+  "overhand": "mma_gpunch",
+  "elbow": "mma_gpunch",
+  "body-hook": "mma_gbody",
+  "liver-shot": "mma_gbody",
+  "shoulder-feint": "mma_gbody",
+  "slip": "mma_hhit",
+  "high-guard": "mma_hhit",
+  "double-leg": "mma_gbody",
+  "single-leg": "mma_gbody",
+  "pass": "mma_gbody",
+  "ground-and-pound": "mma_gpunch",
+  "grind": "mma_hhit",
+  "sprawl": "mma_hhit",
+  "underhook": "mma_hhit",
+  "body-lock": "mma_hhit",
+  "mat-return": "mma_hhit",
+  "short-knee": "mma_gbody",
+  "roundhouse": "mma_gbody"
+ },
+ "LOWART": {
+  "jab": "mma_bpunch",
+  "cross": "mma_bpunch",
+  "lead-hook": "mma_bpunch",
+  "uppercut": "mma_bpunch",
+  "overhand": "mma_bpunch",
+  "elbow": "mma_bpunch",
+  "ground-and-pound": "mma_bpunch",
+  "body-hook": "mma_bpunch",
+  "liver-shot": "mma_bpunch",
+  "shoulder-feint": "mma_hhit",
+  "slip": "mma_pull",
+  "high-guard": "mma_pull",
+  "grind": "mma_pull",
+  "double-leg": "mma_hhit",
+  "single-leg": "mma_hhit",
+  "pass": "mma_hhit"
+ },
+ "POS": {
+  "guard": "OPEN_GUARD",
+  "side": "SIDE_CONTROL",
+  "mount": "MOUNT",
+  "back": "BACK_CONTROL"
+ },
+ "RANGE": {
+  "long": "LONG",
+  "mid": "MID",
+  "close": "CLOSE"
+ },
+ "ARTN": {
+  "box": "Boxing",
+  "kick": "Kickboxing",
+  "wres": "Wrestling",
+  "bjj": "BJJ",
+  "any": "Any style"
+ },
+ "POWERS": [
+  [
+   "hips",
+   "Heavy Hips",
+   "On top: hits 1 harder, 1 more breath a turn, his holds put 1 less Lock on you, his escapes cost 1 more."
+  ],
+  [
+   "rubber",
+   "Rubber Guard",
+   "Ground punches hit 1 softer and tighten the Lock."
+  ],
+  [
+   "shins",
+   "Conditioned Shins",
+   "Every Low Kick that lands gives 1 breath back."
+  ],
+  [
+   "trick",
+   "Old Trick",
+   "Once a turn a stopped card draws a card and gives 1 breath back."
+  ]
+ ],
+ "PLACE": {
+  "guard": "In guard",
+  "side": "Side control",
+  "mount": "Mount",
+  "back": "Back",
+  "long": "Long",
+  "mid": "Mid",
+  "close": "Close"
+ },
+ "WHO": {
+  "box": {
+   "pic": "cross",
+   "name": "Boxer",
+   "line": "Every punch that lands makes the next one better. Cheap punches feed the big ones."
+  },
+  "kick": {
+   "pic": "low-kick",
+   "name": "Kickboxer",
+   "line": "Kicks leave marks that last the round. Dead legs and a winded man make the big kicks cheap."
+  },
+  "wres": {
+   "pic": "double-leg",
+   "name": "Wrestler",
+   "line": "Take him down, climb, get breath back while he loses it. A stopped shot feeds the next."
+  },
+  "bjj": {
+   "pic": "armbar",
+   "name": "BJJ",
+   "line": "The Lock. Every hold tightens it, at 6 he taps. Being underneath is fine."
+  }
+ },
+ "RULES": [
+  [
+   "Breath is everything",
+   "Cards cost breath. You get 5 back at the start of your turn, 3 when you are underneath, and hold up to 10. What you leave is what you defend with."
+  ],
+  [
+   "One card at a time",
+   "Play a card, see what it does, play the next. Point at a card: the cards it would make better light up and say how. Every turn you get a fresh hand; unused answer cards stay, and however many you kept you draw at least 4 new cards."
+  ],
+  [
+   "He answers",
+   "He can cover up for 1 breath: the hit is 1 softer, but your card still does what it does. An answer card stops it, and a clean stop ends your turn."
+  ],
+  [
+   "His turn",
+   "You see where it is going and what he paid for it. Use an answer card, cover up, or take it and keep your breath."
+  ],
+  [
+   "The ground",
+   "Guard, side, mount: every step up makes ground hits 1 harder. Getting up costs 4 breath, 5 from a worse place than guard, and he can try to hold you down. Underneath, your cards change: short elbows make room and bring that price down."
+  ],
+  [
+   "Winning",
+   "Empty his health, or win the rounds. A round goes to the man who did more damage and spent more time on top. 9 or more to the head in one turn drops a man."
+  ]
+ ]
+}
