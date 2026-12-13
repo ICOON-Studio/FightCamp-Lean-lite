@@ -29,12 +29,13 @@ export function stats(s) {
     .filter(x => x.a || x.b || x.name === 'Damage' || (x.name === 'Takedowns' && (S.A.shots || S.B.shots)));
   // the card that ended it: the last one the winner played (a counter ends it on the loser's turn: none)
   const end = s.over, finish = end && end.w && !['points', 'draw'].includes(end.how) && last && last.w === end.w ? { id: last.id, at: last.where } : null;
-  return { A: S.A, B: S.B, rows, finish, why: end ? why(S, end) : '' };
+  return { A: S.A, B: S.B, rows, finish, why: end ? why(S, end, s.f.A.breath) : '' };
 }
 // one line on what decided it, from the player's seat (A): the largest share of what was done, said as a fact
-function why(S, end) {
+function why(S, end, breath) {
   const w = end.w; if (!w) return 'Nothing between you: the judges had it level.';
   const L = w === 'A' ? 'B' : 'A', W = S[w], me = w === 'A', share = n => Math.round(100 * n / Math.max(1, W.dmg));
+  if (end.how === 'tap' && !me && breath < 2) return `He worked the Lock to ${W.lock} and you had ${breath} breath: nothing to pull free with. Keep 3 for his turn once his Lock is on you.`;
   if (end.how === 'tap') return me ? `You worked the Lock to ${W.lock} and he had nothing left to pull free with.` : `He worked the Lock to ${W.lock}. Pulling free early is the cheap moment: it costs more with every step.`;
   if (share(W.dry) >= 40) return me ? `${share(W.dry)}% of your damage landed while he was out of breath.` : `${share(W.dry)}% of his damage landed while you had 0 breath. Keep 1 or 2 for his turn.`;
   if (share(W.mat) >= 60) return me ? `You won it on the ground: ${share(W.mat)}% of your damage was done there.` : `He won it on the ground: ${share(W.mat)}% of his damage was done there.`;

@@ -9,6 +9,7 @@ const K := preload("res://scripts/ui/fight2/F2Kit.gd")
 const Ring := preload("res://scripts/ui/fight2/F2Ring.gd")
 const Hud := preload("res://scripts/ui/fight2/F2Hud.gd")
 const Fx := preload("res://scripts/ui/fight2/F2Fx.gd")
+const Lock := preload("res://scripts/ui/fight2/F2Lock.gd")
 const Tip := preload("res://scripts/ui/fight2/F2Tip.gd")
 const Menus := preload("res://scripts/ui/fight2/F2Menus.gd")
 const RunScreens := preload("res://scripts/ui/fight2/F2RunScreens.gd")
@@ -42,6 +43,7 @@ var last := {}                # what the last bout was started with
 var ring: Control
 var hud: Control
 var fx: Control
+var lock: Control
 var tips: Control
 var menus: Control
 var runs: Control
@@ -70,6 +72,13 @@ func _ready() -> void:
 	fx.quiet = instant
 	add_child(fx)
 	fx.build()
+	lock = Lock.new()   # HITFX2: the Lock is seen
+	lock.quiet = instant
+	add_child(lock)
+	lock.build()
+	lock.frame_under(self, ring.get_index() + 1)
+	lock.thud = func(i: int) -> void: ring.sound("block", 0.45 + 0.1 * i)
+	lock.row = hud.mid.lock_at
 	menus = Menus.new()
 	add_child(menus)
 	menus.build(self)

@@ -53,6 +53,12 @@ export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, s
   // beating; underneath, this much to the head makes him shell up and the rest of the turn does half (0 = off). 40 bouts a cell here: his ground
   // turns of 12+ damage 24 -> 8 %, the worst 27 -> 18
   shell: 6,
+  // S624 (owner, a Wrestler on top in side control, 36 of 36 health, tapped in round 1: "how the fuck i lose this fight ???"), TAPRULE, for
+  // the bench, 0 = off. holdUnder: a hold from underneath side control, mount or the back: 0 = as if he were in his guard; 1 = not from there,
+  // he must win his guard back first; 2 = it can be thrown (GrappleMap has it: he shrimps or throws his legs up), it puts him back in his
+  // guard and the Lock goes up 1 less. loosen: every this much damage done to the man who is holding takes 1 off his Lock. tough: a man with
+  // more than two thirds of his health needs this much more Lock before he taps (a fresh man survives, a beaten one does not)
+  holdUnder: 0, loosen: 0, tough: 0,
   swapFirst: 1, critMul: 150, sureMul: 0, bbjCap: 5 };
 export const other = w => (w === 'A' ? 'B' : 'A');
 export const PLACES = ['guard', 'side', 'mount', 'back'];
@@ -93,17 +99,20 @@ export function draw(s, w, n, refill = false) {
 }
 export function gain(s, w, n, why) { const f = s.f[w], b = f.breath; f.breath = Math.max(0, Math.min(f.max, b + n)); if (f.breath !== b) log(s, { t: 'breath', w, n: f.breath - b, why }); return f.breath - b; }
 export function mark(s, w, k, n) { const f = s.f[w], b = f[k]; f[k] = Math.min(3, b + n); if (f[k] !== b) log(s, { t: 'mark', w, k, n: f[k] - b, at: f[k] }); return f[k] - b; }
+// the Lock at which this man taps
+export const tapAt = (s, f) => s.R.lock + (s.R.tough && f.hp > s.R.health * 2 / 3 ? s.R.tough : 0);
 export function addLock(s, on, n, why) {
   const f = s.f[on], by = s.f[other(on)];
   let less = 0; if (n > 0 && why === 'hold' && s.R.hipsLock && top(s, on) && f.powers.hips) { less = Math.min(n, s.R.hipsLock); n -= less; }   // Heavy Hips: a heavy man on top is harder to hold
   if (n > 0 && attr(by, 'tech') >= 10 && !by.t.double) { by.t.double = 1; n *= 2; }
   if (n > 0 && s.R.lockTurn) { const k = s.round * 100 + s.n; if (f.lockAt !== k) { f.lockAt = k; f.lockGot = 0; } n = Math.max(0, Math.min(n, s.R.lockTurn - f.lockGot)); f.lockGot += n; }
-  const b = f.lock; f.lock = Math.max(0, Math.min(s.R.tapHold && why !== 'hold' ? Math.max(b, s.R.lock - 1) : s.R.lock, b + n));
+  const b = f.lock, tap = tapAt(s, f); f.lock = Math.max(0, Math.min(s.R.tapHold && why !== 'hold' ? Math.max(b, tap - 1) : Math.max(b, tap), b + n));
   if (f.lock !== b || less) log(s, { t: 'lock', w: on, n: f.lock - b, at: f.lock, why, ...(less ? { less } : {}) });   // the log says what Heavy Hips took off
   if (f.lock > b && s.R.lockScore) by.ctrl += (f.lock - b) * s.R.lockScore;   // the judges see a hold being put on
-  if (f.lock >= s.R.lock) finish(s, other(on), 'tap');
+  if (f.lock >= tap && (n > 0 || !s.R.tough)) finish(s, other(on), 'tap');
 }
-export function down(s, w, pl, why) { s.ground = { top: w, place: pl }; s.clinch = null; s.fence = null; s.range = 'close'; log(s, { t: 'ground', w, place: pl, why }); }
+// S624 (the laptop, round 10): the head he took STANDING does not make him shell up as he lands: the count starts again on the ground
+export function down(s, w, pl, why) { if (!s.ground && s.R.shell && s.f[s.turn].t.head) s.f[s.turn].t.head = 0; s.ground = { top: w, place: pl }; s.clinch = null; s.fence = null; s.range = 'close'; log(s, { t: 'ground', w, place: pl, why }); }
 export function stand(s, range, why, w) { s.ground = null; s.clinch = null; s.range = range; s.f.A.lock = 0; s.f.B.lock = 0; log(s, { t: 'stand', range, why, w }); }
 export function tie(s, w) { s.f.A.thai = s.f.B.thai = false; s.clinch = w; s.range = 'close'; log(s, { t: 'clinch', w }); }
 export function up(s, w) { const i = Math.min(2, place(s) + 1); if (s.ground.place !== 'back' && i !== place(s)) { s.ground.place = PLACES[i]; log(s, { t: 'ground', w, place: PLACES[i], why: 'up' }); } }
@@ -161,7 +170,10 @@ export function endTurn(s, why) {
   log(s, { t: 'end', w, why, cards: f.t.cards, breath: f.breath });
   if (s.n >= s.R.turns * 2) bell(s); else startTurn(s, other(w));
 }
-export function hurt(s, w, n, zone, why) { const f = s.f[w]; f.hp = Math.max(0, f.hp - n); log(s, { t: 'hurt', w, n, zone, hp: f.hp, why }); if (f.hp <= 0) finish(s, other(w), zone === 'legs' ? 'legs' : zone === 'body' ? 'body' : 'ko'); }
+export function hurt(s, w, n, zone, why) { const f = s.f[w]; f.hp = Math.max(0, f.hp - n); log(s, { t: 'hurt', w, n, zone, hp: f.hp, why }); if (s.R.loosen && f.hp > 0 && n > 0) loosen(s, w, n); if (f.hp <= 0) finish(s, other(w), zone === 'legs' ? 'legs' : zone === 'body' ? 'body' : 'ko'); }
+
+// the man who is holding is hit: his grip goes
+function loosen(s, w, n) { const f = s.f[w], o = other(w); if (!s.f[o].lock) { f.beat = 0; return; } f.beat = (f.beat || 0) + n; const k = Math.floor(f.beat / s.R.loosen); if (k) { f.beat -= k * s.R.loosen; addLock(s, o, -k, 'loose'); } }
 
 // ---- what a card costs now ---------------------------------------------------------------------------------------------
 export function where(s, w) { return s.ground ? (top(s, w) ? 'top' : 'under') : 'feet'; }

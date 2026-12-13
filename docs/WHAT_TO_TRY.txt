@@ -1,6 +1,19 @@
-FightCamp.exe v0.622.3 (13 Dec 2026) - what to try
+FightCamp.exe v0.624.1 (13 Dec 2026) - what to try
 
-THE GAME NOW OPENS ON THE NEW FIGHT (the one you played on the web page as TEST 3.5), and the two men PLAY it in the 3D cage.
+YOUR WORDS ON THE LAST BUILD, AND WHAT CHANGED:
+1. "the camera shakes sometimes and it looks terrible": fight any bout and watch the background. It stands still while they hit, and
+   glides when they walk, fall or get up. (Filmed before and after: it turned back on itself 121 times a minute, now never.)
+2. "there is no blending between animations": watch a takedown, a man getting up, a kick. Each starts from where the last one ended.
+3. "why the animation of the red player do not show any of the locking attempts": fight a BJJ man (or be one). Every hold is played, from
+   on top and from underneath - armbar, triangle, choke, kimura - with his hands on the arm, and the two men STAY in it while the Lock
+   is on.
+4. "i didnt eveen notice the lock on me": the Lock closes as a chain on the men, link by link, and flies up to its bar. Two steps from
+   tapping, a red frame stands round the picture; one step from it, the frame beats.
+TELL ME: is there still a moment where a man jumps? Which one?
+STILL THE RULES OF TEST 3.7. The page (TRY button) has newer ones (TEST 3.9). You can still be tapped at full health: the fix for that
+(hurting the man who holds you loosens his grip) is being measured.
+
+THE GAME OPENS ON THE NEW FIGHT, and the two men PLAY it in the 3D cage.
 1. Pick a fighter and START THE RUN (four bouts), or one bout against a style of your choice.
 2. WATCH THE MEN: every punch, kick, takedown, pass, sweep, armbar try, knockdown and knockout is played. The number and the bar
    come when the glove or the foot lands. SPEED 1.5x / 2x speeds the men too.

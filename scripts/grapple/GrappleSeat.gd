@@ -9,6 +9,7 @@ extends RefCounted
 ##     man on top - nobody is pushed into the canvas or off it to make room;
 ##   * PLANTED: a knee, foot, elbow or hand the recording has on the mat is put on the canvas by turning the limb from its own hip
 ##     or shoulder (our bone lengths kept), and no limb goes under it.
+##   * GRIPS (S624, GrappleHands): a hand the recording has on the other man is on ours.
 ## The result is handed to the pose as joints (GrapplePose.fit_joints): no correction is laid over the drawn man.
 ##   fresh() -> st      apply(men, j0, j1, st, dt, scale, floor_y)      skin(skel) -> the body's extreme points, bone by bone
 
@@ -16,6 +17,7 @@ const DB := preload("res://scripts/grapple/GrappleMapDB.gd")
 const GD := preload("res://scripts/grapple/GrappleDrawn.gd")
 const Limbs := preload("res://scripts/grapple/GrappleLimbs.gd")
 const Pose := preload("res://scripts/grapple/GrapplePose.gd")
+const Hands := preload("res://scripts/grapple/GrappleHands.gd")
 
 ## how high the recording's own joints lie when that part of the recorded man is on his mat (m; read off the six held positions)
 const REST := {"Core": 0.09, "LeftHip": 0.09, "RightHip": 0.09, "LeftShoulder": 0.08, "RightShoulder": 0.08, "Neck": 0.09, "Head": 0.09,
@@ -35,6 +37,7 @@ const OFF_M := 0.10
 const KNEE_R := 0.055     # the knee's (elbow's) skin from its joint
 const ELBOW_R := 0.04
 const EASE_S := 0.06
+static var grips: bool = not OS.get_cmdline_user_args().has("nogrip")   # the control arm
 const SKIP := ["hair", "brow", "lash", "eye", "teeth", "tongue", "saliva", "cartilage", "fuzz"]
 
 
@@ -159,6 +162,7 @@ static func apply(men: Array, j0: PackedVector3Array, j1: PackedVector3Array, st
 	st["rel"] = rel
 	off = _offsets(rel, lift)
 	var drawn: Array = []
+	var fits: Array = []
 	for m in 2:
 		var key := "off%d" % m
 		if not st.has(key):
@@ -167,8 +171,12 @@ static func apply(men: Array, j0: PackedVector3Array, j1: PackedVector3Array, st
 		Limbs.ease_to2(st, key, "v" + key, off[m], dt, EASE_S)
 		var o: Vector3 = st[key]
 		(men[m] as Node).set("world_shift", o)
-		(men[m] as Node).set("fit_joints", _planted(js[m], b[m], low[m], o, scale, floor_y))
+		fits.append(_planted(js[m], b[m], low[m], o, scale, floor_y))
 		drawn.append(_moved(d[m], o))
+	if grips:
+		Hands.apply(js, b, [st["off0"], st["off1"]], fits, st, dt)
+	for m in 2:
+		(men[m] as Node).set("fit_joints", fits[m])
 	return drawn
 
 

@@ -13,6 +13,7 @@ import { Scene } from './scene.mjs';
 import { hud, threatSays, snapMan, esc, says } from './hud.mjs';
 import { buildScreen, rulesPanel } from './screens.mjs';
 import { endScreen, WORD } from './end.mjs';
+import { initFx2, link, placed, squeeze } from './fx2.mjs';
 import { roadScreen, rewardScreen, loadRun, saveRun } from './run.mjs';
 import { newRun, foe, man, result } from '../engine/run.mjs';
 
@@ -32,13 +33,14 @@ if (Q.has('fast')) { U.speed = 8; scene.speed = 8; } else setSpeed(+keep('f2_spe
 // each piece of the page is drawn again only when it changed: the holo and the hand stand still while a bar moves
 const SEC = {};
 const draw = () => { if (!s) return; U.scene = scene.s;
-  for (const [k, h] of hud(s, v, U)) { let d = SEC[k]; if (!d || !d.isConnected) { d = SEC[k] = document.createElement('div'); d.className = 'sec'; d.dataset.k = k; d.was = null; $('#hud').appendChild(d); } if (d.was !== h) { d.innerHTML = d.was = h; if (k === 'log' && U.open) d.firstChild.scrollTop = 1e6; if (k === 'hand') point(null); } } };
+  for (const [k, h] of hud(s, v, U)) { let d = SEC[k]; if (!d || !d.isConnected) { d = SEC[k] = document.createElement('div'); d.className = 'sec'; d.dataset.k = k; d.was = null; $('#hud').appendChild(d); } if (d.was !== h) { d.innerHTML = d.was = h; if (k === 'log' && U.open) d.firstChild.scrollTop = 1e6; if (k === 'hand') point(null); } } placed(); };
 const snap = () => { const o = s.turn === 'A' ? 'B' : 'A', was = v[o].head; for (const w of ['A', 'B']) v[w] = snapMan(s.f[w], s); v[o].head = s.over ? was : s.f[s.turn].t.head || 0; };   // the last punch of a bout is not in the rules' count: keep what was shown
 const say = (t, c = '') => U.lines.push({ t, c });
 function pop(t, [x, y], cls = '') { const d = document.createElement('div'); d.className = 'pop ' + cls; d.textContent = t; d.style.left = x + 'px'; d.style.top = y + 'px'; $('#fx').appendChild(d); setTimeout(() => d.remove(), 1300); }
 function stamp(t, cls = '') { $('#fx').querySelectorAll('.stamp').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'stamp ' + cls; d.textContent = t; $('#fx').appendChild(d); setTimeout(() => d.remove(), 1500); return wait(620); }
-const spot = (w, zone) => { const b = scene.shot.b, m = (b[0] + b[2]) / 2, q = (b[2] - b[0]) / 3; return scene.s.ground ? scene.man(w, zone) || scene.at(m + (w === 'A' ? -q : q), b[1] + (b[3] - b[1]) * 0.3) : scene.at(w === 'A' ? 840 : 1090, { head: 280, body: 365, legs: 480 }[zone] || 300); };
+const spot = (w, zone) => { const b = scene.shot.b, m = (b[0] + b[2]) / 2, q = (b[2] - b[0]) / 3; return scene.s.ground ? scene.man(w, zone) || scene.at(m + (w === 'A' ? -q : q), b[1] + (b[3] - b[1]) * 0.3) : scene.stood(w, zone) || scene.at(w === 'A' ? 840 : 1090, { head: 280, body: 365, legs: 480 }[zone] || 300); };
 const STRIKE = ['punch', 'kick', 'knee', 'elbow'], WIDE = /hook|overhand/;
+initFx2(frame, $('#fx'), scene);
 
 // ---- one thing that happened: the picture, the bars, the number, the line ----------------------------------------------
 async function show(e, L, i) {
@@ -48,6 +50,8 @@ async function show(e, L, i) {
   const p = s.pend, hidden = e.t === 'play' && !mine && s.phase === 'answer' && p && p.u === e.u && TEXT[e.id].type === 'Attack' && !has(s.f.A, 'Film Study') && (s.f.A.attrs.iq || 4) < 10;
   if (hidden) say(`${HINT[p.hint] || 'He attacks'} (${e.cost} breath).`, 'him');
   else if (line) say(line, e.t === 'round' || e.t === 'bell' || e.t === 'over' ? 'rnd' : e.t === 'turn' ? (mine ? 'ty' : 'th') : side);
+  // HITFX2: what it changed is shown from where it happened, as soon as the bars are drawn (a strike: when it lands)
+  const was = { A: { ...v.A }, B: { ...v.B } }, fx = () => { if (s) link(e, s, was, spot); }; if (e.t !== 'hit' && !(e.t === 'stop' && STRIKE.includes(e.kind))) queueMicrotask(fx);
   switch (e.t) {
     case 'round': U.round = e.n; U.n = 0; U.first = e.first;
       // what the bell does, from what the bars showed: the rules are already ahead of the log here (his hand read 12 cards, S622)
@@ -64,21 +68,21 @@ async function show(e, L, i) {
       const o = mine ? 'B' : 'A', cut = next.findIndex(x => ['play', 'turn', 'bell'].includes(x.t)), near = cut < 0 ? next : next.slice(0, cut), ko = near.some(x => x.t === 'down' || (x.t === 'over' && ['ko', 'body', 'legs'].includes(x.how)));
       mark(e.dmg ? '-' + e.dmg : 'on the guard', e.dmg ? 'd' : 's', e.dmg); V.dmg += e.dmg; if (e.zone === 'head') v[o].head += e.dmg;
       await scene.strike(e.w, e.card, ko && !scene.s.ground ? 'ko' : e.less ? 'blocked' : 'landed', e.less ? (e.zone === 'body' ? 'blocklow' : 'blockhigh') : null);
-      pop(e.dmg ? '-' + e.dmg : 'BLOCKED', spot(o, e.zone), e.dmg ? (e.crit ? 'big' : '') : 'grey');
+      fx(); pop(e.dmg ? '-' + e.dmg : 'BLOCKED', spot(o, e.zone), e.dmg ? (e.crit ? 'big' : '') : 'grey');
       if (e.dmg) { v[o].flash = e.zone; setTimeout(() => { if (v) v[o].flash = null; }, 600); }
       scene.sound(e.dmg === 0 ? 'block' : e.crit || e.dmg >= 5 ? 'big' : e.zone === 'head' ? (e.dmg >= 3 ? 'power' : 'jab') : 'body', 0.8); if (e.crit) scene.sound('oooh', 0.5);
       draw(); if (!next.length || next[0].t !== 'hurt') await wait(300); break; }
     case 'hurt': V.hp = e.hp; if (e.why !== 'hit') { pop('-' + e.n, spot(e.w, e.zone)); scene.sound('body', 0.7); if (e.why === 'slam') mark('-' + e.n, 'd', e.n); } draw(); await wait(380); break;
     case 'stop': {
       const a = mine ? 'B' : 'A'; mark('stopped', 's');
-      if (STRIKE.includes(e.kind)) { scene.sound('miss', 0.7); await scene.strike(a, e.card, WIDE.test(e.card || '') ? 'rolled' : 'slipped', WIDE.test(e.card || '') ? 'roll' : 'slip'); } else { scene.sound('block', 0.5); if (!next.some(x => x.t === 'ground' || x.t === 'pull')) scene.untry(); }
+      if (STRIKE.includes(e.kind)) { scene.sound('miss', 0.7); await scene.strike(a, e.card, WIDE.test(e.card || '') ? 'rolled' : 'slipped', WIDE.test(e.card || '') ? 'roll' : 'slip'); fx(); } else { scene.sound('block', 0.5); if (!next.some(x => x.t === 'ground' || x.t === 'pull')) scene.untry(); }
       draw(); await stamp(mine ? (e.clean ? 'STOPPED. YOUR TURN' : 'STOPPED') : e.clean ? 'HE STOPPED IT. HIS TURN' : 'HE STOPPED IT', side); break; }
     case 'breath': V.breath = Math.max(0, V.breath + e.n); if (tile && e.why === 'card' && tile.w === e.w) { tile.r = (tile.r ? tile.r + ' ' : '') + '+' + e.n + ' breath'; tile.c = tile.c || 'g'; } draw(); await wait(e.why === 'turn' ? 200 : 170); break;
     case 'draw': V.hand += e.n; draw(); await wait(120); break;
-    case 'mark': V[e.k] = e.at; draw(); pop(e.k === 'dead' ? 'DEAD LEG' : 'WINDED', spot(e.w, e.k === 'dead' ? 'legs' : 'body'), 'mk'); await wait(350); break;
+    case 'mark': V[e.k] = e.at; draw(); await wait(350); break;
     case 'lock': V.lock = e.at; if (e.n > 0) v[mine ? 'B' : 'A'].ctrl += e.n; draw(); { const row = document.querySelector(e.w === 'B' ? '.lk.lkme' : '.lk.lkhim'); if (row) row.classList.add(e.n > 0 ? 'bump' : 'slip'); }
-      if (e.n > 0) { pop(`LOCK ${e.at} OF ${s.R.lock}`, spot(e.w, 'body'), 'mk'); await wait(450); } else await wait(200); break;
-    case 'shell': pop('SHELLED UP', spot(e.w, 'head'), 'mk'); draw(); await wait(450); break;
+      await wait(e.n > 0 ? 450 : 200); break;   // the chain round the men says it (fx2.mjs)
+    case 'shell': draw(); await wait(450); break;
     case 'cut': V.cut = e.n; draw(); await wait(200); break;
     case 'ground': {
       const fall = { shot: 'TAKEDOWN', trip: 'TAKEDOWN', slam: 'SLAM', sprawl: 'SPRAWL', sweep: 'SWEEP', pull: 'PULLS GUARD', matreturn: 'BACK DOWN' }[e.why];
@@ -198,7 +202,7 @@ function start(cfg) {
   scene.warm(['jab', 'cross', 'lead-hook', 'body-hook', 'overhand'], ['jab', 'cross', 'lead-hook', 'body-hook']);
   window.f2 = { s, U, scene, choose, draw, get v() { return v; } }; window.f2done = false; pump();
 }
-const clear = () => { gen++; U.live = false; s = null; $('#hud').innerHTML = ''; tip(null); };
+const clear = () => { gen++; U.live = false; squeeze(0, 6); s = null; $('#hud').innerHTML = ''; tip(null); };
 function menu() { clear(); buildScreen($('#screen'), start, loadRun()); }
 // the bout is over: one bout offers it again; in a run a win pays out and a loss is fought again
 function finish() {

@@ -46,6 +46,13 @@ var _ready := false
 ## Under a landed punch's reach the shown arm is the clip's, still swinging on (the lead uppercut's glove rises over her head
 ## after the hit): carried on along that speed it flew up 0.3-0.6 m a frame (tools/hit_frame_film.gd trace=1, 15-36 m/s).
 var still := false
+## EXEMOTION1 (S624, owner on the .exe: "there is no blending between animations, it just play a clip with no continuity"): the ONE
+## joiner has every change of hands, the ground's too (PC3DGround). It stays on while GrappleMap drives the man (it runs right after
+## GrapplePose) and the way down starts from the pose as DRAWN: every layer that stood on him is switched off on that frame.
+var locked := false                     # GrappleMap has the man: what the standing player starts meanwhile is not shown, so not joined
+var _all_drawn := false
+var _drawn_root := Vector3.ZERO
+var _drawn_root_before := Vector3.ZERO
 
 
 func setup(skel: Skeleton3D, bone_names: Array) -> bool:
@@ -70,13 +77,32 @@ func _on_drawn(skel: Skeleton3D) -> void:
 	for b in _bones:
 		_drawn.append(skel.get_bone_pose_rotation(b))
 	_drawn_dt = maxf(get_process_delta_time(), 1e-4)
+	if _root >= 0:
+		_drawn_root_before = _drawn_root
+		_drawn_root = skel.get_bone_pose_position(_root)
 
 
 ## half_life / duration: S305 (operator "make it more fluid"): research G147 - into a strike 80-150 ms, back to the
 ## idle 200-300 ms; the defaults are the strike join.
 func join(half_life: float = HALF_LIFE_S, duration: float = DURATION_S) -> void:
+	if locked:
+		return
 	_pending = true
 	_next = Vector2(half_life, duration)
+
+
+## EXEMOTION1: GrappleMap takes the man (or lets him go: hand_back). `rest` = he starts from a standstill (a long way to go: his
+## last speed carried on over it would throw him past the mat).
+func hand_over(half_life: float, duration: float, rest: bool) -> void:
+	locked = false
+	join(half_life, duration)
+	_all_drawn = true
+	still = rest
+	locked = true
+
+
+func hand_back() -> void:
+	locked = false
 
 
 ## SMOOTH3: the AnimationPlayer and the clip the join goes to. JOINFIX1: the capture no longer waits for that clip's pose
@@ -168,8 +194,11 @@ func _capture(skel: Skeleton3D) -> void:
 	# JOINFIX1: the arm a landing reach held on the last drawn frame starts from the DRAWN pose and its drawn velocity; every
 	# other bone from this modifier's input as before (see _held_bones).
 	var held := _held_bones(skel)
+	var all: bool = _all_drawn and _drawn.size() == _bones.size()
+	_all_drawn = false
+	var rest := still
 	for j in _bones.size():
-		var drawn: bool = held.has(_bones[j])
+		var drawn: bool = all or held.has(_bones[j])
 		var src: Array = _drawn if drawn else _shown
 		var prev: Array = _drawn_before if drawn else _before
 		var dt := _drawn_dt if drawn else _dt
@@ -191,6 +220,9 @@ func _capture(skel: Skeleton3D) -> void:
 	if _root >= 0:
 		_start_root = _shown_root
 		_root_vel = (_shown_root - _before_root) / _dt if _before.size() == _bones.size() else Vector3.ZERO
+		if all:
+			_start_root = _drawn_root
+			_root_vel = (_drawn_root - _drawn_root_before) / _drawn_dt if _drawn_before.size() == _bones.size() and not rest else Vector3.ZERO
 		if _carry:
 			var parent := skel.get_bone_parent(_root)
 			var pg := skel.get_bone_global_pose(parent) if parent >= 0 else Transform3D()

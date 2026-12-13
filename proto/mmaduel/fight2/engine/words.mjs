@@ -43,10 +43,10 @@ export function words(e, me, names) {
     case 'breath': return e.why === 'turn' ? `${S} get${s} ${e.n} breath back.` : ['step', 'getup', 'break', 'feint', 'cradle', 'letup'].includes(e.why) ? null : e.n > 0 ? `${S} get${s} ${e.n} breath back.` : `${S} lose${s} ${-e.n} breath.`;
     case 'mark': return `${S} ${got('have')} ${e.k === 'dead' ? 'a Dead Leg' : 'been Winded'} (${e.at}).`;
     case 'lock': { // a Lock that moves without a hold card says what moved it (S619: a low kick into Rubber Guard ended a bout with no reason given)
-      const who = mine ? 'you' : S, by = { rubber: 'Rubber Guard: the hit tightens it. ', frame: 'Post and Frame: the hit tightens it. ', pull: '', slack: 'The hold slips: ' }[e.why] || '';
+      const who = mine ? 'you' : S, by = { rubber: 'Rubber Guard: the hit tightens it. ', frame: 'Post and Frame: the hit tightens it. ', pull: '', slack: 'The hold slips: ', loose: 'The hits loosen the grip: ' }[e.why] || '';
       if (e.less) return e.n > 0 ? `Heavy Hips takes ${e.less} off the hold: the Lock on ${who} goes up to ${e.at} of 6.` : `Heavy Hips: the hold does not tighten (the Lock on ${who} stays at ${e.at}).`;
       return e.n > 0 ? `${by}The Lock on ${who} goes up to ${e.at} of 6.` : `${by}${by ? 't' : 'T'}he Lock on ${who} goes down to ${e.at}.`; }
-    case 'ground': return e.why === 'up' || e.why === 'back' ? `${S} move${s} up: ${PL[e.place]}.` : e.why === 'hips' ? `Back to guard.` : e.why === 'shrimp' ? `${mine ? 'He slides' : 'You slide'} out: ${PL[e.place]}.` : e.why === 'catch' ? `${S} catch${mine ? '' : 'es'} the kick and put${s} ${mine ? 'him' : 'you'} down: on top, ${PL[e.place]}.` : `${S} land${s} on top, ${PL[e.place]}.`;
+    case 'ground': return e.why === 'up' || e.why === 'back' ? `${S} move${s} up: ${PL[e.place]}.` : e.why === 'hips' ? `Back to guard.` : e.why === 'hold' ? `${mine ? 'He wins his' : 'You win your'} guard back on the way to it.` : e.why === 'shrimp' ? `${mine ? 'He slides' : 'You slide'} out: ${PL[e.place]}.` : e.why === 'catch' ? `${S} catch${mine ? '' : 'es'} the kick and put${s} ${mine ? 'him' : 'you'} down: on top, ${PL[e.place]}.` : `${S} land${s} on top, ${PL[e.place]}.`;
     case 'pull': return `The trip fails: ${mine ? 'you sit back and pull him' : `${S} sits back and pulls you`} into the guard.`;
     case 'tear': return `${S} tear${s} free of the hold and stand${s} up (${e.cost} breath).`;
     case 'stand': return e.why === 'tear' ? null : e.why === 'letup' ? `${S} let${s} ${mine ? 'him' : 'you'} up.` : `${S} get${s} back to ${his} feet.`;

@@ -19,6 +19,7 @@ const MDGround := preload("res://scripts/fight3d/md/MDGround.gd")
 const RopeFade := preload("res://scripts/fight3d/RopeFade.gd")
 const Ladder := preload("res://scripts/ui/mmaduel/PCGroundLadder.gd")
 const Cage := preload("res://scripts/ui/mmaduel/PC3DCage.gd")
+const Join := preload("res://scripts/ui/mmaduel/PC3DJoin.gd")
 const FENCE_KEEP_M := 0.2   # CAGEWALK1: a takedown from the fence keeps every joint of its sequence this far in from the wire
 const LATER_KEEP_M := 0.3   # FENCE2: a later beat's DATA keeps this much room (the drawn layers - place, floors, limbs - carry a hand up to ~0.22 m off the data: md_fence2_test)
 static var replace_off := false   # FENCE2 control arm (tests/md_fence2_test.gd): later ground beats NOT re-checked against the wire (main before FENCE2)
@@ -37,6 +38,7 @@ const SPEED_MAX := 2.2
 
 var pc = null                 # PC3D
 var player: Node = null
+var fingers: Array = []       # GrappleGrip on each man: on while the ground has them
 var poses: Array = []         # GrapplePose on stage men 0 / 1 (the duel's fighters)
 var db: Array = []
 var active := false           # GrappleMap drives the men now
@@ -80,12 +82,14 @@ func _ensure() -> bool:
 			return false
 		gp.set("ik", false)
 		poses.append(gp)
+		Join.under(pc.stage, i, gp)
 		var sw := skel.global_transform
 		legs.append((sw * skel.get_bone_global_rest(skel.find_bone("LeftUpperLeg")).origin).distance_to(
 			sw * skel.get_bone_global_rest(skel.find_bone("LeftFoot")).origin))
 	for i in 2:   # the bones as drawn (a read from outside gets the pose before the modifiers: GDSCRIPT_TRAPS S307)
 		var sk: Skeleton3D = pc.stage.boxers[i]["skel"]
 		sk.skeleton_updated.connect(_drawn.bind(i, sk))
+	fingers = Join.fingers(poses)
 	player = Player.new()
 	player.name = "GrapplePlayer"
 	player.set("contact", false)
@@ -126,11 +130,13 @@ func fire(b: Dictionary, s: Dictionary = {}) -> float:
 		var want: int = top if on_ground else new_top
 		if MDGround.top_of(chain[0] if on_ground else chain.back(), back_ref) != want:
 			chain = chain.map(func(f): return Graph.relabel(f, true, false))
+	if bool(b.get("tight", false)) and active and chain.size() > 3:
+		chain = chain.slice(-3)   # HOLDS1: he has it already: he gives a little and pulls it tighter
 	var frames: Array = _onto(chain, shown if active else [])
 	var hold_pos := to if MDGround.POS.has(to) else ""
 	var fin := bool(b.get("fin", false))
 	if bool(b.get("sub", false)) or str(b.card) in ["armbar", "triangle_choke", "rear_naked_choke"]:
-		hold_pos = "" if fin else from   # a tap holds the lock; an escaped sub goes back to its position
+		hold_pos = "" if fin or bool(b.get("stay", false)) else from   # a tap holds the lock, and so does a Lock that is on (HOLDS1); an escaped sub goes back to its position
 	if hold_pos != "":
 		var hf: Array = MDGround.frames_of(db, int(MDGround.POS[hold_pos].id))
 		if not hf.is_empty():
@@ -154,6 +160,7 @@ func fire(b: Dictionary, s: Dictionary = {}) -> float:
 		_keep_in(frames)   # FENCE2 part 1: a later ground beat near the fence, re-placed at its cut (never during a hold)
 	if player.seq.is_empty() or shown.is_empty():
 		player.play({"frames": frames}, poses, player.scale, _inside(frames, _at()), times)
+		Join.take(pc.stage, poses)
 	else:
 		player.blend_frames(frames, times)
 	var L: float = float(player.length_s())
@@ -338,9 +345,11 @@ func _enter(_b: Dictionary) -> void:
 	for i in 2:
 		var skel: Skeleton3D = pc.stage.boxers[i]["skel"]
 		for c in skel.get_children():
-			if c is SkeletonModifier3D and c != poses[i] and str(c.name) != "MetaHumanTwist":
+			if c is SkeletonModifier3D and c != poses[i] and not str(c.name) in ["MetaHumanTwist", "JoinSmoother"]:
 				_off.append([c, (c as SkeletonModifier3D).active])
 				(c as SkeletonModifier3D).active = false
+	for g in fingers:
+		g.active = true
 	if pc.stage.v2 != null and pc.stage.v2.has_method("hold_still"):
 		pc.stage.v2.hold_still(true)
 
@@ -351,6 +360,8 @@ func release() -> void:
 		return
 	active = false
 	_release = false
+	for g in fingers:
+		g.active = false
 	_shown = [{}, {}]
 	for p in poses:
 		(p as Node).set("joints", PackedVector3Array())
@@ -363,6 +374,7 @@ func release() -> void:
 	shown = []
 	pos = "STANDING"
 	for i in 2:
+		Join.back(pc.stage, i)
 		pc.stage.guard(i)
 	if pc.stage.camera != null:
 		pc.stage.camera.remove_meta("pc3d_cam")

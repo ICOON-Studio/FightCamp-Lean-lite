@@ -1,5 +1,5 @@
 // The picture: our own men, ring, paintings and sounds from the old page (proto/mmaduel/web), told by the new rules' events.
-import { StageArt } from '../../web/stage_art.mjs';
+import { StageArt, RX, TY, PX } from '../../web/stage_art.mjs';
 import { ASSET } from '../../web/clips.mjs';
 import { play, initSound } from '../../web/sound.mjs';
 
@@ -34,7 +34,7 @@ const MEN = { feet: [667, 189, 1260, 647], 'down:A': [537, 216, 1167, 615], 'dow
 const CLEAR = { feet: [455, 97, 1465, 802], mat: [455, 142, 1465, 802] }, MOST = 2.4;   // MOST: nearer than this the pictures go soft
 
 export class Scene {
-  constructor(stage, cam) { this.cam = cam; this.art = new StageArt(stage, cam); this.follow(); this.s = { range: 'mid', ground: null, clinch: null }; this.ready = Promise.all([this.art.ready, this.art.G.ready]); initSound(document.body); }
+  constructor(stage, cam) { this.cam = cam; this.art = new StageArt(stage, cam); this.follow(); this.near = undefined; this.art.onFrame = () => this.see(); this.s = { range: 'mid', ground: null, clinch: null }; this.ready = Promise.all([this.art.ready, this.art.G.ready]); initSound(document.body); }
   set speed(v) { this.art.speed = v; } get speed() { return this.art.speed; }
   snap() { const s = this.s; return { range: RANGE[s.range], clinch: s.clinch ? 1 : null, kd: null, ground: s.ground ? { pos: POS[s.ground.place], top: s.ground.top === 'A' ? 0 : 1 } : null }; }
   // the shot for where they are now; at(x, y) = a point of the picture on the screen
@@ -63,6 +63,13 @@ export class Scene {
   }
   // a man on the ground: his head or his hips, wherever the picture has him (a hit on you was written on his side of the mat, S622)
   man(w, zone) { const g = this.s.ground, Z = g && this.art.G.zonesFor(POS[g.place], g.top === 'A' ? 'blue' : 'red'), j = Z && Z[w === 'A' ? 'blue' : 'red'], p = j && (zone === 'head' ? j.h : j.p || j.hl); return p ? this.at(960 + 1.1 * (p[0] - 960), 606 + 1.1 * (p[1] - 450)) : null; }
+  // HITFX2: where each man IS in the picture on show (its own pixels, measured once a picture), so a hit bursts on him and not beside him
+  see() { const sh = this.art.shown; this.boxes = this.boxes || new Map(); if (!sh || sh.wide) { this.near = undefined; return; } const b = this.boxes.get(sh.u); if (b) { this.near = { b, m: sh.m }; return; } if (this.boxes.has(sh.u)) return; this.boxes.set(sh.u, null); this.art.measure(sh.u).then(x => { this.boxes.set(sh.u, x); if (x && this.art.shown && !this.art.shown.wide) this.near = { b: x, m: sh.m }; }); }
+  stood(w, zone) {
+    const n = !this.s.ground && !this.down && this.near, b = n && n.b[w === 'A' ? 'blue' : 'red']; if (!b) return null;   // the last picture measured: this one, or the one or two before it
+    const [x0, y0, x1, y1, hx] = b, h = y1 - y0, sl = this.art.slideOf(n.m), x = RX - (zone === 'head' ? hx : (x0 + x1) / 2) * PX + sl[0], y = TY + (y0 + h * (zone === 'head' ? 0.1 : zone === 'legs' ? 0.68 : 0.34)) * PX + sl[1];
+    return this.at(960 + 1.1 * (x - 960), 606 + 1.1 * (y - 450));
+  }
   at(x, y) { const s = this.shot; return [s.x + s.z * x, s.y + s.z * y]; }
   sync(s) { this.tried = this.held = null; this.s = { range: s.range, ground: s.ground && { ...s.ground }, clinch: s.clinch }; this.aim(true); this.art.setState(this.snap(), 0); return this.art.chain; }
   warm(a, b) { const N = new Set(); for (const [l, c] of [[a, 'blue'], [b, 'red']]) for (const id of l) if (FAM[id]) for (const o of ['landed', 'blocked']) for (const r of ['_r2', '_r1']) N.add(`${c}_${FAM[id]}_${o}${r}`); if (this.art.ANIM) this.art.warmRuns([...N].filter(n => this.art.ANIM[n]), false); }

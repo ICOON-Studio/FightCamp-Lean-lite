@@ -1,9 +1,12 @@
 extends RefCounted
 ## F2LAYOUT2 (S622): THE CAMERA of the new fight. The cage is the whole screen and every panel stands on an edge, so the lens has one job:
 ## both men WHOLE and as large as fits in the clear part of the picture (web/scene.mjs CLEAR), in every place, all the way down to the
-## mat and up again. It reads both men's bones as they are drawn, stands where his camera pick stands (side-on, low: PC3DCam on the
-## feet, PC3DGround's "B" on the mat), and turns and zooms until the two of them fill the clear part. Quick when a man would leave it,
-## slow when there is room to come nearer, still while they only sway. It bends no pose (METHOD FIGHTPLAYER2).
+## mat and up again. It stands where his camera pick stands (side-on, low: PC3DCam on the feet, PC3DGround's "B" on the mat).
+## EXEMOTION1 (S624, the owner on the .exe: "the camera shakes sometimes and it looks terrible"; measured on film: the picture turned back
+## on itself 121 times a minute and moved up to 140 px in one picture). It fitted both men's BONES every frame, so every long arm pushed
+## the picture and it came back. Now it follows where the men ARE (the middle between them, let run a little before the lens goes after
+## it), on the feet at ONE size, and everything it does is eased at both ends (a damped spring: it cannot jump and cannot swing back).
+## No nudge on a hit. It bends no pose (METHOD FIGHTPLAYER2).
 ##   frame(delta) after PC3D has placed its own lens / ground() a takedown starts / rise(line) / risen()
 
 const RopeFade := preload("res://scripts/fight3d/RopeFade.gd")
@@ -14,14 +17,19 @@ const ROOF_GAP := 14.0
 const MOST := {"feet": 345.0, "mat": 560.0}   # px a metre at most: the men stand about 620 tall; nearer on the mat
 const STAND := {"back": 5.07, "up": 0.95, "yaw": 12.0}   # PC3DCam's place (his pick, Q-458)
 const SIDE_ON_DEG := Vector2(8.0, 42.0)   # the ground lens starts to turn this far off side-on, and stops this near it
-const TURN_DPS := 75.0
-const EYE_S := 0.3
-const AIM_S := 0.4
-const FAST_S := 0.07       # a man would leave the clear part
-const HOLD_PX := 14.0      # they sway: the picture holds still inside this
-const HOLD_ZOOM := 0.04
-const HARD_PX := 4.0       # a man is never let further out of the clear part than this
-const JUMP_M := 2.5        # the lens cuts rather than flies this far (a new round, the other side of the men)
+const TURN_DPS := 50.0
+const EYE_S := 0.45          # seconds to get there: where it stands, what it looks at, how near
+const AIM_S := 0.40
+const ZOOM_S := 0.55
+const LATE := 0.45           # ... that much of it when a man would leave the clear part by LATE_PX
+const LATE_PX := Vector2(30.0, 200.0)
+const LEASH_M := 0.12        # the men sway and step this far before the lens goes after them
+const LEASH_DEG := 7.0       # ... and turn this far
+const NEED_S := 1.1          # the room they needed at most in the last second is the room they get (an arm out and back moves nothing)
+const FEET_SPARE := 0.86     # on the feet a long arm or a high kick may leave the clear part by this much: the size stays
+const LOOK_FEET := 0.98      # on the feet it looks at their belts, always
+const ZOOM_LEASH := 0.04
+const JUMP_M := 2.5          # the lens cuts rather than flies this far (a new round, the other side of the men)
 ## the flesh round a bone (m): his box on the screen goes round the man, not round his skeleton
 const FLESH := {"Head": 0.11, "Chest": 0.16, "Hips": 0.16, "LeftHand": 0.12, "RightHand": 0.12, "LeftLowerArm": 0.08, "RightLowerArm": 0.08, "LeftUpperArm": 0.1,
 	"RightUpperArm": 0.1, "LeftLowerLeg": 0.08, "RightLowerLeg": 0.08, "LeftFoot": 0.09, "RightFoot": 0.09, "LeftToes": 0.1, "RightToes": 0.1}
@@ -34,16 +42,20 @@ static var HEAD: int = DB.joint("Head")
 
 var pc = null               # PC3D
 var roof := 94.0            # where the panels over the men end (F2Ring.roof): lower while the Lock has its row
-var _top := 0.0             # ... eased
 var _drawn := [{}, {}]      # each man's bones as last drawn
 var _listens := false
-var _at: Variant = null     # the lens: where, which way, how near (px a metre, one metre off)
-var _fwd := Vector3.FORWARD
+var _at: Variant = null     # the lens: where it stands, what it looks at, how near (px a metre, one metre off), where the panels end
+var _look := Vector3.ZERO
 var _f := 0.0
-var _side := Vector3.ZERO   # on the ground: which way it stands from the men (flat); zero = not placed yet
+var _top := 0.0
+var _v := {"at": Vector3.ZERO, "look": Vector3.ZERO, "f": 0.0, "top": 0.0}   # ... and how fast each goes
+var _fwd := Vector3.FORWARD
+var _anchor := Vector3.ZERO  # the middle it follows, on its leash
+var _ax := Vector3.ZERO      # the men's line on the feet, on its leash
+var _need: Array = []        # [seconds ago, px a metre that shows both men whole]
+var _side := Vector3.ZERO    # on the ground: which way it stands from the men (flat); zero = not placed yet
 var _turning := false
-var _stand: Array = []      # ... its middle, distance, height, eased
-var _rise: Variant = null   # a stand-up on: the side it is seen from
+var _rise: Variant = null    # a stand-up on: the side it is seen from
 
 
 ## read when the skeleton is done with the frame: every layer that bends it has run
@@ -84,37 +96,104 @@ func frame(delta: float) -> void:
 	var down: bool = pc.ground.active
 	if down and (pc.ground._pair() as Dictionary).is_empty():
 		return
+	cam.h_offset = 0.0   # the boxing lens' nudge on a power shot (RingCamera.nudge): not here
+	cam.v_offset = 0.0
 	var up := smoothstep(0.85, 1.45, _tall()) if down else 1.0   # how far they are from lying to standing
+	var mid := _middle(down)
+	_anchor = mid if _at == null or _flat(_anchor).distance_to(_flat(mid)) > JUMP_M else _leash(_anchor, mid, LEASH_M)
 	var want := _ground_eye(delta, cam, up) if down else _feet_eye(cam)
 	var cut: bool = _at == null or (_at as Vector3).distance_to(want) > JUMP_M
-	_at = want if cut else (_at as Vector3).lerp(want, 1.0 - exp(-delta / EYE_S))
+	var clear := Rect2(CLEAR.position.x, roof + ROOF_GAP, CLEAR.size.x, CLEAR.end.y - roof - ROOF_GAP)
+	var look := Vector3(_anchor.x, lerpf(_belt(pts), LOOK_FEET, up), _anchor.z)
+	var f := _near(pts, want, look, clear, up, delta, cut)
+	if cut:
+		_at = want
+		_look = look
+		_f = f
+		_top = clear.position.y
+		for k in _v:
+			_v[k] = Vector3.ZERO if k in ["at", "look"] else 0.0
+	elif delta > 0.0:
+		var box := _px(seen(pts, _at, _fwd), _f)
+		var out := maxf(maxf(clear.position.x - box.position.x, box.end.x - clear.end.x), maxf(clear.position.y - box.position.y, box.end.y - clear.end.y))
+		var k := lerpf(1.0, LATE, smoothstep(LATE_PX.x, LATE_PX.y, out))
+		_go("_at", "at", want, EYE_S * k, delta)
+		_go("_look", "look", look, AIM_S * k, delta)
+		_go("_f", "f", f, ZOOM_S * k, delta)
+		_go("_top", "top", clear.position.y, EYE_S, delta)
 	var eye: Vector3 = _at
-	_top = roof + ROOF_GAP if cut else lerpf(_top, roof + ROOF_GAP, 1.0 - exp(-delta / FAST_S))
-	var clear := Rect2(CLEAR.position.x, _top, CLEAR.size.x, CLEAR.end.y - _top)
-	var mid := Vector3.ZERO
-	for p in pts:
-		mid += p[0]
-	mid /= pts.size()
-	if cut:
-		_fwd = (mid - eye).normalized()
-	var shot := aim(pts, eye, _fwd, clear, lerpf(MOST.mat, MOST.feet, up) * eye.distance_to(mid))
-	if cut:
-		_fwd = shot.fwd
-		_f = shot.f
-	else:
-		var out := not clear.grow(8.0).encloses(_px(seen(pts, eye, _fwd), _f))
-		if out or _fwd.angle_to(shot.fwd) * _f > HOLD_PX or absf(float(shot.f) / _f - 1.0) > HOLD_ZOOM:
-			var k := 1.0 - exp(-delta / (FAST_S if out else AIM_S))
-			_f = lerpf(_f, shot.f, k)
-			_fwd = _fwd.lerp(shot.fwd, k).normalized()
-		var hard := clear.grow(HARD_PX)
-		if not hard.grow(1.0).encloses(_px(seen(pts, eye, _fwd), _f)):   # faster than the lens: a fall, two arms thrown up. It goes with them
-			var held := aim(pts, eye, _fwd, hard, _f)
-			_f = held.f
-			_fwd = held.fwd
-	cam.call("_place_lens", eye, eye + _fwd * eye.distance_to(mid))
+	_fwd = _toward(eye, _look, Vector2(clear.get_center().x, (_top + clear.end.y) * 0.5), _f)
+	cam.call("_place_lens", eye, eye + _fwd * eye.distance_to(_look))
 	cam.fov = rad_to_deg(atan(MID.y / _f)) * 2.0
-	_fence(eye, mid, 0.0 if cut else delta * 8.0)
+	_fence(eye, _look, 0.0 if cut else delta * 8.0)
+
+
+## one step of a critically damped spring (it arrives without passing)
+func _go(what: String, k: String, to: Variant, s: float, dt: float) -> void:
+	var w := 2.0 / maxf(s, 0.01)
+	var x := w * dt
+	var e := 1.0 / (1.0 + x + 0.48 * x * x + 0.235 * x * x * x)
+	var off: Variant = get(what) - to
+	var h: Variant = (_v[k] + off * w) * dt
+	_v[k] = (_v[k] - h * w) * e
+	set(what, to + (off + h) * e)
+
+
+static func _flat(v: Vector3) -> Vector3:
+	return Vector3(v.x, 0.0, v.z)
+
+
+static func _leash(at: Vector3, to: Vector3, m: float) -> Vector3:
+	var d := _flat(to - at)
+	return _flat(at) + d.normalized() * maxf(0.0, d.length() - m)
+
+
+## the middle between the men: where they stand on the feet (not their reach), where their hips are on the mat
+func _middle(down: bool) -> Vector3:
+	if down:
+		return _flat((pc.ground._pair() as Dictionary).mid)
+	var m := Vector3.ZERO
+	for i in 2:
+		m += _flat(_drawn[i].Hips) if pc._down(i) and (_drawn[i] as Dictionary).has("Hips") else _flat((pc.stage.boxers[i]["node"] as Node3D).global_position)
+	return m * 0.5
+
+
+## half way up the two of them as they lie
+static func _belt(pts: Array) -> float:
+	var hi := 0.0
+	for p in pts:
+		hi = maxf(hi, (p[0] as Vector3).y + float(p[1]))
+	return clampf(hi * 0.5, 0.3, LOOK_FEET)
+
+
+## how near: the nearest that shows them whole about `look`, by what they needed most in the last second
+func _near(pts: Array, eye: Vector3, look: Vector3, clear: Rect2, up: float, delta: float, cut: bool) -> float:
+	var far := eye.distance_to(look)
+	var most := lerpf(MOST.mat, MOST.feet, up) * far
+	var r := seen(pts, eye, (look - eye).normalized())
+	var half := Vector2(maxf(-r.position.x, r.end.x), maxf(-r.position.y, r.end.y))
+	var fits := minf(clear.size.x * 0.5 / half.x, clear.size.y * 0.5 / half.y) / lerpf(1.0, FEET_SPARE, up)
+	if cut:
+		_need = []
+	for n in _need:
+		n[0] += delta
+	_need = _need.filter(func(n): return n[0] < NEED_S)
+	_need.append([0.0, fits])
+	for n in _need:
+		fits = minf(fits, n[1])
+	var f := minf(most, fits)
+	return f if cut or absf(f / _f - 1.0) > ZOOM_LEASH or is_equal_approx(f, most) else _f
+
+
+## which way to look so that `look` stands at `at` (px) on the screen
+static func _toward(eye: Vector3, look: Vector3, at: Vector2, f: float) -> Vector3:
+	var fwd := (look - eye).normalized()
+	var off := (at - MID) / f
+	for i in 3:
+		var v: Vector3 = (look - eye) * Basis.looking_at(fwd, Vector3.UP)
+		var c := Vector2(v.x, -v.y) / maxf(0.3, -v.z) - off
+		fwd = (Basis.looking_at(fwd, Vector3.UP) * Vector3(c.x, -c.y, -1.0)).normalized()
+	return fwd
 
 
 ## the near fence goes as far as the picture is wide (its edge stood across the mat beside the men: the cage is the whole screen now), and
@@ -193,17 +272,6 @@ static func _px(r: Rect2, f: float) -> Rect2:
 	return Rect2(MID + r.position * f, r.size * f)
 
 
-## the lens turned and zoomed so that box fills `clear` (px), no nearer than `most`
-static func aim(pts: Array, eye: Vector3, fwd: Vector3, clear: Rect2, most: float) -> Dictionary:
-	var f := most
-	for i in 4:
-		var r := seen(pts, eye, fwd)
-		f = minf(most, minf(clear.size.x / r.size.x, clear.size.y / r.size.y))
-		var off := r.get_center() - (clear.get_center() - MID) / f
-		fwd = (Basis.looking_at(fwd, Vector3.UP) * Vector3(off.x, -off.y, -1.0)).normalized()
-	return {"fwd": fwd, "f": f}
-
-
 # ---- where it stands ---------------------------------------------------------------------------------------------------
 func _tall() -> float:
 	var y := 0.0
@@ -217,15 +285,19 @@ func _feet_eye(cam: Camera3D) -> Vector3:
 	_side = Vector3.ZERO
 	var a: Vector3 = (pc.stage.boxers[0]["node"] as Node3D).global_position
 	var b: Vector3 = (pc.stage.boxers[1]["node"] as Node3D).global_position
-	var mid := (a + b) * 0.5
-	var ax := Vector3(b.x - a.x, 0.0, b.z - a.z)
-	ax = ax.normalized() if ax.length() > 0.05 else Vector3.RIGHT
-	var side := Vector3.UP.cross(ax)
+	var now := _flat(b - a)
+	now = now.normalized() if now.length() > 0.05 else Vector3.RIGHT
+	var off := _ax.signed_angle_to(now, Vector3.UP) if _ax != Vector3.ZERO else INF
+	if _at == null or absf(off) > PI * 0.5:
+		_ax = now
+	elif absf(off) > deg_to_rad(LEASH_DEG):
+		_ax = _ax.rotated(Vector3.UP, off - signf(off) * deg_to_rad(LEASH_DEG))
+	var side := Vector3.UP.cross(_ax)
 	var was: Vector3 = _at if _at != null else cam.global_position
-	if side.dot(Vector3(was.x - mid.x, 0.0, was.z - mid.z)) < 0.0:
+	if side.dot(_flat(was - _anchor)) < 0.0:
 		side = -side
 	var yaw := deg_to_rad(STAND.yaw)
-	return Vector3(mid.x, STAND.up, mid.z) + (side * cos(yaw) - ax * sin(yaw)) * float(STAND.back)
+	return Vector3(_anchor.x, STAND.up, _anchor.z) + (side * cos(yaw) - _ax * sin(yaw)) * float(STAND.back)
 
 
 ## a takedown starts: the lens goes down with them from the side it is on
@@ -237,25 +309,20 @@ func ground() -> void:
 ## TURN_DPS (PC3DGround's own goes straight to its next place: it flew through them on a pass and on a sweep). FIGHT2PORT3C
 func _ground_eye(delta: float, cam: Camera3D, up: float) -> Vector3:
 	var p: Dictionary = pc.ground._pair()
-	var mid: Vector3 = p.mid
+	_ax = Vector3.ZERO
 	if _rise != null:
-		return Vector3(mid.x, STAND.up, mid.z) + (_rise as Vector3) * float(STAND.back)
+		return Vector3(_anchor.x, STAND.up, _anchor.z) + (_rise as Vector3) * float(STAND.back)
 	var side: Vector3 = Vector3.UP.cross(p.ax).normalized()
-	var fresh := _side == Vector3.ZERO
-	if fresh:
-		var off: Vector3 = (_at if _at != null else cam.global_position) - mid
-		_side = Vector3(off.x, 0.0, off.z).normalized()
+	if _side == Vector3.ZERO:
+		_side = _flat((_at if _at != null else cam.global_position) - _anchor).normalized()
 	if side.dot(_side) < 0.0:
 		side = -side
 	var turn := _side.signed_angle_to(side, Vector3.UP)
 	_turning = absf(turn) > deg_to_rad(SIDE_ON_DEG.y if not _turning else SIDE_ON_DEG.x)
 	if _turning:
 		_side = _side.rotated(Vector3.UP, clampf(turn, -deg_to_rad(TURN_DPS) * delta, deg_to_rad(TURN_DPS) * delta)).normalized()
-	var spec: Dictionary = pc.ground.CAMS[pc.ground.cam_mode]
-	var want := [mid, lerpf(float(spec.back), 4.3, up), lerpf(float(spec.up), 1.3, up)]   # the taller they stand the further back
-	var k := 1.0 - exp(-delta / 0.25)
-	_stand = want if fresh or _stand.is_empty() else [(_stand[0] as Vector3).lerp(mid, k), lerpf(_stand[1], want[1], k), lerpf(_stand[2], want[2], k)]
-	return Vector3(_stand[0].x, 0.0, _stand[0].z) + _side * float(_stand[1]) + Vector3.UP * float(_stand[2])
+	var spec: Dictionary = pc.ground.CAMS[pc.ground.cam_mode]   # the taller they stand the further back
+	return _flat(_anchor) + _side * lerpf(float(spec.back), 4.3, up) + Vector3.UP * lerpf(float(spec.up), 1.3, up)
 
 
 ## back to the feet, seen from the side on which your man will stand on the left, as he does on the feet: the same side = the lens draws

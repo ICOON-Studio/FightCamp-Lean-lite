@@ -9,7 +9,9 @@ const Hit := preload("res://scripts/ui/mmaduel/PC3DHit.gd")
 const HF := preload("res://scripts/ui/mmaduel/PCHitFx.gd")
 const Takes := preload("res://scripts/fight3d/md/MDTakes.gd")
 const IdleMatch := preload("res://scripts/fight3d/IdleMatch.gd")
+const Kick := preload("res://scripts/ui/mmaduel/PC3DKick.gd")
 const Lens := preload("res://scripts/ui/fight2/F2Lens.gd")
+const Join := preload("res://scripts/ui/mmaduel/PC3DJoin.gd")
 const DB := preload("res://scripts/grapple/GrappleMapDB.gd")
 const LEAD_S := {"long": 0.40, "mid": 0.22, "close": 0.10}   # a punch starts this long after its card: the step in from that range
 const PLAN_S := 4.0          # the v2 player's plan for one punch: in, the punch, back to the range
@@ -24,6 +26,7 @@ var ring = null              # F2Ring
 var pc = null                # PC3D
 var hit_t := -9.0            # the last contact on the 3D's clock
 var lens := Lens.new()       # the camera (F2Lens)
+var _warm := false
 var _seen := {}              # take + zone -> when the kick is on him (_on_him)
 
 
@@ -74,6 +77,21 @@ func _punch(b: Dictionary, falls: Array) -> void:
 	for c in falls:
 		pc.fire(c)
 	await until(hit_t + (BODY_LATE_S if str(b.move) == "body_hook" else 0.0))
+
+
+## every kick's own moment of contact and its range, found before the first bout is seen: both are found by posing the man through the
+## whole take, and it was done when he first threw it (EXEMOTION1: one picture of a man in the middle of a kick he had not started, his foot 50 cm off)
+func warm() -> void:
+	if _warm:
+		return
+	_warm = true
+	for take in Takes.rows:
+		for zone in ["HEAD", "BODY"]:
+			_on_him(0, str(take), zone)
+		for k in 2:
+			Kick.gap(pc.stage, k, str(take))
+	for k in 2:
+		pc.stage.guard(k)
 
 
 func _kick(b: Dictionary, falls: Array) -> void:
@@ -176,12 +194,8 @@ func down(b: Dictionary, snap: Dictionary, landed: Callable) -> void:
 	g.fire(b, snap)
 	if feet:
 		_turn(g, n1 - n0)
-		for i in 2:   # what they stood in is over: nothing of it comes back when they get up
+		for i in 2:   # what they stood in is over: nothing of it comes back when they get up (the joiner is GrappleMap's now)
 			pc.stage.guard(i)
-			var js = pc.stage.boxers[i].get("js")
-			if js != null:
-				js.set("_shown", [])
-				js.set("_drawn", [])
 		lens.ground()
 	_shorten(g.player)
 	var there: float = pc.t + _landing()
@@ -214,6 +228,7 @@ func _turn(g, line: Vector3) -> void:
 	if float(g._worst(g.player.seq["frames"], at, g.player.get("_centre"))[0]) >= FENCE_M:
 		g.player.at = at
 		g.player.seek(0.0)
+		Join.take(pc.stage, g.poses)
 
 
 ## a long recording goes from the pose on screen straight to the part that moves them: its first keys (the grips) are left out
@@ -239,6 +254,8 @@ func _landing() -> float:
 ## a hold tried: its sequence, the Lock's number while it is on; a hold he taps to stays on
 func hold(b: Dictionary, snap: Dictionary) -> void:
 	if (b.get("ids", []) as Array).is_empty():
+		if bool(b.get("settle", false)) and pc.ground.active:
+			pc.ground.fire(b, snap)   # HOLDS1: the Lock is off: back to the place they were in
 		note(b)
 		return
 	pc.ground.fire(b, snap)
@@ -289,6 +306,7 @@ static var CORE: int = DB.joint("Core")
 
 # ---- every frame, after PC3D has placed its lens ----------------------------------------------------------
 func frame(delta: float) -> void:
+	warm()
 	_lie()
 	lens.pc = pc
 	lens.roof = ring.roof

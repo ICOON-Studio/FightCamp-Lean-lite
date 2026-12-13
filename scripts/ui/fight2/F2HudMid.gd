@@ -225,6 +225,17 @@ func _lock(s: Dictionary, on: String, n: int, more: int, r: Rect2, two: bool) ->
 	tween.tween_property(row, "modulate", K.WHITE, 0.3)
 
 
+## where step i of a Lock stands on the screen (the link that closes flies there)
+func lock_at(on: String, i: int) -> Vector2:
+	var r := _locks.get_node_or_null("LockMe" if on == "B" else "LockHim") as Control
+	if r == null:
+		return Vector2(960, LOCK_Y + LOCK_H / 2.0)
+	for c in r.get_children():
+		if c is Bar:
+			return r.position + c.position + Vector2((i + 0.5) * c.size.x / 6.0, c.size.y / 2.0)
+	return r.position + r.size / 2.0
+
+
 static func lock_says(most: int, mine: bool, spider: bool, free: int) -> String:
 	if mine:
 		return "Your hold on him. Every hold card that lands tightens it; at %d he taps out. He can pull free of a hold card for %d breath: then it does not go up. %s If the men stand up, or the bell rings, it is gone." % [most, free, "Spider: it never slips." if spider else "It slips 1 at the start of each of your turns."]

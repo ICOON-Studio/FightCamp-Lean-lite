@@ -152,7 +152,10 @@ func _named() -> void:
 	_one("an armbar from his guard", tight, [], _st("close", "guard", "A", {"card": "armbar"}), {"kind": "ground", "card": "armbar", "from": "OPEN_GUARD", "to": "OPEN_GUARD", "ids": [693], "sub": true, "fin": false, "k": 1, "top": 0})
 	_one("the armbar he taps to", tight, [{"t": "over", "w": "B", "how": "tap"}], _st("close", "guard", "A", {"card": "armbar"}), {"fin": true, "ids": [693]})
 	_one("a choke off the back", {"t": "lock", "w": "B", "n": 4, "at": 4, "why": "hold"}, [], _st("close", "back", "A", {"card": "choke"}), {"ids": [1237], "k": 0})
-	_one("a choke from side control", {"t": "lock", "w": "B", "n": 2, "at": 2, "why": "hold"}, [], _st("close", "side", "A", {"card": "choke"}), {"ids": []})
+	_one("a choke from side control", {"t": "lock", "w": "B", "n": 2, "at": 2, "why": "hold"}, [], _st("close", "side", "A", {"card": "choke"}), {"ids": [1434], "stay": true, "gap": ""})   # HOLDS1: the arm triangle
+	_one("an armbar from under side control", {"t": "lock", "w": "A", "n": 2, "at": 2, "why": "hold"}, [], _st("close", "side", "A", {"card": "armbar"}), {"ids": [988, 990, 693], "stay": true, "gap": ""})
+	_one("the same armbar again", {"t": "lock", "w": "A", "n": 2, "at": 4, "why": "hold"}, [], _st("close", "side", "A", {"card": "armbar", "grip": "Barmbar"}), {"tight": true, "ids": [988, 990, 693]})
+	_one("the Lock comes off", {"t": "lock", "w": "A", "n": -2, "at": 0, "why": "slack"}, [], _st("close", "side", "A", {"grip": "Barmbar"}), {"settle": true, "ids": []})
 	_one("a tap to a Lock an angle finished", {"t": "lock", "w": "A", "n": 1, "at": 6, "why": "angle"}, [{"t": "over", "w": "B", "how": "tap"}], _st("close", "guard", "A", {"card": "angle"}), {"ids": [693], "fin": true, "k": 1})
 	ok(B.beat({"t": "lock", "w": "A", "n": 1, "at": 5, "why": "angle"}, [], _st("close", "guard", "A", {"card": "angle"})).is_empty(), "a Lock that tightens by itself is the Lock row's")
 	ok(B.beat({"t": "lock", "w": "B", "n": -1, "at": 1, "why": "slack"}, [], _st("close", "back", "A", {"card": "choke"})).is_empty(), "a hold that slips is the Lock row's")

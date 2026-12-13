@@ -9,6 +9,7 @@ extends RefCounted
 ##   after(st, e) -> st              where they are once e has happened
 
 const MDGround := preload("res://scripts/fight3d/md/MDGround.gd")
+const Holds := preload("res://scripts/fight3d/md/F2Holds.gd")
 
 const POS := {"guard": "OPEN_GUARD", "side": "SIDE_CONTROL", "mount": "MOUNT", "back": "BACK_CONTROL"}
 const HELD := "no ground strike take: the man holds his place, the hit shows on the other man"
@@ -45,10 +46,10 @@ const CARDS := {
 	"thai-clinch": {"kind": "clinch", "move": "clinch", "gap": NO_TIE},
 	"pass": {"kind": "ground", "move": "guard_pass", "gap": "its snap-down on the feet has no take: caption only"},
 	"back-take": {"kind": "ground", "move": "take_the_back", "gap": "only from on top; from underneath the men blend to the back; on the feet " + NO_TIE},
-	"armbar": {"kind": "ground", "move": "armbar", "gap": "from guard underneath and from mount; anywhere else the place is held; on the feet " + NO_TIE},
-	"triangle": {"kind": "ground", "move": "triangle_choke", "gap": "from guard underneath; anywhere else the place is held"},
-	"choke": {"kind": "ground", "move": "rear_naked_choke", "gap": "from the back; anywhere else the place is held"},
-	"squeeze": {"kind": "clinch", "move": "", "gap": "no squeeze: the place is held; on the feet " + NO_TIE},
+	"armbar": {"kind": "ground", "move": "armbar", "gap": "none from the back; on the feet " + NO_TIE},
+	"triangle": {"kind": "ground", "move": "triangle_choke", "gap": "none from the back"},
+	"choke": {"kind": "ground", "move": "rear_naked_choke", "gap": ""},
+	"squeeze": {"kind": "clinch", "move": "", "gap": "on the feet " + NO_TIE},
 	"slip": {"kind": "answer", "move": "slip", "gap": ""},
 	"high-guard": {"kind": "answer", "move": "block", "gap": ""},
 	"check": {"kind": "answer", "move": "block", "gap": "no shin check take: his guard"},
@@ -103,34 +104,42 @@ const STAND_IN := {"sprawl": "stand-in: the guard pull's fall (no sprawl)", "cat
 
 const STRIKES := ["punch", "kick", "knee", "elbow"]
 const ENDS := ["play", "turn", "bell", "round", "end"]   # the events another choice starts with: what is after them is not this one's
-const SUBS := {"armbar": {"under": ["guard"], "top": ["mount"]}, "triangle": {"under": ["guard"], "top": []}, "choke": {"under": [], "top": ["back"]}}
 const HOOKS := ["lead_hook", "rear_hook"]
 
 ## seconds each ground beat is given (GrappleMap is played to fit; a fall from the feet keeps its own real speed)
 const TD_S := 3.0
 const MOVE_S := 1.9
 const SUB_S := 2.4
+const SUB_MORE_S := 0.6   # ... and this much for each transition after the first (he wins his guard back, then the hold)
+const TIGHT_S := 0.9     # the same hold again: he pulls it tighter
 const UP_S := 2.0
 const HOLD_S := 0.5
 
 
 static func fresh() -> Dictionary:
-	return {"range": "mid", "ground": null, "clinch": null, "card": "", "by": ""}
+	return {"range": "mid", "ground": null, "clinch": null, "card": "", "by": "", "grip": ""}
 
 
 static func after(st: Dictionary, e: Dictionary) -> Dictionary:
 	var n := st.duplicate(true)
 	match str(e.t):
 		"round":
-			n.merge({"range": "mid", "ground": null, "clinch": null, "card": "", "by": ""}, true)
+			n.merge({"range": "mid", "ground": null, "clinch": null, "card": "", "by": "", "grip": ""}, true)
 		"play", "try":
 			n.card = str(e.get("id", ""))
 			n.by = str(e.w)
+		"lock":   # HOLDS1: the hold the two of them are in ("" = only the place)
+			if int(e.get("at", 1)) <= 0:
+				n.grip = ""
+			elif int(e.n) > 0 and str(e.why) == "hold" and not _hold_of(_other(str(e.w)), str(st.card), st).is_empty():
+				n.grip = _other(str(e.w)) + str(st.card)
 		"ground":
+			n.grip = ""
 			n.ground = {"top": str(e.w), "place": str(e.place)}
 			n.clinch = null
 			n.range = "close"
 		"stand":
+			n.grip = ""
 			n.ground = null
 			n.clinch = null
 			n.range = str(e.range)
@@ -159,8 +168,8 @@ static func beat(e: Dictionary, near: Array, st: Dictionary) -> Array:
 			return _hurt(w, e, near, st)
 		"lock":
 			if int(e.n) <= 0:
-				return []
-			if str(e.why) == "hold" and SUBS.has(str(st.card)):
+				return [_let_go(_other(w), st)] if int(e.get("at", 1)) <= 0 and str(st.get("grip", "")) != "" and st.ground != null else []
+			if str(e.why) == "hold" and Holds.ROWS.has(str(st.card)):
 				return [_sub(_other(w), str(st.card), st, true, _over(near) == "tap")]
 			if _over(near) == "tap" and st.ground != null:
 				return [_last_hold(_other(w), st)]
@@ -342,22 +351,36 @@ static func _sub(by: String, id: String, st: Dictionary, ok: bool, fin: bool) ->
 	b.ok = ok
 	b.sub = true
 	b.fin = fin
-	var side := "top" if str(st.ground.top) == by else "under"
-	if (SUBS[id][side] as Array).has(str(st.ground.place)):
-		b.ids = MDGround.steps_for(str(CARDS[id].move), b.from, b.to, true).ids
-		b.gap = "stand-in: the knee on belly armbar" if side == "top" and id == "armbar" else ""
-		b.dur = SUB_S
+	b.stay = ok   # the Lock is on: they stay in the hold (a hold he pulled out of goes back to the place)
+	var h := _hold_of(by, id, st)
+	if not h.is_empty():
+		b.ids = h.ids
+		b.gap = ""
+		b.tight = str(st.get("grip", "")) == by + id
+		b.dur = TIGHT_S if b.tight else SUB_S + SUB_MORE_S * ((h.ids as Array).size() - 1)
+	return b
+
+
+static func _hold_of(by: String, id: String, st: Dictionary) -> Dictionary:
+	return Holds.row(id, "top" if str(st.ground.top) == by else "under", str(st.ground.place)) if st.ground != null else {}
+
+
+## the Lock is off: out of the hold, back to the place
+static func _let_go(by: String, st: Dictionary) -> Dictionary:
+	var b := _held(by, "", st, "")
+	b.settle = true
 	return b
 
 
 ## he taps to a Lock another card finished (an angle, a frame): the hold that place has, else the place held
 static func _last_hold(by: String, st: Dictionary) -> Dictionary:
 	var side := "top" if str(st.ground.top) == by else "under"
-	for id in SUBS:
-		if (SUBS[id][side] as Array).has(str(st.ground.place)):
-			var b := _sub(by, id, st, true, true)
-			b.gap = str(GROUND_GAP.tap_hold)
-			return b
+	var grip := str(st.get("grip", ""))
+	var id: String = grip.substr(1) if grip.begins_with(by) else Holds.any(side, str(st.ground.place))
+	if id != "":
+		var b := _sub(by, id, st, true, true)
+		b.gap = str(GROUND_GAP.tap_hold) if grip == "" else ""
+		return b
 	var h := _held(by, str(st.card), st, str(GROUND_GAP.no_hold))
 	h.fin = true
 	return h
@@ -366,7 +389,7 @@ static func _last_hold(by: String, st: Dictionary) -> Dictionary:
 ## an attack that is not a strike and was stopped: a hold is tried and broken, anything else leaves them where they are
 static func _stopped(by: String, e: Dictionary, st: Dictionary) -> Array:
 	var id := str(e.card) if e.get("card") != null else ""
-	if str(e.kind) == "hold" and SUBS.has(id):
+	if str(e.kind) == "hold" and Holds.ROWS.has(id):
 		return [_sub(by, id, st, false, false)]
 	if st.ground != null:
 		var h := _held(by, id, st, str(GROUND_GAP.stopped))

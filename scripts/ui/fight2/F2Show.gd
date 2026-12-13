@@ -41,6 +41,8 @@ func event(e: Dictionary, log: Array, i: int) -> void:
 		scr.say("%s (%d breath)." % [str(h) if h != null else "He attacks", int(e.cost)], "him")
 	elif line != null:
 		scr.say(str(line), "rnd" if e.t in ["round", "bell", "over"] else (("ty" if mine else "th") if e.t == "turn" else side))
+	if e.t in ["round", "bell", "stand", "over"]:
+		scr.lock.held(0, int(scr.s.R.lock))   # nobody has you any more
 	await scr.ring.see(e, log.slice(i + 1))   # FIGHT2PORT3C: the 3D is told every event; a hold, a counter, the bell play here
 	match str(e.t):
 		"round":
@@ -122,11 +124,12 @@ func event(e: Dictionary, log: Array, i: int) -> void:
 			await scr.ring.wait(350)
 		"lock":
 			m.lock = e.at
+			scr.lock.step(w, int(e.n), int(e.at), int(scr.s.R.lock), _spot(w, "body"))
+			scr.lock.held(int(scr.v.A.lock), int(scr.s.R.lock))
 			if int(e.n) > 0:
 				scr.v["B" if mine else "A"].ctrl += int(e.n)
 			scr.draw_hud()
 			if int(e.n) > 0:
-				scr.fx.pop("LOCK %d OF %d" % [int(e.at), int(scr.s.R.lock)], _spot(w, "body"), "mk")
 				await scr.ring.wait(450)
 			else:
 				await scr.ring.wait(200)

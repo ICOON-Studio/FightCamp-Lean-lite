@@ -3,18 +3,18 @@
  "updated": "2026-12-13",
  "author": "claude S294",
  "now": {
-  "id": "S623",
+  "id": "S624",
   "owner": "claude",
   "updated": "2026-12-13",
-  "summary": "S623 (13 Dec): HE PLAYED THE PAGE AND WROTE NOTES ALL SESSION; two versions came out of them. TEST 3.9 is on his TRY button (docs/fight2/TEST38_S623.md, TEST39_S623.md): status icons back, turns left beside the round, his turn rearranged (his cards on his side, the answers as large cards), his moves play and pause at the choice, his hand shows damage and distance, a whole screen for the end of a fight. Rules on trial: the Wrestler has a Jab and an Overhand, a head strike helps his next takedown, a stopped shot pays him nothing, Walk through it makes your next attack harder, and underneath 6 to the head in a turn makes a man shell up. Only small runs stand behind them; the Wrestler may be too weak now. The laptop was asked for the large run (round 10), no answer seen. The .exe (v0.622.3) still plays TEST 3.7. Found on the way: his button serves the working folder live, so he played half-edited files for an hour; page work now lives in the worktree test38.",
-  "last_working_commit": "041cedded",
-  "verified_playable": "TEST 3.9 (web page): a whole bout run to the end screen in the browser, layout clean at PC and phone size; the owner has not said what he thinks of it. .exe v0.622.3 unchanged",
-  "next_action": "FIRST: EXEMOTION1 (ops/research/TASK_EXEMOTION1.md), his verdict on the .exe: the camera shakes and nothing blends between clips - film it, measure it, the camera first. Then 0. He plays TEST 3.9: his notes first. 1. Collect the laptop's round 10 and decide the Wrestler's package from it. 2. CARDART2: three designs of one card for his pick, made by Claude with no AI art (ops/research/TASK_CARDART2.md); beside it the hit effects on the page (promised to him as next), from the old page's own effects. 3. The corner choice between rounds: probe, critics, build. 4. The other pieces the old screen had (the fighter card, the ground ladder). 5. Port to the game once he is content with the page: rules, screen, moves that start and pause in 3D; tests; a played .exe. 6. Ground hits in 3D, the mount punches pair first. Page work only in E:/FightCamp/wt/test38. Details: NEXT_SESSION_PROMPT.md.",
-  "next_acceptance": "He plays TEST 3.9 and says what is still wrong.",
+  "summary": "S624 (13 Dec): THE GAME'S MOTION. His verdict on the .exe (the camera shakes, nothing blends) was filmed, measured and fixed: the picture turned back on itself 121 times a minute, now never; a hand or a hip jumped up to 168 cm in one picture when the ground took the men, now 8.5. Every hold is shown (25 from GrappleMap, hands on the arm, the men stay in it while the Lock is on) and the Lock closes as a chain with a red frame. Build v0.624.1 was exporting at the wrap-up and has NOT been played by Claude. The page's next version (TEST 3.10: every change has an effect that travels from cause to result) is finished but for the phone check, on branch test38. The laptop's big run says TEST 3.9's rules make the Wrestler far too weak (44 to 37 %).",
+  "last_working_commit": "247b0acdc",
+  "verified_playable": "TEST 3.9 (web page). .exe v0.624.1: filmed from the project on three whole bouts (numbers in docs/exemotion1/RESULT.md), the exported build itself not yet played.",
+  "next_action": "1. The build: check the export, film the Kickboxer's bout and a BJJ bout, look at the chain, play one whole bout in the real .exe, then tell him. 2. The page TEST 3.10: phone layout, a bout by hand, hand it over. 3. Collect the laptop's round 10 answers: the Wrestler's package and the submission rule. 4. His video (3K_fHL6gmEU): study the five chapters named in the handover and answer him. 5. CARDART2, the corner choice, the port. Details: NEXT_SESSION_PROMPT.md.",
+  "next_acceptance": "He plays .exe v0.624.1 and says whether a man still jumps and whether he sees the Lock.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
-   "his play of .exe v0.622.3 (Builds/) and of TEST 3.7 (the TRY button on the board)",
-   "his notes on the new layout: he said some things may need rearranging"
+   "his play of .exe v0.624.1 once Claude has played it",
+   "his notes on TEST 3.9 (the TRY button)"
   ]
  },
  "next": "S624: see NEXT_SESSION_PROMPT.md - his notes on TEST 3.9, the laptop's round 10, hit effects, the corner choice, then the port to the .exe.",
@@ -2820,6 +2820,12 @@
    "date": "2026-12-13",
    "model": "Opus 5.5",
    "summary": "S623 (13 Dec): HE PLAYED THE PAGE AND WROTE NOTES ALL SESSION; two versions came out of them. TEST 3.9 is on his TRY button (docs/fight2/TEST38_S623.md, TEST39_S623.md): status icons back, turns left beside the round, his turn rearranged (his cards on his side, the answers as large cards), his moves play and pause at the choice, his hand shows damage and distance, a whole screen for the end of a fight. Rules on trial: the Wrestler has a Jab and an Overhand, a head strike helps his next takedown, a stopped shot pays him nothing, Walk through it makes your next attack harder, and underneath 6 to the head in a turn makes a man shell up. Only small runs stand behind them; the Wrestler may be too weak now. The laptop was asked for the large run (round 10), no answer seen. The .exe (v0.622.3) still plays TEST 3.7. Found on the way: his button serves the working folder live, so he played half-edited files for an hour; page work now lives in the worktree test38."
+  },
+  {
+   "id": "S624",
+   "date": "2026-12-13",
+   "model": "Opus 5.5",
+   "summary": "S624 (13 Dec): THE GAME'S MOTION. His verdict on the .exe (the camera shakes, nothing blends) was filmed, measured and fixed: the picture turned back on itself 121 times a minute, now never; a hand or a hip jumped up to 168 cm in one picture when the ground took the men, now 8.5. Every hold is shown (25 from GrappleMap, hands on the arm, the men stay in it while the Lock is on) and the Lock closes as a chain with a red frame. Build v0.624.1 was exporting at the wrap-up and has NOT been played by Claude. The page's next version (TEST 3.10: every change has an effect that travels from cause to result) is finished but for the phone check, on branch test38. The laptop's big run says TEST 3.9's rules make the Wrestler far too weak (44 to 37 %)."
   }
  ],
  "blocked_on_operator": [],
@@ -5738,7 +5744,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-13 17:00 S623",
+  "updated": "2026-12-13",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6026,13 +6032,19 @@
   },
   "working_now": [
    {
-    "title": "The laptop was asked to measure the Wrestler's new package (round 10), then the Kickboxer, BJJ and the Lock",
+    "title": "Bench round 10: the Wrestler's new package taken apart, then repeat, the Kickboxer, BJJ standing, the Lock",
     "who": "The laptop Impact (Claude session \"Test\", Remote Control, node only)",
-    "started": "2026-12-13T03:20",
+    "started": "2026-12-13T15:40",
     "run": "TOURNEY2_BENCH2"
    }
   ],
   "next": [
+   {
+    "id": "BUILD624",
+    "who": "Claude",
+    "title": "The new .exe (v0.624.1): played through by Claude, then yours to try",
+    "after": ""
+   },
    {
     "id": "PLAY39",
     "who": "operator",
@@ -6040,21 +6052,21 @@
     "after": ""
    },
    {
-    "id": "EXEMOTION1",
-    "who": "Claude",
-    "title": "The .exe: the camera stops shaking, and the men flow from one move to the next instead of playing clips",
-    "after": ""
-   },
-   {
     "id": "TAPRULE",
     "who": "Claude, then the laptop",
-    "title": "A submission must be earned: no holds from under side control or mount, and hurting him loosens his grip",
+    "title": "A submission must be earned: hurting the man who holds you loosens his grip (the laptop measures it now)",
     "after": ""
    },
    {
     "id": "HITFX2",
     "who": "Claude",
-    "title": "Nothing changes without being seen: every event gets an effect that travels from where it happened to what it changed - the Lock on you first",
+    "title": "TEST 3.10: nothing changes without being seen (built on the page: the phone check, a bout by hand, then your TRY button)",
+    "after": ""
+   },
+   {
+    "id": "VIDEO1",
+    "who": "Claude",
+    "title": "Your video (an Unreal game in 3 days): what we can take from it, answered",
     "after": ""
    },
    {
@@ -6625,6 +6637,16 @@
   },
   "done_recently": [
    {
+    "title": "The .exe: the camera stands still, the men flow into the ground and back, every hold is shown",
+    "who": "Claude",
+    "when": "S624"
+   },
+   {
+    "title": "The laptop's verdict on TEST 3.9: the Wrestler is too weak in it",
+    "who": "The laptop",
+    "when": "S624"
+   },
+   {
     "title": "TEST 3.9: an end-of-fight screen, his cards show damage and distance, Walk through it, shelling up on the ground",
     "who": "Claude",
     "when": "S623"
@@ -6781,6 +6803,18 @@
   "map": {
    "done_earlier": [
     {
+     "text": "TEST 3.8: icons back, moves pause",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 3.9: end-of-fight screen",
+     "who": "claude"
+    },
+    {
+     "text": "Wrestler with hands (trial rules)",
+     "who": "claude"
+    },
+    {
      "text": "Agents' server for the new fight",
      "who": "claude"
     },
@@ -6823,31 +6857,15 @@
     {
      "text": "Ground picture stays on",
      "who": "claude"
-    },
-    {
-     "text": "P1 review: screen scored 6",
-     "who": "claude"
-    },
-    {
-     "text": "He played TEST 3.3: plays ok",
-     "who": "operator"
-    },
-    {
-     "text": "Port matches page: 104 bouts",
-     "who": "claude"
     }
    ],
    "done_session": [
     {
-     "text": "TEST 3.8: icons back, moves pause",
+     "text": ".exe: camera still, men flow",
      "who": "claude"
     },
     {
-     "text": "TEST 3.9: end-of-fight screen",
-     "who": "claude"
-    },
-    {
-     "text": "Wrestler with hands (trial rules)",
+     "text": "25 holds shown on the ground",
      "who": "claude"
     }
    ],
@@ -7083,11 +7101,19 @@
      "who": "claude"
     },
     {
-     "text": ".exe: camera still, moves flow",
+     "text": "Build v0.624.1: play, then yours",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 3.10: effects on everything",
+     "who": "claude"
+    },
+    {
+     "text": "Your video: what we take",
      "who": "claude"
     }
    ],
-   "session": "S623",
+   "session": "S624",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [
@@ -7720,7 +7746,7 @@
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
  "last_working_commit": "472b7bbad",
- "next_action": "0. He plays .exe v0.622.3 and TEST 3.7: his notes on the layout ('some things may need rearranging') go to the page first, then the game. 1. Collect the laptop's round 9 (SendMessage 'Test' if it did not arrive): the double turn over the bell, clean hits, the Boxer's breath refund - decide TEST 3.8, port, test, publish, export, then league 4 with the free seats (Antigravity, Ziva) beside Opus and Sonnet. 2. One bench round each for the Wrestler (weakest on the bench) and the Kickboxer (last in every league), then BJJ's Lock that a stand-up wipes. 3. The open screen asks (0 breath warning, one choice for a run of small hits, the size of the coming hit). 4. The unanimated ground punches and clinch in the .exe (takes, no correction layer). 5. His build mapping measured on the new fight. 6. Bring ops/research/CRITIC_PACK.md up to date. Details: NEXT_SESSION_PROMPT.md.",
+ "next_action": "1. The build: check the export, film the Kickboxer's bout and a BJJ bout, look at the chain, play one whole bout in the real .exe, then tell him. 2. The page TEST 3.10: phone layout, a bout by hand, hand it over. 3. Collect the laptop's round 10 answers: the Wrestler's package and the submission rule. 4. His video (3K_fHL6gmEU): study the five chapters named in the handover and answer him. 5. CARDART2, the corner choice, the port. Details: NEXT_SESSION_PROMPT.md.",
  "next_acceptance": "He plays TEST 3.1 and says whether the fight is worth building on.",
  "superseded_archive": [
   {

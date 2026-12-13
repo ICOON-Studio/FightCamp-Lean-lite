@@ -19,6 +19,9 @@ const TAKES := {"md_teep": ["teep_mixamo.fbx", "toe", "body_hook"], "md_low_kick
 const PART := {"toe": ["LeftToes", "RightToes"], "knee": ["LeftLowerLeg", "RightLowerLeg"]}
 const LEAD_IN_S := 0.45   # the take starts this long before its contact (the actor's own idle before it is skipped)
 const STEP := 1.0 / 30.0
+## EXEMOTION1: the way into a kick [half-life, length]: the take starts in the Mixamo man's own stance, 22-30 cm off our guard at the hands;
+## at the punch's 0.15 s that was one picture. It has up to LEAD_IN_S before the contact.
+const JOIN_KICK := Vector2(0.09, 0.32)
 
 static var rows: Dictionary = {}   # take -> {contact_s, start_s, length_s, reach_m, side (the kicking leg: Left / Right)}
 
@@ -111,6 +114,8 @@ static func play(stage: Node, tree: SceneTree, who: int, name: String, result: S
 	var to_contact: float = float(row.contact_s) - from_s
 	var other := 1 - who
 	if stage.v2 != null:
+		if str(TAKES[name][1]) != "knee":   # a knee starts in the guard and lands too soon for it
+			stage.v2._join_next = JOIN_KICK
 		stage.v2._play(who, name, from_s, "punch", false)
 	else:
 		stage.play(who, name, 1.0, from_s)

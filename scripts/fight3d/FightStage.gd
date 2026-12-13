@@ -368,7 +368,7 @@ func _recover() -> void:
 
 
 func _on_finished(_name: StringName, who: int) -> void:
-	if v2 != null and not scene: v2.finished(who); return
+	if v2 != null and not scene: v2.finished(who, str(_name)); return
 	if not scene and float(boxers[who]["move_left"]) <= 0.0:
 		guard(who)
 

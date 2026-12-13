@@ -466,9 +466,12 @@ func guard(i: int) -> void:
 
 
 ## FightStage: boxer i's take has played to its end.
-func finished(i: int) -> void:
+func finished(i: int, clip: String = "") -> void:
 	if _scene or _down(i):
 		return
+	var ap: AnimationPlayer = st.boxers[i]["ap"]
+	if clip != "" and ap.is_playing() and str(ap.current_animation) != clip:
+		return   # EXEMOTION1: the take that ended was already taken over (a kick started on the step's last picture was cut to the guard)
 	guard(i)
 
 
