@@ -40,10 +40,11 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
   E:/FightCamp/wt/ZIVA_LEAN --audio-driver Dummy`, chat at 127.0.0.1:7012 in the built-in pane; tell her to run `table` between
   two tries of a join or her loop guard stops her). Cline never joined (its free model). A league of Opus + Sonnet + the two
   free seats costs about $18 and 40 minutes.
-- THE BENCH (the laptop "Test", Remote Control): rounds 2 to 8 saved in docs/tourney2/bench. ROUND 9 WAS ASKED AND NOT
-  COLLECTED: the double turn over the bell (swapFirst 0), clean hits (critMul 125, crit 0), the Boxer's refund (bbjCap 3) on the
-  24-cell ladder. Its answers go to the session that asked (S622): if S622 is closed, SendMessage "Test" and ask for round 9
-  again (its files are in C:/FightCamp/rows/tourney2). Its clone follows the code-only mirror: `python ops/Tools/lite_mirror.py
+- THE BENCH (the laptop "Test", Remote Control): rounds 2 to 9 saved in docs/tourney2/bench. ROUND 9 IS IN
+  (round9_bell_crit_refund.txt, read it): take critMul 125 ONLY (gap to 50 7.9 -> 6.7, 16+ damage turns 9.7 -> 7.1 %; no
+  measured gain against defenders who resist hard); keep the swap at the bell (without it the starter loses 19 points, 52 in
+  bjj-box); crit 0 and bbjCap 3 cost the Boxer too much. Round 8's "1 cell outside" was partly luck: pooled it is 2 (L3
+  kick-box 30.2, L3 kick-wres 65.1). Nothing is running on the laptop. Its clone follows the code-only mirror: `python ops/Tools/lite_mirror.py
   push` after any engine change.
 - Rule SWITCHES in engine/fight.mjs R (defaults = TEST 3.7; the game's port has only the live ones): lockTurn, chainPay, slBack,
   pullLock, pullCost, stopCard, resistBack, tapHold, swapFirst, critMul, bbjCap. A switch must change the WORDS it touches when
@@ -52,9 +53,11 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 ## DO NEXT
 0. FIRST MESSAGE: he has the .exe v0.622.3 and TEST 3.7 to play; ask nothing, say what is in them. Quote any note he left on
    the review page (the layout: "some things may need rearranging") and apply it to the page, then the game.
-1. Collect the laptop's round 9. Decide TEST 3.8 from it + league 3: the double turn (Opus: 29 damage with no turn between; the
-   bench: in every pairing with BJJ the man who moves second in round 1 does better), clean hits (all four agents: 11 from
-   nowhere), the Boxer's Breathe Behind the Jab (+5 -> +3). Engine change -> words -> `node tools/fight2/dump_fixtures.mjs` ->
+1. TEST 3.8 from round 9 (collected) + league 3: critMul 150 -> 125 (R default, and the game's port), and two things on
+   the SCREEN, page and game: the clean-hit chance printed on the card (all four agents: 11 from nowhere), and on a round's
+   last turn who opens the next round and that he goes twice (Opus: 29 damage with no turn between). The swap stays; Breathe
+   Behind the Jab stays at 5 (a cap of 4 is unmeasured). Still open after it: L3 kick-box (30-32) and the Wrestler (45 %).
+   Engine change -> words -> `node tools/fight2/dump_fixtures.mjs` ->
    port the live changes by hand (scripts/rules/fight2) -> the seven tests (fight2_rules, rules_match, run_match, view_match,
    bots_match ~9 min, screen, beats) -> publish + export + play both. Then league 4 with the free seats.
 2. THE WEAKEST STYLES: the Wrestler on the bench (44 %), the Kickboxer in every league (2-4, 1-5, 2-4: 5 breath a turn where

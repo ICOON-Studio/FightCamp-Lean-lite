@@ -1,0 +1,139 @@
+TOURNEY2 bench round 9 (laptop "Test", 13 Dec, after S622's handover) - as the laptop reported it
+Verdict: take B (critMul 125) only; do NOT take A - the double turn is what keeps the starting order fair; D and C cost the Boxer too much.
+
+Clone at 2c55134c, no tracked file changed, nothing pushed. check_build, check_cards and check_flow all PASS.
+CONTROL {}: 19 of 24 cells replay round 8's P + tapHold exactly (wins and turns). The other 5 are L4 cells with a Boxer or Kickboxer: same cards, but BUILDS now lists the won cards in the new order, so the deck shuffles differently.
+CORRECTION to round 8: "1 cell outside" was partly luck. Cells outside per seed set for TEST 3.7: 1 (1000s), 1 (2000s), 6 (3000s, new). Pooled over 600 bouts a cell it is 2: L3 kick-box 30.2, and L3 kick-wres 65.1, which is on the line.
+
+THE THIRD OPTION IS THE SAME RULE AS A. A round is always 6 alternating turns, so the second man always ends round 1 (4,414 of 4,414 bouts that went past it). "Starts round 2 only if he did not end round 1" never lets him start. Other things tested instead (S below).
+
+ARMS: A swapFirst 0 | B critMul 125 | C crit 0 | D bbjCap 3 | B+D | B+C | S slowStart 0 (existing key: the man who opens a round gets his turn's breath) | A+S
+
+TABLE 1 - control, B, D, B+D. 600 bouts a cell (seeds 1000s + 2000s + 3000s). * = outside 40-65
+cell          control     B      D    B+D
+L1 box-wres     58.0   56.8   47.1   46.4
+L1 kick-box     48.8   49.3   57.5   58.3
+L1 kick-wres    47.8   48.7   47.8   48.7
+L1 bjj-box      46.4   45.8   51.7   51.7
+L1 bjj-wres     49.6   50.2   49.6   50.2
+L1 kick-bjj     62.4   61.8   62.4   61.8
+L2 box-wres     55.0   51.5   48.4   48.0
+L2 kick-box     44.1   42.9   47.8   51.0
+L2 kick-wres    41.4   42.8   41.4   42.8
+L2 bjj-box      63.0   60.3   66.0*  67.5*
+L2 bjj-wres     54.8   52.3   54.8   52.3
+L2 kick-bjj     56.7   53.4   56.7   53.4
+L3 box-wres     61.4   57.6   56.5   52.3
+L3 kick-box     30.2*  32.1*  32.8*  38.8*
+L3 kick-wres    65.1*  61.7   65.1*  61.7
+L3 bjj-box      57.5   60.0   61.5   67.6*
+L3 bjj-wres     61.3   61.3   61.3   61.3
+L3 kick-bjj     50.7   54.2   50.7   54.2
+L4 box-wres     61.8   56.3   51.8   47.3
+L4 kick-box     43.5   46.3   46.8   47.0
+L4 kick-wres    64.0   61.4   64.0   61.4
+L4 bjj-box      49.5   52.8   52.4   57.1
+L4 bjj-wres     56.2   56.3   56.2   56.3
+L4 kick-bjj     62.3   60.9   62.3   60.9
+outside            2      1      3      3
+per set        1/1/6  1/2/4  1/2/6  1/4/5
+gap to 50       7.86   6.69   7.05   6.67
+box win %       54.4   52.7   48.9   46.2
+kick win %      51.4   51.3   52.9   53.3
+wres win %      43.7   45.3   46.3   47.6
+bjj win %       50.5   50.7   51.8   52.8
+KO/tap/points/draw %  42.6/19.8/33.0/4.6 | 40.1/19.6/35.4/4.9 | 41.1/20.3/33.9/4.7 | 38.4/20.4/36.1/5.0
+reach round 3 % 66.2   69.1   66.7   69.3
+biggest turn   10.05   9.63   9.95   9.49   (mean damage of the biggest single turn in a bout)
+bouts w 16+ %    9.7    7.1    9.3    6.3
+Boxer's biggest10.33   9.88   9.97   9.48
+ his 16+ %       7.9    5.1    6.4    3.4
+clean hits/bout 2.18   2.21   2.15   2.19
+KOs ended by a clean hit %  26.9  24.1  27.2  23.7
+gap change v control, paired bootstrap 95%: B -1.17 (-1.90 to -0.49), D -0.82 (-1.62 to -0.12), B+D -1.20 (-2.28 to -0.56)
+
+TABLE 2 - the rest. 400 bouts a cell (1000s + 2000s); control and B repeated on the same seeds
+cell          control      A      B      C    B+C      S    A+S
+L1 box-wres     57.3   59.5   55.9   44.6   44.6   59.0   59.6
+L1 kick-box     49.0   46.3   49.3   54.1   54.1   50.9   48.9
+L1 kick-wres    46.8   44.5   46.6   41.6   41.6   49.4   51.1
+L1 bjj-box      44.9   41.9   44.1   48.5   48.5   35.0*  40.1
+L1 bjj-wres     48.3   47.4   49.3   47.9   47.9   50.0   42.8
+L1 kick-bjj     63.0   62.0   61.1   59.1   59.1   64.3   59.9
+L2 box-wres     55.8   57.6   52.8   45.9   42.3   63.5   60.1
+L2 kick-box     45.5   45.6   45.9   45.4   46.6   43.5   44.5
+L2 kick-wres    42.3   45.0   43.4   39.1*  40.0   46.3   48.9
+L2 bjj-box      60.0   50.6   60.5   67.6*  65.1*  55.1   52.9
+L2 bjj-wres     56.0   52.0   53.6   52.0   52.0   58.4   46.4
+L2 kick-bjj     55.6   61.1   51.2   55.5   53.6   59.0   65.5*
+L3 box-wres     60.0   63.6   57.1   50.4   50.0   73.0*  65.4*
+L3 kick-box     31.0*  32.9*  32.1*  30.6*  29.6*  28.5*  28.0*
+L3 kick-wres    63.2   66.5*  59.9   59.3   61.0   63.7   68.1*
+L3 bjj-box      56.8   53.6   59.4   63.7   65.3*  53.1   50.7
+L3 bjj-wres     58.6   62.0   59.4   62.6   62.6   62.1   67.5*
+L3 kick-bjj     51.1   51.0   52.3   52.5   48.9   57.4   59.3
+L4 box-wres     60.5   55.4   55.9   51.0   46.4   65.9*  64.3
+L4 kick-box     44.0   40.5   46.0   41.1   43.5   44.3   44.5
+L4 kick-wres    63.1   60.6   60.5   59.3   59.5   63.9   62.7
+L4 bjj-box      51.7   47.3   54.3   52.6   51.4   41.8   39.3*
+L4 bjj-wres     56.0   54.6   56.4   54.8   54.8   59.8   62.4
+L4 kick-bjj     62.9   65.1*  59.5   61.4   60.3   64.1   62.0
+outside            1      3      1      3      3      4      6
+per set          1/1    4/4    1/2    4/4    4/3    7/5    4/6
+gap to 50       7.50   7.67   6.38   7.13   7.04   9.77   9.51
+box win %       54.2   56.5   52.5   49.0   48.3   59.1   58.4
+kick win %      51.5   51.8   50.6   49.9   49.8   52.9   53.6
+wres win %      44.4   44.3   45.8   49.3   49.8   40.4   41.7
+bjj win %       50.0   47.5   51.1   51.8   52.1   47.5   46.3
+KO %            42.6   43.5   39.6   34.2   33.6   46.3   47.2
+tap %           19.5   18.4   19.8   19.8   19.9   18.3   17.6
+points %        33.3   33.7   35.6   40.3   40.9   30.7   31.0
+draw %           4.6    4.4    5.0    5.7    5.5    4.6    4.1
+reach round 3 % 66.3   67.3   68.9   72.1   72.7   64.9   64.3
+biggest turn   10.05  10.05   9.63   9.27   9.11  10.44  10.29
+Boxer's biggest10.32  10.22   9.90   9.55   9.34  10.99  10.58
+double turns    1.58      0   1.61   1.65   1.65   1.57      0   (a bout)
+best double     8.05      -   7.81   7.45   7.38   8.74      -   (damage, bouts that had one)
+double of 20+ %  3.2      0    2.8    2.2    1.8    4.1      0   (of bouts)
+clean hits/bout 2.20   2.19   2.23   0.62   0.61   2.24   2.24
+KOs ended by a clean hit %  26.9  27.1  23.5  10.5  8.4  27.5  27.8
+
+TABLE 3 - who starts round 1: wins of the starter minus wins of the second man, in points
+Table 1's seeds (n=600 a cell; all +-1.6, pairing +-3.9)
+pairing      control      B      D    B+D
+all             -2.9   -3.0   -4.0   -2.9
+box-wres        +6.3   +6.4   +6.6   +5.3
+kick-box        -6.1   -5.7   -5.8   -4.8
+kick-wres       +4.1   +6.2   +4.1   +6.2
+bjj-box         -9.4  -13.8  -17.0  -13.0
+bjj-wres        -7.8   -8.4   -7.8   -8.4
+kick-bjj        -4.5   -2.8   -4.5   -2.8
+Table 2's seeds (n=400 a cell; all +-2.0, pairing about +-4.8)
+pairing      control      A      C    B+C      S    A+S
+all             -3.0  -19.4   -3.7   -3.7   +7.9  +20.6
+box-wres        +5.6  +10.3   +7.7   +6.5  +21.8  +55.3
+kick-box        -6.4  -21.4   -2.8   -6.7   +3.6  +23.1
+kick-wres       +6.1   +8.7   +2.9   +2.2  +19.8  +50.4
+bjj-box         -9.3  -52.4  -10.1   -9.0   -0.4   +0.9
+bjj-wres        -7.7  -29.8  -10.0  -10.0   -3.0  -10.6
+kick-bjj        -6.2  -32.0   -9.9   -5.3   +5.8   +4.6
+cells 15+ either way  1  16      1      2      6     13
+The man who opens THAT round, scored rounds he won minus lost: control (n=600) R1 -4.7+-1.7, R2 -2.0+-2.0, R3 -4.9+-2.6; A (n=400) R1 -4.9, R2 -9.7, R3 -7.4.
+
+IS IT BETTER TO START UNDER A? No, much worse: -19.4 overall, -52 in bjj-box. The opener gets no breath on his first turn (7 to spend), the second man gets his refill (up to 10) and also has the last turn. The swap shares that out; A gives it to one man for all three rounds.
+Giving the opener his breath (A+S) overshoots: +20.6, with the striker or Wrestler who starts up to +55. A part refill will probably not fix it either (read off the two ends, not measured).
+
+TWO EXTRA CHECKS (seeds 1000s, 200 a cell)
+1. think's look-ahead stops at the bell, so it cannot see a double turn coming. A copy that looks across it does not make more of the double (best double 7.70, 20+ in 2.5 % of bouts) and A is as bad with it (starter -18.4).
+2. Both men resisting hard whenever they can, nearer the agents: A is worse still (-30.6).
+   control / A / B / B+D: outside 7 / 8 / 8 / 10; gap 8.69 / 8.60 / 9.95 / 11.13; Boxer 48.1 / 51.1 / 45.5 / 39.5 %. So against defenders like the agents B's gain disappears (one set, small sample) and B+D sinks the Boxer (L4 box-wres 30.0, L1 31.5).
+
+READ (the laptop's)
+- A: NO. Keep the swap and treat it as a screen problem: say on the last turn who starts next, and that he goes twice. The bots show a 20+ double in only 3 % of bouts, so they do not reproduce what Opus met.
+- B: YES. Gap 7.9 to 6.7 (holds in the bootstrap), L3 kick-wres back inside, 16+ turns 9.7 to 7.1 %, 3 % more bouts reach round 3. Cost: KOs down 2.5 points, Boxer down 1.7, bjj-box leans a little more to the second man, no measured gain against agent-like defenders. It makes a clean hit smaller, NOT rarer or announced: the chance still has to be on the card.
+- C: NOT NOW (second choice if showing the chance does not settle the complaint; 3 cells outside, KOs 42.6 to 34.2 %).
+- D: NO as it stands (Boxer 54.4 to 48.9 %, his biggest turn hardly moves). A cap of 4 is not measured.
+- So TEST 3.7 + critMul 125, plus two things for the screen: the clean-hit chance on the card and who opens the next round.
+- STILL OPEN: L3 kick-box (30-32 in every arm except B+D, 38.8) and the Wrestler (45.3 % with B).
+
+Raw files (on the laptop): C:/FightCamp/rows/tourney2/ r9-1000, r9-2000, r9-3000, r9-bell, r9-payer (.json), r9-pooled / r9-combos / r9-pooled3 / r9-bell / r9-payer (.txt), round9.mjs, round9show.mjs, worker9.mjs, bell.mjs, r9boot.mjs.
