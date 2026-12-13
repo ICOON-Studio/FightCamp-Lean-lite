@@ -38,6 +38,9 @@ async function targeted(arm, n, opt) {
     const candidates = flagged;
     for (const r of candidates) { const q = planRows([a.focus], [r.me]).find(x => x.him === r.him && x.level === r.level); if (q) rows.push({ ...q, control: r.rate, controlCI: r.ci, target: 'plan' }); }
   }
+  if (arm === 'lock7' || arm === 'hipsLock2') {
+    const p = await load(`results/plans-${n}.json`); if (p) for (const r of p.rows.filter(r => r.rate > 50 && r.me === 'bjj' && ((arm === 'lock7' && ['grounder', 'defence'].includes(r.plan)) || (arm === 'hipsLock2' && r.plan === 'defence' && r.him === 'wres' && r.level === 3)))) { const q = planRows([r.plan], [r.me]).find(x => x.him === r.him && x.level === r.level); if (q) rows.push({ ...q, control: r.rate, controlCI: r.ci, target: 'plan' }); }
+  }
   if (a.focus === 'cheap/deck') {
     const p = await load(`results/plans-${n}.json`), flagged = p?.rows.filter(r => r.plan === 'cheap' && r.rate > 50) || [];
     for (const r of flagged) { const q = planRows(['cheap'], [r.me]).find(x => x.him === r.him && x.level === r.level); if (q) rows.push({ ...q, control: r.rate, controlCI: r.ci, target: 'plan' }); }
