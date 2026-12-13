@@ -101,11 +101,11 @@
    "status": "running",
    "seat": "claude",
    "agent": "The laptop Impact (Claude session \"Test\", Remote Control, node only)",
-   "started": "2026-12-13T03:20",
-   "eta": "1-2 h",
-   "title": "The laptop measures rule changes on the new fight: the level 3 Boxer taken apart, then the league's asks as switches (Lock capped a turn, Pull Guard paid, the takedown drain, a stop that costs the card, more health)",
-   "brief": "docs/fight2/LEAGUE_S622.md",
-   "note": "S622: rounds 2 to 8 saved in docs/tourney2/bench; round 9 asked (the double turn over the bell, clean hits, the Boxer's breath refund - switches swapFirst, critMul, crit, bbjCap). The laptop's clone follows the code-only mirror: python ops/Tools/lite_mirror.py push after an engine change"
+   "started": "2026-12-13T15:40",
+   "eta": "unknown",
+   "title": "Bench round 10: the Wrestler's new package taken apart, then repeat, the Kickboxer, BJJ standing, the Lock",
+   "brief": "ops/research/TASK_TOURNEY2_BENCH10.md",
+   "note": "S623: asked in six messages, NO ANSWER SEEN by the end of the session; the last message sets the order (W39 first). Rounds 2 to 9 are in docs/tourney2/bench"
   }
  },
  "codex_budget": {

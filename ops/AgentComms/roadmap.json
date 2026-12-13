@@ -3,21 +3,21 @@
  "updated": "2026-12-13",
  "author": "claude S294",
  "now": {
-  "id": "S622",
+  "id": "S623",
   "owner": "claude",
   "updated": "2026-12-13",
-  "summary": "S622 (13 Dec): THE .EXE PLAYS THE NEW FIGHT IN 3D IN THE NEW LAYOUT - v0.622.3: it opens on the new fight, the two men play every exchange in the cage, the cage is the whole window with slim plates and OUR HOLO in the corners (his 'the fight scene needs to be a lot bigger', 'Yes, bring it back'), and it plays TEST 3.7's rules. THE AGENTS' MATCH SERVER speaks the new fight and three leagues were played on it: under TEST 3.5's rules the ground styles went 7-1 and no bout passed round 2 (overall 5.9); under TEST 3.7 they went 4-4, three bouts reached round 3, depth 8.0, play 7.3, overall 6.8 - balance (5.0) and clarity (6.0) are still under the bar of 7. THE BENCH (the laptop) measured every change first: 24 match-ups outside 40-65 went from 6 to 1. TEST 3.7 = Resist hard costs 2, a Pull Guard after a stopped Trip costs 1 breath and gives Lock 1, only a hold he can answer makes a man tap, the run's men get their points in whole steps (Claude's call from the measurements, reported to him). The web page has the same layout and rules (TEST 3.7 online).",
-  "last_working_commit": "472b7bbad",
-  "verified_playable": ".exe v0.622.3 played by Claude on the hidden desktop (fighter screen, his attack, a turn); the page TEST 3.7 played to an end screen; the owner has not played either yet",
-  "next_action": "0. He plays .exe v0.622.3 and TEST 3.7: his notes on the layout ('some things may need rearranging') go to the page first, then the game. 1. Collect the laptop's round 9 (SendMessage 'Test' if it did not arrive): the double turn over the bell, clean hits, the Boxer's breath refund - decide TEST 3.8, port, test, publish, export, then league 4 with the free seats (Antigravity, Ziva) beside Opus and Sonnet. 2. One bench round each for the Wrestler (weakest on the bench) and the Kickboxer (last in every league), then BJJ's Lock that a stand-up wipes. 3. The open screen asks (0 breath warning, one choice for a run of small hits, the size of the coming hit). 4. The unanimated ground punches and clinch in the .exe (takes, no correction layer). 5. His build mapping measured on the new fight. 6. Bring ops/research/CRITIC_PACK.md up to date. Details: NEXT_SESSION_PROMPT.md.",
-  "next_acceptance": "He plays TEST 3.1 and says whether the fight is worth building on.",
+  "summary": "S623 (13 Dec): HE PLAYED THE PAGE AND WROTE NOTES ALL SESSION; two versions came out of them. TEST 3.9 is on his TRY button (docs/fight2/TEST38_S623.md, TEST39_S623.md): status icons back, turns left beside the round, his turn rearranged (his cards on his side, the answers as large cards), his moves play and pause at the choice, his hand shows damage and distance, a whole screen for the end of a fight. Rules on trial: the Wrestler has a Jab and an Overhand, a head strike helps his next takedown, a stopped shot pays him nothing, Walk through it makes your next attack harder, and underneath 6 to the head in a turn makes a man shell up. Only small runs stand behind them; the Wrestler may be too weak now. The laptop was asked for the large run (round 10), no answer seen. The .exe (v0.622.3) still plays TEST 3.7. Found on the way: his button serves the working folder live, so he played half-edited files for an hour; page work now lives in the worktree test38.",
+  "last_working_commit": "041cedded",
+  "verified_playable": "TEST 3.9 (web page): a whole bout run to the end screen in the browser, layout clean at PC and phone size; the owner has not said what he thinks of it. .exe v0.622.3 unchanged",
+  "next_action": "FIRST: EXEMOTION1 (ops/research/TASK_EXEMOTION1.md), his verdict on the .exe: the camera shakes and nothing blends between clips - film it, measure it, the camera first. Then 0. He plays TEST 3.9: his notes first. 1. Collect the laptop's round 10 and decide the Wrestler's package from it. 2. CARDART2: three designs of one card for his pick, made by Claude with no AI art (ops/research/TASK_CARDART2.md); beside it the hit effects on the page (promised to him as next), from the old page's own effects. 3. The corner choice between rounds: probe, critics, build. 4. The other pieces the old screen had (the fighter card, the ground ladder). 5. Port to the game once he is content with the page: rules, screen, moves that start and pause in 3D; tests; a played .exe. 6. Ground hits in 3D, the mount punches pair first. Page work only in E:/FightCamp/wt/test38. Details: NEXT_SESSION_PROMPT.md.",
+  "next_acceptance": "He plays TEST 3.9 and says what is still wrong.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
    "his play of .exe v0.622.3 (Builds/) and of TEST 3.7 (the TRY button on the board)",
    "his notes on the new layout: he said some things may need rearranging"
   ]
  },
- "next": "S623: see NEXT_SESSION_PROMPT.md - his play of v0.622.3 / TEST 3.7, the laptop's round 9, TEST 3.8, league 4.",
+ "next": "S624: see NEXT_SESSION_PROMPT.md - his notes on TEST 3.9, the laptop's round 10, hit effects, the corner choice, then the port to the .exe.",
  "assessment": {
   "source": "Codex deep audit + Cursor televised-MMA gap assessment, both 2026-09-12",
   "bars": [
@@ -2814,6 +2814,12 @@
    "date": "2026-12-13",
    "model": "Fable 5.2",
    "summary": "S622 (13 Dec): THE .EXE PLAYS THE NEW FIGHT IN 3D IN THE NEW LAYOUT - v0.622.3: it opens on the new fight, the two men play every exchange in the cage, the cage is the whole window with slim plates and OUR HOLO in the corners (his 'the fight scene needs to be a lot bigger', 'Yes, bring it back'), and it plays TEST 3.7's rules. THE AGENTS' MATCH SERVER speaks the new fight and three leagues were played on it: under TEST 3.5's rules the ground styles went 7-1 and no bout passed round 2 (overall 5.9); under TEST 3.7 they went 4-4, three bouts reached round 3, depth 8.0, play 7.3, overall 6.8 - balance (5.0) and clarity (6.0) are still under the bar of 7. THE BENCH (the laptop) measured every change first: 24 match-ups outside 40-65 went from 6 to 1. TEST 3.7 = Resist hard costs 2, a Pull Guard after a stopped Trip costs 1 breath and gives Lock 1, only a hold he can answer makes a man tap, the run's men get their points in whole steps (Claude's call from the measurements, reported to him). The web page has the same layout and rules (TEST 3.7 online)."
+  },
+  {
+   "id": "S623",
+   "date": "2026-12-13",
+   "model": "Opus 5.5",
+   "summary": "S623 (13 Dec): HE PLAYED THE PAGE AND WROTE NOTES ALL SESSION; two versions came out of them. TEST 3.9 is on his TRY button (docs/fight2/TEST38_S623.md, TEST39_S623.md): status icons back, turns left beside the round, his turn rearranged (his cards on his side, the answers as large cards), his moves play and pause at the choice, his hand shows damage and distance, a whole screen for the end of a fight. Rules on trial: the Wrestler has a Jab and an Overhand, a head strike helps his next takedown, a stopped shot pays him nothing, Walk through it makes your next attack harder, and underneath 6 to the head in a turn makes a man shell up. Only small runs stand behind them; the Wrestler may be too weak now. The laptop was asked for the large run (round 10), no answer seen. The .exe (v0.622.3) still plays TEST 3.7. Found on the way: his button serves the working folder live, so he played half-edited files for an hour; page work now lives in the worktree test38."
   }
  ],
  "blocked_on_operator": [],
@@ -5732,7 +5738,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-13 09:40 board_sync",
+  "updated": "2026-12-13 17:00 S623",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6020,7 +6026,7 @@
   },
   "working_now": [
    {
-    "title": "The laptop measures rule changes on the new fight: the level 3 Boxer taken apart, then the league's asks as switches (Lock capped a turn, Pull Guard paid, the takedown drain, a stop that costs the card, more health)",
+    "title": "The laptop was asked to measure the Wrestler's new package (round 10), then the Kickboxer, BJJ and the Lock",
     "who": "The laptop Impact (Claude session \"Test\", Remote Control, node only)",
     "started": "2026-12-13T03:20",
     "run": "TOURNEY2_BENCH2"
@@ -6028,40 +6034,64 @@
   ],
   "next": [
    {
-    "id": "PLAY37",
+    "id": "PLAY39",
     "who": "operator",
-    "title": "Play the .exe v0.622.3 and TEST 3.7: the new fight in 3D, the new layout with the holo, the first rule changes - and say what to rearrange",
+    "title": "Play TEST 3.9 (the TRY button): the end-of-fight screen, his cards with damage and distance, Walk through it, no more beatings from mount",
     "after": ""
    },
    {
-    "id": "TEST38",
-    "who": "the laptop, then Claude",
-    "title": "The next rule set: no double turn over the bell, clean hits announced or smaller, the Boxer's breath refund capped - measured on the bench, then a fourth league",
+    "id": "EXEMOTION1",
+    "who": "Claude",
+    "title": "The .exe: the camera stops shaking, and the men flow from one move to the next instead of playing clips",
     "after": ""
+   },
+   {
+    "id": "TAPRULE",
+    "who": "Claude, then the laptop",
+    "title": "A submission must be earned: no holds from under side control or mount, and hurting him loosens his grip",
+    "after": ""
+   },
+   {
+    "id": "HITFX2",
+    "who": "Claude",
+    "title": "Nothing changes without being seen: every event gets an effect that travels from where it happened to what it changed - the Lock on you first",
+    "after": ""
+   },
+   {
+    "id": "CARDART2",
+    "who": "Claude, then your eye",
+    "title": "The best looking cards of any card game, no AI art: three full designs of one card (the Double Leg) made by Claude from our own 3D men, you pick, then all 61",
+    "after": ""
+   },
+   {
+    "id": "CORNERPICK",
+    "who": "Claude, then critics",
+    "title": "Between rounds your corner offers three things and you pick one, with the judges' card",
+    "after": "HITFX2"
+   },
+   {
+    "id": "PORT39",
+    "who": "Claude or a console worker",
+    "title": "The new screen and rules into the .exe, with moves that start and pause in 3D",
+    "after": "PLAY39"
    },
    {
     "id": "WEAKEST",
     "who": "the laptop, then a league",
-    "title": "The weakest styles: the Wrestler on the bench, the Kickboxer in every league, BJJ's Lock that standing up wipes",
-    "after": "TEST38"
-   },
-   {
-    "id": "SCREENASKS",
-    "who": "Claude or a console worker",
-    "title": "What the players still could not see: a warning before you end on 0 breath, one choice for a run of small hits, how big the coming hit is",
+    "title": "The weakest styles: the Wrestler's new package measured properly, the Kickboxer, the BJJ fighter who has nothing to do on his feet",
     "after": ""
    },
    {
     "id": "GROUNDANIM",
     "who": "console worker / Ziva",
-    "title": "In the .exe nobody swings on the ground and the men do not hold each other in the clinch: real takes for both",
+    "title": "Punches, knees and elbows on the ground and the clinch in 3D: the mount punches we own first, the rest from real video",
     "after": ""
    },
    {
     "id": "NWMAP2",
     "who": "the laptop, then Claude",
     "title": "Your build mapping (levels, five numbers to 30, perks, disciplines as weapons) measured on the new fight - it was due after the league",
-    "after": "TEST38"
+    "after": "WEAKEST"
    },
    {
     "id": "CRITICPACK",
@@ -6595,6 +6625,16 @@
   },
   "done_recently": [
    {
+    "title": "TEST 3.9: an end-of-fight screen, his cards show damage and distance, Walk through it, shelling up on the ground",
+    "who": "Claude",
+    "when": "S623"
+   },
+   {
+    "title": "TEST 3.8: status icons back, his turn rearranged, moves that play and pause, a Wrestler with hands",
+    "who": "Claude",
+    "when": "S623"
+   },
+   {
     "title": "The same new layout in the .exe: the 3D cage fills the window, panels on the edges, our holo beside each bar, nothing overlapping - the page of TEST 3.6 is the spec",
     "who": "Opus 5.5 console worker (PC, tab c13 of S622, worktree E:/FightCamp/wt/f2layout1, branch f2layout2)",
     "when": "2026-12-13"
@@ -6700,7 +6740,7 @@
    "_codex_out": "Operator S227: 'codex out of the rotation when it finishes the current tasks' - OFFBAKE1B, GYMLOOK3B, ROOMS3B finish and are collected; then rooms (ROOMS3C office, ROOMS3D physio) and gym floor (GYMPLAY1) move to cloud Cursor, animation items are re-seated by Claude.",
    "_codex_replaced": "Operator S228: 'you take the tasks of codex from now on ? use more ludo for code and if possible ludo replace codex ?' -> LUDO writes the code (every round asks for complete paste-ready GDScript, part E); CLAUDE integrates on the PC (wires it in, tests, game-camera stills, Cascadeur, merges) - Ludo cannot run Godot/tests/Cascadeur. Cloud Cursor = UI builds, Arena = pure modules + tests. Codex: NO tasks."
   },
-  "session_started": "S615",
+  "session_started": "S623",
   "maps": [
    {
     "title": "The map: where we are, who works on what, every screen, the approved menus",
@@ -6741,64 +6781,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "Screen words ported (Arena)",
-     "who": "claude"
-    },
-    {
-     "text": "Ground picture stays on",
-     "who": "claude"
-    },
-    {
-     "text": "P1 review: screen scored 6",
-     "who": "claude"
-    },
-    {
-     "text": "He played TEST 3.3: plays ok",
-     "who": "operator"
-    },
-    {
-     "text": "Port matches page: 104 bouts",
-     "who": "claude"
-    },
-    {
-     "text": "Card facts from the engine file",
-     "who": "claude"
-    },
-    {
-     "text": "TOURNEY2 briefed in two halves",
-     "who": "claude"
-    },
-    {
-     "text": "TEST 3.4: Heavy Hips, Deep Breath",
-     "who": "claude"
-    },
-    {
-     "text": "Bots + run ported (Arena), green",
-     "who": "agent"
-    },
-    {
-     "text": "RUNPROBE2 collected (PR 494)",
-     "who": "claude"
-    },
-    {
-     "text": "TEST 3.3: Lock meter in the HUD",
-     "who": "claude"
-    },
-    {
-     "text": "A dead turn says why; 4 new cards",
-     "who": "claude"
-    },
-    {
-     "text": "Deck editor for one bout",
-     "who": "claude"
-    },
-    {
-     "text": "Read Him fixed: draws 2",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "Agents' server for the new fight",
      "who": "claude"
     },
@@ -6832,6 +6814,40 @@
     },
     {
      "text": ".exe v0.622.3: new layout + holo",
+     "who": "claude"
+    },
+    {
+     "text": "Screen words ported (Arena)",
+     "who": "claude"
+    },
+    {
+     "text": "Ground picture stays on",
+     "who": "claude"
+    },
+    {
+     "text": "P1 review: screen scored 6",
+     "who": "claude"
+    },
+    {
+     "text": "He played TEST 3.3: plays ok",
+     "who": "operator"
+    },
+    {
+     "text": "Port matches page: 104 bouts",
+     "who": "claude"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "TEST 3.8: icons back, moves pause",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 3.9: end-of-fight screen",
+     "who": "claude"
+    },
+    {
+     "text": "Wrestler with hands (trial rules)",
      "who": "claude"
     }
    ],
@@ -6890,18 +6906,6 @@
     },
     {
      "text": "Bench: the league's rule asks",
-     "who": "claude"
-    },
-    {
-     "text": "Page in the new layout (F2LAYOUT1)",
-     "who": "claude"
-    },
-    {
-     "text": ".exe in the new layout (F2LAYOUT2)",
-     "who": "claude"
-    },
-    {
-     "text": "Bench: double turn, clean hits",
      "who": "claude"
     }
    ],
@@ -7051,31 +7055,7 @@
      "who": "claude"
     },
     {
-     "text": "New fight: your corrections",
-     "who": "operator"
-    },
-    {
-     "text": "New fight: a page to play",
-     "who": "claude"
-    },
-    {
-     "text": "He plays TEST 3.1 (4 fighters)",
-     "who": "operator"
-    },
-    {
      "text": "Table edges + Wrestler preset",
-     "who": "claude"
-    },
-    {
-     "text": "A run of 4 bouts, new fight",
-     "who": "claude"
-    },
-    {
-     "text": "Tournament on the new fight",
-     "who": "claude"
-    },
-    {
-     "text": "Merge TEST 3.5 after P2",
      "who": "claude"
     },
     {
@@ -7083,15 +7063,31 @@
      "who": "claude"
     },
     {
-     "text": "His play: .exe v0.622.3, TEST 3.7",
+     "text": "His play: TEST 3.9",
+     "who": "operator"
+    },
+    {
+     "text": "Hit effects on the new fight",
      "who": "claude"
     },
     {
-     "text": "TEST 3.8: double turn, clean hits",
+     "text": "Corner choice between rounds",
+     "who": "claude"
+    },
+    {
+     "text": "Port TEST 3.9 to the .exe",
+     "who": "claude"
+    },
+    {
+     "text": "Card art: 3 designs, your pick",
+     "who": "claude"
+    },
+    {
+     "text": ".exe: camera still, moves flow",
      "who": "claude"
     }
    ],
-   "session": "S622",
+   "session": "S623",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [

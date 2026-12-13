@@ -1,116 +1,116 @@
-# S623 handover (written 2026-12-13 by S622, Fable 5.2). REWRITE this file at the next handover - never append.
+# S624 handover (written 2026-12-13 by S623, Opus 5.5). REWRITE this file at the next handover - never append.
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 
 ## METHOD lines (quote them in the first message)
-- THE FIGHT IS REDESIGNED AND PLAYABLE (proto/mmaduel/fight2 = the page, scripts/rules/fight2 + scripts/ui/fight2 = the game):
-  ops/research/FIGHT_REDESIGN_SCOPE_S617.md. No new card, number or art in the OLD fight (proto/mmaduel/engine, scripts/rules/mmaduel).
-- A RULE CHANGE IS MEASURED TWICE: the bench (the laptop, 24-cell ladder, two seed sets) AND an agents' league on the match
-  server. The bench's bots do not play like players (they reach round 3 in two bouts of three; agents rarely do): never adopt on
-  the bench alone, never on one league alone.
-- PLAY IT YOURSELF FIRST: whole bouts by hand on the page AND in the built .exe (tools/hidden_play.py) before he gets a version.
-  The .exe check found a fault no test could see (the version line over END TURN: it exists only in an export).
-- HIS LAYOUT RULINGS (13 Dec): "the fight scene needs to be a lot bigger and the other panels reorganised"; "build it but some
-  things may need rearranging ,try to overlap anything and th fight is clear" (read as: nothing overlaps, the fight stays clear -
-  he has not confirmed that reading); the holo: "Yes, bring it back". A look change goes to BOTH homes, the page first.
-- ONE AREA: "The card fight". GO 3D (Q-456); no correction layer in scripts/fight3d. THE NAME: Puncher's Chance.
-- A redesign carries his earlier rulings over or asks: the holo dropped out of the new fight by omission (memory, S622).
+- NEVER EDIT THE PAGE HE PLAYS. His TRY button (port 8797) serves E:/FightCamp/Lean/proto LIVE: every save reaches his screen. Page, engine and
+  stage work happens in the worktree E:/FightCamp/wt/test38 (branch test38); main's folder gets only a finished version, checked at PC and phone
+  size and played through. He played my half-edited files for an hour today: "the preious versio was playing better than the current one".
+- A RULE CHANGE IS MEASURED IN EVERY PLACE IT REACHES (standing AND on the ground, every style), on the bench AND by a league, and
+  `python ops/Tools/prior_research.py <words>` plus docs/deckref/LESSONS.md are opened BEFORE it is designed (he asked: "have you taken any of
+  this into account" - the honest answer was "partly").
+- PLAY IT YOURSELF FIRST, whole bouts, before he gets a version.
+- THE FIGHT IS REDESIGNED: proto/mmaduel/fight2 = the page, scripts/rules/fight2 + scripts/ui/fight2 = the game. No new card, number or art in the
+  OLD fight (proto/mmaduel/engine, scripts/rules/mmaduel). GO 3D (Q-456): no new 2D fight art. No correction layer in scripts/fight3d.
+- A LOOK CHANGE GOES TO BOTH HOMES, the page first. A redesign carries his earlier rulings over or asks: today the status icons, the finish, the
+  hit effects, the judges' card, the fighter card and the ground ladder were found missing from the new fight.
+- THE NAME: Puncher's Chance. One area: the card fight.
 
-## WHERE IT STANDS (13 Dec, about 09:45)
-- .exe v0.622.3 (Builds/, WHAT_TO_TRY.txt): opens on THE NEW FIGHT; the two men play every exchange in the 3D cage
-  (FIGHT2PORT3C); THE NEW LAYOUT (F2LAYOUT2: the cage is the whole window, slim plates + OUR HOLO in the corners, the round's
-  three lines top centre, the hand a low row, his attack as large choices that say what each leaves you); TEST 3.7's rules.
-  Played by me on the hidden desktop (fighter screen, his attack, my turn). HE HAS NOT PLAYED IT YET.
-- The web page: TEST 3.7 online (the board's TRY button): the same layout (F2LAYOUT1) and rules. docs/fight2/TEST36_S622.md,
-  TEST37_S622.md. tools/fight2/layout_check.mjs: 33 moments, 0 overlaps at 1920x1080 and 812x375.
-- TEST 3.7's RULES (adopted by Claude from the bench + two leagues, reported to him; he has not objected or confirmed):
-  Resist hard costs 2 (was 3); a Pull Guard after a stopped Trip costs 1 breath and gives Lock 1 (was free, Lock 2); only a
-  hold he can answer makes a man tap (Angle, Rubber Guard, a pulled guard stop at 5 of 6); the run's men get their points in
-  whole steps; the Boxer wins Overhand second, the Kickboxer Second Wind second. The tap stays at 6.
-  Bench: 24 match-ups outside 40-65: 6 -> 1 (level 3 Kickboxer v Boxer 31.0). docs/tourney2/bench/round8_package.txt.
-- THREE AGENTS' LEAGUES on the match server (proto/mmaduel/fight2/site; docs/FIGHT2LEAGUE1_RESULT.md):
-  League 1 (TEST 3.5 rules; Fable, Opus, Sonnet, Haiku): docs/fight2/LEAGUE_S622.md - ground 7-1, 0 bouts past round 2, overall 5.9.
-  League 2 (paid Pull Guard + dearer takedown chain; Opus, Sonnet, Antigravity, Ziva; BLIND fight screens drawn):
-     docs/fight2/LEAGUE2_S622.md, ops/research/agent_league/fight2b/ - ground 5-3, overall 6.5.
-  League 3 (TEST 3.7; the same four): docs/fight2/LEAGUE3_S622.md - ground 4-4, 3 of 12 bouts reached round 3, depth 8.0,
-     play 7.3, overall 6.8, balance 5.0, clarity 6.0 (the bar is 7). The agents still resist hard 56 % of takedowns and are
-     left on 2.3 breath.
-  All 36 bouts replay exactly (each result carries its two fighters and whole rule set). Free seats that WORK: Antigravity
-  (agy from Bash in the background, folder E:\FightCamp\wt\L3_AGY, never through a terminal tab's ps1) and Ziva (editor on the
-  hidden desktop: `python tools/hidden_play.py --dir=E:/FightCamp/tmp/hidden_play_ziva start <godot.exe> -e --path
-  E:/FightCamp/wt/ZIVA_LEAN --audio-driver Dummy`, chat at 127.0.0.1:7012 in the built-in pane; tell her to run `table` between
-  two tries of a join or her loop guard stops her). Cline never joined (its free model). A league of Opus + Sonnet + the two
-  free seats costs about $18 and 40 minutes.
-- THE BENCH (the laptop "Test", Remote Control): rounds 2 to 9 saved in docs/tourney2/bench. ROUND 9 IS IN
-  (round9_bell_crit_refund.txt, read it): take critMul 125 ONLY (gap to 50 7.9 -> 6.7, 16+ damage turns 9.7 -> 7.1 %; no
-  measured gain against defenders who resist hard); keep the swap at the bell (without it the starter loses 19 points, 52 in
-  bjj-box); crit 0 and bbjCap 3 cost the Boxer too much. Round 8's "1 cell outside" was partly luck: pooled it is 2 (L3
-  kick-box 30.2, L3 kick-wres 65.1). Nothing is running on the laptop. Its clone follows the code-only mirror: `python ops/Tools/lite_mirror.py
-  push` after any engine change.
-- Rule SWITCHES in engine/fight.mjs R (defaults = TEST 3.7; the game's port has only the live ones): lockTurn, chainPay, slBack,
-  pullLock, pullCost, stopCard, resistBack, tapHold, swapFirst, critMul, bbjCap. A switch must change the WORDS it touches when
-  adopted (league 2: "Single Leg is free" at 1 breath; the Pull Guard card said Lock 2).
+## WHERE IT STANDS (13 Dec, about 17:00)
+- TRY button = TEST 3.9, main commit 041cedded, identical to branch test38 for proto/mmaduel, docs/fight2, tools/fight2. Not played by him when
+  this was written. The online page is still TEST 3.7 ON PURPOSE (he can compare): publish with `python ops/Tools/publish_test_page.py` once he
+  has played 3.9 and is content; his standing rule is that approved work goes online by itself.
+- ON MAIN THE GAME IS STILL TEST 3.7: assets/data/fight2_*.json, tests/fixtures/fight2 and scripts are 3.7's, so the seven fight tests and the
+  .exe v0.622.3 agree with each other, not with the page. Branch test38 holds TEST 3.8-level fixtures (before grit and shell) and one game edit
+  (F2HudMen.gd, "6 to 12 breath"). No .exe was exported this session.
+- Rules of TEST 3.9 (R in proto/mmaduel/fight2/engine/fight.mjs): critMul 150; mixShot 30 (a head strike makes the next takedown that turn 30 %
+  harder to resist); chainHit 1 (Chain Wrestler: no breath for a stopped shot, the next punch cannot be answered); slBack 2 (the Single Leg comes
+  back at its price); grit 3 (Walk through it: the next attack +1 for each strike taken, up to 3); shell 6 (underneath, 6 to the head in a turn:
+  the rest of it does half). The Wrestler starts with a Jab and an Overhand for one Double Leg and one Single Leg.
+  Off: sureMul (a crit he set up keeps a bigger hit).
+- ONLY SMALL RUNS STAND BEHIND THEM (40 to 60 bouts a pairing, noise about 15 points). The Wrestler may be too weak now: v Boxer / Kickboxer /
+  BJJ 45 / 35 / 38 before today, 30 / 30 / 35 in 3.9. His ground turns of 12+ damage 14 % before today, 24 % with grit alone, 8 % with shell.
+- THE LAPTOP ("Test", Remote Control) was asked for round 10 in six messages (ops/research/TASK_TOURNEY2_BENCH10.md, then W, repeat, grit, shell).
+  NO ANSWER HAS BEEN SEEN. The last message sets the order: W39 = the whole 3.9 package first, then its parts taken out one at a time, then repeat
+  (what a man already tried this turn is easier to stop), then the Kickboxer, BJJ's empty hands standing, the Lock. Its clone follows the
+  code-only mirror, which still has commit f6a0d9c33 (critMul 125 as the default): the messages carry the switches as text.
+
+## HIS NOTES TODAY, AND WHERE EACH STANDS
+- Done in 3.9: turn strip out, turns left in; status icons; 6 to 12 breath; his turn rearranged; moves play and pause; a stopped shot pays him
+  nothing; Walk through it; end-of-fight screen; damage and distance on his cards; the beating underneath halved after 6 to the head.
+- "you still put things in wierd places" / "the ui looks bad": answered by the new arrangement; he has not said whether it is right.
+- "do we have animations for knee from the top and the other hits from the top": NO knee from side control, no ground elbows, no punches inside
+  the guard. We own a bought two-man mount set in the ARCHIVED repo (Godot/assets/anim/audition/ramsterz/Paired_FullMount_H2H_Punches_Att / _Vic
+  .fbx, AttackBlock, PushOff, VictimAttack) and a free Mixamo takedown-with-punches pair (assets/anim/grapple/takedown_gnp_*). Nothing plays them.
+- "is the whole round 3 turns ?": yes, 3 each, 9 a man a bout. I offered to have 4 measured; he has not answered.
+- "the preious versio was playing better": asked whether he meant 3.7 or an older one (3.3); no answer, he went on to 3.8.
 
 ## DO NEXT
-0. FIRST MESSAGE: he has the .exe v0.622.3 and TEST 3.7 to play; ask nothing, say what is in them. Quote any note he left on
-   the review page (the layout: "some things may need rearranging") and apply it to the page, then the game.
-1. TEST 3.8 from round 9 (collected) + league 3: critMul 150 -> 125 (R default, and the game's port), and two things on
-   the SCREEN, page and game: the clean-hit chance printed on the card (all four agents: 11 from nowhere), and on a round's
-   last turn who opens the next round and that he goes twice (Opus: 29 damage with no turn between). The swap stays; Breathe
-   Behind the Jab stays at 5 (a cap of 4 is unmeasured). Still open after it: L3 kick-box (30-32) and the Wrestler (45 %).
-   Engine change -> words -> `node tools/fight2/dump_fixtures.mjs` ->
-   port the live changes by hand (scripts/rules/fight2) -> the seven tests (fight2_rules, rules_match, run_match, view_match,
-   bots_match ~9 min, screen, beats) -> publish + export + play both. Then league 4 with the free seats.
-2. THE WEAKEST STYLES: the Wrestler on the bench (44 %), the Kickboxer in every league (2-4, 1-5, 2-4: 5 breath a turn where
-   the Boxer gets 7; nothing to do on the ground; a Dead Leg does little to a striker), BJJ for two agents in league 3 (a man
-   on top stands up for almost nothing and the Lock is gone). One bench round each, then a league.
-3. THE SCREEN ASKS STILL OPEN (all leagues): a man on 0 breath watches his turn go by (warn on his own turn; one choice for a
-   run of small hits); the size of the hit that is coming, where it does not give the hidden card away; what a Power or perk
-   does when it is played at you; "one button for step in and throw".
-4. The .exe's unanimated moments (docs/FIGHT2PORT3C_RESULT.md): ground punches (nobody swings), the clinch (they do not hold each
-   other), overhand / superman punch / elbow as a rear hook. Needs takes, not a correction layer: plan it against ANIM30B / C.
-5. His build mapping (11 Dec) was due "After the league": measure it on the NEW fight (levels, five numbers to 30, perks,
-   disciplines as weapons) before drawing anything; feed it the leagues' findings.
-6. ops/research/CRITIC_PACK.md is out of date (the new layout, TEST 3.7's rules; it says a Dead Leg makes stepping dearer - it
-   does not): update it before the next critic or league brief.
-7. Housekeeping: `git worktree remove E:/FightCamp/wt/f2layout1` (branch f2layout2 is merged), `E:/FightCamp/wt/L3_CLINE`
-   (unused); the folder E:/FightCamp/wt/fight2port3b is out of git's list, a locked remnant is on disk (delete with his yes);
-   close PR 497 on the main repo (its content is on main); branches league3_AGY / league3_CLINE / f2layout1 / f2layout2 /
-   fight2port3c can go once the worktrees are gone. E: was at 24 to 31 GB free (AMBER under 20).
+0. FIRST MESSAGE: what TEST 3.9 is, and any note he left. Ask nothing new.
+1a. THE .EXE'S MOTION, his verdict after trying v0.622.3: "the camera shakes sometimes and it looks terrible , also there is no blending between
+   animations, it just play a clip with no continuity". FIRST WORK OF THE SESSION: ops/research/TASK_EXEMOTION1.md (the suspects are named: a shake of
+   up to 14 px on every hit, a lens that refits to the men's bones, and three different players handing the men to each other). Film it, measure it,
+   camera first. METHOD: FIGHTPLAYER2, no correction layer in scripts/fight3d.
+1b. SUBMISSIONS IGNORE THE FIGHT. His bout in the .exe: a Wrestler ON TOP in side control, 36 of 36 health, 13 damage done and 0 taken, tapped in round
+   1: "how the fuck i lose this fight ???". Two faults, both in the page's rules too (TEST 3.9):
+   - health and damage mean nothing to the Lock. Measured (120 bouts, level 4, think v think, TEST 3.7's rules): BJJ won 50, 48 by submission, and in
+     ALL 48 the loser still had 34 or more of his 36 health; 44 % came in round 1; 56 % had under 2 breath.
+   - a man underneath in SIDE CONTROL or MOUNT may play Armbar, Triangle, Squeeze and Choke (cards.mjs: their `can` never looks at the place). Real
+     jiu-jitsu attacks from the guard; from under side control he has to win his guard back first.
+   Candidates to measure before anything is built (bench, then a league): holds from underneath only in guard; damage done to the man who is holding
+   loosens his Lock (for instance 1 for every 4); one last free chance (50 %) at 5 of 6. Watch that BJJ does not collapse: 96 % of his wins are taps, and he
+   does almost no damage, so he needs another way to win at the same time (he also has no strike standing: see his note on the Wrestler).
+   The probe: S623's scratch tap.mjs, 40 lines, easy to write again.
+1. COLLECT THE LAPTOP'S ROUND 10 (ListAgents, then one message to "Test" if nothing came). Save it as docs/tourney2/bench/round10_weak_styles.txt.
+   Decide the package from it; if W39 leaves the Wrestler weak, take the one lever it names.
+2a. THE CARDS' ART, his last ask of the session, on a still of the Double Leg: "someone should work on the art of the cards, the card needs to has
+   the best looks than every other card game on the planet." Brief written: ops/research/TASK_CARDART2.md. Then he added: "i do not want art
+   generated by ai you do all the art". So CLAUDE makes it, from renders of our 3D men and code, no seat and no generator; today's card pictures were
+   mostly painted by Ludo over our poses and all have to go. Three complete designs of one card, two blind critics, his pick, then the other 60.
+2. EVERY CHANGE IS SEEN (ops/research/TASK_HITFX2.md), his words after a Lock he never noticed: "everything that changes need some visual special effect to
+   make the player aware i didnt eveen notice the lock on me use motion effects to link events in the fight". Wider than hit effects: each event of the
+   log gets an effect that starts where it happened and travels to what it changed, louder the nearer it is to ending the fight; THE LOCK FIRST.
+   HIT EFFECTS on the page (promised to him as next): the old page's hitfx.mjs, fx.mjs and img/fx have the impact sprites, sweat, the short white
+   frame, the shake and the slow-motion knockdown, all ours. No glow (his rule). Then the same in the game (F2Fx.gd).
+3. THE CORNER BETWEEN ROUNDS: a choice of one in three at the bell (deckref lesson 12), shown with the judges' card and the damage each man took.
+   A new mechanic: feedback loops, the bench, two fresh critics at 7+, then build.
+4. The other missing pieces: the fighter card on a click on a man; the ground ladder with the move that climbs each step (Q-454 "Yes, ladder +
+   words"). Deckref lessons still open: finishers earned in the fight (18), a guard that soaks several hits (21; it would also give a man at 0
+   breath something to do), the size of the coming hit (2).
+5. PORT TO THE GAME once he is content with how the page plays: engine switches (mixShot, chainHit, grit, shell, slBack), peek (critPct,
+   critDmg, threat), status.mjs, stats.mjs, why.mjs endSays, words; then the screen. Regenerate fixtures (`node tools/fight2/dump_fixtures.mjs`),
+   the seven fight tests, stills, a played .exe. In 3D his moves must also start and pause: F2Play.down fires PC3DGround's take; its player has
+   speed and seek, so it can be held and run backwards. A stopped takedown shows nothing there today.
+6. GROUND HITS in 3D: try the mount punches pair on our men first (hidden desktop, game camera, his eye), then lift the rest from video.
+7. League 4 (briefs ops/research/TASK_FIGHT2LEAGUE4.md, _ZIVA.md) once the rules settle; CRITIC_PACK.md first, it is out of date.
+8. His build mapping (NWMAP2) after that.
 
-## HOW IT IS BUILT (proto/mmaduel/fight2)
-- docs/fight2/cards.json = the words (one card a line; never json.dump it); `python docs/fight2/make.py` writes the list page AND
-  engine/cards_text.mjs. engine/cards.mjs = what each card does. engine/fight.mjs = the flow, every number in `R`.
-- Checks: node check_cards.mjs (556), check_build.mjs (43), check_flow.mjs (1,200 bouts), runlab.mjs check (672);
-  node proto/mmaduel/fight2/site/check_server.mjs (24 bouts, 0 leaks, 0 differences; FIGHT2_LEAK=1 must fail);
-  node tools/fight2/layout_check.mjs [--size=812x375]; node tools/fight2/dump_art.mjs --check (the game's copy of the page's words).
-- The match server: `node proto/mmaduel/fight2/site/match_server.mjs 8794` in a terminal tab (FIGHT2_RULES='{...}' tags a rule
-  set; a key the engine does not have is refused); agents play with site/play.mjs (one command a move; option keys do not move
-  within a turn); `league.mjs plan <names>` / `table <names>` (FIGHT2_RULES + FIGHT2_LEAGUE_FILE pick the rule set and the file).
-  Briefs: ops/research/TASK_FIGHT2LEAGUE4.md (+ _ZIVA.md); launchers in E:/FightCamp/wt_tmp/launch/.
-- The game: scripts/rules/fight2 (F2Fight, F2Turns, F2Act, F2Cards*, F2Bots, F2Run, F2Builds, F2Peek, F2Why, F2Words, F2Text),
-  scripts/ui/fight2 (F2Screen, F2Hud*, F2Kit, F2Ring, F2Play, F2Lens, F2Show ...), scenes/fight2/Fight2.tscn.
-  Stills and overlaps: tools/fight2_stills.gd on the hidden desktop (`FIGHT2 STILLS bounds=0 overlaps=0`); films: tools/fight2_film.gd.
-- Play the built .exe: `python tools/hidden_play.py --dir=E:/FightCamp/tmp/hidden_play_s622 start Builds/FightCamp.exe
-  --audio-driver Dummy --windowed --resolution 1920x1080` in the background, then `seq wait:14 click:x,y wait:9 shot:name`, `stop`.
-  One bout from the fighter screen: click 1565,1028 (KICKBOXER) / 1722,1028 (WRESTLER) / 1845,1028 (BJJ).
+## HOW TO WORK ON THE PAGE
+- `cd E:/FightCamp/wt/test38` (a sparse worktree: proto, tools, docs/fight2, docs/tourney2, assets/data, tests, scripts, ops/research, ops/Tools).
+  It is clean and pushed, so the 30-minute retire job may delete it. To make it again: `git worktree add --no-checkout E:/FightCamp/wt/test38 test38`,
+  then in it `git sparse-checkout set --cone proto/mmaduel proto/twohands proto/cardgame tools docs/fight2 docs/tourney2 assets/data tests scripts
+  ops/research ops/Tools` (with MSYS_NO_PATHCONV=1 in Git Bash) and `git checkout test38`.
+  Serve it for yourself: `python proto/cardgame/serve.py 8796 twohands` in the background, then
+  http://127.0.0.1:8796/mmaduel/fight2/web/index.html?go=1&me=box&him=wres&mind=contender&seed=777 in the built-in pane.
+- Checks: engine/check_cards (556), check_build (44), check_flow (1,200 bouts), check_status (30 statuses), check_stats (240 bouts), runlab.mjs
+  check (672), site/check_server.mjs; `node tools/fight2/layout_check.mjs [--size=812x375] [--shots=<dir>] [--only=a,b]` (33 moments, about 4
+  minutes a size: run it in the background and edit nothing in that worktree until it ends).
+- To hand him a version: commit on test38, then in the main checkout `git checkout test38 -- proto/mmaduel docs/fight2 tools/fight2`, change the
+  button's words in ops/Tools/opsboard/roadmap.html, commit, push, and read the version back from 127.0.0.1:8797. NEVER `git merge test38` into
+  main: main holds a revert of f6a0d9c33, so a merge would drop that part silently.
+- docs/fight2/cards.json = the words (one card a line); `python docs/fight2/make.py` writes the list page and engine/cards_text.mjs.
 
 ## PARKED (not lost)
-- PRACTICE3 (branch practice3; scripts/freeplay/FreeBoxer.gd is 609 lines ON MAIN: the one red line of tests/file_limits_test.gd),
-  MENUFILM2 (branch menufilm2), FENCEFIX1, CIFIX1, RUNMAP1, ANIM30B / C, Arena NWMAP1.
+PRACTICE3 (branch practice3; FreeBoxer.gd is over 500 lines on main: one red line of file_limits_test), MENUFILM2, FENCEFIX1, CIFIX1, RUNMAP1,
+ANIM30B / C, Arena NWMAP1. PRs 496 and 497 are collected and can be closed; PR 498's CI fails, it was never needed.
+Nightly 13 Dec: 545 pass, 7 red lines in 3 tests: file_limits (FreeBoxer.gd), no_pronoun_test (one "she/her" in a script), mmaduel_screen_test
+(the old page's version tag). None is from this session.
 
 ## TRAPS
-- After a branch built in a worktree is merged, run `<godot> --headless --import` in the main checkout (through godot_slot): its
-  new pictures are not in main's cache, so stills and films here show blank cards. It rewrites the .import files' line endings only.
-- A text file with the name of Godot's console build in it cannot be written through Bash (rule_guard): use the Write tool.
-- A replay of a stored bout needs the bout's own fighters and rules: the server stores both (`men`, `all`); never replay with
-  today's builds. `rules` alone is only the tag the league table filters by.
-- layout_check finds its moments by random search: after a rule change one may no longer occur ("states not read"): loosen it.
-- Arena stalled after one file on a five-file task (FIGHT2LEAGUE1): check its branch after 30 minutes, then do it here.
-- An agent in the main checkout sees recent commit titles at its start (Opus knew "Resist hard costs 2" was new): a blind
-  player belongs in a sparse worktree with no history of the thing it is blind to.
-- Arena's branch without its PR: `git fetch --no-write-fetch-head https://github.com/ICOON-Studio/FightCamp-Lean-lite
-  "+<branch>:refs/remotes/lite/<name>"`. In Git Bash a sparse-checkout pattern must not start with "/".
-- A file checked out here has CRLF: a Python edit keeps the file's own line ending; the dumper writes LF, so only
-  `git diff --ignore-cr-at-eol --name-only` tells what changed. `git status -s -uno`; `git checkout <ref> -- paths` STAGES.
-- A Godot job only through `python ops/Tools/godot_slot.py run --who <name> -- <godot> ...`. Board `ask`: 20 words, options 5
-  words, full --attach path. tests/file_limits_test.gd counts the trailing newline: 499 by `wc -l` is the limit.
+- The auto-mode check refuses a Bash call whose text a hook rewrites (cat, wc, grep become rtk ...) or that is sent beside another refused call:
+  send it again alone, exactly as quoted. A heredoc mixed with `rm` can be refused as "a removal": write the script with the Write tool and run it
+  with one plain command.
+- A call over about 2 minutes is moved to the background when he writes; give long checks run_in_background from the start.
+- randInt is 16-bit: randInt(s, 1e6) never passes 65535. makeRng returns a state, not a function.
+- Our fonts have no arrow character.
+- think v think at 40 bouts a pairing cannot tell 30 % from 45 %: say so, and let the laptop decide.
+- E: had 33 GB free at the start of the session; C: 11 GB (AMBER).
