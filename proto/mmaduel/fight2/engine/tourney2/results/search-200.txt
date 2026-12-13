@@ -1,0 +1,12 @@
+Population: each found style vs three fixed current level-4 men; both think; 60 per pairing for search, 200 for confirmation/found-v-found; seeds shared, sides swapped.
+box: {"extra":["switch-the-attack","overhand","pour-it-on"],"attrs":{"power":0,"speed":1,"tech":0,"iq":1,"cond":4},"perk":"Body Snatcher"} fixed 44.6±4.0 current 51.1±4.0 gap -6.5 found 55.5±4.0 | kick 56.0±6.9 | wres 39.8±6.9 | bjj 38.0±6.9
+kick: {"extra":["thai-clinch","second-wind","switch-the-attack"],"attrs":{"power":0,"speed":2,"tech":2,"iq":0,"cond":2},"perk":"Chopping Wood"} fixed 54.1±4.0 current 52.5±4.0 gap 1.6 found 66.9±3.9 | box 51.0±6.9 | wres 55.5±6.9 | bjj 55.8±6.9
+wres: {"extra":["switch-the-attack","counter-right","overhand"],"attrs":{"power":3,"speed":1,"tech":0,"iq":0,"cond":2},"perk":"Deep Tank"} fixed 33.4±3.9 current 39.8±4.0 gap -6.3 found 36.9±3.9 | box 33.3±6.8 | kick 30.8±6.7 | bjj 36.3±6.9
+bjj: {"extra":["back-take","choke","liver-shot"],"attrs":{"power":2,"speed":1,"tech":1,"iq":2,"cond":0},"perk":"Spider"} fixed 44.5±4.0 current 56.7±4.0 gap -12.2 found 40.7±4.0 | box 46.3±6.9 | kick 31.0±6.7 | wres 56.3±6.9
+found box-wres 63.0±6.9
+found kick-box 56.5±6.9
+found kick-wres 75.0±6.4
+found bjj-box 40.0±6.9
+found bjj-wres 51.3±6.9
+found kick-bjj 69.3±6.7
+search: 4 builds; 2 restarts × 4 moves; eval 60/pair; confirm 200/pair; 0 extreme confirmation cells
