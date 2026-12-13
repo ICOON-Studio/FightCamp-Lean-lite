@@ -3,7 +3,6 @@
 import { TEXT, PERKS } from '../engine/cards_text.mjs';
 import { clone, act, def, actor, options, cost, blocked, stepCost, getupCost, letupCost, coverCost, coverSays, wrestled, isStrike, stopPct, answerWhy, top, handMax, has, where as spot } from '../engine/fight.mjs';
 import { peek, trap } from '../engine/peek.mjs';
-import { endSays } from '../engine/why.mjs';
 import { HINT, N } from '../engine/words.mjs';
 import { holo } from '../../web/holo.mjs';
 import { artOf } from './scene.mjs';
@@ -60,7 +59,7 @@ function where(s, v, sc, U) {
   const back = Math.max(s.R.start, 0) + ((s.f.A.attrs.cond || 4) >= 10 ? 2 : 0), turns = Array.from({ length: T * 2 }, (_, i) => { const me = (i % 2 === 0) === (first === 'A'); return `<i class="${me ? 'y' : 'h'} ${i + 1 < n ? 'done' : i + 1 === n ? 'now' : ''}">${me ? 'YOU' : 'HIM'}</i>`; }).join('');
   const a = v.A.dmg + v.A.ctrl + 6 * v.A.downs, b = v.B.dmg + v.B.ctrl + 6 * v.B.downs, lead = a === b ? 'even so far' : a > b ? `you lead it 10-${a - b >= 16 ? 8 : 9}` : `he leads it 10-${b - a >= 16 ? 8 : 9}`, won = s.score.slice(0, U.round - 1);
   return `<div class="mid"><div id="round"><b>ROUND ${U.round || 1} <small>of ${s.R.rounds}</small></b><span>turn ${Math.min(T, Math.ceil(n / 2))} of ${T}</span><div class="pl ${g ? (g.top === 'A' ? 'good' : 'bad') : ''}">${L.map(x => `<span class="${x === at ? 'on' : ''}">${PLACE[x]}</span>`).join('')}</div><span>${who}</span></div>
-  <div id="order" data-tip="${esc(`The turns of this round, in order; the gold frame is now. ${last ? 'After the bell the judges add up the rounds.' : `At the bell you get breath back up to ${back}, the men stand up, every hold and Winded is gone, and ${first === 'A' ? him + ' starts' : 'you start'} the next round: ${first === 'A' ? 'he has' : 'you have'} the last turn of this one and the first of the next.`}`)}">${turns}<span><b>the bell</b>${last ? ': the judges decide' : `: breath back to ${back}, holds clear`}</span>${last ? '' : `<i class="nx ${first === 'A' ? 'h' : 'y'}">${first === 'A' ? 'HIM' : 'YOU'}</i><span class="tw">${first === 'A' ? 'he goes' : 'you go'} twice</span>`}</div>
+  <div id="order" data-tip="${esc(`The turns of this round, in order; the gold frame is now. ${last ? 'After the bell the judges add up the rounds.' : `At the bell you get breath back up to ${back}, the men stand up, every hold and Winded is gone, and ${first === 'A' ? him + ' starts' : 'you start'} the next round.`}`)}">${turns}<span>then <b>the bell</b>: ${last ? 'the judges decide' : `breath back to ${back}, holds clear, ${first === 'A' ? 'he starts' : 'you start'}`}</span></div>
   <div id="stand" data-tip="On top: 1 for each turn a man ends on top or holding the clinch, and 1 for each step of Lock he puts on. A knockdown counts 6. Damage and time on top added up decide the round.">${won.map((r, i) => `round ${i + 1}: <b>${r[0]}-${r[1]}</b> · `).join('')}this round: damage <b>${v.A.dmg}-${v.B.dmg}</b> · on top <b>${v.A.ctrl}-${v.B.ctrl}</b>${v.A.downs + v.B.downs ? ` · knockdowns <b>${v.A.downs}-${v.B.downs}</b>` : ''} · <span class="${a > b ? 'good' : a < b ? 'bad' : ''}">${lead}</span></div></div>`;
 }
 // the words for where he is now: on the feet, on top, or underneath
@@ -70,7 +69,7 @@ export function face(s, w, c, o = {}) {
   const t = TEXT[c.id], g = !!s.ground, at = spot(s, w), txt = says(t, at), p = o.peek, ans = t.type === 'Answer', n = p ? p.cost : cost(s, w, c);
   const line = txt === '-' ? `<span class="na">${at === 'under' ? 'Nothing from underneath' : g ? 'Nothing on the ground' : 'Only on the ground'}</span>` : esc(txt);
   const lk = p && p.lock ? `<div class="lkb">+${p.lock}<small>${p.lockAt >= s.R.lock ? 'TAP' : `Lock ${p.lockAt - p.lock} to ${p.lockAt}`}</small></div>` : '';
-  const big = lk ? lk : p && p.dmg ? `<div class="dm">${p.dmg}${p.crit ? '<small>sure crit</small>' : p.critPct ? `<small>${p.critPct}% crit ${p.critDmg}</small>` : ''}${p.sure ? '<small>no answer</small>' : ''}</div>` : '';
+  const big = lk ? lk : p && p.dmg ? `<div class="dm">${p.dmg}${p.crit ? '<small>sure crit</small>' : p.sure ? '<small>no answer</small>' : ''}</div>` : '';
   return `<div class="card ${t.art} ${o.off ? 'off' : ''} ${o.live ? 'live' : ''} ${n < t.cost ? 'cheap' : ''} ${o.good ? 'n2' : o.why || o.warn ? 'n1' : ''}" ${o.attr || ''} data-u="${c.u}" data-id="${c.id}"><div class="pic" style="background-image:url(${artOf(c.id, at)})"></div><div class="co ${n > t.cost ? 'dear' : ''}">${n}</div>${n !== t.cost ? `<div class="was">was ${t.cost}</div>` : ''}${big}
   <div class="cn">${N(c.id, at)}${c.up ? '+' : ''}</div><div class="ty">${t.type}${!g && !ans && t.where !== '-' && t.where !== 'any' ? ` <i>${t.where}</i>` : ''}${N(c.id, at) !== t.name ? ` <u>(${t.name})</u>` : ''}</div><div class="tx">${line}${c.up && txt !== '-' ? `<span class="upl">+ ${esc(t.up)}</span>` : ''}</div><div class="help"></div>${o.why ? `<div class="whyno">${esc(o.why)}</div>` : o.good ? `<div class="whyno ok">${esc(o.good)}</div>` : o.warn ? `<div class="whyno warn">${esc(o.warn)}</div>` : ''}</div>`;
 }
@@ -145,7 +144,7 @@ function acts(s, f, opts, main, can, U) {
       s.f.A.t.buck ? 'he cannot stop it' : s.f.B.breath < 1 ? 'he has no breath to hold you' : `he can hold you: ${s.f.B.breath >= s.R.hardCost ? Math.min(95, s.R.hang + s.R.hard) : s.R.hang}% at most`);
   else if (s.clinch) h += B('break', 'Break free', 2 + f.dead, 'Out of the clinch, back to mid range.');
   else { const R3 = ['close', 'mid', 'long'], i = R3.indexOf(s.range); h += B('in', 'Step in', stepCost(s, 'A'), 'One range closer.', stepSays(s, f, 'in', i ? `to ${R3[i - 1]} range` : 'already close')) + B('out', 'Step out', stepCost(s, 'A'), 'One range back. Takedowns and most punches do not reach long range.', stepSays(s, f, 'out', i < 2 ? `to ${R3[i + 1]} range` : 'already long')); }
-  return `<div id="acts">${h}<button id="stop" class="${none ? 'next' : ''}" data-o="end" ${main ? '' : 'disabled'}>End turn<small class="${main && s.n < s.R.turns * 2 && (!f.breath || /TWICE/.test(endSays(s, 'A'))) ? 'warn' : ''}">${main ? endSays(s, 'A') : U.turn === 'B' ? 'his turn' : ''}</small></button></div>`;
+  return `<div id="acts">${h}<button id="stop" class="${none ? 'next' : ''}" data-o="end" ${main ? '' : 'disabled'}>End turn<small>${main ? `keep ${f.breath} breath to defend with` : U.turn === 'B' ? 'his turn' : ''}</small></button></div>`;
 }
 // a turn with nothing left to play says so, and why (owner S619, a hand of three answers and an Armbar he could not pay: "i can't play anything here")
 function nomove(s, f, opts) {

@@ -129,7 +129,7 @@ function aimCard(card) {
 function aimSays(a) {
   if (!a) return ''; const b = v.B, t = [];
   if (a.him.dmg) t.push(`If it lands: ${a.him.dmg} damage, he drops to ${Math.max(0, b.hp - a.him.dmg)}`); if (a.him.head && !s.ground) t.push(b.head + a.him.head >= s.R.kd ? `Head ${b.head + a.him.head} of ${s.R.kd}: HE GOES DOWN` : `Head ${b.head} to ${b.head + a.him.head} of ${s.R.kd}`);
-  if (a.lock) t.push(`Lock ${b.lock} to ${Math.min(s.R.lock, b.lock + a.lock)} of ${s.R.lock}`); t.push(`Leaves you ${a.me.breath} breath${!a.me.breath && s.n < s.R.turns * 2 ? ': no defence' : ''}`);
+  if (a.lock) t.push(`Lock ${b.lock} to ${Math.min(s.R.lock, b.lock + a.lock)} of ${s.R.lock}`); t.push(`Leaves you ${a.me.breath} breath`);
   return `<p class="do">${t.join('. ')}.</p>`;
 }
 // a finger has no pointer to hover with: the first touch stands the card up, the second plays it
@@ -146,9 +146,9 @@ $('#hud').addEventListener('click', ev => {
 });
 // every label printed on the card he points at, with what it means: read off the card itself, so the two cannot disagree
 function labels(c, T, up, card) {
-  const out = [...(up ? [['+ stronger', T.up]] : []), [T.type, LABEL[T.type]]], r = c.querySelector('.ty i'), D = [...c.querySelectorAll('.dm small')], n = c.querySelector('.co');
+  const out = [...(up ? [['+ stronger', T.up]] : []), [T.type, LABEL[T.type]]], r = c.querySelector('.ty i'), d = c.querySelector('.dm small'), n = c.querySelector('.co');
   if (r) out.push([r.textContent, RANGE(r.textContent)]);
-  for (const d of D) { const k = d.textContent, m = k.match(/^(\d+)% crit (\d+)$/); if (m) out.push([`${m[1]}% crit`, `Then it does ${m[2]}.`]); else if (LABEL[k]) out.push([k, LABEL[k]]); }
+  if (d && LABEL[d.textContent]) out.push([d.textContent, LABEL[d.textContent]]);
   // a price or a damage number that is not the one in the card's words says why (owner S618: "is headkick cost calculayted correctly ?")
   const cw = costWhy(s, 'A', card), dm = c.querySelector('.dm'), dw = dm ? dmgWhy(s, 'A', card) : [], cap = t => t[0].toUpperCase() + t.slice(1);
   if (cw.why.length && n) out.push([`${n.textContent} breath`, `Normally ${cw.base}. ` + cw.why.map(([k, t]) => `${cap(t)}: ${Math.abs(k)} ${k < 0 ? 'less' : 'more'}`).join('. ') + '.']);

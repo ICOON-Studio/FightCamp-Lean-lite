@@ -11,7 +11,7 @@ export const LABEL = {
   Answer: 'Played in HIS turn, to stop his attack. It stays in your hand when your turn ends.',
   Boost: 'Works the moment you play it. No Answer stops it.',
   Power: 'Played once a bout. It does not come back to your deck.',
-  'sure crit': 'If it lands it is certain to hit a quarter harder.',
+  'sure crit': 'This hit is certain to be a big one: half as much damage again.',
   'no answer': 'He cannot stop this one.' };
 // the same labels on HIS cards (his hand, shown by Read Him)
 export const LABEL_HIS = { Attack: 'Aimed at you. You may answer it.', Answer: 'He plays it in YOUR turn, to stop your attack. It stays in his hand.', Boost: 'Works the moment he plays it. You cannot answer it.', Power: 'Played once a bout. It does not come back to his deck.' };
@@ -33,7 +33,7 @@ export function words(e, me, names) {
       return { hold: `${S} pull${s} free${b}`, shot: `${tr} resist the takedown${h}${b}`, clinch: `${tr} push ${him} off${b}`, escape: `${tr} hold ${him} down${b}`, pass: `${tr} block ${him}${b}`, sweep: `${tr} keep ${his} balance${b}` }[e.kind] || `${S} cover${s} up (1 breath): 1 less damage.`; }
     case 'fooled': return e.trick ? `${S} went for the legs: the kick goes high.` : `${N(e.id)} was the wrong answer.`;
     case 'late': return `${N(e.id, e.at)} comes too late.`;
-    case 'hit': return e.dmg ? `${HIT(e)} lands: ${e.dmg} ${ZONE[e.zone]}${e.crit ? '. CRIT, a quarter harder' : ''}.` : e.zone === 'legs' ? `${HIT(e)} is taken on the shin: no damage.` : `${HIT(e)} lands on the guard: no damage.`;
+    case 'hit': return e.dmg ? `${HIT(e)} lands: ${e.dmg} ${ZONE[e.zone]}${e.crit ? '. CLEAN HIT, half as hard again' : ''}.` : e.zone === 'legs' ? `${HIT(e)} is taken on the shin: no damage.` : `${HIT(e)} lands on the guard: no damage.`;
     case 'hurt': return e.why === 'cut' ? `${mine ? 'Your' : 'His'} cut bleeds: ${e.n}.` : e.why === 'slam' ? `${S} hit${s} the mat: ${e.n} to the body.` : e.why === 'counter' ? `The counter lands: ${e.n} to the head.` : null;
     case 'stop': { if (!e.card && e.kind === 'escape') return `${S} stop${s} ${mine ? 'him' : 'you'} getting up${e.clean ? '. Clean: the turn is over' : ''}.`;   // S621: it read "You stop the getting up."
       const what = e.kind === 'elbow' && HIT(e) === 'The elbow' ? 'elbow' : e.card && e.kind !== 'pass' ? N(e.card, e.at) : KIND[e.kind]; return `${S} stop${s} the ${what}${e.clean ? '. Clean: the turn is over' : ''}.`; }

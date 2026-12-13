@@ -15,7 +15,6 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { newFight, act, actor, options, cost, blocked, where, coverCost, coverSays, stopPct, has, other, stepCost, getupCost, letupCost, handMax, R } from '../engine/fight.mjs';
 import { peek, trap } from '../engine/peek.mjs';
-import { endSays } from '../engine/why.mjs';
 import { words, N, HINT } from '../engine/words.mjs';
 import { TEXT, PERKS } from '../engine/cards_text.mjs';
 import { fighter, BUILDS } from '../engine/builds.mjs';
@@ -80,7 +79,7 @@ function card(s, w, c, mine) {
   const t = TEXT[c.id], at = where(s, w), txt = says(t, at), own = N(c.id, at) === t.name ? '' : ` (${t.name})`, out = { name: N(c.id, at) + (c.up ? '+' : '') + own, type: t.type, breath: cost(s, w, c), does: txt === '-' ? 'Nothing where you are now.' : txt + (c.up ? ` Stronger: ${t.up}` : '') };
   if (!mine) return out;
   if (s.phase === 'main' && s.turn === w) {
-    const p = peek(s, w, c), now = [p.dmg ? `${p.dmg} damage` : '', p.lock ? `Lock ${p.lockAt - p.lock} to ${p.lockAt} of ${s.R.lock}` : '', p.breath > 0 ? `+${p.breath} breath` : '', p.draw ? `draws ${p.draw}` : '', p.crit ? 'sure crit' : p.critPct ? `${p.critPct}% chance of a crit: ${p.critDmg} damage` : '', p.sure ? 'he cannot answer it' : ''].filter(Boolean);
+    const p = peek(s, w, c), now = [p.dmg ? `${p.dmg} damage` : '', p.lock ? `Lock ${p.lockAt - p.lock} to ${p.lockAt} of ${s.R.lock}` : '', p.breath > 0 ? `+${p.breath} breath` : '', p.draw ? `draws ${p.draw}` : '', p.crit ? 'sure crit' : '', p.sure ? 'he cannot answer it' : ''].filter(Boolean);
     if (t.type !== 'Answer') { out.now = now.join(', ') || null; out.cannot = blocked(s, w, c); out.warning = out.cannot ? null : trap(s, w, c); }
   }
   return out;
@@ -101,7 +100,7 @@ function say(s, w, o) {
     return o.k === 'cover' ? `${cn}, ${coverCost(s)} breath: ${cs}` : o.k === 'hard' ? `${hn}, ${s.R.hardCost} breath: ${hs}` : p.kind === 'feint' ? (p.buck ? 'Do nothing, keep your breath: you cannot stop him getting up this turn' : 'Stay still, keep your breath: you cannot answer his next punch') : `${tn || 'Take it'}, keep your breath`; }
   return { in: `Step in, ${stepCost(s, w)} breath: one range closer`, out: `Step out, ${stepCost(s, w)} breath: one range back`, break: `Break free of the clinch, ${2 + f.dead} breath: back to mid range`, uncradle: `Break the cradle, ${f.t.cradle} breath: you can play cards again`,
     letup: letupCost(s, w) ? `Tear free of his hold and stand up, ${letupCost(s, w)} breath` : 'Let him up, 0 breath: back to the feet at mid range', getup: `Get up, ${getupCost(s, w)} breath: ${f.t.buck ? 'he cannot stop it' : `he can try to hold you down (${s.R.hang}% for 1 breath, ${Math.min(95, s.R.hang + s.R.hard)}% for ${s.R.hardCost})`}`,
-    end: `End turn: ${endSays(s, w)}` }[o.k];
+    end: `End turn, keep ${f.breath} breath to defend with` }[o.k];
 }
 const LEAK = process.env.FIGHT2_LEAK === '1';   // the check's mutant: every seat is shown the waiting attack. check_server.mjs must then fail
 const oid = o => (o.u === undefined ? o.k : `${o.k}:${o.u}`);

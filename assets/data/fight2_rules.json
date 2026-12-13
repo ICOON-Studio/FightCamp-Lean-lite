@@ -46,9 +46,5 @@
   "pullCost": 1,
   "stopCard": 0,
   "resistBack": 0,
-  "tapHold": 1,
-  "swapFirst": 1,
-  "critMul": 125,
-  "sureMul": 0,
-  "bbjCap": 5
+  "tapHold": 1
 }
