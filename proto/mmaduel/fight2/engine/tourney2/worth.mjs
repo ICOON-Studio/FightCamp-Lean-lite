@@ -1,6 +1,9 @@
 // Step 5 prerequisite: runlab.mjs's worth throw-out rows, in its own worker lane (no stronger rows, no rewritten bench).
 import { ARTS, PLAIN, deckOf, mk, laneRows, stat, averageStats, args, save, pct, fmt, last, TEXT } from './common.mjs';
 
+export function normalize(rows) {
+  return rows.map(r => { const cards = r.cards.map(c => ({ ...c, bench: c.bench ?? Math.round(c.cells.reduce((a, x) => a + Math.round(x.rate), 0) / c.cells.length) })); cards.sort((a, b) => b.bench - a.bench || a.order - b.order); return { ...r, cards, order: cards.map(c => c.id) }; });
+}
 export function worthRows(styles = ARTS) {
   return styles.flatMap(me => {
     const base = deckOf(me), ids = [...new Set(base)];
@@ -13,8 +16,8 @@ export async function worth(n, opt = {}) {
   rows.forEach((r, i) => { const x = stat(data[i].map(s => ({ over: { w: s === 1 ? 'A' : s === 0 ? 'B' : null } }))); const key = `${r.me}:${r.name}`; if (!by.has(key)) by.set(key, []); by.get(key).push({ ...x, foe: r.him }); });
   return (opt.styles || ARTS).map(me => {
     const base = averageStats(by.get(`${me}:plain`));
-    const cards = [...new Set(deckOf(me))].map((id, order) => { const cells = by.get(`${me}:cut:${id}`), field = averageStats(cells); return { id, name: TEXT[id].name, order, field, delta: field.rate - base.rate, cells }; });
-    cards.sort((a, b) => b.delta - a.delta || a.order - b.order);
+    const cards = [...new Set(deckOf(me))].map((id, order) => { const cells = by.get(`${me}:cut:${id}`), field = averageStats(cells), bench = Math.round(cells.reduce((a, c) => a + Math.round(c.rate), 0) / cells.length); return { id, name: TEXT[id].name, order, field, bench, delta: field.rate - base.rate, cells }; });
+    cards.sort((a, b) => b.bench - a.bench || a.order - b.order);
     return { me, base, cells: by.get(`${me}:plain`), cards, order: cards.map(c => c.id) };
   });
 }

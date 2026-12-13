@@ -2,13 +2,13 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ARTS, BUILDS, GOOD, deckOf, laneRows, measure, averageStats, args, save, pct, fmt, last, HERE } from './common.mjs';
-import { worth } from './worth.mjs';
+import { worth, normalize } from './worth.mjs';
 
 export const SIZES = [9, 12, 15, 18];
 export async function ranking(n, opt = {}) {
-  if (opt.rank) return JSON.parse(await readFile(path.isAbsolute(opt.rank) ? opt.rank : path.join(HERE, opt.rank), 'utf8')).rows;
+  if (opt.rank) return normalize(JSON.parse(await readFile(path.isAbsolute(opt.rank) ? opt.rank : path.join(HERE, opt.rank), 'utf8')).rows);
   const file = path.join(HERE, 'results', `worth-${n === 10 ? 10 : 100}.json`);
-  try { return JSON.parse(await readFile(file, 'utf8')).rows; } catch { return worth(n === 10 ? 10 : 100, { ...opt, styles: opt.styles }); }
+  try { return normalize(JSON.parse(await readFile(file, 'utf8')).rows); } catch { return worth(n === 10 ? 10 : 100, { ...opt, styles: opt.styles }); }
 }
 export function deckAt(art, size, rank) {
   const base = [...deckOf(art), ...BUILDS[art].extra], d = [...base], cuts = [], adds = [];

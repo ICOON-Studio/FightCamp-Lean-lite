@@ -5,6 +5,7 @@ import { bout } from '../sim.mjs';
 import * as bots from '../bots.mjs';
 import { newRun, foe, man, result, take, spend, perk, ready, next, MIND, RANK, cutWhy } from '../run.mjs';
 import { ARTS, BASE, BUILDS, STATS, TEXT, PLAIN, rung, mk, laneRows, args, save, simple, fmt, pct, last, HERE } from './common.mjs';
+import { normalize } from './worth.mjs';
 
 export const POLICIES = ['first', 'dearest', 'cut'];
 export const MINDS = ['quick', 'think'];
@@ -13,9 +14,9 @@ const fallback = { box: 'read-him', kick: 'read-him', wres: 'underhook', bjj: 'r
 const cache = new Map();
 
 export async function ranking(n, opt = {}) {
-  if (opt.rank) return JSON.parse(await readFile(path.isAbsolute(opt.rank) ? opt.rank : path.join(HERE, opt.rank), 'utf8')).rows;
+  if (opt.rank) return normalize(JSON.parse(await readFile(path.isAbsolute(opt.rank) ? opt.rank : path.join(HERE, opt.rank), 'utf8')).rows);
   const file = path.join(HERE, 'results', `worth-${n === 10 ? 10 : 100}.json`);
-  try { return JSON.parse(await readFile(file, 'utf8')).rows; } catch { return null; }
+  try { return normalize(JSON.parse(await readFile(file, 'utf8')).rows); } catch { return null; }
 }
 function reward(r, policy, rank) {
   if (!r.owe?.card) return;
