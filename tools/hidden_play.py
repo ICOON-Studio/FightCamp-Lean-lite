@@ -10,7 +10,7 @@ driving our own windowed build by hand. Nothing reaches a monitor; the install f
   python tools/hidden_play.py alive | stop            stop = by PID, with its children
   python tools/hidden_play.py seq <step> [<step>...]  steps run in order:
       click:x,y  rclick:x,y  dclick:x,y  move:x,y  drag:x0,y0,x1,y1  wheel:x,y,notches (minus = down)
-      key:enter[,esc,...]  "text:Some words"  wait:seconds
+      key:enter[,esc,...]  down:w  up:w (a held key)  "text:Some words"  wait:seconds
       shot:name[,mode]     -> <dir>/name.png   (mode pw3 default; pw2, pw0, blt to compare)
       rec:name,seconds[,fps] -> <dir>/name.mp4 (silent; needs ffmpeg; `touch <dir>/rec_stop` ends it early)
 
@@ -308,6 +308,12 @@ def step(hwnd, out_dir, name, a, state):
             time.sleep(0.06)
             user32.PostMessageW(to, 0x0101, vk, 1 | (scan << 16) | (0xC0 << 24))
             time.sleep(0.06)
+    elif name in ("down", "up"):   # S626: a key HELD (a walk in the practice room): down:w wait:2 up:w, beside a `rec` in another seq
+        to = focused(hwnd, state.get("clicked"))
+        for k in a:
+            vk = VK.get(k.lower()) or (int(k, 16) if k.lower().startswith("0x") else ord(k.upper()))
+            scan = user32.MapVirtualKeyW(vk, 0)
+            user32.PostMessageW(to, 0x0100 if name == "down" else 0x0101, vk, 1 | (scan << 16) | (0 if name == "down" else 0xC0 << 24))
     elif name == "text":
         to = focused(hwnd, state.get("clicked"))
         for ch in a[0]:

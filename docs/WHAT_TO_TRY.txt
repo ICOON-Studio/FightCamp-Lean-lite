@@ -1,4 +1,16 @@
-FightCamp.exe v0.625.3 (13 Dec 2026) - what to try
+FightCamp.exe v0.626.0 (13 Dec 2026) - what to try
+
+PRACTICE, WALKING (your "he walks a small step every time, like a robot"): main menu, PRACTICE.
+1. Hold W, S, A or D. He keeps moving on the bounce, one foot landing as the other leaves, for as long as you hold. About twice as fast.
+2. Let go. He closes his feet into his stance.
+3. Two keys together: eight directions. Hold SHIFT: quicker.
+4. A / D: he goes round the other boxer and keeps the distance he started at.
+5. Throw a punch while you walk.
+6. The controls card leaves at your first move. H brings it back.
+7. Back into the ropes: both boxers stay in the picture on both cameras (V).
+TELL ME: too fast, too slow, or right? Does the stop feel late?
+
+--- v0.625.3 ---
 
 YOUR NOTES FROM TONIGHT:
 1. Opponent's hand (after Read Him): card count, DMG and BREATH columns.

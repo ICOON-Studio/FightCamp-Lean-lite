@@ -340,6 +340,7 @@ func _cameras() -> void:
 		var hands := ""
 		var knee_out := 0
 		var hidden_frames := 0
+		var missed := {}               # which of the five points left the picture, and how often
 		var hid_n := [0, 0, 0]         # his head, chest, hips hidden
 		for i in 1800:                     # 60 s
 			_play_frame(i)
@@ -367,6 +368,14 @@ func _cameras() -> void:
 					and _framed(_bone(0, "spine_04|Spine2|spine_05"), cam) and _framed(_hip(0), cam)
 			if not ok:
 				not_framed += 1
+				for q in [["him head", _bone(1, "Head")], ["him foot", _foot(1)], ["you head", _bone(0, "Head")], ["you chest", _bone(0, "spine_04|Spine2|spine_05")], ["you hips", _hip(0)]]:
+					if not _framed(q[1], cam):
+						missed[q[0]] = int(missed.get(q[0], 0)) + 1
+				if OS.get_cmdline_user_args().has("miss") and not_framed % 12 == 1:
+					var pa: Vector3 = (fp.ring.boxers[0]["node"] as Node3D).position
+					var pb: Vector3 = (fp.ring.boxers[1]["node"] as Node3D).position
+					print("CAMMISS %s %.1f s gap %.2f you (%.2f %.2f) him (%.2f %.2f) lens (%.2f %.2f) fov %.0f %s" % [m, i / 30.0, _gap(), pa.x, pa.z, pb.x, pb.z, p.x, p.z, cam.fov,
+						" ".join([["hh", _bone(1, "Head")], ["hf", _foot(1)], ["yh", _bone(0, "Head")], ["yc", _bone(0, "spine_04|Spine2|spine_05")], ["yp", _hip(0)]].filter(func(q): return not _framed(q[1], cam)).map(func(q): return q[0]))])
 				if hands == "":
 					hands = "first miss at %.1f s (lens %.2f %.2f %.2f)" % [i / 30.0, p.x, p.y, p.z]
 			if not _framed(_knee(0), cam):
@@ -382,7 +391,7 @@ func _cameras() -> void:
 				hidden_frames += 1
 		var clear := 100.0 * float(frames - hidden_frames) / maxf(float(frames), 1.0)
 		print("CAMERA %s 60 s: %d frames, not framed %d (his hips are the gate; his knee out %d), lens inside a man %d, outside the ropes %d, worst swing %.0f deg/s, nearest a man %.2f m%s" % [
-			m, frames, not_framed, knee_out, in_man, out_ropes, swing, worst_gap, ("  " + hands) if hands != "" else ""])
+			m, frames, not_framed, knee_out, in_man, out_ropes, swing, worst_gap, ("  " + hands + "  " + str(missed)) if hands != "" else ""])
 		print("CAMERA %s OCCLUSION: the man he faces is behind his own body in %d of %d frames (%.1f%% clear; head %d, chest %d, hips %d)" % [
 			m, hidden_frames, frames, clear, hid_n[0], hid_n[1], hid_n[2]])
 		if clear < 100.0 * (1.0 - OCC_BAR):
@@ -573,6 +582,7 @@ func _slide() -> void:
 			Input.action_release(str(k))
 		await _frames(20)
 		var run_slides := _step_slides(rec)
+		print("SLIDE run %s: %s mm" % ["+".join(run) if not run.is_empty() else "punch", " ".join(run_slides.map(func(s): return "%.0f" % (s * 1000.0)))])
 		if run.has("fp_quick"):
 			named["loose"].append_array(run_slides)
 		elif run.has("fp_left") or run.has("fp_right"):
@@ -622,6 +632,23 @@ func _step_slides(r: Array) -> Array:
 			for k in 2:
 				own[k] = minf(own[k], (f["b"][k] as Vector3).y)
 		var worst := 0.0
+		if str(r[i]["clip"]).begins_with("mv_"):   # PRACTICE3: one take is many steps - each time a foot is down is one
+			for k in 2:
+				var m := 0.0
+				var on := false
+				for f in range(maxi(i + 1, 3), j):
+					var d: Vector3 = r[f]["b"][k] - r[f - 1]["b"][k]
+					if range(f - 3, f + 1).all(func(q): return (r[q]["b"][k] as Vector3).y - own[k] < PLANT_M):
+						m += Vector2(d.x, d.z).length()
+						on = true
+					elif on:
+						out.append(m)
+						m = 0.0
+						on = false
+				if on:
+					out.append(m)
+			i = j
+			continue
 		for k in 2:
 			var m := 0.0
 			for f in range(maxi(i + 1, 3), j):

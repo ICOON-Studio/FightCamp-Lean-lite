@@ -44,7 +44,7 @@ func build(main: Node) -> void:
 	var items: Array = [line]
 	items.append(_item("Fight2", "PUNCHER'S CHANCE - THE NEW FIGHT", "four styles, a run of four bouts: breath, answers, the Lock", true, func(): main.add_child(load("res://scenes/fight2/Fight2.tscn").instantiate()), 1120.0))   # FIGHT2PORT3B (S621): the web page's TEST 3.4 in the game; Back on its fighter screen frees it
 	items.append(_item("PunchersChance", "PUNCHER'S CHANCE", "the fight: read him, answer him, land the one that counts", true, func(): main.add_child(load("res://scenes/mmaduel/PunchersChance.tscn").instantiate())))   # MMAPORT4: opens its front end (intro, menu, settings, the Gauntlet); MMAPORT3: the page in the game; BACK on its pick screen frees it
-	items.append(_item("FreePlay", "FREE PLAY", "the practice room: a sparring dummy, every punch and slip on a key", false, func(): load("res://scripts/freeplay/FreePlay.gd").open(main, {"room": "practice"})))   # FREEPLAY1: ESC frees it; PRACTICE1: the practice room
+	items.append(_item("FreePlay", "PRACTICE", "the practice room: a sparring dummy, every punch and slip on a key", false, func(): load("res://scripts/freeplay/FreePlay.gd").open(main, {"room": "practice"})))   # FREEPLAY1: ESC frees it; PRACTICE1: the practice room
 	var shelf := UI.label("SHELVED - THE OLD CARD FIGHT AND THE GYM CAREER", 18, UI.FG, "bold")   # S607 owner: "we stick to the latest design" - Puncher's Chance is the fight
 	shelf.name = "Shelved"
 	shelf.modulate.a = 0.7

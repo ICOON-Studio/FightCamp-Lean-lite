@@ -71,6 +71,7 @@ func _bone(names: String) -> int:
 func use_set(moves: Dictionary) -> void:
 	boxer = SetBoxer.new(ring, ring.boxers[0], ring.bag)
 	boxer.moves = moves
+	boxer.walks = false   # S626: this ruler reads single step takes; the continuous walk is tests/practice3_walk_test.gd
 	boxer.quiet = true
 	ring.boxer = boxer
 	place(node.position)

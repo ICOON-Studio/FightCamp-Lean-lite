@@ -291,6 +291,10 @@ func _lens(delta: float) -> void:
 	if real_d < want_d - 0.01:
 		fov = clampf(rad_to_deg(2.0 * atan(tan(deg_to_rad(CAM_FOV) * 0.5) * want_d / maxf(real_d, 0.35))), CAM_FOV, CAM_FOV_WIDE)
 	var look := _cam_mid + Vector3(0, LOOK_Y, 0)
+	if lens != null and boxers.size() > 1:   # both men stay in the picture when the ropes hold the lens (FreeLens.keep_in)
+		var fit: Array = lens.keep_in(pos, look, fov, [lens._spot(self, 0, lens.HEAD), lens._spot(self, 0, lens.HIPS), lens._spot(self, 1, lens.HEAD), lens._spot(self, 1, lens.FEET)], lens.shape(camera))
+		look = fit[0]
+		fov = fit[1]
 	(camera as Node).call("film", pos, look, fov, 0.0)
 	if with_picture:
 		camera.call("clear_view", _ring_side, (boxers[0]["node"] as Node3D).global_position, _mark_at(), delta)

@@ -8,6 +8,7 @@ extends SceneTree
 ##   SLIDE - the standing foot's world speed inside the steps (tools/walk_split.gd "steps", p95 m/s): gate 0.287 (WALK2).
 ## Prints ORDER <dir> lag_p95=<m> lag_max=<m> slide_steps_p95=<m/s> and FRAMEORDER failures=N, quits 1 on a failure.
 ##   python ops/Tools/godot_slot.py run --who WALK3 -- <godot> --headless --audio-driver Dummy --fixed-fps 30 --path . --script res://tests/freeplay_frame_order_test.gd
+## FIXED_FPS 30 (tools/run_tests.sh reads this)
 ## (--fixed-fps 30: the ruler pairs frames 1/30 s apart; a free-running clock would read no slide at all)
 
 const Ruler := preload("res://tools/walk_ruler.gd")
@@ -31,6 +32,8 @@ func _initialize() -> void:
 	await process_frame   # the root in the tree before the ring is built (else !is_inside_tree on its first transforms)
 	ruler = Ruler.new(self)
 	ruler.use_set(SET)
+	ruler.boxer.walks = false     # S626: the single step takes (a punch's step in still plays them); the walk: tests/practice3_walk_test.gd
+	ruler.boxer.anchored = false  # the order alone: since S604 the planted ball moves the body off the root path on purpose
 	ruler.skel.skeleton_updated.connect(_drawn)
 	print("ORDER ring process_priority=%d" % ruler.ring.process_priority)
 	for dir in SET:

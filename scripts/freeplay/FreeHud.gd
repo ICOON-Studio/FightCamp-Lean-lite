@@ -13,6 +13,7 @@ var play: Control
 var counter: Label
 var card: PanelContainer
 var _card_left := CARD_S
+var _by_itself := true       # the card came up with the room (not on H): it leaves at his first move (S626: it stood over the legs he was walking)
 var dummy_line: Label
 var note: Label
 var _note_left := 0.0
@@ -103,6 +104,7 @@ func _box() -> StyleBox:
 
 func toggle_card() -> void:
 	card.visible = not card.visible
+	_by_itself = false
 	card.modulate.a = 1.0
 	_card_left = CARD_S if card.visible else 0.0
 
@@ -130,6 +132,11 @@ func _process(delta: float) -> void:
 	_note_left -= delta
 	if note != null and _note_left <= 0.0:
 		note.text = ""
+	if _by_itself and card.visible and play != null and play.get("ring") != null and play.ring.get("boxer") != null \
+			and str(play.ring.boxer.take.get("kind", "")) in ["step", "punch", "dodge", "block"]:
+		_by_itself = false
+		_card_left = minf(_card_left, 0.6)
+		flash("H  Controls")
 	if card.visible and _card_left > 0.0:
 		_card_left -= delta
 		if _card_left <= 0.6:

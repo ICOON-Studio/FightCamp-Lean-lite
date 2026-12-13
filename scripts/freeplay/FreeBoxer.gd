@@ -21,6 +21,7 @@ const K := preload("res://scripts/freeplay/FreeKeys.gd")
 const FreeBag := preload("res://scripts/freeplay/FreeBag.gd")
 const FreeFeet := preload("res://scripts/freeplay/FreeFeet.gd")
 const FreeReach := preload("res://scripts/freeplay/FreeReach.gd")
+const FreeWalk := preload("res://scripts/freeplay/FreeWalk.gd")   # PRACTICE3: a held key is one continuous walk
 
 const DB := "res://assets/data/clip_db.json"
 const FOOT_DB := "res://assets/data/foot_db.json"   # each step take's foot-move window (move_s) and travel
@@ -92,6 +93,9 @@ const PUNCH_STEP_SPEED := 1.4 # a step in a punch takes is played this much quic
 ## Without that it fought the walk and the key did not go where the picture said.
 const CIRCLE_M := 0.10
 var circle_gap := -1.0
+var seamless := false         # the next take is cut to begin where this one is (the parts of a walk): nothing to blend
+var aim_off := 0.0             # rad his chest is held off the line to his mark (FreeWalk steers a circle with it)
+var walks := false             # the mv_* walk takes are on this body (FreeWalk); false = the old single steps
 var circle_fixes := 0         # steps taken to bring a drifting circle back (probes and tests read it)
 
 
@@ -110,6 +114,7 @@ func _init(r: Node3D, b: Dictionary, the_bag: Node3D) -> void:
 		rows[c] = K.EXTRA_ROWS[c]
 	scale_k = FreeFeet.leg_scale(skel)
 	FreeFeet.bake_diagonals(ap, steps)
+	walks = FreeWalk.load_into(b)
 	skel.skeleton_updated.connect(_drawn)
 
 
@@ -258,8 +263,10 @@ func _play(clip: String, kind: String, action: String, join: Vector2 = Vector2.Z
 	# planted feet 6-7 mm and back over the cut, tools/walk6_foot.gd; the take meets itself within 1.3 mm).
 	var own := kind in ["step", "wait"] and str(take.get("clip", "")) == clip and str(take.get("kind", "")) == kind \
 			and (_at() if str(ap.current_animation) != "" else 99.0) >= float((steps.get(clip, {}).get("move_s", [0.0, 0.0]) as Array)[1]) - 0.002
+	own = own or seamless
 	if kind != "step":
 		pending = ""   # a punch waiting behind a step in: any take that is not that step drops it
+		aim_off = 0.0
 	_settle()
 	if str(ap.current_animation) == clip:
 		ap.stop()
@@ -308,6 +315,8 @@ func _guard_up() -> void:
 
 func finished() -> void:
 	var kind := str(take.get("kind", ""))
+	if FreeWalk.finished(self):
+		return
 	if kind == "tool":   # the takes panel holds him (FreeTakesPanel loops or stops it)
 		return
 	var clip := str(take.get("clip", ""))
@@ -338,6 +347,8 @@ func _next() -> bool:
 	if bool(held.get("fp_guard", false)):
 		_guard_up()
 		return true
+	if walks:
+		return FreeWalk.start(self, FreeWalk.wanted(self))
 	var quick := bool(held.get("fp_quick", false))
 	var keys := held.duplicate()
 	var keep := float(bag.get("keep_m")) if bag.get("keep_m") != null else 0.42
@@ -454,7 +465,9 @@ func tick(delta: float) -> void:
 	elif kind == "guard" and bool(held.get("fp_guard", false)):
 		_guard_up()
 	# a step key still down when this step's feet have landed (foot_db move_s[1]): the next step now, not after the settle
-	if kind == "step" and ap.current_animation_position >= float((steps.get(str(take.get("clip", "")), {}).get("move_s", [0.0, 99.0]) as Array)[1]):
+	if FreeWalk.on(self):
+		FreeWalk.tick(self)
+	elif kind == "step" and ap.current_animation_position >= float((steps.get(str(take.get("clip", "")), {}).get("move_s", [0.0, 99.0]) as Array)[1]):
 		if pending != "":
 			_fire_pending()   # the step in a punch needed took a step: the punch goes now (its band is under the glove)
 		else:
@@ -527,7 +540,7 @@ func _turn(delta: float) -> void:
 	if to.length() < 0.05 or delta <= 0.0:
 		return
 	var down := FreeFeet.planted_balls(skel, feet)
-	var yaw := atan2(to.x, to.z)
+	var yaw := atan2(to.x, to.z) + aim_off
 	var was := node.rotation.y
 	var want := lerp_angle(was, yaw, 1.0 - exp(-delta / FACE_S))
 	var dy := clampf(angle_difference(was, want), -FACE_MAX_RPS * delta, FACE_MAX_RPS * delta)

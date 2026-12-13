@@ -166,7 +166,9 @@ func drive(ring: Node3D, delta: float) -> bool:
 		_pos = _pos.lerp(want, k)
 		_look = _look.lerp(look, k)
 	_pos = _clear(_pos, a, b)
-	var dir := _look - _pos
+	var fit := keep_in(_pos, _look, fov_a, [_spot(ring, 1, HEAD), _spot(ring, 1, FEET), _spot(ring, 0, HEAD), _spot(ring, 0, HIPS)], shape(cam))
+	var fov: float = fit[1]
+	var dir: Vector3 = fit[0] - _pos
 	dir = dir.normalized() if dir.length() > 0.01 else Vector3.FORWARD
 	if _dir != Vector3.ZERO:      # never a swing quicker than SWING_MAX_DPS
 		var ang := _dir.angle_to(dir)
@@ -174,11 +176,67 @@ func drive(ring: Node3D, delta: float) -> bool:
 		if ang > cap:
 			dir = _dir.slerp(dir, cap / ang).normalized()
 	_dir = dir
-	_look = _pos + dir * 2.0
-	cam.call("film", _pos, _look, fov_a, 0.0)
+	cam.call("film", _pos, _pos + dir * 2.0, fov, 0.0)
 	if bool(ring.get("with_picture")):
 		cam.call("clear_view", ring.get("_ring_side"), a, b, delta)
 	return true
+
+
+## PRACTICE3 (S626): THE ROPES PIN THE LENS, THE MEN DO NOT STOP THERE. He walks at 0.9 m a second now and backs into the ropes
+## inside two seconds: the lens, held inside them, went on aiming where it would have aimed from further back and lost him
+## (150 of 1800 frames on A, 138 on B). It turns by just what is missing to have every point in the picture, and widens
+## when they are further apart than the picture is. [look, fov]. Nothing changes while all of them are inside.
+const HEAD := "Head"
+const HIPS := "Hips|pelvis"
+const FEET := "LeftToes|ball_l"
+const KEEP_IN_DEG := 4.0
+const KEEP_FOV_MAX := 84.0
+
+
+static func keep_in(pos: Vector3, look: Vector3, fov: float, pts: Array, aspect := 16.0 / 9.0) -> Array:
+	var to := look - pos
+	var yaw := atan2(to.x, to.z)
+	var pitch := atan2(to.y, Vector2(to.x, to.z).length())
+	for _pass in 2:
+		var hv := deg_to_rad(fov * 0.5 - KEEP_IN_DEG)
+		var hh := atan(tan(deg_to_rad(fov * 0.5)) * aspect) - deg_to_rad(KEEP_IN_DEG)
+		var y := Vector2(INF, -INF)
+		var v := Vector2(INF, -INF)
+		for p in pts:
+			var d: Vector3 = p - pos
+			var a := angle_difference(yaw, atan2(d.x, d.z))
+			# the height is read along the lens (a point off to the side stands higher in a flat picture)
+			var e := atan2(d.y, maxf(0.05, Vector2(d.x, d.z).length() * cos(a))) - pitch
+			y = Vector2(minf(y.x, a), maxf(y.y, a))
+			v = Vector2(minf(v.x, e), maxf(v.y, e))
+		var need := maxf(atan(tan((y.y - y.x) * 0.5) / aspect), (v.y - v.x) * 0.5)
+		fov = clampf(rad_to_deg(need) * 2.0 + 2.0 * KEEP_IN_DEG, fov, KEEP_FOV_MAX) if need > hv or (y.y - y.x) * 0.5 > hh else fov
+		hv = deg_to_rad(fov * 0.5 - KEEP_IN_DEG)
+		hh = atan(tan(deg_to_rad(fov * 0.5)) * aspect) - deg_to_rad(KEEP_IN_DEG)
+		yaw += _shift(y, hh)
+		pitch += _shift(v, hv)
+	return [pos + Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch)) * maxf(0.5, to.length()), fov]
+
+
+## Width over height of the picture the lens fills.
+static func shape(cam: Camera3D) -> float:
+	var s := cam.get_viewport().get_visible_rect().size
+	return s.x / maxf(1.0, s.y)
+
+
+## The least turn that brings lo..hi inside -half..half (their middle when they are wider than it).
+static func _shift(r: Vector2, half: float) -> float:
+	if r.y - r.x > 2.0 * half:
+		return (r.x + r.y) * 0.5
+	return r.y - half if r.y > half else (r.x + half if r.x < -half else 0.0)
+
+
+func _spot(ring: Node3D, i: int, names: String) -> Vector3:
+	if ring.boxers.size() <= i:
+		return _place(ring, i) + Vector3.UP * (1.7 if names == HEAD else 0.9 if names == HIPS else 0.1)
+	var skel: Skeleton3D = ring.boxers[i]["skel"]
+	var id := FreeFeet.bone(skel, names)
+	return skel.global_transform * skel.get_bone_global_pose(id).origin if id >= 0 else _place(ring, i)
 
 
 ## Where a man stands: boxer j, or - free play has one boxer and a bag - what he is working on.
