@@ -46,6 +46,10 @@ static func mix(r: Dictionary, a: Array) -> Array:
 	return a
 
 
+static func _step(k: String) -> int:
+	return 3 if k == "power" else 4 if k == "iq" else 2
+
+
 ## run.mjs rung(art, i): a man of this art after i wins, grown the way the test fighter was.
 static func rung(art: String, i: int) -> Dictionary:
 	var builds: Dictionary = data().get("BUILDS", {})
@@ -56,10 +60,14 @@ static func rung(art: String, i: int) -> Dictionary:
 	var perk_at: int = int(data().get("PERK_AT", 3))
 	var seq: Array = []
 	var battrs: Dictionary = b.get("attrs", {})
-	for n in maxpt:
-		for k in stats:
-			if int(battrs.get(k, 0)) > n:
-				seq.append(k)
+	# S622: points pay in steps (power every 3, fight IQ every 4, the others every 2): whole steps first, the cheapest first, then the rest
+	for pass_n in maxpt:
+		for z in [2, 3, 4]:
+			for k in stats:
+				if _step(k) == z and int(battrs.get(k, 0)) / z > pass_n:
+					for j in z: seq.append(k)
+	for k in stats:
+		for j in int(battrs.get(k, 0)) % _step(k): seq.append(k)
 	var attrs: Dictionary = {}
 	for k in seq.slice(0, pts * i):
 		attrs[k] = int(attrs.get(k, 0)) + 1

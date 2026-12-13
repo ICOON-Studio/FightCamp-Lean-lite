@@ -107,19 +107,6 @@
    "brief": "docs/fight2/LEAGUE_S622.md",
    "note": "S622: rounds 2 and 3 saved in docs/tourney2/bench; the laptop's clone follows the code-only mirror (python ops/Tools/lite_mirror.py push after an engine change)"
   },
-  "F2LAYOUT1": {
-   "id": "F2LAYOUT1",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c11 of S622, worktree E:/FightCamp/wt/f2layout1, branch f2layout1)",
-   "worktree": "E:/FightCamp/wt/f2layout1",
-   "branch": "f2layout1",
-   "started": "2026-12-13T06:28",
-   "eta": "2-4 h",
-   "title": "The new fight's page in your new layout: the fight fills the screen, every panel on an edge, our holo beside each bar, nothing overlapping (your 'build it but some things may need rearranging')",
-   "brief": "ops/research/TASK_F2LAYOUT1.md",
-   "note": "S622: collected and merged (9c2a7948c), TEST 3.6 published: layout_check 33 states 0 overlaps at 1920x1080 and 812x375; docs/F2LAYOUT1_RESULT.md"
-  },
   "F2LAYOUT2": {
    "id": "F2LAYOUT2",
    "status": "running",
@@ -132,6 +119,17 @@
    "title": "The same new layout in the .exe: the 3D cage fills the window, panels on the edges, our holo beside each bar, nothing overlapping - the page of TEST 3.6 is the spec",
    "brief": "ops/research/TASK_F2LAYOUT2.md",
    "note": "S622: collect when it prints F2LAYOUT2 DONE - run fight2_screen_test + fight2_beats_test here, open docs/f2layout2 stills beside docs/f2layout1, the films; merge by diff; sh tools/export.sh; play the .exe on the hidden desktop (tools/hidden_play.py); WHAT_TO_TRY. Relaunch: E:/FightCamp/wt_tmp/launch/launch_F2LAYOUT2.ps1"
+  },
+  "FIGHT2LEAGUE4": {
+   "id": "FIGHT2LEAGUE4",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 and Sonnet 5.5 console workers (tabs c15, c16 of S622), Antigravity (free; background run, folder E:/FightCamp/wt/L3_AGY), Ziva (free; her chat, editor on the hidden desktop) on the match server (tab c14, TEST 3.7's rules)",
+   "started": "2026-12-13T08:05",
+   "eta": "1-2 h",
+   "title": "The third agents' league, under TEST 3.7's rules (Resist hard 2, a paid Pull Guard, only an answerable hold taps): do the agents still run out of breath, does the ground still win?",
+   "brief": "ops/research/TASK_FIGHT2LEAGUE4.md",
+   "note": "S622: results proto/mmaduel/fight2/site/data/matches.jsonl under rules {hardCost 2, pullLock 1, pullCost 1, tapHold 1}; reviews ops/research/agent_league/fight2c/ (Agy's in its folder: copy and commit). Table: FIGHT2_RULES='{\"hardCost\":2,\"pullLock\":1,\"pullCost\":1,\"tapHold\":1}' FIGHT2_LEAGUE_FILE=LEAGUE3.md node proto/mmaduel/fight2/site/league.mjs table Opus Sonnet Agy Ziva. Takedown answers: the replay script pattern in docs/tourney2/bench/round6_drain_bot.txt. Ziva's editor: python tools/hidden_play.py --dir=E:/FightCamp/tmp/hidden_play_ziva stop when she is done"
   }
  },
  "codex_budget": {

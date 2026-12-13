@@ -94,7 +94,11 @@ func _once_card_is_gone() -> void:
 
 func _lock_taps() -> void:
 	var state: Dictionary = _new_state()
-	Fight.add_lock(state,"B",6,"unit")
+	# S622 tapHold: anything but a hold he could answer stops one short of the tap
+	var short: Dictionary = _new_state()
+	Fight.add_lock(short,"B",6,"angle")
+	_check(short.f.B.lock == 5 and short.over == null, "only a hold lands the last point")
+	Fight.add_lock(state,"B",6,"hold")
 	_check(state.f.B.lock == 6, "Lock reaches six")
 	_check(state.over != null and state.over.w == "A" and state.over.how == "tap", "Lock six ends bout by tap")
 

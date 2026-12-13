@@ -148,9 +148,12 @@ static func on_stop(id: String, s: Dictionary, w: String, p: Dictionary) -> void
 		var f: Dictionary = s.f[w]
 		for i in f.hand.size():
 			if f.hand[i].id == "pull-guard":
+				var pay: int = F2Fight.num(s.R, "pullCost")   # S622: the pulled guard is paid for, and starts at pullLock
+				if int(f.breath) < pay: return
+				if pay != 0: F2Fight.gain(s,w,-pay,"card")
 				var c: Dictionary = f.hand[i]; f.hand.remove_at(i); f.disc.append(c)
 				F2Fight.logev(s,{"t":"pull","w":w}); F2Fight.down(s,F2Fight.other(w),"guard","pull")
-				F2Fight.add_lock(s,F2Fight.other(w),3 if c.up else 2,"pull")
+				F2Fight.add_lock(s,F2Fight.other(w),F2Fight.num(s.R, "pullLock") + (1 if c.up else 0),"pull")
 				if s.over == null: F2Fight.draw(s,w,2)
 				return
 	elif id == "armbar" and p.kind == "hold": s.f[w].t.free_triangle = true

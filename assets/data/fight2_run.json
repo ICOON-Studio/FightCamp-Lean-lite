@@ -114,8 +114,8 @@
     "box": {
       "extra": [
         "uppercut",
-        "liver-shot",
-        "overhand"
+        "overhand",
+        "liver-shot"
       ],
       "attrs": {
         "power": 0,
@@ -144,8 +144,8 @@
     "kick": {
       "extra": [
         "question-mark-kick",
-        "superman-punch",
-        "second-wind"
+        "second-wind",
+        "superman-punch"
       ],
       "attrs": {
         "power": 3,

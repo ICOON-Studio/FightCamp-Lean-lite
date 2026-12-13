@@ -75,7 +75,7 @@ function finish(M) {
 const POWERS = { hips: 'Heavy Hips', rubber: 'Rubber Guard', shins: 'Conditioned Shins', trick: 'Old Trick' };
 const HOW = { ko: 'by knockout', body: 'by a body shot', legs: 'on leg kicks', tap: 'by submission', points: 'on points', draw: 'a draw' };
 function card(s, w, c, mine) {
-  const t = TEXT[c.id], at = where(s, w), txt = says(t, at), out = { name: N(c.id, at) + (c.up ? '+' : ''), type: t.type, breath: cost(s, w, c), does: txt === '-' ? 'Nothing where you are now.' : txt + (c.up ? ` Stronger: ${t.up}` : '') };
+  const t = TEXT[c.id], at = where(s, w), txt = says(t, at), own = N(c.id, at) === t.name ? '' : ` (${t.name})`, out = { name: N(c.id, at) + (c.up ? '+' : '') + own, type: t.type, breath: cost(s, w, c), does: txt === '-' ? 'Nothing where you are now.' : txt + (c.up ? ` Stronger: ${t.up}` : '') };
   if (!mine) return out;
   if (s.phase === 'main' && s.turn === w) {
     const p = peek(s, w, c), now = [p.dmg ? `${p.dmg} damage` : '', p.lock ? `Lock ${p.lockAt - p.lock} to ${p.lockAt} of ${s.R.lock}` : '', p.breath > 0 ? `+${p.breath} breath` : '', p.draw ? `draws ${p.draw}` : '', p.crit ? 'sure crit' : '', p.sure ? 'he cannot answer it' : ''].filter(Boolean);
@@ -92,7 +92,7 @@ function say(s, w, o) {
   const f = s.f[w], src = u => ['hand', 'disc', 'pile'].map(k => f[k].find(c => c.u === u)).find(Boolean), at = where(s, w), p = s.pend;
   if (o.k === 'card') { const c = src(o.u), x = card(s, w, c, true); return `Play ${x.name}, ${x.breath} breath: ${x.does}${x.now ? ` [now: ${x.now}]` : ''}${x.warning ? ` WARNING: ${x.warning}` : ''}`; }
   if (o.k === 'answer') { const c = src(o.u); return `Answer with ${N(c.id, at)}${c.up ? '+' : ''}, ${cost(s, w, c)} breath: ${says(TEXT[c.id], at)}`; }
-  if (o.k === 'pick') { const c = src(o.u), t = says(TEXT[c.id], at); return `${p.kind === 'throw' ? 'Throw away' : 'Take'} ${N(c.id, at)}${c.up ? '+' : ''}: ${t === '-' ? `nothing where you are now (on the feet: ${TEXT[c.id].feet})` : t}`; }
+  if (o.k === 'pick') { const c = src(o.u), t = says(TEXT[c.id], at); return `${p.kind === 'throw' ? 'Throw away' : 'Take'} ${N(c.id, at)}${c.up ? '+' : ''}${N(c.id, at) === TEXT[c.id].name ? '' : ` (${TEXT[c.id].name})`}: ${t === '-' ? `nothing where you are now (on the feet: ${TEXT[c.id].feet})` : t}`; }
   if (o.k === 'done') return 'Done: draw as many as you threw away';
   if (o.k === 'pay') return p.buck ? `Ride it out, ${p.pay} breath: you keep your balance` : `React to the feint, ${p.pay} breath: you can still answer his next punch`;
   if (o.k === 'cover' || o.k === 'hard' || o.k === 'take') { const [cn, cs, hn, hs, tn] = coverSays(s);

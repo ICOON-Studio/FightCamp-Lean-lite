@@ -155,7 +155,9 @@ static func add_lock(s: Dictionary, on: String, n: int, why: String) -> void:
 		by.t.double = 1
 		n *= 2
 	var before: int = int(f.lock)
-	f.lock = clampi(before + n, 0, int(s.R.lock))
+	# S622 tapHold: only a hold he could answer may bring the Lock to the tap; Angle, Rubber Guard and a pulled guard stop one short
+	var cap: int = maxi(before, int(s.R.lock) - 1) if num(s.R, "tapHold") != 0 and why != "hold" else int(s.R.lock)
+	f.lock = clampi(before + n, 0, cap)
 	if f.lock != before or less != 0:
 		logev(s, {"t":"lock","w":on,"n":int(f.lock) - before,"at":f.lock,"why":why} if less == 0 else {"t":"lock","w":on,"n":int(f.lock) - before,"at":f.lock,"why":why,"less":less})
 	if f.lock > before and int(s.R.lockScore) != 0:

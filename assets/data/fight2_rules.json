@@ -13,7 +13,7 @@
   "fightShot": 40,
   "hang": 50,
   "hard": 30,
-  "hardCost": 3,
+  "hardCost": 2,
   "slowStart": 1,
   "fresh": 1,
   "worse": 1,
@@ -38,5 +38,13 @@
   "catch": 1,
   "tripPull": 1,
   "minNew": 4,
-  "hipsLock": 1
+  "hipsLock": 1,
+  "lockTurn": 0,
+  "chainPay": 2,
+  "slBack": 0,
+  "pullLock": 1,
+  "pullCost": 1,
+  "stopCard": 0,
+  "resistBack": 0,
+  "tapHold": 1
 }
