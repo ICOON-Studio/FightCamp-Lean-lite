@@ -11745,8 +11745,26 @@
       "answer": "for now rewards only and will see later how it goes",
       "note": null,
       "answered_at": "2026-12-12T22:13:33Z",
-      "seen_by_claude": false,
+      "seen_by_claude": true,
       "comment_only": true
+    },
+    {
+      "id": "Q-S294-471",
+      "asked": "2026-12-13T01:13:52.373019+00:00",
+      "session": "S294",
+      "text": "New fight screen layout: the cage fills the screen, panels at the edges. Build the game screen this way?",
+      "options": [
+        "Yes, build it",
+        "Bigger still",
+        "No, I will mark it"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-471_0_turn.png"
+      ],
+      "answer": null,
+      "note": null,
+      "answered_at": null,
+      "seen_by_claude": false
     }
   ]
 }

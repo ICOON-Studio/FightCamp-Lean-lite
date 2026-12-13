@@ -1,0 +1,18 @@
+TOURNEY2 bench round 2, laptop Impact (session "Test"), 13 Dec 2026, 1b: the 12-cell matrix with the tap at 7 Lock.
+SHORT=1 LANES=10 node matrix.mjs 100 '{"lock":7}' all both (control '{}'); 100 bouts a cell, 1,200 a run; 0.95 minutes.
+Population: the six pairings, plain and level 4; both think; sides swapped; same seeds as the control. A = first named.
+level  pair        control -> lock7   delta
+plain  box-wres    59 -> 59     0
+plain  kick-box    55 -> 55     0
+plain  kick-wres   41 -> 41     0
+plain  bjj-box     63 -> 47   -16
+plain  bjj-wres    53 -> 45    -8
+plain  kick-bjj    54 -> 54     0
+L4     box-wres    55 -> 55     0
+L4     kick-box    46 -> 46     0
+L4     kick-wres   55 -> 55     0
+L4     bjj-box     57 -> 49    -8
+L4     bjj-wres    62 -> 63    +1
+L4     kick-bjj    49 -> 61   +12
+READ (the laptop): all 12 cells are inside 40-65 with the rule, and were without it: the rule does no harm here; the case for it
+is the level 3 cells of 1a. A cell is about +-10 at 100 bouts. Same seeds as the lock7 arm of arms-100: a repeat, not new evidence.

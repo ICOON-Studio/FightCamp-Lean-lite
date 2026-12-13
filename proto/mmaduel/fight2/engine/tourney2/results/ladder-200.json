@@ -1,0 +1,2353 @@
+{
+  "n": 200,
+  "seed": 1000,
+  "rules": {},
+  "rows": [
+    {
+      "a": "box",
+      "b": "wres",
+      "level": 0,
+      "A": {
+        "extra": [],
+        "attrs": {},
+        "perk": null
+      },
+      "B": {
+        "extra": [],
+        "attrs": {},
+        "perk": null
+      },
+      "pair": "box-wres",
+      "n": 200,
+      "wins": 113,
+      "losses": 81,
+      "draws": 6,
+      "rate": 58,
+      "ci": {
+        "low": 51.07207393958046,
+        "high": 64.62640083838326,
+        "plus": 6.927926060419532
+      },
+      "how": {
+        "tap": 0,
+        "ko": 85,
+        "points": 109,
+        "draw": 6
+      },
+      "detail": {
+        "ko": 69,
+        "points": 109,
+        "body": 16,
+        "draw": 6
+      },
+      "turns": 16.21,
+      "turnsA": 8.07,
+      "turnsB": 8.14,
+      "idlePct": 2.6526835286859964,
+      "idleA": 0.345,
+      "idleB": 0.085,
+      "idleAPct": 4.275092936802974,
+      "idleBPct": 1.0442260442260443,
+      "first": {
+        "n": 200,
+        "wins": 105,
+        "losses": 89,
+        "draws": 6,
+        "rate": 54,
+        "ci": {
+          "low": 47.08228918895333,
+          "high": 60.76694820002854,
+          "plus": 6.917710811046673
+        },
+        "decided": 194,
+        "decidedRate": 54.123711340206185,
+        "decidedCI": {
+          "low": 47.09969743450826,
+          "high": 60.987586239689136,
+          "plus": 7.024013905697924
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 61,
+          "B": 44
+        }
+      },
+      "matrix": {
+        "winA": 56.5,
+        "winB": 40.5,
+        "turns": 16.2,
+        "idle": 2.7,
+        "how": {
+          "B ko": 18,
+          "B points": 55,
+          "A ko": 51,
+          "A points": 54,
+          "B body": 8,
+          "A body": 8,
+          " draw": 6
+        }
+      }
+    },
+    {
+      "a": "kick",
+      "b": "box",
+      "level": 0,
+      "A": {
+        "extra": [],
+        "attrs": {},
+        "perk": null
+      },
+      "B": {
+        "extra": [],
+        "attrs": {},
+        "perk": null
+      },
+      "pair": "kick-box",
+      "n": 200,
+      "wins": 95,
+      "losses": 89,
+      "draws": 16,
+      "rate": 51.5,
+      "ci": {
+        "low": 44.61084919274572,
+        "high": 58.33261482812249,
+        "plus": 6.8891508072542855
+      },
+      "how": {
+        "tap": 0,
+        "ko": 131,
+        "points": 53,
+        "draw": 16
+      },
+      "detail": {
+        "ko": 89,
+        "body": 39,
+        "legs": 3,
+        "points": 53,
+        "draw": 16
+      },
+      "turns": 15.45,
+      "turnsA": 7.71,
+      "turnsB": 7.74,
+      "idlePct": 2.3300970873786406,
+      "idleA": 0.25,
+      "idleB": 0.11,
+      "idleAPct": 3.2425421530479897,
+      "idleBPct": 1.421188630490956,
+      "first": {
+        "n": 200,
+        "wins": 87,
+        "losses": 97,
+        "draws": 16,
+        "rate": 47.5,
+        "ci": {
+          "low": 40.691622646571076,
+          "high": 54.402603985315245,
+          "plus": 6.902603985315247
+        },
+        "decided": 184,
+        "decidedRate": 47.28260869565217,
+        "decidedCI": {
+          "low": 40.19826336250419,
+          "high": 54.47809825500987,
+          "plus": 7.195489559357693
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 45,
+          "B": 42
+        }
+      },
+      "matrix": {
+        "winA": 47.5,
+        "winB": 44.5,
+        "turns": 15.4,
+        "idle": 2.3,
+        "how": {
+          "A ko": 33,
+          "A body": 34,
+          "A legs": 3,
+          "B ko": 56,
+          "A points": 25,
+          " draw": 16,
+          "B points": 28,
+          "B body": 5
+        }
+      }
+    },
+    {
+      "a": "kick",
+      "b": "wres",
+      "level": 0,
+      "A": {
+        "extra": [],
+        "attrs": {},
+        "perk": null
+      },
+      "B": {
+        "extra": [],
+        "attrs": {},
+        "perk": null
+      },
+      "pair": "kick-wres",
+      "n": 200,
+      "wins": 77,
+      "losses": 110,
+      "draws": 13,
+      "rate": 41.75,
+      "ci": {
+        "low": 35.133854633802684,
+        "high": 48.67709325142221,
+        "plus": 6.927093251422212
+      },
+      "how": {
+        "tap": 0,
+        "ko": 51,
+        "points": 136,
+        "draw": 13
+      },
+      "detail": {
+        "points": 136,
+        "body": 20,
+        "draw": 13,
+        "ko": 29,
+        "legs": 2
+      },
+      "turns": 16.975,
+      "turnsA": 8.46,
+      "turnsB": 8.515,
+      "idlePct": 2.2091310751104567,
+      "idleA": 0.3,
+      "idleB": 0.075,
+      "idleAPct": 3.5460992907801416,
+      "idleBPct": 0.8807985907222549,
+      "first": {
+        "n": 200,
+        "wins": 91,
+        "losses": 96,
+        "draws": 13,
+        "rate": 48.75,
+        "ci": {
+          "low": 41.91174749151725,
+          "high": 55.63536582442592,
+          "plus": 6.885365824425921
+        },
+        "decided": 187,
+        "decidedRate": 48.663101604278076,
+        "decidedCI": {
+          "low": 41.598651667624374,
+          "high": 55.78137255200928,
+          "plus": 7.118270947731204
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 37,
+          "B": 54
+        }
+      },
+      "matrix": {
+        "winA": 38.5,
+        "winB": 55,
+        "turns": 17,
+        "idle": 2.2,
+        "how": {
+          "B points": 95,
+          "A body": 18,
+          "A points": 41,
+          "B body": 2,
+          " draw": 13,
+          "B ko": 13,
+          "A ko": 16,
+          "A legs": 2
+        }
+      }
+    },
+    {
+      "a": "bjj",
+      "b": "box",
+      "level": 0,
+      "A": {
+        "extra": [],
+        "attrs": {},
+        "perk": null
+      },
+      "B": {
+        "extra": [],
+        "attrs": {},
+        "perk": null
+      },
+      "pair": "bjj-box",
+      "n": 200,
+      "wins": 119,
+      "losses": 59,
+      "draws": 22,
+      "rate": 65,
+      "ci": {
+        "low": 58.163464336040086,
+        "high": 71.27117587264192,
+        "plus": 6.8365356639599195
+      },
+      "how": {
+        "tap": 75,
+        "ko": 7,
+        "points": 96,
+        "draw": 22
+      },
+      "detail": {
+        "tap": 75,
+        "points": 96,
+        "body": 1,
+        "draw": 22,
+        "ko": 6
+      },
+      "turns": 14.25,
+      "turnsA": 6.99,
+      "turnsB": 7.26,
+      "idlePct": 5.684210526315789,
+      "idleA": 0.155,
+      "idleB": 0.655,
+      "idleAPct": 2.217453505007153,
+      "idleBPct": 9.022038567493112,
+      "first": {
+        "n": 200,
+        "wins": 88,
+        "losses": 90,
+        "draws": 22,
+        "rate": 49.5,
+        "ci": {
+          "low": 42.64584535990475,
+          "high": 56.37299996647251,
+          "plus": 6.8729999664725145
+        },
+        "decided": 178,
+        "decidedRate": 49.438202247191015,
+        "decidedCI": {
+          "low": 42.18324366936765,
+          "high": 56.716897138470834,
+          "plus": 7.278694891279825
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 59,
+          "B": 29
+        }
+      },
+      "matrix": {
+        "winA": 59.5,
+        "winB": 29.5,
+        "turns": 14.3,
+        "idle": 5.7,
+        "how": {
+          "A tap": 75,
+          "A points": 44,
+          "B body": 1,
+          "B points": 52,
+          " draw": 22,
+          "B ko": 6
+        }
+      }
+    },
+    {
+      "a": "bjj",
+      "b": "wres",
+      "level": 0,
+      "A": {
+        "extra": [],
+        "attrs": {},
+        "perk": null
+      },
+      "B": {
+        "extra": [],
+        "attrs": {},
+        "perk": null
+      },
+      "pair": "bjj-wres",
+      "n": 200,
+      "wins": 92,
+      "losses": 92,
+      "draws": 16,
+      "rate": 50,
+      "ci": {
+        "low": 43.13608596038919,
+        "high": 56.86391403961082,
+        "plus": 6.863914039610819
+      },
+      "how": {
+        "tap": 58,
+        "ko": 6,
+        "points": 120,
+        "draw": 16
+      },
+      "detail": {
+        "points": 120,
+        "tap": 58,
+        "draw": 16,
+        "ko": 6
+      },
+      "turns": 14.705,
+      "turnsA": 7.255,
+      "turnsB": 7.45,
+      "idlePct": 9.622577354641278,
+      "idleA": 0.385,
+      "idleB": 1.03,
+      "idleAPct": 5.306685044796692,
+      "idleBPct": 13.825503355704697,
+      "first": {
+        "n": 200,
+        "wins": 71,
+        "losses": 113,
+        "draws": 16,
+        "rate": 39.5,
+        "ci": {
+          "low": 32.98410101320797,
+          "high": 46.411650840714636,
+          "plus": 6.911650840714634
+        },
+        "decided": 184,
+        "decidedRate": 38.58695652173913,
+        "decidedCI": {
+          "low": 31.85494599930223,
+          "high": 45.78577279425681,
+          "plus": 7.198816272517678
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 36,
+          "B": 35
+        }
+      },
+      "matrix": {
+        "winA": 46,
+        "winB": 46,
+        "turns": 14.7,
+        "idle": 9.6,
+        "how": {
+          "B points": 86,
+          "A tap": 58,
+          "A points": 34,
+          " draw": 16,
+          "B ko": 6
+        }
+      }
+    },
+    {
+      "a": "kick",
+      "b": "bjj",
+      "level": 0,
+      "A": {
+        "extra": [],
+        "attrs": {},
+        "perk": null
+      },
+      "B": {
+        "extra": [],
+        "attrs": {},
+        "perk": null
+      },
+      "pair": "kick-bjj",
+      "n": 200,
+      "wins": 82,
+      "losses": 95,
+      "draws": 23,
+      "rate": 46.75,
+      "ci": {
+        "low": 39.96157480641047,
+        "high": 53.660919815041765,
+        "plus": 6.91091981504176
+      },
+      "how": {
+        "tap": 48,
+        "ko": 5,
+        "points": 124,
+        "draw": 23
+      },
+      "detail": {
+        "tap": 48,
+        "points": 124,
+        "draw": 23,
+        "ko": 4,
+        "body": 1
+      },
+      "turns": 15.65,
+      "turnsA": 7.9,
+      "turnsB": 7.75,
+      "idlePct": 9.456869009584665,
+      "idleA": 0.83,
+      "idleB": 0.65,
+      "idleAPct": 10.50632911392405,
+      "idleBPct": 8.387096774193548,
+      "first": {
+        "n": 200,
+        "wins": 77,
+        "losses": 100,
+        "draws": 23,
+        "rate": 44.25,
+        "ci": {
+          "low": 37.53912427901054,
+          "high": 51.17759697432803,
+          "plus": 6.927596974328032
+        },
+        "decided": 177,
+        "decidedRate": 43.50282485875706,
+        "decidedCI": {
+          "low": 36.413966180503174,
+          "high": 50.86771128992428,
+          "plus": 7.364886431167217
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 36,
+          "B": 41
+        }
+      },
+      "matrix": {
+        "winA": 41,
+        "winB": 47.5,
+        "turns": 15.7,
+        "idle": 9.5,
+        "how": {
+          "B tap": 48,
+          "B points": 47,
+          "A points": 77,
+          " draw": 23,
+          "A ko": 4,
+          "A body": 1
+        }
+      }
+    },
+    {
+      "a": "box",
+      "b": "wres",
+      "level": 1,
+      "A": {
+        "extra": [
+          "uppercut"
+        ],
+        "attrs": {
+          "tech": 1,
+          "cond": 1
+        },
+        "perk": null
+      },
+      "B": {
+        "extra": [
+          "mat-return"
+        ],
+        "attrs": {
+          "iq": 1,
+          "cond": 1
+        },
+        "perk": null
+      },
+      "pair": "box-wres",
+      "n": 200,
+      "wins": 107,
+      "losses": 77,
+      "draws": 16,
+      "rate": 57.5,
+      "ci": {
+        "low": 50.570932647854846,
+        "high": 64.14638745648614,
+        "plus": 6.929067352145147
+      },
+      "how": {
+        "tap": 0,
+        "ko": 95,
+        "points": 89,
+        "draw": 16
+      },
+      "detail": {
+        "ko": 77,
+        "draw": 16,
+        "points": 89,
+        "body": 18
+      },
+      "turns": 15.73,
+      "turnsA": 7.845,
+      "turnsB": 7.885,
+      "idlePct": 3.019707565162111,
+      "idleA": 0.315,
+      "idleB": 0.16,
+      "idleAPct": 4.015296367112811,
+      "idleBPct": 2.029169308814204,
+      "first": {
+        "n": 200,
+        "wins": 109,
+        "losses": 75,
+        "draws": 16,
+        "rate": 58.5,
+        "ci": {
+          "low": 51.57391490134403,
+          "high": 65.10571455024242,
+          "plus": 6.926085098655966
+        },
+        "decided": 184,
+        "decidedRate": 59.23913043478261,
+        "decidedCI": {
+          "low": 52.020508505589,
+          "high": 66.0798619948632,
+          "plus": 7.218621929193603
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 63,
+          "B": 46
+        }
+      },
+      "matrix": {
+        "winA": 53.5,
+        "winB": 38.5,
+        "turns": 15.7,
+        "idle": 3,
+        "how": {
+          "A ko": 57,
+          " draw": 16,
+          "B points": 47,
+          "A points": 42,
+          "B body": 10,
+          "A body": 8,
+          "B ko": 20
+        }
+      }
+    },
+    {
+      "a": "kick",
+      "b": "box",
+      "level": 1,
+      "A": {
+        "extra": [
+          "question-mark-kick"
+        ],
+        "attrs": {
+          "power": 1,
+          "speed": 1
+        },
+        "perk": null
+      },
+      "B": {
+        "extra": [
+          "uppercut"
+        ],
+        "attrs": {
+          "tech": 1,
+          "cond": 1
+        },
+        "perk": null
+      },
+      "pair": "kick-box",
+      "n": 200,
+      "wins": 94,
+      "losses": 106,
+      "draws": 0,
+      "rate": 47,
+      "ci": {
+        "low": 40.20475487326542,
+        "high": 53.90831708499817,
+        "plus": 6.908317084998172
+      },
+      "how": {
+        "tap": 0,
+        "ko": 188,
+        "points": 12,
+        "draw": 0
+      },
+      "detail": {
+        "ko": 136,
+        "body": 48,
+        "points": 12,
+        "legs": 4
+      },
+      "turns": 12.43,
+      "turnsA": 6.215,
+      "turnsB": 6.215,
+      "idlePct": 3.1375703942075623,
+      "idleA": 0.295,
+      "idleB": 0.095,
+      "idleAPct": 4.746580852775543,
+      "idleBPct": 1.5285599356395816,
+      "first": {
+        "n": 200,
+        "wins": 100,
+        "losses": 100,
+        "draws": 0,
+        "rate": 50,
+        "ci": {
+          "low": 43.13608596038919,
+          "high": 56.86391403961082,
+          "plus": 6.863914039610819
+        },
+        "decided": 200,
+        "decidedRate": 50,
+        "decidedCI": {
+          "low": 43.13608596038919,
+          "high": 56.86391403961082,
+          "plus": 6.863914039610819
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 47,
+          "B": 53
+        }
+      },
+      "matrix": {
+        "winA": 47,
+        "winB": 53,
+        "turns": 12.4,
+        "idle": 3.1,
+        "how": {
+          "A ko": 45,
+          "B ko": 91,
+          "A body": 40,
+          "B points": 7,
+          "A points": 5,
+          "A legs": 4,
+          "B body": 8
+        }
+      }
+    },
+    {
+      "a": "kick",
+      "b": "wres",
+      "level": 1,
+      "A": {
+        "extra": [
+          "question-mark-kick"
+        ],
+        "attrs": {
+          "power": 1,
+          "speed": 1
+        },
+        "perk": null
+      },
+      "B": {
+        "extra": [
+          "mat-return"
+        ],
+        "attrs": {
+          "iq": 1,
+          "cond": 1
+        },
+        "perk": null
+      },
+      "pair": "kick-wres",
+      "n": 200,
+      "wins": 81,
+      "losses": 98,
+      "draws": 21,
+      "rate": 45.75,
+      "ci": {
+        "low": 38.99055046923899,
+        "high": 52.66963480496778,
+        "plus": 6.919634804967778
+      },
+      "how": {
+        "tap": 0,
+        "ko": 58,
+        "points": 121,
+        "draw": 21
+      },
+      "detail": {
+        "points": 121,
+        "body": 12,
+        "ko": 43,
+        "draw": 21,
+        "legs": 3
+      },
+      "turns": 16.615,
+      "turnsA": 8.275,
+      "turnsB": 8.34,
+      "idlePct": 2.6783027384893168,
+      "idleA": 0.305,
+      "idleB": 0.14,
+      "idleAPct": 3.685800604229607,
+      "idleBPct": 1.6786570743405276,
+      "first": {
+        "n": 200,
+        "wins": 99,
+        "losses": 80,
+        "draws": 21,
+        "rate": 54.75,
+        "ci": {
+          "low": 47.82702794227066,
+          "high": 61.4939414571453,
+          "plus": 6.922972057729337
+        },
+        "decided": 179,
+        "decidedRate": 55.3072625698324,
+        "decidedCI": {
+          "low": 47.9884632387179,
+          "high": 62.40305306319075,
+          "plus": 7.318799331114506
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 46,
+          "B": 53
+        }
+      },
+      "matrix": {
+        "winA": 40.5,
+        "winB": 49,
+        "turns": 16.6,
+        "idle": 2.7,
+        "how": {
+          "B points": 77,
+          "A body": 9,
+          "B body": 3,
+          "A points": 44,
+          "B ko": 18,
+          "A ko": 25,
+          " draw": 21,
+          "A legs": 3
+        }
+      }
+    },
+    {
+      "a": "bjj",
+      "b": "box",
+      "level": 1,
+      "A": {
+        "extra": [
+          "switch-the-attack"
+        ],
+        "attrs": {
+          "speed": 1,
+          "tech": 1
+        },
+        "perk": null
+      },
+      "B": {
+        "extra": [
+          "uppercut"
+        ],
+        "attrs": {
+          "tech": 1,
+          "cond": 1
+        },
+        "perk": null
+      },
+      "pair": "bjj-box",
+      "n": 200,
+      "wins": 144,
+      "losses": 44,
+      "draws": 12,
+      "rate": 75,
+      "ci": {
+        "low": 68.56590168795417,
+        "high": 80.4918319931825,
+        "plus": 6.434098312045833
+      },
+      "how": {
+        "tap": 116,
+        "ko": 9,
+        "points": 63,
+        "draw": 12
+      },
+      "detail": {
+        "ko": 8,
+        "tap": 116,
+        "points": 63,
+        "draw": 12,
+        "body": 1
+      },
+      "turns": 11.77,
+      "turnsA": 5.685,
+      "turnsB": 6.085,
+      "idlePct": 8.198810535259133,
+      "idleA": 0.145,
+      "idleB": 0.82,
+      "idleAPct": 2.550571679859279,
+      "idleBPct": 13.475760065735415,
+      "first": {
+        "n": 200,
+        "wins": 84,
+        "losses": 104,
+        "draws": 12,
+        "rate": 45,
+        "ci": {
+          "low": 38.264068402248355,
+          "high": 51.92438486152432,
+          "plus": 6.924384861524318
+        },
+        "decided": 188,
+        "decidedRate": 44.680851063829785,
+        "decidedCI": {
+          "low": 37.75137444520116,
+          "high": 51.82335037030751,
+          "plus": 7.142499306477723
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 67,
+          "B": 17
+        }
+      },
+      "matrix": {
+        "winA": 72,
+        "winB": 22,
+        "turns": 11.8,
+        "idle": 8.2,
+        "how": {
+          "B ko": 8,
+          "A tap": 116,
+          "A points": 28,
+          "B points": 35,
+          " draw": 12,
+          "B body": 1
+        }
+      }
+    },
+    {
+      "a": "bjj",
+      "b": "wres",
+      "level": 1,
+      "A": {
+        "extra": [
+          "switch-the-attack"
+        ],
+        "attrs": {
+          "speed": 1,
+          "tech": 1
+        },
+        "perk": null
+      },
+      "B": {
+        "extra": [
+          "mat-return"
+        ],
+        "attrs": {
+          "iq": 1,
+          "cond": 1
+        },
+        "perk": null
+      },
+      "pair": "bjj-wres",
+      "n": 200,
+      "wins": 115,
+      "losses": 75,
+      "draws": 10,
+      "rate": 60,
+      "ci": {
+        "low": 53.083672039262,
+        "high": 66.53942143319266,
+        "plus": 6.916327960738
+      },
+      "how": {
+        "tap": 91,
+        "ko": 4,
+        "points": 95,
+        "draw": 10
+      },
+      "detail": {
+        "tap": 91,
+        "points": 95,
+        "draw": 10,
+        "ko": 3,
+        "body": 1
+      },
+      "turns": 13.805,
+      "turnsA": 6.725,
+      "turnsB": 7.08,
+      "idlePct": 11.44512857660268,
+      "idleA": 0.3,
+      "idleB": 1.28,
+      "idleAPct": 4.4609665427509295,
+      "idleBPct": 18.07909604519774,
+      "first": {
+        "n": 200,
+        "wins": 80,
+        "losses": 110,
+        "draws": 10,
+        "rate": 42.5,
+        "ci": {
+          "low": 35.853612543513854,
+          "high": 49.42906735214515,
+          "plus": 6.929067352145147
+        },
+        "decided": 190,
+        "decidedRate": 42.10526315789474,
+        "decidedCI": {
+          "low": 35.30951358786198,
+          "high": 49.213921087817795,
+          "plus": 7.108657929923062
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 50,
+          "B": 30
+        }
+      },
+      "matrix": {
+        "winA": 57.5,
+        "winB": 37.5,
+        "turns": 13.8,
+        "idle": 11.4,
+        "how": {
+          "A tap": 91,
+          "B points": 71,
+          "A points": 24,
+          " draw": 10,
+          "B ko": 3,
+          "B body": 1
+        }
+      }
+    },
+    {
+      "a": "kick",
+      "b": "bjj",
+      "level": 1,
+      "A": {
+        "extra": [
+          "question-mark-kick"
+        ],
+        "attrs": {
+          "power": 1,
+          "speed": 1
+        },
+        "perk": null
+      },
+      "B": {
+        "extra": [
+          "switch-the-attack"
+        ],
+        "attrs": {
+          "speed": 1,
+          "tech": 1
+        },
+        "perk": null
+      },
+      "pair": "kick-bjj",
+      "n": 200,
+      "wins": 75,
+      "losses": 116,
+      "draws": 9,
+      "rate": 39.75,
+      "ci": {
+        "low": 33.22225011878285,
+        "high": 46.66407907195112,
+        "plus": 6.914079071951118
+      },
+      "how": {
+        "tap": 79,
+        "ko": 12,
+        "points": 100,
+        "draw": 9
+      },
+      "detail": {
+        "tap": 79,
+        "points": 100,
+        "draw": 9,
+        "body": 7,
+        "ko": 5
+      },
+      "turns": 14.17,
+      "turnsA": 7.225,
+      "turnsB": 6.945,
+      "idlePct": 8.645024700070572,
+      "idleA": 0.885,
+      "idleB": 0.34,
+      "idleAPct": 12.249134948096886,
+      "idleBPct": 4.8956083513318935,
+      "first": {
+        "n": 200,
+        "wins": 91,
+        "losses": 100,
+        "draws": 9,
+        "rate": 47.75,
+        "ci": {
+          "low": 40.935310078397876,
+          "high": 54.649493890299816,
+          "plus": 6.899493890299818
+        },
+        "decided": 191,
+        "decidedRate": 47.64397905759162,
+        "decidedCI": {
+          "low": 40.67742313281871,
+          "high": 54.70343674450216,
+          "plus": 7.059457686910542
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 35,
+          "B": 56
+        }
+      },
+      "matrix": {
+        "winA": 37.5,
+        "winB": 58,
+        "turns": 14.2,
+        "idle": 8.6,
+        "how": {
+          "B tap": 79,
+          "B points": 37,
+          "A points": 63,
+          " draw": 9,
+          "A body": 7,
+          "A ko": 5
+        }
+      }
+    },
+    {
+      "a": "box",
+      "b": "wres",
+      "level": 2,
+      "A": {
+        "extra": [
+          "uppercut",
+          "liver-shot"
+        ],
+        "attrs": {
+          "tech": 2,
+          "cond": 2
+        },
+        "perk": "Every Third Punch"
+      },
+      "B": {
+        "extra": [
+          "mat-return",
+          "heavy-hips"
+        ],
+        "attrs": {
+          "iq": 2,
+          "cond": 2
+        },
+        "perk": "Chain Wrestler"
+      },
+      "pair": "box-wres",
+      "n": 200,
+      "wins": 141,
+      "losses": 57,
+      "draws": 2,
+      "rate": 71,
+      "ci": {
+        "low": 64.36252189922268,
+        "high": 76.84597439293212,
+        "plus": 6.637478100777317
+      },
+      "how": {
+        "tap": 0,
+        "ko": 171,
+        "points": 27,
+        "draw": 2
+      },
+      "detail": {
+        "points": 27,
+        "ko": 110,
+        "body": 61,
+        "draw": 2
+      },
+      "turns": 12.625,
+      "turnsA": 6.24,
+      "turnsB": 6.385,
+      "idlePct": 4.316831683168317,
+      "idleA": 0.335,
+      "idleB": 0.21,
+      "idleAPct": 5.368589743589744,
+      "idleBPct": 3.288958496476116,
+      "first": {
+        "n": 200,
+        "wins": 106,
+        "losses": 92,
+        "draws": 2,
+        "rate": 53.5,
+        "ci": {
+          "low": 46.58664687236316,
+          "high": 60.28143584299599,
+          "plus": 6.913353127636846
+        },
+        "decided": 198,
+        "decidedRate": 53.535353535353536,
+        "decidedCI": {
+          "low": 46.587167252445546,
+          "high": 60.34896969473977,
+          "plus": 6.948186282907992
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 74,
+          "B": 32
+        }
+      },
+      "matrix": {
+        "winA": 70.5,
+        "winB": 28.5,
+        "turns": 12.6,
+        "idle": 4.3,
+        "how": {
+          "B points": 11,
+          "A ko": 70,
+          "A body": 55,
+          "B ko": 40,
+          "A points": 16,
+          "B body": 6,
+          " draw": 2
+        }
+      }
+    },
+    {
+      "a": "kick",
+      "b": "box",
+      "level": 2,
+      "A": {
+        "extra": [
+          "question-mark-kick",
+          "superman-punch"
+        ],
+        "attrs": {
+          "power": 2,
+          "speed": 1,
+          "tech": 1
+        },
+        "perk": "Chopping Wood"
+      },
+      "B": {
+        "extra": [
+          "uppercut",
+          "liver-shot"
+        ],
+        "attrs": {
+          "tech": 2,
+          "cond": 2
+        },
+        "perk": "Every Third Punch"
+      },
+      "pair": "kick-box",
+      "n": 200,
+      "wins": 39,
+      "losses": 161,
+      "draws": 0,
+      "rate": 19.5,
+      "ci": {
+        "low": 14.60552053440051,
+        "high": 25.544044374612746,
+        "plus": 6.044044374612745
+      },
+      "how": {
+        "tap": 0,
+        "ko": 199,
+        "points": 1,
+        "draw": 0
+      },
+      "detail": {
+        "ko": 120,
+        "body": 75,
+        "points": 1,
+        "legs": 4
+      },
+      "turns": 10.155,
+      "turnsA": 5.24,
+      "turnsB": 4.915,
+      "idlePct": 5.465288035450517,
+      "idleA": 0.53,
+      "idleB": 0.025,
+      "idleAPct": 10.114503816793894,
+      "idleBPct": 0.508646998982706,
+      "first": {
+        "n": 200,
+        "wins": 109,
+        "losses": 91,
+        "draws": 0,
+        "rate": 54.5,
+        "ci": {
+          "low": 47.578611372488105,
+          "high": 61.25178069011651,
+          "plus": 6.921388627511899
+        },
+        "decided": 200,
+        "decidedRate": 54.5,
+        "decidedCI": {
+          "low": 47.578611372488105,
+          "high": 61.25178069011651,
+          "plus": 6.921388627511899
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 24,
+          "B": 85
+        }
+      },
+      "matrix": {
+        "winA": 19.5,
+        "winB": 80.5,
+        "turns": 10.2,
+        "idle": 5.5,
+        "how": {
+          "A ko": 20,
+          "B body": 61,
+          "A body": 14,
+          "B ko": 100,
+          "A points": 1,
+          "A legs": 4
+        }
+      }
+    },
+    {
+      "a": "kick",
+      "b": "wres",
+      "level": 2,
+      "A": {
+        "extra": [
+          "question-mark-kick",
+          "superman-punch"
+        ],
+        "attrs": {
+          "power": 2,
+          "speed": 1,
+          "tech": 1
+        },
+        "perk": "Chopping Wood"
+      },
+      "B": {
+        "extra": [
+          "mat-return",
+          "heavy-hips"
+        ],
+        "attrs": {
+          "iq": 2,
+          "cond": 2
+        },
+        "perk": "Chain Wrestler"
+      },
+      "pair": "kick-wres",
+      "n": 200,
+      "wins": 107,
+      "losses": 76,
+      "draws": 17,
+      "rate": 57.75,
+      "ci": {
+        "low": 50.821416044366416,
+        "high": 64.38648139678594,
+        "plus": 6.928583955633583
+      },
+      "how": {
+        "tap": 0,
+        "ko": 108,
+        "points": 75,
+        "draw": 17
+      },
+      "detail": {
+        "ko": 82,
+        "points": 75,
+        "body": 23,
+        "legs": 3,
+        "draw": 17
+      },
+      "turns": 15.345,
+      "turnsA": 7.63,
+      "turnsB": 7.715,
+      "idlePct": 4.5291625936787225,
+      "idleA": 0.58,
+      "idleB": 0.115,
+      "idleAPct": 7.601572739187418,
+      "idleBPct": 1.4906027219701878,
+      "first": {
+        "n": 200,
+        "wins": 92,
+        "losses": 91,
+        "draws": 17,
+        "rate": 50.25,
+        "ci": {
+          "low": 43.38145881132783,
+          "high": 57.10911852548352,
+          "plus": 6.868541188672161
+        },
+        "decided": 183,
+        "decidedRate": 50.27322404371585,
+        "decidedCI": {
+          "low": 43.09833353643906,
+          "high": 57.43687958291454,
+          "plus": 7.174890507276787
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 54,
+          "B": 38
+        }
+      },
+      "matrix": {
+        "winA": 53.5,
+        "winB": 38,
+        "turns": 15.3,
+        "idle": 4.5,
+        "how": {
+          "B ko": 32,
+          "A points": 39,
+          "B points": 36,
+          "A body": 15,
+          "B body": 8,
+          "A ko": 50,
+          "A legs": 3,
+          " draw": 17
+        }
+      }
+    },
+    {
+      "a": "bjj",
+      "b": "box",
+      "level": 2,
+      "A": {
+        "extra": [
+          "switch-the-attack",
+          "old-trick"
+        ],
+        "attrs": {
+          "speed": 2,
+          "tech": 1,
+          "cond": 1
+        },
+        "perk": "Spider"
+      },
+      "B": {
+        "extra": [
+          "uppercut",
+          "liver-shot"
+        ],
+        "attrs": {
+          "tech": 2,
+          "cond": 2
+        },
+        "perk": "Every Third Punch"
+      },
+      "pair": "bjj-box",
+      "n": 200,
+      "wins": 159,
+      "losses": 40,
+      "draws": 1,
+      "rate": 79.75,
+      "ci": {
+        "low": 73.64423197783427,
+        "high": 84.73447110271837,
+        "plus": 6.105768022165725
+      },
+      "how": {
+        "tap": 151,
+        "ko": 25,
+        "points": 23,
+        "draw": 1
+      },
+      "detail": {
+        "tap": 151,
+        "points": 23,
+        "ko": 16,
+        "body": 9,
+        "draw": 1
+      },
+      "turns": 9.145,
+      "turnsA": 4.31,
+      "turnsB": 4.835,
+      "idlePct": 9.240021869874248,
+      "idleA": 0.15,
+      "idleB": 0.695,
+      "idleAPct": 3.480278422273782,
+      "idleBPct": 14.37435367114788,
+      "first": {
+        "n": 200,
+        "wins": 94,
+        "losses": 105,
+        "draws": 1,
+        "rate": 47.25,
+        "ci": {
+          "low": 40.448104201201005,
+          "high": 54.15554509387397,
+          "plus": 6.905545093873972
+        },
+        "decided": 199,
+        "decidedRate": 47.23618090452261,
+        "decidedCI": {
+          "low": 40.41803085773974,
+          "high": 54.159014651618534,
+          "plus": 6.922833747095919
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 77,
+          "B": 17
+        }
+      },
+      "matrix": {
+        "winA": 79.5,
+        "winB": 20,
+        "turns": 9.1,
+        "idle": 9.2,
+        "how": {
+          "A tap": 151,
+          "A points": 8,
+          "B ko": 16,
+          "B points": 15,
+          "B body": 9,
+          " draw": 1
+        }
+      }
+    },
+    {
+      "a": "bjj",
+      "b": "wres",
+      "level": 2,
+      "A": {
+        "extra": [
+          "switch-the-attack",
+          "old-trick"
+        ],
+        "attrs": {
+          "speed": 2,
+          "tech": 1,
+          "cond": 1
+        },
+        "perk": "Spider"
+      },
+      "B": {
+        "extra": [
+          "mat-return",
+          "heavy-hips"
+        ],
+        "attrs": {
+          "iq": 2,
+          "cond": 2
+        },
+        "perk": "Chain Wrestler"
+      },
+      "pair": "bjj-wres",
+      "n": 200,
+      "wins": 147,
+      "losses": 45,
+      "draws": 8,
+      "rate": 75.5,
+      "ci": {
+        "low": 69.09575644379659,
+        "high": 80.94313191096282,
+        "plus": 6.404243556203415
+      },
+      "how": {
+        "tap": 122,
+        "ko": 12,
+        "points": 58,
+        "draw": 8
+      },
+      "detail": {
+        "tap": 122,
+        "ko": 12,
+        "draw": 8,
+        "points": 58
+      },
+      "turns": 11.735,
+      "turnsA": 5.73,
+      "turnsB": 6.005,
+      "idlePct": 13.42138900724329,
+      "idleA": 0.31,
+      "idleB": 1.265,
+      "idleAPct": 5.4101221640488655,
+      "idleBPct": 21.065778517901748,
+      "first": {
+        "n": 200,
+        "wins": 83,
+        "losses": 109,
+        "draws": 8,
+        "rate": 43.5,
+        "ci": {
+          "low": 36.815725502699074,
+          "high": 50.4292637402054,
+          "plus": 6.929263740205399
+        },
+        "decided": 192,
+        "decidedRate": 43.229166666666664,
+        "decidedCI": {
+          "low": 36.42250613560052,
+          "high": 50.301448967386776,
+          "plus": 7.072282300720106
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 67,
+          "B": 16
+        }
+      },
+      "matrix": {
+        "winA": 73.5,
+        "winB": 22.5,
+        "turns": 11.7,
+        "idle": 13.4,
+        "how": {
+          "A tap": 122,
+          "B ko": 12,
+          " draw": 8,
+          "A points": 25,
+          "B points": 33
+        }
+      }
+    },
+    {
+      "a": "kick",
+      "b": "bjj",
+      "level": 2,
+      "A": {
+        "extra": [
+          "question-mark-kick",
+          "superman-punch"
+        ],
+        "attrs": {
+          "power": 2,
+          "speed": 1,
+          "tech": 1
+        },
+        "perk": "Chopping Wood"
+      },
+      "B": {
+        "extra": [
+          "switch-the-attack",
+          "old-trick"
+        ],
+        "attrs": {
+          "speed": 2,
+          "tech": 1,
+          "cond": 1
+        },
+        "perk": "Spider"
+      },
+      "pair": "kick-bjj",
+      "n": 200,
+      "wins": 46,
+      "losses": 144,
+      "draws": 10,
+      "rate": 25.5,
+      "ci": {
+        "low": 19.96049517203135,
+        "high": 31.962925820454718,
+        "plus": 6.462925820454718
+      },
+      "how": {
+        "tap": 130,
+        "ko": 14,
+        "points": 46,
+        "draw": 10
+      },
+      "detail": {
+        "tap": 130,
+        "points": 46,
+        "ko": 9,
+        "legs": 2,
+        "draw": 10,
+        "body": 3
+      },
+      "turns": 11.87,
+      "turnsA": 6.15,
+      "turnsB": 5.72,
+      "idlePct": 9.983150800336984,
+      "idleA": 0.955,
+      "idleB": 0.23,
+      "idleAPct": 15.528455284552846,
+      "idleBPct": 4.020979020979021,
+      "first": {
+        "n": 200,
+        "wins": 85,
+        "losses": 105,
+        "draws": 10,
+        "rate": 45,
+        "ci": {
+          "low": 38.264068402248355,
+          "high": 51.92438486152432,
+          "plus": 6.924384861524318
+        },
+        "decided": 190,
+        "decidedRate": 44.73684210526316,
+        "decidedCI": {
+          "low": 37.84073485492382,
+          "high": 51.8415549288627,
+          "plus": 7.104712823599541
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 18,
+          "B": 67
+        }
+      },
+      "matrix": {
+        "winA": 23,
+        "winB": 72,
+        "turns": 11.9,
+        "idle": 10,
+        "how": {
+          "B tap": 130,
+          "B points": 14,
+          "A points": 32,
+          "A ko": 9,
+          "A legs": 2,
+          " draw": 10,
+          "A body": 3
+        }
+      }
+    },
+    {
+      "a": "box",
+      "b": "wres",
+      "level": 3,
+      "A": {
+        "extra": [
+          "uppercut",
+          "liver-shot",
+          "overhand"
+        ],
+        "attrs": {
+          "tech": 2,
+          "cond": 4
+        },
+        "perk": "Every Third Punch"
+      },
+      "B": {
+        "extra": [
+          "mat-return",
+          "heavy-hips",
+          "second-wind"
+        ],
+        "attrs": {
+          "iq": 4,
+          "cond": 2
+        },
+        "perk": "Chain Wrestler"
+      },
+      "pair": "box-wres",
+      "n": 200,
+      "wins": 109,
+      "losses": 90,
+      "draws": 1,
+      "rate": 54.75,
+      "ci": {
+        "low": 47.82702794227066,
+        "high": 61.4939414571453,
+        "plus": 6.922972057729337
+      },
+      "how": {
+        "tap": 0,
+        "ko": 184,
+        "points": 15,
+        "draw": 1
+      },
+      "detail": {
+        "ko": 125,
+        "body": 59,
+        "points": 15,
+        "draw": 1
+      },
+      "turns": 11.355,
+      "turnsA": 5.65,
+      "turnsB": 5.705,
+      "idlePct": 5.548216644649934,
+      "idleA": 0.44,
+      "idleB": 0.19,
+      "idleAPct": 7.787610619469026,
+      "idleBPct": 3.3304119193689745,
+      "first": {
+        "n": 200,
+        "wins": 106,
+        "losses": 93,
+        "draws": 1,
+        "rate": 53.25,
+        "ci": {
+          "low": 46.339080184958235,
+          "high": 60.03842519358952,
+          "plus": 6.91091981504176
+        },
+        "decided": 199,
+        "decidedRate": 53.266331658291456,
+        "decidedCI": {
+          "low": 46.33807968935939,
+          "high": 60.070866526853536,
+          "plus": 6.928251968932065
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 58,
+          "B": 48
+        }
+      },
+      "matrix": {
+        "winA": 54.5,
+        "winB": 45,
+        "turns": 11.4,
+        "idle": 5.5,
+        "how": {
+          "B ko": 64,
+          "A ko": 61,
+          "B body": 16,
+          "B points": 10,
+          "A body": 43,
+          "A points": 5,
+          " draw": 1
+        }
+      }
+    },
+    {
+      "a": "kick",
+      "b": "box",
+      "level": 3,
+      "A": {
+        "extra": [
+          "question-mark-kick",
+          "superman-punch",
+          "second-wind"
+        ],
+        "attrs": {
+          "power": 3,
+          "speed": 1,
+          "tech": 2
+        },
+        "perk": "Chopping Wood"
+      },
+      "B": {
+        "extra": [
+          "uppercut",
+          "liver-shot",
+          "overhand"
+        ],
+        "attrs": {
+          "tech": 2,
+          "cond": 4
+        },
+        "perk": "Every Third Punch"
+      },
+      "pair": "kick-box",
+      "n": 200,
+      "wins": 93,
+      "losses": 107,
+      "draws": 0,
+      "rate": 46.5,
+      "ci": {
+        "low": 39.718564157004025,
+        "high": 53.41335312763685,
+        "plus": 6.913353127636851
+      },
+      "how": {
+        "tap": 0,
+        "ko": 200,
+        "points": 0,
+        "draw": 0
+      },
+      "detail": {
+        "ko": 125,
+        "body": 72,
+        "legs": 3
+      },
+      "turns": 8.395,
+      "turnsA": 4.22,
+      "turnsB": 4.175,
+      "idlePct": 5.360333531864205,
+      "idleA": 0.34,
+      "idleB": 0.11,
+      "idleAPct": 8.056872037914692,
+      "idleBPct": 2.6347305389221556,
+      "first": {
+        "n": 200,
+        "wins": 81,
+        "losses": 119,
+        "draws": 0,
+        "rate": 40.5,
+        "ci": {
+          "low": 33.937771282506766,
+          "high": 47.420289918661304,
+          "plus": 6.920289918661304
+        },
+        "decided": 200,
+        "decidedRate": 40.5,
+        "decidedCI": {
+          "low": 33.937771282506766,
+          "high": 47.420289918661304,
+          "plus": 6.920289918661304
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 37,
+          "B": 44
+        }
+      },
+      "matrix": {
+        "winA": 46.5,
+        "winB": 53.5,
+        "turns": 8.4,
+        "idle": 5.4,
+        "how": {
+          "B ko": 81,
+          "A body": 46,
+          "A ko": 44,
+          "B body": 26,
+          "A legs": 3
+        }
+      }
+    },
+    {
+      "a": "kick",
+      "b": "wres",
+      "level": 3,
+      "A": {
+        "extra": [
+          "question-mark-kick",
+          "superman-punch",
+          "second-wind"
+        ],
+        "attrs": {
+          "power": 3,
+          "speed": 1,
+          "tech": 2
+        },
+        "perk": "Chopping Wood"
+      },
+      "B": {
+        "extra": [
+          "mat-return",
+          "heavy-hips",
+          "second-wind"
+        ],
+        "attrs": {
+          "iq": 4,
+          "cond": 2
+        },
+        "perk": "Chain Wrestler"
+      },
+      "pair": "kick-wres",
+      "n": 200,
+      "wins": 117,
+      "losses": 73,
+      "draws": 10,
+      "rate": 61,
+      "ci": {
+        "low": 54.09374595716976,
+        "high": 67.49165686253038,
+        "plus": 6.9062540428302395
+      },
+      "how": {
+        "tap": 0,
+        "ko": 162,
+        "points": 28,
+        "draw": 10
+      },
+      "detail": {
+        "ko": 110,
+        "body": 50,
+        "points": 28,
+        "legs": 2,
+        "draw": 10
+      },
+      "turns": 12.435,
+      "turnsA": 6.14,
+      "turnsB": 6.295,
+      "idlePct": 4.382790510655408,
+      "idleA": 0.415,
+      "idleB": 0.13,
+      "idleAPct": 6.758957654723127,
+      "idleBPct": 2.0651310563939633,
+      "first": {
+        "n": 200,
+        "wins": 109,
+        "losses": 81,
+        "draws": 10,
+        "rate": 57,
+        "ci": {
+          "low": 50.07048776415268,
+          "high": 63.66567766656557,
+          "plus": 6.929512235847312
+        },
+        "decided": 190,
+        "decidedRate": 57.36842105263158,
+        "decidedCI": {
+          "low": 50.25897981209353,
+          "high": 64.18581449060534,
+          "plus": 7.10944124053805
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 66,
+          "B": 43
+        }
+      },
+      "matrix": {
+        "winA": 58.5,
+        "winB": 36.5,
+        "turns": 12.4,
+        "idle": 4.4,
+        "how": {
+          "B ko": 47,
+          "A body": 40,
+          "A points": 12,
+          "A legs": 2,
+          "A ko": 63,
+          " draw": 10,
+          "B points": 16,
+          "B body": 10
+        }
+      }
+    },
+    {
+      "a": "bjj",
+      "b": "box",
+      "level": 3,
+      "A": {
+        "extra": [
+          "switch-the-attack",
+          "old-trick",
+          "rubber-guard"
+        ],
+        "attrs": {
+          "speed": 2,
+          "tech": 2,
+          "cond": 2
+        },
+        "perk": "Spider"
+      },
+      "B": {
+        "extra": [
+          "uppercut",
+          "liver-shot",
+          "overhand"
+        ],
+        "attrs": {
+          "tech": 2,
+          "cond": 4
+        },
+        "perk": "Every Third Punch"
+      },
+      "pair": "bjj-box",
+      "n": 200,
+      "wins": 109,
+      "losses": 89,
+      "draws": 2,
+      "rate": 55,
+      "ci": {
+        "low": 48.0756151384757,
+        "high": 61.73593159775166,
+        "plus": 6.924384861524308
+      },
+      "how": {
+        "tap": 95,
+        "ko": 52,
+        "points": 51,
+        "draw": 2
+      },
+      "detail": {
+        "points": 51,
+        "tap": 95,
+        "body": 16,
+        "ko": 36,
+        "draw": 2
+      },
+      "turns": 11.965,
+      "turnsA": 5.875,
+      "turnsB": 6.09,
+      "idlePct": 10.65608023401588,
+      "idleA": 0.195,
+      "idleB": 1.08,
+      "idleAPct": 3.3191489361702127,
+      "idleBPct": 17.733990147783253,
+      "first": {
+        "n": 200,
+        "wins": 94,
+        "losses": 104,
+        "draws": 2,
+        "rate": 47.5,
+        "ci": {
+          "low": 40.691622646571076,
+          "high": 54.402603985315245,
+          "plus": 6.902603985315247
+        },
+        "decided": 198,
+        "decidedRate": 47.474747474747474,
+        "decidedCI": {
+          "low": 40.63360689325377,
+          "high": 54.41200957304243,
+          "plus": 6.937262098294955
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 52,
+          "B": 42
+        }
+      },
+      "matrix": {
+        "winA": 54.5,
+        "winB": 44.5,
+        "turns": 12,
+        "idle": 10.7,
+        "how": {
+          "B points": 37,
+          "A tap": 95,
+          "B body": 16,
+          "B ko": 36,
+          "A points": 14,
+          " draw": 2
+        }
+      }
+    },
+    {
+      "a": "bjj",
+      "b": "wres",
+      "level": 3,
+      "A": {
+        "extra": [
+          "switch-the-attack",
+          "old-trick",
+          "rubber-guard"
+        ],
+        "attrs": {
+          "speed": 2,
+          "tech": 2,
+          "cond": 2
+        },
+        "perk": "Spider"
+      },
+      "B": {
+        "extra": [
+          "mat-return",
+          "heavy-hips",
+          "second-wind"
+        ],
+        "attrs": {
+          "iq": 4,
+          "cond": 2
+        },
+        "perk": "Chain Wrestler"
+      },
+      "pair": "bjj-wres",
+      "n": 200,
+      "wins": 125,
+      "losses": 65,
+      "draws": 10,
+      "rate": 65,
+      "ci": {
+        "low": 58.163464336040086,
+        "high": 71.27117587264192,
+        "plus": 6.8365356639599195
+      },
+      "how": {
+        "tap": 99,
+        "ko": 8,
+        "points": 83,
+        "draw": 10
+      },
+      "detail": {
+        "points": 83,
+        "tap": 99,
+        "draw": 10,
+        "ko": 7,
+        "body": 1
+      },
+      "turns": 13.83,
+      "turnsA": 6.82,
+      "turnsB": 7.01,
+      "idlePct": 17.715112075198842,
+      "idleA": 0.435,
+      "idleB": 2.015,
+      "idleAPct": 6.378299120234604,
+      "idleBPct": 28.744650499286735,
+      "first": {
+        "n": 200,
+        "wins": 83,
+        "losses": 107,
+        "draws": 10,
+        "rate": 44,
+        "ci": {
+          "low": 37.297819251185864,
+          "high": 50.92832466534134,
+          "plus": 6.92832466534134
+        },
+        "decided": 190,
+        "decidedRate": 43.68421052631579,
+        "decidedCI": {
+          "low": 36.82589449522398,
+          "high": 50.79285324531986,
+          "plus": 7.108642719004066
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 57,
+          "B": 26
+        }
+      },
+      "matrix": {
+        "winA": 62.5,
+        "winB": 32.5,
+        "turns": 13.8,
+        "idle": 17.7,
+        "how": {
+          "B points": 57,
+          "A tap": 99,
+          " draw": 10,
+          "A points": 26,
+          "B ko": 7,
+          "B body": 1
+        }
+      }
+    },
+    {
+      "a": "kick",
+      "b": "bjj",
+      "level": 3,
+      "A": {
+        "extra": [
+          "question-mark-kick",
+          "superman-punch",
+          "second-wind"
+        ],
+        "attrs": {
+          "power": 3,
+          "speed": 1,
+          "tech": 2
+        },
+        "perk": "Chopping Wood"
+      },
+      "B": {
+        "extra": [
+          "switch-the-attack",
+          "old-trick",
+          "rubber-guard"
+        ],
+        "attrs": {
+          "speed": 2,
+          "tech": 2,
+          "cond": 2
+        },
+        "perk": "Spider"
+      },
+      "pair": "kick-bjj",
+      "n": 200,
+      "wins": 97,
+      "losses": 97,
+      "draws": 6,
+      "rate": 50,
+      "ci": {
+        "low": 43.13608596038919,
+        "high": 56.86391403961082,
+        "plus": 6.863914039610819
+      },
+      "how": {
+        "tap": 87,
+        "ko": 74,
+        "points": 33,
+        "draw": 6
+      },
+      "detail": {
+        "ko": 49,
+        "tap": 87,
+        "points": 33,
+        "body": 24,
+        "draw": 6,
+        "legs": 1
+      },
+      "turns": 11.94,
+      "turnsA": 6.045,
+      "turnsB": 5.895,
+      "idlePct": 9.003350083752094,
+      "idleA": 0.815,
+      "idleB": 0.26,
+      "idleAPct": 13.48221670802316,
+      "idleBPct": 4.410517387616625,
+      "first": {
+        "n": 200,
+        "wins": 87,
+        "losses": 107,
+        "draws": 6,
+        "rate": 45,
+        "ci": {
+          "low": 38.264068402248355,
+          "high": 51.92438486152432,
+          "plus": 6.924384861524318
+        },
+        "decided": 194,
+        "decidedRate": 44.845360824742265,
+        "decidedCI": {
+          "low": 38.01462943336397,
+          "high": 51.87626597388927,
+          "plus": 7.0309051491469985
+        },
+        "corners": {
+          "A": 100,
+          "B": 100
+        },
+        "starterWins": {
+          "A": 44,
+          "B": 43
+        }
+      },
+      "matrix": {
+        "winA": 48.5,
+        "winB": 48.5,
+        "turns": 11.9,
+        "idle": 9,
+        "how": {
+          "A ko": 49,
+          "B tap": 87,
+          "A points": 23,
+          "A body": 24,
+          " draw": 6,
+          "B points": 10,
+          "A legs": 1
+        }
+      }
+    }
+  ]
+}

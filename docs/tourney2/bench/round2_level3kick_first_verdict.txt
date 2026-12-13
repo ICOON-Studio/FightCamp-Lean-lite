@@ -1,0 +1,34 @@
+TOURNEY2 bench round 2, laptop Impact (session "Test"), 13 Dec 2026: 2 the level 3 Kickboxer taken apart, 3 first move, the verdict.
+
+== 2. kick v box at level 3, 200 bouts a row, both think, sides swapped, same seeds (tap at 6; no Lock in this pairing)
+rung('kick', 2) = question-mark-kick, superman-punch; power 2, speed 1, tech 1; Chopping Wood
+rung('box', 2)  = uppercut, liver-shot; tech 2, cond 2; Every Third Punch
+variant                                  kick %      delta
+as it is                                 19.5+-6.0     0.0
+without question-mark-kick               13.3         -6.3
+without superman-punch                   16.3         -3.3
+one power / speed / tech point less      19.5          0.0   (each of the three)
+without the perk (Chopping Wood)         10.3         -9.3
+level 4 kick v level 3 box               56.5        +37.0
++ second-wind                            28.5         +9.0
++ third power point (3/1/1)              43.0        +23.5
++ second tech point (2/1/2)              28.0         +8.5
++ both points (3/1/2)                    46.3        +26.8
+box cond 2 -> 1                          31.0        +11.5
+box with no points at all                35.0        +15.5
+level 3 kick v level 2 box               45.5        +26.0
+level 3 kick v level 4 box                8.5        -11.0
+READ: points pay in STEPS (power: +1 damage on cards of 3+ breath for every 3 points; speed, tech, cond for every 2). At 2/1/1
+the level 3 Kickboxer has reached no step: his four points are worth nothing, while the Boxer's four (tech 2, cond 2) both pay.
+The cause is the order rung() deals points (one of each, round and round). Power 3 + speed 1 should play like the 43.0 row
+(derived, not run). Not measured: what that does to level 3 kick-wres (57.8) and kick-bjj; other styles' wasted points.
+
+== 3. first move (the saved ladder-200 bouts, tap at 6): win % of the man who starts round 1
+plain field 47.0+-2.9, level 4 field 47.8+-2.9: going first is worth about nothing, if anything slightly bad.
+Two cells clear of 50, both against the starter: plain bjj-wres 38.6, level 4 kick-box 40.5.
+
+== THE VERDICT ON THE TAP AT 7 LOCK
+All 12 matrix cells inside 40-65; 3 of the 24 ladder cells are not: level 2 bjj-box 69.0+-6.7 (was 75.0), level 3 box-wres 71.0
+and level 3 kick-box 19.5 (no BJJ in them: the rule cannot reach them). Brought inside: level 2 kick-bjj 39.8 -> 56.8, level 3
+bjj-box 79.8 -> 55.3, bjj-wres 75.5 -> 59.0, kick-bjj 25.5 -> 51.8. Outside cells 7 -> 3. Pushed toward an edge: level 4
+bjj-box 55.0 -> 41.0, kick-bjj 50.0 -> 62.0. The cost: BJJ as a player finishes fewer runs (round2_lock7_run-100.txt).

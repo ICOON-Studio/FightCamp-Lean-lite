@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Layout 2: your turn</title><link rel="stylesheet" href="layout.css"><script src="layout.js"></script></head><body><script>
+draw({ cls: 'feet', scene: 'scene_feet.jpg', round: 1, turn: 2, places: ['long', 'mid', 'close'], place: 'close',
+  you: { name: 'YOU', art: 'Wrestling', hp: 36, breath: 6, tags: ['Chain Wrestler'] }, him: { name: 'BLAKE', art: 'BJJ', hp: 36, breath: 3, tags: ['Old Trick', 'Spider'], hand: 1 },
+  log: [['him', 'He reaches to tie you up (2 breath).'], ['', 'You stop the Clinch Squeeze.'], ['', 'Your turn: 6 breath back, 7 cards.']],
+  chainTitle: 'your turn', chain: [['Level Change', 'next shot 1 less', 'g']], sum: '',
+  acts: [['Step out <b>1</b>', 'one range back'], ['End turn', 'keep 6 breath to defend', 'main']], piles: '2 cards to draw, 7 used',
+  hand: [{ name: 'Heavy Hips', type: 'Power', cost: 1, art: 'mma_gbody', text: 'On top for the rest of the fight: hits 1 harder, 1 more breath a turn.' },
+    { name: 'Double Leg', type: 'Attack · mid, close', cost: 3, dmg: 3, art: 'wr_shot', text: 'Takedown: you land on top in his guard, 3 to the body.' },
+    { name: 'Underhook', type: 'Answer', cost: 1, art: 'wr_tie', text: 'Stops a clinch or a knee.', cls: 'off', note: 'For his turn' },
+    { name: 'Mat Return', type: 'Attack · close', cost: 3, dmg: 3, art: 'wr_lock', cls: 'up', text: 'Slam: takedown into side control, 3 to the body. 5 if you hold the clinch.', note: 'He has 3 breath: he can resist, 40%' },
+    { name: 'Body Blows', type: 'Attack · close', cost: 2, dmg: 2, art: 'mma_bpunch', text: 'Body blows: 2.' },
+    { name: 'Sprawl', type: 'Answer', cost: 1, art: 'wr_lock', text: 'Stops a takedown.', cls: 'off', note: 'For his turn' },
+    { name: 'Double Leg', type: 'Attack · mid, close', cost: 3, dmg: 3, art: 'wr_shot', text: 'Takedown: you land on top in his guard, 3 to the body.' }],
+  note: 'a drawing of the layout, on the game\'s own picture' });
+</script></body></html>

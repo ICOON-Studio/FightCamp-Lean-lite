@@ -107,28 +107,6 @@
    "brief": "ops/research/TASK_TOURNEY2B.md",
    "note": "S620, his \"can cursor join ?\". Prompt E:/FightCamp/wt_tmp/launch/TOURNEY2B_P3_prompt.txt, out E:/FightCamp/wt/TOURNEY2B_P3_out.txt. No LOOK score, no phone check; section 6 is words, not a drawing. | S621: stopped 10 minutes in (13 Dec 00:40): Cursor weekly usage limit, resets in 3 days; 25 lines of notes kept in docs/tourney2/P3/why.txt; seat out until 2026-12-16."
   },
-  "TOURNEY2_BENCH": {
-   "id": "TOURNEY2_BENCH",
-   "status": "done",
-   "seat": "claude",
-   "agent": "The laptop Impact (Claude session \"Test\", Remote Control, node only)",
-   "started": "2026-12-13T02:10",
-   "eta": "1-2 h",
-   "title": "The laptop re-runs the bot tournament's tables at full size (ladder done: it equals Arena's; plans, arms, decks, search, runs to come)",
-   "brief": "ops/research/TASK_TOURNEY2A.md",
-   "note": "S621: all six tables in by 2026-12-13T03:02 (about 55 minutes of bench): docs/tourney2/bench/*.txt. The ladder equals Arena's; most of Arena's 10-bout trial findings do NOT hold at full size (run-100_and_verdict.txt). The laptop session \"Test\" stands by; its clone is detached at b2b9da51."
-  },
-  "FIGHT2LEAGUE1": {
-   "id": "FIGHT2LEAGUE1",
-   "status": "running",
-   "seat": "arena",
-   "agent": "Arena (cloud, lite mirror, chat 01a26cd2-fc2a-78b3-8bf3-8b23e537843a, branch arena/e537843a-fightcamp-lean-lite)",
-   "started": "2026-12-13T02:35",
-   "eta": "1-2 h",
-   "title": "The agents' match server speaks the new fight: agents play EACH OTHER, with a table and ratings (your \"why you do not use the server for agents for the tournament\")",
-   "brief": "ops/research/TASK_FIGHT2LEAGUE1.md",
-   "note": "S621: node only, new files under proto/mmaduel/fight2/site/. Collect: fetch the branch by URL, run `node proto/mmaduel/fight2/site/check_server.mjs` here (0 leaks, 0 differences), merge by diff. THEN RUN THE LEAGUE: seat Fable, Opus, Sonnet (console workers), Ziva, Gemma (local) through play.mjs; each writes its review with scores; table in ops/research/agent_league/fight2/LEAGUE.md; send him the table and the reviews."
-  },
   "FIGHT2PORT3C": {
    "id": "FIGHT2PORT3C",
    "status": "running",
@@ -141,6 +119,17 @@
    "title": "The .exe plays the new fight, step 3: the two men PLAY each exchange in our 3D cage (punches, kicks, takedowns, the ground), with films",
    "brief": "ops/research/TASK_FIGHT2PORT3C.md",
    "note": "S621: launch script E:/FightCamp/wt_tmp/launch/launch_FIGHT2PORT3C.ps1 (run_in_terminal, cwd E:/FightCamp/Lean). The S621 session must stay open. The ONLY worker filming the fight screen. Collect: run tests/fight2_beats_test.gd + fight2_screen_test.gd here, OPEN its films and contact sheets (a punch that lands is seen landing; no float on the ground), merge by diff, then export the .exe and play whole bouts in it before he gets it."
+  },
+  "FIGHT2LEAGUE2": {
+   "id": "FIGHT2LEAGUE2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Four Claude console workers (PC, tabs c2-c5 of S622: Fable, Opus, Sonnet, Haiku) on the match server (tab c1, 127.0.0.1:8794)",
+   "started": "2026-12-13T03:10",
+   "eta": "1-3 h",
+   "title": "The agents' league on the new fight: Fable, Opus, Sonnet and Haiku play each other (12 bouts, both sides of each match-up), then each writes its review with scores",
+   "brief": "ops/research/TASK_FIGHT2LEAGUE2.md",
+   "note": "S622: results proto/mmaduel/fight2/site/data/matches.jsonl; reviews ops/research/agent_league/fight2/<name>_REVIEW.md; table: node proto/mmaduel/fight2/site/league.mjs table Fable Opus Sonnet Haiku. Relaunch a seat: E:/FightCamp/wt_tmp/launch/launch_FIGHT2LEAGUE2_<name>.ps1"
   }
  },
  "codex_budget": {

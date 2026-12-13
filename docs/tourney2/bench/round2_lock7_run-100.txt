@@ -1,0 +1,22 @@
+TOURNEY2 bench round 2, laptop Impact (session "Test"), 13 Dec 2026, 1c: the runs with the tap at 7 Lock.
+RULES='{"lock":7}' LANES=10 node run.mjs run_played 100; 100 runs a row, 2,400 in all; 4.97 minutes; same seeds as run-100.
+Bout columns = first-try win % in each of the four bouts; 1st try = all four won first time; retries = the run finished with up
+to 3 tries a bout. Every entry is control -> tap at 7.
+style policy  mind   bout 1     bout 2     bout 3     bout 4     1st try    retries    lost a run
+box   first   quick  58 -> 64   30 -> 36   30 -> 33   13 -> 18    0 -> 1     4 -> 10   3.8 -> 3.6
+box   first   think  91 -> 91   68 -> 76   71 -> 74   45 -> 52   16 -> 28   69 -> 74   2.1 -> 1.7
+box   dearest quick  58 -> 64   34 -> 40   34 -> 38   15 -> 14    0 -> 0     8 -> 15   3.7 -> 3.5
+box   dearest think  91 -> 91   75 -> 78   71 -> 75   46 -> 55   21 -> 29   79 -> 85   1.8 -> 1.5
+box   cut     quick  58 -> 64   45 -> 52   54 -> 58   26 -> 27    1 -> 2    27 -> 36   3.4 -> 3.2
+box   cut     think  91 -> 91   89 -> 94   85 -> 91   61 -> 74   39 -> 60   91 -> 95   1.0 -> 0.7
+bjj   first   quick  53 -> 47   35 -> 20   15 -> 14   14 -> 6     0 -> 1    10 -> 5    4.1 -> 3.9
+bjj   first   think  95 -> 86   80 -> 77   65 -> 47   44 -> 30   25 -> 9    71 -> 61   1.9 -> 2.5
+bjj   dearest quick  53 -> 47   30 -> 28   23 -> 12   24 -> 17    0 -> 1    26 -> 13   4.0 -> 4.0
+bjj   dearest think  95 -> 86   87 -> 84   78 -> 64   56 -> 55   37 -> 23   97 -> 88   1.1 -> 1.6
+bjj   cut     quick  53 -> 47   40 -> 28   25 -> 16   13 -> 6     0 -> 0    11 -> 4    4.2 -> 4.0
+bjj   cut     think  95 -> 86   94 -> 84   77 -> 58   45 -> 42   35 -> 22   80 -> 69   1.5 -> 2.1
+Thinking, finished with retries (first / dearest / cut): kick 69 -> 81, 69 -> 75, 72 -> 75; wres 45 -> 57, 46 -> 55, 48 -> 53.
+Careless: kick stays 0 in all three; wres 3 -> 2, 1 -> 1, 4 -> 4.
+READ (the laptop): a cell is about +-10. The direction is the evidence: every thinking BJJ bout cell goes down and no thinking
+Boxer cell does. After the rule thinking runs finished are box 74-95, kick 75-81, bjj 61-88, wres 53-57: BJJ is no longer ahead
+and the Wrestler is the weakest. The "cut" policy's order comes from worth-100 (tap at 6), not redone for 7.
