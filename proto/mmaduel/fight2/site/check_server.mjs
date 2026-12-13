@@ -37,7 +37,7 @@ function scan(M, w, v, from) {
   for (const e of s.log.slice(from)) if (e.t === 'draw' && e.w === o && e.n === 1 && v.log.some(l => l === `${M.names[o]} draws ${N(e.ids[0])}.`)) leak(`${tag}: his draw is named`);
 }
 function replay(r) {
-  const s = newFight({ A: fighter(r.styles[0], BUILDS[r.styles[0]], r.names[0]), B: fighter(r.styles[1], BUILDS[r.styles[1]], r.names[1]), seed: r.seed });
+  const s = newFight({ A: fighter(r.styles[0], BUILDS[r.styles[0]], r.names[0]), B: fighter(r.styles[1], BUILDS[r.styles[1]], r.names[1]), seed: r.seed, rules: r.rules || {} });
   for (const [w, k, u] of r.picks) { if (s.over || actor(s) !== w || !options(s).some(x => x.k === k && x.u === u)) return `pick ${w} ${k} ${u ?? ''} is not legal in the replay`; act(s, u === undefined ? { k } : { k, u }); }
   if (!s.over) return 'the replay does not end';
   return s.over.w === r.winner && s.over.how === r.how && s.log.length === r.log ? null : `replay ${s.over.w} ${s.over.how} ${s.log.length} v recorded ${r.winner} ${r.how} ${r.log}`;

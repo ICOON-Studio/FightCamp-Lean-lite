@@ -41,6 +41,7 @@ func event(e: Dictionary, log: Array, i: int) -> void:
 		scr.say("%s (%d breath)." % [str(h) if h != null else "He attacks", int(e.cost)], "him")
 	elif line != null:
 		scr.say(str(line), "rnd" if e.t in ["round", "bell", "over"] else (("ty" if mine else "th") if e.t == "turn" else side))
+	await scr.ring.see(e, log.slice(i + 1))   # FIGHT2PORT3C: the 3D is told every event; a hold, a counter, the bell play here
 	match str(e.t):
 		"round":
 			for k in ["A", "B"]:

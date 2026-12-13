@@ -33,12 +33,12 @@ if (cmd === 'plan') {
   }
 } else if (cmd === 'table') {
   const { table } = await import('./match_server.mjs').catch(() => ({})), file = path.join(DATA, 'matches.jsonl');
-  const all = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [], rows = args.length ? all.filter(r => r.names.every(n => args.includes(n))) : all, t = table(rows);
+  const all = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : [], want = JSON.stringify(JSON.parse(process.env.FIGHT2_RULES || '{}')), rows = (args.length ? all.filter(r => r.names.every(n => args.includes(n))) : all).filter(r => JSON.stringify(r.rules || {}) === want), t = table(rows);
   const tab = (h, list) => [`| ${h} | Elo | Won | Lost | Drawn | Finishes | Was finished |`, '|---|---|---|---|---|---|---|', ...list.map(x => `| ${x.name} | ${x.elo} | ${x.won} | ${x.lost} | ${x.drawn} | ${x.finishes} | ${x.finished} |`)];
   const HOW = { ko: 'knockout', body: 'body shot', legs: 'leg kicks', tap: 'submission', points: 'points', draw: 'draw' };
   const md = ['# The agents\' league on the new fight', '', `${rows.length} bouts on the match server (proto/mmaduel/fight2/site). Elo from 1000, K 32. A finish = a win before the cards.`, '', '## By player', '', ...tab('Player', t.byName), '', '## By style', '', ...tab('Style', t.byStyle), '',
     '## Every bout', '', '| Bout | Side A | Side B | Winner | How | Round | Damage A-B | Tightest Lock A-B | Moves timed out A-B |', '|---|---|---|---|---|---|---|---|---|',
     ...rows.map(r => `| ${r.id} | ${r.names[0]} (${ARTN[r.styles[0]]}) | ${r.names[1]} (${ARTN[r.styles[1]]}) | ${r.winnerName || '-'} | ${HOW[r.how]}${r.total ? ' ' + r.total.join('-') : ''} | ${r.round} | ${r.damage.join('-')} | ${r.tightestLock.join('-')} | ${r.slow.join('-')} |`), '',
     '## The reviews', '', 'Each agent writes its own: `ops/research/agent_league/fight2/<name>_REVIEW.md` (scores for clarity, control, depth, play and overall, then what to change to reach 10).', ''];
-  fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, 'LEAGUE.md'), md.join('\n')); console.log(md.slice(0, 16 + t.byName.length).join('\n')); console.log(`... written to ${path.join(OUT, 'LEAGUE.md')}`);
+  fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, process.env.FIGHT2_LEAGUE_FILE || 'LEAGUE.md'), md.join('\n')); console.log(md.slice(0, 16 + t.byName.length).join('\n')); console.log(`... written to ${path.join(OUT, 'LEAGUE.md')}`);
 } else console.log('node league.mjs plan <names...> | bots <name:mind...> | table [names...]');

@@ -23,6 +23,9 @@ import { makeRng } from '../engine/rng.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(process.env.FIGHT2_DATA || path.join(here, 'data')), LIMIT = Number(process.env.MOVE_LIMIT_S || 600) * 1000;
+// FIGHT2_RULES='{"lock":7}': the bouts are played under these rules (a key the engine does not have is refused), and every result says so
+const RULES = JSON.parse(process.env.FIGHT2_RULES || '{}'); for (const k of Object.keys(RULES)) if (!(k in R)) throw new Error(`no such rule: ${k}`);
+const RR = { ...R, ...RULES };   // the numbers the help quotes
 fs.mkdirSync(DATA, { recursive: true }); const RESULTS = path.join(DATA, 'matches.jsonl');
 export const STYLES = ['box', 'kick', 'wres', 'bjj'], MINDS = ['novice', 'amateur', 'contender', 'champion'];
 const ARTN = { box: 'Boxing', kick: 'Kickboxing', wres: 'Wrestling', bjj: 'BJJ' };
@@ -41,7 +44,7 @@ function newMatch(pa, pb, level = null) {
   const A = bot ? (flip ? bot : pa) : x, B = bot ? (flip ? pa : bot) : y;
   const M = { id, seed, level, tokens: { A: A.token, B: B.token }, names: { A: A.name, B: B.name }, styles: { A: A.style, B: B.style }, picks: [], at: { A: 0, B: 0 }, since: Date.now(), tight: { A: 0, B: 0 }, slow: { A: 0, B: 0 },
     mind: bot ? bots[MINDS[level]] : null, rng: makeRng(seed ^ 0x55aa) };
-  M.s = newFight({ A: fighter(A.style, BUILDS[A.style], A.name), B: fighter(B.style, BUILDS[B.style], B.name), seed });
+  M.s = newFight({ A: fighter(A.style, BUILDS[A.style], A.name), B: fighter(B.style, BUILDS[B.style], B.name), seed, rules: RULES });
   matches.set(id, M); for (const p of [pa, pb]) if (p) { p.match = id; p.rematch = false; }
   run(M); return M;
 }
@@ -62,7 +65,7 @@ function tick(M) {
 }
 function finish(M) {
   const s = M.s; M.done = true; for (const e of s.log) if (e.t === 'lock') M.tight[e.w] = Math.max(M.tight[e.w], e.at);
-  const r = { id: M.id, names: [M.names.A, M.names.B], styles: [M.styles.A, M.styles.B], house: M.level, seed: M.seed, picks: M.picks, winner: s.over.w, winnerName: s.over.w ? M.names[s.over.w] : null,
+  const r = { id: M.id, names: [M.names.A, M.names.B], styles: [M.styles.A, M.styles.B], house: M.level, seed: M.seed, rules: RULES, picks: M.picks, winner: s.over.w, winnerName: s.over.w ? M.names[s.over.w] : null,
     how: s.over.how, round: s.over.round, total: s.over.total || null, damage: [s.R.health - s.f.B.hp, s.R.health - s.f.A.hp], tightestLock: [M.tight.B, M.tight.A], slow: [M.slow.A, M.slow.B], log: s.log.length, ended: new Date().toISOString() };
   results.push(r); fs.appendFileSync(RESULTS, JSON.stringify(r) + '\n');
   for (const t of Object.values(M.tokens)) { const p = players.get(t); if (p && p.match === M.id) { p.match = null; p.lastMatch = M.id; } }
@@ -147,12 +150,12 @@ A seat that does not move in ${LIMIT / 1000} s takes the attack / ends its turn.
 attack before it lands or is stopped - you see where it goes and what he paid.
 
 HOW IT PLAYS
-Breath is everything. Cards cost breath. You get ${R.back} back at the start of your turn, ${R.back - R.under} when you are underneath, and hold up to ${R.max}. What you leave is what you defend with.
-One card at a time. Play a card, see what it does, play the next. Every turn you get a fresh hand; unused answer cards stay, and however many you kept you draw at least ${R.minNew} new cards.
-He answers. He can cover up for 1 breath: the hit is 1 softer, but your card still does what it does. An answer card stops it (${R.stop}%), and a clean stop ends your turn.
+Breath is everything. Cards cost breath. You get ${RR.back} back at the start of your turn, ${RR.back - R.under} when you are underneath, and hold up to ${RR.max}. What you leave is what you defend with.
+One card at a time. Play a card, see what it does, play the next. Every turn you get a fresh hand; unused answer cards stay, and however many you kept you draw at least ${RR.minNew} new cards.
+He answers. He can cover up for 1 breath: the hit is 1 softer, but your card still does what it does. An answer card stops it (${RR.stop}%), and a clean stop ends your turn.
 His turn. You see where it is going and what he paid for it. Use an answer card, cover up, or take it and keep your breath.
-The ground. Guard, side, mount: every step up makes ground hits 1 harder. Getting up costs ${R.getup} breath, ${R.getup + R.worse} from a worse place than guard, and he can try to hold you down. Underneath, your cards change: short elbows make room and bring that price down.
-Winning. Empty his health (${R.health}), make him tap, or win the rounds (${R.rounds} rounds of ${R.turns} turns each). Hold cards tighten the Lock: at ${R.lock} he taps out. He can pull free of a hold for breath; the Lock slips 1 a turn and is gone when the men stand up or the bell rings. A round goes to the man who did more damage and spent more time on top. On the feet, ${R.kd} or more to the head in one turn drops a man.
+The ground. Guard, side, mount: every step up makes ground hits 1 harder. Getting up costs ${RR.getup} breath, ${RR.getup + R.worse} from a worse place than guard, and he can try to hold you down. Underneath, your cards change: short elbows make room and bring that price down.
+Winning. Empty his health (${RR.health}), make him tap, or win the rounds (${RR.rounds} rounds of ${RR.turns} turns each). Hold cards tighten the Lock: at ${RR.lock} he taps out. He can pull free of a hold for breath; the Lock slips 1 a turn and is gone when the men stand up or the bell rings. A round goes to the man who did more damage and spent more time on top. On the feet, ${RR.kd} or more to the head in one turn drops a man.
 `;
 
 // ---- the calls -----------------------------------------------------------------------------------------------------------
@@ -194,5 +197,5 @@ export async function handle(req, res) {
 export const serve = (port = 8794) => new Promise(ok => { const sv = http.createServer(handle); sv.listen(port, '127.0.0.1', () => ok(sv)); });
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.argv[2] || process.env.FIGHT2_PORT || 8794); await serve(port);
-  console.log(`FIGHT2 MATCH SERVER up on 127.0.0.1:${port} - results ${RESULTS} - ${results.length} bouts on file`);
+  console.log(`FIGHT2 MATCH SERVER up on 127.0.0.1:${port} - results ${RESULTS} - ${results.length} bouts on file - rules ${JSON.stringify(RULES)}`);
 }
