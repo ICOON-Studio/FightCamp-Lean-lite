@@ -7836,6 +7836,232 @@
       }
     }
   ],
+  "orders": [
+    {
+      "art": "box",
+      "first": [
+        {
+          "seed": 1002,
+          "foes": [
+            "bjj",
+            "wres",
+            "kick",
+            "bjj"
+          ]
+        },
+        {
+          "seed": 1002,
+          "foes": [
+            "bjj",
+            "wres",
+            "kick",
+            "bjj"
+          ]
+        },
+        {
+          "seed": 1003,
+          "foes": [
+            "wres",
+            "bjj",
+            "kick",
+            "wres"
+          ]
+        },
+        {
+          "seed": 1003,
+          "foes": [
+            "wres",
+            "bjj",
+            "kick",
+            "wres"
+          ]
+        },
+        {
+          "seed": 1004,
+          "foes": [
+            "kick",
+            "bjj",
+            "wres",
+            "bjj"
+          ]
+        }
+      ],
+      "counts": {
+        "bjj > wres > kick > bjj": 2,
+        "wres > bjj > kick > wres": 4,
+        "kick > bjj > wres > bjj": 2,
+        "wres > bjj > kick > bjj": 2
+      }
+    },
+    {
+      "art": "kick",
+      "first": [
+        {
+          "seed": 1002,
+          "foes": [
+            "bjj",
+            "wres",
+            "box",
+            "bjj"
+          ]
+        },
+        {
+          "seed": 1002,
+          "foes": [
+            "bjj",
+            "wres",
+            "box",
+            "bjj"
+          ]
+        },
+        {
+          "seed": 1003,
+          "foes": [
+            "wres",
+            "bjj",
+            "box",
+            "wres"
+          ]
+        },
+        {
+          "seed": 1003,
+          "foes": [
+            "wres",
+            "bjj",
+            "box",
+            "wres"
+          ]
+        },
+        {
+          "seed": 1004,
+          "foes": [
+            "box",
+            "bjj",
+            "wres",
+            "bjj"
+          ]
+        }
+      ],
+      "counts": {
+        "bjj > wres > box > bjj": 2,
+        "wres > bjj > box > wres": 4,
+        "box > bjj > wres > bjj": 2,
+        "wres > bjj > box > bjj": 2
+      }
+    },
+    {
+      "art": "wres",
+      "first": [
+        {
+          "seed": 1002,
+          "foes": [
+            "bjj",
+            "kick",
+            "box",
+            "bjj"
+          ]
+        },
+        {
+          "seed": 1002,
+          "foes": [
+            "bjj",
+            "kick",
+            "box",
+            "bjj"
+          ]
+        },
+        {
+          "seed": 1003,
+          "foes": [
+            "kick",
+            "bjj",
+            "box",
+            "kick"
+          ]
+        },
+        {
+          "seed": 1003,
+          "foes": [
+            "kick",
+            "bjj",
+            "box",
+            "kick"
+          ]
+        },
+        {
+          "seed": 1004,
+          "foes": [
+            "box",
+            "bjj",
+            "kick",
+            "bjj"
+          ]
+        }
+      ],
+      "counts": {
+        "bjj > kick > box > bjj": 2,
+        "kick > bjj > box > kick": 4,
+        "box > bjj > kick > bjj": 2,
+        "kick > bjj > box > bjj": 2
+      }
+    },
+    {
+      "art": "bjj",
+      "first": [
+        {
+          "seed": 1002,
+          "foes": [
+            "wres",
+            "kick",
+            "box",
+            "wres"
+          ]
+        },
+        {
+          "seed": 1002,
+          "foes": [
+            "wres",
+            "kick",
+            "box",
+            "wres"
+          ]
+        },
+        {
+          "seed": 1003,
+          "foes": [
+            "kick",
+            "wres",
+            "box",
+            "kick"
+          ]
+        },
+        {
+          "seed": 1003,
+          "foes": [
+            "kick",
+            "wres",
+            "box",
+            "kick"
+          ]
+        },
+        {
+          "seed": 1004,
+          "foes": [
+            "box",
+            "wres",
+            "kick",
+            "wres"
+          ]
+        }
+      ],
+      "counts": {
+        "wres > kick > box > wres": 2,
+        "kick > wres > box > kick": 4,
+        "box > wres > kick > wres": 2,
+        "kick > wres > box > wres": 2
+      }
+    }
+  ],
   "rank": [
     {
       "art": "box",

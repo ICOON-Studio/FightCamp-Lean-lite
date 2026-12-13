@@ -1,0 +1,11 @@
+Population: fixed plan as each style vs each of the three other styles; opponent thinks; plain and current level 4; sides swapped, paired seeds. Draw = half.
+defence  box  P  field 13.3 | kick 30.0±30.3 | wres 10.0±30.4 | bjj 0.0±27.8
+defence  box  L4 field 13.3 | kick 30.0±30.3 | wres 10.0±30.4 | bjj 0.0±27.8
+defence  kick P  field 3.3 | box 0.0±27.8 | wres 0.0±27.8 | bjj 10.0±30.4
+defence  kick L4 field 1.7 | box 0.0±27.8 | wres 0.0±27.8 | bjj 5.0±29.5
+defence  wres P  field 18.3 | box 35.0±29.6 | kick 20.0±31.0 | bjj 0.0±27.8
+defence  wres L4 field 3.3 | box 10.0±30.4 | kick 0.0±27.8 | bjj 0.0±27.8
+defence  bjj  P  field 40.0 | box 45.0±27.6 | kick 45.0±27.6 | wres 30.0±30.3
+defence  bjj  L4 field 21.7 | box 10.0±30.4 | kick 10.0±30.4 | wres 45.0±27.6
+TRIAL EXTREMES: defence:box:bjj:0, defence:box:bjj:3, defence:kick:box:0, defence:kick:wres:0, defence:kick:box:3, defence:kick:wres:3, defence:wres:bjj:0, defence:wres:kick:3, defence:wres:bjj:3
+plans: 24 cells; n=10; 9 extreme cells

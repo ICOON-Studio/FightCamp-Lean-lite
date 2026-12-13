@@ -1,0 +1,27 @@
+Population: each style/policy/mind; 200 runs in full, 10 in trial; opponent order is newRun; paired seeds and sides. Draw retries. Conditional first-attempt and whole clean/capped.
+box  first   quick independent 20.0±31.0 | 10.0±30.4 | 50.0±26.3 | 10.0±30.4 reached 10/5/1/1 whole 0.0±27.8 / 0.0±27.8 attempts 3.6
+box  first   think independent 70.0±30.3 | 70.0±30.3 | 90.0±30.4 | 40.0±28.7 reached 10/10/9/9 whole 10.0±30.4 / 60.0±28.7 attempts 2.5
+box  dearest quick independent 20.0±31.0 | 50.0±26.3 | 60.0±28.7 | 0.0±27.8 reached 10/5/4/4 whole 0.0±27.8 / 0.0±27.8 attempts 3.6
+box  dearest think independent 70.0±30.3 | 60.0±28.7 | 90.0±30.4 | 10.0±30.4 reached 10/10/10/10 whole 0.0±27.8 / 80.0±31.0 attempts 2.5
+box  cut     quick independent 20.0±31.0 | 40.0±28.7 | 70.0±30.3 | 10.0±30.4 reached 10/5/5/5 whole 0.0±27.8 / 10.0±30.4 attempts 3.6
+box  cut     think independent 70.0±30.3 | 70.0±30.3 | 90.0±30.4 | 70.0±30.3 reached 10/10/9/9 whole 40.0±28.7 / 90.0±30.4 attempts 1.1
+kick first   quick independent 40.0±28.7 | 0.0±27.8 | 0.0±27.8 | 10.0±30.4 reached 10/5/1/0 whole 0.0±27.8 / 0.0±27.8 attempts 3.2
+kick first   think independent 80.0±31.0 | 80.0±31.0 | 40.0±28.7 | 50.0±26.3 reached 10/10/9/5 whole 20.0±31.0 / 40.0±28.7 attempts 2.5
+kick dearest quick independent 40.0±28.7 | 10.0±30.4 | 0.0±27.8 | 0.0±27.8 reached 10/5/1/1 whole 0.0±27.8 / 0.0±27.8 attempts 3.3
+kick dearest think independent 80.0±31.0 | 40.0±28.7 | 50.0±26.3 | 70.0±30.3 reached 10/10/9/7 whole 10.0±30.4 / 60.0±28.7 attempts 2.7
+kick cut     quick independent 40.0±28.7 | 10.0±30.4 | 0.0±27.8 | 0.0±27.8 reached 10/5/1/0 whole 0.0±27.8 / 0.0±27.8 attempts 3.2
+kick cut     think independent 80.0±31.0 | 70.0±30.3 | 30.0±30.3 | 50.0±26.3 reached 10/10/10/4 whole 0.0±27.8 / 40.0±28.7 attempts 2.9
+wres first   quick independent 60.0±28.7 | 10.0±30.4 | 10.0±30.4 | 0.0±27.8 reached 10/8/4/0 whole 0.0±27.8 / 0.0±27.8 attempts 3.8
+wres first   think independent 100.0±27.8 | 70.0±30.3 | 60.0±28.7 | 20.0±31.0 reached 10/10/8/5 whole 10.0±30.4 / 40.0±28.7 attempts 2.5
+wres dearest quick independent 60.0±28.7 | 40.0±28.7 | 0.0±27.8 | 0.0±27.8 reached 10/8/5/2 whole 0.0±27.8 / 0.0±27.8 attempts 3.9
+wres dearest think independent 100.0±27.8 | 60.0±28.7 | 20.0±31.0 | 30.0±30.3 reached 10/10/9/9 whole 0.0±27.8 / 40.0±28.7 attempts 3.2
+wres cut     quick independent 60.0±28.7 | 40.0±28.7 | 20.0±31.0 | 0.0±27.8 reached 10/8/6/2 whole 0.0±27.8 / 10.0±30.4 attempts 3.6
+wres cut     think independent 100.0±27.8 | 90.0±30.4 | 30.0±30.3 | 30.0±30.3 reached 10/10/10/8 whole 20.0±31.0 / 60.0±28.7 attempts 2.7
+bjj  first   quick independent 80.0±31.0 | 70.0±30.3 | 0.0±27.8 | 10.0±30.4 reached 10/10/9/3 whole 0.0±27.8 / 30.0±30.3 attempts 3.6
+bjj  first   think independent 90.0±30.4 | 60.0±28.7 | 40.0±28.7 | 40.0±28.7 reached 10/10/10/8 whole 20.0±31.0 / 60.0±28.7 attempts 2.9
+bjj  dearest quick independent 80.0±31.0 | 30.0±30.3 | 30.0±30.3 | 20.0±31.0 reached 10/10/10/6 whole 0.0±27.8 / 40.0±28.7 attempts 4.0
+bjj  dearest think independent 90.0±30.4 | 100.0±27.8 | 80.0±31.0 | 50.0±26.3 reached 10/10/10/10 whole 30.0±30.3 / 100.0±27.8 attempts 0.9
+bjj  cut     quick independent 80.0±31.0 | 30.0±30.3 | 20.0±31.0 | 0.0±27.8 reached 10/10/6/3 whole 0.0±27.8 / 0.0±27.8 attempts 4.2
+bjj  cut     think independent 90.0±30.4 | 100.0±27.8 | 90.0±30.4 | 40.0±28.7 reached 10/10/10/10 whole 40.0±28.7 / 100.0±27.8 attempts 1.2
+TRIAL EXTREMES (independent bout): box:dearest:quick:4, kick:first:quick:2, kick:first:quick:3, kick:dearest:quick:3, kick:dearest:quick:4, kick:cut:quick:3, kick:cut:quick:4, wres:first:quick:4, wres:first:think:1, wres:dearest:quick:3, wres:dearest:quick:4, wres:dearest:think:1, wres:cut:quick:4, wres:cut:think:1, bjj:first:quick:3, bjj:dearest:think:2, bjj:cut:quick:4, bjj:cut:think:2
+run_played: 24 rows; n=10; 3 attempts/bout; 18 extreme independent bout cells
