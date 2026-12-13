@@ -1,0 +1,14 @@
+TOURNEY2 bench, laptop Impact (session "Test"), 13 Dec 2026, table 5 of 6: the build search at its default.
+LANES=10 node run.mjs search; 60 bouts a pairing to search (2 restarts x 4 moves, seed 4000), 200 to confirm; 9.75 minutes.
+Population: each found build v the three current level 4 men; both think; shared seeds, sides swapped.
+style  found build (extra cards / points / perk)                                              field   current  gap
+box    switch-the-attack, overhand, pour-it-on / speed 1, iq 1, cond 4 / Body Snatcher         44.6    51.1    -6.5   (kick 56.0 wres 39.8 bjj 38.0)
+kick   thai-clinch, second-wind, switch-the-attack / speed 2, tech 2, cond 2 / Chopping Wood   54.1    52.5    +1.6   (box 51.0 wres 55.5 bjj 55.8)
+wres   switch-the-attack, counter-right, overhand / power 3, speed 1, cond 2 / Deep Tank       33.4    39.8    -6.3   (box 33.3 kick 30.8 bjj 36.3)
+bjj    back-take, choke, liver-shot / power 2, speed 1, tech 1, iq 2 / Spider                  44.5    56.7    -12.2  (box 46.3 kick 31.0 wres 56.3)
+Found v found: box-wres 63.0 | kick-box 56.5 | kick-wres 75.0 | bjj-box 40.0 | bjj-wres 51.3 | kick-bjj 69.3 (each +- 6.9)
+READ (S621): the search found NO build stronger than today's level 4 man - three of its four are weaker. It is a small
+search (at most 10 builds a style) and picking the best on 60 bouts flatters the pick (box 54.2 searched v 44.6 confirmed),
+so it does not prove that no broken build exists. Two things it does show: the level 4 WRESTLER is the weak man of the field
+(39.8 as he is, 33.4 found), and the level 4 BJJ man is the strong one (56.7). The strongest "build" known tonight is not a
+perk or a number: it is a thin deck (docs/tourney2/bench/decks-100_arms-100.txt).

@@ -107,15 +107,16 @@ function recordMindBout(a, b, seed, minds) {
 // the best turn of a man: most damage, and with how many cards. Copied line for line from proto/mmaduel/fight2/web/
 // screens.mjs (tally, the end screen) - that file cannot be imported here, it loads the page's pictures.
 function tally(s, x) {
-  const T = []; let c = 0, d = 0, dmg = 0;
+  const T = []; let c = 0, d = 0, l = 0, dmg = 0;
   for (const e of s.log) {
-    if (e.t === 'turn' && e.w === x) { c = 0; d = 0; }
+    if (e.t === 'turn' && e.w === x) { c = 0; d = 0; l = 0; }
     if (e.t === 'play' && e.w === x) c++;
+    if (e.t === 'lock' && e.n > 0 && e.w !== x) l += e.n;
     const n = e.t === 'hit' && e.w === x ? e.dmg : e.t === 'hurt' && (e.why === 'slam' || e.why === 'counter') && e.w !== x ? e.n : 0; d += n; dmg += n;
-    if ((e.t === 'end' && e.w === x) || e.t === 'over') T.push([c, d]);
+    if ((e.t === 'end' && e.w === x) || e.t === 'over') T.push([c, d, l]);
   }
   const lock = s.log.filter(e => e.t === 'lock' && e.n > 0 && e.w !== x).reduce((n, e) => Math.max(n, e.at), 0);
-  return { dmg, lock, best: T.reduce((a, b) => (b[1] > a[1] ? b : a), [0, 0]) };
+  return { dmg, lock, best: T.reduce((a, b) => (b[1] > a[1] || (b[1] === a[1] && (b[2] > a[2] || (b[2] === a[2] && b[0] > a[0]))) ? b : a), [0, 0, 0]) };
 }
 const VIEW_NAMES = { A: 'You', B: 'Blake' };
 // the four styles each against two others: eight pairings, both seats recorded

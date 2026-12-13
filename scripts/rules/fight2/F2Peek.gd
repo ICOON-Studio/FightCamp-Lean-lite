@@ -5,6 +5,7 @@ extends RefCounted
 ## what the rules do not give.
 const F2Fight = preload("res://scripts/rules/fight2/F2Fight.gd")
 const F2Cards = preload("res://scripts/rules/fight2/F2Cards.gd")
+const F2Text = preload("res://scripts/rules/fight2/F2Text.gd")
 
 
 ## peek.mjs dry(): a copy of the fight where the card is sure to land - no crits, no knockdown, and health to spare.
@@ -81,6 +82,18 @@ static func peek(s: Dictionary, w: String, card: Dictionary) -> Dictionary:
 ## peek.mjs trap(s, w, card): a card that would leave him nothing to play although he could pay for more - what to tell him
 ## ON the card before he plays it, or null. (S620, found playing by hand: Deep Breath before a hand of attacks kills the turn.)
 static func trap(s: Dictionary, w: String, card: Dictionary):
+	var t = _turn_trap(s, w, card)
+	if t != null or F2Fight.blocked(s, w, card) != null:
+		return t
+	# S621: a card that draws while the draw pile is empty says so before it is played
+	if s.f[w].pile.is_empty():
+		var txt: String = F2Text.says(F2Text.card(str(card.get("id", ""))), F2Fight.where(s, w))
+		if txt.contains("draw") or txt.contains("Draw"):
+			return "Your draw pile is empty: this draws nothing now."
+	return null
+
+
+static func _turn_trap(s: Dictionary, w: String, card: Dictionary):
 	if F2Fight.blocked(s, w, card) != null:
 		return null
 	var now: Array = []

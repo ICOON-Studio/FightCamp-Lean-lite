@@ -30,35 +30,29 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 - THE TOURNAMENT:
   P1 (Opus) LANDED: docs/tourney2/P1/REVIEW.md, ten.png. OVERALL 6 (clarity 5, control 5, look 5, depth 7, play 7). BJJ won 4 of 4
      with one plan (Trip, empty his breath, hold); the Boxer lost bout 3 three times to the BJJ man. 101 unclear moments, 12 defects.
-  P2 (Sonnet) STILL PLAYING (tab c2 of the S620 session; folder docs/tourney2/P2; ~300 lines of notes, no REVIEW.md yet).
+  P2 (Sonnet) LANDED: docs/tourney2/P2/REVIEW.md, ten.png (sent to him). OVERALL 5.5 (clarity 4, control 6, look 6, depth 7,
+     play 6). Its design asks match P1's. Left from its defect table, not in 3.5: his strip names the card where the log
+     names the elbow; blank Low Kick tiles; run portraits cropped; the header changes after the picture between rounds; the
+     phone held upright shows "turn sideways" UNDER a tiny live page.
   P3 (Cursor) STOPPED ten minutes in: "Weekly usage limit reached. It resets in 3 days" - roster out_until 2026-12-16. 25 notes kept.
   TOURNEY2A (Arena, bots): still pushing to arena/0a0d1520-fightcamp-lean-lite (ladder 200 done; run, search, plans, decks,
      arms as 10-bout trials); no docs/TOURNEY2A_RESULT.md yet. Its scripts' last blocks are guarded by
      `process.argv[1]?.endsWith('/x.mjs')`: on Windows they print nothing - patch the guard at collect.
-  BENCH ON THE LAPTOP (his "you can also use the laptop"): the laptop's own session "Test" (Remote Control, hostname Impact,
-     12 threads) re-runs Arena's tables at full size and sends each back as a message to the session that asked (S621; if S621
-     is closed the tables stay on the laptop in C:\FightCamp\rows\tourney2\ - ask "Test" for them by SendMessage). Table 1 of 6
-     is in: docs/tourney2/bench/ladder-200.txt - it equals Arena's row for row. READ: levels 1 and 4 hold (41.8 to 65); the run's
-     LEVEL 2 AND 3 MEN DO NOT - BJJ beats the Boxer 75 and 79.8 and the Wrestler 60 and 75.5; the level 3 Kickboxer wins 19.5
-     against the Boxer and 25.5 against BJJ (S620 measured level 4 and plain only; P1 met it by hand). Still to come: worth 100,
-     ladder 100, plans 100, arms 100, decks 100, search, run_played 100, and which of Arena's 10-bout numbers do not hold.
-     A session he opens from the laptop's app may still run on this PC (one named "Laptop" did): only "Test" is the laptop.
-- PAGE FIXES:
-  ON MAIN AND ONLINE (v0.609.33 republished): the ground picture no longer switches itself off for the bout when ONE picture
-     fails to arrive (P1: an empty ring, then standing men over "Side control") - proto/mmaduel/web/stage_mat.mjs.
-  ON BRANCH s621_page (worktree E:\FightCamp\wt\s621_page, sparse: page + rules only; six commits, c32388982 the last), NOT MERGED
-     because P2 is still playing the page (it is TEST 3.5 there: docs/fight2/TEST35_S621.md, seven commits, 0881e7be9 the last;
-     phone sideways checked; the board's TRY button text is in ops/Tools/opsboard/roadmap.html lines 92-93): his perk's tip says what the perk does; the answer box tells a card that softens from
-     one that stops; "tries to resist" for a resist that may fail; dead answer cards on the ground say one thing; a changed price
-     shows "was 3" (red when dearer); the bell line says whose round and the damage, and that the Lock is gone; How it plays
-     explains the tap; the result's best turn counts Lock and cards; each bout of a run on a fixed seed gets its own shuffle;
-     "Too close: step out first"; the dead-turn line (no doubled names, says Get up / Break free); the Lock bar only for the man
-     who can put one on, with the pull-free price; no tooltip left over the answer box; the result box grows; a card that draws
-     from an empty pile warns ON the card; a stronger card shows what it gained; the answer box says a low kick may go high; the
-     Get up button shows his chance to hold you; "You stop him getting up". Port changes in the same commits (F2Words, F2Cards.near,
-     F2Peek.trap, the fixture view_1.json, the dumper's tally): view match 0 failures, rules 31 checks 0 wrong, check_cards 555,
-     check_flow 1200 bouts. Stills at 1920x1080 seen (side server: preview `page_side`, port 8795,
-     proto/cardgame/serve_side.py). NOT YET: the phone sizes.
+  THE LAPTOP BENCH IS DONE (session "Test", hostname Impact; it stands by for more node work - send it tasks by SendMessage,
+     opening with "check hostname says Impact"): all six tables at full size in docs/tourney2/bench/ (ladder-200, plans-100 +
+     worth-100, decks-100 + arms-100, search-200, run-100 + the verdict). WHAT THEY SAY: (1) no fixed plan beats thinking (best
+     35.5 %); thinking finishes 45-97 % of runs, a careless player 0-27 %; (2) THE THIN DECK IS THE STRONGEST BUILD (9-card
+     Boxer / Kickboxer 82 %; throwing a card out is the Boxer's best reward: 91 % of runs finished) - needs a counterweight;
+     (3) the run's LEVEL 3 men are lopsided (BJJ 75-80 v Boxer and Wrestler, Kickboxer 19.5 v Boxer) and THE TAP AT 7 LOCK
+     brings the BJJ cells to 50-56 - the candidate rule, to be confirmed here with `SHORT=1 node matrix.mjs 100 '{"lock":7}' all
+     both` and the ladder at 200 before it is adopted; the level 3 Kickboxer is a BUILD fault no rule moved; (4) the Wrestler
+     is the weak man of a run (45-48 % finished thinking), BJJ the strong one; (5) most of Arena's 10-bout trial findings do
+     NOT hold at full size - use the bench tables, not the 10-bout numbers in Arena's result page.
+- TEST 3.5 IS ON MAIN AND ONLINE (merge 6443e9726, published 13 Dec ~02:55; the board's TRY buttons say 3.5): eighteen things
+  the screen did not say or said wrongly, from the players' notes; no card or number changed. docs/fight2/TEST35_S621.md lists
+  them. On the merged main: view match 0 failures, rules 31 / 0, screen test 2516 / 0, check_cards 555, check_flow 1200 bouts.
+  The game's copy of the page's words: `node tools/fight2/dump_art.mjs` (run after any page word change; `--check`).
+  The side worktree s621_page is retired; the side page server (preview `page_side`, 8795) pointed at it - repoint or drop it.
 - .exe v0.609.33 still plays the OLD fight (not exported in S621: nothing the player sees in the .exe changed).
 
 ## DO NEXT
@@ -69,13 +63,15 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
    the server in a terminal tab, then RUN THE LEAGUE the same hour: Fable, Opus and Sonnet as console workers, Ziva, Gemma
    (local), each through `play.mjs`, every pair twice; each agent writes its own review with scores (clarity, control, depth,
    play, overall, to reach 10). He gets the table (Elo, W-L, finishes, by agent and by style) and every review. This is what
-   he is waiting for: say in the first message where it stands. So far he has ONE review (P1, overall 6).
-1. When P2's REVIEW.md is written: read it, open its drawing; then MERGE s621_page into main (`git merge s621_page`, or checkout
-   its changed paths: `git diff --name-only d48766dff s621_page`), run `node tools/fight2/dump_fixtures.mjs check`, the view match
-   and rules tests, node check_cards / check_flow / check_build; check the page at 375x812 and 812x375; set the page's version to
-   TEST 3.5 (screens.mjs h1 + the board's TRY button + docs/fight2/TEST35_S621.md); `python ops/Tools/publish_test_page.py`. Tell
-   the FIGHT2PORT3B worker (SendMessage to "Fight2 screen port in Godot") that the page's words changed: merge main into its
-   branch and re-run `node tools/fight2/dump_art.mjs`.
+   he is waiting for: say in the first message where it stands. He has TWO reviews (P1 overall 6, P2 5.5, both drawings sent).
+   The seats' brief is written: ops/research/TASK_FIGHT2LEAGUE2.md (play, notes, a review with scores; no LOOK score). Seats
+   that can run a shell: Opus and Sonnet console workers (ops\Tools\claude_cm.ps1; the 3-PC-agents cap counts the 3D worker),
+   Cline (ops\Tools\cline_task.cmd), Gemma (ops/Tools/ollama_seat.py), Antigravity (agy headless, memory S611). Free seats first.
+   BENCH ROUND 2 was sent to the laptop ("Test") at 03:00: the tap at 7 Lock on the full ladder, the 12-cell matrix and the
+   runs; the level 3 Kickboxer's build taken apart piece by piece; first.mjs. Its tables come back as messages to S621 - save
+   them in docs/tourney2/bench/ as the others; if S621 is closed, ask "Test" for them.
+1. DONE in S621: P2 collected, TEST 3.5 merged and published. He has not been told to play 3.5 beyond the board button:
+   say so in the first message.
 2. Collect TOURNEY2A + the bench tables: re-run ONE table here before trusting a number; adopt a rule only after
    `SHORT=1 node matrix.mjs 100 '{...}' all both`. P1's two rule findings to test against the tables: Angle+ with Switch the
    Attack takes the Lock 3 to 6 for 1 breath with no answer; the BJJ plan beats every opponent, the Boxer has nothing against it.
@@ -89,6 +85,13 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 5. Retire the side worktree when merged: E:\FightCamp\wt\s621_page (git worktree remove). E:\FightCamp\wt\tourney2a_bench is already
    out of git's list; its 7 MB folder was locked and is still on disk - delete the folder (with his yes).
    Close PR 497 on the main repo (the mirror's relay of Arena's port PR; its content is already on main) - do not merge it.
+
+6. HIS BUILD MAPPING (11 Dec: levels 1-20, the five numbers to 30, perks at 10-30, disciplines as weapons + two trees, the camp
+   as gear) comes AFTER THE LEAGUE - his answer on 13 Dec to "pulled forward now, or after the league?": "After the league".
+   Then measure it on the NEW fight (the old NWMAP1 measured the old fight: worthless here) before drawing anything; feed it
+   the league's builds and the bench tables (the thin deck wins 82 %, the breath cards carry every deck). The players' notes on
+   today's fighter screen: the five numbers are not explained where they are spent; a reward card is picked without the deck
+   on screen; "make stronger" with two copies does not say which.
 
 ## HOW IT IS BUILT (proto/mmaduel/fight2)
 - docs/fight2/cards.json = the words (one card a line); `python docs/fight2/make.py` writes the list page AND engine/cards_text.mjs. engine/cards.mjs = what each card does.

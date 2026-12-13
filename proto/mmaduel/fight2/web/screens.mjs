@@ -37,7 +37,7 @@ export function buildScreen(host, go, run = null) {
     const tabs = [['own', ARTN[me]], ...['box', 'kick', 'wres', 'bjj', 'any'].filter(x => x !== me).map(x => [x, ARTN[x]])].map(([k, n]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}">${n}</button>`).join('');
     const stats = STATS.map(k => `<div class="sr"><b>${SN[k][0]}</b><button data-dn="${k}" ${b.attrs[k] ? '' : 'disabled'}>-</button><em>${4 + (b.attrs[k] || 0)}</em><button data-up="${k}" ${left && (b.attrs[k] || 0) < 6 ? '' : 'disabled'}>+</button><span>${SN[k][2]}</span></div>`).join('');
     const perks = PERKS.filter(p => new RegExp(ARTN[me] + '|Any').test(p[1])).map(p => `<button data-perk="${esc(p[0])}" class="${b.perk === p[0] ? 'on' : ''}"><b>${p[0]}</b>${p[2]}</button>`).join('');
-    host.innerHTML = `<div class="scr build"><h1>Puncher's Chance <small>the new fight, TEST 3.4</small></h1>
+    host.innerHTML = `<div class="scr build"><h1>Puncher's Chance <small>the new fight, TEST 3.5</small></h1>
     <button class="go runb" data-run="${run ? 'on' : 'new'}">${run ? 'Go on with your run' : 'Start a run'}<small>${run ? `bout ${run.bout + 1} of ${BOUTS}, your ${WHO[run.me].name} is level ${run.level}` : `four bouts as the ${WHO[me].name}, from the starting deck: you win the rest`}</small></button><div class="who">${who}</div>
     <div class="col deck"><h2>Your deck <small class="${fits ? '' : 'bad'}">${size} cards (${sizeSays})</small></h2><p class="hint">Click a card to take it out. The gold ones are not in the ${WHO[me].name}'s starting deck.</p><div class="mcs">${Object.entries(count).map(([id, n]) => mini(id, { n, rem: true, on: fresh[id] })).join('')}</div></div>
     <div class="col pool"><h2>Every card <small>click one to put it in your deck, from any style, two of a card at most</small></h2><div class="tabs">${tabs}</div><div class="mcs">${pool.map(id => mini(id, { add: true, on: !!count[id], n: count[id] || 0 })).join('')}</div><div id="cd"><p>Point at a card to read it.</p></div></div>
@@ -84,22 +84,26 @@ export function rulesPanel(host) {
   <div><h3>He answers</h3><p>He can cover up for 1 breath: the hit is 1 softer, but your card still does what it does. An answer card stops it, and a clean stop ends your turn.</p></div>
   <div><h3>His turn</h3><p>You see where it is going and what he paid for it. Use an answer card, cover up, or take it and keep your breath.</p></div>
   <div><h3>The ground</h3><p>Guard, side, mount: every step up makes ground hits 1 harder. Getting up costs 4 breath, 5 from a worse place than guard, and he can try to hold you down. Underneath, your cards change: short elbows make room and bring that price down.</p></div>
-  <div><h3>Winning</h3><p>Empty his health, or win the rounds. A round goes to the man who did more damage and spent more time on top. 9 or more to the head in one turn drops a man.</p></div></div><button data-x="1">Close</button></div>`;
+  <div><h3>Winning</h3><p>Empty his health, make him tap, or win the rounds. Hold cards tighten the Lock: at 6 he taps out. He can pull free of a hold for breath; the Lock slips 1 a turn and is gone when the men stand up or the bell rings. A round goes to the man who did more damage and spent more time on top. 9 or more to the head in one turn drops a man.</p></div></div><button data-x="1">Close</button></div>`;
   h.onclick = e => { if (e.target.closest('[data-x]')) h.innerHTML = ''; };
 }
 
 // the best turn of a man: most damage, and with how many cards
 function tally(s, x) {
-  const T = []; let c = 0, d = 0, dmg = 0;
+  // S621 (player P1, after a six-card turn that won by a hold: "Best turn: 0 cards, 0 damage"): the best turn is the one with
+  // the most damage, then the most Lock put on, then the most cards: [cards, damage, Lock]
+  const T = []; let c = 0, d = 0, l = 0, dmg = 0;
   for (const e of s.log) {
-    if (e.t === 'turn' && e.w === x) { c = 0; d = 0; }
+    if (e.t === 'turn' && e.w === x) { c = 0; d = 0; l = 0; }
     if (e.t === 'play' && e.w === x) c++;
+    if (e.t === 'lock' && e.n > 0 && e.w !== x) l += e.n;
     const n = e.t === 'hit' && e.w === x ? e.dmg : e.t === 'hurt' && (e.why === 'slam' || e.why === 'counter') && e.w !== x ? e.n : 0; d += n; dmg += n;
-    if ((e.t === 'end' && e.w === x) || e.t === 'over') T.push([c, d]);
+    if ((e.t === 'end' && e.w === x) || e.t === 'over') T.push([c, d, l]);
   }
   const lock = s.log.filter(e => e.t === 'lock' && e.n > 0 && e.w !== x).reduce((n, e) => Math.max(n, e.at), 0);   // the tightest hold he had on the other man
-  return { dmg, lock, best: T.reduce((a, b) => (b[1] > a[1] ? b : a), [0, 0]) };
+  return { dmg, lock, best: T.reduce((a, b) => (b[1] > a[1] || (b[1] === a[1] && (b[2] > a[2] || (b[2] === a[2] && b[0] > a[0]))) ? b : a), [0, 0, 0]) };
 }
+const best = t => `${t.best[0]} card${t.best[0] === 1 ? '' : 's'}, ${t.best[1]} damage${t.best[2] ? `, Lock +${t.best[2]}` : ''}`;
 // btns: [[words, what it does, is it the main one]]
 export function endScreen(host, s, btns) {
   const w = s.over.w, pts = s.over.how === 'points' || s.over.how === 'draw', a = tally(s, 'A'), b = tally(s, 'B');
@@ -107,7 +111,7 @@ export function endScreen(host, s, btns) {
   host.onclick = host.onmouseover = null;
   host.innerHTML = `<div class="scr end ${w === 'A' ? 'win' : 'loss'}"><h1>${w === 'A' ? 'You win' : w ? 'You lose' : 'A draw'}</h1><h2>${how}${pts ? ' ' + s.over.total.join(' to ') : `, round ${s.over.round}`}</h2>
   <table><tr><th></th><th>You</th><th>${esc(s.f.B.name)}</th></tr>${s.score.map((r, i) => `<tr><td>Round ${i + 1}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}
-  <tr><td>Damage done</td><td>${a.dmg}</td><td>${b.dmg}</td></tr>${a.lock || b.lock ? `<tr><td>Tightest Lock</td><td>${a.lock} of ${s.R.lock}</td><td>${b.lock} of ${s.R.lock}</td></tr>` : ''}<tr><td>Best turn</td><td>${a.best[0]} cards, ${a.best[1]} damage</td><td>${b.best[0]} cards, ${b.best[1]} damage</td></tr></table>
+  <tr><td>Damage done</td><td>${a.dmg}</td><td>${b.dmg}</td></tr>${a.lock || b.lock ? `<tr><td>Tightest Lock</td><td>${a.lock} of ${s.R.lock}</td><td>${b.lock} of ${s.R.lock}</td></tr>` : ''}<tr><td>Best turn</td><td>${best(a)}</td><td>${best(b)}</td></tr></table>
   <div>${btns.map((b, i) => `<button ${b[2] ? 'class="go"' : ''} data-b="${i}">${b[0]}</button>`).join('')}</div></div>`;
   host.onclick = e => { const x = e.target.closest('[data-b]'); if (x) btns[+x.dataset.b][1](); };
 }

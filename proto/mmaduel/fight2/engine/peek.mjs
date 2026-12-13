@@ -1,6 +1,7 @@
 // What a card would really do if played now, and what it would do for the other cards in the hand: worked out by playing it on a copy
 // (no crits, he lets it land). Nothing here knows any card by name, so a card can never promise what the rules do not give.
-import { clone, act, cost, blocked } from './fight.mjs';
+import { clone, act, cost, blocked, where } from './fight.mjs';
+import { TEXT } from './cards_text.mjs';
 import { CARDS } from './cards.mjs';
 
 function dry(s) { const c = clone(s); c.R = { ...c.R, crit: -9999, kd: 9999 }; for (const w of ['A', 'B']) { c.f[w].hp += 500; } return c; }
@@ -20,7 +21,13 @@ export function peek(s, w, card) {
 }
 // A card that would leave him nothing to play although he could pay for more (S620, found playing by hand: Deep Breath before a hand
 // of attacks kills the turn): what to tell him ON the card before he plays it, or null.
+// ... and (S621, player P1: Patience threw away the whole hand and drew nothing, unsaid) a card that draws while the draw pile is empty.
 export function trap(s, w, card) {
+  const t = turnTrap(s, w, card); if (t || blocked(s, w, card)) return t;
+  const T = TEXT[card.id], at = where(s, w), txt = at === 'feet' ? T.feet : at === 'under' && T.under ? T.under : T.ground;
+  return !s.f[w].pile.length && /[Dd]raw/.test(txt) ? 'Your draw pile is empty: this draws nothing now.' : null;
+}
+function turnTrap(s, w, card) {
   if (blocked(s, w, card)) return null;
   const now = s.f[w].hand.filter(x => x.u !== card.u && !blocked(s, w, x)); if (!now.length) return null;
   const { c } = playOut(s, w, card.u); if (c.over || c.turn !== w || c.phase !== 'main') return null;

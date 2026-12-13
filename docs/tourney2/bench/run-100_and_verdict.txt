@@ -1,0 +1,50 @@
+TOURNEY2 bench, laptop Impact (session "Test"), 13 Dec 2026, table 6 of 6 and the verdict on Arena's 10-bout trials.
+
+== runs as played, 100 runs a row (LANES=10 node run.mjs run_played 100; 2,400 runs; 4.81 minutes)
+A reward policy (first = take the first card offered, dearest = the dearest, cut = throw a card out) and a mind (quick = plays
+by habit, think = thinks every move through). Bout 1-4 = win % at the first try; clean = all four won first try; done = the
+run finished with up to 3 tries a bout.
+style policy  mind   bout1  bout2  bout3  bout4 | clean  done
+box   first   quick  58.0   30.0   30.0   13.0  |  0.0    4.0
+box   first   think  91.0   68.0   71.0   45.0  | 16.0   69.0
+box   dearest quick  58.0   34.0   34.0   15.0  |  0.0    8.0
+box   dearest think  91.0   75.0   71.0   46.0  | 21.0   79.0
+box   cut     quick  58.0   45.0   54.0   26.0  |  1.0   27.0
+box   cut     think  91.0   89.0   85.0   61.0  | 39.0   91.0
+kick  first   quick  21.0    7.0    7.0    3.0  |  0.0    0.0
+kick  first   think  80.0   76.0   51.0   47.0  | 12.0   69.0
+kick  dearest quick  21.0    4.0    2.0    4.0  |  0.0    0.0
+kick  dearest think  80.0   71.0   50.0   54.0  | 16.0   69.0
+kick  cut     quick  21.0    8.0    5.0    3.0  |  0.0    0.0
+kick  cut     think  80.0   71.0   47.0   41.0  |  9.0   72.0
+wres  first   quick  62.0   35.0   10.0    3.0  |  0.0    3.0
+wres  first   think  91.0   80.0   38.0   33.0  |  7.0   45.0
+wres  dearest quick  62.0   35.0    5.0    6.0  |  0.0    1.0
+wres  dearest think  91.0   72.0   35.0   30.0  |  7.0   46.0
+wres  cut     quick  62.0   34.0   12.0    6.0  |  0.0    4.0
+wres  cut     think  91.0   75.0   44.0   36.0  | 11.0   48.0
+bjj   first   quick  53.0   35.0   15.0   14.0  |  0.0   10.0
+bjj   first   think  95.0   80.0   65.0   44.0  | 25.0   71.0
+bjj   dearest quick  53.0   30.0   23.0   24.0  |  0.0   26.0
+bjj   dearest think  95.0   87.0   78.0   56.0  | 37.0   97.0
+bjj   cut     quick  53.0   40.0   25.0   13.0  |  0.0   11.0
+bjj   cut     think  95.0   94.0   77.0   45.0  | 35.0   80.0
+(each cell +- 5.5 to 9.8.)
+READ (S621): THINKING PAYS IN EVERY STYLE - a thinking player finishes 45 to 97 % of runs, a careless one 0 to 27 %. The run
+is hardest for the WRESTLER (bouts 3 and 4: 35-44 and 30-36 even when thinking; 45-48 % of runs finished) and easiest for BJJ
+taking the dearest card (97 %). For the BOXER throwing a card out is the best reward by far (91 % finished v 69 / 79): the
+thin deck again. The careless Kickboxer wins 21 % of bout 1 (the others 53-62) and finishes no run in 300.
+
+== which of Arena's 10-bout trial numbers do NOT hold at full size (the laptop's verdict)
+- The ladder holds in 23 of 24 cells; level 4 BJJ v Wrestler was 25 in the trial and is 65.0: BJJ is ahead, not the Wrestler.
+- Every arm measured against that wrong cell falls away: hipsLock2 +45 -> -15.5, hand5 +45 -> -6.5, slowStart0 +35 -> +4.0.
+  10 of the trial's 24 arm deltas of 20 or more come out under 5 at full size.
+- Plans: the trial's three cells over 50 % do not survive (55 -> 33.5, 23.0, 32.5). No fixed plan beats thinking.
+- Search: "the Wrestler under 35 in every pairing" does not trigger (field 16.7 -> 33.4); his gap to today's man is -6.3, not -35.
+- Worth: "cutting almost any Wrestler card gains 18-35 points" is noise (the largest at full size is Underhook +10.5).
+HOLDS: the thin deck (9-card Boxer 82.0, Kickboxer 81.5); guard2 sinks the Boxer against the Wrestler (-42 / -35.5); level 3
+of the ladder is the most lopsided (kick-box 19.5, kick-bjj 25.5, bjj-wres 75.5, bjj-box 79.8, box-wres 71.0); the tap at 7
+Lock, measured at 100 on those level 3 cells, brings them to 50.5 / 56.0 / 55.0.
+So: do not act on any number in Arena's docs/TOURNEY2A_RESULT.md that comes from a 10-bout file; use these tables.
+On the laptop: C:/FightCamp/rows/tourney2/ (tables and JSON); its clone sits detached at b2b9da51 with seven untracked result
+files in tourney2/results. Not measured: first.mjs, and the search-target rows of arms.

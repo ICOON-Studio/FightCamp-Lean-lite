@@ -30,12 +30,13 @@ export function words(e, me, names) {
     case 'try': return `${S} tr${mine ? 'y' : 'ies'} to get up (${e.cost} breath).`;
     case 'answer': return `${S} answer${s} with ${N(e.id, e.at)}.`;
     case 'cover': { const h = e.hard ? ' hard' : '', b = ` (${e.cost} breath).`, him = mine ? 'him' : 'you', tr = `${S} ${mine ? 'try' : 'tries'} to`;
-      return { hold: `${S} pull${s} free${b}`, shot: `${S} resist${s} the takedown${h}${b}`, clinch: `${tr} push ${him} off${b}`, escape: `${tr} hold ${him} down${b}`, pass: `${tr} block ${him}${b}`, sweep: `${tr} keep ${his} balance${b}` }[e.kind] || `${S} cover${s} up (1 breath): 1 less damage.`; }
+      return { hold: `${S} pull${s} free${b}`, shot: `${tr} resist the takedown${h}${b}`, clinch: `${tr} push ${him} off${b}`, escape: `${tr} hold ${him} down${b}`, pass: `${tr} block ${him}${b}`, sweep: `${tr} keep ${his} balance${b}` }[e.kind] || `${S} cover${s} up (1 breath): 1 less damage.`; }
     case 'fooled': return e.trick ? `${S} went for the legs: the kick goes high.` : `${N(e.id)} was the wrong answer.`;
     case 'late': return `${N(e.id, e.at)} comes too late.`;
     case 'hit': return e.dmg ? `${HIT(e)} lands: ${e.dmg} ${ZONE[e.zone]}${e.crit ? '. CLEAN HIT, half as hard again' : ''}.` : e.zone === 'legs' ? `${HIT(e)} is taken on the shin: no damage.` : `${HIT(e)} lands on the guard: no damage.`;
     case 'hurt': return e.why === 'cut' ? `${mine ? 'Your' : 'His'} cut bleeds: ${e.n}.` : e.why === 'slam' ? `${S} hit${s} the mat: ${e.n} to the body.` : e.why === 'counter' ? `The counter lands: ${e.n} to the head.` : null;
-    case 'stop': { const what = e.kind === 'elbow' && HIT(e) === 'The elbow' ? 'elbow' : e.card && e.kind !== 'pass' ? N(e.card, e.at) : KIND[e.kind]; return `${S} stop${s} the ${what}${e.clean ? '. Clean: the turn is over' : ''}.`; }
+    case 'stop': { if (!e.card && e.kind === 'escape') return `${S} stop${s} ${mine ? 'him' : 'you'} getting up${e.clean ? '. Clean: the turn is over' : ''}.`;   // S621: it read "You stop the getting up."
+      const what = e.kind === 'elbow' && HIT(e) === 'The elbow' ? 'elbow' : e.card && e.kind !== 'pass' ? N(e.card, e.at) : KIND[e.kind]; return `${S} stop${s} the ${what}${e.clean ? '. Clean: the turn is over' : ''}.`; }
     case 'sure': return e.kind === 'set' ? null : `${mine ? 'He' : 'You'} cannot answer this one.`;
     case 'draw': return mine ? `You draw ${e.n === 1 ? N(e.ids[0]) : e.n + ' cards'}.` : null;
     case 'breath': return e.why === 'turn' ? `${S} get${s} ${e.n} breath back.` : ['step', 'getup', 'break', 'feint', 'cradle', 'letup'].includes(e.why) ? null : e.n > 0 ? `${S} get${s} ${e.n} breath back.` : `${S} lose${s} ${-e.n} breath.`;
@@ -70,7 +71,9 @@ export function words(e, me, names) {
     case 'down': return `KNOCKDOWN. ${S} ${mine ? 'are' : 'is'} down.`;
     case 'stumble': return `${S} stumble${s} but stay${s} up.`;
     case 'end': return e.why === 'stopped' ? null : `${S} stop${s} with ${e.breath} breath.`;
-    case 'bell': return `The bell. The round: ${me === 'A' ? e.score.join('-') : [...e.score].reverse().join('-')}.`;
+    case 'bell': { // S621 (player P1: "one log line 'The round: 9-10'. Whose is the 9, why?"): who took it, then the damage each man did
+      const sc = me === 'A' ? e.score : [...e.score].reverse(), d = e.dmg ? (me === 'A' ? e.dmg : [...e.dmg].reverse()) : null, him = names[me === 'A' ? 'B' : 'A'];
+      return `The bell. ${sc[0] > sc[1] ? 'Your round' : sc[0] < sc[1] ? `${him}'s round` : 'An even round'}, ${sc.join('-')}.${d ? ` Damage: you ${d[0]}, ${him} ${d[1]}.` : ''}`; }
     case 'over': return !e.w ? 'A draw.' : `${S} WIN${mine ? '' : 'S'} ${{ ko: 'by knockout', body: 'by a body shot', legs: 'on leg kicks', tap: 'by submission', points: 'on points' }[e.how]}.`;
   }
   return null;

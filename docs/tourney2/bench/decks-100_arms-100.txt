@@ -1,0 +1,46 @@
+TOURNEY2 bench, laptop Impact (session "Test"), 13 Dec 2026, tables 3 and 4 of 6. Commit b2b9da51 of Arena's branch.
+The full arms table with every +- is on the laptop: C:/FightCamp/rows/tourney2/arms.txt and results/arms-100.json (ask "Test").
+
+== decks at 100 bouts (48 cells, field n=300, 3.51 minutes). The same level 4 man with 9 / 12 / 15 / 18 cards; cuts by worth-100.
+style cards  field  | v the three others            | cut / added
+box    9   82.0 | kick 68.0 wres 91.0 bjj 87.0 | cut slip, high-guard, cross, shoulder-feint, body-hook, lead-hook
+box   12   71.0 | kick 68.0 wres 69.0 bjj 76.0 | cut slip, high-guard, cross
+box   15   50.7 | kick 54.0 wres 55.0 bjj 43.0 | (base 15)
+box   18   63.2 | kick 76.0 wres 60.0 bjj 53.5 | added switch-the-attack, question-mark-kick, elbow
+kick   9   81.5 | box 87.0 wres 70.0 bjj 87.5  | cut check, short-knee, low-kick, teep, read-him, roundhouse, lean-back
+kick  12   77.3 | box 91.0 wres 77.5 bjj 63.5  | cut check, short-knee, low-kick, teep
+kick  15   64.8 | box 66.0 wres 69.5 bjj 59.0  | cut check (base 16)
+kick  18   53.8 | box 65.0 wres 51.0 bjj 45.5  | added kick-off-the-jab, counter-right
+wres   9   54.3 | box 64.5 kick 65.0 bjj 33.5  | cut underhook, double-leg, pass, ground-and-pound, single-leg, level-change, sprawl
+wres  12   59.7 | box 72.5 kick 71.5 bjj 35.0  | cut underhook, double-leg, pass, ground-and-pound
+wres  15   50.8 | box 70.0 kick 55.5 bjj 27.0  | cut underhook (base 16)
+wres  18   51.2 | box 54.5 kick 64.0 bjj 35.0  | added cage-pressure, switch-the-attack
+bjj    9   57.3 | box 55.0 kick 38.0 wres 79.0 | cut hip-escape, squeeze, armbar, post-and-frame, read-him, trip, triangle
+bjj   12   72.2 | box 76.0 kick 61.0 wres 79.5 | cut hip-escape, squeeze, armbar, post-and-frame
+bjj   15   63.3 | box 71.5 kick 48.0 wres 70.5 | cut hip-escape (base 16)
+bjj   18   67.2 | box 71.0 kick 55.5 wres 75.0 | added back-take, choke
+READ (S621): THE THIN DECK IS THE STRONGEST BUILD. A 9-card Boxer or Kickboxer wins 82 % of the field (base deck: 51 / 65);
+the Wrestler and BJJ peak at 12 cards (59.7 / 72.2). Today the one-bout deck editor allows 12 to 18 and a run throws out one
+card, so the page hides it - but the counterweight for a thin deck is an open item and it is real. hand5 (a hand of 5) does
+NOT fix it (9-card Boxer 84.3 with it).
+
+== arms at 100 bouts (20 one-rule changes x 12 cells + 17 target cells, 25,700 bouts, 19.23 minutes)
+Control, plain:   box-wres 58.5 | kick-box 54.5 | kick-wres 40.5 | bjj-box 62.5 | bjj-wres 52.5 | kick-bjj 53.5
+Control, level 4: box-wres 55.0 | kick-box 46.0 | kick-wres 54.5 | bjj-box 57.0 | bjj-wres 61.5 | kick-bjj 48.5
+A difference between two 100-bout cells is settled only above about 14 points.
+The arms that move something (arm %, delta), the rest stayed inside the noise:
+- lock7 (the tap needs 7 Lock): THE LADDER'S LEVEL 3 COMES INTO BAND - bjj-box 81.0 -> 50.5, bjj-wres 79.5 -> 56.0, kick-bjj
+  23.5 -> 55.0; level 2 bjj-box 76.5 -> 67.0. Cost: plain bjj-box 62.5 -> 47.0, level 4 kick-bjj 48.5 -> 60.5. THE CANDIDATE.
+- lock5: bjj-box 81.5 / 84.5, kick-bjj 30: worse. tripPull0 (a stopped Trip no longer pulls guard): bjj-box 32.0 / 37.5,
+  kick-bjj 68.5 / 73.0 - the Trip's pull is what carries BJJ; too hard a cut. lockScore0 (the Lock gives no judge points):
+  plain bjj-box 41.0, bjj-wres 33.0.
+- guard2 (cover takes 2): box-wres 16.5 / 19.5 - breaks the Boxer. hand5: the Boxer down 11 to 17, nothing gained.
+- fightShot50 (resist a takedown 50 %): kick-wres 54.5 / 73.5 (+14 / +19). fightShot30: level 4 bjj-wres 77.5 (+16).
+- getup5: level 4 kick-wres 70.0 (+15.5). hardCost4: level 4 kick-wres 67.0 (+12.5). deadStuff35: plain kick-wres 56.0 (+15.5).
+- lowKick2 (Low Kick 2 damage): plain kick-box 74.0 (+19.5), kick-wres 59.5 (+19); level 4 +9 / +13. lowKick0: about -7.
+- under3 (3 less breath underneath): plain bjj-box 80.0 (+17.5), kick-bjj 31.0 (-22.5). hipsLock2: level 4 bjj-wres 46.0 (-15.5).
+- stop65 (answers stop 65 %): plain box-wres -13, kick-box -14.5. start6, slowStart0, back4, minNew3: inside the noise.
+- guard2 does not fix the level 3 Kickboxer v Boxer (22.0 -> 16.5).
+NEXT (before any rule is adopted): `SHORT=1 node matrix.mjs 100 '{"lock":7}' all both` on the PC and the ladder with it at 200;
+the level 3 Kickboxer (19.5 v the Boxer) needs its own look - it is the level 3 BUILD, no arm here moved it.
+Still to come from the laptop: search (200), run_played (100), and its list of Arena's 10-bout numbers that do not hold.

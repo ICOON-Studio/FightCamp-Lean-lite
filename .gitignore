@@ -54,3 +54,6 @@ proto/**/*.import
 # S574: the page server's root is proto/twohands; this junction lets cards.html load proto/octagon (serve.py also maps /octagon/)
 proto/twohands/octagon
 ops/AgentComms/dola_live.flag
+
+# the match server: a seat token is this PC only
+proto/mmaduel/fight2/site/data/seat_*.json

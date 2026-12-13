@@ -124,6 +124,8 @@ h1 small, h2 small, h3 small { font: 17px Barlow; letter-spacing: 0; color: var(
 .card .pic { height: 106px; background: #22304a center 25% / cover; }
 .co { position: absolute; left: 6px; top: 6px; width: 40px; height: 40px; border-radius: 50%; background: #0d1422; border: 2px solid var(--sta); color: var(--sta); font: 30px/39px Bebas; text-align: center; }
 .card.cheap .co { background: var(--sta); color: #08130c; }
+.co.dear { border-color: var(--dmg); color: var(--dmg); }
+.card .was { position: absolute; left: 52px; top: 13px; padding: 0 7px; border-radius: 4px; background: #0d1422e6; color: var(--txt); font: 600 15px/24px Barlow; }
 .dm { position: absolute; right: 6px; top: 4px; text-align: right; font: 46px/44px Bebas; color: #fff; background: #b3352c; padding: 2px 9px 0; border-radius: 4px; }
 .dm small { display: block; font: 13px/15px Barlow; padding-bottom: 3px; }
 .lkb { position: absolute; right: 6px; top: 4px; text-align: right; font: 46px/44px Bebas; color: #fff; background: #5a45a8; padding: 2px 9px 0; border-radius: 4px; }
@@ -133,6 +135,7 @@ h1 small, h2 small, h3 small { font: 17px Barlow; letter-spacing: 0; color: var(
 .ty i { color: var(--mut); font-style: normal; }
 .tx { font-size: 17px; line-height: 21px; padding: 4px 9px; }
 .tx .na { color: var(--mut); }
+.tx .upl { display: block; margin-top: 3px; color: var(--gold); }
 .help:empty { display: none; }
 .help { position: absolute; left: 0; right: 0; bottom: 0; background: var(--gold); color: #141414; font: 20px/21px Bebas; padding: 5px 6px; text-align: center; }
 #hand .card.fed { border-color: var(--gold); }
@@ -219,7 +222,7 @@ h1 small, h2 small, h3 small { font: 17px Barlow; letter-spacing: 0; color: var(
 .go { background: #2b4d8c; border-color: #5f8fdd; font-size: 34px; padding: 10px 44px; }
 .rules { inset: 120px 260px; border: 3px solid var(--gold); z-index: 9; }
 .rg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 30px; margin: 18px 0 26px; font-size: 20px; }
-.end { inset: 190px 560px auto; height: 470px; border: 4px solid var(--him); text-align: center; }
+.end { inset: 170px 560px auto; height: auto; min-height: 470px; padding-bottom: 28px; border: 4px solid var(--him); text-align: center; }
 .end.win { border-color: var(--you); }
 .end h1 { font-size: 92px; line-height: 92px; }
 .end table { margin: 14px auto 20px; font-size: 20px; }

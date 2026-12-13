@@ -3,7 +3,8 @@
 import { draw, gain, mark, addLock, down, tie, up, top, under, place, log, other, ask, getUp, hurt } from './fight.mjs';
 import { randInt } from './rng.mjs';
 
-const near = (s, ...r) => (r.includes(s.range) || s.ground ? null : r.includes('mid') ? 'Too far away: step in first.' : 'You need to be close: step in first.');
+const ROOM = { long: 3, mid: 2, close: 1 };   // S621: a card that needs more room than there is says step OUT
+const near = (s, ...r) => (r.includes(s.range) || s.ground ? null : r.every(x => ROOM[x] > ROOM[s.range]) ? 'Too close: step out first.' : r.includes('mid') ? 'Too far away: step in first.' : 'You need to be close: step in first.');
 const onTop = (s, w) => (top(s, w) ? null : 'On the ground this only works from on top.');
 const feetOnly = s => (s.ground ? 'Only on the feet.' : null);
 const tied = s => (s.clinch ? null : 'Only in the clinch.');

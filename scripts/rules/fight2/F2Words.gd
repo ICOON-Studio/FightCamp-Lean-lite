@@ -99,7 +99,7 @@ static func words(e: Dictionary, me: String, names: Dictionary):
 				"hold":
 					return "%s pull%s free%s" % [S, s, cover_b]
 				"shot":
-					return "%s resist%s the takedown%s%s" % [S, s, cover_hard, cover_b]
+					return "%s resist the takedown%s%s" % [cover_tr, cover_hard, cover_b]
 				"clinch":
 					return "%s push %s off%s" % [cover_tr, cover_him, cover_b]
 				"escape":
@@ -139,6 +139,8 @@ static func words(e: Dictionary, me: String, names: Dictionary):
 				return "The counter lands: %d to the head." % _n(e, "n")
 			return null
 		"stop":
+			if e.get("card") == null and _s(e, "kind") == "escape":   # S621: it read "You stop the getting up."
+				return "%s stop%s %s getting up%s." % [S, s, "him" if mine else "you", ". Clean: the turn is over" if bool(e.get("clean", false)) else ""]
 			var stop_what: String = ""
 			if _s(e, "kind") == "elbow" and _hit(e) == "The elbow":
 				stop_what = "elbow"
@@ -332,12 +334,26 @@ static func words(e: Dictionary, me: String, names: Dictionary):
 			return "%s stop%s with %d breath." % [S, s, _n(e, "breath")]
 		"bell":
 			var bell_score: Array = e.get("score", []).duplicate()
+			var bell_dmg = e.get("dmg")
+			if bell_dmg != null:
+				bell_dmg = bell_dmg.duplicate()
 			if me != "A":
 				bell_score.reverse()
+				if bell_dmg != null:
+					bell_dmg.reverse()
 			var bell_line: String = ""
 			for part in bell_score:
 				bell_line += ("" if bell_line == "" else "-") + _text(part)
-			return "The bell. The round: %s." % bell_line
+			var bell_him: String = _text(names.get("B" if me == "A" else "A"))
+			var bell_who: String = "An even round"
+			if float(bell_score[0]) > float(bell_score[1]):
+				bell_who = "Your round"
+			elif float(bell_score[0]) < float(bell_score[1]):
+				bell_who = "%s's round" % bell_him
+			var bell_out: String = "The bell. %s, %s." % [bell_who, bell_line]
+			if bell_dmg != null and not bell_dmg.is_empty():
+				bell_out += " Damage: you %s, %s %s." % [_text(bell_dmg[0]), bell_him, _text(bell_dmg[1])]
+			return bell_out
 		"over":
 			if e.get("w") == null:
 				return "A draw."
@@ -345,11 +361,13 @@ static func words(e: Dictionary, me: String, names: Dictionary):
 	return null
 
 
-## screens.mjs tally(s, x): the best turn of a man (most damage, and with how many cards) in a finished bout.
+## screens.mjs tally(s, x): the best turn of a man in a finished bout - the most damage, then the most Lock put on, then the
+## most cards: best = [cards, damage, Lock] (S621).
 static func tally(s: Dictionary, x: String) -> Dictionary:
 	var turns: Array = []
 	var cards: int = 0
 	var turn_dmg: int = 0
+	var turn_lock: int = 0
 	var dmg: int = 0
 	for e in s.get("log", []):
 		var t: String = _s(e, "t")
@@ -357,8 +375,11 @@ static func tally(s: Dictionary, x: String) -> Dictionary:
 		if t == "turn" and ew == x:
 			cards = 0
 			turn_dmg = 0
+			turn_lock = 0
 		if t == "play" and ew == x:
 			cards += 1
+		if t == "lock" and _n(e, "n") > 0 and ew != x:
+			turn_lock += _n(e, "n")
 		var n: int = 0
 		if t == "hit" and ew == x:
 			n = _n(e, "dmg")
@@ -367,13 +388,13 @@ static func tally(s: Dictionary, x: String) -> Dictionary:
 		turn_dmg += n
 		dmg += n
 		if (t == "end" and ew == x) or t == "over":
-			turns.append([cards, turn_dmg])
+			turns.append([cards, turn_dmg, turn_lock])
 	var lock: int = 0
 	for e in s.get("log", []):
 		if _s(e, "t") == "lock" and _n(e, "n") > 0 and e.get("w") != x:
 			lock = maxi(lock, _n(e, "at"))
-	var best: Array = [0, 0]
-	for pair in turns:
-		if int(pair[1]) > int(best[1]):
-			best = pair
+	var best: Array = [0, 0, 0]
+	for b in turns:
+		if int(b[1]) > int(best[1]) or (int(b[1]) == int(best[1]) and (int(b[2]) > int(best[2]) or (int(b[2]) == int(best[2]) and int(b[0]) > int(best[0])))):
+			best = b
 	return {"dmg": dmg, "lock": lock, "best": best}

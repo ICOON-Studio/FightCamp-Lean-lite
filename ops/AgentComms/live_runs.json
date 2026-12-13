@@ -96,17 +96,6 @@
    "brief": "ops/research/TASK_TOURNEY2A.md",
    "note": "S620: measurement only, new files under proto/mmaduel/fight2/engine/tourney2/ + docs/TOURNEY2A_RESULT.md"
   },
-  "TOURNEY2B_P2": {
-   "id": "TOURNEY2B_P2",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Sonnet 5.5 console worker (PC, tab c2, main checkout, own folder docs/tourney2/P2)",
-   "started": "2026-12-13T00:30",
-   "eta": "2-4 h",
-   "title": "AI player P2 plays two runs of the new fight by hand (Boxer first) and lists every moment the screen did not say what happened",
-   "brief": "ops/research/TASK_TOURNEY2B.md",
-   "note": "S620: launch scripts E:/FightCamp/wt_tmp/launch/launch_TOURNEY2B_*.ps1; commits only docs/tourney2/<name> by pathspec, never pushes. An app restart kills the tab: relaunch with the same script."
-  },
   "TOURNEY2B_P3": {
    "id": "TOURNEY2B_P3",
    "status": "lost",
@@ -118,29 +107,16 @@
    "brief": "ops/research/TASK_TOURNEY2B.md",
    "note": "S620, his \"can cursor join ?\". Prompt E:/FightCamp/wt_tmp/launch/TOURNEY2B_P3_prompt.txt, out E:/FightCamp/wt/TOURNEY2B_P3_out.txt. No LOOK score, no phone check; section 6 is words, not a drawing. | S621: stopped 10 minutes in (13 Dec 00:40): Cursor weekly usage limit, resets in 3 days; 25 lines of notes kept in docs/tourney2/P3/why.txt; seat out until 2026-12-16."
   },
-  "FIGHT2PORT3B": {
-   "id": "FIGHT2PORT3B",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c1 of S621, worktree E:/FightCamp/wt/fight2port3b, branch fight2port3b)",
-   "worktree": "E:/FightCamp/wt/fight2port3b",
-   "branch": "fight2port3b",
-   "started": "2026-12-13T01:35",
-   "eta": "4-8 h",
-   "title": "The .exe plays the new fight, step 2: its screen in Godot - the flow of a bout, the HUD, the fighter and run screens, the two men standing in our 3D cage (the page is the spec)",
-   "brief": "ops/research/TASK_FIGHT2PORT3B.md",
-   "note": "S621: landed 02:32 after 58 minutes, collected 2026-12-13T02:38 (merge 2e7f2cdc7): tests/fight2_screen_test.gd run here 2516 checks, 0 failures; stills opened (fight, ground, road, reward). Open: the .exe still STARTS on the old fight's front (TitleScreen._open_pc) - the new item shows on the title behind it."
-  },
   "TOURNEY2_BENCH": {
    "id": "TOURNEY2_BENCH",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "The laptop Impact (Claude session \"Test\", Remote Control, node only)",
    "started": "2026-12-13T02:10",
    "eta": "1-2 h",
    "title": "The laptop re-runs the bot tournament's tables at full size (ladder done: it equals Arena's; plans, arms, decks, search, runs to come)",
    "brief": "ops/research/TASK_TOURNEY2A.md",
-   "note": "S621: his 'you can also use the laptop'. Tables come back as messages to the asking session and stay in C:/FightCamp/rows/tourney2/ on the laptop; table 1: docs/tourney2/bench/ladder-200.txt. Ask \"Test\" by SendMessage for the rest."
+   "note": "S621: all six tables in by 2026-12-13T03:02 (about 55 minutes of bench): docs/tourney2/bench/*.txt. The ladder equals Arena's; most of Arena's 10-bout trial findings do NOT hold at full size (run-100_and_verdict.txt). The laptop session \"Test\" stands by; its clone is detached at b2b9da51."
   },
   "FIGHT2LEAGUE1": {
    "id": "FIGHT2LEAGUE1",

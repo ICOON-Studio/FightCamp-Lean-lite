@@ -75,6 +75,11 @@ static func ans(art: String, cost: int) -> Dictionary:
 	return {"art":art,"cost":cost,"type":"Answer"}
 static func near(s: Dictionary, ranges: Array) -> String:
 	if s.ground != null or ranges.has(s.range): return ""
+	var room := {"long": 3, "mid": 2, "close": 1}   # S621: a card that needs more room than there is says step OUT
+	var closer := true
+	for x in ranges:
+		if int(room.get(x, 0)) <= int(room.get(s.range, 0)): closer = false
+	if closer: return "Too close: step out first."
 	return "Too far away: step in first." if ranges.has("mid") else "You need to be close: step in first."
 static func on_top(s: Dictionary, w: String) -> String:
 	return "" if F2Fight.top(s, w) else "On the ground this only works from on top."

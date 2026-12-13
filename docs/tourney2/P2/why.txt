@@ -1,0 +1,417 @@
+RUN1 box seed 2002 | run map: four men, my deck of 12 with costs; no card text until hover ("Point at a card to read it"). Click Fight Dario (only bout open).
+UNCLEAR: run map - the deck cards show art, name and cost only; what each does needs one hover per card. A 404 resource error fires on load (page error in console).
+UNCLEAR: run map - health carried between bouts / "a lost bout is fought again" / how many losses end it are not said.
+B1 R1 T1 | bout opens on HIS TURN; my 6 cards dim, "HIS TURN" bar. Waiting.
+UNCLEAR: opening - who goes first and why is not shown (still s003); a card tooltip was already open because the mouse sat where the card appeared, covering End turn.
+B1 R1 T1 | he SHOOTS for a takedown after free "Level Change"; Resist 1 breath 40% / Resist hard 3 breath 70% / Go down. I am a boxer, ground is bad, but 3 breath is most of an attack turn: choose Resist (1).
+UNCLEAR: what Level Change did (card shows name only in the strip, no effect line; does it raise the odds?). UNCLEAR: what happens to me if I go down (position, what I lose) is not on the buttons.
+UNCLEAR: "0 damage 2 cards" counter at the right of HIS TURN - cards what? (his cards played).
+B1 R1 T1 | still s005: log says "You resist the takedown (1 breath)." then "Dario lands on top". Now he tries PAST YOUR LEGS: Block 1 breath 50%. Choose Block him (side control would be worse, keep breath for Get up 4).
+UNCLEAR: log "You resist the takedown" reads as SUCCESS although the takedown landed - no "it failed" line, no roll shown.
+UNCLEAR: "You hit the mat: 3 to the body" is logged in MY colour as if I did it.
+UNCLEAR: Get up shows "4" with no unit/odds (4 breath? sure to work?). Art of Frame/Shell Up is a dim ground shot, hard to tell apart.
+B1 R1 T1 | HEAD punch coming, Frame and Shell Up rise with gold border. Choose Frame (75% stop, ends his turn, free punch).
+UNCLEAR: the answer panel names "an answer card" but offers only Cover up / Take it - that the raised cards below are the third choice has to be inferred.
+UNCLEAR: "Dario reads your hand" - what that changes for me now is not said.
+DEFECT: raised answer cards cover the line "6 cards to draw, 0 used, hand of 6" (s006).
+B1 R1 T1 my turn | still s007: underneath, 6 breath. Plan: Elbow from Below (makes Get up cheaper), Breathe Behind the Jab (+breath for the landed elbow), then Get up.
+UNCLEAR: "Frame comes too late." - I answered an offered card with a 75% stop and got 4 to the head; no reason why it was "too late" (failed roll?). Worst so far.
+UNCLEAR: Get Up 4 - 4 breath, but is it certain or a roll? No tooltip text on the button.
+UNCLEAR: red corner numbers on cards (1,2,1) are damage presumably - not labelled; tooltip of Read Him says "Goes with ... knowing when to stop" which reads like a note to the designer.
+B1 R1 T1 | still s008: 7 breath, Get up 3 (hover: "He can try to hold you down, or sprawl"). Choose Get up now, keep breath.
+UNCLEAR: Get Up tooltip gives no odds and no price of failing; the word "sprawl" here is not explained.
+B1 R1 T1 | still s009: up at Mid. Log "Sit Heavy comes too late. You get back to your feet." - so "comes too late" = the answer card FAILED its roll. Choose Jab (1, draws) and keep High Guard + 3 breath.
+UNCLEAR: "comes too late" as the wording for a failed answer.
+UNCLEAR: "1 cards in hand" (his) - grammar, and whether that one is an answer.
+B1 R1 T1 | still s010: 3 breath, hand: Read Him, High Guard, Body Hook (need close), Deep Breath. Play Deep Breath (+3, I will not attack more), then End turn.
+UNCLEAR: "Rhythm 1" chip appeared under my breath - what it does/when it goes is not on screen (hover it).
+UNCLEAR: Deep Breath "cannot attack with the next card" - next card this turn or also next turn?
+B1 R1 T2 | still s012: he SHOOTS again; Resist 40% (1) or Resist hard 70% (3). 6 breath: choose Resist hard, ground cost me 7 damage last time.
+UNCLEAR: the screen does not say Rhythm survives his turn; High Guard dim with no reason line on it while answering (his-turn dimmed cards give no reason).
+B1 R1 T2 | stopped it, same Single Leg comes back free and he shoots again. 3 breath: choose Resist (1) and keep 2 for the ground. 
+UNCLEAR: why a stopped Single Leg comes back free (no rule shown; "free this turn" only in the log).
+B1 R1 T2 | third shot, 2 breath, Resist hard greyed "not enough breath" (good). Resist (1).
+B1 R1 T2 my turn | still s015: 6 breath, two Jabs, two Cross, Feint. Cross 1 cheaper after a Jab. Play Jab then Cross, keep breath for his shot.
+UNCLEAR: whether the card corner will show the discounted cost after the Jab (check).
+B1 R1 T2 | Jab landed; Cross cost shows filled green 2 and tooltip "Normally 3" - clear. Play Cross (2), then decide.
+B1 R1 T2 | 3 breath. Jab (1) for damage and a draw, keep 2 for his turn. Cover-up shown clearly in log.
+B1 R1 T2 | after Jab: end turn keeping breath.
+B1 R1 T2 | still s019: "CLEAN HIT, half as hard again" made a 1-damage Jab do 2.
+UNCLEAR: CLEAN HIT is a surprise - no chance for it is shown on cards or tooltips.
+B1 R1 T3 | he shoots (3 breath), I have 2: Resist (1).
+B1 R1 T3 | s022: on my back again after "You resist the takedown (1 breath)" - no "it failed" line (same kind). 1 breath: Frame (75%, ends his turn).
+note s021: for ~4s the picture is already on the ground while header still says MID / On the feet.
+B1 R1 T3 my turn | side control, Get up 5 greyed with only "5" (no reason line, but I can work out: 3 breath). Plan Punch from Below, Breathe, Deep Breath, Get up.
+UNCLEAR: greyed Get Up gives no "needs 5 breath, you have 3"; "Goes with: A long combination. Play it late" is advice text mixed in the tooltip.
+UNCLEAR: ground picture: after the pass the figures show a different pose with his legs up in the air - hard to read who is on top (colors only).
+B1 R1 T3 | 7 breath, Get up 5, then end of round. Get up.
+B1 R1 T3 | up at Mid, 2 breath, nothing useful. End turn.
+B1 R2 T1 | s027: round 1 lost 9-10. I now move first. 7 breath. Plan Feint, Jab, Cross, keep 4 for Resist hard.
+UNCLEAR: the round result is one gold line in the log "THE ROUND: 9-10" - no banner on the stage, no why (damage / control), not said whose 9 and whose 10.
+UNCLEAR: turn order flipped (I start round 2) with no notice.
+B1 R2 T1 | feint "Dario reacts to the feint (his breath pays)" clear; Jab "on the guard", Cross 2. 4 breath: end turn, keep for Resist hard.
+B1 R2 T1 | shot, 4 breath: Resist hard 70%.
+B1 R2 T1 | free re-shot, 1 breath: Resist (1).
+UNCLEAR: hand area goes completely empty (black) while only attack cards are left - looks broken; no line "your unplayed cards are used up".
+B1 R2 T2 | s032: 22 -> 15 in one of his turns, side control. Plan: Punch from Below, Breathe, Deep Breath, Buck, Get up.
+UNCLEAR: between my last click and my turn a whole takedown + ground-and-pound + pass played out; only the log tells it.
+B1 R2 T2 | Buck: "he cannot stop the next get-up" - clear. Elbow from Below (1, get up -1) then Get up: free damage.
+UNCLEAR: log "You draw Cross." but no Cross in hand - on the ground it is renamed Elbow from Below, the log uses the standing name.
+B1 R2 T2 | "No card to play now: your 2 answer cards are for his turn..." - clear. End turn.
+TOOL NOTE: in the "No card to play now" state End turn pulses; the driver waits for a still element and never gets one. Driver changed to force the click (a mouse can). Run restarted from seed 2002 and the same clicks replayed.
+B1 R2 T2 | shot, 2 breath: Resist.
+B1 R2 T2 | guard pass, 1 breath: Let him past, keep the 1 for Frame on the punch.
+UNCLEAR: nothing says what side control will cost me (bigger punches, get up 5) - the buttons only say "Let him past / keep your breath".
+B1 R2 T2 | second pass (to mount probably - the button does not say where). Keep 1 for Frame: Let him past.
+UNCLEAR: the pass prompt does not say which position he is going to.
+B1 R2 T3 | mount, 4 breath, get up 5. Punch from Below to draw.
+ note: "1 cards to draw, 5 used, hand of 6" line - I cannot tell what these numbers are for.
+B1 R2 T3 | cannot get up (needs 4-5, have 3). Hook to the Ribs (2), keep 1 for Frame.
+UNCLEAR: "You draw Lead Hook" and a second Elbow from Below appears - same renaming problem.
+B1 R2 T3 | end turn (bell), keep 1.
+B1 R2 T3 | head punch, 1 breath. Frame failed twice; try Shell Up (3 off).
+UNCLEAR: the panel says "An answer card stops it 75% of the time and ends his turn" but Shell Up text says it only takes 3 off and his turn goes on - which is true for Shell Up (does it always work)?
+B1 R2 end | s044: lost round 2 9-10. DEFECT: header reads ROUND 3 turn 1 with MOUNT / "You are underneath" and hand of new cards while HIS TURN strip still shows last round. Also strip says "Knee Slice on the guard" / "Pass -3" where the log says "The elbow lands".
+B1 R3 T1 | behind 18-20 on rounds, 11 health; only a finish wins and the screen does not say so. Resist hard.
+UNCLEAR: round 3 - no running score / what I need to win is shown anywhere.
+B1 R3 T1 | second shot, 4 breath: Resist hard again.
+B1 RESULT: LOSS by KO round 3 (rounds 9-10, 9-10; damage 13-36). Result card is clear (rounds, damage, best turn).
+UNCLEAR: no line on why I lost or what to change (his takedowns, no breath to answer).
+Bout 1 retry: Fight him again.
+B1b R1 T1 | same opening. This time Resist hard first.
+B1b R1 T1 | second shot, 4 breath: hard again (he has 2 left).
+B1b R1 T1 my turn | he has 1 breath. Step in, Body Hook, Lead Hook (Rhythm adds 1).
+B1b R1 T1 | close now: Body Hook.
+B1b R1 T1 | Lead Hook with Rhythm.
+B1b R1 T1 | Breathe Behind the Jab: 2 punches landed, +3 breath. Nice synergy, readable.
+B1b R1 T1 | 4 breath: end turn (resist hard + slip).
+B1b R1 T2 | shot: Resist hard.
+B1b R1 T2 | in guard, 4 breath. Punch from Below, Deep Breath, Get up (leaves 2 for Slip/Frame).
+UNCLEAR: Deep Breath red note "No other card to play first: after it your attacks wait until next turn." - I cannot parse it.
+B1b R1 T2 | Deep Breath.
+B1b R1 T2 | Get up.
+DEFECT s059: line reads "Cross needs 3 breath, Cross needs 3 breath and you have 2" (doubled) and says nothing about Jab (cost 1, affordable) which is greyed "You are catching your breath: play another card first" - there is no other card to play, Get up did not count. Two reasons that contradict.
+B1b R1 T2 | end turn.
+B1b R1 T3 | shot, 2 breath: Resist. Also pressing Speed 1x once to see what it does.
+B1b R1 T3 | resist again (1).
+B1b R1 T3 | side control 3 breath. Buck, Elbow, Breathe (+2), Get up (4).
+B1b R1 T3 | get up (4).
+B1b R1 T3 | on feet, 0 breath: end turn.
+B1b R2 T1 | 7 breath: Jab, Cross, Jab, keep 3 for Resist hard.
+B1b R2 T1 | Shoulder Feint (free) to make him pay breath, then end with 3.
+B1b R2 T1 | end turn.
+B1b R2 T1 | shot: hard.
+B1b R2 T2 | mount, 3 breath. Elbow, Breathe, Deep Breath, Get up (4) leaving 3.
+B1b R2 T2 | end turn.
+B1b R2 T3 | shot: hard.
+B1b R2 T3 | in guard, 3 breath. Punch from Below to dig for a breath card.
+B1b R2 T3 | tooltip on Elbow: "1 Breath Normally 2. From underneath it is a short elbow" - explains the renaming, good. Breathe, Elbow, Get up.
+B1b R2 T3 | end of round.
+B1b R3 T1 | 13 health, down two rounds, only a KO wins (26 to do). Resist hard.
+B1b R3 T1 | 9 breath. Jab, Cross, Step in, Lead Hook, keep 3.
+B1b R3 T1 | end with what is left.
+B1b R3 T2 | shot: hard.
+B1b R3 T2 | mount; cannot reach 5. Hook, Punch from Below, Breathe to keep defence.
+B1b R3 T2 | end turn.
+B1b R3 T3 | head: Shell Up.
+DEFECT s082: his strip shows "Knee Slice - on the guard" while the log says "The elbow lands on the guard" for the same attack.
+B1b R3 T3 | second punch: Frame.
+B1b R3 T3 | last turn, Frame gave a free elbow (shown as cost 0, clear). Elbow, then end.
+B1b R3 T3 | end the fight.
+B1b RESULT: LOSS on points 28-29 (rounds 9-10, 9-10, 10-9; damage 18-26). Run losses in a row: 2.
+UNCLEAR: I won round 3 10-9 while mounted most of it - nothing says how a round is scored.
+B1c: third try. First open How it plays.
+HOW IT PLAYS (s086): explains breath, round scoring (damage + time on top), ground. It is only behind a button inside the bout.
+UNCLEAR: "9 or more to the head in one turn drops a man" - no counter of head damage this turn on screen. Does not say from which range he can shoot, or what "comes too late" means.
+B1c R1 T1 | close; same opening, same seed. Resist hard.
+B1c R1 T1 | hard again (he has 2 left).
+B1c R1 T1 | new idea: hit, then step out to Long so he cannot shoot.
+B1c R1 T1 | s089: ONLY the Step out tooltip says "Takedowns and most punches do not reach long range".
+UNCLEAR (top): the whole key to beating a wrestler sits in a hover on Step out; not on the takedown prompt, not in How it plays, not on the range bar. I lost twice without knowing it. End turn at Long.
+B1c R1 T2 | it worked: he could only step in. Jab, Cross, Jab, step out twice. note: now the plan that wins is one loop.
+B1c R1 T2 | end at long.
+B1c R1 T3 | he steps in and shoots from mid: Resist (1).
+B1c R1 T3 | resist (1).
+B1c R1 T3 | both stopped. Feint, two Jabs, step out.
+B1c R1 end of round.
+B1c R2 T1 | won round 1 10-9. Jab, Cross, Breathe, step in, Body Hook, step out twice.
+B1c R2 T1 | end at long range.
+B1c R2 T2 | resist (1).
+B1c R2 T1 | pass: let him past, keep 1 for Frame.
+B1c R2 T1 | Frame (ends his turn if it works).
+B1c R2 T2 | Frame stopped it, turn over, free punch: great moment.
+UNCLEAR: all three attacks show cost 0, but only the first one played is free.
+Plan: Elbow (free), Elbow, Deep Breath, Get up.
+B1c R2 T2 | back up, step out to Long, end.
+B1c R2 T2 | end.
+B1c R2 T3 | resist (1).
+B1c R2 T3 | Punch, Elbow, Breathe, Get up, step out. The ground loop is now routine: same 4 clicks every time.
+B1c R2 end.
+B1c R2 T3 | get-up stopped by Sit Heavy ("Clean: the turn is over" - clear). Pass: keep 1 breath for Frame.
+B1c R3 T1 | up 20-18 on rounds (only visible if I add the log lines myself). Resist hard.
+B1c R3 T1 | resist (1) the free one.
+B1c R3 T1 | block pass (1), 2 left.
+B1c R3 T1 | second pass: block (1).
+B1c R3 T1 | same loop: Punch, Elbow, Breathe, Get up, step out, end.
+B1c R3 end turn.
+B1c R3 T2 | Frame.
+B1c R3 T2 | Hook (free), Elbow, Deep Breath, Get up.
+DEFECT again s116: line says "Cross needs 3 breath and you have 2" while both Jab and Cross cards say "You are catching your breath".
+B1c R3 T2 | step out, end.
+B1c R3 T2 | at long with 1: end.
+B1c R3 T3 | resist.
+B1c R3 T3 | last turn, ahead: just punch and end.
+B1c R3 end fight.
+B1 RESULT (third try): WIN on points 29-28; damage 23-8. Clear card.
+Open reward.
+REWARD 1: clear screen. UNCLEAR: offered cards show no range (close/mid/long) on the face; "every 2 points: +1 breath back" - does a single point (5) do anything, and counted from 0 or from 4? Hover Elbow to read.
+UNCLEAR: the Elbow detail panel lists feet/ground/upgrade but no range and no chance. Take Elbow, Conditioning +2.
+RUN1 map after bout 1: NEW on Elbow and "4 -> 6 Conditioning" - very clear.
+Bout 2 v Kessler (BJJ). Set speed up again.
+B2 R1 T1 | Kessler BJJ, he only stepped out. 10 breath, long range. Step in, Feint, Jab, Cross.
+UNCLEAR: Elbow card says Close - nothing on the card face tells he is pushed to mid until reading.
+B2 R1 T1 | "Kessler answers with Post and Frame" then Cross lands 1 (not 3). UNCLEAR: what his answer card did is not said (how much it took off).
+Breathe, step in, Body Hook, Elbow, step out.
+B2 R1 T1 | big turn: 6 cards, 6 damage, back at long. End.
+B2 R1 T2 | BJJ shoots from close: Resist hard (ground vs BJJ = submissions).
+B2 R1 T2 | Lock bar "HIS LOCK ON YOU 1 of 6, you tap at 6" - very clear.
+UNCLEAR: Get Up is 6 here (was 4-5 before) with no reason given.
+Elbow, Elbow, Deep Breath, Get up.
+B2 R1 T2 | up; step out, end.
+B2 R1 T3 | he steps in twice and shoots: from long he still reaches. Resist (1).
+B2 R1 T3 | Punch, Breathe, Deep Breath, Get up.
+B2 R2 T1 | won R1 10-9. Feint, Jab, Jab, Breathe.
+(driver note: two Jab clicks missed only because my script matched card names wrong; not a game defect)
+B2 R2 T1 | feinted: Jab cards say "no answer" - very clear. Jab, Jab.
+B2 R2 T1 | Cross, step in, Body Hook, Deep Breath, out twice, end.
+B2 R2 T2 | he reaches to tie me up: push him off (1).
+UNCLEAR: what being held (clinch) costs me is not on the buttons.
+B2 R2 T2 | second tie-up: push off (1).
+B2 R2 T2 | close: Lead Hook, Elbow, out to long, end.
+B2 R2 T2 | Kessler 15. Resist (1).
+B2 R2 T3 | cannot get up (6). Elbow, Elbow, Hook to Ribs, keep 1 for Frame.
+UNCLEAR: Get Up 6 - why this high is not said.
+B2 R3 T1 | Kessler 8 health, cut. Push him off (1).
+B2 R3 T1 | push off again (1).
+B2 R3 T1 | 10 breath v 8 health: Jab, Cross, Lead Hook for the knockout.
+B2 R3 T1 | he has 1: Body Hook.
+B2 RESULT: WIN, body shot TKO R3; damage 31-0. He never hurt me: the loop punished nothing at Amateur level.
+Reward 2.
+REWARD 2: perks as 8 tiles. UNCLEAR: "Two Worlds: your second art" - I do not know what that is; "stumble" not explained. Numbers: "every 4 points" - from what base? (I have 4: is the next +1 at 8?). Take One-Two, Conditioning +2, Body Snatcher.
+Perk chosen shows only a thin dim outline, much weaker than the card's gold one (cosmetic). Bout 3 v Blake.
+DEFECT s153: a card tooltip (mouse resting where the card appeared) covers Cover up / Take it.
+B3 R1: hover his Chopping Wood chip first.
+DEFECT s154 (wrong on screen): hovering his "Chopping Wood" chip shows only the word "Perk" - what it does is not said anywhere in the bout.
+Check my Body Snatcher chip, then Cover up.
+B3 R1 T1 | free body kick: cover (1).
+B3 R1 T1 | low kick to the legs, I have 6: cover (1).
+B3 R1 T1 | "Low Kick is taken on the shin: no damage" then "You have a Dead Leg (1)".
+UNCLEAR: "no damage" yet I get the mark - and what Dead Leg does is only on hover.
+Third kick: cover.
+DEFECT s158 (cosmetic): the two LOW KICK tiles in his strip have no picture (blank boxes).
+B3 R1 T1 | head kick coming: play Slip (click the raised card).
+Slip clean: very satisfying. Body Hook now free. Tooltip again covers Step In (mouse rests where the Elbow card landed).
+Step in, Body Hook, Elbow, Read Him.
+"HIS HAND: He holds no cards" panel - clear and good. Cross, Breathe, Deep Breath, step out, end.
+B3 R1 T2 | "HIS HAND" list still shown - excellent. Head, 3 breath: High Guard.
+UNCLEAR: "Head Kick lands: 3 to the head" - the log never says how much my High Guard took off.
+Card art blank on several cards in s162 (check).
+B3 R1 T2: Feint, Jab, Cross, Jab, step in, Lead Hook.
+UNCLEAR (important): Lean Back ENDED MY TURN - only a log line "Clean: the turn is over"; no banner. My next clicks did nothing and the prompt for his kick appeared.
+Body: cover.
+B3 R1 T3 | legs: cover.
+UNCLEAR (big): panel said LEGS, then "Question Mark Kick lands: 7 to the head". No line says "he faked the legs". I lost 7 and felt cheated.
+Turn: One-Two, then see.
+UNCLEAR: Jab shows 2, Cross 4 - cost badge turned grey/blue; why (pushed back +1) only in one log line, not on the card face.
+Jab, Cross, Breathe, out, end.
+B3 R2 T1 | lost R1 9-10. Read Him to see his hand again.
+B3 R2 T1 | his hand: Lean Back, Check (answers). Feint, Jab, Cross, Cross-if-breath, then out, end.
+(driver note: missed Jab clicks in bout 3 were my script, not the game)
+B3 R2 T1 | 4 breath: Jab (1), then keep 3: out, end.
+Second Lean Back ended my turn (his hand panel had shown it - good, I ignored it). Body: cover.
+B3 R2 T2 | long, 9 breath. Step in, One-Two, Cross.
+B3 R2 T2 | Jab, Jab, then out and end with 1.
+UNCLEAR (big): KNOCKDOWN is one log line; no banner, no why (how much makes a knockdown). His turn ran past while my click chain finished - 17 damage seen only in the log. "Winded 2", "Dead Leg 2" chips do not say their effect without hover.
+3 breath: Punch from Below (2), keep 1 for Frame.
+B3 R2 T3 | body kick at 3: cover.
+B3 attempt 1 LOSS KO R2 (damage 17-36). I spent all breath attacking; his turn then ran unanswered. Result card does not say "keep breath to defend".
+Attempt 2: keep 4 breath.
+The rematch deals the same hand and he plays the same opening (s176 = s153): a repeat can be played from memory. Cover, cover, cover, Slip.
+Same as before: step in, Body Hook (free), Elbow, Read Him.
+Deterministic repeat. This time keep breath: Cross, Breathe, out, end with more breath.
+Head kick: High Guard.
+Knowledge from attempt 1: Lean Back ate my Cross. Jab first (let him spend it), then Feint, Cross. Keep 5+ breath.
+The Feint -> Cross combo worked and the log says why. Step in, Lead Hook, step out, end with 3.
+LEGS at 3 breath = his Question Mark Kick (I saw it in his hand and lost to it before). Use High Guard (head), not Cover.
+Called it: Question Mark Kick did 2 instead of 7. Head again, no answer card: cover.
+He is at 0 breath: unload. In, Body Hook, Elbow, One-Two, Jab, Breathe.
+13 left, he is empty. Cross, Cross, Deep Breath, out, end.
+KNOCKDOWN and 10-8 - again log only (the best moment of the run and no banner).
+He has 7: Cross, Cross, Breathe, step in, Lead Hook.
+He has 4. Lean Back stopped the second Cross (3rd time): my turn ended with the finish in hand. Cover.
+He holds 0 cards, 4 health: Feint, Jab, step in, Elbow, Body Hook.
+B3 attempt 2 WIN KO R2 (35-20). What won it: remembering his hand (guard the fake legs kick), Feint before the Cross. DEFECT s189: a card tooltip stays up under the result panel.
+Reward 3.
+REWARD 3: try "Make a card stronger" to see that screen.
+UNCLEAR s191: stronger screen shows 14 thumbnails with no "+" text; you must hover each to learn what it gains. The selected tab "Make a card stronger" is drawn dim, reads as disabled.
+B4 R1 T1 v Ilves (Spider). Tooltip again covers the three choices. Push hard (80%).
+UNCLEAR: paid 3 for "80% to stay free", then tied up anyway AND "You lose 2 breath" - the buttons never said failing costs more. Resist (1).
+B4 R1 T1: Elbow from Below, Deep Breath, Get up, step out, end.
+B4 R1 T2: resist hard (70%).
+B4 attempt 1 LOSS by submission in round 1, turn 2. DEFECT/UNCLEAR (worst of the run): spending 3 on Resist hard left me 0 breath; he then ran the lock 2 -> 4 -> 6 inside one of his turns with no prompt, no pause, no warning. Nothing on the Resist button said "at 0 breath you cannot fight his holds".
+Attempt 2.
+Attempt 2: push off cheap (1), keep breath.
+Resist cheap (1).
+Hook to ribs (drains him), Elbow, Get up, step out. Keep 3+.
+At 0-1 breath he took me down with no prompt ("You have no breath and no card to answer with"). Punch, Elbow, Breathe, Get up, step out.
+Resist (1).
+Last turn of the round: do not get up, keep 3 breath for his holds. Elbow, Elbow, end.
+B4 R2 T1: Jab, Jab, Breathe, then out. Keep breath.
+DEFECT s206 (wrong on screen): the card is now "LEAD HOOK+" but its face still says "2 to the head" - the upgrade said "Starts at 3".
+B4 R2 T1: One-Two, Jab, Cross, step out, end with breath.
+UNCLEAR: new chip "Old Trick" on him with no explanation on screen. Push off cheap (1).
+UNCLEAR s209: after "You try to push him off" there is no line saying it worked; the next line is his takedown. Resist (1).
+I am on top with 10 breath (stopped his trip). "HIS LOCK ON YOU 2 of 6" while I am on top - why it rose is one log line, no reason.
+Fake the Pass, Straight Down, Elbow, Straight Down.
+Lock on me 3 of 6: tear free and stand up, end with 1.
+(driver: the "Tear free and stand up" button has another id than Get up; my click missed.)
+Hold: Pull free (3).
+B4 attempt 2 LOSS submission R2. Pull free (3 breath) left me at 0; he then played HOLD at 0 and 2 breath, Lock 3 -> 5 -> 6, no prompt, no pause. Frame/Shell Up sat greyed on screen. "Pull free: the Lock does not go up" was true for one hold only.
+Attempt 3 (last): same opening (deterministic), keep breath.
+Same opening: push off cheap, resist cheap.
+Stay down, bank breath for pull-frees: one Elbow, end with 7.
+He did nothing from side control. 10 breath: Elbow, Punch, Breathe, Get up, step out, end.
+Resist cheap (1), keep 4.
+I am on top, he tries to sweep. Keep balance cheap (1), keep 3 for a pull-free.
+Hold: at 2 of 6, take it (keep 3 for later, when it matters).
+B4 attempt 3 LOSS submission R1. DEFECT s220 (blocks/plainly wrong): log says "You have no breath and no card to answer with" and the Lock hits 6 while my bar shows 3 breath and Shell Up + Frame in hand. No prompt was offered for that hold.
+Three losses in a row: run 1 over (3 wins, stopped at bout 4).
+After GIVE UP THE RUN there is no run summary (3 wins, what beat me): it drops into a deck editor with a pre-filled 15-card boxer that is not the deck I had. UNCLEAR. ONE-TWO description is cut off at the bottom of that screen.
+RUN 2: wrestler, seed 2012.
+DEFECT s222/s127 (cosmetic/look): the portraits on THE RUN cards are cropped to cage and hands - no face.
+RUN2 bout 1: Ilves Novice BJJ. Speed up.
+RUN2 B1 R1 T1: wrestler. Level Change then Single Leg.
+UNCLEAR: "Ilves stops the Single Leg" and yet we are on the ground, me on top, with 2 Lock on me - stopped or not?
+Knee Slice (free), Ground and Pound, end keeping 4.
+Hip Escape "Clean: the turn is over" - again my turn just ends. Keep balance (1).
+Pull free costs 2 here (was 3 for the boxer) - nothing says why.
+He has 0 breath: pull free.
+"Nothing from underneath" greyed cards: clear. He has 0 breath, 0 cards. Hold Him Close, Come Up on One Leg.
+Reversed him. Ground and Pound.
+Lock 3 of 6. Ground and Pound then Tear free and stand up.
+Ilves stops G&P with Hip Escape -> my turn over with 4 breath unspent. Pull free.
+He tries to get up, Sit Heavy lit gold: clear. Play it.
+Won R1 10-9. Sprawl lit: play it (ends on top).
+10 breath on top: Knee Slice, Ground and Pound x2, keep 4.
+Third time an answer ends my turn on the first card. Pull free (2), Lock 1.
+Free hold again. Pull free.
+Third free hold in a row (his price 0, mine 2). Lock is only 1: take it, keep 4.
+Grind (free), Pass.
+Side control. Knee Slice to mount.
+Mount, he has 0 breath. Read Him for two cards.
+DEFECT s242: Read Him says "Draw 2 cards", drew none (deck empty) and nothing says so.
+Power Pass (elbow from mount).
+Elbow landed 4. Sweep: Underhook lit, play it.
+Mount: Ground and Pound (6), Knee Slice elbow (3), Deep Breath, end.
+Up two rounds, R3. My queued clicks landed in the next round because Hip Escape ended my turn and the bell went - the only sign was the log. Push him off hard.
+Sprawl lit again: play it.
+Pull free (2).
+Hold Him Close, two elbows, Get up.
+Two rounds up: step out and end.
+Hold my 1 breath? Go down, keep it for a hold.
+Last turn: Hold Him Close, Come up on one leg, end.
+Take it, the bout is ending.
+RUN2 B1 WIN points 29-28 (damage 14-0, his lock 3). The judges are not explained: I won R1/R2, lost R3 9-10 with him doing 0 damage.
+Reward.
+UNCLEAR/DEPTH: the wrestler is offered Thai Clinch, Flying Knee, Overhand - no wrestling card at all. Take Overhand, Conditioning +2.
+RUN2 B2 v Varga (kickboxer): take him down. Level Change, Single Leg.
+On top, he has 6 cards. Pass to side control, keep 4 to Sit Heavy.
+Kickboxer gives nothing underneath: Sit Heavy.
+Grind, Knee Slice to mount, Hammer Fist.
+UNCLEAR/DEFECT s259: I have him mounted and the panel says "He goes for your LEGS" - from under a mount, what is that? Cover.
+(legs = "Heel to the Thigh", fair; but "taken on the shin: no damage" then "You have a Dead Leg" reads wrong from top mount.) Hold him down hard.
+Legs again: take it, keep 1.
+He paid 5 to get up: hold him down (1).
+He has 0 breath, 0 cards: Hammer Fist, Power Pass, Deep Breath, end.
+Mount is a lock-down against this kickboxer: 25 v 35. Hold him hard.
+Won R1 10-9. Cover, keep the rest.
+Same plan: Level Change, Double Leg.
+Down again (his hard resist did not help him). Knee Slice, Knee Slice to mount, Hammer Fist.
+Legs: take it, save breath for holding him down.
+Take it.
+Hold him hard.
+Ground and Pound, then Pass.
+Same loop: legs x2 take, keep breath for the get-up.
+(my second "take" also answered the get-up prompt - my fault.) UNCLEAR: Double Leg now costs 5 (printed 3); the card does not say why (Dead Leg 3).
+Overhand, Double Leg.
+He is at 0 breath, 0 cards: Grind, Ground and Pound, end.
+Two rounds up, he has 12: Level Change, Double Leg.
+Grind, Ground and Pound x2 if drawn.
+He has 5: Read Him to draw, Knee Slice.
+"No card to play now: ..." line is clear here. End.
+Legs: take, keep 2 for get-up.
+Sit Heavy (lit).
+G&P shows 5: finish.
+He has 1: Knee Slice to mount, then Pass for the elbow.
+RUN2 B2 WIN KO R3, 39-8. The plan (takedown, pass, ground and pound) repeats unchanged; kickboxer had no real counter at Amateur.
+Reward 3 (level 3).
+RUN2 B3 v Tanaka boxer: the same plan. Level Change, Double Leg.
+Ground and Pound, keep 3 to hold him.
+Head punch from under: take it, keep 3 to hold him down hard.
+Take it.
+Liver hook took 5 ("start the next turn with 1 less breath" - only in log). Cover.
+Buck: "Pay 1 breath or you cannot stop him getting up" - very clear. Ride it out.
+Ride it out.
+Take, keep 1.
+His turn is 8 cards long with a prompt on each - many identical clicks. Take.
+He knocked me down (17 v 32) after "You cannot answer this one" - why not is not said.
+Deep Breath, Hold Him Close, Come Up on the Legs.
+On top, he has 0 cards: Mat Return... no - Ground and Pound, keep 2.
+Cover (1).
+Cover.
+12 v 28. Double Leg.
+3 breath: Hammer Fist now (turn 3 of 3, round ends after).
+R1 lost 8-10. 7 health v 19. Cover.
+Cover.
+Cover.
+RUN2 B3 attempt 1 LOSS KO R2 (17-36): the Amateur plan is punished - his best turn 9 cards 19 damage; punches from underneath, liver hook takes breath, he stands up when I am empty.
+Attempt 2: keep breath, hold him down.
+Level Change, Double Leg, end with 5.
+Cover (1), keep 4.
+Liver hook (3 breath) again: cover.
+Covering cut the liver hook from 5 to 2. Free punch: take it, keep 3 for the get-up.
+Hold him hard (3).
+Grind, Mat Return (stops his get-up), Ground and Pound, keep 4.
+Take the light punches; Sit Heavy is waiting for his get-up.
+Take.
+10 breath: Grind, Ground and Pound, Knee Slice, Power Pass.
+Frame ended my turn again. Take what he throws, keeping 8 for his get-up.
+(My take answered the get-up as "let him up": the two prompts share the same right-hand button, easy to do by accident.)
+Big head punch: cover.
+Feint panel is clear. React.
+Cover.
+UNCLEAR/DEFECT s317: asks 1 breath to "answer his next punch" while I hold no answer card at all. Stay still.
+(Correction to s317: "answer" also covers Cover up - "You cannot answer this one" skipped my cover prompt. So it is only the wording: "answer" means two things.)
+Cover.
+Cover.
+RUN2 B3 attempt 2 LOSS KO R2 (6-36).
+Attempt 3 (last): wait first - keep 7 breath, let him empty, then take him down.
+Wait: end turn at once with 7 breath.
+UNCLEAR: ending my turn threw away all six unplayed cards (hand empty) - nothing warned that only Answer cards stay.
+Cover, cover.
+He is draining: cover.
+Stay still, save breath for the takedown.
+(Stay still cost me an 8-damage Lead Hook and a knockdown - the panel had warned.)
+Hold Him Close, Deep Breath, Come Up, end.
+(Come Up did not play: it was the card right after Deep Breath. My order mistake.)
+Cover x2.
+Cover cuts the small ones to 1 - works.
+10 breath: Come Up on One Leg.
+Stopped; try the second Come Up.
+On top: Ground and Pound, end.
+Cover x3.
+4 health: cover.
+2 health: cover.
+RUN2 B3 attempt 3 LOSS KO R2. Three in a row: run 2 over (2 wins, stopped at bout 3).
+PHONE 375x812: replaying RUN2 bout 1 (same seed, same clicks).
+DEFECT phone portrait s335: "Turn your phone sideways to play" sits under a tiny unreadable copy of the whole page instead of covering it (run map).

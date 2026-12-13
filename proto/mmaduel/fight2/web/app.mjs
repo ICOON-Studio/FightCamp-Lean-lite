@@ -1,6 +1,6 @@
 // FIGHT2 test page: the flow. The rules decide (engine/), this plays what they decided one thing at a time and waits for the player.
 // ?go=1 starts at once, ?me= ?him= ?seed= pick the bout, ?auto=1 lets the bot play your side, ?fast=1 for the tools.
-import { newFight, act, actor, options, blocked, has, where, cost } from '../engine/fight.mjs';
+import { newFight, act, actor, options, blocked, has, where, cost, coverCost } from '../engine/fight.mjs';
 import { helps } from '../engine/peek.mjs';
 import { costWhy, dmgWhy } from '../engine/why.mjs';
 import * as bots from '../engine/bots.mjs';
@@ -79,7 +79,7 @@ async function show(e, L, i) {
     case 'down': scene.sound('fall', 0.9); scene.sound('oooh', 0.8); await stamp('KNOCKDOWN', 'big'); await scene.finished(); break;
     case 'return': case 'fetch': V.hand++; draw(); await wait(300); break;
     case 'try': V.breath -= 0; U.chain.push({ id: null, name: 'Get up', w: e.w, r: '' }); draw(); await wait(350); break;
-    case 'bell': scene.sound('bellEnd', 0.7); draw(); await stamp('THE BELL'); await wait(700); break;
+    case 'bell': if (v.A.lock || v.B.lock) say('The bell breaks the hold: the Lock is gone.', 'rnd'); scene.sound('bellEnd', 0.7); draw(); await stamp('THE BELL'); await wait(700); break;
     case 'over': for (const w of ['A', 'B']) v[w] = snapMan(s.f[w]); draw(); scene.sound(mine ? 'cheer' : 'bellEnd', 0.9); await scene.finished(); await wait(1500); break;
     case 'end': if (!mine && e.why !== 'stopped') await wait(450); break;
     case 'take': break;
@@ -95,10 +95,10 @@ async function pump() {
     if (s.over) { draw(); finish(); window.f2done = true; return; }
     const w = actor(s);
     if (w === 'B' || auto) { await wait(w === 'B' && s.phase === 'main' ? 260 : 60); if (g !== gen) return; act(s, w === 'B' ? mind(s, rng) : bots.think(s, rng, { n: 16 })); continue; }
-    if (s.phase === 'answer' && options(s).length === 1) { say(s.pend.kind === 'feint' ? 'You have no breath to react with.' : 'You have no breath and no card to answer with.', 'you'); draw(); await wait(700); if (g !== gen) return; act(s, { k: 'take' }); continue; }
+    if (s.phase === 'answer' && options(s).length === 1) { say(s.pend.kind === 'feint' ? `Reacting needs ${s.pend.pay} breath, you have ${s.f.A.breath}.` : s.pend.kind === 'hold' ? `Pulling free needs ${coverCost(s)} breath, you have ${s.f.A.breath}.` : `No answer card for it, and ${s.f.A.breath ? `only ${s.f.A.breath} breath` : 'no breath'} to cover up with.`, 'you'); draw(); await wait(700); if (g !== gen) return; act(s, { k: 'take' }); continue; }
     break;
   }
-  U.live = true; draw();
+  U.live = true; if (s.phase !== 'main') tip(null); draw();
 }
 function choose(o) { if (!U.live) return; U.live = false; tip(null); act(s, o); pump(); }
 
@@ -151,10 +151,11 @@ addEventListener('keydown', e => {
 });
 
 // ---- start -------------------------------------------------------------------------------------------------------------
-const newSeed = () => +(Q.get('seed') || 0) || (Date.now() % 1e9);
+// a seed in the address is for the tools: every bout of a run still gets its own shuffle (S621, player P1: the same opening hand in bout 3 and bout 4)
+const newSeed = run => { const q = +(Q.get('seed') || 0); return q ? q + (run ? 7919 * (run.bout + 4 * (run.lost || 0)) : 0) : Date.now() % 1e9; };
 function start(cfg) {
   if (cfg.runNew) return runOn(newRun(cfg.runNew, newSeed())); if (cfg.runOn) return runOn(cfg.runOn);
-  last = cfg; gen++; const seed = newSeed(), x = cfg.run ? foe(cfg.run) : null; $('#screen').innerHTML = '';
+  last = cfg; gen++; const seed = newSeed(cfg.run), x = cfg.run ? foe(cfg.run) : null; $('#screen').innerHTML = '';
   NAMES.B = x ? x.name : 'Blake'; mind = bots[x ? x.mind : cfg.mind || 'champion'];   // how well he plays: a run's man, or the level picked for one bout
   s = newFight({ A: x ? man(cfg.run) : fighter(cfg.me, cfg.build, 'You'), B: x ? fighter(x.art, x.build, x.name) : fighter(cfg.him, BUILDS[cfg.him], NAMES.B), seed }); rng = makeRng(seed ^ 0x55aa);
   at = 0; U.lines = []; U.chain = []; v = { A: snapMan(s.f.A), B: snapMan(s.f.B) }; scene.down = null; scene.sync({ range: 'mid', ground: null, clinch: null });
@@ -165,7 +166,7 @@ const clear = () => { gen++; U.live = false; s = null; $('#hud').innerHTML = '';
 function menu() { clear(); buildScreen($('#screen'), start, loadRun()); }
 // the bout is over: one bout offers it again; in a run a win pays out and a loss is fought again
 function finish() {
-  const run = last.run, host = $('#screen');
+  const run = last.run, host = $('#screen'); tip(null);
   if (!run) return endScreen(host, s, [['Fight again', () => start(last), 1], ['Change my fighter', menu]]);
   const won = s.over.w === 'A'; run.fresh = null; result(run, won); saveRun(run);
   return endScreen(host, s, won ? [[run.done ? 'The run is won' : 'Your reward', () => runOn(run), 1]] : [['Fight him again', () => start({ run }), 1], ['Give up the run', () => { saveRun(null); menu(); }]]);
