@@ -19,6 +19,10 @@ const KICK_FRONT_M := {"head": 0.20, "trunk": 0.17, "legs": 0.36}   # legs: his 
 ## ... a kick that misses is thrown this much further out (it stops in the air in front of him, as a missed punch does:
 ## ChoreoRules.MISS_SHORT_M); a blocked one meets the guard / the shin a little in front of him
 const KICK_MISS_M := {"misses": 0.14, "blocked": 0.06}
+## KICKREACH1 (S625, filmed): the range leaves room for the whole take, so a teep stopped 25 cm short of him (its foot is set down forward after the hit) and a
+## low kick 12 cm short of his thigh - and scored. A kick that LANDS is thrown from this much nearer, and the man hit is driven back to the whole
+## range as it lands (hold_for): left near, the next moves started inside each other. A blocked or missed one keeps the room.
+const KICK_GIVE_M := {"md_teep": 0.18, "md_low_kick": 0.08}
 const KICK_PARTS := {"toe": ["LeftToes", "RightToes", "LeftFoot", "RightFoot"], "knee": ["LeftLowerLeg", "RightLowerLeg"]}
 static var _gaps := {}   # "<stage id>:<man>:<take>" -> m
 static var hold := true     # tests/md_clip_test.gd's control arm turns the kick's own range off (the kick as v0.609.18 played it)
@@ -65,4 +69,17 @@ static func turn_range(snaps: Array, from: int, to: int) -> String:
 static func range_for(stage: Node, k: int, b: Dictionary) -> float:
 	if fixed:
 		return float(KICK_GAP_M.get(str(b.move), 1.3))
-	return gap(stage, k, str(b.move)) + float(KICK_MISS_M.get(str(b.result), 0.0))
+	return gap(stage, k, str(b.move)) + float(KICK_MISS_M.get(str(b.result), 0.0)) - (float(KICK_GIVE_M.get(str(b.move), 0.0)) if str(b.result) == "lands" else 0.0)
+
+
+## the pair at the kick's range until it is thrown and over; a landed one's room comes back when the foot is on him
+static func hold_for(stage: Node, tree: SceneTree, kg: float, wait: float, b: Dictionary) -> void:
+	var pair := stage.v2.pair as RefCounted
+	pair.call("hold", kg, float(stage.v2.t) + wait + 1.8)
+	var give: float = float(KICK_GIVE_M.get(str(b.move), 0.0)) if str(b.result) == "lands" else 0.0
+	var row: Dictionary = MDTakes.rows.get(str(b.move), {})
+	if give <= 0.0 or row.is_empty():
+		return
+	tree.create_timer(wait + float(row.contact_s) - float(row.start_s), false).timeout.connect(func() -> void:
+		if is_instance_valid(stage) and stage.v2 != null:
+			(stage.v2.pair as RefCounted).call("hold", kg + give, float(stage.v2.t) + 1.4))

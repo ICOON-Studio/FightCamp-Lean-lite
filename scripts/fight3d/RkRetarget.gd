@@ -196,6 +196,7 @@ static func _take(path: String) -> Dictionary:
 
 static func _load_fbx(res_path: String) -> Node:
 	if not RawAsset.exists(res_path):
+		push_error("RAW TAKE MISSING: %s (tools/export.sh ships it beside the .exe)" % res_path)   # S625: the kicks were missing from every build, silently
 		return null
 	var doc := FBXDocument.new()
 	var state := FBXState.new()

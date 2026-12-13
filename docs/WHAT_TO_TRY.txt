@@ -1,11 +1,12 @@
-FightCamp.exe v0.625.1 (13 Dec 2026) - what to try
+FightCamp.exe v0.625.2 (13 Dec 2026) - what to try
 
 NEW SINCE v0.624.1:
-A. NOBODY JUMPS. After a kick, and before a takedown, both men were moved 20 to 60 cm in a single picture. Now they walk in and step back.
-   Fight as the Kickboxer or the Wrestler and watch their feet.
-B. A LOW KICK IS FELT. The man hit loses his front leg for a moment, catches himself and steps back into his stance.
-C. A KICK LANDS WHEN THE FOOT IS ON HIM. The number, the sound and the fall came late (the head kick by up to 0.2 s).
-Known: the teep and the low kick still stop a hand's width short of him. That is next.
+A. THE KICKS ARE THERE. No .exe ever showed a kick: the number came up over two men standing in their guard, because the recordings were never
+   put in the build. Play the Kickboxer: low kick, teep, roundhouse, head kick.
+B. NOBODY JUMPS. After a kick, and before a takedown, both men were moved 20 to 60 cm in a single picture. Now they walk in and step back.
+C. A LOW KICK IS FELT. The foot meets his thigh, he loses his front leg for a moment, catches himself and steps back into his stance.
+D. A KICK LANDS WHEN THE FOOT IS ON HIM. The number, the sound and the fall came up to 0.2 s late.
+Known: a move that is STOPPED on the ground still shows nobody moving.
 
 YOUR WORDS ON THE LAST BUILD, AND WHAT CHANGED:
 1. "the camera shakes sometimes and it looks terrible": fight any bout and watch the background. It stands still while they hit, and

@@ -43,4 +43,7 @@ func _place() -> void:
 		_y = _label.position.y
 	var stop: Control = get_tree().root.find_child("Act_end", true, false) as Control
 	var up := 172.0 if stop != null and stop.is_visible_in_tree() else 0.0
+	var build: Control = get_tree().root.find_child("Build", true, false) as Control   # the fighter screen: its bottom row of buttons (S625)
+	if up == 0.0 and build != null and build.is_visible_in_tree():
+		up = 74.0
 	_label.position.y = _y - up

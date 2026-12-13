@@ -6042,7 +6042,7 @@
    {
     "id": "BUILD625",
     "who": "Claude",
-    "title": "The new .exe (v0.625.1): nobody jumps any more, a low kick is felt; played through by Claude, then yours to try",
+    "title": "The new .exe (v0.625.2): the kicks are in it for the first time, nobody jumps, a low kick is felt; played by Claude, then yours",
     "after": ""
    },
    {
@@ -6058,10 +6058,10 @@
     "after": ""
    },
    {
-    "id": "KICKREACH1",
+    "id": "BLURFIX1",
     "who": "Claude",
-    "title": "The teep and the low kick stop a hand's width short of him: stand closer, and the man hit gives ground",
-    "after": "BUILD625"
+    "title": "The motion blur does not work in the .exe (only there): found by playing it, the picture is right without it",
+    "after": ""
    },
    {
     "id": "LOOKROOM1",
@@ -6071,14 +6071,14 @@
    },
    {
     "id": "CARDART2",
-    "who": "Claude, then your eye",
-    "title": "The best looking cards of any card game, no AI art: three full designs of one card (the Double Leg) made by Claude from our own 3D men, you pick, then all 61",
+    "who": "your pick, then Claude",
+    "title": "The best looking cards, no AI art: three designs of the Double Leg are made from our own 3D men - your pick is on the board, then all 61",
     "after": ""
    },
    {
     "id": "CORNERPICK",
     "who": "Claude, then critics",
-    "title": "Between rounds your corner offers three things and you pick one, with the judges' card",
+    "title": "Between rounds your corner offers breath, ice or one instruction: measured, each is worth about 5 wins in 100; next: is choosing well worth more than always taking the same",
     "after": ""
    },
    {
@@ -6096,7 +6096,7 @@
    {
     "id": "GROUNDANIM",
     "who": "console worker / Ziva",
-    "title": "Punches, knees and elbows on the ground and the clinch in 3D: the mount punches we own first, the rest from real video",
+    "title": "Punches, knees and elbows on the ground, the clinch, and a move that is STOPPED on the ground (today nobody moves): the mount punches we own first, the rest from real video",
     "after": ""
    },
    {
@@ -6104,12 +6104,6 @@
     "who": "the laptop, then Claude",
     "title": "Your build mapping (levels, five numbers to 30, perks, disciplines as weapons) measured on the new fight - it was due after the league",
     "after": "WEAKEST"
-   },
-   {
-    "id": "CRITICPACK",
-    "who": "Claude",
-    "title": "The game description every critic reads brought up to date (the new layout, TEST 3.7's rules)",
-    "after": ""
    },
    {
     "id": "PRACTICE3",
@@ -6637,6 +6631,21 @@
   },
   "done_recently": [
    {
+    "title": "The kicks were never in any .exe: they are now",
+    "who": "Claude",
+    "when": "S625"
+   },
+   {
+    "title": "Three card designs from our own 3D men (your pick on the board)",
+    "who": "Claude",
+    "when": "S625"
+   },
+   {
+    "title": "The critics' game description is up to date",
+    "who": "Claude",
+    "when": "S625"
+   },
+   {
     "title": "TEST 3.10 on your TRY button: every hit, hold and change is seen",
     "who": "Claude",
     "when": "S625"
@@ -6890,6 +6899,18 @@
     {
      "text": "A low kick is felt",
      "who": "claude"
+    },
+    {
+     "text": "Kicks reach him (teep, low)",
+     "who": "claude"
+    },
+    {
+     "text": "Kicks shipped in the .exe",
+     "who": "claude"
+    },
+    {
+     "text": "3 card designs, our own men",
+     "who": "claude"
     }
    ],
    "now": [
@@ -6950,7 +6971,7 @@
      "who": "claude"
     },
     {
-     "text": "Build v0.625.1: play, then yours",
+     "text": "Build v0.625.2: play, then yours",
      "who": "claude"
     }
    ],
@@ -7116,19 +7137,19 @@
      "who": "claude"
     },
     {
-     "text": "Card art: 3 designs, your pick",
-     "who": "claude"
-    },
-    {
      "text": "Your play: TEST 3.10",
      "who": "claude"
     },
     {
-     "text": "Kicks reach him (teep, low)",
+     "text": "Look room with sliders",
      "who": "claude"
     },
     {
-     "text": "Look room with sliders",
+     "text": "Your pick: the card look",
+     "who": "claude"
+    },
+    {
+     "text": "Motion blur broken in the .exe",
      "who": "claude"
     }
    ],

@@ -34,8 +34,12 @@ mkdir -p "$OUT/assets/models/metahuman" "$OUT/assets/anim/metahuman"
 cp "$ROOT"/assets/models/metahuman/mh_*.glb "$ROOT"/assets/models/metahuman/mh_*.json "$OUT/assets/models/metahuman/"
 cp "$ROOT"/assets/anim/metahuman/*.glb "$OUT/assets/anim/metahuman/"
 # S399 ROKOKO2: the Rokoko takes are retargeted on each boxer at fight start from their raw FBX (RkRetarget._load_fbx).
-mkdir -p "$OUT/assets/anim/rokoko_combat"
-cp "$ROOT"/assets/anim/rokoko_combat/*.fbx "$OUT/assets/anim/rokoko_combat/"
+# S625: every folder of takes the code names, not a list kept by hand: assets/anim/kicks was never in it, so no .exe ever showed a kick (the number
+# popped over two men standing in their guard; the films are made from the source, where the files are).
+for d in $(grep -rhoE 'res://assets/anim/[a-z_]+/' "$ROOT/scripts" --include=*.gd | sort -u | sed 's#res://##'); do
+	ls "$ROOT/$d"*.fbx >/dev/null 2>&1 || continue
+	mkdir -p "$OUT/$d"; cp "$ROOT/$d"*.fbx "$OUT/$d"
+done
 # S312: MHRig.dress reads the skin micro-normal raw too (MICRO_NORMAL); every build before shipped skin without it.
 cp "$ROOT"/assets/models/metahuman/mh_skin_micro_normal.png "$OUT/assets/models/metahuman/"
 # S535 BODYTEX1: the 2K body skin maps are read raw the same way (MHRig._png_cached); a body without them keeps its .glb maps.
