@@ -213,8 +213,8 @@ static func words(e: Dictionary, me: String, names: Dictionary):
 			if _n(e, "n") > 0:
 				return "%sThe Lock on %s goes up to %d of 6." % [lock_by, lock_who, _n(e, "at")]
 			return (
-				"%s%she Lock on %s goes down to %d."
-				% [lock_by, "t" if lock_by != "" else "T", lock_who, _n(e, "at")]
+				"%s%s Lock on %s goes down to %d."
+				% [lock_by, "the" if lock_by != "" else "The", lock_who, _n(e, "at")]
 			)
 		"ground":
 			var g_why: String = _s(e, "why")

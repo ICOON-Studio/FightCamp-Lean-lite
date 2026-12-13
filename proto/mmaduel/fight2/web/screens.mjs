@@ -37,7 +37,7 @@ export function buildScreen(host, go, run = null) {
     const tabs = [['own', ARTN[me]], ...['box', 'kick', 'wres', 'bjj', 'any'].filter(x => x !== me).map(x => [x, ARTN[x]])].map(([k, n]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}">${n}</button>`).join('');
     const stats = STATS.map(k => `<div class="sr"><b>${SN[k][0]}</b><button data-dn="${k}" ${b.attrs[k] ? '' : 'disabled'}>-</button><em>${4 + (b.attrs[k] || 0)}</em><button data-up="${k}" ${left && (b.attrs[k] || 0) < 6 ? '' : 'disabled'}>+</button><span>${SN[k][2]}</span></div>`).join('');
     const perks = PERKS.filter(p => new RegExp(ARTN[me] + '|Any').test(p[1])).map(p => `<button data-perk="${esc(p[0])}" class="${b.perk === p[0] ? 'on' : ''}"><b>${p[0]}</b>${p[2]}</button>`).join('');
-    host.innerHTML = `<div class="scr build"><h1>Puncher's Chance <small>the new fight, TEST 3.5</small></h1>
+    host.innerHTML = `<div class="scr build"><h1>Puncher's Chance <small>the new fight, TEST 3.6</small></h1>
     <button class="go runb" data-run="${run ? 'on' : 'new'}">${run ? 'Go on with your run' : 'Start a run'}<small>${run ? `bout ${run.bout + 1} of ${BOUTS}, your ${WHO[run.me].name} is level ${run.level}` : `four bouts as the ${WHO[me].name}, from the starting deck: you win the rest`}</small></button><div class="who">${who}</div>
     <div class="col deck"><h2>Your deck <small class="${fits ? '' : 'bad'}">${size} cards (${sizeSays})</small></h2><p class="hint">Click a card to take it out. The gold ones are not in the ${WHO[me].name}'s starting deck.</p><div class="mcs">${Object.entries(count).map(([id, n]) => mini(id, { n, rem: true, on: fresh[id] })).join('')}</div></div>
     <div class="col pool"><h2>Every card <small>click one to put it in your deck, from any style, two of a card at most</small></h2><div class="tabs">${tabs}</div><div class="mcs">${pool.map(id => mini(id, { add: true, on: !!count[id], n: count[id] || 0 })).join('')}</div><div id="cd"><p>Point at a card to read it.</p></div></div>
@@ -109,9 +109,9 @@ export function endScreen(host, s, btns) {
   const w = s.over.w, pts = s.over.how === 'points' || s.over.how === 'draw', a = tally(s, 'A'), b = tally(s, 'B');
   const how = { ko: 'Knockout', body: 'Stopped by a body shot', legs: 'Stopped on leg kicks', tap: 'Submission', points: 'On points', draw: 'On points' }[s.over.how];
   host.onclick = host.onmouseover = null;
-  host.innerHTML = `<div class="scr end ${w === 'A' ? 'win' : 'loss'}"><h1>${w === 'A' ? 'You win' : w ? 'You lose' : 'A draw'}</h1><h2>${how}${pts ? ' ' + s.over.total.join(' to ') : `, round ${s.over.round}`}</h2>
+  host.innerHTML = `<div class="scr end ${w === 'A' ? 'win' : 'loss'}"><div><h1>${w === 'A' ? 'You win' : w ? 'You lose' : 'A draw'}</h1><h2>${how}${pts ? ' ' + s.over.total.join(' to ') : `, round ${s.over.round}`}</h2></div>
   <table><tr><th></th><th>You</th><th>${esc(s.f.B.name)}</th></tr>${s.score.map((r, i) => `<tr><td>Round ${i + 1}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}
   <tr><td>Damage done</td><td>${a.dmg}</td><td>${b.dmg}</td></tr>${a.lock || b.lock ? `<tr><td>Tightest Lock</td><td>${a.lock} of ${s.R.lock}</td><td>${b.lock} of ${s.R.lock}</td></tr>` : ''}<tr><td>Best turn</td><td>${best(a)}</td><td>${best(b)}</td></tr></table>
-  <div>${btns.map((b, i) => `<button ${b[2] ? 'class="go"' : ''} data-b="${i}">${b[0]}</button>`).join('')}</div></div>`;
+  <div class="bt">${btns.map((b, i) => `<button ${b[2] ? 'class="go"' : ''} data-b="${i}">${b[0]}</button>`).join('')}</div></div>`;
   host.onclick = e => { const x = e.target.closest('[data-b]'); if (x) btns[+x.dataset.b][1](); };
 }

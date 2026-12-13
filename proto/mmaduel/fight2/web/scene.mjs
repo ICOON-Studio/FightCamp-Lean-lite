@@ -19,11 +19,44 @@ const FAM = { 'jab': 'jab', 'cross': 'cross', 'lead-hook': 'lead_hook', 'body-ho
 const POS = { guard: 'OPEN_GUARD', side: 'SIDE_CONTROL', mount: 'MOUNT', back: 'BACK_CONTROL' }, RANGE = { long: 'LONG', mid: 'MID', close: 'CLOSE' }, D = { long: 3, mid: 2, close: 1 };
 const ALT = { slipped: 'missed', rolled: 'missed', ko: 'landed' };
 
+// F2LAYOUT1 (S622): THE CAMERA. Where the two men are in the picture in each place (picture px, read off every frame of every waiting
+// picture), and the part of the screen that is kept clear for them: each place is shown as large as fits, whole, in that clear part.
+const MEN = { feet: [667, 189, 1260, 647], 'down:A': [537, 216, 1167, 615], 'down:B': [753, 219, 1419, 621], 'guard:A': [880, 350, 1158, 522], 'guard:B': [843, 354, 1128, 525], 'side:A': [816, 320, 1149, 681], 'side:B': [838, 198, 1189, 555],
+  'mount:A': [761, 319, 1212, 581], 'mount:B': [808, 301, 1245, 554], 'back:A': [740, 336, 1139, 549], 'back:B': [848, 332, 1260, 546] };
+const CLEAR = { feet: [455, 97, 1465, 802], mat: [455, 142, 1465, 802] }, MOST = 2.4;   // MOST: nearer than this the pictures go soft
+
 export class Scene {
-  constructor(stage, frame) { this.art = new StageArt(stage, frame); this.s = { range: 'mid', ground: null, clinch: null }; this.ready = Promise.all([this.art.ready, this.art.G.ready]); initSound(document.body); }
+  constructor(stage, cam) { this.cam = cam; this.art = new StageArt(stage, cam); this.follow(); this.s = { range: 'mid', ground: null, clinch: null }; this.ready = Promise.all([this.art.ready, this.art.G.ready]); initSound(document.body); }
   set speed(v) { this.art.speed = v; } get speed() { return this.art.speed; }
   snap() { const s = this.s; return { range: RANGE[s.range], clinch: s.clinch ? 1 : null, kd: null, ground: s.ground ? { pos: POS[s.ground.place], top: s.ground.top === 'A' ? 0 : 1 } : null }; }
-  sync(s) { this.s = { range: s.range, ground: s.ground && { ...s.ground }, clinch: s.clinch }; this.art.setState(this.snap(), 0); return this.art.chain; }
+  // the shot for where they are now; at(x, y) = a point of the picture on the screen
+  aim(quick) {
+    const g = this.s.ground, k = this.down ? 'down:' + (this.down === 'blue' ? 'A' : 'B') : g ? g.place + ':' + g.top : 'feet', b = MEN[k], c = CLEAR[g && !this.down ? 'mat' : 'feet'];
+    const z = Math.min(MOST, (c[2] - c[0]) / (b[2] - b[0]), (c[3] - c[1]) / (b[3] - b[1])), x = (c[0] + c[2]) / 2 - z * (b[0] + b[2]) / 2, y = g && !this.down ? (c[1] + c[3]) / 2 - z * (b[1] + b[3]) / 2 : c[3] - z * b[3];
+    this.look({ z, x, y, b }, quick ? 0 : 0.7);
+  }
+  look(shot, sec) { this.shot = shot; this.cam.style.transitionDuration = sec / Math.max(0.5, this.speed) + 's'; this.cam.style.transform = `translate(${shot.x.toFixed(1)}px,${shot.y.toFixed(1)}px) scale(${shot.z.toFixed(4)})`; }
+  // going down, moving on the ground, standing up: the camera goes with the two men picture by picture, so both stay whole in the
+  // clear part all the way (the close shot of the guard, taken too early, cut their heads off: played by hand, S622)
+  follow() {
+    const G = this.art.G, frame = G.frame.bind(G), play = G.play.bind(G), path = new Map();
+    const box = f => { const k = 640 / G.M.render_px * 1.1, X = x => 960 + 1.1 * (1318 - 960) - x * k, Y = y => 606 + 1.1 * (-22 - 450) + y * k; return [X(f[2] + f[4]), Y(f[3]), X(f[2]), Y(f[3] + f[5])]; };
+    G.frame = f => { frame(f); const p = path.get(f); if (p) this.look(p, f[1] / 1000); };
+    G.play = async job => {
+      path.clear(); const v = G.ok && job.run && G.variant(job.run, job.col);
+      if (v) {
+        const c = CLEAR.mat, B = v.fr.map(box), n = B.length, near = (i, r, g) => { const o = []; for (let j = Math.max(0, i - r); j <= Math.min(n - 1, i + r); j++) o.push(g(j)); return o; }, mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+        const fit = B.map(b => Math.min(MOST, (c[2] - c[0]) / (b[2] - b[0]), (c[3] - c[1]) / (b[3] - b[1]))), low = fit.map((_, i) => Math.min(...near(i, 5, j => fit[j]))), z = low.map((_, i) => mean(near(i, 5, j => low[j])));
+        v.fr.forEach((f, i) => { const b = B[i], u = mean(near(i, 4, j => (B[j][0] + B[j][2]) / 2)), m = mean(near(i, 4, j => (B[j][1] + B[j][3]) / 2)), x = (c[0] + c[2]) / 2 - z[i] * u;
+          let y = (c[1] + c[3]) / 2 - z[i] * m; y = Math.min(y, c[3] - z[i] * b[3]); y = Math.max(y, c[1] - z[i] * b[1]); path.set(f, { z: z[i], x, y, b }); });
+      }
+      await play(job); path.clear(); this.aim(!v);
+    };
+  }
+  // a man on the ground: his head or his hips, wherever the picture has him (a hit on you was written on his side of the mat, S622)
+  man(w, zone) { const g = this.s.ground, Z = g && this.art.G.zonesFor(POS[g.place], g.top === 'A' ? 'blue' : 'red'), j = Z && Z[w === 'A' ? 'blue' : 'red'], p = j && (zone === 'head' ? j.h : j.p || j.hl); return p ? this.at(960 + 1.1 * (p[0] - 960), 606 + 1.1 * (p[1] - 450)) : null; }
+  at(x, y) { const s = this.shot; return [s.x + s.z * x, s.y + s.z * y]; }
+  sync(s) { this.s = { range: s.range, ground: s.ground && { ...s.ground }, clinch: s.clinch }; this.aim(true); this.art.setState(this.snap(), 0); return this.art.chain; }
   warm(a, b) { const N = new Set(); for (const [l, c] of [[a, 'blue'], [b, 'red']]) for (const id of l) if (FAM[id]) for (const o of ['landed', 'blocked']) for (const r of ['_r2', '_r1']) N.add(`${c}_${FAM[id]}_${o}${r}`); if (this.art.ANIM) this.art.warmRuns([...N].filter(n => this.art.ANIM[n]), false); }
   run(color, fam, out) { const A = this.art.ANIM || {}, d = D[this.s.range]; for (const o of [out, ALT[out], 'landed'].filter(Boolean)) for (const n of [d < 3 ? `${color}_${fam}_${o}_r${d}` : '', `${color}_${fam}_${o}`]) if (A[n]) return n; return null; }
   // a strike: resolves at the moment of contact, so the number, the bar and the sound land with the glove
@@ -34,10 +67,10 @@ export class Scene {
     if (out === 'ko') { this.down = v; this.art.kdRun = null; this.art.want = { kd: 1, down: v };   // he stays on the canvas: the last picture of the fall is the waiting picture
       const ld = this.run(c, fam, 'landed'), L = this.art.ANIM[ld]; if (/_ko/.test(r) && L && L.contact > 0) job.list = [{ r: ld, to: L.contact }, { r }]; else if (!/_ko/.test(r)) job.list = [{ r }, { r: v + '_knockdown', kd: 1 }]; }
     else if (how && (out === 'blocked' || out === 'slipped' || out === 'rolled')) job.answer = { att: { side: c, run: this.run(c, fam, 'landed') }, def: { side: v, ans: how }, d };
-    const j = this.art.run(job); await j.contact;
+    const j = this.art.run(job); await j.contact; if (out === 'ko') this.aim();
   }
   async move(w, kind) { const c = w === 'A' ? 'blue' : 'red', d = D[this.s.range], A = this.art.ANIM || {}, n = [`${c}_${kind}_r${d}`, `${c}_${kind}`].find(x => A[x]); if (n && this.art.on && !this.s.ground) { const j = this.art.run({ list: [{ r: n }] }); await j.done; } }
-  async place(s, quick) { this.s = { ...this.s, ...s }; if (this.s.ground && this.down) { this.down = null; const t = this.s.ground.top === 'A' ? 'blue' : 'red'; this.art.want = { ground: 1 }; this.art.lastS = this.snap(); this.art.run({ ground: { run: null, col: t, hold: POS[this.s.ground.place], hcol: t } }); } else this.art.setState(this.snap(), 0); if (!quick) await Promise.race([this.art.chain, this.wait(4500)]); }
+  async place(s, quick) { const was = this.s.ground; this.s = { ...this.s, ...s }; const fell = this.s.ground && this.down; if (fell) this.down = null; if (!this.art.G.ok || (!this.s.ground && !was)) this.aim(); if (fell) { const t = this.s.ground.top === 'A' ? 'blue' : 'red'; this.art.want = { ground: 1 }; this.art.lastS = this.snap(); this.art.run({ ground: { run: null, col: t, hold: POS[this.s.ground.place], hcol: t } }); } else this.art.setState(this.snap(), 0); if (!quick) await Promise.race([this.art.chain, this.wait(4500)]); }
   finished() { return Promise.race([this.art.chain, this.wait(2500)]); }
   wait(ms) { return new Promise(r => setTimeout(r, ms / Math.max(0.5, this.speed))); }
   sound(n, v) { play(n, v); }
