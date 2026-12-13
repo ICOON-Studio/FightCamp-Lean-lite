@@ -44,9 +44,12 @@ async function targeted(arm, n, opt) {
     const d = await load(`results/decks-${n}.json`), worth = await load(`results/worth-${n === 10 ? 10 : 100}.json`);
     if (d && worth) for (const me of opt.styles || ARTS) { const rs = d.field.filter(r => r.me === me && [9, 18].includes(r.size)); const gap = (rs.find(r => r.size === 9)?.field.rate || 0) - (rs.find(r => r.size === 18)?.field.rate || 0); if (Math.abs(gap) < 10 && (rs.find(r => r.size === 9)?.field.rate || 0) <= 65) continue; for (const r of rs) for (const c of r.cells) { const q = deckRows(worth.rows, [r.size], [me]).find(x => x.him === c.him); if (q) rows.push({ ...q, target: 'deck', control: c.rate, controlCI: c.ci }); } }
   }
-  if (a.focus === 'search') {
+  if (a.focus === 'search' || arm === 'guard2') {
     const s = await load(`results/search-${n}.json`);
-    if (s) for (const r of s.fixed.filter(x => (x.extremeFixed || x.extremeFound) && (!a.style || x.art === a.style))) for (const c of r.cells) rows.push({ a: r.art, b: c.him, A: r.build, B: BUILDS[c.him], target: 'search', control: c.rate, controlCI: c.ci, me: r.art, him: c.him });
+    if (s) for (const r of s.fixed.filter(x => (x.extremeFixed || x.extremeFound) && ((!a.style && arm !== 'guard2') || x.art === (a.style || 'box')))) {
+      if (r.extremeFixed) for (const c of r.cells) rows.push({ a: r.art, b: c.him, A: r.build, B: BUILDS[c.him], target: 'search', control: c.rate, controlCI: c.ci, me: r.art, him: c.him });
+      if (r.extremeFound) for (const c of r.foundCells) rows.push({ a: r.art, b: c.him, A: r.build, B: s.found[c.him], target: 'search-found', control: c.rate, controlCI: c.ci, me: r.art, him: c.him });
+    }
   }
   if (arm === 'guard2' || arm === 'lock7') {
     const l = await load(`results/ladder-${n}.json`); if (l) for (const r of l.rows) if ((arm === 'guard2' && r.level === 2 && r.pair === 'kick-box') || (arm === 'lock7' && ((r.level === 1 && r.pair === 'bjj-box') || (r.level === 2 && ['bjj-box', 'bjj-wres', 'kick-bjj'].includes(r.pair))))) rows.push({ a: r.a, b: r.b, A: r.A, B: r.B, level: r.level, pair: r.pair, target: 'ladder', control: r.rate, controlCI: r.ci });
