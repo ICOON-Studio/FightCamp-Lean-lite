@@ -6047,9 +6047,15 @@
   ],
   "next": [
    {
-    "id": "COUNTER1",
-    "who": "Claude, then the laptop",
-    "title": "Your 'why we do not have counter options': a counter of your own style on every attack, with its chance and price (today a fitting answer card is in hand for 1 attack in 9 to 1 in 3)",
+    "id": "DECKFIX",
+    "who": "the laptop (rules), Claude (cards)",
+    "title": "No more dead hands, and 61 -> about 150 cards: an attack hand on your turn, a defence hand with counters on his, only cards you can use where you are; three builds for each style",
+    "after": ""
+   },
+   {
+    "id": "PRACTICE3",
+    "who": "Claude",
+    "title": "Walking like a fighter, not a robot (your words on the practice room): real footwork on the bounce, moving as long as the stick is held, feet that do not slide",
     "after": ""
    },
    {
@@ -6117,12 +6123,6 @@
     "who": "the laptop, then Claude",
     "title": "Your build mapping (levels, five numbers to 30, perks, disciplines as weapons) measured on the new fight - it was due after the league",
     "after": "WEAKEST"
-   },
-   {
-    "id": "PRACTICE3",
-    "who": "Claude",
-    "title": "Practice like a fighting game: fast walking and punches on the click work, the feet still slide (parked, branch practice3)",
-    "after": "FIGHT2 playable"
    },
    {
     "id": "MENUFILM2",

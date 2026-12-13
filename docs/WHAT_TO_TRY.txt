@@ -1,5 +1,14 @@
-FightCamp.exe v0.625.2 (13 Dec 2026) - what to try
+FightCamp.exe v0.625.3 (13 Dec 2026) - what to try
 
+YOUR NOTES FROM TONIGHT:
+1. Opponent's hand (after Read Him): card count, DMG and BREATH columns.
+2. YOU / HIM strip removed. Top line: TURNS LEFT. The bell is on End Turn.
+3. Body / legs lines removed. Dead Leg and Winded are tags.
+4. Ground and Pound: damage by position (guard 4, side control 5, mount or back 6).
+5. Menus: standard terms (Reset to Default, Deck, Attributes, Perk, Quick Fight...).
+NOT YET: turns with nothing to play, counters on his turn (both being tested), walking in the practice room.
+
+--- v0.625.2 ---
 NEW SINCE v0.624.1:
 A. THE KICKS ARE THERE. No .exe ever showed a kick: the number came up over two men standing in their guard, because the recordings were never
    put in the build. Play the Kickboxer: low kick, teep, roundhouse, head kick.

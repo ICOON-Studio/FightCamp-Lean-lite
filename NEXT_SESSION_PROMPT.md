@@ -13,7 +13,7 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 - CONTEXT: grep and line windows, picture sheets at most 1600 px wide, `2>/dev/null` on git status / add / diff.
 
 ## WHERE IT STANDS (13 Dec, about 20:45)
-- THE GAME: .exe v0.625.2 in Builds/ (commit 71921cd82). New: the kicks are in it, nobody jumps at a kick or a takedown (PairPlace), a landed low kick is felt
+- THE GAME: .exe v0.625.3 in Builds/ (his notes of the evening, see 0a). Since v0.625.2: the kicks are in it, nobody jumps at a kick or a takedown (PairPlace), a landed low kick is felt
   (md_leg_hit), a landed teep / low kick reaches him and drives him back (PC3DKick.hold_for), a kick's number comes when the foot gets there. Recorded in the real
   .exe: two low kicks, a head kick, a teep. Rules and screen are still TEST 3.7's.
 - THE PAGE: TEST 3.10 on his TRY button = branch test38 plus version.mjs (main's has the 0.625.2 line; test38's has not). Online page still 3.7 on purpose.
@@ -28,10 +28,19 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 
 ## DO NEXT
 0. FIRST MESSAGE: what v0.625.2 and TEST 3.10 have; Q-S294-472; any note he left.
-0a. HIS NOTES WHILE PLAYING v0.625.2 ARE THE FIRST WORK. (1) COUNTER1, ops/research/COUNTER1_S625.md: "why we do not have counter options": measured, he is right; probe the idea
-   first. (2) Done in the source, NOT in a build: his hand with headed dmg / breath columns, the strip of turns gone (N TURNS LEFT, the bell on End turn), the body / legs lines gone
-   (tags instead), positions named on cards, and STANDARD GAME TERMS on the menus (his "why you do not use standarized words for video games ?": memory feedback_standard_game_terms_s625; the fight screen, the cards, the tooltips and the page still need the same pass). EXPORT v0.625.3 when FightCamp.exe is closed (tasklist), record it, tell him. (3) Known there: a near foot
+00. DECKFIX IS THE FIRST WORK (ops/research/DECKFIX_SCOPE_S625.md), his order on 13 Dec: "this is bad , fix it , we need 2-3 times the cards we have , check other deckbuilders how they deck
+   build". Two hands (attack on your turn, defence with counters on his), cards dealt only where they can be used, a wrong range costs +1 breath instead of blocking, reshuffle, then 61 -> about
+   150 cards, the Boxer first. The laptop was asked for step A (the greybox with today's cards). Step B (the new cards on paper, the Boxer's 18 first) is Claude's and waits on nothing.
+   Step B so far: docs/fight2/CARDS_DECKFIX_BOXER.md (the Boxer 14 -> 32 on paper, not measured). Next on paper: Kickboxer, Wrestler, BJJ (its standing game first), shared.
+0a. HIS NOTES WHILE PLAYING v0.625.2 ARE THE FIRST WORK. (1) COUNTER1, ops/research/COUNTER1_S625.md: "why we do not have counter options": measured, he is right; and BASICS1 in the same file: "7 CARDS AND NOTHING TO PLAY" (no attack in hand at the start of
+   23 to 33 % of standing turns, BJJ 85 %). The laptop was asked to probe basic moves + reshuffle + counters (S625, about 22:20): collect it, then TEST 3.11. (2) BUILT as v0.625.3 (22:23, opened and checked in the real .exe): his hand with headed dmg / breath columns, the strip of turns gone (N TURNS LEFT, the bell on End turn), the body / legs lines gone
+   (tags instead), positions named on cards, and STANDARD GAME TERMS on the menus (his "why you do not use standarized words for video games ?": memory feedback_standard_game_terms_s625; the fight screen, the cards, the tooltips and the page still need the same pass). (3) Known there: a near foot
    touches the answer row by a few pixels in two of seven stills (16_round_end, x_marks).
+0a2. THE PC WORK WHILE THE LAPTOP MEASURES BASICS1: PRACTICE3, out of the parked list. His words on v0.625.2: "still moving the fighter is a chore he walks a small step every time, like a
+   robot , nothing remidns of a human walking hoipping etc". The .exe has PRACTICE2's walk (0.35 m a second, one small step at a time). Branch practice3 (8fa3d548f, old base) walks 1.5 to
+   2.2 m a second but the standing foot slides 0.2 to 0.7 m a second at the join into each step: do not ship that and do not patch the join again. Start from REAL footwork clips on the bounce
+   (what we own, below what he bought in docs ACTORCORE_S602, else lift from film), a loop per direction played as long as the key is held, start and stop clips, speed from the clip's own travel.
+   Read docs/PRACTICE2_CONTROLS_STUDY.md first. He sees it only after it has been filmed in the real .exe.
 0b. PART 4 IS IN (round10_weak_styles.txt): the Wrestler with TWO Jabs (slBack 0, chainHit 0, mixShot 40) reaches 48.4 %; holds from on top that do 1 damage fix
    BJJ's full-health taps (100 -> 18 %); lockTurn 3 and repeat are a no. A tap only ever comes on a man who cannot pay to pull free: show that price BEFORE he
    spends his last breath. The confirmed package was due about 80 minutes later: ask "Test". His HIS HAND panel now says the count and "breath" (next build).
@@ -58,7 +67,7 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
   ops/Tools/opsboard/roadmap.html, commit, push, read it back from 127.0.0.1:8797. NEVER `git merge test38` into main.
 
 ## PARKED (not lost)
-PRACTICE3, MENUFILM2, FENCEFIX1, CIFIX1, RUNMAP1, ANIM30B / C, NWMAP2, league 4 (after the rules settle). PRs 496 and 497 are collected and can be closed; 498 never needed.
+MENUFILM2, FENCEFIX1, CIFIX1, RUNMAP1, ANIM30B / C, NWMAP2, league 4 (after the rules settle). PRs 496 and 497 are collected and can be closed; 498 never needed.
 Known red tests: file_limits (FreeBoxer.gd), no_pronoun_test, mmaduel_screen_test, md_cagewalk_test (123 of 126; not in the nightly list). md_clip_test is
 RED by my choice: contacts of 1 to 6 pictures come and go in beats the kick change never touched (it passes with KICK_GIVE_M at 0; the film is better with it).
 
