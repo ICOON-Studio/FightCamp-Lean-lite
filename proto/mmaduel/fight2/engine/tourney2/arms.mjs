@@ -64,17 +64,20 @@ async function targeted(arm, n, opt) {
 }
 export async function arms(n, opt = {}) {
   const names = opt.arms?.length ? opt.arms : Object.keys(ARMS), control = await controls(n, opt), result = [];
+  const report = async (name, phase) => { if (opt.progress) await opt.progress({ n, seed: opt.seed || 1000, control, arms: result }, name, phase); };
   for (const name of names) {
     if (!ARMS[name]) throw new Error('unknown arm ' + name);
     const a = ARMS[name], rows = matrixRows(), data = await laneRows(rows, n, { ...opt, rules: a.rules });
     const matrix = rows.map((r, i) => { const x = measure(data[i]), c = control.find(z => z.level === r.level && z.pair === pairName(r.a, r.b)); return { pair: pairName(r.a, r.b), level: r.level, control: c, arm: x, delta: x.rate - c.rate }; });
-    const targets = await targeted(name, n, opt), td = targets.length ? await laneRows(targets, n, { ...opt, which: targets.some(r => r.target === 'plan') ? 'worker' : 'lab', rules: a.rules }) : [];
-    const focus = targets.map((r, i) => ({ ...r, arm: measure(td[i]), delta: measure(td[i]).rate - r.control }));
-    result.push({ name, ...a, matrix, focus });
+    result.push({ name, ...a, matrix, focus: [] }); await report();
+  }
+  for (const arm of result) {
+    const name = arm.name, a = ARMS[name], targets = await targeted(name, n, opt), td = targets.length ? await laneRows(targets, n, { ...opt, which: targets.some(r => r.target === 'plan') ? 'worker' : 'lab', rules: a.rules }) : [];
+    arm.focus = targets.map((r, i) => ({ ...r, arm: measure(td[i]), delta: measure(td[i]).rate - r.control })); await report();
   }
   return { n, seed: opt.seed || 1000, control, arms: result };
 }
 if (process.argv[1]?.endsWith('/arms.mjs')) {
   const q = args(); if (q.list) { for (const [k, v] of Object.entries(ARMS)) console.log(`${k}: ${JSON.stringify(v.rules)} ${v.why}`); last('arms', `${Object.keys(ARMS).length} available R arms; no engine edits`); }
-  else { const x = await arms(q.n, q); console.log('Population: all six distinct pairings, plain/current level 4; thinking/thinking; same seeds and corners as control; draw half.'); for (const a of x.arms) { console.log(`${a.name} ${JSON.stringify(a.rules)}`); for (const r of a.matrix) console.log(`${r.level ? 'L4' : 'P '} ${r.pair.padEnd(10)} control ${pct(r.control)} arm ${pct(r.arm)} delta ${fmt(r.delta)}`); for (const r of a.focus) console.log(`  target ${r.target} ${r.me || r.a}-${r.him || r.b} ${r.plan || r.size || ''} ${fmt(r.control)} -> ${pct(r.arm)} delta ${fmt(r.delta)}`); } await save(q.out || `results/arms-${q.n}${q.arms?.length ? '-' + q.arms.join('-') : ''}.json`, x); last('arms', `${x.arms.length} arms × 12 matrix cells; n=${q.n}; same control seeds`); }
+  else { const file = q.out || `results/arms-${q.n}${q.arms?.length ? '-' + q.arms.join('-') : ''}.json`; console.log('Population: all six distinct pairings, plain/current level 4; thinking/thinking; same seeds and corners as control; draw half.'); const x = await arms(q.n, { ...q, progress: async (x, name, phase) => { const a = x.arms.find(a => a.name === name); console.log(`progress ${x.arms.length} ${a.name} ${phase}: ${a.matrix.length} matrix rows; ${a.focus.length} targets`); await save(file, x); } }); for (const a of x.arms) { console.log(`${a.name} ${JSON.stringify(a.rules)}`); for (const r of a.matrix) console.log(`${r.level ? 'L4' : 'P '} ${r.pair.padEnd(10)} control ${pct(r.control)} arm ${pct(r.arm)} delta ${fmt(r.delta)}`); for (const r of a.focus) console.log(`  target ${r.target} ${r.me || r.a}-${r.him || r.b} ${r.plan || r.size || ''} ${fmt(r.control)} -> ${pct(r.arm)} delta ${fmt(r.delta)}`); } await save(file, x); last('arms', `${x.arms.length} arms × 12 matrix cells; n=${q.n}; same control seeds`); }
 }
