@@ -566,7 +566,7 @@ export const TEXT = {
 "cost": 1,
 "type": "Answer",
 "where": "-",
-"feet": "Only when he shoots a takedown or ties you up: you go down on your own terms. Closed guard, Lock 2, draw 2 cards. Also played free when your own Trip is stopped.",
+"feet": "Only when he shoots a takedown or ties you up: you go down on your own terms. Closed guard, Lock 2, draw 2 cards. When your own Trip is stopped it is played for you: 1 breath, Lock 1.",
 "ground": "-",
 "goes": "Armbar, Triangle",
 "up": "Lock 3."
@@ -578,7 +578,7 @@ export const TEXT = {
 "cost": 2,
 "type": "Attack",
 "where": "close",
-"feet": "Takedown from the clinch or close range: you on top, in side control. If he stops it and you hold Pull Guard, you pull him into your guard instead.",
+"feet": "Takedown from the clinch or close range: you on top, in side control. If he stops it and you hold Pull Guard and 1 breath, you pull him into your guard instead: Lock 1.",
 "ground": "Sweep: from underneath to on top, one place up.",
 "goes": "Grind, Choke",
 "up": "Also Lock 1.",
@@ -621,7 +621,7 @@ export const TEXT = {
 "type": "Boost",
 "where": "-",
 "feet": "Circle off: step and draw a card.",
-"ground": "Lock +1. His next defence costs 1 more.",
+"ground": "Lock +1, but never the last point: only a hold he can answer makes him tap. His next defence costs 1 more.",
 "goes": "Any hold after it",
 "up": "Lock +2."
 },
@@ -712,7 +712,7 @@ export const TEXT = {
 "type": "Power",
 "where": "-",
 "feet": "-",
-"ground": "For the rest of the fight you lose nothing by being underneath: his ground punches hit 1 softer, and each one gives Lock 1.",
+"ground": "For the rest of the fight you lose nothing by being underneath: his ground punches hit 1 softer, and each one gives Lock 1 (never the last point).",
 "goes": "Pull Guard, Post and Frame",
 "up": "Costs 0."
 },

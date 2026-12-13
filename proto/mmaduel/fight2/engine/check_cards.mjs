@@ -106,7 +106,9 @@ hit('flying-knee', 6); { const s = set(); s.f.B.shotLast = true; go(s, 'flying-k
 { const r = def('low-kick', 'hip-escape'); eq([r.can, r.s.ground, r.s.turn], [true, { top: 'A', place: 'guard' }, 'A'], 'a caught kick puts him down'); ok(def('roundhouse', 'hip-escape').can, 'a body kick can be caught'); ok(!def('head-kick', 'hip-escape').can, 'a head kick cannot'); }
 { const U = { ground: ['B', 'guard'] }, r = def('ground-and-pound', 'lean-back', U); ok(r.can, 'underneath, lean back rolls with a punch to the head'); const q = def('pass', 'check', U); eq([q.can, q.s.f.B.dead], [true, 0], 'underneath, check is a knee shield against a pass'); ok(!def('pass', 'check', CL).can, 'not on the feet'); ok(!def('ground-and-pound', 'check', U).can, 'the knee shield does not stop a punch to the head'); }
 { no('triangle', G, 'from the top in his guard'); const s = set(SIDE); go(s, 'triangle'); take(s); eq([s.f.B.lock, s.f.A.ctrl], [2, 2], 'arm triangle from side control, and the judges score the hold'); }
-{ const s = set(CL); give(s, 'A', 'pull-guard'); go(s, 'trip'); s.R.fightShot = 100; act(s, { k: 'cover' }); eq([s.ground, s.f.B.lock, s.f.A.hand.some(c => c.id === 'pull-guard'), s.turn], [{ top: 'B', place: 'guard' }, 2, false, 'A'], 'a stopped trip with Pull Guard in hand: he pulls guard');
+{ const s = set(CL); give(s, 'A', 'pull-guard'); go(s, 'trip'); s.R.fightShot = 100; act(s, { k: 'cover' }); eq([s.ground, s.f.B.lock, s.f.A.hand.some(c => c.id === 'pull-guard'), s.turn], [{ top: 'B', place: 'guard' }, 1, false, 'A'], 'a stopped trip with Pull Guard in hand: he pulls guard for 1 breath, Lock 1');
+  // S622: only a hold he could answer makes him tap - Angle at 5 of 6 stays at 5
+  { const s = set(G); s.f.B.lock = 5; go(s, 'angle'); eq([s.f.B.lock, !!s.over], [5, false], 'Angle never lands the last point'); }
   const z = set(CL); go(z, 'trip'); z.R.fightShot = 100; act(z, { k: 'cover' }); eq(z.ground, null, 'without it they stay on their feet'); }
 { const s = set(UN); s.f.B.lock = 4; go(s, 'armbar'); eq(coverCost(s), 4, 'pulling free costs 1 more for every 2 Lock'); const z = set({ ground: ['B', 'guard'] }); z.f.A.lock = 3; eq(getupCost(z, 'A'), 6, 'and so does getting up');
   const y = set(G); y.f.A.lock = 2; const b = y.f.A.breath; act(y, { k: 'letup' }); eq([y.ground, b - y.f.A.breath, y.f.A.lock], [null, 1, 0], 'and standing up out of his guard'); }
@@ -114,6 +116,6 @@ hit('flying-knee', 6); { const s = set(); s.f.B.shotLast = true; go(s, 'flying-k
 // ---- the turn ----
 { const s = set(); for (const id of ['jab', 'cross', 'slip', 'high-guard', 'sprawl']) give(s, 'A', id); act(s, { k: 'end' }); eq([s.f.A.hand.map(c => c.id), s.f.A.disc.length], [['slip', 'high-guard', 'sprawl'], 2], 'a fresh hand every turn, the answers stay'); }
 { for (const [pl, n2] of [['guard', 4], ['side', 5], ['mount', 5], ['back', 5]]) eq(getupCost(set({ ground: ['B', pl] }), 'A'), n2, 'getting up from ' + pl); }
-{ const s = set(); s.turn = 'B'; s.f.B.t = { cards: 0 }; const a = give(s, 'B', 'double-leg'); s.R.hard = 100; act(s, { k: 'card', u: a.u }); ok(options(s).some(x => x.k === 'hard'), 'everything into a takedown'); act(s, { k: 'hard' }); eq([s.ground, s.f.A.breath], [null, 5], 'it costs 3'); }
+{ const s = set(); s.turn = 'B'; s.f.B.t = { cards: 0 }; const a = give(s, 'B', 'double-leg'); s.R.hard = 100; act(s, { k: 'card', u: a.u }); ok(options(s).some(x => x.k === 'hard'), 'everything into a takedown'); act(s, { k: 'hard' }); eq([s.ground, s.f.A.breath], [null, 6], 'it costs 2'); }
 for (const id of Object.keys(CARDS)) ok(seen.has(id), id + ' is never tested');
 console.log(bad ? `FAIL: ${bad} of ${n} checks wrong` : `PASS: ${n} checks, 61 cards`); process.exit(bad ? 1 : 0);

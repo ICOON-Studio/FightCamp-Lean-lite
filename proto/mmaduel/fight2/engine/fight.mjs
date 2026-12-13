@@ -5,7 +5,7 @@ import { shuffle, randInt } from './rng.mjs';
 import { CARDS } from './cards.mjs';
 
 export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, start: 7, stop: 75, crit: 10, kd: 9, lock: 6,
-  fightShot: 40, hang: 50, hard: 30, hardCost: 3, slowStart: 1, fresh: 1, worse: 1, guard: 1, getup: 4, under: 2, ctrl: 1, pow: 3, iq: 4,
+  fightShot: 40, hang: 50, hard: 30, hardCost: 2, slowStart: 1, fresh: 1, worse: 1, guard: 1, getup: 4, under: 2, ctrl: 1, pow: 3, iq: 4,
   // S618, with the Kickboxer and BJJ in: a Dead Leg makes his takedowns dearer (up to deadShot) and easier to resist (deadStuff), not his steps (deadStep);
   // the judges score a hold (lockScore); pulling free costs 1 more for every 2 Lock (freeUp) and so does standing up out of it (lockUp);
   // hits from underneath are not softened yet (underHit 0: Boxer v Wrestler is being played as it is)
@@ -22,13 +22,16 @@ export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, s
   // lockTurn: the most Lock one man can be given in one turn (0 = no limit); chainPay: what Chain Wrestler pays for a stopped shot;
   // slBack: the price of the Single Leg that comes back; pullLock / pullCost: the Lock and the breath of a Pull Guard after a stopped
   // Trip; stopCard: a clean stop takes the card and makes his next attack this much dearer instead of ending his turn (0 = ends it)
-  lockTurn: 0, chainPay: 2, slBack: 0, pullLock: 2, pullCost: 0, stopCard: 0,
+  // ADOPTED S622 (TEST 3.7; docs/tourney2/bench/round8_package.txt, docs/fight2/LEAGUE2_S622.md): hardCost 3 -> 2 ("Resist hard" was a trap:
+  // the agents paid it for 52 % of takedowns and were left on 2.0 breath), pullLock 2 -> 1 and pullCost 0 -> 1 (a stopped Trip was not
+  // stopped), tapHold 0 -> 1 (a 1-breath Angle he cannot answer landed the sixth point). The ladder: 6 cells outside 40-65 -> 1.
+  lockTurn: 0, chainPay: 2, slBack: 0, pullLock: 1, pullCost: 1, stopCard: 0,
   // resistBack: breath the defender gets back when his resist (not an answer card) stops a takedown, a tie-up, a pass, a sweep or a
   // get-up (S622: in the league the agents resisted hard 52 % of shots and were left on 2.0 breath; the bots resist hard 4-19 %)
   resistBack: 0,
   // tapHold: 1 = only a hold he could answer may bring the Lock to the tap; anything else (Angle, Rubber Guard, a pulled guard)
   // stops one short (S622, both leagues: a 1-breath Angle he cannot answer landed the sixth point on a man holding 8 breath)
-  tapHold: 0 };
+  tapHold: 1 };
 export const other = w => (w === 'A' ? 'B' : 'A');
 export const PLACES = ['guard', 'side', 'mount', 'back'];
 export const log = (s, e) => { e.round = s.round; s.log.push(e); return e; };

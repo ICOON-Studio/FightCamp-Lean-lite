@@ -1,0 +1,48 @@
+TOURNEY2 bench round 8, laptop Impact (session "Test"), 13 Dec 2026: the whole candidate package on the 24-cell ladder (S622).
+200 bouts a cell and seed set (the ladder's seeds and fresh 2000s), 72,000 bouts; engine lite a8bc0e0e. Control matches round 5.
+P = rules {"hardCost":2,"pullLock":1,"pullCost":1}, the tap at 6, and the run's men built so their points pay: points dealt in
+whole steps; the Boxer wins overhand before liver-shot; the Kickboxer wins second-wind before superman-punch.
+box   L2 uppercut, tech 2 | L3 + overhand, cond 2, perk | L4 as today      wres  L2 mat-return, cond 2 | L3 + heavy-hips, iq 2, perk
+kick  L2 question-mark-kick, tech 2 | L3 + second-wind, power 2, perk      bjj   L2 switch-the-attack, speed 2 | L3 + old-trick, tech 2, perk
+POOLED (n=400 a cell, +-5; * = outside 40-65)
+cell             today      P       P+tapHold   P+kickCond   P+deadStep
+L1 box-wres      55.3       57.3    57.3        57.3         57.3
+L1 kick-box      48.4       49.0    49.0        49.0         67.5*
+L1 kick-wres     45.3       46.8    46.8        46.8         54.6
+L1 bjj-box       64.6       45.9    44.9        45.9         45.9
+L1 bjj-wres      48.8       50.9    48.3        50.9         50.9
+L1 kick-bjj      45.9       61.0    63.0        61.0         65.6*
+L2 box-wres      58.5       55.8    55.8        55.8         55.8
+L2 kick-box      44.4       45.5    45.5        54.6         64.3
+L2 kick-wres     42.3       42.3    42.3        50.5         48.1
+L2 bjj-box       78.1*      57.4    60.0        57.4         57.4
+L2 bjj-wres      61.5       54.3    56.0        54.3         54.3
+L2 kick-bjj      42.6       57.3    55.6        66.5*        56.9
+L3 box-wres      68.5*      60.0    60.0        60.0         60.0
+L3 kick-box      17.5*      31.0*   31.0*       41.3         54.3
+L3 kick-wres     59.4       63.3    63.3        71.1*        75.3*
+L3 bjj-box       78.5*      63.4    56.8        63.4         63.4
+L3 bjj-wres      74.4*      66.4*   58.6        66.4*        66.4*
+L3 kick-bjj      27.6*      52.1    51.1        62.3         58.9
+L4 box-wres      56.0       60.5    60.5        60.5         60.5
+L4 kick-box      48.0       47.5    47.5        57.5         60.8
+L4 kick-wres     57.9       64.4    64.4        71.5*        71.1*
+L4 bjj-box       58.3       48.9    49.6        48.9         48.9
+L4 bjj-wres      62.6       58.9    56.0        58.9         58.9
+L4 kick-bjj      50.5       61.8    63.9        69.9*        68.0*
+outside          6          2       1           5            6
+gap to 50        11.4       7.8     7.4         9.1          10.0
+win % over the ladder: box 50.0 / 53.8 / 54.1; kick 44.1 / 51.8 / 51.9; wres 42.5 / 43.3 / 44.3; bjj 63.3 / 51.1 / 49.7 (today / P / P+tapHold)
+how bouts end (tap / KO / points / draw %): 24/39/32/5 -> 19/43/34/5; rounds 2.55 -> 2.58; reaching round 3: 65.0 -> 66.1 %
+TRAP CHECK, level 4, the attacker v the man who always pays (v think): strikers defending - gap 20.1 today, 1.5 under P, 5.2
+under P + tapHold; grapplers defending 28.1 / 24.2 / 26.7 (the payer bot never plays its answer cards).
+READ (the laptop): PUT P + tapHold IN FRONT OF THE OWNER, the Kickboxer left as he is. Outside cells 6 -> 1 (L3 kick-box 31.0,
+was 17.5); near the edge: L4 kick-wres 64.4, L4 kick-bjj 63.9, L3 kick-wres 63.3, L1 kick-bjj 63.0. A stronger Kickboxer
+(cond 2, or a Dead Leg that makes steps dearer) puts four to five of his cells outside: under P he is 51.9 %, no longer last.
+The weakest style is now the WRESTLER (44.3 %): look at him next. The bots' pace is unchanged (66 % reach round 3; the agents
+never did): have the agents play it before calling it final.
+WHO MOVES FIRST (saved bouts, both seed sets, 1,600 a pairing, +-4.8; minus = moving second is better), today / P + tapHold:
+bjj-wres -16.4 / -7.7; kick-bjj -10.1 / -5.7; bjj-box -7.8 / -10.4; kick-box -5.9 / -7.6; kick-wres +4.6 / +7.7; box-wres
++11.0 / +4.8; all -4.1 / -3.2. By style, his wins starting minus moving second, today: bjj -11.7, kick -3.3, box -0.6, wres
+-0.6. Eight single cells where moving second is worth over 10 points, the same sign on both seed sets: not chance. The round 2
+reading ("going first is worth about nothing") was an average hiding opposite halves. Rounds alternate who starts: not separated.

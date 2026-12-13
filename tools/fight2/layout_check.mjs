@@ -27,7 +27,7 @@ const STATES = {
   top_guard: s => main(s) && on(s, 'A', 'guard'), top_side: s => main(s) && on(s, 'A', 'side'), top_mount: s => main(s) && on(s, 'A', 'mount'), top_back: s => main(s) && on(s, 'A', 'mount'),
   pick_throw: s => s.phase === 'pick' && s.turn === 'A' && s.pend.kind === 'throw', pick_card: s => s.phase === 'pick' && s.turn === 'A' && s.pend.kind !== 'throw' && s.pend.from.length > 3,
   nothing: s => main(s) && !some(s) && s.f.A.hand.length > 2, his_hand: s => main(s) && s.f.A.reading && s.f.B.hand.length > 1,
-  big_hand: s => main(s) && s.f.A.hand.length >= 9, marks: s => main(s) && s.f.A.dead + s.f.A.wind > 1 && s.f.B.dead + s.f.B.wind > 0, long_turn: s => main(s) && s.f.A.t.cards >= 7,
+  big_hand: s => main(s) && s.f.A.hand.length >= 8, marks: s => main(s) && s.f.A.dead + s.f.A.wind > 1 && s.f.B.dead + s.f.B.wind > 0, long_turn: s => main(s) && s.f.A.t.cards >= 7,
   round_end: s => main(s) && s.round === 2 && s.f.A.t.cards === 0 && s.n < 3, bout_end: s => !!s.over, bout_end_ko: s => !!s.over && s.over.how === 'ko' && s.over.w === 'A' && !s.ground,
   card_first: s => feet(s) && s.f.A.hand.length >= 7, card_last: s => main(s) && s.ground && s.f.A.hand.length >= 6,
   card_up: s => feet(s) && s.range === 'mid' && s.f.A.hand.length >= 6, log_open: s => feet(s) && s.n > 4 };

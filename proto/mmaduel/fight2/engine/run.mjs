@@ -29,7 +29,11 @@ const mix = (r, a) => { for (let i = a.length - 1; i > 0; i--) { const j = r.int
 // a man of this art after i wins, grown the way the test fighter was: his won cards one by one, 2 points a win, his perk at level 3
 export function rung(art, i) {
   const B = BUILDS[art], seq = [], attrs = {};
-  for (let n = 0; n < MAXPT; n++) for (const k of STATS) if ((B.attrs[k] || 0) > n) seq.push(k);
+  // points pay in steps (power every 3, fight IQ every 4, the others every 2): dealt one of each round and round, nobody's points paid at
+  // level 2 and only the Boxer's at level 3 (S622 bench rounds 2-4). Whole steps first, the cheapest first, then what is left over.
+  const size = k => (k === 'power' ? 3 : k === 'iq' ? 4 : 2), put = (k, n) => { for (let j = 0; j < n; j++) seq.push(k); };
+  for (let pass = 0; pass < MAXPT; pass++) for (const z of [2, 3, 4]) for (const k of STATS) if (size(k) === z && Math.floor((B.attrs[k] || 0) / z) > pass) put(k, z);
+  for (const k of STATS) put(k, (B.attrs[k] || 0) % size(k));
   for (const k of seq.slice(0, PTS * i)) attrs[k] = (attrs[k] || 0) + 1;
   return { extra: B.extra.slice(0, i), attrs, perk: i >= PERK_AT - 1 ? B.perk : null };
 }
