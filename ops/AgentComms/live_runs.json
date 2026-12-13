@@ -105,7 +105,7 @@
    "eta": "1-2 h",
    "title": "The laptop measures rule changes on the new fight: the level 3 Boxer taken apart, then the league's asks as switches (Lock capped a turn, Pull Guard paid, the takedown drain, a stop that costs the card, more health)",
    "brief": "docs/fight2/LEAGUE_S622.md",
-   "note": "S622: rounds 2 and 3 saved in docs/tourney2/bench; the laptop's clone follows the code-only mirror (python ops/Tools/lite_mirror.py push after an engine change)"
+   "note": "S622: rounds 2 to 8 saved in docs/tourney2/bench; round 9 asked (the double turn over the bell, clean hits, the Boxer's breath refund - switches swapFirst, critMul, crit, bbjCap). The laptop's clone follows the code-only mirror: python ops/Tools/lite_mirror.py push after an engine change"
   },
   "F2LAYOUT2": {
    "id": "F2LAYOUT2",
@@ -122,14 +122,14 @@
   },
   "FIGHT2LEAGUE4": {
    "id": "FIGHT2LEAGUE4",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 and Sonnet 5.5 console workers (tabs c15, c16 of S622), Antigravity (free; background run, folder E:/FightCamp/wt/L3_AGY), Ziva (free; her chat, editor on the hidden desktop) on the match server (tab c14, TEST 3.7's rules)",
    "started": "2026-12-13T08:05",
    "eta": "1-2 h",
    "title": "The third agents' league, under TEST 3.7's rules (Resist hard 2, a paid Pull Guard, only an answerable hold taps): do the agents still run out of breath, does the ground still win?",
    "brief": "ops/research/TASK_FIGHT2LEAGUE4.md",
-   "note": "S622: results proto/mmaduel/fight2/site/data/matches.jsonl under rules {hardCost 2, pullLock 1, pullCost 1, tapHold 1}; reviews ops/research/agent_league/fight2c/ (Agy's in its folder: copy and commit). Table: FIGHT2_RULES='{\"hardCost\":2,\"pullLock\":1,\"pullCost\":1,\"tapHold\":1}' FIGHT2_LEAGUE_FILE=LEAGUE3.md node proto/mmaduel/fight2/site/league.mjs table Opus Sonnet Agy Ziva. Takedown answers: the replay script pattern in docs/tourney2/bench/round6_drain_bot.txt. Ziva's editor: python tools/hidden_play.py --dir=E:/FightCamp/tmp/hidden_play_ziva stop when she is done"
+   "note": "S622: 12 bouts, four reviews in ops/research/agent_league/fight2c/, digest docs/fight2/LEAGUE3_S622.md (Opus 5-1, Antigravity 4-2, Sonnet 2-4, Ziva 1-5; ground 4-4; 3 bouts reached round 3; overall 6.8, balance 5.0). Tabs closed, Ziva's editor stopped; the server (tab c14) still runs"
   }
  },
  "codex_budget": {
