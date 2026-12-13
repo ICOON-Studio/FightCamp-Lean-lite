@@ -1,10 +1,12 @@
 # TOURNEY2A — where the fight stands after the Wrestler rebalance
 Measurement only. No engine, card, web, test, or other bench file was edited. The tournament reuses `lab.mjs`, `matrix.mjs` and `runlab.mjs`; Node 22 only. Draws count half in bout win rates. `±` is a 95% Wilson interval; it is the larger distance from the observed rate to either Wilson bound. `pp` means percentage points.
 Shared seeds are `1000 + floor(i/2)`; odd `i` swaps corners. The first-named man is A in the ladder and arm matrices. Both men think unless a row says otherwise. The four styles never fight themselves. Full pairings use n=200; card worth uses n=100 per foe and field n=300.
+Trial sanity (n=10 per cell): ladder 0 extremes at seed 1002; worth 0 extreme fields (5 individual cut cells); search 0; first 0; worker 35.0±29.6% (not extreme); five-arm trial 0 matrix extremes; decks 2 pairing extremes; fixed plans 81 pairing extremes; actual run 18 independent-bout extremes. The latter were inspected as small-sample/weak-plan diagnostics, not evidence; all full tables use n=200.
 
 ## 1. The ladder table
 Population: four different styles; same `rung(art, 0..3)` on both sides; thinking/thinking; sides swapped and seeds shared; n=200.
 
+Table 1A — Population: four distinct styles, same rung, both think; n=200 per pairing/level.
 | Level | Pairing, A first | A win | Turns/bout | Idle turns | Idle A/B per bout |
 | --- | --- | --- | --- | --- | --- |
 | plain | Boxer–Wrestler | 58.0±6.9% | 16.21 | 2.7±0.6% | 0.34 / 0.09 |
@@ -32,7 +34,7 @@ Population: four different styles; same `rung(art, 0..3)` on both sides; thinkin
 | L4 | BJJ–Wrestler | 65.0±6.8% | 13.83 | 17.7±1.5% | 0.43 / 2.02 |
 | L4 | Kickboxer–BJJ | 50.0±6.9% | 11.94 | 9.0±1.2% | 0.81 / 0.26 |
 
-Ending rates by bout (each row n=200; 95% Wilson ±):
+Table 1B — Population: same ladder bouts, four distinct styles, both think; n=200 bouts per pairing/level. Ending rates use 95% Wilson ±.
 | Level | Pairing | Tap | KO (head/body/legs) | Points | Draw |
 | --- | --- | --- | --- | --- | --- |
 | plain | Boxer–Wrestler | 0.0±1.9% | 42.5±6.9% | 54.5±6.9% | 3.0±3.4% |
@@ -74,14 +76,15 @@ Population: each found style vs the three fixed current level-4 men; thinking/th
 
 Search: 2 random restarts × 4 single-neighbor hill-climb moves per style; 60 bouts/pairing for acceptance, 200 for confirmation and found-v-found. Each style evaluated 10 distinct builds. The move cycle is card / point / perk / card; only a strictly better field rate is accepted. This is a bounded search, not proof of a global optimum.
 
+Table 3A — Population: found style vs three fixed current men; n=600 field bouts (200 per foe); found-v-found field is also n=600.
 | Style | Found build | Fixed current field | Current own field | Gap | Found-v-found field |
 | --- | --- | --- | --- | --- | --- |
-| Boxer | switch-the-attack, overhand, pour-it-on; speed 1, iq 1, cond 4; Body Snatcher | 44.6±4.0% | 51.1±4.0% | -6.5 | 55.5±4.0% |
-| Kickboxer | thai-clinch, second-wind, switch-the-attack; speed 2, tech 2, cond 2; Chopping Wood | 54.1±4.0% | 52.5±4.0% | +1.6 | 66.9±3.9% |
-| Wrestler | switch-the-attack, counter-right, overhand; power 3, speed 1, cond 2; Deep Tank | 33.4±3.9% | 39.8±4.0% | -6.3 | 36.9±3.9% |
-| BJJ | back-take, choke, liver-shot; power 2, speed 1, tech 1, iq 2; Spider | 44.5±4.0% | 56.7±4.0% | -12.2 | 40.7±4.0% |
+| Boxer | switch-the-attack, overhand, pour-it-on; speed 1, iq 1, cond 4; Body Snatcher | 44.6±4.0% | 51.1±4.0% | -6.5 pp (approx. ±5.7) | 55.5±4.0% |
+| Kickboxer | thai-clinch, second-wind, switch-the-attack; speed 2, tech 2, cond 2; Chopping Wood | 54.1±4.0% | 52.5±4.0% | +1.6 pp (approx. ±5.7) | 66.9±3.9% |
+| Wrestler | switch-the-attack, counter-right, overhand; power 3, speed 1, cond 2; Deep Tank | 33.4±3.9% | 39.8±4.0% | -6.3 pp (approx. ±5.5) | 36.9±3.9% |
+| BJJ | back-take, choke, liver-shot; power 2, speed 1, tech 1, iq 2; Spider | 44.5±4.0% | 56.7±4.0% | -12.2 pp (approx. ±5.7) | 40.7±4.0% |
 
-Found builds against the fixed current men (n=200 per pairing):
+Table 3B — Population: each found build vs fixed current men, both think; n=200 per pairing.
 | Style | Boxer | Kickboxer | Wrestler | BJJ |
 | --- | --- | --- | --- | --- |
 | Boxer | — | 56.0±6.9% | 39.8±6.9% | 38.0±6.9% |
@@ -89,7 +92,7 @@ Found builds against the fixed current men (n=200 per pairing):
 | Wrestler | 33.3±6.8% | 30.8±6.7% | — | 36.3±6.9% |
 | BJJ | 46.3±6.9% | 31.0±6.7% | 56.3±6.9% | — |
 
-Found builds against each other (A is first named; n=200 per pairing):
+Table 3C — Population: the four found builds, distinct styles, both think; n=200 per pairing.
 | Pairing | A win |
 | --- | --- |
 | Boxer–Wrestler | 63.0±6.9% |
@@ -104,6 +107,7 @@ Strict all-three flags: none. Field flags: fixed Wrestler 33.4±3.9%; found-v-fo
 ## 4. Fixed plans against a thinking man
 Population: six fixed one-line habits as each style vs each of the three other styles; plain and current L4; opponent thinks; sides swapped; n=200.
 
+Table 4P — Population: fixed-plan definitions, each run as each style vs three thinking foes; n=200 per pairing in the full table.
 | Plan | Habit |
 | --- | --- |
 | dearest | dearest attack / never answer |
@@ -112,6 +116,8 @@ Population: six fixed one-line habits as each style vs each of the three other s
 | upright | never ground / get up at once |
 | cover | hard or cover / never an answer card |
 | cheap | free and 1-breath cards only |
+
+Extended-lane sanity: BJJ grounder vs thinking plain Wrestler 18.5±8.7% (n=100); no engine edit.
 
 _Pending fixed-plan artifact._
 
@@ -123,6 +129,7 @@ _Pending deck/card-worth artifacts._
 ## 6. First move
 Population: same six distinct ladder pairings; plain and current L4; thinking/thinking; shared seeds and corners; round-1 starter from the same bouts; n=200.
 
+Table 6A — Population: same ladder bouts, six distinct pairings, plain/L4, both think; n=200 per pairing, decisive n shown.
 | Level | Pairing | Starter wins, decisive | Starter wins, all (draw half) | Decisive/all | A/B starter corners |
 | --- | --- | --- | --- | --- | --- |
 | plain | box-wres | 54.1±7.0% | 54.0±6.9% | 194/200 | 100/100 |
@@ -145,7 +152,7 @@ L4 pooled decisive starter win: 47.8±2.9% (n=1171).
 ## 7. Findings, ranked; arms and recommendations
 Population: all six distinct pairings at plain and current L4 for every arm; same seeds and corners as the ladder control; thinking/thinking; n=200.
 
-Ranked outliers and findings (each has one proposed lever; not all levers are recommended):
+Table 7A — Population: ladder outliers at plain/L4 (and notable L2/L3), plus Step 3–6 findings; n=200 per pairing, n=600 for fields. Each finding has one proposed lever; not all levers are recommendations.
 | Rank | Finding | Evidence | Proposed arm |
 | --- | --- | --- | --- |
 | 1 | L3 Kickboxer–Boxer | 19.5±6.0% | lowKick2 |
@@ -153,11 +160,18 @@ Ranked outliers and findings (each has one proposed lever; not all levers are re
 | 3 | L3 BJJ–Wrestler | 75.5±6.4% | lock7 |
 | 4 | L2 BJJ–Boxer | 75.0±6.4% | lock7 |
 | 5 | L3 Kickboxer–BJJ | 25.5±6.5% | lock7 |
-| 6 | L3 Boxer–Wrestler | 71.0±6.6% | lowKick2 |
-| 7 | found Kickboxer vs found field | 66.9±3.9% | lowKick0 |
-| 8 | found Wrestler vs fixed field | 33.4±3.9% | fightShot30 |
-| 9 | plain BJJ–Boxer | 65.0±6.8% | lock7 |
-| 10 | plain starter bjj-wres | 38.6±7.2% | slowStart0 |
+| 6 | found Kickboxer vs found Wrestler | 75.0±6.4% | lowKick0 |
+| 7 | found Wrestler vs found Kickboxer | 25.0±6.4% | fightShot30 |
+| 8 | L3 Boxer–Wrestler | 71.0±6.6% | lowKick2 |
+| 9 | found BJJ vs found Kickboxer | 30.8±6.7% | lock5 |
+| 10 | found Kickboxer vs found BJJ | 69.3±6.7% | lowKick0 |
+| 11 | found Wrestler vs current Kickboxer | 30.8±6.7% | fightShot30 |
+| 12 | found BJJ vs current Kickboxer | 31.0±6.7% | lock5 |
+| 13 | found Kickboxer vs found field | 66.9±3.9% | lowKick0 |
+| 14 | found Wrestler vs current Boxer | 33.3±6.8% | fightShot30 |
+| 15 | found Wrestler vs fixed field | 33.4±3.9% | fightShot30 |
+| 16 | plain BJJ–Boxer | 65.0±6.8% | lock7 |
+| 17 | plain starter bjj-wres | 38.6±7.2% | slowStart0 |
 
 _Pending arm artifact._
 
