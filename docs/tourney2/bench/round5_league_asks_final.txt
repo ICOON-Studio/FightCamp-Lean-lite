@@ -1,0 +1,29 @@
+TOURNEY2 bench round 5 final, laptop Impact (session "Test"), 13 Dec 2026: the combinations, fresh seeds, the verdict (S622).
+200 bouts a cell, 4,800 an arm; 8 arms on the ladder's seeds, 4 on fresh seeds 2000-2099; engine lite 31ba2ada.
+C = {"pullLock":1,"pullCost":1}, B = {"tripPull":0}, D = {"slBack":1,"chainPay":1}, F = {"health":44}.
+arm              outside  gap to 50   tap%   KO%   points%  draw%   fin%   rounds   R3%    turns
+control             7       11.4      24.0   38.8   32.5     4.8    62.7    2.55    65.5   13.3
+C                   5        9.3      21.7   42.0   32.1     4.2    63.7    2.56    65.2   13.3
+lock 7              3        8.5      18.5   42.6   34.4     4.5    61.1    2.60    68.2   13.6
+C + lock 7          7        9.8      16.1   45.4   34.1     4.5    61.4    2.62    68.8   13.7
+B + lock 7          7       11.1      14.3   46.1   35.5     4.1    60.4    2.63    69.5   13.8
+C + F               6        9.4      23.5   26.6   44.1     5.9    50.1    2.66    74.9   14.5
+C + F + lock 7      7        9.1      17.6   29.0   47.2     6.3    46.6    2.73    79.4   15.0
+C + D               7        9.8      20.8   42.7   32.4     4.1    63.5    2.57    65.6   13.3
+C + D + lock 7      9       10.4      15.2   46.1   33.9     4.9    61.3    2.63    69.1   13.7
+lockTurn 4          7       10.4      17.3   44.4   33.9     4.4    61.7    2.60    68.2   13.6
+POOLED with fresh seeds (n=400 a cell): outside / gap, and the cells outside 40-65
+control    6 / 11.4   L2 bjj-box 78.1; L3 box-wres 68.5, kick-box 17.5, bjj-box 78.5, bjj-wres 74.4, kick-bjj 27.6
+lock 7     4 /  8.7   L2 bjj-box 68.3; L3 box-wres 68.5, kick-box 17.5; L4 kick-bjj 66.8
+C          5 /  9.3   L2 bjj-box 68.4; L3 box-wres 68.5, kick-box 17.5, bjj-box 65.1, bjj-wres 71.4
+C + F      6 /  9.8   L2 bjj-box 70.0; L3 box-wres 65.6, kick-box 15.6, bjj-box 75.5, bjj-wres 71.3, kick-bjj 38.0
+Every switch is alive (bout by bout over 600 bouts each half changes 291 to 548 bouts).
+READ (the laptop): take the tap at 7 ALONE, or C INSTEAD of it (9.3 v 8.7 pooled is within noise; C keeps all of level 4
+inside and answers the agents' Pull Guard complaint; it leaves level 3 bjj-wres 71.4). Never both: C + lock 7 puts BJJ at
+42.6 % and level 4 bjj-box at 31.5. lockTurn is worse than either. Health 44 is the only lever that lengthens bouts (R3 65.5 ->
+74.6) and it swaps knockouts for decisions and worsens balance. Level 3 box-wres and kick-box need the build changes of rounds
+3 and 4 (whole-step points, the Boxer's overhand before liver-shot, the Kickboxer's second-wind before superman-punch):
+assembled from measured cells, that package with the tap at 7 leaves outside only L3 kick-box 32.0, L4 kick-bjj 66.8 and L2
+kick-wres 39.4 - not run as one package.
+THE BENCH CANNOT SAY whether "a man at 0 breath is finished" is cured: its bots reach round 3 in two thirds of bouts under
+every rule set; the four agents never did. That needs the agents to replay, or a bot that drains breath on purpose.

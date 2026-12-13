@@ -1,9 +1,15 @@
-FightCamp.exe v0.609.33 (12 Dec 2026) - what to try
+FightCamp.exe v0.622.1 (13 Dec 2026) - what to try
 
-1. A FIGHT, and watch HIS turn: his card turns over, your answer shows, the move plays, then the result. Before this build every attack
-   you were asked to answer was shown as a miss and its real result was never played.
-2. THE LOG is open at the left of the picture and says what every card did, for both men. L or its X shuts it, L opens it again.
-3. GO TO THE GROUND (the Chain Wrestler or the BJJ Technician): the men stay down between cards and lie on the canvas - look at the
-   shadow under them.
-4. Follow Down now says IF YOUR CROSS DROPS HIM.
-Not in this build: the practice room changes (parked), and the fight redesign (synergies, shaping your own fighter) - that is next.
+THE GAME NOW OPENS ON THE NEW FIGHT (the one you played on the web page as TEST 3.5), and the two men PLAY it in the 3D cage.
+1. Pick a fighter and START THE RUN (four bouts), or one bout against a style of your choice.
+2. WATCH THE MEN: every punch, kick, takedown, pass, sweep, armbar try, knockdown and knockout is played. The number and the bar
+   come when the glove or the foot lands. SPEED 1.5x / 2x speeds the men too.
+3. GO TO THE GROUND (the Wrestler or BJJ): the lens walks round the men; they move between guard, side control and mount.
+4. LEAVE (top right) goes back; from the fighter screen, BACK shows the title with the earlier fight and the practice room.
+What you will see that is NOT animated yet (the men hold their position and the number shows):
+ - punches, elbows and knees ON THE GROUND: nobody swings;
+ - the clinch: they stand close, they do not hold each other;
+ - the overhand, the superman punch and the standing elbow are a rear hook; the flying knee is a short knee;
+ - the single leg, the mat return and the trip all look like the double leg or the body lock throw;
+ - a low kick lands but the man hit does not buckle.
+The rules are the web page's TEST 3.5 (no rule changed). The agents' league and the bench are deciding the next rule changes.

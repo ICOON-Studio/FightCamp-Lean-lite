@@ -85,17 +85,6 @@
    "brief": "ops/research/TASK_FIGHT2PORT1.md",
    "note": "S619: Arena finished in 35 min (PR 495, 104 fixture bouts, JS replay 0 differences) but could not run Godot. On the PC: log() clash renamed logev, class_name removed, explicit preloads - it compiles (branch fight2port1 ed1d648fc). NEXT: tests/fight2_rules_test.gd fails on per-turn fields read before they exist (f.t.cards: use .get), then tests/fight2_rules_match_test.gd; then port the S619 JS changes (Read Him draws 2, minNew 4, any Wrestler rebalance), re-dump compact fixtures (7.9 MB indented now), add both tests to run_tests.sh."
   },
-  "TOURNEY2A": {
-   "id": "TOURNEY2A",
-   "status": "done",
-   "seat": "arena",
-   "agent": "Arena (cloud, lite mirror, chat 01a26c5f-f05a-7bdf-92bc-e1b80a0d1520, branch arena/0a0d1520-fightcamp-lean-lite)",
-   "started": "2026-12-13T00:30",
-   "eta": "1-3 h",
-   "title": "A bot tournament on the new fight: the balance at every level, the best build by search, fixed plans, ranked findings",
-   "brief": "ops/research/TASK_TOURNEY2A.md",
-   "note": "S622: scripts collected to main (Windows guard patched); its 10-bout numbers are not used - the laptop's full-size tables are (docs/tourney2/bench)"
-  },
   "TOURNEY2B_P3": {
    "id": "TOURNEY2B_P3",
    "status": "lost",
@@ -109,7 +98,7 @@
   },
   "FIGHT2PORT3C": {
    "id": "FIGHT2PORT3C",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c2 of S621, worktree E:/FightCamp/wt/fight2port3b, branch fight2port3c)",
    "worktree": "E:/FightCamp/wt/fight2port3b",
@@ -118,18 +107,7 @@
    "eta": "3-6 h",
    "title": "The .exe plays the new fight, step 3: the two men PLAY each exchange in our 3D cage (punches, kicks, takedowns, the ground), with films",
    "brief": "ops/research/TASK_FIGHT2PORT3C.md",
-   "note": "S621: launch script E:/FightCamp/wt_tmp/launch/launch_FIGHT2PORT3C.ps1 (run_in_terminal, cwd E:/FightCamp/Lean). The S621 session must stay open. The ONLY worker filming the fight screen. Collect: run tests/fight2_beats_test.gd + fight2_screen_test.gd here, OPEN its films and contact sheets (a punch that lands is seen landing; no float on the ground), merge by diff, then export the .exe and play whole bouts in it before he gets it."
-  },
-  "FIGHT2LEAGUE2": {
-   "id": "FIGHT2LEAGUE2",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Four Claude console workers (PC, tabs c2-c5 of S622: Fable, Opus, Sonnet, Haiku) on the match server (tab c1, 127.0.0.1:8794)",
-   "started": "2026-12-13T03:10",
-   "eta": "1-3 h",
-   "title": "The agents' league on the new fight: Fable, Opus, Sonnet and Haiku play each other (12 bouts, both sides of each match-up), then each writes its review with scores",
-   "brief": "ops/research/TASK_FIGHT2LEAGUE2.md",
-   "note": "S622: 12 bouts played in 45 minutes, four reviews and drawings in ops/research/agent_league/fight2/, digest docs/fight2/LEAGUE_S622.md (Fable 5-1, Opus 4-2, Sonnet 2-4, Haiku 1-5; overall 5.9, balance 4.3); tabs closed; the server (tab c1) still runs"
+   "note": "S622: collected and merged (2b0263008): FIGHT2 BEATS 13201 / 0, FIGHT2 SCREEN 2516 / 0; .exe v0.622.1 exported and played on the hidden desktop"
   },
   "TOURNEY2_BENCH2": {
    "id": "TOURNEY2_BENCH2",
@@ -141,6 +119,17 @@
    "title": "The laptop measures rule changes on the new fight: the level 3 Boxer taken apart, then the league's asks as switches (Lock capped a turn, Pull Guard paid, the takedown drain, a stop that costs the card, more health)",
    "brief": "docs/fight2/LEAGUE_S622.md",
    "note": "S622: rounds 2 and 3 saved in docs/tourney2/bench; the laptop's clone follows the code-only mirror (python ops/Tools/lite_mirror.py push after an engine change)"
+  },
+  "FIGHT2LEAGUE3": {
+   "id": "FIGHT2LEAGUE3",
+   "status": "running",
+   "seat": "claude",
+   "agent": "Opus 5.5 and Sonnet 5.5 console workers (tabs c8, c9 of S622) and Antigravity (free; tab c10, folder E:/FightCamp/wt/L3_AGY) on the match server (tab c7, rules pullLock 1, pullCost 1, slBack 1, chainPay 1)",
+   "started": "2026-12-13T05:31",
+   "eta": "1-2 h",
+   "title": "The second agents' league, under the rules the first league asked for; each agent designs its own fight screen blind (two pictures each)",
+   "brief": "ops/research/TASK_FIGHT2LEAGUE3.md",
+   "note": "S622: results in proto/mmaduel/fight2/site/data/matches.jsonl (rules recorded); reviews ops/research/agent_league/fight2b/ (Agy's in its folder: copy, render with tools/render_mockup.py, commit). Table: FIGHT2_RULES='{\"pullLock\":1,\"pullCost\":1,\"slBack\":1,\"chainPay\":1}' FIGHT2_LEAGUE_FILE=LEAGUE2.md node proto/mmaduel/fight2/site/league.mjs table Opus Sonnet Agy"
   }
  },
  "codex_budget": {

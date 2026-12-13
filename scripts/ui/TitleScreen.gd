@@ -92,7 +92,7 @@ static func opens_on_fight(args: PackedStringArray, display: String) -> bool:
 
 static func _open_pc(main: Node) -> void:
 	if is_instance_valid(main):
-		main.add_child(load("res://scenes/mmaduel/PunchersChance.tscn").instantiate())
+		main.add_child(load("res://scenes/fight2/Fight2.tscn").instantiate())   # S622: the game opens on THE NEW FIGHT (the men play it in 3D since FIGHT2PORT3C); the earlier fight stays on the title under it
 
 
 ## A shelved line: the same plate, faded (S603).
