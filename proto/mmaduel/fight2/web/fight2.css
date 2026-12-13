@@ -63,15 +63,23 @@ h1 small, h2 small, h3 small { font: 17px Barlow; letter-spacing: 0; color: var(
 .go { background: #2b4d8c; border-color: #5f8fdd; font-size: 34px; padding: 10px 44px; }
 .rules { inset: 120px 260px; border: 3px solid var(--gold); z-index: 9; }
 .rg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 30px; margin: 18px 0 26px; font-size: 20px; }
-/* the end of the bout: a strip along the bottom edge, the man on the canvas stays in the picture */
-.end { inset: 808px 20px 8px; padding: 6px 28px; border: 0; border-top: 6px solid var(--him); display: grid; grid-template-columns: 430px 1fr 400px; align-items: center; gap: 10px 30px; background: #0d1422; }
-.end.win { border-color: var(--you); }
-.end h1 { font-size: 92px; line-height: 84px; }
-.end h2 { font-size: 32px; color: var(--gold); }
-.end table { font-size: 20px; line-height: 24px; border-collapse: collapse; justify-self: center; }
-.end td, .end th { padding: 3px 24px; text-align: center; }
-.end td:first-child { text-align: left; color: var(--mut); }
-.end .bt { display: flex; flex-direction: column; gap: 10px; } .end .bt button { width: 100%; } .end .go { padding: 14px 20px; }
+/* the end of the bout: a whole screen (end.mjs) - you on the left, him on the right, the numbers between */
+.fin { inset: 0; padding: 0; border: 0; background: #0a0f18; overflow: hidden; } .fin h1 { position: absolute; left: 0; right: 0; top: 14px; text-align: center; font-size: 128px; line-height: 118px; color: #ff6a60; } .fin.win h1 { color: #7fb0ff; }
+.fin h2 { position: absolute; left: 0; right: 0; top: 136px; text-align: center; font-size: 40px; line-height: 46px; color: var(--gold); }
+.em { position: absolute; top: 0; bottom: 0; width: 520px; } .em.you { left: 0; } .em.him { right: 0; text-align: right; }
+.ep { position: absolute; inset: 0 0 260px; background: center 20% / cover; -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); } .em.lost .ep { filter: grayscale(1) brightness(.5); }
+.eh { position: absolute; top: 470px; } .em.you .eh { left: 24px; } .em.him .eh { right: 24px; }
+.en { position: absolute; left: 200px; right: 24px; top: 610px; font: 68px/62px Bebas; } .em.him .en { left: 24px; right: 200px; } .en small { display: block; font: 600 24px/28px Barlow; color: var(--mut); }
+.el { position: absolute; left: 200px; right: 24px; top: 704px; font: 600 22px/26px Barlow; } .em.him .el { left: 24px; right: 200px; }
+.et { position: absolute; left: 24px; right: 24px; top: 752px; } .et > b { font: 30px/36px Bebas; letter-spacing: 1px; color: var(--gold); } .et div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .em.him .et div { justify-content: flex-end; }
+.et i { width: 112px; height: 92px; background: #22304a center 25% / cover; border-radius: 4px; position: relative; overflow: hidden; } .et u { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(10,15,24,.88); font: 600 13px/17px Barlow; text-decoration: none; padding: 2px 4px; text-align: center; }
+.ec { position: absolute; left: 560px; width: 800px; top: 200px; }
+.rnds { display: flex; gap: 10px; } .rnds div { flex: 1; text-align: center; background: #141d2e; border-top: 5px solid #43557a; padding: 6px 4px 8px; } .rnds .y { border-color: var(--you); } .rnds .h { border-color: var(--him); } .rnds .tot { border-color: var(--gold); flex: 1.5; } .rnds small { display: block; font: 600 17px/20px Barlow; color: var(--mut); } .rnds b { font: 40px/42px Bebas; }
+.rows { margin-top: 20px; } .er { display: grid; grid-template-columns: 130px 1fr 180px 1fr 130px; align-items: center; height: 54px; white-space: nowrap; } .er b { font: 34px/40px Bebas; color: #c3cddd; } .er b.up { color: #fff; font-size: 40px; } .er > b:last-child { text-align: left; padding-left: 14px; } .er > b:first-child { text-align: right; padding-right: 14px; }
+.er em { font: 600 20px/24px Barlow; font-style: normal; text-align: center; color: #dbe3f0; } .er span { height: 20px; background: #182236; display: flex; } .er .l { justify-content: flex-end; } .er i { width: var(--w); background: #4f86e0; animation: race .9s .25s ease-out backwards; } .er .r i { background: #d8463c; } @keyframes race { from { width: 0; } }
+.er.sub { height: 40px; } .er.sub em { font-size: 17px; color: var(--mut); } .er.sub b, .er.sub b.up { font-size: 26px; line-height: 30px; } .er.sub span { height: 11px; }
+.fin .why { margin: 18px 0 0; padding: 12px 18px; background: #141d2e; border-left: 6px solid var(--gold); font: 600 25px/32px Barlow; }
+.fin .bt { position: absolute; left: 560px; width: 800px; bottom: 26px; display: flex; gap: 16px; } .fin .bt button { flex: 1; font-size: 36px; line-height: 40px; padding: 14px 10px; white-space: nowrap; } .fin .go { flex: 1.6 !important; }
 /* the run: the road of four men and the reward after a win */
 .runb { position: absolute; right: 34px; top: 10px; font-size: 30px; padding: 4px 30px; border-color: var(--gold); text-align: left; }
 .lv { display: flex; align-self: center; } .lv button { font-size: 20px; padding: 7px 10px; border-radius: 0; } .lv .on { background: var(--gold); color: #141414; }

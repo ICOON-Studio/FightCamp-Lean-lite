@@ -25,17 +25,35 @@ export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, s
   // ADOPTED S622 (TEST 3.7; docs/tourney2/bench/round8_package.txt, docs/fight2/LEAGUE2_S622.md): hardCost 3 -> 2 ("Resist hard" was a trap:
   // the agents paid it for 52 % of takedowns and were left on 2.0 breath), pullLock 2 -> 1 and pullCost 0 -> 1 (a stopped Trip was not
   // stopped), tapHold 0 -> 1 (a 1-breath Angle he cannot answer landed the sixth point). The ladder: 6 cells outside 40-65 -> 1.
-  lockTurn: 0, chainPay: 2, slBack: 0, pullLock: 1, pullCost: 1, stopCard: 0,
+  lockTurn: 0, chainPay: 2, slBack: 2, pullLock: 1, pullCost: 1, stopCard: 0,
   // resistBack: breath the defender gets back when his resist (not an answer card) stops a takedown, a tie-up, a pass, a sweep or a
   // get-up (S622: in the league the agents resisted hard 52 % of shots and were left on 2.0 breath; the bots resist hard 4-19 %)
   resistBack: 0,
   // tapHold: 1 = only a hold he could answer may bring the Lock to the tap; anything else (Angle, Rubber Guard, a pulled guard)
   // stops one short (S622, both leagues: a 1-breath Angle he cannot answer landed the sixth point on a man holding 8 breath)
   tapHold: 1,
-  // S622, the third league (docs/fight2/LEAGUE3_S622.md), switches for the bench, defaults = TEST 3.7: swapFirst 1 = the starter
+  // S622, the third league (docs/fight2/LEAGUE3_S622.md), switches for the bench: swapFirst 1 = the starter
   // changes every round (so the man who ends a round starts the next: a double turn), 0 = the same man starts every round;
-  // critMul = a clean hit's damage in percent; bbjCap = the most breath Breathe Behind the Jab gives back
-  swapFirst: 1, critMul: 150, bbjCap: 5 };
+  // critMul = a crit's damage in percent; bbjCap = the most breath Breathe Behind the Jab gives back
+  // S623: the laptop's round 9 takes critMul 125 (round9_bell_crit_refund.txt); tried on the page the day the owner said "the preious versio was
+  // playing better", so the rule stays at 150 until he has played the new screen alone
+  // sureMul (for the bench, 0 = critMul): the damage in percent of a crit the man SET UP (a Feint, a clean Slip, a kick that went high)
+  // S623 (owner, on a Wrestler who shot five times in a turn: "all the bot does is shoot , does it have other options or it is due to bad
+  // design ?"), for the bench, 0 = off: a strike at the head this turn makes the next takedown this many points harder to resist, once a turn
+  // ADOPTED for TEST 3.8 as a trial (the laptop's round 10 checks it): with a Jab and an Overhand in his starting deck the Wrestler wins as
+  // before and shoots 53 % of the time, not 81 %
+  mixShot: 30,
+  // S623 (owner: "why did he get breath back by doing the same thing over and over again"), for the bench, 0 = off: after a stopped shot
+  // Chain Wrestler gives no breath; his next punch this turn cannot be answered instead (a failed shot leads to something else)
+  chainHit: 1,
+  // S623 (owner, on Take it: "its like do nothing and seems weird option for these kind of games"): a strike he walks through makes his next
+  // attack hit 1 harder for each, up to this many (0 = off). A trial in TEST 3.9: 40 bouts a cell here, the laptop measures it
+  grit: 3,
+  // S623 (owner, on 17 damage in one turn from mount at 0 breath: "wtf!"): standing, 9 to the head in a turn knocks a man down and ends the
+  // beating; underneath, this much to the head makes him shell up and the rest of the turn does half (0 = off). 40 bouts a cell here: his ground
+  // turns of 12+ damage 24 -> 8 %, the worst 27 -> 18
+  shell: 6,
+  swapFirst: 1, critMul: 150, sureMul: 0, bbjCap: 5 };
 export const other = w => (w === 'A' ? 'B' : 'A');
 export const PLACES = ['guard', 'side', 'mount', 'back'];
 export const log = (s, e) => { e.round = s.round; s.log.push(e); return e; };
@@ -118,7 +136,7 @@ function bell(s) {
 }
 function startTurn(s, w) {
   const f = s.f[w], o = s.f[other(w)], nx = f.next; s.turn = w; s.phase = 'main'; s.pend = null; f.next = {}; s.n++;
-  f.t = { cards: 0, landed: 0, head: 0, last: null, kicked: false, shot: false, free: nx.freePunch || 0, slipCrit: !!nx.slipCrit, cradle: nx.cradle || 0, dear: nx.dear || 0 };
+  f.t = { cards: 0, landed: 0, head: 0, last: null, kicked: false, shot: false, free: nx.freePunch || 0, slipCrit: !!nx.slipCrit, cradle: nx.cradle || 0, dear: nx.dear || 0, grit: nx.grit || 0 };
   f.matReturn = false; f.reading = false;
   log(s, { t: 'turn', w, n: s.n });
   if (f.cut) { hurt(s, w, f.cut, 'head', 'cut'); if (s.over) return; }
@@ -220,7 +238,7 @@ export function answerWhy(s, w, c) {
 const STRIKE = ['punch', 'kick', 'knee', 'elbow'];
 export const isStrike = p => STRIKE.includes(p.kind);
 export const wrestled = p => !isStrike(p) && p.kind !== 'hold' && p.kind !== 'feint';
-export const holdPct = (s, hard, p = s.pend) => Math.min(95, (p.kind === 'shot' ? s.R.fightShot + (s.f[p.by].dead ? s.R.deadStuff : 0) : s.R.hang) + (hard ? s.R.hard : 0));
+export const holdPct = (s, hard, p = s.pend) => Math.min(95, (p.kind === 'shot' ? s.R.fightShot + (s.f[p.by].dead ? s.R.deadStuff : 0) - (p.mixed ? s.R.mixShot : 0) : s.R.hang) + (hard ? s.R.hard : 0));
 export const coverCost = (s, p = s.pend) => (p.kind === 'hold' ? 2 + (p.dearDef || 0) + s.R.freeUp * Math.floor(s.f[other(p.by)].lock / 2) : 1);
 // the three buttons when he tries to take you down, tie you up, get past your legs, roll you or stand up: what you DO, dearer, and not at all,
 // and the one thing both chances are about (owner S617 on a button called Everything: "wtf is this akward labelling")
@@ -232,6 +250,8 @@ export function coverSays(s) {
   if (k === 'hold') return ['Pull free', 'the Lock does not go up'];
   const w = WRESTLE[s.pend.hint === 'grip' ? 'grip' : k] || WRESTLE.pass; return [w[0], `${holdPct(s)}% ${w[3]}`, w[1], `${holdPct(s, true)}% ${w[3]}`, w[2]];
 }
+// underneath, and his head took enough this turn: he is curled up, the rest of the turn does half
+export const shelled = (s, w) => !!s.R.shell && s.turn !== w && under(s, w) && s.f[other(w)].t.head >= s.R.shell;
 export const critPct = (s, p) => (p.crit ? 100 : s.R.crit + 5 * step2(attr(s.f[p.by], 'tech')));
 
 // ---- acting ------------------------------------------------------------------------------------------------------------
@@ -269,6 +289,7 @@ export function offer(s, w, p, c = null, paid = 0) {
   p.by = w; p.card = c ? c.id : null; p.u = c ? c.u : 0; p.up = c ? c.up : false; p.paid = p.paid ?? paid;
   if (!p.hint) p.hint = p.zone || (p.kind === 'clinch' && s.clinch === w ? 'grip' : HINT[p.kind]);
   if (p.dmg !== undefined) {
+    if (f.t.grit) { p.dmg += f.t.grit; f.t.grit = 0; }
     if (f.t.level && p.kind === 'punch') { p.dmg += 2; f.t.level = false; f.t.shotOff = Math.max(0, (f.t.shotOff || 0) - 1); }
     if (c && def(c).cost >= 3) p.dmg += Math.max(0, Math.floor((attr(f, 'power') - 4) / s.R.pow));
     if (top(s, w)) p.dmg += Math.min(2, place(s)) + (f.powers.hips ? 1 : 0);
@@ -277,6 +298,8 @@ export function offer(s, w, p, c = null, paid = 0) {
   }
   if ((p.kind === 'punch' || (s.ground && isStrike(p))) && f.t.feint) { p.sure = true; f.t.feint = false; }
   if (p.kind === 'kick' && has(f, 'Sniper') && s.range === 'long' && !f.t.sniped) { p.sure = true; f.t.sniped = true; }
+  if (s.R.mixShot && isStrike(p) && p.zone === 'head' && !s.ground && f.t.hands === undefined) f.t.hands = true;
+  if (p.kind === 'shot' && f.t.hands) { p.mixed = true; f.t.hands = false; }
   if (p.kind === 'shot') { f.t.shot = true; if (c) { if (f.t.level) f.t.level = false; f.t.shotOff = 0; } if (s.clinch === w && f.bodyLock) { p.sure = true; f.bodyLock = false; } }
   if (p.kind === 'hold' && f.t.angle) { p.dearDef = (p.dearDef || 0) + f.t.angle; f.t.angle = 0; }
   if (p.hint !== 'feint' && p.sure) log(s, { t: 'sure', w, kind: p.kind });
@@ -306,6 +329,7 @@ function answer(s, w, o) {
     if (!ok) { log(s, { t: 'late', w, id: c.id, at: where(s, w) }); land(s, p); return s; }
     stopped(s, p, c, !p.chain); return s;
   }
+  if (s.R.grit && isStrike(p)) f.next.grit = Math.min(s.R.grit, (f.next.grit || 0) + 1);
   log(s, { t: 'take', w }); land(s, p); return s;
 }
 // he stopped it. A clean stop ends the attacker's turn and gives the answer card its extra.
@@ -314,7 +338,7 @@ function stopped(s, p, c, clean) {
   log(s, { t: 'stop', w, by: c ? c.id : null, card: p.card, kind: p.kind, clean, at: where(s, a) });
   if (p.kind === 'punch') f.rhythm = 0;
   if (f.powers.trick && f.t.trick !== s.n) { f.t.trick = s.n; draw(s, a, f.powers.trick); gain(s, a, 1, 'trick'); }
-  if (p.kind === 'shot' && has(f, 'Chain Wrestler') && !f.t.chainW) { f.t.chainW = true; gain(s, a, s.R.chainPay, 'chain'); clean = false; }
+  if (p.kind === 'shot' && has(f, 'Chain Wrestler') && !f.t.chainW) { f.t.chainW = true; if (s.R.chainHit) f.t.feint = true; else gain(s, a, s.R.chainPay, 'chain'); clean = false; }
   if (p.kind === 'escape' && s.f[w].powers.hips) gain(s, w, 1, 'hips');
   const cd = p.card ? CARDS[p.card] : null; if (cd && cd.onStop) cd.onStop(s, a, p);
   if (c && def(c).clean && (clean || def(c).always)) def(c).clean(s, w, p, c);
@@ -323,8 +347,8 @@ function stopped(s, p, c, clean) {
 function land(s, p) {
   const a = p.by, w = other(a), f = s.f[a], v = s.f[w], d = p.card ? CARDS[p.card] : null;
   if (p.dmg !== undefined) {
-    let n = p.dmg; const crit = randInt(s, 100) < critPct(s, p); if (crit) n = Math.ceil(n * s.R.critMul / 100);
-    n = Math.max(0, n - (p.less || 0));
+    let n = p.dmg; const crit = randInt(s, 100) < critPct(s, p); if (crit) n = Math.ceil(n * ((p.crit && s.R.sureMul) || s.R.critMul) / 100);
+    n = Math.max(0, n - (p.less || 0)); if (n > 0 && shelled(s, w)) n = Math.ceil(n / 2);
     // an answer card that takes all of it off means nothing landed; a cover-up only softens the hit: the card still does what it does
     log(s, { t: 'hit', w: a, card: p.card, dmg: n, zone: p.zone, crit: crit && n > 0, less: p.less || 0, kind: p.kind, at: where(s, a) });
     if (n <= 0 && p.soft) { f.t.last = p.card; f.rhythm = 0; return; }
@@ -336,7 +360,7 @@ function land(s, p) {
     if (p.zone === 'body' && has(f, 'Body Snatcher')) { gain(s, w, -1, 'snatch'); gain(s, a, 1, 'snatch'); }
     if (under(s, w) && v.powers.rubber) addLock(s, a, 1, 'rubber');
     if (crit && !s.ground && attr(f, 'power') >= 10 && s.range !== 'long') { s.range = s.range === 'close' ? 'mid' : 'long'; log(s, { t: 'step', w, d: 'knocked', range: s.range }); }
-    if (p.zone === 'head') { f.t.head += n; if (!s.ground && f.t.head >= s.R.kd && !f.t.kd) knock(s, a); }
+    if (p.zone === 'head') { const was = shelled(s, w); f.t.head += n; if (!was && shelled(s, w)) log(s, { t: 'shell', w }); if (!s.ground && f.t.head >= s.R.kd && !f.t.kd) knock(s, a); }
   }
   f.t.last = p.card;
   if (p.kind === 'escape' && !p.card) { getUp(s, a); return; }

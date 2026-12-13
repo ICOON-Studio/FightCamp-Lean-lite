@@ -2,9 +2,12 @@
 // question and its answers, your hand. F2LAYOUT1 (S622): the fight is the screen, everything here hangs on an edge (layout.css).
 import { TEXT, PERKS } from '../engine/cards_text.mjs';
 import { clone, act, def, actor, options, cost, blocked, stepCost, getupCost, letupCost, coverCost, coverSays, wrestled, isStrike, stopPct, answerWhy, top, handMax, has, where as spot } from '../engine/fight.mjs';
-import { peek, trap } from '../engine/peek.mjs';
+import { peek, trap, threat } from '../engine/peek.mjs';
+import { endSays } from '../engine/why.mjs';
+import { statuses } from '../engine/status.mjs';
 import { HINT, N } from '../engine/words.mjs';
 import { holo } from '../../web/holo.mjs';
+import { ASSET } from '../../web/clips.mjs';
 import { artOf } from './scene.mjs';
 
 export const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -12,32 +15,30 @@ export const ARTN = { box: 'Boxing', kick: 'Kickboxing', wres: 'Wrestling', bjj:
 // steps of a bar: n full; the thing he points at would take or add some of them (aim: from - to)
 const pips = (n, max, to = n) => Array.from({ length: max }, (_, i) => `<i class="${i < Math.min(n, to) ? 'on' : i < n ? 'use' : i < to ? 'add' : ''}"></i>`).join('');
 // what the bars show: follows the log while it plays, then is set to the real state. head = what his head took this turn (9 drops a man)
-export const snapMan = f => ({ hp: f.hp, breath: f.breath, dead: f.dead, wind: f.wind, lock: f.lock, rhythm: f.rhythm, cut: f.cut, hand: f.hand.length, dmg: f.dmg, ctrl: f.ctrl, downs: f.downs, head: 0 });
+export const snapMan = (f, s) => ({ hp: f.hp, breath: f.breath, dead: f.dead, wind: f.wind, lock: f.lock, rhythm: f.rhythm, cut: f.cut, hand: f.hand.length, dmg: f.dmg, ctrl: f.ctrl, downs: f.downs, head: 0, st: s ? statuses(s, f === s.f.A ? 'A' : 'B', f === s.f.A) : [] });
 
 const POWERS = [['hips', 'Heavy Hips', 'On top: hits 1 harder, 1 more breath a turn, his holds put 1 less Lock on you, his escapes cost 1 more.'], ['rubber', 'Rubber Guard', 'Ground punches hit 1 softer and tighten the Lock.'], ['shins', 'Conditioned Shins', 'Every Low Kick that lands gives 1 breath back.'], ['trick', 'Old Trick', 'Once a turn a stopped card draws a card and gives 1 breath back.']];
 function marksOf(s, v, w) {
   const f = s.f[w], x = v[w], me = w === 'A', marks = [];
-  if (x.cut) marks.push(['Cut', x.cut, `Bleeds ${x.cut} at the start of each of ${me ? 'your' : 'his'} turns, for the rest of the fight.`]);
-  if (x.rhythm && f.art === 'box') marks.push(['Rhythm', x.rhythm, 'Punches landed in a row. Lead Hook hits 1 harder for each.']);
   for (const [k, n, t] of POWERS) if (f.powers[k]) marks.push([n, '', t]);
   // S621 (player P1: pointing at his perk opened a tip with one word, "Perk"): the perk's own words
   for (const p of f.perks) { const t = (PERKS.find(x => x[0] === p) || [])[2]; marks.push([p, '', t ? (me ? t : `His perk. In its words "you" is ${f.name}: ${t}`) : 'Perk']); }
   return marks;
 }
-// a man's plate, and the three lines that say in words what our holo beside it lights up. A = what the card or button he points at would do
+// a status: our icon, its name, its number; green = good for the man it is on, red = bad. Shown only while it is on (his rule, S610)
+const chip = m => `<span class="stt ${m.good ? 'up' : 'down'}" data-tip="${esc(m.tip)}"><i style="-webkit-mask-image:url(img/status/${m.icon}.svg);mask-image:url(img/status/${m.icon}.svg)"></i>${m.name}${m.n !== '' ? ` <b>${m.n}</b>` : ''}</span>`;
+// a man's plate: health, breath, what his head took this turn, what is on him. A = what the card or button he points at would do
 function man(s, v, w, A = {}, g = s.ground) {
-  const f = s.f[w], x = v[w], me = w === 'A', kd = s.R.kd, dmg = Math.min(x.hp, A.dmg || 0), head = Math.min(kd, x.head), more = Math.min(kd, head + (A.head || 0)), to = A.breath ?? x.breath;
-  const legs = `Getting up costs ${me ? 'you' : 'him'} ${x.dead} more, a takedown ${Math.min(2, x.dead)} more, and it is easier to resist.`, his = me ? 'your' : 'his';
-  return `<div class="man ${me ? 'you' : 'him'}"><div class="nm">${esc(f.name)} <small>${ARTN[f.art]}</small><b>${x.hp}${dmg ? ` <small>to ${x.hp - dmg}</small>` : ''}</b></div>
-  <div class="hp"><i style="width:${100 * x.hp / s.R.health}%"></i>${dmg ? `<u style="${me ? 'left' : 'right'}:${100 * (x.hp - dmg) / s.R.health}%;width:${100 * dmg / s.R.health}%"></u>` : ''}</div>
-  <div class="br"><em>${pips(x.breath, f.max, to)}</em><b>${x.breath}</b><span>${to !== x.breath ? `then ${to}` : 'breath'}</span></div>
-  <div class="pt"><p class="${head >= 7 ? 'red' : head ? 'amber' : ''}" data-tip="${g ? `What ${his} head took this turn. ${kd} in one turn knocks a man down, but only on the feet.` : `What ${his} head took this turn. ${kd} in one turn knocks ${me ? 'you' : 'him'} down. It starts again at 0 every turn.`}">${g ? `<span>head${x.head ? ` ${x.head} this turn` : ''}<s>: no knockdown on the ground</s></span>` : `<em>${pips(head, kd, more)}</em>head ${x.head} of ${kd} this turn`}</p>
-  <p class="${x.wind ? 'amber' : ''}" ${x.wind ? `data-tip="${me ? 'You get' : 'He gets'} ${x.wind} less breath back each turn."` : ''}>${x.wind ? `<span>body: Winded ${x.wind}<s>, ${x.wind} less breath a turn</s></span>` : 'body'}</p>
-  <p class="${x.dead ? 'red' : ''}" ${x.dead ? `data-tip="${legs}"` : ''}>${x.dead ? `legs: Dead Leg ${x.dead}` : 'legs'}</p></div>
-  <div class="mk">${marksOf(s, v, w).map(m => `<span data-tip="${esc(m[2])}">${m[0]}${m[1] !== '' ? ` <b>${m[1]}</b>` : ''}</span>`).join('')}${me ? '' : `<span class="plain" data-tip="Some of them are answers.">${x.hand} card${x.hand === 1 ? '' : 's'} in hand</span>`}</div></div>`;
+  const f = s.f[w], x = v[w], me = w === 'A', kd = s.R.kd, low = !!g && g.top !== w, most = g ? (low ? s.R.shell : 0) : kd, dmg = Math.min(x.hp, A.dmg || 0), head = Math.min(most, x.head), more = Math.min(most, head + (A.head || 0)), to = A.breath ?? x.breath;
+  const his = me ? 'your' : 'his';
+  return `<div class="man ${me ? 'you' : 'him'}"><div class="nm">${esc(f.name)} <small>${ARTN[f.art]}</small><b>${x.hp}${dmg ? ` <small>to</small> ${x.hp - dmg}` : ''}</b></div>
+  <div class="hp" data-tip="Health. Every hit comes off it, wherever it lands."><i style="width:${100 * x.hp / s.R.health}%"></i>${dmg ? `<u style="${me ? 'left' : 'right'}:${100 * (x.hp - dmg) / s.R.health}%;width:${100 * dmg / s.R.health}%"></u>` : ''}</div>
+  <div class="br"><em>${pips(x.breath, f.max, to)}</em><b>${x.breath}${to !== x.breath ? ` <small>to</small> ${to}` : ''}</b><span>breath</span></div>
+  <div class="pt"><p class="${head >= most - 2 && most ? 'red' : head && most ? 'amber' : ''}" data-tip="${g ? (low ? `What ${his} head took this turn. At ${most} ${me ? 'you shell' : 'he shells'} up and the rest of the turn does half the damage.` : 'On top: nobody is knocked down on the ground.') : `What ${his} head took this turn. ${kd} in one turn knocks ${me ? 'you' : 'him'} down. It starts again at 0 every turn.`}">${most ? `<em>${pips(head, most, more)}</em>head ${x.head} of ${most}${g ? `, then ${me ? 'you shell' : 'he shells'} up` : ' this turn'}` : '<span>head</span>'}</p></div>
+  <div class="mk">${x.st.map(chip).join('')}${marksOf(s, v, w).map(m => `<span data-tip="${esc(m[2])}">${m[0]}${m[1] !== '' ? ` <b>${m[1]}</b>` : ''}</span>`).join('')}${me ? '' : `<span class="plain" data-tip="Some of them are answers.">${x.hand} card${x.hand === 1 ? '' : 's'} in hand</span>`}</div></div>`;
 }
 // OUR HOLO (owner S622: "Yes, bring it back"): the bought muscle figure; a lit part is what the line beside it says
-const figure = (v, w) => { const x = v[w]; return `<div class="holo ${w === 'A' ? 'you' : 'him'}">${holo({ h: 150, lit: { head: x.head >= 7 ? 'red' : x.head ? 'amber' : null, body: x.wind ? 'amber' : null, legs: x.dead ? 'red' : null } })}</div>`; };
+const figure = (v, w) => { const x = v[w]; return `<div class="holo ${w === 'A' ? 'you' : 'him'}">${holo({ h: 150, flash: x.flash || null, cls: 'pholo', lit: { head: x.head >= 7 ? 'red' : x.head ? 'amber' : null, body: x.wind ? 'amber' : null, legs: x.dead ? 'red' : null } })}</div>`; };
 const PLACE = { guard: 'In guard', side: 'Side control', mount: 'Mount', back: 'Back', long: 'Long', mid: 'Mid', close: 'Close' };
 // the hold: six steps to a tap, one row under the round whenever the men are down or a hold is on (owner S619: "make clear
 // indication for lock-in in the hud")
@@ -49,18 +50,20 @@ function lockRow(s, v, on, more = 0) {
 }
 // a man who can put a Lock on: one of his cards speaks of it (S621, player P1 as a Boxer underneath: "the biggest box says YOUR
 // LOCK ON HIM 0 of 6. It cannot ever move")
-const holds = f => [...f.hand, ...f.pile, ...f.disc].some(c => /Lock/.test(TEXT[c.id].feet + TEXT[c.id].ground + (TEXT[c.id].under || ''))) || !!f.powers.rubber;
+const holds = f => [...f.hand, ...f.pile, ...f.disc].some(c => c.id !== 'heavy-hips' && /Lock/.test(TEXT[c.id].feet + TEXT[c.id].ground + (TEXT[c.id].under || ''))) || !!f.powers.rubber;
 const locks = (s, v, sc, A) => { const g = sc.ground, L = [v.B.lock || (g && holds(s.f.A)) ? lockRow(s, v, 'B', A.lock) : '', v.A.lock || (g && holds(s.f.B) && !holds(s.f.A)) ? lockRow(s, v, 'A') : ''].filter(Boolean); return L.length ? `<div id="locks" class="${L.length > 1 ? 'two' : ''}">${L.join('')}</div>` : ''; };
-// the round: where they are, the six turns up to the bell and what the bell does, and who leads the round as it stands
+// the round: where they are, and who leads it. S623: the strip of the six turns and the bell's sentence are gone (owner: "it looks more like
+// unecessary noise"); what the bell brings stands on End turn, on the last turn only (why.mjs endSays)
 function where(s, v, sc, U) {
-  const g = sc.ground, L = g ? ['guard', 'side', 'mount', 'back'] : ['long', 'mid', 'close'], at = g ? g.place : sc.range, T = s.R.turns, n = U.n || 1, first = U.first || s.first, last = U.round >= s.R.rounds, him = s.f.B.name;
+  const g = sc.ground, L = g ? ['guard', 'side', 'mount', 'back'] : ['long', 'mid', 'close'], at = g ? g.place : sc.range, T = s.R.turns, n = U.n || 1, first = U.first || s.first, last = U.round >= s.R.rounds;
   const who = g ? (g.top === 'A' ? 'you are on top' : 'you are underneath') : sc.clinch ? (sc.clinch === 'A' ? 'you hold the clinch' : 'he holds you in the clinch')
     : s.fence ? (s.fence.by === 'B' ? 'your back is on the fence' : 'he is on the fence') : 'on the feet';
-  const back = Math.max(s.R.start, 0) + ((s.f.A.attrs.cond || 4) >= 10 ? 2 : 0), turns = Array.from({ length: T * 2 }, (_, i) => { const me = (i % 2 === 0) === (first === 'A'); return `<i class="${me ? 'y' : 'h'} ${i + 1 < n ? 'done' : i + 1 === n ? 'now' : ''}">${me ? 'YOU' : 'HIM'}</i>`; }).join('');
-  const a = v.A.dmg + v.A.ctrl + 6 * v.A.downs, b = v.B.dmg + v.B.ctrl + 6 * v.B.downs, lead = a === b ? 'even so far' : a > b ? `you lead it 10-${a - b >= 16 ? 8 : 9}` : `he leads it 10-${b - a >= 16 ? 8 : 9}`, won = s.score.slice(0, U.round - 1);
-  return `<div class="mid"><div id="round"><b>ROUND ${U.round || 1} <small>of ${s.R.rounds}</small></b><span>turn ${Math.min(T, Math.ceil(n / 2))} of ${T}</span><div class="pl ${g ? (g.top === 'A' ? 'good' : 'bad') : ''}">${L.map(x => `<span class="${x === at ? 'on' : ''}">${PLACE[x]}</span>`).join('')}</div><span>${who}</span></div>
-  <div id="order" data-tip="${esc(`The turns of this round, in order; the gold frame is now. ${last ? 'After the bell the judges add up the rounds.' : `At the bell you get breath back up to ${back}, the men stand up, every hold and Winded is gone, and ${first === 'A' ? him + ' starts' : 'you start'} the next round.`}`)}">${turns}<span>then <b>the bell</b>: ${last ? 'the judges decide' : `breath back to ${back}, holds clear, ${first === 'A' ? 'he starts' : 'you start'}`}</span></div>
-  <div id="stand" data-tip="On top: 1 for each turn a man ends on top or holding the clinch, and 1 for each step of Lock he puts on. A knockdown counts 6. Damage and time on top added up decide the round.">${won.map((r, i) => `round ${i + 1}: <b>${r[0]}-${r[1]}</b> · `).join('')}this round: damage <b>${v.A.dmg}-${v.B.dmg}</b> · on top <b>${v.A.ctrl}-${v.B.ctrl}</b>${v.A.downs + v.B.downs ? ` · knockdowns <b>${v.A.downs}-${v.B.downs}</b>` : ''} · <span class="${a > b ? 'good' : a < b ? 'bad' : ''}">${lead}</span></div></div>`;
+  const a = v.A.dmg + v.A.ctrl + 6 * v.A.downs, b = v.B.dmg + v.B.ctrl + 6 * v.B.downs, lead = a === b ? 'even so far' : a > b ? `you lead 10-${a - b >= 16 ? 8 : 9}` : `he leads 10-${b - a >= 16 ? 8 : 9}`, won = s.score.slice(0, U.round - 1);
+  // how long to the bell is the one thing that must be read at a glance (owner S623: "i still do not know how long bvefore the end of the round")
+  const now = Math.max(1, n), left = Array.from({ length: T * 2 }, (_, i) => i + 1).filter(i => i >= now && ((i % 2 === 1) === (first === 'A'))).length, myTurn = (now % 2 === 1) === (first === 'A');
+  const clock = !left ? 'HIS LAST TURN' : left === 1 && myTurn ? 'LAST TURN' : `${left} TURN${left > 1 ? 'S' : ''} LEFT`;
+  return `<div class="mid"><div id="round"><b>ROUND ${U.round || 1} <small>of ${s.R.rounds}</small></b><b class="clock ${left <= 1 ? 'last' : ''}" data-tip="Your turns before the bell rings, this one included. ${last ? 'After this round the judges decide.' : 'The bell stands you both up, clears every hold and gives breath back up to ' + s.R.start + '.'}">${clock}</b></div>
+  <div id="stand"><div class="pl ${g ? (g.top === 'A' ? 'good' : 'bad') : ''}">${L.map(x => `<span class="${x === at ? 'on' : ''}">${PLACE[x]}</span>`).join('')}</div>${who === 'on the feet' ? '' : `<em>${who}</em>`}<span data-tip="${esc(`This round - damage: you ${v.A.dmg}, him ${v.B.dmg}. Time on top: you ${v.A.ctrl}, him ${v.B.ctrl}. Knockdowns: you ${v.A.downs}, him ${v.B.downs}. A turn ended on top or holding the clinch counts 1, a step of Lock 1, a knockdown 6; with the damage that decides the round. The man who ends a round starts the next.`)}">${won.map((r, i) => `round ${i + 1}: <b>${r[0]}-${r[1]}</b> · `).join('')}<span class="${a > b ? 'good' : a < b ? 'bad' : ''}">${lead}</span></span></div></div>`;
 }
 // the words for where he is now: on the feet, on top, or underneath
 export const says = (t, at) => (at === 'feet' ? t.feet : at === 'under' && t.under ? t.under : t.ground);
@@ -69,7 +72,7 @@ export function face(s, w, c, o = {}) {
   const t = TEXT[c.id], g = !!s.ground, at = spot(s, w), txt = says(t, at), p = o.peek, ans = t.type === 'Answer', n = p ? p.cost : cost(s, w, c);
   const line = txt === '-' ? `<span class="na">${at === 'under' ? 'Nothing from underneath' : g ? 'Nothing on the ground' : 'Only on the ground'}</span>` : esc(txt);
   const lk = p && p.lock ? `<div class="lkb">+${p.lock}<small>${p.lockAt >= s.R.lock ? 'TAP' : `Lock ${p.lockAt - p.lock} to ${p.lockAt}`}</small></div>` : '';
-  const big = lk ? lk : p && p.dmg ? `<div class="dm">${p.dmg}${p.crit ? '<small>sure crit</small>' : p.sure ? '<small>no answer</small>' : ''}</div>` : '';
+  const big = lk ? lk : p && p.dmg ? `<div class="dm">${p.dmg}${p.crit ? '<small>sure crit</small>' : p.critPct ? `<small>${p.critPct}% crit ${p.critDmg}</small>` : ''}${p.sure ? '<small>no answer</small>' : ''}</div>` : '';
   return `<div class="card ${t.art} ${o.off ? 'off' : ''} ${o.live ? 'live' : ''} ${n < t.cost ? 'cheap' : ''} ${o.good ? 'n2' : o.why || o.warn ? 'n1' : ''}" ${o.attr || ''} data-u="${c.u}" data-id="${c.id}"><div class="pic" style="background-image:url(${artOf(c.id, at)})"></div><div class="co ${n > t.cost ? 'dear' : ''}">${n}</div>${n !== t.cost ? `<div class="was">was ${t.cost}</div>` : ''}${big}
   <div class="cn">${N(c.id, at)}${c.up ? '+' : ''}</div><div class="ty">${t.type}${!g && !ans && t.where !== '-' && t.where !== 'any' ? ` <i>${t.where}</i>` : ''}${N(c.id, at) !== t.name ? ` <u>(${t.name})</u>` : ''}</div><div class="tx">${line}${c.up && txt !== '-' ? `<span class="upl">+ ${esc(t.up)}</span>` : ''}</div><div class="help"></div>${o.why ? `<div class="whyno">${esc(o.why)}</div>` : o.good ? `<div class="whyno ok">${esc(o.good)}</div>` : o.warn ? `<div class="whyno warn">${esc(o.warn)}</div>` : ''}</div>`;
 }
@@ -96,40 +99,53 @@ function lands(s) {
   return { at, hit };
 }
 const cap = t => t[0].toUpperCase() + t.slice(1);
+// what one of his cards would do to you, numbers first: how hard, from what distance, and does it reach you now
+const FROM = w => (w === 'clinch' ? 'in the clinch' : /close|mid|long/.test(w) ? `from ${w.replace(', ', ' or ')} range` : w === 'feet' ? 'standing' : '');
+export function threatSays(s, card) {
+  const x = threat(s, 'B', card); if (x.type === 'Answer') return 'No damage: he keeps it to stop one of your attacks.'; if (x.type !== 'Attack') return 'No damage by itself.';
+  const what = x.lock ? `Lock +${x.lock} if it lands` : x.dmg ? `${x.dmg} damage if it lands${x.critPct && x.critPct < 100 ? ` (${x.critPct}% chance of ${x.critDmg})` : ''}` : 'No damage: it moves the fight', far = s.ground ? '' : FROM(x.from);
+  return `${what}${far ? `, ${far}` : ''}. ${x.here ? 'It reaches you NOW.' : x.step ? `He must step ${x.step < 0 ? 'in' : 'out'} first.` : 'It cannot be used where you are now.'}`;
+}
+const threatRow = (s, c) => { const x = threat(s, 'B', c), d = x.type !== 'Attack' ? (x.type === 'Answer' ? 'answer' : '') : x.lock ? `Lock +${x.lock}` : x.dmg ? `<i>${x.dmg}</i>` : 'move'; return `<em class="${x.here ? 'now' : ''}">${x.type === 'Attack' && !s.ground && /close|mid|long|clinch/.test(x.from) ? x.from.replace(', ', ' ') : ''}</em><u>${d}</u>`; };
 // the question, low over the hand, and what each answer costs, its chance and what it leaves you
-function askBox(s, f, can) {
-  const p = s.pend, b = f.breath, btn = (o, name, n, does, after, on = true) => `<button data-o="${o}" data-cost="${n}" ${on ? '' : 'disabled'}><span>${name} <b>${n} breath</b></span><em>${on ? cap(does) : 'Not enough breath'}</em><small>${on ? after : `You have ${b}.`}</small></button>`;
-  const box = (h, t, B) => `<div id="ask"><div class="q"><h2>${h}</h2><p>${t}</p></div>${B}</div>`;
-  if (p.kind === 'feint' && p.buck) return box('He BUCKS under you', `Pay ${p.pay} breath to keep your balance, or you cannot stop him getting up this turn.`, btn('pay', 'Ride it out', p.pay, 'you can still hold him down', `Leaves you ${b - p.pay} breath.`, can('pay')) + btn('take', 'Do nothing', 0, 'you cannot stop his next get-up', `You keep ${b} breath.`));
-  if (p.kind === 'feint') return box('He FAKES with the shoulder', `Pay ${p.pay} breath, or you cannot answer his next punch.`, btn('pay', 'React', p.pay, 'you can answer his next punch', `Leaves you ${b - p.pay} breath.`, can('pay')) + btn('take', 'Stay still', 0, 'no answer to his next punch', `You keep ${b} breath.`));
-  const all = f.hand.filter(c => answerWhy(s, 'A', c) === null), usable = all.filter(c => kickFor(s, c) !== 'high'), high = all.find(c => !usable.includes(c)), soft = usable.filter(c => softens(s, c)).length, n = usable.length - soft, strike = isStrike(p), hold = p.kind === 'hold', w = wrestled(p);
+const ASSET_HOLD = { hold: 'mma_lock', shot: 'wr_tie', clinch: 'stiff', pass: 'mma_pull', sweep: 'mma_gbody', escape: 'mma_hhit' };
+const OPTART = (o, p) => (o === 'take' ? (isStrike(p) ? 'takeit' : { shot: 'wr_shot', clinch: 'clinch', hold: 'mma_tsub', pass: 'mma_gbody', sweep: 'mma_hhit', escape: 'guard' }[p.kind] || 'takeit') : o === 'pay' ? (p.buck ? 'mma_hhit' : 'guard') : isStrike(p) ? { head: 'blockhigh', body: 'blocklow', legs: 'check' }[p.hint] || 'blockhigh' : o === 'hard' ? { shot: 'mma_tie', clinch: 'stiff', pass: 'mma_hhit', escape: 'mma_lock', sweep: 'mma_gpunch' }[p.kind] || 'stiff' : ASSET_HOLD[p.kind] || 'guard');
+function askBox(s, f, can, at) {
+  const p = s.pend, b = f.breath, btn = (o, name, n, does, after, on = true) => { const [, big, rest] = cap(does).match(/^(\d+%)? ?(.*)$/); return `<button class="opt ${isStrike(p) || p.kind === "feint" ? "hi" : ""}" data-o="${o}" data-cost="${n}" ${at()} ${on ? '' : 'disabled'}><div class="pic" style="background-image:url(${ASSET}img/cards_b/${OPTART(o, p)}.webp)"></div><div class="co">${n}</div><div class="cn">${name}</div><em>${on ? `${big ? `<b>${big}</b> ` : ''}${big ? rest : cap(rest)}` : 'Not enough breath'}</em><small>${on ? after : `You have ${b}.`}</small></button>`; };
+  const box = (h, t, B) => `<div id="ask"><h2>${h}</h2><p>${t}</p></div><div id="opts">${B}</div>`;
+  if (p.kind === 'feint' && p.buck) return box('He BUCKS under you', `Then he gets up.`, btn('pay', 'Ride it out', p.pay, 'you can still hold him down', `Leaves you ${b - p.pay} breath.`, can('pay')) + btn('take', 'Do nothing', 0, 'you cannot stop his next get-up', `You keep ${b} breath.`));
+  if (p.kind === 'feint') return box('He FAKES with the shoulder', `Then he punches.`, btn('pay', 'React', p.pay, 'you can answer his next punch', `Leaves you ${b - p.pay} breath.`, can('pay')) + btn('take', 'Stay still', 0, 'no answer to his next punch', `You keep ${b} breath.`));
+  const strike = isStrike(p), hold = p.kind === 'hold', w = wrestled(p);
   const [cn, cs, hn, hs, tn] = coverSays(s), L = lands(s), cc = coverCost(s), drop = d => (L.hit ? ` You drop to ${Math.max(0, f.hp - d)}.` : '');
-  const after = c => (strike ? `Leaves you ${b - c} breath.${drop(Math.max(0, L.hit - s.R.guard))}` : hold ? `Leaves you ${b - c} breath. The Lock stays at ${f.lock} of ${s.R.lock}.` : `Leaves you ${b - c} breath. If it fails: ${L.at}.`);
+  const after = c => (strike ? `Leaves you ${b - c} breath.${drop(Math.max(0, L.hit - s.R.guard))}` : hold ? `Leaves you ${b - c} breath. The Lock stays at ${f.lock} of ${s.R.lock}.` : `Leaves you ${b - c} breath.<s> If it fails: ${L.at}.</s>`);
   return box(`${knows(s) && p.card ? `${N(p.card, spot(s, 'B'))}: ` : ''}${HINT[p.hint] || 'He attacks'}`,
-    `${p.paid ? `He paid <b>${p.paid} breath</b> for it and has ${s.f.B.breath} left.` : `It cost him nothing. He has ${s.f.B.breath} breath left.`} ${n ? `An answer card stops it ${stopPct(s, 'A')}% of the time${p.chain ? '' : ' and ends his turn'}.${soft ? ' A card that only softens it lets his turn go on.' : ''}` : soft ? `Your answer ${soft === 1 ? 'card softens' : 'cards soften'} it: his turn goes on.` : 'You hold no answer card for it.'}${p.hint === 'legs' ? (high ? ` A kick that starts low may go high: ${N(high.id, spot(s, 'A'))} is only for that.` : ' A kick that starts low may go high: a head answer is allowed against it too.') : ''}`,
+    `${p.paid ? `${p.paid} breath paid, he has <b>${s.f.B.breath}</b> left.` : `It cost him nothing: he has <b>${s.f.B.breath}</b> breath.`}${p.hint === 'legs' ? ' A kick that starts low may go high.' : ''}`,
     btn('cover', cn, cc, cs, after(cc), can('cover')) + (w ? btn('hard', hn, s.R.hardCost, hs, after(s.R.hardCost), can('hard')) : '')
-    + btn('take', tn || 'Take it', 0, strike ? 'the hit lands in full' : cap(L.at), `You keep ${b} breath.${strike ? drop(L.hit) : ''}`));
+    + btn('take', tn || (strike && s.R.grit ? 'Walk through it' : 'Take it'), 0, strike ? (s.R.grit ? `your next attack hits ${Math.min(s.R.grit, (f.next.grit || 0) + 1)} harder` : 'the hit lands in full') : cap(L.at), `${strike && s.R.grit ? 'The hit lands in full. ' : ''}You keep ${b} breath.${strike ? drop(L.hit) : ''}`));
 }
 // the whole page around the men, piece by piece: [name, html]. Only a piece that changed is drawn again.
 export function hud(s, v, U) {
   const f = s.f.A, opts = U.live ? options(s) : [], mine = U.live && actor(s) === 'A', ask = mine && s.phase === 'answer', pick = mine && s.phase === 'pick', can = k => opts.some(o => o.k === k), A = U.aim || {}, out = [], add = (k, h) => out.push([k, h]);
   add('you', man(s, v, 'A', A.me, U.scene.ground)); add('him', man(s, v, 'B', A.him, U.scene.ground)); add('holoA', figure(v, 'A')); add('holoB', figure(v, 'B'));
   add('mid', where(s, v, U.scene, U)); add('locks', locks(s, v, U.scene, A));
-  const lines = U.open ? U.lines.slice(-90) : U.lines.filter(l => !/^(ty|th)$/.test(l.c) && !/^ROUND \d/.test(l.t)).slice(-3);   // what happened, not whose turn it is: the strip on top says that
-  add('log', `<div id="log" class="${U.open ? 'open' : ''}">${lines.map(l => `<p class="${l.c}">${esc(l.t)}</p>`).join('')}</div>`);
-  add('his', f.reading ? `<div id="his"><div class="lt">HIS HAND</div>${s.f.B.hand.map(c => `<p data-hu="${c.u}">${N(c.id, spot(s, 'B'))}${c.up ? '+' : ''} <b>${cost(s, 'B', c)}</b></p>`).join('') || '<p class="none">He holds no cards.</p>'}</div>` : '');
-  const all = U.chain.filter(c => c.id).length, C = U.chain.slice(-8), hurt = U.chain.reduce((a, c) => a + (c.d || 0), 0);
-  add('chain', `<div id="chain" class="${U.turn === 'A' ? 'you' : 'him'}"><div class="ct">${U.turn === 'A' ? 'YOUR TURN' : 'HIS TURN'}${all ? `: ${all} card${all > 1 ? 's' : ''}, <b>${hurt}</b> damage` : ''}</div>${C.map(c => `<div class="st"><div class="pic" style="${c.hide ? '' : `background-image:url(${artOf(c.id || 'hip-escape', c.at)})`}">${c.hide ? '?' : ''}</div><b>${c.hide ? c.hint : c.name}</b><em class="${c.c || ''}">${c.r || ''}</em></div>`).join('')}</div>`);
-  add('ask', ask ? askBox(s, f, can) : pick ? `<div id="pickbar"><h2>${{ throw: 'Throw away what you do not need', kick: 'Take any kick', disc: 'Take any card back' }[s.pend.kind]}</h2>${s.pend.done ? '<button data-o="done">Done: draw</button>' : ''}</div>` : '');
+  add('log', U.open ? `<div id="log" class="open">${U.lines.slice(-90).map(l => `<p class="${l.c}">${esc(l.t)}</p>`).join('')}</div>` : '');
+  add('his', f.reading ? `<div id="his" class="${U.turn === 'B' ? 'low' : ''}"><div class="lt">HIS HAND<small>from · damage · breath</small></div>${s.f.B.hand.map(c => `<p data-hu="${c.u}"><span>${N(c.id, spot(s, 'B'))}${c.up ? '+' : ''}</span>${threatRow(s, c)}<b>${cost(s, 'B', c)}</b></p>`).join('') || '<p class="none">He holds no cards.</p>'}</div>` : '');
+  // what each man played this turn, on his own side of the fight, newest at the bottom (owner S623: "you put things in wierd places")
+  const C = U.chain.slice(-9), hurt = U.chain.reduce((a, c) => a + (c.d || 0), 0), open = ask ? U.chain.length - 1 : -1, n0 = U.chain.length - C.length;
+  add('chain', `<div id="chain" class="${U.turn === 'A' ? 'you' : 'him'}"><div class="ct">${U.turn === 'A' ? 'YOUR TURN' : 'HIS TURN'}${hurt ? `: <b>${hurt}</b> damage` : ''}</div>${C.map((c, i) => `<div class="st ${i + n0 === open ? 'now' : ''}"><div class="pic" style="${c.hide ? '' : `background-image:url(${artOf(c.id || 'hip-escape', c.at)})`}">${c.hide ? '?' : ''}</div><b>${c.hide ? c.hint : c.name}</b><em class="${c.c || ''}">${c.r || ''}</em></div>`).join('')}</div>`);
+  const picked = s.phase === 'answer' && mine, good = c => s.pend.kind !== 'feint' && answerWhy(s, 'A', c) === null, hand = picked ? [...f.hand.filter(good), ...(s.pend.kind === 'feint' ? [] : f.hand.filter(c => !good(c) && TEXT[c.id].type === 'Answer'))] : f.hand;   // a card that is no answer waits out of sight
+  const nOpt = picked ? opts.filter(o => ['cover', 'hard', 'take', 'pay'].includes(o.k)).length + (s.pend.kind === 'feint' ? (can('pay') ? 0 : 1) : (can('cover') ? 0 : 1) + (wrestled(s.pend) && !can('hard') ? 1 : 0)) : 0, nGood = picked ? hand.filter(good).length : 0;
+  const span = picked ? hand.length + nOpt : 0, OW = Math.min(270, Math.floor((1880 - 10 * (span - 1)) / Math.max(1, span))), ox = i => Math.round(960 - (span * (OW + 10) - 10) / 2 + i * (OW + 10)); let k0 = nGood;
+  add('ask', ask ? askBox(s, f, can, () => `style="left:${ox(k0++)}px;width:${OW}px"`) : pick ? `<div id="pickbar"><h2>${{ throw: 'Throw away what you do not need', kick: 'Take any kick', disc: 'Take any card back' }[s.pend.kind]}</h2>${s.pend.done ? '<button data-o="done">Done: draw</button>' : ''}</div>` : '');
   const main = mine && s.phase === 'main';
-  add('acts', ask || pick || s.over ? '' : acts(s, f, opts, main, can, U));
+  add('acts', ask || pick || s.over || U.turn === 'B' ? '' : acts(s, f, opts, main, can, U));
   // the hand, or the cards to choose from
-  const src = u => ['hand', 'disc', 'pile'].map(k => f[k].find(c => c.u === u)).find(Boolean), H = s.over ? [] : pick ? s.pend.from.map(src) : f.hand, n = H.length, room = pick ? 1880 : 1440, W = Math.min(pick ? 220 : 226, Math.floor((room - 8 * (n - 1)) / Math.max(1, n))), x0 = 20 + (room - (n * (W + 8) - 8)) / 2;
-  add('hand', `<div id="hand" class="${ask ? 'asking' : pick ? 'picking' : main ? 'free' : ''} ${W < 170 ? 'many' : ''}">${H.map((c, i) => { const x = x0 + i * (W + 8), at = `style="left:${x.toFixed(0)}px;width:${W}px;--dx:${(Math.max(20, Math.min(1460 - 250, x + W / 2 - 125)) - x).toFixed(0)}px"`; if (pick) return face(s, 'A', c, { live: true, attr: 'data-pick="1" ' + at });
+  const src = u => ['hand', 'disc', 'pile'].map(k => f[k].find(c => c.u === u)).find(Boolean), H = s.over ? [] : pick ? s.pend.from.map(src) : hand, n = H.length, room = pick || U.turn === 'B' ? 1880 : 1440, W = picked ? OW : Math.min(pick ? 220 : 226, Math.floor((room - 8 * (n - 1)) / Math.max(1, n))), x0 = 20 + (room - (n * (W + 8) - 8)) / 2;
+  add('hand', `<div id="hand" class="${ask ? 'asking' : pick ? 'picking' : main ? 'free' : ''} ${W < 170 ? 'many' : ''}">${H.map((c, i) => { const x = picked ? ox(i < nGood ? i : i + nOpt) : x0 + i * (W + 8), at = `style="left:${x.toFixed(0)}px;width:${W}px;--dx:${(Math.max(20, Math.min(1460 - 250, x + W / 2 - 125)) - x).toFixed(0)}px"`; if (pick) return face(s, 'A', c, { live: true, attr: 'data-pick="1" ' + at });
     const ok = opts.some(o => (o.k === 'answer' || o.k === 'card') && o.u === c.u), ans = ask && TEXT[c.id].type === 'Answer' && s.pend.kind !== 'feint' ? answerSays(s, c) : {};
     return face(s, 'A', c, { peek: s.phase === 'main' && s.turn === 'A' ? peek(s, 'A', c) : null, live: ok, off: !ok, good: ans.good, why: ans.why || (main && !ok && says(TEXT[c.id], spot(s, 'A')) !== '-' ? blocked(s, 'A', c) : null), warn: ans.warn || (main && ok ? trap(s, 'A', c) : null), attr: at }); }).join('')}</div>`);
-  add('piles', s.over ? '' : `<div id="piles"><span>${f.pile.length ? `${f.pile.length} cards to draw` : '<b>0 cards to draw: a card that draws gives nothing this turn</b>'}, ${f.disc.length} used, hand of ${handMax(s, f)}</span></div><button id="wholelog" data-sys="log">${U.open ? 'Close the log' : 'Whole log'}</button>`);
-  add('top', `<div id="top"><button data-sys="speed">Speed ${U.speed}x</button><button data-sys="rules">How it plays</button><button data-sys="quit">Leave</button></div>`);
+  add('piles', s.over ? '' : `<div id="piles" data-tip="Your draw pile, and the cards you have used: they are shuffled back when a round starts. You hold up to ${handMax(s, f)}.">${f.pile.length ? `${f.pile.length} to draw` : '<b>0 to draw</b>'} · ${f.disc.length} used</div>`);
+  add('top', `<div id="top"><button id="wholelog" data-sys="log">${U.open ? 'Close log' : 'Log'}</button><button data-sys="speed">Speed ${U.speed}x</button><button data-sys="rules">How it plays</button><button data-sys="quit">Leave</button></div>`);
   return out;
 }
 // a grey step button says why (he cannot step in and straight back out: a card has to come between)
@@ -144,7 +160,7 @@ function acts(s, f, opts, main, can, U) {
       s.f.A.t.buck ? 'he cannot stop it' : s.f.B.breath < 1 ? 'he has no breath to hold you' : `he can hold you: ${s.f.B.breath >= s.R.hardCost ? Math.min(95, s.R.hang + s.R.hard) : s.R.hang}% at most`);
   else if (s.clinch) h += B('break', 'Break free', 2 + f.dead, 'Out of the clinch, back to mid range.');
   else { const R3 = ['close', 'mid', 'long'], i = R3.indexOf(s.range); h += B('in', 'Step in', stepCost(s, 'A'), 'One range closer.', stepSays(s, f, 'in', i ? `to ${R3[i - 1]} range` : 'already close')) + B('out', 'Step out', stepCost(s, 'A'), 'One range back. Takedowns and most punches do not reach long range.', stepSays(s, f, 'out', i < 2 ? `to ${R3[i + 1]} range` : 'already long')); }
-  return `<div id="acts">${h}<button id="stop" class="${none ? 'next' : ''}" data-o="end" ${main ? '' : 'disabled'}>End turn<small>${main ? `keep ${f.breath} breath to defend with` : U.turn === 'B' ? 'his turn' : ''}</small></button></div>`;
+  return `<div id="acts" class="${none ? 'tight' : ''}">${h}<button id="stop" class="${none ? 'next' : ''}" data-o="end" ${main ? '' : 'disabled'}>End turn<small class="${main && s.n < s.R.turns * 2 && (!f.breath || /TWICE/.test(endSays(s, 'A'))) ? 'warn' : ''}">${main ? endSays(s, 'A') : U.turn === 'B' ? 'his turn' : ''}</small></button></div>`;
 }
 // a turn with nothing left to play says so, and why (owner S619, a hand of three answers and an Armbar he could not pay: "i can't play anything here")
 function nomove(s, f, opts) {

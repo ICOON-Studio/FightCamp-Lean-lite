@@ -17,6 +17,14 @@ export const artOf = (id, at) => ASSET + 'img/cards_b/' + ((at === 'top' && TOPA
 const FAM = { 'jab': 'jab', 'cross': 'cross', 'lead-hook': 'lead_hook', 'body-hook': 'body_hook', 'uppercut': 'rear_uppercut', 'overhand': 'overhand', 'liver-shot': 'body_hook', 'low-kick': 'low_kick', 'teep': 'teep', 'kick-off-the-jab': 'jab', 'superman-punch': 'overhand', 'dirty-boxing': 'lead_hook',
   'ground-and-pound': 'body_hook', 'elbow': 'rear_hook', 'roundhouse': 'low_kick', 'question-mark-kick': 'low_kick', 'short-knee': 'body_hook' };
 const POS = { guard: 'OPEN_GUARD', side: 'SIDE_CONTROL', mount: 'MOUNT', back: 'BACK_CONTROL' }, RANGE = { long: 'LONG', mid: 'MID', close: 'CLOSE' }, D = { long: 3, mid: 2, close: 1 };
+// S623 (owner, both men standing under "he shoots for a takedown": "why this doesnt being executed by the fighters ???"; "it can execute the
+// plays and pause when plays input is needed"): a move STARTS when it is played and holds at the picture where the other man must choose.
+// TRY = the run and the picture it holds on; WAYS = the runs from one place to another (top man the same), for every move that landed.
+const TRY = { shot: { STAND: ['td_open', 24] }, escape: { OPEN_GUARD: ['up_open', 12], SIDE_CONTROL: ['up_side', 10], MOUNT: ['up_mount', 20], BACK_CONTROL: ['up_back', 14] }, pass: { OPEN_GUARD: ['open_half', 6], SIDE_CONTROL: ['side_mount', 6], MOUNT: ['mount_back', 12] } };
+const WAYS = { 'STAND>OPEN_GUARD': ['td_open'], 'STAND>SIDE_CONTROL': ['td_open', 'open_half', 'half_side'], 'OPEN_GUARD>SIDE_CONTROL': ['open_half', 'half_side'], 'OPEN_GUARD>MOUNT': ['open_half', 'half_side', 'side_mount'], 'OPEN_GUARD>BACK_CONTROL': ['open_half', 'half_side', 'side_mount', 'mount_back'],
+  'SIDE_CONTROL>MOUNT': ['side_mount'], 'SIDE_CONTROL>BACK_CONTROL': ['side_mount', 'mount_back'], 'MOUNT>BACK_CONTROL': ['mount_back'], 'SIDE_CONTROL>OPEN_GUARD': ['side_half', 'half_open'], 'MOUNT>SIDE_CONTROL': ['mount_half', 'half_side'], 'MOUNT>OPEN_GUARD': ['mount_half', 'half_open'],
+  'BACK_CONTROL>SIDE_CONTROL': ['back_side'], 'BACK_CONTROL>OPEN_GUARD': ['back_side', 'side_half', 'half_open'], 'BACK_CONTROL>MOUNT': ['back_side', 'side_mount'] };
+const HELD = 2;   // a strike holds this many pictures before its contact (1: the glove was already there, S623 film)
 const ALT = { slipped: 'missed', rolled: 'missed', ko: 'landed' };
 
 // F2LAYOUT1 (S622): THE CAMERA. Where the two men are in the picture in each place (picture px, read off every frame of every waiting
@@ -50,27 +58,53 @@ export class Scene {
         v.fr.forEach((f, i) => { const b = B[i], u = mean(near(i, 4, j => (B[j][0] + B[j][2]) / 2)), m = mean(near(i, 4, j => (B[j][1] + B[j][3]) / 2)), x = (c[0] + c[2]) / 2 - z[i] * u;
           let y = (c[1] + c[3]) / 2 - z[i] * m; y = Math.min(y, c[3] - z[i] * b[3]); y = Math.max(y, c[1] - z[i] * b[1]); path.set(f, { z: z[i], x, y, b }); });
       }
-      await play(job); path.clear(); this.aim(!v);
+      await play(job); path.clear(); if (!job.stay) this.aim(!v);
     };
   }
   // a man on the ground: his head or his hips, wherever the picture has him (a hit on you was written on his side of the mat, S622)
   man(w, zone) { const g = this.s.ground, Z = g && this.art.G.zonesFor(POS[g.place], g.top === 'A' ? 'blue' : 'red'), j = Z && Z[w === 'A' ? 'blue' : 'red'], p = j && (zone === 'head' ? j.h : j.p || j.hl); return p ? this.at(960 + 1.1 * (p[0] - 960), 606 + 1.1 * (p[1] - 450)) : null; }
   at(x, y) { const s = this.shot; return [s.x + s.z * x, s.y + s.z * y]; }
-  sync(s) { this.s = { range: s.range, ground: s.ground && { ...s.ground }, clinch: s.clinch }; this.aim(true); this.art.setState(this.snap(), 0); return this.art.chain; }
+  sync(s) { this.tried = this.held = null; this.s = { range: s.range, ground: s.ground && { ...s.ground }, clinch: s.clinch }; this.aim(true); this.art.setState(this.snap(), 0); return this.art.chain; }
   warm(a, b) { const N = new Set(); for (const [l, c] of [[a, 'blue'], [b, 'red']]) for (const id of l) if (FAM[id]) for (const o of ['landed', 'blocked']) for (const r of ['_r2', '_r1']) N.add(`${c}_${FAM[id]}_${o}${r}`); if (this.art.ANIM) this.art.warmRuns([...N].filter(n => this.art.ANIM[n]), false); }
   run(color, fam, out) { const A = this.art.ANIM || {}, d = D[this.s.range]; for (const o of [out, ALT[out], 'landed'].filter(Boolean)) for (const n of [d < 3 ? `${color}_${fam}_${o}_r${d}` : '', `${color}_${fam}_${o}`]) if (A[n]) return n; return null; }
   // a strike: resolves at the moment of contact, so the number, the bar and the sound land with the glove
   async strike(w, id, out, how) {
+    const held = this.held && this.held.w === w ? HELD : 0; this.held = null;
     if (this.s.ground || !FAM[id] || !this.art.on) { await this.wait(260); return; }
-    const c = w === 'A' ? 'blue' : 'red', v = w === 'A' ? 'red' : 'blue', fam = FAM[id], r = this.run(c, fam, out); if (!r) { await this.wait(260); return; }
+    const c = w === 'A' ? 'blue' : 'red', v = w === 'A' ? 'red' : 'blue', fam = FAM[id], r = this.run(c, fam, out); if (!r) { if (held) this.art.idle(this.art.want); await this.wait(260); return; }
     const job = { list: [{ r }] }, d = D[this.s.range];
     if (out === 'ko') { this.down = v; this.art.kdRun = null; this.art.want = { kd: 1, down: v };   // he stays on the canvas: the last picture of the fall is the waiting picture
       const ld = this.run(c, fam, 'landed'), L = this.art.ANIM[ld]; if (/_ko/.test(r) && L && L.contact > 0) job.list = [{ r: ld, to: L.contact }, { r }]; else if (!/_ko/.test(r)) job.list = [{ r }, { r: v + '_knockdown', kd: 1 }]; }
-    else if (how && (out === 'blocked' || out === 'slipped' || out === 'rolled')) job.answer = { att: { side: c, run: this.run(c, fam, 'landed') }, def: { side: v, ans: how }, d };
+    else if (how && (out === 'blocked' || out === 'slipped' || out === 'rolled')) job.answer = { att: { side: c, run: this.run(c, fam, 'landed') }, def: { side: v, ans: how }, d, back: held };
+    if (held) job.list[0].back = held;
     const j = this.art.run(job); await j.contact; if (out === 'ko') this.aim();
   }
+  // his strike starts and holds just before it lands: the other man reads the body, then chooses
+  async windup(w, id) {
+    const c = w === 'A' ? 'blue' : 'red', r = !this.s.ground && FAM[id] && this.art.on && this.speed < 8 ? this.run(c, FAM[id], 'landed') : null, at = r ? this.art.ANIM[r].contact : 0;
+    if (!(at > HELD)) { await this.wait(200); return; }
+    this.held = { w }; await this.art.run({ stay: 1, list: [{ r, to: at - HELD + 1 }] }).done;
+  }
+  // a takedown, a pass, a way up: it starts, and holds where the other man can still stop it
+  async attempt(w, kind) {
+    const g = this.s.ground, from = g ? POS[g.place] : 'STAND', t = TRY[kind] && TRY[kind][from]; if (!t || !this.art.G.ok || this.speed >= 8 || this.down) { await this.wait(260); return; }
+    const col = (g ? g.top : w) === 'A' ? 'blue' : 'red'; 
+    this.tried = { run: t[0], to: t[1], col, up: kind === 'escape' }; await this.art.run({ ground: { run: t[0], col, to: t[1], stay: 1, quick: 2.2 } }).done;
+  }
+  // it was stopped: the same pictures back to where they were
+  async untry() { const t = this.tried, g = this.s.ground; if (!t) return; this.tried = null; await this.art.run({ ground: { run: t.run, col: t.col, to: t.to, rev: 1, quick: 3, up: g ? 0 : 1, hold: g && POS[g.place], hcol: g && (g.top === 'A' ? 'blue' : 'red') } }).done; }
+  // the move landed: the rest of it, then the place the rules gave them
+  trail(was, t) {
+    const g = this.s.ground, art = this.art, go = job => art.run({ ground: job }); art.kdRun = art.clinchRun = null; art.lastS = this.snap(); art.want = g ? { ground: 1 } : { d: D[this.s.range] };
+    if (!g) { go({ run: t.run, col: t.col, from: t.to + 1, up: 1 }); return; }
+    const col = g.top === 'A' ? 'blue' : 'red', same = !t || t.col === col, way = (same && WAYS[(was ? POS[was.place] : 'STAND') + '>' + POS[g.place]]) || [], end = { hold: POS[g.place], hcol: col };
+    if (!way.length || (t && way[0] !== t.run)) { go({ run: null, col, ...end }); return; }
+    way.forEach((run, i) => go({ run, col, from: t && !i ? t.to + 1 : 0, quick: i ? 2.6 : 1.5, ...(i < way.length - 1 ? { stay: 1 } : end) }));
+  }
   async move(w, kind) { const c = w === 'A' ? 'blue' : 'red', d = D[this.s.range], A = this.art.ANIM || {}, n = [`${c}_${kind}_r${d}`, `${c}_${kind}`].find(x => A[x]); if (n && this.art.on && !this.s.ground) { const j = this.art.run({ list: [{ r: n }] }); await j.done; } }
-  async place(s, quick) { const was = this.s.ground; this.s = { ...this.s, ...s }; const fell = this.s.ground && this.down; if (fell) this.down = null; if (!this.art.G.ok || (!this.s.ground && !was)) this.aim(); if (fell) { const t = this.s.ground.top === 'A' ? 'blue' : 'red'; this.art.want = { ground: 1 }; this.art.lastS = this.snap(); this.art.run({ ground: { run: null, col: t, hold: POS[this.s.ground.place], hcol: t } }); } else this.art.setState(this.snap(), 0); if (!quick) await Promise.race([this.art.chain, this.wait(4500)]); }
+  async place(s, quick) { const was = this.s.ground, t = this.tried; this.tried = this.held = null; this.s = { ...this.s, ...s };
+    { const g = this.s.ground; if (this.art.G.ok && !this.down && this.speed < 8 && (t ? g || t.up : g && was && was.top === g.top && was.place !== g.place)) { this.trail(was, t); if (!quick) await Promise.race([this.art.chain, this.wait(6500)]); return; } if (t) await this.art.run({ ground: { run: null, up: g ? 0 : 1, hold: g && POS[g.place], hcol: g && (g.top === 'A' ? 'blue' : 'red') } }).done; }
+    const fell = this.s.ground && this.down; if (fell) this.down = null; if (!this.art.G.ok || (!this.s.ground && !was)) this.aim(); if (fell) { const t = this.s.ground.top === 'A' ? 'blue' : 'red'; this.art.want = { ground: 1 }; this.art.lastS = this.snap(); this.art.run({ ground: { run: null, col: t, hold: POS[this.s.ground.place], hcol: t } }); } else this.art.setState(this.snap(), 0); if (!quick) await Promise.race([this.art.chain, this.wait(4500)]); }
   finished() { return Promise.race([this.art.chain, this.wait(2500)]); }
   wait(ms) { return new Promise(r => setTimeout(r, ms / Math.max(0.5, this.speed))); }
   sound(n, v) { play(n, v); }

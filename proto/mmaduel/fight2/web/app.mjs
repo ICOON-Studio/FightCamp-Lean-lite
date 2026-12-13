@@ -10,8 +10,9 @@ import { TEXT } from '../engine/cards_text.mjs';
 import { words, HINT, N, LABEL, LABEL_HIS, RANGE } from '../engine/words.mjs';
 import { fighter, BUILDS } from '../engine/builds.mjs';
 import { Scene } from './scene.mjs';
-import { hud, snapMan, esc, says } from './hud.mjs';
-import { buildScreen, rulesPanel, endScreen } from './screens.mjs';
+import { hud, threatSays, snapMan, esc, says } from './hud.mjs';
+import { buildScreen, rulesPanel } from './screens.mjs';
+import { endScreen, WORD } from './end.mjs';
 import { roadScreen, rewardScreen, loadRun, saveRun } from './run.mjs';
 import { newRun, foe, man, result } from '../engine/run.mjs';
 
@@ -32,7 +33,7 @@ if (Q.has('fast')) { U.speed = 8; scene.speed = 8; } else setSpeed(+keep('f2_spe
 const SEC = {};
 const draw = () => { if (!s) return; U.scene = scene.s;
   for (const [k, h] of hud(s, v, U)) { let d = SEC[k]; if (!d || !d.isConnected) { d = SEC[k] = document.createElement('div'); d.className = 'sec'; d.dataset.k = k; d.was = null; $('#hud').appendChild(d); } if (d.was !== h) { d.innerHTML = d.was = h; if (k === 'log' && U.open) d.firstChild.scrollTop = 1e6; if (k === 'hand') point(null); } } };
-const snap = () => { const o = s.turn === 'A' ? 'B' : 'A', was = v[o].head; for (const w of ['A', 'B']) v[w] = snapMan(s.f[w]); v[o].head = s.over ? was : s.f[s.turn].t.head || 0; };   // the last punch of a bout is not in the rules' count: keep what was shown
+const snap = () => { const o = s.turn === 'A' ? 'B' : 'A', was = v[o].head; for (const w of ['A', 'B']) v[w] = snapMan(s.f[w], s); v[o].head = s.over ? was : s.f[s.turn].t.head || 0; };   // the last punch of a bout is not in the rules' count: keep what was shown
 const say = (t, c = '') => U.lines.push({ t, c });
 function pop(t, [x, y], cls = '') { const d = document.createElement('div'); d.className = 'pop ' + cls; d.textContent = t; d.style.left = x + 'px'; d.style.top = y + 'px'; $('#fx').appendChild(d); setTimeout(() => d.remove(), 1300); }
 function stamp(t, cls = '') { $('#fx').querySelectorAll('.stamp').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'stamp ' + cls; d.textContent = t; $('#fx').appendChild(d); setTimeout(() => d.remove(), 1500); return wait(620); }
@@ -52,9 +53,11 @@ async function show(e, L, i) {
       // what the bell does, from what the bars showed: the rules are already ahead of the log here (his hand read 12 cards, S622)
       for (const w of ['A', 'B']) { const f = s.f[w], x = v[w]; Object.assign(x, { breath: Math.min(f.max, Math.max(x.breath, s.R.start) + ((f.attrs.cond || 4) >= 10 ? 2 : 0)), dead: has(s.f[w === 'A' ? 'B' : 'A'], 'Chopping Wood') ? x.dead : 0, wind: 0, lock: 0, rhythm: 0, hand: 0, dmg: 0, ctrl: 0, downs: 0, head: 0 }); }
       await scene.place({ range: 'mid', ground: null, clinch: null }); scene.sound('bellStart', 0.7); U.chain = []; draw(); await stamp('ROUND ' + e.n); break;
-    case 'turn': U.turn = e.w; U.n = e.n; v.A.head = v.B.head = 0; U.chain = []; draw(); await wait(mine ? 350 : 500); break;
+    case 'turn': scene.speed = U.speed; U.turn = e.w; U.n = e.n; v.A.head = v.B.head = 0; U.chain = []; draw(); await wait(mine ? 350 : 500); break;
     case 'play': V.breath = e.breath; V.hand--; U.chain.push({ id: e.id, name: N(e.id, e.where), at: e.where, w: e.w, hide: hidden, hint: hidden ? (p.hint || '').toUpperCase() : '' }); draw();
-      if (TEXT[e.id].type !== 'Attack') { if (e.id === 'shoulder-feint' && e.where === 'feet') await scene.move(e.w, 'feint'); await wait(mine ? 260 : 800); } else await wait(hidden ? 200 : 260); break;
+      if (TEXT[e.id].type !== 'Attack') { if (e.id === 'shoulder-feint' && e.where === 'feet') await scene.move(e.w, 'feint'); await wait(mine ? 260 : 800); }
+      else if (['shot', 'pass', 'escape'].includes(e.kind)) await scene.attempt(e.w, e.kind);   // the move starts, and holds where it can still be stopped
+      else if (STRIKE.includes(e.kind) && s.phase === 'answer' && p && p.u === e.u) await scene.windup(e.w, e.id); else await wait(hidden ? 200 : 260); break;
     case 'answer': V.breath -= e.cost; V.hand--; draw(); await wait(250); break;
     case 'cover': V.breath -= e.cost; draw(); await wait(120); break;
     case 'hit': {
@@ -62,18 +65,20 @@ async function show(e, L, i) {
       mark(e.dmg ? '-' + e.dmg : 'on the guard', e.dmg ? 'd' : 's', e.dmg); V.dmg += e.dmg; if (e.zone === 'head') v[o].head += e.dmg;
       await scene.strike(e.w, e.card, ko && !scene.s.ground ? 'ko' : e.less ? 'blocked' : 'landed', e.less ? (e.zone === 'body' ? 'blocklow' : 'blockhigh') : null);
       pop(e.dmg ? '-' + e.dmg : 'BLOCKED', spot(o, e.zone), e.dmg ? (e.crit ? 'big' : '') : 'grey');
+      if (e.dmg) { v[o].flash = e.zone; setTimeout(() => { if (v) v[o].flash = null; }, 600); }
       scene.sound(e.dmg === 0 ? 'block' : e.crit || e.dmg >= 5 ? 'big' : e.zone === 'head' ? (e.dmg >= 3 ? 'power' : 'jab') : 'body', 0.8); if (e.crit) scene.sound('oooh', 0.5);
       draw(); if (!next.length || next[0].t !== 'hurt') await wait(300); break; }
     case 'hurt': V.hp = e.hp; if (e.why !== 'hit') { pop('-' + e.n, spot(e.w, e.zone)); scene.sound('body', 0.7); if (e.why === 'slam') mark('-' + e.n, 'd', e.n); } draw(); await wait(380); break;
     case 'stop': {
       const a = mine ? 'B' : 'A'; mark('stopped', 's');
-      if (STRIKE.includes(e.kind)) { scene.sound('miss', 0.7); await scene.strike(a, e.card, WIDE.test(e.card || '') ? 'rolled' : 'slipped', WIDE.test(e.card || '') ? 'roll' : 'slip'); } else scene.sound('block', 0.5);
+      if (STRIKE.includes(e.kind)) { scene.sound('miss', 0.7); await scene.strike(a, e.card, WIDE.test(e.card || '') ? 'rolled' : 'slipped', WIDE.test(e.card || '') ? 'roll' : 'slip'); } else { scene.sound('block', 0.5); if (!next.some(x => x.t === 'ground' || x.t === 'pull')) scene.untry(); }
       draw(); await stamp(mine ? (e.clean ? 'STOPPED. YOUR TURN' : 'STOPPED') : e.clean ? 'HE STOPPED IT. HIS TURN' : 'HE STOPPED IT', side); break; }
     case 'breath': V.breath = Math.max(0, V.breath + e.n); if (tile && e.why === 'card' && tile.w === e.w) { tile.r = (tile.r ? tile.r + ' ' : '') + '+' + e.n + ' breath'; tile.c = tile.c || 'g'; } draw(); await wait(e.why === 'turn' ? 200 : 170); break;
     case 'draw': V.hand += e.n; draw(); await wait(120); break;
     case 'mark': V[e.k] = e.at; draw(); pop(e.k === 'dead' ? 'DEAD LEG' : 'WINDED', spot(e.w, e.k === 'dead' ? 'legs' : 'body'), 'mk'); await wait(350); break;
     case 'lock': V.lock = e.at; if (e.n > 0) v[mine ? 'B' : 'A'].ctrl += e.n; draw(); { const row = document.querySelector(e.w === 'B' ? '.lk.lkme' : '.lk.lkhim'); if (row) row.classList.add(e.n > 0 ? 'bump' : 'slip'); }
       if (e.n > 0) { pop(`LOCK ${e.at} OF ${s.R.lock}`, spot(e.w, 'body'), 'mk'); await wait(450); } else await wait(200); break;
+    case 'shell': pop('SHELLED UP', spot(e.w, 'head'), 'mk'); draw(); await wait(450); break;
     case 'cut': V.cut = e.n; draw(); await wait(200); break;
     case 'ground': {
       const fall = { shot: 'TAKEDOWN', trip: 'TAKEDOWN', slam: 'SLAM', sprawl: 'SPRAWL', sweep: 'SWEEP', pull: 'PULLS GUARD', matreturn: 'BACK DOWN' }[e.why];
@@ -86,9 +91,9 @@ async function show(e, L, i) {
     case 'free': await scene.place({ clinch: null, range: 'mid' }); draw(); break;
     case 'down': v[mine ? 'B' : 'A'].downs++; scene.sound('fall', 0.9); scene.sound('oooh', 0.8); await stamp('KNOCKDOWN', 'big'); await scene.finished(); break;
     case 'return': case 'fetch': V.hand++; draw(); await wait(300); break;
-    case 'try': V.breath -= 0; U.chain.push({ id: null, name: 'Get up', w: e.w, r: '' }); draw(); await wait(350); break;
+    case 'try': V.breath -= 0; U.chain.push({ id: null, name: 'Get up', w: e.w, r: '' }); draw(); await scene.attempt(e.w, 'escape'); break;
     case 'bell': if (v.A.lock || v.B.lock) say('The bell breaks the hold: the Lock is gone.', 'rnd'); scene.sound('bellEnd', 0.7); draw(); await stamp('THE BELL'); await wait(700); break;
-    case 'over': snap(); draw(); scene.sound(mine ? 'cheer' : 'bellEnd', 0.9); await scene.finished(); await wait(1500); break;
+    case 'over': snap(); draw(); scene.sound(mine ? 'cheer' : 'bellEnd', 0.9); await scene.finished(); stamp(WORD[s.over.how], 'big end'); await wait(1900); break;   // the big word over the man on the canvas, then the screen
     case 'end': if (scene.s.ground ? scene.s.ground.top === e.w : scene.s.clinch === e.w) V.ctrl++; if (!mine && e.why !== 'stopped') await wait(450); break;
     case 'take': break;
     default: draw(); await wait(line ? 280 : 0);
@@ -103,10 +108,11 @@ async function pump() {
     if (s.over) { draw(); finish(); window.f2done = true; return; }
     const w = actor(s);
     if (w === 'B' || auto) { await wait(w === 'B' && s.phase === 'main' ? 260 : 60); if (g !== gen) return; act(s, w === 'B' ? mind(s, rng) : bots.think(s, rng, { n: 16 })); continue; }
-    if (s.phase === 'answer' && options(s).length === 1) { say(s.pend.kind === 'feint' ? `Reacting needs ${s.pend.pay} breath, you have ${s.f.A.breath}.` : s.pend.kind === 'hold' ? `Pulling free needs ${coverCost(s)} breath, you have ${s.f.A.breath}.` : `No answer card for it, and ${s.f.A.breath ? `only ${s.f.A.breath} breath` : 'no breath'} to cover up with.`, 'you'); draw(); await wait(700); if (g !== gen) return; act(s, { k: 'take' }); continue; }
+    if (s.phase === 'answer' && options(s).length === 1) { say(s.pend.kind === 'feint' ? `Reacting needs ${s.pend.pay} breath, you have ${s.f.A.breath}.` : s.pend.kind === 'hold' ? `Pulling free needs ${coverCost(s)} breath, you have ${s.f.A.breath}.` : `No answer card for it, and ${s.f.A.breath ? `only ${s.f.A.breath} breath` : 'no breath'} to cover up with.`, 'you'); draw(); if (U.speed < 8) scene.speed = U.speed * 2; await wait(350);   // nothing for him to choose: the rest of this turn goes twice as fast (S623: 12 s of watching at 0 breath)
+      if (g !== gen) return; act(s, { k: 'take' }); continue; }
     break;
   }
-  U.live = true; $('#fx').querySelectorAll('.stamp').forEach(x => x.remove()); draw();
+  scene.speed = U.speed; U.live = true; $('#fx').querySelectorAll('.stamp').forEach(x => x.remove()); draw();
 }
 function choose(o) { if (!U.live) return; U.live = false; point(null); act(s, o); pump(); }
 
@@ -123,13 +129,13 @@ const aim = a => { if (JSON.stringify(a) === JSON.stringify(U.aim)) return; U.ai
 function aimCard(card) {
   if (!U.live || s.phase !== 'main' || blocked(s, 'A', card)) return null;
   const { c, log: L } = playOut(s, 'A', card.u), hit = L.filter(e => e.t === 'hit' && e.w === 'A'), sum = (l, k) => l.reduce((n, e) => n + e[k], 0);
-  return { me: { breath: c.turn === 'A' ? c.f.A.breath : s.f.A.breath - cost(s, 'A', card) }, him: { dmg: sum(hit, 'dmg') + sum(L.filter(e => e.t === 'hurt' && e.w === 'B' && e.why === 'slam'), 'n'), head: sum(hit.filter(e => e.zone === 'head'), 'dmg') }, lock: Math.max(0, sum(L.filter(e => e.t === 'lock' && e.w === 'B' && e.n > 0), 'n')) };
+  return { me: { breath: c.turn === 'A' ? c.f.A.breath : s.f.A.breath - cost(s, 'A', card) }, him: { dmg: sum(hit, 'dmg') + sum(L.filter(e => e.t === 'hurt' && e.w === 'B' && e.why === 'slam'), 'n'), head: sum(hit.filter(e => e.zone === 'head'), 'dmg'), ...Object.fromEntries(['wind', 'dead'].map(k => [k, sum(L.filter(e => e.t === 'mark' && e.w === 'B' && e.k === k), 'n')])) }, lock: Math.max(0, sum(L.filter(e => e.t === 'lock' && e.w === 'B' && e.n > 0), 'n')) };
 }
 // the same in words, numbers first
 function aimSays(a) {
   if (!a) return ''; const b = v.B, t = [];
   if (a.him.dmg) t.push(`If it lands: ${a.him.dmg} damage, he drops to ${Math.max(0, b.hp - a.him.dmg)}`); if (a.him.head && !s.ground) t.push(b.head + a.him.head >= s.R.kd ? `Head ${b.head + a.him.head} of ${s.R.kd}: HE GOES DOWN` : `Head ${b.head} to ${b.head + a.him.head} of ${s.R.kd}`);
-  if (a.lock) t.push(`Lock ${b.lock} to ${Math.min(s.R.lock, b.lock + a.lock)} of ${s.R.lock}`); t.push(`Leaves you ${a.me.breath} breath`);
+  if (a.lock) t.push(`Lock ${b.lock} to ${Math.min(s.R.lock, b.lock + a.lock)} of ${s.R.lock}`); t.push(`Leaves you ${a.me.breath} breath${!a.me.breath && s.n < s.R.turns * 2 ? ': no defence' : ''}`);
   return `<p class="do">${t.join('. ')}.</p>`;
 }
 // a finger has no pointer to hover with: the first touch stands the card up, the second plays it
@@ -146,9 +152,9 @@ $('#hud').addEventListener('click', ev => {
 });
 // every label printed on the card he points at, with what it means: read off the card itself, so the two cannot disagree
 function labels(c, T, up, card) {
-  const out = [...(up ? [['+ stronger', T.up]] : []), [T.type, LABEL[T.type]]], r = c.querySelector('.ty i'), d = c.querySelector('.dm small'), n = c.querySelector('.co');
+  const out = [...(up ? [['+ stronger', T.up]] : []), [T.type, LABEL[T.type]]], r = c.querySelector('.ty i'), D = [...c.querySelectorAll('.dm small')], n = c.querySelector('.co');
   if (r) out.push([r.textContent, RANGE(r.textContent)]);
-  if (d && LABEL[d.textContent]) out.push([d.textContent, LABEL[d.textContent]]);
+  for (const d of D) { const k = d.textContent, m = k.match(/^(\d+)% crit (\d+)$/); if (m) out.push([`${m[1]}% crit`, `Then it does ${m[2]}.`]); else if (LABEL[k]) out.push([k, LABEL[k]]); }
   // a price or a damage number that is not the one in the card's words says why (owner S618: "is headkick cost calculayted correctly ?")
   const cw = costWhy(s, 'A', card), dm = c.querySelector('.dm'), dw = dm ? dmgWhy(s, 'A', card) : [], cap = t => t[0].toUpperCase() + t.slice(1);
   if (cw.why.length && n) out.push([`${n.textContent} breath`, `Normally ${cw.base}. ` + cw.why.map(([k, t]) => `${cap(t)}: ${Math.abs(k)} ${k < 0 ? 'less' : 'more'}`).join('. ') + '.']);
@@ -160,11 +166,11 @@ function labels(c, T, up, card) {
 function hisTip(card) {
   const T = TEXT[card.id], at = where(s, 'B'), POS = { feet: 'On the feet', top: 'On top', under: 'Underneath' }, seen = new Set();
   const rows = [at, ...['feet', 'top', 'under'].filter(k => k !== at)].filter(k => { const x = says(T, k); if (x === '-' || seen.has(x)) return false; seen.add(x); return true; });
-  return `<h4>${N(card.id, at)}${card.up ? '+' : ''} <small>${cost(s, 'B', card)} breath for him now</small></h4><p class="why">His card: in its words "you" is ${esc(s.f.B.name)}.</p>${rows.length ? '' : '<p>Nothing where he is now.</p>'}${rows.map(k => `<p><b>${POS[k]}${k === at ? ', where he is now' : ''}${N(card.id, k) !== N(card.id, at) ? ': ' + N(card.id, k) : ''}</b>${esc(says(T, k))}</p>`).join('')}
+  return `<h4>${N(card.id, at)}${card.up ? '+' : ''} <small>${cost(s, 'B', card)} breath for him now</small></h4><p class="do">${threatSays(s, card)}</p><p class="who">Below, "you" means ${esc(s.f.B.name)}.</p>${rows.length ? '' : '<p>Nothing where he is now.</p>'}${rows.map(k => `<p><b>${POS[k]}${k === at ? ', where he is now' : ''}${N(card.id, k) !== N(card.id, at) ? ': ' + N(card.id, k) : ''}</b>${esc(says(T, k))}</p>`).join('')}
   ${card.up ? `<p class="lab"><b>+ stronger</b>${esc(T.up)}</p>` : ''}<p class="lab"><b>${T.type}</b>${esc(LABEL_HIS[T.type])}</p>${T.where !== '-' && T.where !== 'any' && T.type !== 'Answer' ? `<p class="lab"><b>${esc(T.where)}</b>${esc(RANGE(T.where).replace('Step in or back to change it.', ''))}</p>` : ''}`;
 }
 $('#hud').addEventListener('mouseover', ev => {
-  if (!s) return; const c = ev.target.closest('#hand .card'), t = ev.target.closest('[data-tip]'), hu = ev.target.closest('[data-hu]'), b = ev.target.closest('#ask button, #acts button');
+  if (!s) return; const c = ev.target.closest('#hand .card'), t = ev.target.closest('[data-tip]'), hu = ev.target.closest('[data-hu]'), b = ev.target.closest('#opts button, #acts button');
   if (c && c === held) return; point(c);
   if (hu) { const card = s.f.B.hand.find(h => h.u === +hu.dataset.hu); if (card) tip(hisTip(card)); return; }
   if (b && !b.disabled && b.dataset.cost) aim({ me: { breath: s.f.A.breath - b.dataset.cost } }); else if (!c) aim(null);
@@ -188,7 +194,7 @@ function start(cfg) {
   last = cfg; gen++; const seed = newSeed(cfg.run), x = cfg.run ? foe(cfg.run) : null; $('#screen').innerHTML = '';
   NAMES.B = x ? x.name : 'Blake'; mind = bots[x ? x.mind : cfg.mind || 'champion'];   // how well he plays: a run's man, or the level picked for one bout
   s = newFight({ A: x ? man(cfg.run) : fighter(cfg.me, cfg.build, 'You'), B: x ? fighter(x.art, x.build, x.name) : fighter(cfg.him, BUILDS[cfg.him], NAMES.B), seed }); rng = makeRng(seed ^ 0x55aa);
-  at = 0; U.lines = []; U.chain = []; U.n = 0; U.round = 1; U.aim = null; U.open = false; v = { A: { ...snapMan(s.f.A), breath: 0 }, B: { ...snapMan(s.f.B), breath: 0 } }; scene.down = null; scene.sync({ range: 'mid', ground: null, clinch: null });
+  at = 0; U.lines = []; U.chain = []; U.n = 0; U.round = 1; U.aim = null; U.open = false; v = { A: { ...snapMan(s.f.A, s), breath: 0 }, B: { ...snapMan(s.f.B, s), breath: 0 } }; scene.down = null; scene.sync({ range: 'mid', ground: null, clinch: null });
   scene.warm(['jab', 'cross', 'lead-hook', 'body-hook', 'overhand'], ['jab', 'cross', 'lead-hook', 'body-hook']);
   window.f2 = { s, U, scene, choose, draw, get v() { return v; } }; window.f2done = false; pump();
 }

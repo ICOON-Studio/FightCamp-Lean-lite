@@ -1,6 +1,6 @@
 // What a card would really do if played now, and what it would do for the other cards in the hand: worked out by playing it on a copy
 // (no crits, he lets it land). Nothing here knows any card by name, so a card can never promise what the rules do not give.
-import { clone, act, cost, blocked, where } from './fight.mjs';
+import { clone, act, cost, blocked, where, critPct } from './fight.mjs';
 import { TEXT } from './cards_text.mjs';
 import { CARDS } from './cards.mjs';
 
@@ -11,12 +11,15 @@ export function playOut(s, w, u) { // a copy of the fight after the card landed,
   return { c, p, log: c.log };
 }
 export function peek(s, w, card) {
-  const d = CARDS[card.id], n = cost(s, w, card), why = blocked(s, w, card), out = { cost: n, base: d.cost, why, dmg: 0, breath: 0, draw: 0, sure: false, crit: false, lock: 0, lockAt: 0 };
+  const d = CARDS[card.id], n = cost(s, w, card), why = blocked(s, w, card), out = { cost: n, base: d.cost, why, dmg: 0, breath: 0, draw: 0, sure: false, crit: false, critPct: 0, critDmg: 0, lock: 0, lockAt: 0 };
   // a card he cannot pay for right now still shows what it would do
   const c = clone(s), f = c.f[w], short = why && n > s.f[w].breath && d.type !== 'Answer'; if (why && !short) return out; if (short) f.breath = f.max;
   const r = playOut(c, w, card.u);
-  for (const e of r.log) { if (e.t === 'hit' && e.w === w) out.dmg += e.dmg; if (e.t === 'hurt' && e.w !== w && e.why === 'slam') out.dmg += e.n; if (e.t === 'breath' && e.w === w) out.breath += e.n; if (e.t === 'draw' && e.w === w) out.draw += e.n; if (e.t === 'sure') out.sure = true; if (e.t === 'lock' && e.w !== w && e.n > 0) { out.lock += e.n; out.lockAt = e.at; } }
+  // S623 (all four agents of league 3: "11 from nowhere"): how often it lands as a crit, and what it does then
+  for (const e of r.log) { if (e.t === 'hit' && e.w === w) { out.dmg += e.dmg; out.critDmg += e.crit ? e.dmg : Math.ceil(e.dmg * s.R.critMul / 100); if (e.crit) out.crit = true; } if (e.t === 'hurt' && e.w !== w && e.why === 'slam') out.dmg += e.n; if (e.t === 'breath' && e.w === w) out.breath += e.n; if (e.t === 'draw' && e.w === w) out.draw += e.n; if (e.t === 'sure') out.sure = true; if (e.t === 'lock' && e.w !== w && e.n > 0) { out.lock += e.n; out.lockAt = e.at; } }
   if (r.p && r.p.crit) out.crit = true;
+  const hit = r.log.reduce((n, e) => n + (e.t === 'hit' && e.w === w ? e.dmg : 0), 0);   // a slam is no hit: it never crits
+  if (hit) { out.critDmg += out.dmg - hit; out.critPct = out.crit ? 100 : Math.min(100, critPct(s, { by: w })); }
   return out;
 }
 // A card that would leave him nothing to play although he could pay for more (S620, found playing by hand: Deep Breath before a hand
@@ -48,4 +51,17 @@ export function helps(s, w, card) {
     if (t.length) out[x.u] = t;
   }
   return out;
+}
+
+// One of the OTHER man's cards, as a threat (S623, owner on his hand after Read Him: "i want to know potential damage and the distance"):
+// what it would do to you at the start of his next turn, from which distance, and whether it reaches you where you stand now.
+// { type, dmg, critPct, critDmg, lock, from: 'mid, close' | 'clinch' | 'ground' ..., here, step } step = how far he must move first
+export function threat(s, w, card) {
+  const T = TEXT[card.id], g = !!s.ground, out = { type: T.type, dmg: 0, critPct: 0, critDmg: 0, lock: 0, from: T.where, here: false, step: 0 };
+  if (T.type !== 'Attack') return out;
+  const c = clone(s), f = c.f[w]; c.turn = w; c.phase = 'main'; c.pend = null; f.breath = f.max; f.t = { cards: 0, landed: 0, head: 0, last: null, kicked: false, shot: false, free: 0, slipCrit: false, cradle: 0, dear: 0 };
+  const why = blocked(c, w, card), R3 = ['close', 'mid', 'long'], reach = R3.filter(r => T.where.includes(r)); out.here = !why;
+  if (why && !g && !c.clinch && reach.length) { const at = R3.indexOf(s.range), to = reach.reduce((a, r) => (Math.abs(R3.indexOf(r) - at) < Math.abs(R3.indexOf(a) - at) ? r : a)); c.range = to; out.step = R3.indexOf(to) - at; }
+  if (blocked(c, w, card)) { out.step = 0; return out; }
+  const p = peek(c, w, f.hand.find(x => x.u === card.u)); return { ...out, dmg: p.dmg, critPct: p.critPct, critDmg: p.critDmg, lock: p.lock };
 }

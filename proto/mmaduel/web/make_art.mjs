@@ -21,7 +21,21 @@ const STATUS_SVG = {
  "chopped": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 6v52M42 6v52\"/><path d=\"M12 20l40 6M12 34l40 6M12 48l40 6\"/></g>",
  "ribs": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 6v52\"/><path d=\"M32 16c-12 0-20 4-22 10M32 16c12 0 20 4 22 10M32 28c-12 0-20 4-22 10M32 28c12 0 20 4 22 10M32 40c-10 0-16 3-18 8M32 40c10 0 16 3 18 8\"/></g>",
  "surecrit": "<path d=\"M32 2l7 17 18-6-10 16 15 11-19 2 2 19-13-14-13 14 2-19-19-2 15-11-10-16 18 6z\" fill=\"#fff\"/><path d=\"M32 20v14\" stroke=\"#000\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"42\" r=\"3\" fill=\"#000\"/>",
- "guard": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 6l22 8v16c0 14-10 24-22 28C20 54 10 44 10 30V14z\"/><path d=\"M22 31l7 7 13-14\"/></g>"
+ "guard": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 6l22 8v16c0 14-10 24-22 28C20 54 10 44 10 30V14z\"/><path d=\"M22 31l7 7 13-14\"/></g>",
+ // S623: the new fight's statuses (engine/status.mjs)
+ "cut": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 6c10 14 17 22 17 32a17 17 0 0 1-34 0C15 28 22 20 32 6z\"/></g>",
+ "pushed": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M56 32H14M28 16L12 32l16 16\"/><path d=\"M54 14v36\"/></g>",
+ "lock": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"28\" width=\"40\" height=\"28\" rx=\"4\"/><path d=\"M20 28V20a12 12 0 0 1 24 0v8M32 38v8\"/></g>",
+ "calm": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"32\" r=\"24\"/><path d=\"M25 22v20M39 22v20\"/></g>",
+ "freehit": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 22h44v7a4 4 0 0 0 0 8v7H10v-7a4 4 0 0 0 0-8z\"/><path d=\"M26 28v10M36 28v10\"/></g>",
+ "shot": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"16\" cy=\"18\" r=\"7\"/><path d=\"M18 30l14 8 12 2M32 38l-6 14H12M44 40l10-12M44 40l8 12\"/></g>",
+ "up": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 56V12M16 28l16-18 16 18\"/></g>",
+ "grip": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 22c14-12 30-12 44 0M10 42c14 12 30 12 44 0\"/><path d=\"M54 22l-10 2M10 42l10-2\"/><circle cx=\"32\" cy=\"32\" r=\"6\"/></g>",
+ "return": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 18A22 22 0 1 0 54 36\"/><path d=\"M52 6v14H38\"/></g>",
+ "breath": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 24h30a8 8 0 1 0-8-8M8 36h42a8 8 0 1 1-8 8M8 48h18\"/></g>",
+ "eye": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 32c8-12 18-18 28-18s20 6 28 18c-8 12-18 18-28 18S12 44 4 32z\"/><circle cx=\"32\" cy=\"32\" r=\"8\"/></g>",
+ "grit": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M34 6c2 12 16 16 16 32a18 18 0 0 1-36 0c0-8 4-12 8-18 2 6 4 8 8 10 0-10-2-16 4-24z\"/></g>",
+ "cards": "<g fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"10\" y=\"14\" width=\"26\" height=\"38\" rx=\"3\"/><path d=\"M40 16l12 4-8 34-8-2\"/></g>"
 };
 for (const [k, b] of Object.entries(STATUS_SVG)) put('status/' + k + '.svg', svg(b));
 // hit sprites and finish icons (200 px, centre 100,100)

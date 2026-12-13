@@ -175,8 +175,11 @@ export class GroundArt {
       await Promise.race([this.warm(v), new Promise((r) => setTimeout(r, 2500))]);
       this.on(); this.art.hideStand(); this.cur = null;
       (window.mmaClips || (window.mmaClips = [])).push({ t: Math.round(performance.now()), runs: ['ground:' + job.run + ':' + job.col] });   // read by the film tool
-      for (const f of v.fr) { this.frame(f); await this.art.wait(f[1]); }
+      // S623 (the new fight): a part of the run (from..to), backwards (rev), faster (quick); stay = leave the last picture up, he is asked now
+      const fr = v.fr.slice(job.from || 0, job.to === undefined ? undefined : job.to + 1); if (job.rev) fr.reverse();
+      for (const f of fr) { this.frame(f); await this.art.wait(f[1] / (job.quick || 1)); }
     }
+    if (job.stay) return;
     if (job.up) { this.off(); return; }
     this.hold(job.hold, job.hcol);
   }

@@ -158,18 +158,18 @@ export class StageArt {
       (window.mmaClips || (window.mmaClips = [])).push({ t: Math.round(performance.now()), runs: list.map((x) => x.r), answer: job.answer ? job.answer.def.ans : null });   // read by the film tool
       if (!list.length) return;
       await this.warmRuns(list.map((x) => x.r));
-      for (const { r, to, up, kd } of list) {
+      for (const { r, to, up, kd, from, back } of list) {
         const run = this.ANIM[r], wide = /_ko(_r\d)?$|_getup/.test(r), n = to || run.files.length, sp = up ? 400 : wide || kd ? 1000 : 0, c = run.contact >= 0 ? run.contact : n >> 1;
         if (/_clinch$/.test(r)) this.clinchRun = r;
         if (/_ko(_r\d)?$|_knockdown$/.test(r)) this.kdRun = r;
-        for (let i = 0; i < n; i++) {
+        for (let i = back ? Math.max(0, Math.min(n - 1, c - back)) : from || 0; i < n; i++) {   // S623: from where the wind-up was held
           this.show(run.files[i], wide, this.slideM(r, (run.offs[i] - run.offs[0]) / (run.offs[run.files.length - 1] - run.offs[0] || 1)));
           if (i === Math.min(n - 1, c)) hit();
           await this.wait(sp && i + 1 < n ? Math.max(60, (run.offs[i + 1] - run.offs[i]) * sp) : 75);
         }
         if (!to && !/_ko(_r\d)?$|_knockdown$|_clinch$/.test(r)) await this.wait(240);
       }
-    } finally { this.playing--; if (!this.playing) this.idle(this.want); }
+    } finally { this.playing--; if (!this.playing && !(job.ground || job).stay) this.idle(this.want); }   // stay (S623): the picture waits for his choice
   }
   // a punch blocked or slipped as one scene from the bought answers pack (fight4_layers.js answerPlan): false = not available
   async playAnswer(a, hit) {
@@ -178,7 +178,7 @@ export class StageArt {
     await this.warm('layers', P.files);
     const lb = this.layb, lr = this.layr, top = a.att.side === 'blue' ? lb : lr, other = top === lb ? lr : lb;
     this.ring.insertBefore(other, this.aimg.nextSibling); this.ring.insertBefore(top, other.nextSibling);
-    for (const s of P.steps) {
+    for (const s of a.back ? P.steps.slice(Math.max(0, P.steps.findIndex((x) => x.contact) - a.back)) : P.steps) {   // S623: from the held wind-up
       for (const [el, x] of [[lb, s.blue], [lr, s.red]]) { const u = this.url('layers', x.file); if (el.getAttribute('src') !== u) el.src = u; this.slide(el, x.dx); el.style.display = 'block'; }
       this.aimg.style.visibility = 'hidden';
       if (s.contact) hit();

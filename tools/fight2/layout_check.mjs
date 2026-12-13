@@ -52,7 +52,7 @@ function seek(want) {
 }
 
 // ---- the page server (127.0.0.1, a free port) and the browser -----------------------------------------------------------
-const TYPE = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.ttf': 'font/ttf', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav' }, PAGE = '/proto/mmaduel/fight2/web/';
+const TYPE = { '.svg': 'image/svg+xml', '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.ttf': 'font/ttf', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav' }, PAGE = '/proto/mmaduel/fight2/web/';
 export function serve() {
   const srv = http.createServer((q, r) => {
     const p = normalize(decodeURIComponent(q.url.split('?')[0])).replace(/\\/g, '/'), f = WEB && p.startsWith(PAGE) ? join(WEB, p.slice(PAGE.length)) : join(ROOT, p);
@@ -76,9 +76,9 @@ export async function read(page) {
   return page.evaluate(async () => {
     const fr = document.querySelector('#frame').getBoundingClientRect(), k = 1920 / fr.width, box = r => [(r.left - fr.left) * k, (r.top - fr.top) * k, (r.right - fr.left) * k, (r.bottom - fr.top) * k];
     const seen = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 2 && r.height > 2 && c.visibility !== 'hidden' && c.display !== 'none' && +c.opacity > 0.05; };
-    const SEL = '.man,.holo,.mid,#round,#order,#stand,.lk,#log,#wholelog,#his,#chain,#acts button,#top button,#ask,#ask button,#pick,#pickbar,#pick .card,#pick button,#hand .card,#nomove,#piles,.scr.end,#tip';
-    const els = [...document.querySelectorAll(SEL)].filter(seen), C = els.map((e, i) => ({ i, n: (e.id ? '#' + e.id : '.' + e.className.split(' ').slice(0, 2).join('.')) + (e.dataset.o ? ':' + e.dataset.o : e.dataset.sys ? ':' + e.dataset.sys : e.dataset.id ? ':' + e.dataset.id : ''), r: box(e.getBoundingClientRect()), hand: !!e.closest('#hand'), up: e.matches('.up'), in: els.map((o, j) => (o !== e && o.contains(e) ? j : -1)).filter(j => j >= 0),
-      cut: (e.matches('button,#nomove,#ask,#pickbar,.man,#tip,.scr.end') && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 2)) }));
+    const SEL = '.man,.holo,.mid,#round,#order,#stand,.lk,#log,#wholelog,#his,#chain,#acts button,#top button,#ask,.opt,#pick,#pickbar,#pick .card,#pick button,#hand .card,#nomove,#piles,.fin h1,.fin h2,.en,.el,.et,.rnds,.er,.why,.fin .bt button,#tip';
+    const fin = document.querySelector('.scr.fin'), els = [...(fin || document).querySelectorAll(SEL)].filter(seen), C = els.map((e, i) => ({ i, n: (e.id ? '#' + e.id : '.' + e.className.split(' ').slice(0, 2).join('.')) + (e.dataset.o ? ':' + e.dataset.o : e.dataset.sys ? ':' + e.dataset.sys : e.dataset.id ? ':' + e.dataset.id : ''), r: box(e.getBoundingClientRect()), hand: !!e.closest('#hand'), up: e.matches('.up'), in: els.map((o, j) => (o !== e && o.contains(e) ? j : -1)).filter(j => j >= 0),
+      cut: (e.matches('button,#nomove,#ask,#pickbar,.man,#tip,.et,.rnds,.er,.why') && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 2)) }));
     // the men: the opaque part of the pictures shown now, looked at for two seconds (they walk about while they wait)
     const { menBoxes } = await import('/proto/mmaduel/web/stage_art.mjs'), M = {}, add = (n, b) => { const o = M[n]; M[n] = o ? [Math.min(o[0], b[0]), Math.min(o[1], b[1]), Math.max(o[2], b[2]), Math.max(o[3], b[3])] : b; };
     const alpha = im => { const S = 240, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, S, S); const d = x.getImageData(0, 0, S, S).data; let a = S, b = S, e = 0, f = 0; for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) if (d[(j * S + i) * 4 + 3] > 40) { a = Math.min(a, i); b = Math.min(b, j); e = Math.max(e, i + 1); f = Math.max(f, j + 1); } return e ? [a / S, b / S, e / S, f / S] : null; };
@@ -94,6 +94,7 @@ export async function read(page) {
       await new Promise(r => setTimeout(r, 200));
     }
     const w = document.documentElement;
+    if (fin) { for (const k in M) delete M[k]; M.none = [0, 0, 0, 0]; }   // the end of a fight is a whole screen: no men, no hud behind it to keep clear of
     return { C, M, page: [fr.left, fr.top, fr.right - w.clientWidth, fr.bottom - w.clientHeight] };
   });
 }

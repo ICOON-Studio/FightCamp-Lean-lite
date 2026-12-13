@@ -367,7 +367,7 @@ export const TEXT = {
 "double-leg": {
 "name": "Double Leg",
 "art": "wres",
-"start": 2,
+"start": 1,
 "cost": 3,
 "type": "Attack",
 "where": "mid, close",
@@ -382,13 +382,13 @@ export const TEXT = {
 "single-leg": {
 "name": "Single Leg",
 "art": "wres",
-"start": 2,
+"start": 1,
 "cost": 2,
 "type": "Attack",
 "where": "mid, close",
-"feet": "Takedown into guard, 1 to the body. If he stops it, it comes back to your hand and costs 0 this turn.",
+"feet": "Takedown into guard, 1 to the body. If he stops it, it comes back to your hand.",
 "ground": "Move one place up. From mount: elbow, 1 to the head.",
-"goes": "Level Change. He needs two answers to stop you.",
+"goes": "Jab: hit first, then shoot.",
 "up": "Comes back every time it is stopped.",
 "top": "Knee Slice",
 "un": "Come Up on One Leg",
@@ -825,5 +825,5 @@ export const TEXT = {
 "up": "7 to the head."
 }
 };
-export const PERKS = [["In the Pocket", "Boxing", "Keep 2 Rhythm from one turn to the next.", "Makes Lead Hook and Counter Right dangerous from your first card"], ["Every Third Punch", "Boxing", "Every third punch you land in a turn costs 1 less.", "Long combinations"], ["Body Snatcher", "Boxing, Kickboxing", "Every hit to the body takes 1 breath from him and gives it to you.", "Body Hook, Roundhouse"], ["Chopping Wood", "Kickboxing", "Dead Leg never heals between rounds.", "A plan over three rounds"], ["Sniper", "Kickboxing", "Your first kick each turn from long range cannot be answered.", "Teep, Superman Punch"], ["Chain Wrestler", "Wrestling", "The first time he stops a takedown each turn, you get 2 breath.", "Single Leg, Old Trick"], ["Mat Boss", "Wrestling", "You start every ground turn on top with 1 extra card.", "Grind, Pass"], ["Spider", "BJJ", "The Lock does not go down between turns.", "Slow, sure submissions"], ["Comfortable Down There", "BJJ", "Underneath you get 2 more breath each turn.", "Pull Guard, Rubber Guard"], ["Iron Chin", "Any", "Once a round, a knockdown becomes a stumble.", "Going all in"], ["Deep Tank", "Any", "Your breath can go up to 13.", "Second Wind, big turns"], ["Film Study", "Any", "You see which card he is attacking you with.", "Saving breath on defence"], ["Crowd Favourite", "Any", "After a turn with 6 or more cards, draw 2 more next turn.", "Engines"], ["Two Worlds", "Any", "The first card of your second art each turn costs 1 less.", "A mixed deck"]];
+export const PERKS = [["In the Pocket", "Boxing", "Keep 2 Rhythm from one turn to the next.", "Makes Lead Hook and Counter Right dangerous from your first card"], ["Every Third Punch", "Boxing", "Every third punch you land in a turn costs 1 less.", "Long combinations"], ["Body Snatcher", "Boxing, Kickboxing", "Every hit to the body takes 1 breath from him and gives it to you.", "Body Hook, Roundhouse"], ["Chopping Wood", "Kickboxing", "Dead Leg never heals between rounds.", "A plan over three rounds"], ["Sniper", "Kickboxing", "Your first kick each turn from long range cannot be answered.", "Teep, Superman Punch"], ["Chain Wrestler", "Wrestling", "The first time he stops a takedown each turn, your turn goes on and he cannot answer your next punch.", "Jab, Overhand, Single Leg"], ["Mat Boss", "Wrestling", "You start every ground turn on top with 1 extra card.", "Grind, Pass"], ["Spider", "BJJ", "The Lock does not go down between turns.", "Slow, sure submissions"], ["Comfortable Down There", "BJJ", "Underneath you get 2 more breath each turn.", "Pull Guard, Rubber Guard"], ["Iron Chin", "Any", "Once a round, a knockdown becomes a stumble.", "Going all in"], ["Deep Tank", "Any", "Your breath can go up to 13.", "Second Wind, big turns"], ["Film Study", "Any", "You see which card he is attacking you with.", "Saving breath on defence"], ["Crowd Favourite", "Any", "After a turn with 6 or more cards, draw 2 more next turn.", "Engines"], ["Two Worlds", "Any", "The first card of your second art each turn costs 1 less.", "A mixed deck"]];
 export const ATTRS = [["Power", "Big punches, kicks and slams", "every 3 points: +1 damage on cards that cost 3 or more", "at 10: crits also knock him back one range"], ["Speed", "Cheap cards and getting out of the way", "every 2 points: your answers stop him 5% more often", "at 10: your first card each turn costs 1 less"], ["Technique", "Crits, marks and the Lock", "every 2 points: +5% crit", "at 10: your first mark or Lock each turn counts double"], ["Fight IQ", "Cards in hand and knowing what is coming", "every 4 points: +1 card in hand", "at 10: you see which card he is attacking you with"], ["Conditioning", "Breath", "every 2 points: +1 breath back each turn", "at 10: +2 breath at the start of each round"]];
