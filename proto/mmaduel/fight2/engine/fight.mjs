@@ -32,10 +32,13 @@ export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, s
   // tapHold: 1 = only a hold he could answer may bring the Lock to the tap; anything else (Angle, Rubber Guard, a pulled guard)
   // stops one short (S622, both leagues: a 1-breath Angle he cannot answer landed the sixth point on a man holding 8 breath)
   tapHold: 1,
-  // S622, the third league (docs/fight2/LEAGUE3_S622.md), switches for the bench, defaults = TEST 3.7: swapFirst 1 = the starter
+  // S622, the third league (docs/fight2/LEAGUE3_S622.md), switches for the bench: swapFirst 1 = the starter
   // changes every round (so the man who ends a round starts the next: a double turn), 0 = the same man starts every round;
-  // critMul = a clean hit's damage in percent; bbjCap = the most breath Breathe Behind the Jab gives back
-  swapFirst: 1, critMul: 150, bbjCap: 5 };
+  // critMul = a crit's damage in percent; bbjCap = the most breath Breathe Behind the Jab gives back
+  // ADOPTED S623 (TEST 3.8; docs/tourney2/bench/round9_bell_crit_refund.txt): critMul 150 -> 125 (the average gap to 50 7.9 -> 6.7, turns of
+  // 16+ damage 9.7 -> 7.1 %). The swap stays: without it the man who starts loses 19 points. The screen says who goes twice (why.mjs endSays)
+  // sureMul (for the bench, 0 = critMul): the damage in percent of a crit the man SET UP (a Feint, a clean Slip, a kick that went high)
+  swapFirst: 1, critMul: 125, sureMul: 0, bbjCap: 5 };
 export const other = w => (w === 'A' ? 'B' : 'A');
 export const PLACES = ['guard', 'side', 'mount', 'back'];
 export const log = (s, e) => { e.round = s.round; s.log.push(e); return e; };
@@ -323,7 +326,7 @@ function stopped(s, p, c, clean) {
 function land(s, p) {
   const a = p.by, w = other(a), f = s.f[a], v = s.f[w], d = p.card ? CARDS[p.card] : null;
   if (p.dmg !== undefined) {
-    let n = p.dmg; const crit = randInt(s, 100) < critPct(s, p); if (crit) n = Math.ceil(n * s.R.critMul / 100);
+    let n = p.dmg; const crit = randInt(s, 100) < critPct(s, p); if (crit) n = Math.ceil(n * ((p.crit && s.R.sureMul) || s.R.critMul) / 100);
     n = Math.max(0, n - (p.less || 0));
     // an answer card that takes all of it off means nothing landed; a cover-up only softens the hit: the card still does what it does
     log(s, { t: 'hit', w: a, card: p.card, dmg: n, zone: p.zone, crit: crit && n > 0, less: p.less || 0, kind: p.kind, at: where(s, a) });

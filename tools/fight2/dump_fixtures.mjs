@@ -18,7 +18,7 @@ import { makeRng } from '../../proto/mmaduel/fight2/engine/rng.mjs';
 import { newRun, foe, man, result, take, spend, perk, ready, next, offer, BOUTS, PTS, PERK_AT, MAXPT, MINDECK, RANK, MIND, RANKSAYS, RANKWHY, GOOD } from '../../proto/mmaduel/fight2/engine/run.mjs';
 import { TEXT, PERKS, ATTRS } from '../../proto/mmaduel/fight2/engine/cards_text.mjs';
 import { peek, trap, helps } from '../../proto/mmaduel/fight2/engine/peek.mjs';
-import { costWhy, dmgWhy } from '../../proto/mmaduel/fight2/engine/why.mjs';
+import { costWhy, dmgWhy, endSays } from '../../proto/mmaduel/fight2/engine/why.mjs';
 import { words, N, LABEL, LABEL_HIS, HINT } from '../../proto/mmaduel/fight2/engine/words.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -136,7 +136,7 @@ function recordViewBout(a, b, seed, minds) {
   const first = s.first, names = { ...VIEW_NAMES };
   const rng = makeRng(seed * 31 + 7), steps = [], views = [], viewsB = [];
   let decisions = { A: 0, B: 0 };
-  const viewOf = w => ({ step: steps.length, cards: s.f[w].hand.map(c => viewCard(s, w, c)) });
+  const viewOf = w => ({ step: steps.length, end: endSays(s, w), cards: s.f[w].hand.map(c => viewCard(s, w, c)) });
   let guard = 0;
   while (!s.over) {
     if (++guard > 4000) throw new Error(`bout did not end: ${a} v ${b}, seed ${seed}`);
@@ -350,6 +350,7 @@ function verifyViews() {
         if (mine.length !== theirs.length) { console.error(`${label}: ${key} has ${mine.length} states != ${theirs.length}`); differences++; continue; }
         for (let i = 0; i < mine.length; i++) {
           if (mine[i].step !== theirs[i].step) { console.error(`${label} ${key} state ${i}: step ${mine[i].step} != ${theirs[i].step}`); differences++; }
+          if (mine[i].end !== theirs[i].end) { console.error(`${label} ${key} state ${i}: end ${mine[i].end} != ${theirs[i].end}`); differences++; }
           const mc = mine[i].cards, tc = theirs[i].cards || [];
           if (mc.length !== tc.length) { console.error(`${label} ${key} state ${i}: ${mc.length} cards != ${tc.length}`); differences++; continue; }
           for (let k = 0; k < mc.length; k++) for (const field of fields) {

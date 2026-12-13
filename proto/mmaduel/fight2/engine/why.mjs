@@ -46,3 +46,14 @@ export function dmgWhy(s, w, c) {
   if (under(s, o) && s.f[o].powers.rubber) why.push([-1, 'his Rubber Guard']);
   return why;
 }
+
+// what ending the turn means for his breath, in a few words: the button says it, and the last turn of a round is another matter (S623,
+// league 3: "29 damage with no turn of mine between"; "a man on 0 breath watches his turn go by"). The man who ends a round starts the
+// next one, so he goes twice with only the bell between.
+export const bellBreath = (s, w) => { const f = s.f[w]; return Math.min(f.max, Math.max(f.breath, s.R.start) + (attr(f, 'cond') >= 10 ? 2 : 0)); };
+export function endSays(s, w) {
+  const b = s.f[w].breath, T = s.R.turns * 2, last = s.round >= s.R.rounds, twice = s.R.swapFirst && !last;
+  if (s.n >= T) return last ? 'the last bell: the judges decide' : `the bell: ${bellBreath(s, w)} breath${twice ? ', then you go again' : ''}`;
+  const keep = b ? `keep ${b} breath to defend with` : '0 breath: nothing to defend with';
+  return s.n === T - 1 && twice ? `${keep}, he goes TWICE` : keep;
+}
