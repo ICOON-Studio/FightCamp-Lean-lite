@@ -22,7 +22,10 @@ export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, s
   // lockTurn: the most Lock one man can be given in one turn (0 = no limit); chainPay: what Chain Wrestler pays for a stopped shot;
   // slBack: the price of the Single Leg that comes back; pullLock / pullCost: the Lock and the breath of a Pull Guard after a stopped
   // Trip; stopCard: a clean stop takes the card and makes his next attack this much dearer instead of ending his turn (0 = ends it)
-  lockTurn: 0, chainPay: 2, slBack: 0, pullLock: 2, pullCost: 0, stopCard: 0 };
+  lockTurn: 0, chainPay: 2, slBack: 0, pullLock: 2, pullCost: 0, stopCard: 0,
+  // resistBack: breath the defender gets back when his resist (not an answer card) stops a takedown, a tie-up, a pass, a sweep or a
+  // get-up (S622: in the league the agents resisted hard 52 % of shots and were left on 2.0 breath; the bots resist hard 4-19 %)
+  resistBack: 0 };
 export const other = w => (w === 'A' ? 'B' : 'A');
 export const PLACES = ['guard', 'side', 'mount', 'back'];
 export const log = (s, e) => { e.round = s.round; s.log.push(e); return e; };
@@ -279,7 +282,7 @@ function answer(s, w, o) {
   if (o.k === 'cover' || o.k === 'hard') {
     const hard = o.k === 'hard', n = hard ? s.R.hardCost : coverCost(s, p); f.breath -= n; log(s, { t: 'cover', w, kind: p.kind, cost: n, hard });
     if (isStrike(p)) { p.less = s.R.guard; land(s, p); }
-    else if (p.kind === 'hold' || randInt(s, 100) < holdPct(s, hard, p)) stopped(s, p, null, false);
+    else if (p.kind === 'hold' || randInt(s, 100) < holdPct(s, hard, p)) { stopped(s, p, null, false); if (s.R.resistBack && p.kind !== 'hold' && !s.over) gain(s, w, s.R.resistBack, 'resist'); }
     else land(s, p);
     return s;
   }
