@@ -1,0 +1,31 @@
+TOURNEY2 bench round 7, laptop Impact (session "Test"), 13 Dec 2026: making a resist worth its price (asked by S622).
+200 bouts a cell, 24 cells an arm, 76,800 bouts; 12 arms on the ladder's seeds, 4 on fresh seeds 2000-2099; engine lite e6593c57.
+C = {"pullLock":1,"pullCost":1}. D = {"slBack":1,"chainPay":1}. The attacker is think throughout; "payer" = the defender who
+always resists hard. Gap = the attacker's win % against the payer minus against think (0 = paying is a fair choice).
+arm                         v payer: wres / bjj / all   v think: all   gap    payer at 0 breath   matrix outside 40-65
+today                       64.6 / 77.8 / 71.2          48.2           23.0   44 %                0
+hardCost 2                  45.5 / 73.3 / 59.4          48.3           11.2   38 %                1
+resistBack 1                42.7 / 75.6 / 59.1          45.0           14.1   29 %                3
+resistBack 2                26.6 / 65.3 / 45.9          43.3            2.7   22 %                4
+hardCost 2 + resistBack 1   29.8 / 70.0 / 49.9          41.5            8.4   23 %                3
+fightShot 50                57.8 / 83.4 / 70.6          48.8           21.8   45 %                2
+hardCost 2 + C + D          43.8 / 55.0 / 49.4          40.5            8.9   37 %                1
+hardCost 2 + C              50.2 / 55.8 / 53.0          41.9           11.0   38 %                0
+hardCost 2 + lock 7         47.4 / 60.8 / 54.1          42.0           12.2   41 %                1
+resistBack 1 + C            47.3 / 55.3 / 51.3          40.6           10.6   29 %                2
+hardCost 2 + C + fightShot 35  51.6 / 56.2 / 53.9       44.2            9.7   38 %                0   (one seed set only)
+C alone                     67.1 / 61.8 / 64.4          44.5           20.0   44 %                0
+POOLED, both seed sets (n=400 a cell)   v payer all   v think   gap    matrix outside
+today                                   71.7          49.0      22.7   0
+hardCost 2                              60.7          47.9      12.9   1 (L4 bjj-wres 66.8)
+hardCost 2 + C                          52.8          43.7       9.1   0
+hardCost 2 + C + D                      49.6          42.0       7.6   1 (L4 kick-wres 73.3)
+Split by who defends, hardCost 2 + C: a Boxer or Kickboxer who pays - gap 20.1 -> 1.5 (the trap is gone for the strikers); a
+Wrestler or BJJ who pays - gap 28.0 -> 24.2 (the payer bot never plays its answer cards; think stops a third of shots with one).
+READ (the laptop): TAKE hardCost 2 + C (Resist hard costs 2, not 3; a Pull Guard after a stopped Trip costs 1 breath and gives
+Lock 1). Each does a different half: the cheaper hard resist fixes paying against the Wrestler's shots, C fixes it against BJJ.
+think itself resists hard 28 % of shots under it (13 % today). Cost: the Wrestler a little weaker as attacker (41.2 -> 38.8), L4
+kick-wres 64.4 at the edge, BJJ 56.8 -> 48.7. Bouts do not get longer. The payer still reaches 0 breath in 38 % of the attacker's
+turns (44 % today): paying becomes fair, he still runs out. resistBack closes the trap by breaking the Wrestler. fightShot 50
+does nothing. Leave D out. With hardCost 2 + C keep the tap at 6 (the tap at 7 on top overshoots). NOT measured: ladder levels
+2 and 3 under it.
