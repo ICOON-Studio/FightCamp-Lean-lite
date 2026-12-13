@@ -227,7 +227,8 @@ func decision(u: Control) -> void:
 		var t := said(at(u, "NoMove"))
 		ok(t.begins_with("No card to play now") and (f.hand.is_empty() or t.contains(": ")), tag + ": the dead turn names a reason: " + t)
 	if main:
-		ok(said(at(u, "Act_end")).contains("keep %d breath to defend with" % int(f.breath)), tag + ": End turn says the breath kept")
+		if int(s.n) < 2 * int(s.R.turns):   # on the last turn it says what the bell brings (fight2_screen_checks _round)
+			ok(said(at(u, "Act_end")).contains("keep %d breath to defend with" % int(f.breath)), tag + ": End turn says the breath kept")
 	ok((at(u, "Ask") != null) == (s.phase == "answer"), tag + ": the ask box shows only when he attacks")
 	if s.phase == "answer" and str(s.pend.kind) != "feint":
 		ask(u, s, f, tag)
@@ -345,7 +346,7 @@ func _bout_one() -> void:
 			seen["end screen"] = true
 			var t := said(end)
 			ok(t.contains("You win") or t.contains("You lose") or t.contains("A draw"), "it says who won")
-			for w in ["Round 1", "Damage done", "Best turn", "Fight again", "Change my fighter"]:
+			for w in ["Round 1", "Damage", "Best turn", "Rematch", "Fighter Select"]:
 				ok(t.contains(w), "the end screen shows " + w)
 			var mine: Dictionary = Words.tally(u.s, "A")
 			ok(t.contains("%d cards, %d damage" % [int(mine.best[0]), int(mine.best[1])]), "the best turn is the tally's")
@@ -395,23 +396,23 @@ func _menus() -> void:
 		n -= 1
 	ok(u.menus.all.box.deck.size() == 11, "a click takes a card out")
 	ok((at(u, "Go_kick") as Button).disabled, "11 cards: the opponents are grey")
-	ok(said(at(u, "Build")).contains("put 1 more card in: a deck needs 12"), "and it says why")
+	ok(said(at(u, "Build")).contains("add 1 more (min 12)"), "and it says why")
 	bounds(u, "11 cards")
-	ok(press(u, "Reset") and not (at(u, "Go_kick") as Button).disabled, "Back to the standard fighter")
+	ok(press(u, "Reset") and not (at(u, "Go_kick") as Button).disabled, "Reset deck, numbers, perk")
 	ok(u.menus.all.box.deck.count("jab") == 2, "two Jabs in the starting deck")
 	var size0: int = u.menus.all.box.deck.size()
 	press(u, "Add_jab")
-	ok(u.menus.all.box.deck.size() == size0 and said(at(u, "Read")).contains("Two Jab at most."), "a third copy is refused: " + said(at(u, "Read")))
+	ok(u.menus.all.box.deck.size() == size0 and said(at(u, "Read")).contains("Max 2 Jab per deck."), "a third copy is refused: " + said(at(u, "Read")))
 	press(u, "Tab_kick")
 	ok(press(u, "Add_low-kick") and u.menus.all.box.deck.size() == size0 + 1, "a card from another style goes in")
 	for k in ["tech", "tech", "cond", "cond", "cond", "cond"]:
 		press(u, "Dn_" + k)
-	ok(said(at(u, "Build")).contains("6 points left"), "six points to spend")
+	ok(said(at(u, "Build")).contains("points left: 6"), "six points to spend")
 	var ups := 0
 	for k in ["power", "speed", "iq", "power", "speed", "iq", "tech", "cond"]:
 		if press(u, "Up_" + k):
 			ups += 1
-	ok(ups == 6 and said(at(u, "Build")).contains("all points spent"), "the numbers spend exactly the points (%d)" % ups)
+	ok(ups == 6 and said(at(u, "Build")).contains("points left: 0"), "the numbers spend exactly the points (%d)" % ups)
 	ok(press(u, "Rules") and at(u, "RulesPanel") != null, "How it plays opens")
 	var rt := said(at(u, "RulesPanel"))
 	for w in ["Breath is everything", "One card at a time", "He answers", "His turn", "The ground", "Winning"]:
@@ -463,7 +464,7 @@ func _run() -> void:
 	ok(press(u, "EndBtn_0") and at(u, "Reward") != null, "Your reward")
 	bounds(u, "reward")
 	ok((at(u, "GoOn") as Button).disabled and said(at(u, "GoOn")).contains("On to bout 2"), "On to bout 2 is grey until the move is picked")
-	ok(said(at(u, "Reward")).contains("Pick your move on the deck first."), "and it says why")
+	ok(said(at(u, "Reward")).contains("Choose a reward first."), "and it says why")
 	press(u, "Mode_up")
 	bounds(u, "reward, make stronger")
 	press(u, "Mode_card")
@@ -482,7 +483,7 @@ func _run() -> void:
 	await process_frame
 	var v := _open(24)
 	await process_frame
-	ok(said(at(v, "Run")).contains("Go on with your run"), "a fresh screen reads the run's file")
+	ok(said(at(v, "Run")).contains("Continue Run"), "a fresh screen reads the run's file")
 	ok(press(v, "Run") and JSON.stringify(v.run) == run_was, "the run is the same run")
 	ok(press(v, "Fight") and v.s != null, "bout 2 starts")
 	if v.s != null:

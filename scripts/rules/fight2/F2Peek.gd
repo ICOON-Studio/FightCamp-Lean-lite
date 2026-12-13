@@ -194,3 +194,36 @@ static func helps(s: Dictionary, w: String, card: Dictionary) -> Dictionary:
 		if not t.is_empty():
 			out[int(x.get("u", 0))] = t
 	return out
+
+
+## peek.mjs threat(s, w, card): one of the OTHER man's cards, what it would do to you at the start of his next turn from where it reaches, and whether
+## it reaches you now (S623: "i want to know potential damage and the distance"; in the game since S625). {type, dmg, lock, from, here}
+static func threat(s: Dictionary, w: String, card: Dictionary) -> Dictionary:
+	var txt: Dictionary = F2Text.card(str(card.id))
+	var from: String = str(txt.where)
+	var out := {"type": str(txt.type), "dmg": 0, "lock": 0, "from": from, "here": false}
+	if out.type != "Attack":
+		return out
+	var c: Dictionary = F2Fight.clone(s)
+	var f: Dictionary = c.f[w]
+	c.turn = w
+	c.phase = "main"
+	c.pend = null
+	f.breath = int(f.max)
+	f.t = {"cards": 0, "landed": 0, "head": 0, "last": null, "kicked": false, "shot": false, "free": 0, "slipCrit": false, "cradle": 0, "dear": 0}
+	out.here = F2Fight.blocked(c, w, card) == null
+	if not out.here and c.ground == null and c.clinch == null:
+		var ranges := ["close", "mid", "long"]
+		var at: int = ranges.find(str(s.range))
+		var to := -1
+		for i in 3:
+			if from.contains(ranges[i]) and (to < 0 or absi(i - at) < absi(to - at)):
+				to = i
+		if to >= 0:
+			c.range = ranges[to]
+	if F2Fight.blocked(c, w, card) != null:
+		return out
+	var p: Dictionary = peek(c, w, card)
+	out.dmg = int(p.dmg)
+	out.lock = int(p.lock)
+	return out

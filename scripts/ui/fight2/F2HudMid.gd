@@ -1,21 +1,21 @@
 extends Control
-## F2LAYOUT2 (hud.mjs where, lockRow): top centre, three lines - the round and the place the men are in; the six turns of the round
-## and what the bell does; damage, time on top and who leads - and under them the Lock, one row, only when it can matter.
+## F2LAYOUT2 (hud.mjs where, lockRow): top centre, two lines - the round, your turns left and the place the men are in;
+## damage, time on top and who leads - and under them the Lock, one row, only when it can matter. The strip of six turns and the bell's
+## sentence are gone (S625, "is this necessary to have ?"; on the page since S623): what the bell brings stands on End turn (F2HudSays).
 
 const K := preload("res://scripts/ui/fight2/F2Kit.gd")
 const Bar := preload("res://scripts/ui/fight2/F2Bar.gd")
 const Tip := preload("res://scripts/ui/fight2/F2Tip.gd")
 const Says := preload("res://scripts/ui/fight2/F2HudSays.gd")
 const Fight := preload("res://scripts/rules/fight2/F2Fight.gd")
-const AT := Rect2(520, 4, 880, 90)
-const LOCK_Y := 98.0
+const AT := Rect2(520, 4, 880, 62)
+const LOCK_Y := 72.0
 const LOCK_H := 36.0
-const MARK := Vector2(46, 22)
 
 var now := false           # no tweens (tests, a new bout)
 var _sig := ["", "", "", ""]
 var _box: Control
-var _parts := {}           # "Round" / "Order" / "Stand" -> its layer
+var _parts := {}           # "Round" / "Stand" -> its layer
 var _locks: Control
 var _was := {}             # "B" (your Lock on him) / "A" (his on you) -> the number last shown
 
@@ -27,7 +27,7 @@ func build() -> void:
 	_box = K.layer(self, "Mid")
 	_box.position = AT.position
 	_box.size = AT.size
-	for d in [["Round", 0.0, 36.0], ["Order", 36.0, 26.0], ["Stand", 65.0, 24.0]]:
+	for d in [["Round", 0.0, 36.0], ["Stand", 37.0, 24.0]]:
 		var l := K.layer(_box, d[0])
 		l.position.y = d[1]
 		l.size = Vector2(AT.size.x, d[2])
@@ -43,14 +43,13 @@ func fresh() -> void:
 
 func render(s: Dictionary, v: Dictionary, sc: Dictionary, scr) -> void:
 	_round(s, sc, scr)
-	_order(s, scr)
 	_stand(s, v, scr)
 	_lock_rows(s, v, sc, scr)
 
 
 ## where the panels over the men end (px): the lens keeps their heads under it
 func foot() -> float:
-	return LOCK_Y + LOCK_H if _locks.get_child_count() > 0 else AT.end.y
+	return LOCK_Y + LOCK_H if _locks.get_child_count() > 0 else 94.0   # the framing the lens was set for, kept when the strip of turns went (S625)
 
 
 func _same(i: int, what: Array) -> bool:
@@ -73,8 +72,8 @@ func _round(s: Dictionary, sc: Dictionary, scr) -> void:
 		who = "you hold the clinch" if sc.clinch == "A" else "he holds you in the clinch"
 	elif s.fence != null:
 		who = "your back is on the fence" if s.fence.by == "B" else "he is on the fence"
-	var turns := int(s.R.turns)
-	var turn := "turn %d of %d" % [mini(turns, ceili(maxi(1, scr.turn_n) / 2.0)), turns]
+	var turn := Says.clock(int(s.R.turns), scr.turn_n, scr.first)
+	var hot: bool = turn.contains("LAST")
 	if _same(0, [scr.round_n, turn, list, at, who, g]):
 		return
 	var box: Control = _parts.Round
@@ -83,7 +82,7 @@ func _round(s: Dictionary, sc: Dictionary, scr) -> void:
 	var of := "of %d" % int(s.R.rounds)
 	var words: Array = list.map(func(x): return str(K.data().PLACE[x]))
 	var w0 := K.width(big, 34, K.BIG) + K.width(of, 20, K.BIG) + 2.0
-	var w1 := K.width(turn, 17) + 2.0
+	var w1 := K.width(turn, 26, K.BIG) + 2.0
 	var w2 := -3.0
 	for t in words:
 		w2 += K.width(t, 21, K.BIG) + 25.0
@@ -91,7 +90,10 @@ func _round(s: Dictionary, sc: Dictionary, scr) -> void:
 	var x := (AT.size.x - w0 - w1 - w2 - w3 - 36.0) / 2.0
 	K.inline(box, [[big, K.GOLD], [of, K.MUT, 20]], 34, Rect2(x, 0, w0, 36))
 	x += w0 + 12.0
-	K.word(box, turn, 17, K.TXT, Rect2(x, 2, w1, 36))
+	var clock := K.word(box, turn, 26, K.WARN if hot else K.TXT, Rect2(x, 2, w1, 36), K.BIG)
+	clock.name = "Clock"
+	Tip.put(box, "Your turns before the bell, this one included. " + ("After this round the judges decide." if scr.round_n >= int(s.R.rounds)
+		else "The bell stands you both up, clears every hold and gives breath back up to %d." % int(s.R.start)))
 	x += w1 + 12.0
 	var lit := K.GOLD if g == null else (K.YOU if g.top == "A" else K.HIM)
 	for i in list.size():
@@ -102,36 +104,6 @@ func _round(s: Dictionary, sc: Dictionary, scr) -> void:
 		K.word(p, words[i], 21, (K.INK if g == null else K.WHITE) if on else K.MUT, Rect2(0, 0, wd, 27), K.BIG, HORIZONTAL_ALIGNMENT_CENTER)
 		x += wd + 3.0
 	K.word(box, who, 17, K.TXT, Rect2(x + 9.0, 2, w3, 36))
-
-
-# ---- the six turns up to the bell, and what the bell does ---------------------------------------------------------------
-func _order(s: Dictionary, scr) -> void:
-	var last: bool = scr.round_n >= int(s.R.rounds)
-	var n: int = maxi(1, scr.turn_n)
-	var back: int = maxi(int(s.R.start), 0) + (2 if Fight.attr(s.f.A, "cond") >= 10 else 0)
-	var his: bool = scr.first == "A"   # who did not start this round starts the next
-	if _same(1, [last, n, back, his, s.f.B.name]):
-		return
-	var box: Control = _parts.Order
-	K.clear(box)
-	var tail := "the judges decide" if last else "breath back to %d, holds clear, %s" % [back, "he starts" if his else "you start"]
-	var parts := [["then ", K.MUT], ["the bell", K.TXT], [": " + tail, K.MUT]]
-	var most := int(s.R.turns) * 2
-	var tw := K.width("then the bell: " + tail, 15) + 8.0
-	var x := (AT.size.x - (MARK.x + 4.0) * most - 8.0 - tw) / 2.0
-	for i in most:
-		var me: bool = (i % 2 == 0) == (scr.first == "A")
-		var is_now := i + 1 == n
-		var r := Rect2(Vector2(x, 2), MARK)
-		var p := K.box(box, r.grow(2) if is_now else r, (K.YOU if me else K.HIM).darkened(0.5), K.GOLD if is_now else K.CLEAR, 3 if is_now else 0)
-		p.name = "Turn_%d" % i
-		p.set_meta("st", "now" if is_now else ("done" if i + 1 < n else "next"))
-		K.word(p, "YOU" if me else "HIM", 17, K.WHITE, Rect2(Vector2.ZERO, p.size), K.BIG, HORIZONTAL_ALIGNMENT_CENTER)
-		p.modulate.a = 0.4 if i + 1 < n else 1.0
-		x += MARK.x + 4.0
-	K.inline(box, parts, 15, Rect2(x + 8.0, 1, tw, 24), K.SEMI)
-	Tip.put(box, "The turns of this round, in order; the gold frame is now. " + ("After the bell the judges add up the rounds." if last
-		else "At the bell you get breath back up to %d, the men stand up, every hold and Winded is gone, and %s the next round." % [back, str(s.f.B.name) + " starts" if his else "you start"]))
 
 
 # ---- the round as it stands ---------------------------------------------------------------------------------------------

@@ -6,7 +6,7 @@ const K := preload("res://scripts/ui/fight2/F2Kit.gd")
 const Deck := preload("res://scripts/ui/fight2/F2Deck.gd")
 const Run := preload("res://scripts/rules/fight2/F2Run.gd")
 const Text := preload("res://scripts/rules/fight2/F2Text.gd")
-const MODES := [["card", "Take a card"], ["up", "Make a card stronger"], ["cut", "Throw a card out"], ["skip", "Take nothing"]]
+const MODES := [["card", "Add a Card"], ["up", "Upgrade a Card"], ["cut", "Remove a Card"], ["skip", "Skip"]]
 
 var scr = null
 var _page: Control
@@ -46,7 +46,7 @@ func _reader(p: Panel, r: Rect2) -> void:
 	_read = K.layer(p, "Read")
 	_read.position = r.position
 	_read.size = r.size
-	Deck.hint(_read, "Point at a card to read it.")
+	Deck.hint(_read, "Hover a card for details.")
 
 
 func _point(c: Dictionary) -> void:
@@ -61,7 +61,7 @@ func road(run: Dictionary) -> void:
 	var small := "four bouts, each man better than the last. Win and your fighter grows."
 	if done:
 		small = "four wins" + (", %d bout%s fought twice" % [lost, "s" if lost > 1 else ""] if lost else ", not one lost")
-	K.inline(p, [["You won the run" if done else "The run", K.TXT], ["   " + small, K.MUT, 17, K.SEMI]], 54, Rect2(34, 22, 1500, 54))
+	K.inline(p, [["Run Complete" if done else "Run", K.TXT], ["   " + small, K.MUT, 17, K.SEMI]], 54, Rect2(34, 22, 1500, 54))
 	for i in run.foes.size():
 		_foe(p, run, i)
 	var who := str(K.who(run.me).name)
@@ -75,11 +75,11 @@ func road(run: Dictionary) -> void:
 	_reader(p, Rect2(1286, 446, 600, 520))
 	var y := 986.0
 	if done:
-		K.says(p, "Quit", Rect2(1260, y, 290, 70), "Back to the fighters", "", 28, scr.give_up)
-		K.says(p, "NewRun", Rect2(1566, y, 320, 70), "A new run", "", 34, func() -> void: scr.give_up(str(run.me)), {"bg": K.GO, "rim": K.GO_RIM})
+		K.says(p, "Quit", Rect2(1260, y, 290, 70), "Fighter Select", "", 28, scr.give_up)
+		K.says(p, "NewRun", Rect2(1566, y, 320, 70), "New Run", "", 34, func() -> void: scr.give_up(str(run.me)), {"bg": K.GO, "rim": K.GO_RIM})
 		return
 	var x: Dictionary = Run.foe(run)
-	K.says(p, "Quit", Rect2(1250, y, 240, 70), "Give up the run", "", 24, scr.give_up)
+	K.says(p, "Quit", Rect2(1250, y, 240, 70), "Abandon Run", "", 24, scr.give_up)
 	K.says(p, "Fight", Rect2(1506, y, 380, 70), "Fight " + str(x.name), "bout %d of %d: the %s %s" % [int(run.bout) + 1, int(Run.data().BOUTS), x.rank, K.who(x.art).name], 34, func() -> void: scr.start({"run": run}), {"bg": K.GO, "rim": K.GO_RIM})
 
 
@@ -157,7 +157,7 @@ func _paint(run: Dictionary) -> void:
 	var o: Dictionary = run.owe
 	var pts := int(Run.data().PTS)
 	K.inline(p, [["You win", K.TXT], ["   level %d: one move on your deck, %d points%s" % [int(run.level), pts, ", a perk" if o.perk else ""], K.MUT, 17, K.SEMI]], 54, Rect2(34, 22, 1500, 54))
-	K.word(p, "One move on your deck", 30, K.TXT, Rect2(34, 96, 800, 34), K.BIG)
+	K.word(p, "Choose a Reward", 30, K.TXT, Rect2(34, 96, 800, 34), K.BIG)
 	var x := 34.0
 	for m in MODES:
 		var k: String = m[0]
@@ -173,7 +173,7 @@ func _paint(run: Dictionary) -> void:
 		end += 346.0
 	else:
 		var no = Run.cut_why(run)
-		var says := "Click the card to make stronger. Point at it to read what it gains."
+		var says := "Choose a card to upgrade."
 		if _mode == "cut":
 			says = "Click the card to throw out: one card in a run. A thinner deck brings your best cards round sooner." if no == null else str(no)
 		K.word(p, says, 19, K.MUT, Rect2(34, 180, 1200, 26))
@@ -184,15 +184,15 @@ func _paint(run: Dictionary) -> void:
 			Deck.mini(p, "Deck_%d" % i, str(c.id), r, {"up": c.up, "on": _sel.get("k") == _mode and int(_sel.get("i", -1)) == i, "dead": not can}, tap, _point.bind(c)))
 	_reader(p, Rect2(34, end + 12, 1200, 960 - end))
 	_mine(p, run, o)
-	var need := "Pick your move on the deck first." if _sel.is_empty() else ("Pick your perk first." if o.perk and _perk == "" else "")
+	var need := "Choose a reward first." if _sel.is_empty() else ("Choose a perk first." if o.perk and _perk == "" else "")
 	var next: Dictionary = Run.foe(run)
-	K.word(p, need if need != "" else ("Points you keep can be spent after the next win." if int(run.points) else ""), 26, K.WHY if need != "" else K.MUT, Rect2(900, 986, 560, 70), K.BIG, HORIZONTAL_ALIGNMENT_RIGHT)
+	K.word(p, need if need != "" else ("Unspent points carry over." if int(run.points) else ""), 26, K.WHY if need != "" else K.MUT, Rect2(900, 986, 560, 70), K.BIG, HORIZONTAL_ALIGNMENT_RIGHT)
 	K.says(p, "GoOn", Rect2(1486, 986, 400, 70), "On to bout %d" % (int(run.bout) + 1), "%s, the %s %s" % [next.name, next.rank, K.who(next.art).name], 34, _go.bind(run), {"bg": K.GO, "rim": K.GO_RIM, "off": need != ""})
 
 
 func _mine(p: Panel, run: Dictionary, o: Dictionary) -> void:
 	var left := int(run.points)
-	K.inline(p, [["Your numbers", K.TXT], ["   %d point%s to spend" % [left, "s" if left > 1 else ""] if left else "   all points spent", K.MUT, 17, K.SEMI]], 30, Rect2(1286, 96, 600, 34))
+	K.inline(p, [["Attributes", K.TXT], ["   points left: %d" % left, K.MUT, 17, K.SEMI]], 30, Rect2(1286, 96, 600, 34))
 	var y := Deck.numbers(p, Vector2(1286, 138), 600, Run.data().STATS, run.attrs,
 		func(k: String) -> bool: return int(run.attrs.get(k, 0)) > int(_base.get(k, 0)),
 		func(k: String) -> bool: return left > 0 and int(run.attrs.get(k, 0)) < int(Run.data().MAXPT),

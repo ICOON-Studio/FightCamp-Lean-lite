@@ -1,7 +1,7 @@
 extends Control
 ## F2LAYOUT2 (hud.mjs man, figure): each man's corner - OUR HOLO at the edge (the bought muscle figure, PCHolo; owner S622 "Yes, bring
-## it back"), his plate beside it: name, health, breath, and the three lines that say in words what the holo lights - the head (this
-## turn's damage toward the knockdown, nine blocks, amber, red at 7), the body (Winded), the legs (Dead Leg) - then his marks.
+## it back"), his plate beside it: name, health, breath, and the head (this turn's damage toward the knockdown,
+## nine blocks, amber, red at 7), then his marks, Winded and Dead Leg first: the "body" and "legs" lines are gone (S625, his "remove").
 ## The bars follow `v` (what the log has told so far) and move to each new value; nothing here decides anything.
 
 const K := preload("res://scripts/ui/fight2/F2Kit.gd")
@@ -15,10 +15,10 @@ const HOLO_X := {"A": 18.0, "B": 1816.0}
 const PIP := Vector2(14, 14)
 const BLOCK := Vector2(12, 12)
 const RED_AT := 7        # this much head damage in a turn: the next hit may put him down
-const LINES := {"head": 80.0, "body": 98.0, "legs": 116.0}
-const MARKS_Y := 139.0
+const LINES := {"head": 80.0}
+const MARKS_Y := 103.0
 
-var men := {}          # "A" / "B" -> {box, holo, title, hp, br, br_w, kd, head, body, legs, marks, sig, who}
+var men := {}          # "A" / "B" -> {box, holo, title, hp, br, br_w, kd, head, marks, sig, who}
 var now := false       # no tweens (tests, a new bout)
 
 
@@ -126,7 +126,7 @@ func _title(m: Dictionary, f: Dictionary, me: bool, hp: int, dmg: int) -> void:
 		K.inline(m.title, n, 33, Rect2(0, 0, 104, 32))
 
 
-## what the holo lights, in words (hud.mjs: "head 5 of 9 this turn", "body: Winded 1, 1 less breath a turn", "legs: Dead Leg 2")
+## what the holo lights, in words (hud.mjs: "head 5 of 9 this turn")
 func _lines(s: Dictionary, x: Dictionary, m: Dictionary, me: bool, a: Dictionary, down: bool, first: bool) -> void:
 	var most := int(s.R.kd)
 	var head: int = mini(most, int(x.head))
@@ -148,10 +148,6 @@ func _lines(s: Dictionary, x: Dictionary, m: Dictionary, me: bool, a: Dictionary
 	_line(m.head, on if down else "head %d of %d this turn" % [int(x.head), most], K.DMG if hot else (K.AMBER if head else K.MUT),
 		"What %s head took this turn. %d in one turn knocks a man down, but only on the feet." % [his, most] if down
 		else "What %s head took this turn. %d in one turn knocks %s down. It starts again at 0 every turn." % [his, most, "you" if me else "him"])
-	_line(m.body, "body: Winded %d, %d less breath a turn" % [wind, wind] if wind else "body", K.AMBER if wind else K.MUT,
-		"%s %d less breath back each turn." % ["You get" if me else "He gets", wind] if wind else "")
-	_line(m.legs, "legs: Dead Leg %d" % dead if dead else "legs", K.DMG if dead else K.MUT,
-		"Getting up costs %s %d more, a takedown %d more, and it is easier to resist." % ["you" if me else "him", dead, mini(2, dead)] if dead else "")
 	var lit := {"head": "red" if hot else ("amber" if head else ""), "body": "amber" if wind else "", "legs": "red" if dead else ""}
 	if m.holo.get_meta("lit", {}) != lit:
 		m.holo.set_meta("lit", lit)
@@ -205,11 +201,17 @@ static func _rows(marks: Array, px: int) -> int:
 	return n
 
 
-## the marks a man carries: [word, number, what it does, plain?]. Winded and Dead Leg are the holo's own lines
+## the marks a man carries: [word, number, what it does, plain?].
 static func marks_of(s: Dictionary, x: Dictionary, w: String) -> Array:
 	var f: Dictionary = s.f[w]
 	var me := w == "A"
 	var out: Array = []
+	var wind := int(x.wind)
+	var dead := int(x.dead)
+	if dead:
+		out.append(["Dead Leg", dead, "From low kicks, 3 at most. Getting up costs %s %d more, a takedown %d more, and it is easier to resist." % ["you" if me else "him", dead, mini(2, dead)]])
+	if wind:
+		out.append(["Winded", wind, "From body shots, 3 at most. %s %d less breath back each turn. The bell clears it." % ["You get" if me else "He gets", wind]])
 	if int(x.cut):
 		out.append(["Cut", int(x.cut), "Bleeds %d at the start of each of %s turns, for the rest of the fight." % [int(x.cut), "your" if me else "his"]])
 	if int(x.rhythm) and str(f.art) == "box":

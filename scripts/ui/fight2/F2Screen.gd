@@ -224,7 +224,7 @@ func leave_game() -> void:
 func finish() -> void:
 	var r = last.get("run")
 	if r == null:
-		menus.open_end(s, [["Fight again", func() -> void: start(last), true], ["Change my fighter", menu, false]])
+		menus.open_end(s, [["Rematch", func() -> void: start(last), true], ["Fighter Select", menu, false]])
 		return
 	var won: bool = s.over.w == "A"
 	r.fresh = null

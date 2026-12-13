@@ -81,7 +81,7 @@ static func rows_build(id: String) -> Array:
 			var nm := str(Text.name(id, p[0]))
 			out.append(["lab", p[1], (nm + ". " if nm != str(t.name) else "") + w])
 	out.append(["lab", str(t.type), str(Text.label(t.type))])
-	out.append(["lab", "Goes with", str(t.goes)])
+	out.append(["lab", "Combos with", str(t.goes)])
 	return out
 
 
@@ -93,9 +93,9 @@ static func rows_run(id: String, up: bool) -> Array:
 		out.append(["lab", "On the feet", str(t.feet)])
 	if str(t.ground) != "-":
 		out.append(["lab", "On the ground", str(t.ground)])
-	out.append(["has" if up else "lab", "Stronger" if up else "Made stronger", str(t.up)])
+	out.append(["has" if up else "lab", "Upgrade" if up else "Upgraded", str(t.up)])
 	out.append(["lab", str(t.type), str(Text.label(t.type))])
-	out.append(["lab", "Goes with", str(t.goes)])
+	out.append(["lab", "Combos with", str(t.goes)])
 	return out
 
 

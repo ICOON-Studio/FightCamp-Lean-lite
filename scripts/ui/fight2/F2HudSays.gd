@@ -195,3 +195,31 @@ static func aim_says(s: Dictionary, v: Dictionary, a: Dictionary) -> String:
 		t.append("Lock %d to %d of %d" % [int(b.lock), mini(most, int(b.lock) + int(a.lock)), most])
 	t.append("Leaves you %d breath" % int(a.me.breath))
 	return ". ".join(t) + "."
+
+
+## how long to the bell, in YOUR turns (hud.mjs where; S623: "i still do not know how long bvefore the end of the round")
+static func clock(turns: int, n: int, first: String) -> String:
+	var now := maxi(1, n)
+	var left := 0
+	for i in range(now, turns * 2 + 1):
+		if (i % 2 == 1) == (first == "A"):
+			left += 1
+	if left == 0:
+		return "HIS LAST TURN"
+	if left == 1 and (now % 2 == 1) == (first == "A"):
+		return "LAST TURN"
+	return "%d TURN%s LEFT" % [left, "" if left == 1 else "S"]
+
+
+## what ending the turn leaves you, and on the last one what the bell brings (why.mjs endSays)
+static func end_says(s: Dictionary) -> String:
+	var f: Dictionary = s.f.A
+	var b := int(f.breath)
+	var most := int(s.R.turns) * 2
+	var last: bool = int(s.round) >= int(s.R.rounds)
+	if int(s.n) >= most:
+		if last:
+			return "the last bell: the judges decide"
+		return "the bell: %d breath, then you go again" % mini(int(f.max), maxi(b, int(s.R.start)) + (2 if Fight.attr(f, "cond") >= 10 else 0))
+	var keep := "keep %d breath to defend with" % b if b > 0 else "0 breath: nothing to defend with"
+	return keep + ", he goes TWICE" if int(s.n) == most - 1 and not last else keep

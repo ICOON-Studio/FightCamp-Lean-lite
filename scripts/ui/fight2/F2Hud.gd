@@ -13,6 +13,7 @@ const Tip := preload("res://scripts/ui/fight2/F2Tip.gd")
 const Says := preload("res://scripts/ui/fight2/F2HudSays.gd")
 const Fight := preload("res://scripts/rules/fight2/F2Fight.gd")
 const Text := preload("res://scripts/rules/fight2/F2Text.gd")
+const Peek := preload("res://scripts/rules/fight2/F2Peek.gd")
 const KEEP := 90          # the whole log's last lines
 const LOG := Rect2(20, 206, 410, 532)
 const ACTS := Rect2(1480, 808, 420, 264)
@@ -215,7 +216,7 @@ func his_on() -> bool:
 
 func _foot(s: Dictionary) -> void:
 	K.clear(_piles)
-	K.says(_piles, "WholeLog", Rect2(20, 747, 122, 32), "Close the log" if scr.open_log else "Whole log", "", 18, func() -> void:
+	K.says(_piles, "WholeLog", Rect2(20, 747, 122, 32), "Close Log" if scr.open_log else "Log", "", 18, func() -> void:
 		scr.open_log = not scr.open_log
 		_foot(scr.s)
 		reading(Rect2()))
@@ -249,7 +250,10 @@ func _his_hand(s: Dictionary) -> void:
 	var p := K.box(_his, Rect2(1600, 246, 300, 42 + row * maxi(1, h.size())), K.PANEL)
 	p.name = "His"
 	K.edge(p, SIDE_LEFT, 4, K.HIM)
-	K.word(p, "HIS HAND", 20, K.MUT, Rect2(16, 6, 180, 24), K.BIG)
+	K.word(p, "HIS HAND: %d" % h.size(), 20, K.MUT, Rect2(16, 6, 130, 24), K.BIG)
+	# S625, his "it says 5 head kick" and "just put dmg on the column headr": every number stands under its own word
+	K.word(p, "dmg", 15, K.DMG, Rect2(146, 9, 66, 22), K.SEMI, HORIZONTAL_ALIGNMENT_RIGHT)
+	K.word(p, "breath", 15, K.BREATH, Rect2(220, 9, 64, 22), K.SEMI, HORIZONTAL_ALIGNMENT_RIGHT)
 	if h.is_empty():
 		K.word(p, "He holds no cards.", 18, K.MUT, Rect2(20, 33, 260, 27))
 	for i in h.size():
@@ -257,8 +261,11 @@ func _his_hand(s: Dictionary) -> void:
 		var line := K.box(p, Rect2(16, 33 + row * i, 272, row), K.CLEAR)
 		line.name = "HisCard_%d" % int(c.u)
 		var nm := str(Text.name(c.id, Fight.where(s, "B"))) + ("+" if c.up else "")
-		K.word(line, nm, K.fit(nm, 18, 236, K.SEMI), K.TXT, Rect2(4, 0, 238, row))
-		K.word(line, str(Fight.cost(s, "B", c)), 18, K.BREATH, Rect2(242, 0, 26, row), K.SEMI, HORIZONTAL_ALIGNMENT_RIGHT)
+		K.word(line, nm, K.fit(nm, 18, 134, K.SEMI), K.TXT, Rect2(4, 0, 136, row))
+		var th: Dictionary = Peek.threat(s, "B", c)
+		var does: String = "Lock +%d" % th.lock if th.lock > 0 else (str(th.dmg) if th.dmg > 0 else "-")
+		K.word(line, does, 18 if th.lock == 0 else 15, K.DMG if does != "-" else K.MUT, Rect2(130, 0, 66, row), K.SEMI, HORIZONTAL_ALIGNMENT_RIGHT)
+		K.word(line, str(Fight.cost(s, "B", c)), 18, K.BREATH, Rect2(204, 0, 64, row), K.SEMI, HORIZONTAL_ALIGNMENT_RIGHT)
 		Tip.attach(line, func() -> Array: return Tip.his_rows(scr.s, c) if scr.s != null else [])
 
 
@@ -344,7 +351,7 @@ func _buttons(s: Dictionary, opts: Array, main: bool, gone: bool) -> void:
 		if can:
 			b.mouse_entered.connect(func() -> void: aim({"me": {"breath": int(f.breath) - int(d[2])}}))
 			b.mouse_exited.connect(func() -> void: aim({}))
-	var small := "keep %d breath to defend with" % int(f.breath) if main else ("his turn" if scr.turn == "B" else "")
+	var small := Says.end_says(s) if main else ("his turn" if scr.turn == "B" else "")
 	var next: bool = main and not opts.any(func(o): return str(o.k) == "card")
 	var stop := K.says(_acts, "Act_end", Rect2(ACTS.position.x, ACTS.end.y - 78.0, ACTS.size.x, 78), "End turn", small, 30, func() -> void: scr.choose({"k": "end"}), {"bg": K.GO, "rim": K.WHITE if next else K.GO_RIM, "bw": 2 if next else 1, "off": not main, "small_px": 16})
 	if not next:
@@ -368,7 +375,7 @@ func _system() -> void:
 	K.clear(_top)
 	_top.set_meta("speed", scr.speed)
 	var x := 1900.0
-	for d in [["Leave", "Leave", scr.menu], ["Rules", "How it plays", scr.open_rules], ["Speed", "Speed %sx" % str(scr.speed).trim_suffix(".0"), scr.next_speed]]:
+	for d in [["Leave", "Leave", scr.menu], ["Rules", "How to Play", scr.open_rules], ["Speed", "Speed %sx" % str(scr.speed).trim_suffix(".0"), scr.next_speed]]:
 		var w := K.width(d[1], 17, K.BIG) + 24.0
 		x -= w
 		K.says(_top, d[0], Rect2(x, 204, w, 30), d[1], "", 17, d[2])

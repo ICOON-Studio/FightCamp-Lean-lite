@@ -101,7 +101,7 @@ static func whole_log(t, u: Control) -> void:
 	for i in 3:
 		await t.process_frame
 	var box = t.at(u, "Log")
-	t.ok(box != null and t.said(t.at(u, "WholeLog")) == "Close the log", "the log is open and its button closes it")
+	t.ok(box != null and t.said(t.at(u, "WholeLog")) == "Close Log", "the log is open and its button closes it")
 	if box != null:
 		var low := 99.0
 		for l in box.find_child("Words", true, false).get_children():
@@ -109,7 +109,7 @@ static func whole_log(t, u: Control) -> void:
 		t.ok(low > 15.0, "every line of the log has its height (least %.0f px)" % low)
 		var hits: Array = Stills.overlaps(Stills.pieces(u))
 		t.ok(hits.is_empty(), "the open log lies over nothing: " + ", ".join(PackedStringArray(hits)))
-	t.ok(t.press(u, "WholeLog") and t.at(u, "Log") == null, "Close the log closes it")
+	t.ok(t.press(u, "WholeLog") and t.at(u, "Log") == null, "Close Log closes it")
 
 
 ## a kickboxer's bout, for the Dead Legs (Kickboxer v Boxer, contender, seed 24, 24 decisions)
@@ -138,8 +138,10 @@ static func _figure(t, u: Control, s: Dictionary, w: String, tag: String) -> voi
 		t.ok(line == "head %d of %d this turn" % [head, int(s.R.kd)], tag + ": the head line: " + line)
 		var kd = t.at(u, "Kd" + who)
 		t.ok(kd != null and int(kd.most) == int(s.R.kd) and int(kd.goal) == mini(head, int(s.R.kd)), tag + ": the knockdown blocks of %s read %d" % [who, head])
-	t.ok(t.said(t.at(u, "Body" + who)) == ("body: Winded %d, %d less breath a turn" % [int(f.wind), int(f.wind)] if int(f.wind) else "body"), tag + ": the body line")
-	t.ok(t.said(t.at(u, "Legs" + who)) == ("legs: Dead Leg %d" % int(f.dead) if int(f.dead) else "legs"), tag + ": the legs line")
+	t.ok(t.at(u, "Body" + who) == null and t.at(u, "Legs" + who) == null, tag + ": no body and legs lines (S625, his \"remove\")")
+	for k in [["DeadLeg", "Dead Leg", int(f.dead)], ["Winded", "Winded", int(f.wind)]]:
+		var chip = t.at(t.at(u, "Man" + who), "Mark_" + k[0])
+		t.ok((chip != null) == (k[2] > 0) and (chip == null or t.said(chip).replace("\n", "").contains("%s %d" % [k[1], k[2]])), tag + ": %s's mark %s reads %d" % [who, k[1], k[2]])
 	if h == null:
 		return
 	var lit: Dictionary = h.get_meta("lit", {})
@@ -151,21 +153,19 @@ static func _figure(t, u: Control, s: Dictionary, w: String, tag: String) -> voi
 			t.seen["holo " + k] = true
 
 
-## the turns of the round, what the bell does, the round as it stands
+## your turns before the bell, what End turn says of it, the round as it stands
 static func _round(t, u: Control, s: Dictionary, tag: String) -> void:
-	var now: Array = []
-	var n := 0
-	for i in 2 * int(s.R.turns):
-		var m = t.at(u, "Turn_%d" % i)
-		if m == null:
-			continue
-		n += 1
-		if str(m.get_meta("st", "")) == "now":
-			now.append(i)
-			t.ok(t.said(m) == ("YOU" if s.turn == "A" else "HIM"), tag + ": the turn mark that is now is the man's whose turn it is")
-	t.ok(n == 2 * int(s.R.turns) and now == [int(s.n) - 1], tag + ": %d turn marks, now = %s (turn %d)" % [n, now, int(s.n)])
-	var bell: String = t.said(t.at(u, "Order"))
-	t.ok(bell.contains("the judges decide" if int(s.round) >= int(s.R.rounds) else "breath back to"), tag + ": what the bell does: " + bell.replace("\n", " "))
+	var clock: String = t.said(t.at(u, "Clock"))
+	var left := 0
+	for i in range(int(s.n), 2 * int(s.R.turns) + 1):
+		left += 1 if (s.turn == "A") == ((i - int(s.n)) % 2 == 0) else 0
+	var want := "HIS LAST TURN" if left == 0 else ("LAST TURN" if left == 1 and s.turn == "A" else "%d TURN%s LEFT" % [left, "" if left == 1 else "S"])
+	t.ok(clock.strip_edges() == want, tag + ": your turns before the bell: %s, want %s" % [clock, want])
+	t.ok(t.at(u, "Order") == null and t.at(u, "Turn_0") == null, tag + ": no strip of turns (S625, his \"is this necessary to have ?\")")
+	if s.turn == "A" and s.phase == "main" and int(s.n) >= 2 * int(s.R.turns) - 1:
+		var ends: String = t.said(t.at(u, "Act_end"))
+		var bell := "bell" if int(s.n) == 2 * int(s.R.turns) else ("TWICE" if int(s.round) < int(s.R.rounds) else "defend with")
+		t.ok(ends.contains(bell), tag + ": End turn says what comes: " + ends.replace("\n", " "))
 	var stand: String = t.said(t.at(u, "Stand")).replace("\n", "")
 	t.ok(stand.contains("damage %d-%d" % [int(s.f.A.dmg), int(s.f.B.dmg)]) and stand.contains("on top %d-%d" % [int(s.f.A.ctrl), int(s.f.B.ctrl)]), tag + ": the round as it stands: " + stand)
 

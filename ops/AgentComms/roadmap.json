@@ -6047,6 +6047,12 @@
   ],
   "next": [
    {
+    "id": "COUNTER1",
+    "who": "Claude, then the laptop",
+    "title": "Your 'why we do not have counter options': a counter of your own style on every attack, with its chance and price (today a fitting answer card is in hand for 1 attack in 9 to 1 in 3)",
+    "after": ""
+   },
+   {
     "id": "BUILD625",
     "who": "Claude",
     "title": "The new .exe (v0.625.2): the kicks are in it for the first time, nobody jumps, a low kick is felt; played by Claude, then yours",
@@ -6637,6 +6643,11 @@
    }
   },
   "done_recently": [
+   {
+    "title": "Your notes while playing: his hand with dmg and breath columns, no strip of turns, no body / legs lines, plain words for positions and the reset button (next build)",
+    "who": "Claude",
+    "when": "S625"
+   },
    {
     "title": "The kicks were never in any .exe: they are now",
     "who": "Claude",

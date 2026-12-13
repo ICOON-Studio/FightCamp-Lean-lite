@@ -28,6 +28,13 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 
 ## DO NEXT
 0. FIRST MESSAGE: what v0.625.2 and TEST 3.10 have; Q-S294-472; any note he left.
+0a. HIS NOTES WHILE PLAYING v0.625.2 ARE THE FIRST WORK. (1) COUNTER1, ops/research/COUNTER1_S625.md: "why we do not have counter options": measured, he is right; probe the idea
+   first. (2) Done in the source, NOT in a build: his hand with headed dmg / breath columns, the strip of turns gone (N TURNS LEFT, the bell on End turn), the body / legs lines gone
+   (tags instead), positions named on cards, and STANDARD GAME TERMS on the menus (his "why you do not use standarized words for video games ?": memory feedback_standard_game_terms_s625; the fight screen, the cards, the tooltips and the page still need the same pass). EXPORT v0.625.3 when FightCamp.exe is closed (tasklist), record it, tell him. (3) Known there: a near foot
+   touches the answer row by a few pixels in two of seven stills (16_round_end, x_marks).
+0b. PART 4 IS IN (round10_weak_styles.txt): the Wrestler with TWO Jabs (slBack 0, chainHit 0, mixShot 40) reaches 48.4 %; holds from on top that do 1 damage fix
+   BJJ's full-health taps (100 -> 18 %); lockTurn 3 and repeat are a no. A tap only ever comes on a man who cannot pay to pull free: show that price BEFORE he
+   spends his last breath. The confirmed package was due about 80 minutes later: ask "Test". His HIS HAND panel now says the count and "breath" (next build).
 1. THE LAPTOP'S PACKAGE: a Wrestler at 45 to 50 % with takedowns under 60 % of his standing attacks; BJJ's holds. Decide, build TEST 3.11 in test38, play it, hand it
    over. His complaint to answer: tapped at full health in one turn (I reproduced it: Lock 2 -> 6 with 0 breath).
 2. CARDART2 on his pick: the system (style, type, the + version), then pictures per card, one style at a time, each batch to his eye.
