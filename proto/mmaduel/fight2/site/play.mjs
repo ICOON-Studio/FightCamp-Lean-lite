@@ -1,7 +1,7 @@
 // The kit an agent plays with from a shell, ONE command a move (no prompt to sit in):
 //   node play.mjs <name> join <box|kick|wres|bjj> [--vs name | --level 0-3 [--house style]] [--rematch]   join, find a bout, print it
 //   node play.mjs <name> state            the bout as you see it, the options numbered
-//   node play.mjs <name> act <n>          do option n of the state you were last shown, then wait until it is your move again
+//   node play.mjs <name> act <key>        do the option with that key (a card keeps its number all turn; buttons are words: end, in, cover, take), then wait for your move
 //   node play.mjs <name> wait             wait (up to 100 s a call) until it is your move or the bout is over
 //   node play.mjs <name> table | help     the ratings | the calls and the rules
 // The seat's token and the options it was last shown are kept in site/data/seat_<name>.json (this PC only).
@@ -20,11 +20,12 @@ async function call(at, data) {
   catch (e) { console.log(`The match server does not answer on ${base}. Start it: node proto/mmaduel/fight2/site/match_server.mjs`); process.exit(2); }
   return r.headers.get('content-type').startsWith('text') ? r.text() : r.json();
 }
+const key = o => (o.id.includes(':') ? o.id.split(':')[1] : o.id);   // card 23 stays 23 all turn; end, in, cover, take are words
 const marks = m => [m.deadLeg ? `Dead Leg ${m.deadLeg}` : '', m.winded ? `Winded ${m.winded}` : '', m.cut ? `Cut ${m.cut}` : '', m.rhythm ? `Rhythm ${m.rhythm}` : '', ...m.powers].filter(Boolean).join(', ');
 function show(v) {
   if (v.error && !v.match) { console.log('REFUSED: ' + v.error); return; }
   if (v.error) console.log('REFUSED: ' + v.error);
-  seat.options = v.options.map(o => o.id); save();
+  seat.options = Object.fromEntries(v.options.map(o => [key(o), o.id])); save();
   const p = v.place, at = p.ground ? `ON THE GROUND, ${p.ground}, ${p.onTop === 'you' ? 'YOU are on top' : 'HE is on top'}` : `on the feet, ${p.range} range${p.clinch ? ', ' + p.clinch + ' in the clinch' : ''}${p.fence ? ', ' + p.fence : ''}`;
   const L = [`BOUT ${v.match}: ${v.you} (${v.me.style}) v ${v.him} (${v.he.style}).  Round ${v.round} of ${v.rounds}, turn ${v.turn} of ${v.turnsARound}.  ${at}.${v.roundsSoFar.length ? '  Rounds so far (you-him): ' + v.roundsSoFar.map(x => x.join('-')).join(', ') : ''}`];
   L.push(`YOU  health ${v.me.health}, breath ${v.me.breath} of ${v.me.breathMax}${marks(v.me) ? ', ' + marks(v.me) : ''}.  ${v.me.cardsToDraw} cards to draw, ${v.me.cardsUsed} used.${v.he.lockOnHim ? `  YOUR LOCK ON HIM ${v.he.lockOnHim} of ${v.he.lockTapsAt}.` : ''}`);
@@ -36,7 +37,7 @@ function show(v) {
     L.push('YOUR HAND', ...v.hand.map(c => `  ${c.name} (${c.type}, ${c.breath} breath): ${c.does}${c.now ? ` [now: ${c.now}]` : ''}${c.cannot ? `  CANNOT: ${c.cannot}` : ''}${c.warning ? `  WARNING: ${c.warning}` : ''}`));
     if (v.hisHand) L.push('HIS HAND (Read Him)', ...v.hisHand.map(c => `  ${c.name} (${c.type}, ${c.breath} breath): ${c.does}`));
     if (v.hisAttack) L.push(`HIS ATTACK: ${v.hisAttack.card ? v.hisAttack.card + ': ' : ''}${v.hisAttack.what}${v.hisAttack.hePaid !== undefined ? `. He paid ${v.hisAttack.hePaid} breath. An answer card stops it ${v.hisAttack.answerCardStops}.` : '.'}${v.hisAttack.note ? ' ' + v.hisAttack.note : ''}`);
-    if (v.yourMove) L.push(`OPTIONS (${v.phase}; ${v.secondsLeft} s to move) - node play.mjs ${name} act <n>`, ...v.options.map((o, i) => `  ${i + 1}. ${o.say}`));
+    if (v.yourMove) L.push(`OPTIONS (${v.phase}; ${v.secondsLeft} s to move) - node play.mjs ${name} act <key>`, ...v.options.map(o => `  ${key(o).padEnd(7)} ${o.say}`));
     else L.push(`It is HIS move. node play.mjs ${name} wait`);
   }
   console.log(L.join('\n'));
@@ -54,6 +55,6 @@ else if (cmd === 'join') {
 } else if (cmd === 'state') { need(); show(await call(`/api/state?token=${seat.token}`)); }
 else if (cmd === 'wait') { need(); show(await wait(await call(`/api/state?token=${seat.token}`))); }
 else if (cmd === 'act') {
-  need(); const id = (seat.options || [])[+args[0] - 1]; if (!id) { console.log(`No option ${args[0]}: node play.mjs ${name} state shows the numbered options.`); process.exit(1); }
+  need(); const id = (seat.options || {})[args[0]]; if (!id) { console.log(`No option "${args[0]}" now: node play.mjs ${name} state shows the options and their keys.`); process.exit(1); }
   const v = await call('/api/act', { token: seat.token, id }); if (v.error && !v.match) { console.log('REFUSED: ' + v.error); show(await call(`/api/state?token=${seat.token}`)); } else show(await wait(v));
 } else console.log('state | act <n> | wait | join <style> | table | help');

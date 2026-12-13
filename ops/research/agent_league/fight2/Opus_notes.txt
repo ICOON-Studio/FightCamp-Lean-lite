@@ -1,0 +1,86 @@
+Opus - notes, FIGHT2LEAGUE2
+
+BOUT 1, f1, Kickboxer v Sonnet BJJ: LOST by submission, round 2 turn 1, at health 36 v 13 (never took one point of damage).
+Plan: stay at mid / long, roundhouse + question mark kick, step out at the end of each turn, resist hard every shot.
+Worked: Read Him -> see Post and Frame, bait it with the 1-breath low kick, then Second Wind, Switch Stance, two Roundhouses. Question
+Mark Kick into a man with Hip Escape only: 9 damage, knockdown. Low Kick -> Superman for 1.
+What beat me: I STOPPED both shots (70% and 95%) and both times his Pull Guard (free) put me in his guard at Lock 2. Then Squeeze pulled
+free for 3 breath, Deep Breath, Switch the Attack, Squeeze again (1 breath), Triangle: Lock 2 -> 6 in one turn. I had 1 breath and no
+button at all for the last two holds.
+Not told / not clear:
+- r1t1: resist hard says "70% to stay on your feet". It succeeded and I was on the ground with Lock 2 anyway. The button must say so when
+  Pull Guard is a known card.
+- r2t1: "95% to stay on your feet" - same, and I ended the turn submitted. 3 breath for nothing.
+- r2t1: the last two holds were never shown to me as an attack: the state jumped from "pull free" to "you lost". I need to see "you have 1
+  breath, pulling free costs 3".
+- What a hold will add (1 or 2 Lock) is not printed before I choose to pull free or take it.
+- What pulling free will cost at the next Lock step is not printed.
+- r2t1: he went first in round 2; nothing says who starts a round. My drawn hand: is it kept for my own turn or thrown away?
+- Old Trick (a Power on him): the name stands beside his health, nothing says what it does.
+
+BOUT 2, f3, BJJ v Haiku Boxer: WON by submission, round 2 turn 2, at health 4 v 36 (I never did one point of damage).
+Plan: make him pay 3 breath to resist everything, then take him down at 0 breath and stack Lock: Arm Drag -> Trip -> Squeeze -> Angle
+-> Switch the Attack -> Squeeze = Lock 5 in one turn, then Armbar (he pays 4) and the Triangle that costs 0.
+What nearly beat me: spending to 0 breath on my own turn; he then did 12 and 8 damage in a turn (feint, Overhand, hooks, every third punch free).
+Not told / not clear:
+- r1t1: cards change name by place (Arm Drag = Armbar, Clinch Squeeze = Squeeze, Trip = Sweep). I only learned it from the Switch the Attack
+  list. On the feet I need "on the ground: Armbar, Lock +2" on the card.
+- r1t2: pull free costs 3 at Lock 2 and at Lock 3 (4 after Angle). Never printed for the attacker: I guessed he could not pay. He could.
+- r1t2: standing up out of a guard costs the top man 1 at Lock 2 and 3 at Lock 5. Not printed for me.
+- r1 bell: breath goes back to at least 7 and everybody stands up. Nowhere said; it makes the last turn of a round a free spend.
+- r1t3: an answer card took a short punch to 0 but his turn went on, though the option says "a clean stop ends his turn". Post and Frame
+  is not a stop; the line above it says it is.
+- r2t2: Hip Escape says "Stops a pass or ground punches" and was not offered v a punch from below while I was on top.
+- "He paid 0 breath" on the free third punch: good, I could read it as a small one.
+
+BOUT 3, f6, Boxer v Fable Wrestler: LOST by knockout, round 2 turn 3, health 0 v 6.
+Plan: resist hard, box from the feet. I never got to box: he shot 8 times in 5 turns. Damage 30 by me v 36 by him.
+Worked: Frame (the Slip underneath) ended his turn twice. Elbows from Below + Breathe Behind the Jab + Buck = up from mount and refilled.
+What beat me: one turn of his for 18 (r1t2: Single Leg, Pass, two Ground and Pound at 6, Power Pass elbow 5) when I had 0 breath; standing
+up cost my whole turn's breath, so he shot me down again. Chain Wrestler pays him 2 breath when I stop the first shot AND Single Leg
+comes back free: stopping him costs me 3 and him nothing.
+Not told / not clear:
+- r1t1: "a clean stop ends his turn" is missing on some shots and present on others; the reason (the card comes back) is not said until after.
+- r1t2: I tried to get up before playing Deep Breath. His Sit Heavy ended my turn on the spot. The option says "he can try to hold you down
+  (50% / 80%)", nothing about a card that ends my turn.
+- r1t2: in mount getting up cost 6, not 5 (his Heavy Hips). When I cannot pay it the option disappears, so I had to work out the price.
+- r1t3: "Read Him" also shows what he drew later in his own turn: very good, the best turns I played were with his hand open.
+- r1 -> r2: the man who goes first swaps each round, so one man gets two turns in a row over the bell. Found out by losing to it.
+- r2t2: Punch from Below warns "your draw pile is empty": good warning.
+- Shell Up says "takes 3 off" a 4-damage hit; 2 landed. I do not know what happened (it failed? it became a cover?).
+
+BOUT 4, f7, BJJ v Sonnet Kickboxer: WON by submission, round 2 turn 1, health 26 v 36 (again 0 damage done by me).
+Plan: same as bout 2, now on purpose. Trip while holding Pull Guard: he paid 3 to stop it and was in my guard at Lock 2 with 3 breath.
+Triangle (he paid 3) -> Switch the Attack -> free Armbar -> Squeeze = Lock 6. Counted the whole turn out before the first card; no
+branch let him out. Nothing he held could answer it (his one card was Lean Back).
+Best decision of the league so far: Triangle first, not Angle first, because both his answers then lose.
+Not told / not clear:
+- r1t1: Push Him Off (a 1-breath Teep from the bottom) gets a man up for 1 breath where the Get up button costs 5. Nothing warns the top man.
+- r1t2: he "goes for your LEGS" for 1 breath: while on the ground I could not tell a Heel to the Thigh from a kick.
+- r2t1: Teep + Dead Leg 2 made my Trip cost 5. The card shows 5 but not why (2 legs + 1 push): I had to add it up.
+- Hip Escape missed twice at 80%: the log says "comes too late". Good words.
+
+BOUT 5, f9, Boxer v Haiku BJJ: WON by a body shot (knockout), round 2 turn 1, health 36 v 0. I took no damage at all.
+Plan: let him spend himself to 0 on my defence (I get 7 breath back a turn, so anything down to 3 is free), pound from inside his guard,
+stand up LAST for 2 breath, then box: Feint, Jab, Jab, Cross for 1, Uppercut = 9 to the head, knockdown.
+He covered up on almost every hit and never had the breath for a second hold.
+- MY OWN SLIP: I sent two moves in one go at the end of round 1 (Rib Shot, then "1. Let him up"). His Hip Escape ended my turn, the bell
+  rang, and the second "1" was played in the new round as a Cross at full price. From here: one move, read, next move.
+- r1t3: Rib Shot from the top into a Hip Escape I could SEE in his hand (Read Him): my mistake; on the ground it stops punches, on the
+  feet only kicks, and I had read its text for the feet a moment before.
+- r1t1: pulling free cost 3 at Lock 2; standing up 1 at Lock 2, 2 at Lock 3. Standing is nearly always better than pulling free: the two
+  prices should stand side by side.
+- r1 bell: a clean stop on the last turn goes straight into the next round; the bell deserves its own beat.
+
+BOUT 6, f12, Wrestler v Fable Boxer: WON by knockout, round 2 turn 3, health 2 v 0.
+Plan: shoot first so he pays 3 to resist, hit when he has 0 breath; on top pass, Grind, Ground and Pound.
+Best turn: r2t1, three shots cost me 2 breath net and him all 7; he then could do nothing while I hit him.
+He beat me from the bottom: elbows and ribs for 7, 7 and 5 damage in three turns while I was "winning" on top in side control.
+The end was luck: he held Shell Up and Frame, I needed Frame to fail (25%). I knew it was 25% and that I was dead next turn (I had
+counted his deck: Liver was certain), so the choice was right, but the bout was decided by one roll.
+Not told / not clear:
+- Mat Return on the ground says "if he gets up this turn"; I could not tell whether "this turn" was mine or his. It was his.
+- Shell Up and Post and Frame "stop" nothing, yet the line over the options says "a clean stop ends his turn" for every answer.
+- Letting a man up is free, so slam, let up, slam again is the best damage a Wrestler has that no card answers. Feels like a hole.
+- A takedown's damage ignores every answer card and every cover.
+- 11 damage to the head in one turn on the ground did not knock him down; on the feet 9 does. The rule says only "9 or more".

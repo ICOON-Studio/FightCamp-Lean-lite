@@ -17,7 +17,12 @@ export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, s
   minNew: 4,
   // S620: Heavy Hips also blunts a hold put on from underneath by this much (level 4 BJJ v Wrestler 77 -> 65 at 1, 52 at 2; at 2 an
   // Armbar from underneath does nothing, so 1). Measured and dropped: a pass on top shaking 1 Lock off (70 alone, 64 with this)
-  hipsLock: 1 };
+  hipsLock: 1,
+  // S622, the agents' league (docs/fight2/LEAGUE_S622.md): switches for the bench, every default = the rule as it was played.
+  // lockTurn: the most Lock one man can be given in one turn (0 = no limit); chainPay: what Chain Wrestler pays for a stopped shot;
+  // slBack: the price of the Single Leg that comes back; pullLock / pullCost: the Lock and the breath of a Pull Guard after a stopped
+  // Trip; stopCard: a clean stop takes the card and makes his next attack this much dearer instead of ending his turn (0 = ends it)
+  lockTurn: 0, chainPay: 2, slBack: 0, pullLock: 2, pullCost: 0, stopCard: 0 };
 export const other = w => (w === 'A' ? 'B' : 'A');
 export const PLACES = ['guard', 'side', 'mount', 'back'];
 export const log = (s, e) => { e.round = s.round; s.log.push(e); return e; };
@@ -61,6 +66,7 @@ export function addLock(s, on, n, why) {
   const f = s.f[on], by = s.f[other(on)];
   let less = 0; if (n > 0 && why === 'hold' && s.R.hipsLock && top(s, on) && f.powers.hips) { less = Math.min(n, s.R.hipsLock); n -= less; }   // Heavy Hips: a heavy man on top is harder to hold
   if (n > 0 && attr(by, 'tech') >= 10 && !by.t.double) { by.t.double = 1; n *= 2; }
+  if (n > 0 && s.R.lockTurn) { const k = s.round * 100 + s.n; if (f.lockAt !== k) { f.lockAt = k; f.lockGot = 0; } n = Math.max(0, Math.min(n, s.R.lockTurn - f.lockGot)); f.lockGot += n; }
   const b = f.lock; f.lock = Math.max(0, Math.min(s.R.lock, b + n));
   if (f.lock !== b || less) log(s, { t: 'lock', w: on, n: f.lock - b, at: f.lock, why, ...(less ? { less } : {}) });   // the log says what Heavy Hips took off
   if (f.lock > b && s.R.lockScore) by.ctrl += (f.lock - b) * s.R.lockScore;   // the judges see a hold being put on
@@ -295,11 +301,11 @@ function stopped(s, p, c, clean) {
   log(s, { t: 'stop', w, by: c ? c.id : null, card: p.card, kind: p.kind, clean, at: where(s, a) });
   if (p.kind === 'punch') f.rhythm = 0;
   if (f.powers.trick && f.t.trick !== s.n) { f.t.trick = s.n; draw(s, a, f.powers.trick); gain(s, a, 1, 'trick'); }
-  if (p.kind === 'shot' && has(f, 'Chain Wrestler') && !f.t.chainW) { f.t.chainW = true; gain(s, a, 2, 'chain'); clean = false; }
+  if (p.kind === 'shot' && has(f, 'Chain Wrestler') && !f.t.chainW) { f.t.chainW = true; gain(s, a, s.R.chainPay, 'chain'); clean = false; }
   if (p.kind === 'escape' && s.f[w].powers.hips) gain(s, w, 1, 'hips');
   const cd = p.card ? CARDS[p.card] : null; if (cd && cd.onStop) cd.onStop(s, a, p);
   if (c && def(c).clean && (clean || def(c).always)) def(c).clean(s, w, p, c);
-  if (clean && !s.over) endTurn(s, 'stopped');
+  if (clean && !s.over) { if (s.R.stopCard) f.t.dear = (f.t.dear || 0) + s.R.stopCard; else endTurn(s, 'stopped'); }
 }
 function land(s, p) {
   const a = p.by, w = other(a), f = s.f[a], v = s.f[w], d = p.card ? CARDS[p.card] : null;

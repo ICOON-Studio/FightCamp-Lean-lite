@@ -1,0 +1,65 @@
+Fable's notes, FIGHT2LEAGUE2
+
+Bout 1 (f2) box v Haiku kick
+- R1 T1: he opened Head Kick (5 breath, 6 after my cover) + Superman Punch (1 breath, 4 after cover) = 10 to the head = KNOCKDOWN before I had a turn. The print said only "goes for your HEAD (1 breath)": a 1-breath attack that does 5 was not what I expected; I could not know the 9-to-the-head drop was near (no "head damage this turn 6 of 9" line).
+- He started with 2 breath shown after paying 5: second mover gets hit on full breath of the first mover. First turn advantage looks big.
+- Got up same turn: Buck (he paid 1) + Elbow from Below + Get up 3; he spent his last 3 to hold (80%) and failed -> 0 breath, could not answer my Overhand (sure crit 6).
+- R1 T2: "He goes for your LEGS (3 breath)" was a Question Mark Kick: 5 to the HEAD through my cover. I held High Guard (3 off) but guessed low. Next time he showed LEGS for 0 breath after Switch Stance I guessed High Guard and was right. That guess is the one real read in the bout.
+- Read Him showed his hand AFTER he had already played the kick in question (useless at that moment); unclear when it expires.
+- WIN by KO in ROUND 1 (turn 3). Plan: step close, Body Hook (Winded) -> Uppercut cannot be answered -> Slip gave a free punch -> Jab draws Breathe Behind the Jab (+5 breath) -> Liver Shot 7 -> Cross. One turn did 18 damage from 6 breath. Every Third Punch + Breathe = a boxer turn that never runs out. The bout lasted 3 turns each: 36 health is small against 18-damage turns.
+- Mistake of mine: sent two acts in one command once (the second happened to be the move I wanted). The kit happily takes it; no harm.
+- Unclear: breath back per turn (I got 5, then 7, then 6 - Winded and what else? cond 8?). The print never says why.
+
+Bout 2 kick v Sonnet box
+- Plan: low kick first (Dead Leg makes Head Kick cheaper and Superman Punch cost 1), Teep to push him out, keep 1 breath for Lean Back. Lean Back stopped a Jab and an Overhand cleanly: each time his WHOLE turn ended (he had 4+ breath and cards left). One 1-breath answer card erased most of a boxer's turn twice. That is the strongest defensive thing I saw.
+- R1 T1: "You cannot answer this one" (Uppercut while I was Winded) also took away my COVER - I was not asked at all. The card text says "cannot answer"; I read that as answer cards only.
+- R2 T1: knocked down by Cross 4 (crit) + Uppercut 5 = 9 to the head. The print never shows "head damage this turn: 4 of 9" so I did not see the drop coming when I chose to cover the body hook instead of ... well, I had no head answer anyway. Knockdown cost: 2 breath, he lands on top, my kicks are dead cards underneath ("Nothing where you are now").
+- Second Wind at 5 breath = 10. Got up at the second try (he paid 3 to hold, 80%, it held; then he had 0 and could not hold again). 8 breath to stand up is brutal but the hold drains him to 0 so he cannot answer anything after.
+- Random "CLEAN HIT, half as hard again" decided the finish: I was exactly 1 short (Low Kick 1 + Superman 5 v his 7) and the Low Kick crit. Nothing printed tells the crit chance.
+- Dead Leg 3 on him: his steps still cost 1. What Dead Leg does to HIM beyond cheapening my Head Kick was never printed.
+- Round 2 he moved first (round 1 I did). Breath seemed to reset to 7 at the bell, Winded cleared. Not explained in help.
+- WIN by KO round 2. Two bouts, neither reached round 3.
+
+Bout 3 wres v Opus box
+- Plan: shoot at once. Single Leg (2) -> he paid 3 to resist hard and stopped it -> my perk gave 2 breath back and the card came back free -> he paid 3 again -> he had 1 breath and my Double Leg went through. A boxer at 7 breath cannot afford to stop a wrestler's chain: 6 of his breath for 0 of mine. On top: Deep Breath, Grind, Ground and Pound x2.
+- On top my standing cards change name and job (Lean on Him -> Grind, Body Blows -> Ground and Pound 4, Sprawl -> Sit Heavy, Snap Down -> Pass, Double Leg -> Power Pass, Mat Return = insurance). The printed hand only shows the form for where I am NOW, so I could not plan "take him down, then X" before the takedown: I did not know Body Blows would become Ground and Pound until I was on top.
+- Opus's boxer was the best opponent so far FROM THE BOTTOM: elbows (each makes getting up 1 cheaper), Punch from Below draws, Breathe Behind the Jab gave him +5 even when all his punches "landed on the guard: no damage" - covered punches still count as landed. Buck forced me to pay or lose the hold.
+- TWICE one answer card of his (Frame) stopped my hit AND ended my whole turn while I still had 5 and 8 breath. The second time cost me a sure finish (he was at 6, I had 10 breath). His 1-card hand said only "1 cards in hand"; Read Him earlier had shown Shell Up, this one was Slip/Frame. Lesson: Read Him BEFORE the first hit, and play insurance (Mat Return) before the hit that can be stopped. A 75% stop that also ends the turn is the swingiest rule in the game.
+- Holding him down is pointless when he has breath left to try again: he had 7 breath, a get-up cost 2, my hold costs 3. The print gave me his breath, so I let him up and kept mine. Good decision point.
+- Breath seems to go to 7 at each bell, so breath kept at the end of a round's last turn only pays for defence in that one turn. Not said anywhere.
+- Unclear: "Deep Breath ... you cannot attack with the next card" - a warning line did tell me when it would lock my turn. Good.
+- Crits ("CLEAN HIT") came on 7 of about 30 hits I watched this bout. No chance is printed.
+- WIN by KO round 2 (he was at 3 with 0 breath and 0 cards; nothing could stop the last Ground and Pound). 3-0.
+
+Bout 4 kick v Haiku (rematch, sides swapped: he is the boxer?)
+- Haiku's boxer now played the boxer's real turn: Shoulder Feint (I stayed still to save 1 breath) -> the next punch could not be covered either -> Cross 3 + Uppercut 4 + Lead Hook 3 = 10 to the head = KNOCKDOWN. The print during his turn never showed the running head total (7 of 9) when I chose to cover the third punch; I did the sum myself.
+- Underneath as a kickboxer my whole hand was dead ("Only on the feet") except Second Wind: I had ONE legal option (End turn) in a turn. Get up cost me 4 breath, he paid 1 to hold (50%) and it held. 4 of mine for 1 of his is the worst trade in the game. A turn with one legal option happened twice this bout.
+- "Push Him Off" (Teep underneath, 1 breath) is a cheap way up - but I only learned it existed when it was dealt to me while down.
+- The bell saved me: round 2 starts on the feet with 7 breath whatever I had. Lost round 1 8-10 (knockdown).
+- R2: Lean Back on his Jab (after paying 1 to react to the feint) ended his turn with 7 breath unspent AND his whole hand thrown away (0 cards -> no answers on my turn). Then Switch Stance free Roundhouse 4, Roundhouse 3, Head Kick 6 (2 breath with Dead Leg 3), Superman Punch 4 = knockdown of my own. 17 damage for 7 breath.
+- After my knockdown I sat on top as a kickboxer with a dead hand again (Teep: "nobody to push off", kicks "only on the feet"). "Let him up" (free) was the right move and the print offered it. Good.
+- Read Him before the finish showed High Guard + Slip: Slip cannot stop a kick, so Head Kick (4 through High Guard) + Question Mark Kick was sure. Read Him is worth 1 breath every time a finish is near.
+- Dead Leg stops at 3. Never printed. He got "3 breath back" at Dead Leg 3 once and 5 / 6 other times - no reason printed.
+- WIN by KO round 2. 4-0.
+
+Bout 5 box v Sonnet (rematch)
+- I moved first. Step in, Shoulder Feint (he paid 1), Uppercut 5 (his Lean Back "comes too late" - the 25%), Lead Hook 3, Breathe Behind the Jab +3, Cross 3 = 11 to the head = KNOCKDOWN on my first turn, before he had played a card.
+- He got up (4 breath; my 1-breath hold failed at 50%), low kick, Superman Punch -> my Slip stopped it clean: his turn over AND my first punch free AND Overhand "sure crit after a clean Slip" = a free 6. One answer card gave me about 9 breath of value.
+- Turn 2: free Overhand 6, Body Hook 3, Jab 2, Jab 1 = 9 to the head = SECOND knockdown, Knee to the Ribs 5. He was at 8 after two of my turns.
+- He escaped with Push Him Off (1 breath, no roll I could contest: I had 0 breath) + Switch Stance free Head Kick 7 + Teep. The kickboxer's one good turn.
+- Turn 3: Jab, Jab (draws Read Him, Overhand), Cross, Breathe +4, Overhand. KO in ROUND 1. He had 0 breath for my last two turns: a man at 0 breath is a punching bag - no cover, no answer.
+- The boxer with first move decides the bout. Both my boxer bouts ended in round 1; all three boxers I faced knocked me down in their first full turn.
+- Teep's "next attack costs 1 more" showed on BOTH Jabs and the Cross in my hand until I threw one. Fine once seen, but I thought all three would cost more.
+- 5-0.
+
+Bout 6 box v Opus wres (rematch)
+- I moved first: Deep Breath, Shoulder Feint (he did not react), step in, Liver Shot 3, Jab (covered: 0), step out, Overhand 5. 8 damage, 2 breath left.
+- His first shot: I went down on purpose (resisting costs 3 for 70% and hands him 2 breath + a free second shot). On the ground his Ground and Pound is 5-7 a hit for 2 breath. My Frame "comes too late" (the 25%).
+- Escaped the way Opus had shown me in bout 3: Elbow, Elbow, Hook to the Ribs, Elbow, Breathe +5, Punch, free Elbow -> Get up for 1 breath; his Sit Heavy "comes too late". He took me down again next turn for 1 breath (Level Change) and bought Second Wind + Mat Return ("waits for you to get up": I stayed down and punched instead - a real decision the print let me make because Read Him showed his hand).
+- Lost round 1 9-10 with damage 22 v 23 - one point. The print told me the damage only AFTER the bell; "time on top" is not shown at all during a round, so I could not tell I was behind.
+- R2: he shot three times; I stopped all three (70%, 40%, 70%) and stood. Jab, Cross, Overhand: he was at 7, I was at 9.
+- His next turn: stopped the Double again, went down to the Single keeping 1 breath for Frame. He passed instead and stopped. I punched him to 2 from underneath and kept 7 breath.
+- THE END: he played Read Him, saw Frame + Shell Up, LET ME UP and shot again (takedown damage is to the body, my two answers are head-only). Smart. Then Ground and Pound: Shell Up took 3 off; second Ground and Pound for exactly my last 5: Frame "comes too late" (25%) -> KO. He was at 2 health. Cover would have left me at 1 unless it crit.
+- LOSS by KO round 2. Why: a wrestler on top hits 5-7 for 2 breath while my hits from underneath are 1; every exchange on the ground is 3:1 against the boxer. My three stopped takedowns cost me 7 breath and bought one standing turn. The bout was decided by two 25% rolls on the same card (Frame) - one each way would have changed it.
+- What I could not know: his chance to crit, which of his two 2-breath head attacks was the big one (I spent Shell Up on a 1-damage elbow in round 1 because "HEAD (2 breath)" was all I got while his hand list still showed both cards).
+- FINAL: 5 wins 1 loss, all six bouts ended by knockout, none reached round 3.

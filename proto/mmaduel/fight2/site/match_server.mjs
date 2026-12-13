@@ -89,7 +89,7 @@ function say(s, w, o) {
   const f = s.f[w], src = u => ['hand', 'disc', 'pile'].map(k => f[k].find(c => c.u === u)).find(Boolean), at = where(s, w), p = s.pend;
   if (o.k === 'card') { const c = src(o.u), x = card(s, w, c, true); return `Play ${x.name}, ${x.breath} breath: ${x.does}${x.now ? ` [now: ${x.now}]` : ''}${x.warning ? ` WARNING: ${x.warning}` : ''}`; }
   if (o.k === 'answer') { const c = src(o.u); return `Answer with ${N(c.id, at)}${c.up ? '+' : ''}, ${cost(s, w, c)} breath: ${says(TEXT[c.id], at)}`; }
-  if (o.k === 'pick') { const c = src(o.u); return `${p.kind === 'throw' ? 'Throw away' : 'Take'} ${N(c.id, at)}${c.up ? '+' : ''}: ${says(TEXT[c.id], at)}`; }
+  if (o.k === 'pick') { const c = src(o.u), t = says(TEXT[c.id], at); return `${p.kind === 'throw' ? 'Throw away' : 'Take'} ${N(c.id, at)}${c.up ? '+' : ''}: ${t === '-' ? `nothing where you are now (on the feet: ${TEXT[c.id].feet})` : t}`; }
   if (o.k === 'done') return 'Done: draw as many as you threw away';
   if (o.k === 'pay') return p.buck ? `Ride it out, ${p.pay} breath: you keep your balance` : `React to the feint, ${p.pay} breath: you can still answer his next punch`;
   if (o.k === 'cover' || o.k === 'hard' || o.k === 'take') { const [cn, cs, hn, hs, tn] = coverSays(s);
@@ -115,7 +115,7 @@ export function view(M, w) {
     me: man(s, w, true), he: man(s, v, false), hand: f.hand.map(c => card(s, w, c, true)), log: lines };
   if (f.reading) out.hisHand = s.f[v].hand.map(c => card(s, v, c, false));
   if (mine && s.phase === 'answer') out.hisAttack = p.kind === 'feint' ? { what: p.buck ? 'He BUCKS under you' : 'He FAKES with the shoulder' } : { what: HINT[p.hint] || 'He attacks', hePaid: p.paid || 0, ...(know && p.card ? { card: N(p.card, where(s, v)) } : {}),
-    answerCardStops: `${stopPct(s, w)}% of the time${p.chain ? '' : ', and a clean stop ends his turn'}`, ...(p.hint === 'legs' ? { note: 'Any kick that starts low may go high: a head answer is allowed against it too.' } : {}) };
+    answerCardStops: `${stopPct(s, w)}% of the time${p.chain ? '' : ', and a clean stop ends his turn'}`, ...(p.hint === 'legs' ? { note: 'Any kick that starts low may go high: a card that answers a head KICK is allowed against it too.' } : {}) };
   out.options = o.map(x => ({ id: oid(x), say: say(s, w, x) }));
   if (s.over) out.over = { winner: s.over.w ? names[s.over.w] : null, youWon: s.over.w === w, how: HOW[s.over.how], round: s.over.round, total: s.over.total ? (w === 'A' ? s.over.total : [...s.over.total].reverse()) : null };
   else out.secondsLeft = Math.max(0, Math.round((LIMIT - (Date.now() - M.since)) / 1000));
@@ -152,7 +152,7 @@ One card at a time. Play a card, see what it does, play the next. Every turn you
 He answers. He can cover up for 1 breath: the hit is 1 softer, but your card still does what it does. An answer card stops it (${R.stop}%), and a clean stop ends your turn.
 His turn. You see where it is going and what he paid for it. Use an answer card, cover up, or take it and keep your breath.
 The ground. Guard, side, mount: every step up makes ground hits 1 harder. Getting up costs ${R.getup} breath, ${R.getup + R.worse} from a worse place than guard, and he can try to hold you down. Underneath, your cards change: short elbows make room and bring that price down.
-Winning. Empty his health (${R.health}), make him tap, or win the rounds (${R.rounds} rounds of ${R.turns} turns each). Hold cards tighten the Lock: at ${R.lock} he taps out. He can pull free of a hold for breath; the Lock slips 1 a turn and is gone when the men stand up or the bell rings. A round goes to the man who did more damage and spent more time on top. ${R.kd} or more to the head in one turn drops a man.
+Winning. Empty his health (${R.health}), make him tap, or win the rounds (${R.rounds} rounds of ${R.turns} turns each). Hold cards tighten the Lock: at ${R.lock} he taps out. He can pull free of a hold for breath; the Lock slips 1 a turn and is gone when the men stand up or the bell rings. A round goes to the man who did more damage and spent more time on top. On the feet, ${R.kd} or more to the head in one turn drops a man.
 `;
 
 // ---- the calls -----------------------------------------------------------------------------------------------------------

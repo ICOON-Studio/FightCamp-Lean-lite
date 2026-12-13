@@ -1,0 +1,40 @@
+HAIKU NOTES (player Haiku, FIGHT2LEAGUE2, 13 Dec)
+Bout 1 (f2): Haiku kick v Fable box, round 1.
+- Opening: Head Kick (5 breath, 6 to head) landed; then Superman Punch 1 breath (cheaper after a kick landed) knocked him down. Knockdown put me on top in guard.
+- On top: Deep Breath (0 breath, +3) then end turn kept 4 breath. He bucked (free) and went for head/body; I took hits on purpose to keep breath (cover-up 1 breath = 1 less damage: low value).
+- Printed state did not say: what "Lock" means for me on the ground; that Deep Breath lets you still play a card after (it does, but only non-attacks). 
+- LOST (KO round 1, turn 3). Mistake: I played Roundhouse (Winded 1 on him) then took his body hits to keep breath, and I did not count that his Liver Shot adds +2 per Winded on him. At 9 health I covered up and his hand held Liver Shot (6 to the body). I read his hand only once (Read Him) and then did not check it again before the last exchange.
+- Printed state gap: "Rhythm" on both men is never explained in the printed text I could see.
+- Lesson for the review: standing close, both men trade body and head; Winded stacks are the hidden clock; Check only stops kicks, so I had no answer to body punches.
+
+Bout 2 (f3): Haiku boxing v Opus BJJ, round 1 WON 10-8 (lost KO-free): took his takedown with Resist hard (3 breath, 70%), then on top used Fake the Pass (unanswerable hits), Straight Down, Hook from the Top, Breathe Behind the Jab (+1 per punch landed). He had Rubber Guard. Got swept to side control; read his hand (Hip Escape, Pull Guard) and punched from below until he ran out of breath. Round 2 WON on damage too (he went to 4 health) - LOST by submission in round 2.
+- Lock: his Lock on me went 2 -> 3 -> 5 -> 6. Pull free (4 breath) stopped the Armbar but then he played Arm Triangle (free) and Lock +2 to 6 = tapped. The printed state showed the Arm Triangle only in his hand list after I read it (Read Him), never as a warning.
+- Gap: the Lock never says how far from a tap a single free card takes you. I had no way to see the free card's Lock jump before choosing Pull free (4 breath) vs keep breath.
+- Gap: "Get up" was absent from my options at Lock 5 and appeared only at 8 breath (cost, not the Lock, decided it).
+- Gap: a card's breath cost changed mid-turn (Lead Hook 2 -> 1) with no visible cause.
+
+Bout 3 (f5): Haiku WRESTLING v Sonnet BOXING. WON by KO round 2 (round 1 won 10-8, 33 to 11 damage).
+- Plan: Level Change (free, draws a card, cheaper shot), Single Leg (1 breath, takedown, he resisted hard then I landed on top), then ground and pound / knee slice to mount / elbow from mount; Sit Heavy stopped his get-up in round 2 (answer card for the get-up is the key ground tool). Heavy Hips (power on top) was worth it.
+- He ran out of breath on the ground; his punches cannot reach a man on top in guard.
+- Gap: the ground numbers update (G&P 4 -> 5 -> 6 -> 7 with place above guard) but nothing says how many places the bout has; I counted from the names.
+- Gap: "Second Wind" is once a fight and shows +1 to +4 depending on breath; no line says when it is best. I kept it and never used it.
+
+Bout 4 (f8): Haiku boxing v Fable kickboxing (rematch). WON round 1 10-8, LOST round 2 by KO (I was at 0 health; he won by QMK 5 to the head).
+- Plan: Read Him early (his hand: Roundhouse, Teep, Low Kick x2, Head Kick 5, Deep Breath). Jab-Cross, step in, Uppercut, Lead Hook knocked him down; I held him down with Hold him down / Hammer Fist / Elbow on top.
+- Round 2: I took his low kicks on purpose (keep breath). Each low kick added a Dead Leg on me; with 3 Dead Legs his Head Kick cost fell. Then Head Kick 6, Superman punch 4 knocked me down, Hook to the Liver 5 on him, then I answered his head attacks with High Guard and was out of breath.
+- Gap: the printed text says "Any kick that starts low may go high" but I could not see how much health a go-high kick would cost before choosing; at 5 health my choices were blind.
+- Gap: Dead Leg is shown on me ("Dead Leg 3") but nothing says it lowers HIS head kick cost. I only learned that from the card text on his side.
+- Gap: Check (answer, 1 breath, stops low/body kick) was never in my hand in this bout; I had no leg answer.
+
+Bout 5 (f9): Haiku BJJ v Opus boxing (rematch of f3's pairing, Opus now the boxer). LOST by KO round 2.
+- Round 1 (8-10 for him, 0 damage from me): Read Him, step in, Clinch Squeeze was stopped; Trip took him down into my guard (his Trip stop pulled me). Lock 2 -> 3 (Post and Frame answer) but I could not reach Armbar (3 breath) with 1-3 breath. My deck had no punches; he out-punched me from range (Jab, Cross, Uppercut, Rib shots).
+- Patience threw away cards that were not dead: I misread the option numbers twice (threw away Armbar and Angle by mistake) - the list renumbers after each throw; the game does not warn you.
+- Round 2: he stayed in front with Jab / Cross / Lead Hook and knocked me down twice; I used cover up on every head hit (1 breath, 1 less damage) and it was not enough.
+- Gap: Patience's option list changes after every throw without a stable id. A pick should show the same id for a card.
+- Gap: Pull Guard (answer, only when he shoots or ties up) sat in my hand all round, never triggered.
+- Gap: printed "Winded" on me never explained that it adds to his Liver Shot / Knee to the Ribs.
+
+Bout 6 (f11): Haiku boxing v Sonnet wrestling (rematch). LOST round 1 (8-10: I resisted two shots, the second failed; he ground and pounded 4+4 from mount) and LOST round 2 by body shot at 3 health after I threw a Cross 5, Uppercut knockdown, Knee to the Ribs and Overhand (he went 7 -> 3 breath-starved).
+- Result summary: round 1 WON 10-8 vs Fable, KO r2 vs Sonnet (f5 win), lost 4 others. Record 1-5.
+- Late gap: at 3 health every answer costs the same 1 breath and none stop a body shot; the printed state does not total what the next body shot does.
+- Late gap: "Rounds so far" shows only points like 8-10, not who has which rounds, so I never knew the round count and whether round 2 was decisive.

@@ -1,0 +1,47 @@
+FIGHT2LEAGUE2 - Sonnet notes
+
+RULE FOR ME: never chain two moves in one command (option numbers move).
+
+Bout 1: me BJJ v Opus Kickboxing. WON by submission, round 2 turn 1.
+- Plan: step in, Trip (stopped = Pull Guard free), then drain his breath with Squeeze and finish with Triangle while he cannot pay to pull free. Spider keeps the Lock between turns.
+- What beat me in round 1: Question Mark Kick through my Hip Escape (I answered a legs kick, it went high: 9 and a knockdown).
+- Clarity: option numbers change after every card, so a queued second move can hit END TURN (it did, r1 t2: 'Deep Breath' then option 4 was End turn).
+- Clarity r1 t2: log said 'You draw Armbar' but no Armbar was in the printed hand.
+- Clarity: 'Switch the Attack' list shows Pull Guard with '-' as its text.
+- Clarity: 'He goes for your LEGS' can be a head kick; answering legs gives no warning of the cost beyond one line.
+- Clarity: the reply to a knockdown did not say the breath rule; it said 'You lose 2 breath'.
+
+Bout 2: me Boxer v Fable Kickboxing. LOST by KO, round 2 turn 1 (his turn). Round 1 9-10.
+- Plan: Read Him, then punch when his answer cards are gone: Body Hook (body, Lean Back cannot stop it) then Uppercut (unanswerable on a winded man). Knocked him down in r2.
+- What lost it: at 7 health I paid my last 3 breath to Hold him down; he got up anyway with a second try and had breath left for two hits. I should have kept Slip breath.
+- Clarity: 'He tries to GET UP' did not say he could try again after being held, nor that the hold leaves me open to the rest of his turn.
+- Clarity: 'He is told LEGS' (Question Mark Kick) is only learnt from Read Him; a new player is just punished for answering legs.
+- Clarity: the legs-attack text says a head answer is allowed, but with Slip in hand no such option was listed (bout 2 r1 t3).
+- Again: option numbers change after each card; a second 'act 1' played Overhand instead of Step in.
+
+Bout 3: me Boxer v Haiku Wrestling. LOST by KO, round 2. Round 1 8-10.
+- Plan: mid range overhand (landed crit for 6), stay long. He still closed in one turn: Level Change + step + shoot.
+- What beat me: once on the ground a Boxer has no way to stop passes or get up reliably: side, then mount, ground and pound 5-7 a time.
+- Get Up: Buck did nothing (he paid 1). Sit Heavy ended my turn outright on a get up (I had paid breath and Elbows for it).
+- Clarity: a Frame answer 'comes too late' against Ground and Pound with no warning on the option that it could.
+- Clarity: all cards showed cost 0 after a clean Frame ('first punch next turn is free'), but only the first one used was free.
+
+Bout 4: me Kickboxer v Opus BJJ. LOST by submission, round 2 (round 1 9-10 on 1 point of damage).
+- Plan: stay out, Low Kick (dead leg never heals), Roundhouses once his one Hip Escape is spent, Teep to long range. Took him to 26 in one turn without reply.
+- What beat me: one takedown try, stopped (95%), still put me in his guard via Pull Guard with Lock 2; then Triangle, free Armbar, Squeeze: 2 to 6 in one go. Pulling free was the thing that opened the free Armbar.
+- Clarity: stopping a takedown 95% of the time and still landing on the ground with Lock 2 is the worst surprise in the game; the resist options say 'stay on your feet' and I did not stay on my feet.
+- Clarity: 'He goes for a HOLD' does not name it, how much Lock it adds, or that defending it unlocks a free follow-up.
+- Clarity: 'Hip Escape comes too late' says nothing about why.
+
+Bout 5: me Kickboxer v Fable Boxer. LOST by KO, round 1.
+- Plan: cheap Low Kick, then Superman Punch at cost 1, Teep him out.
+- What beat me: a clean Slip on my Superman Punch ended my turn and left me on 2 breath; his next turn was Overhand, hooks, jabs, knockdown and knee: 25 to 8 with no defence, then 8 to 0 the turn after.
+- Good: Switch Stance + Head Kick (dead leg discount) landed 7.
+- Clarity: 'Lean Back comes too late' (25% fail) reads as a timing mistake of mine; it is a dice roll.
+- Clarity: starting a turn with no breath and no answer card means watching 6 actions with nothing to press.
+
+Bout 6: me Wrestler v Haiku Boxer. WON by body shot, round 2 (round 1 10-8).
+- Plan: Level Change + Single Leg (free retry) to drain the resist breath, then Double Leg; on top: Ground and Pound, Second Wind, passes to mount (G&P 7 from mount).
+- Once he was at 0 breath he had no choices at all: Ground and Pound twice with nothing to answer.
+- Clarity: 'Come Up' cards end on top but give no damage; 'Mat Return' text in hand changes from 'goes straight down again' to 'Slam: takedown...' depending on where the men are.
+- Clarity: 7 to the head after 4 the same turn (11) on the ground did not drop him; the rules line says 9 or more in a turn drops a man.

@@ -1,0 +1,136 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Fable 10/10 fight screen</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#0b111b;color:#e9eef6;font-family:Bahnschrift,'Segoe UI',Arial,sans-serif;position:relative}
+.scene{position:absolute;left:0;top:0;width:1920px;height:664px;overflow:hidden;background:linear-gradient(#141c2b 0,#1b2740 46%,#22314f 46%,#1a2438 100%)}
+.crowd{position:absolute;left:0;top:0;width:1920px;height:306px;background:repeating-linear-gradient(90deg,#182236 0 22px,#1d2942 22px 44px);opacity:.55}
+.fence{position:absolute;left:200px;top:150px;width:1520px;height:330px;border:6px solid #3a4763;border-bottom:none;background:repeating-linear-gradient(45deg,transparent 0 13px,#33405c 13px 15px),repeating-linear-gradient(-45deg,transparent 0 13px,#33405c 13px 15px)}
+.post{position:absolute;top:140px;width:26px;height:350px;background:#4a5876}
+.floor{position:absolute;left:120px;top:470px;width:1680px;height:320px;border-radius:50%;background:#c9cfd9;border:8px solid #8e98aa}
+.ring2{position:absolute;left:560px;top:540px;width:800px;height:150px;border-radius:50%;border:5px solid #9aa4b6}
+.men{position:absolute;left:470px;top:-108px;width:1010px;height:1010px}
+.pan{position:absolute;background:#141d2e;border:2px solid #2b3852}
+.h{font-size:15px;letter-spacing:1.5px;color:#8fa0bd;text-transform:uppercase;font-weight:600}
+.name{font-size:34px;font-weight:700;line-height:36px}
+.sty{font-size:19px;color:#9fb0cc;font-weight:400;margin-left:10px}
+.bar{height:30px;background:#27324a;position:relative;margin-top:8px}
+.bar i{position:absolute;left:0;top:0;bottom:0;display:block}
+.bar b{position:absolute;left:10px;top:2px;font-size:22px}
+.pips{display:flex;gap:5px;margin-top:9px;align-items:center}
+.pip{width:27px;height:19px;background:#27324a}
+.pip.on{background:#3fbf7f}
+.pip.nx{background:none;border:2px dashed #3fbf7f}
+.small{font-size:17px;color:#b7c4da}
+.chip{display:inline-block;font-size:17px;padding:3px 10px;margin:8px 6px 0 0;background:#24304a;border-left:5px solid #f0b429}
+.red{color:#ff7a6e}.blue{color:#6ea8ff}.grn{color:#55d695}.amb{color:#f6c453}.dim{color:#8696b1}
+.tag{position:absolute;background:#141d2e;border:2px solid #f0b429;padding:9px 13px}
+.tag .big{font-size:30px;font-weight:700}
+.seg{display:flex;gap:4px;margin-top:6px}
+.seg span{width:23px;height:16px;background:#27324a}
+.seg span.f{background:#e2574c}.seg span.w{background:repeating-linear-gradient(45deg,#f0b429 0 5px,#141d2e 5px 9px)}
+.line{position:absolute;height:3px;background:#f0b429;transform-origin:left center}
+.target{position:absolute;width:104px;height:104px;border-radius:50%;border:6px solid #f0b429}
+table{border-collapse:collapse;font-size:19px}td{padding:2px 12px 2px 0}
+.opt{position:absolute;top:70px;width:296px;height:300px;background:#18233a;border:2px solid #32415f}
+.opt .t{font-size:30px;font-weight:700;padding:12px 16px 0}
+.opt .c{position:absolute;right:12px;top:10px;width:46px;height:46px;border-radius:50%;background:#1d5a40;border:3px solid #3fbf7f;text-align:center;font-size:27px;font-weight:700;line-height:39px}
+.opt .d{font-size:16px;color:#9fb0cc;padding:2px 16px 6px;height:46px}
+.opt .r{margin:0 16px;border-top:2px solid #2b3852;padding:6px 0;font-size:18px;display:flex;justify-content:space-between;white-space:nowrap}
+.opt .f{position:absolute;left:0;right:0;bottom:0;padding:8px 16px;font-size:17px;background:#101827;white-space:nowrap}
+.opt.best{border-color:#3fbf7f;border-width:4px}
+.opt.off{opacity:.55}
+.key{position:absolute;left:14px;top:-17px;background:#32415f;font-size:17px;padding:3px 9px;font-weight:700}
+.new{position:absolute;right:66px;top:16px;background:#f0b429;color:#141d2e;font-size:15px;font-weight:700;padding:2px 8px}
+.rng{display:flex;height:100%}
+.rng div{flex:1;text-align:center;font-size:18px;padding-top:5px;border-right:2px solid #2b3852;color:#8696b1}
+.rng div.on{background:#f0b429;color:#141d2e;font-weight:700}
+.rng small{display:block;font-size:14px}
+.row{display:flex;gap:8px}.mini{flex:0 0 auto;width:150px;min-height:66px;background:#18233a;border:2px solid #32415f;font-size:15px;padding:6px 9px;line-height:18px}td{white-space:nowrap}
+.mini b{display:block;font-size:17px}
+</style></head><body>
+<div class="scene">
+ <div class="crowd"></div><div class="fence"></div><div class="post" style="left:190px"></div><div class="post" style="left:1704px"></div>
+ <div class="floor"></div><div class="ring2"></div>
+ <img class="men" src="../../../../proto/mmaduel/web/img/men_mma/anim/blue_body_hook_landed_4.webp">
+
+ <div class="pan" style="left:24px;top:16px;width:516px;height:176px;padding:12px 18px;border-left:8px solid #e2574c">
+  <div class="name red">YOU<span class="sty">Kickboxer</span></div>
+  <div class="bar"><i style="width:44%;background:#e2574c"></i><b>16 of 36</b></div>
+  <div class="pips"><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip nx"></span><span class="pip nx"></span><span class="pip nx"></span><span class="pip nx"></span><span class="pip"></span>
+   <span class="small" style="margin-left:8px;white-space:nowrap">Breath <b class="grn">5</b>, +4 next</span></div>
+  <span class="chip" style="border-color:#55d695">Second Wind ready: breath x2, once</span>
+ </div>
+
+ <div class="pan" style="right:24px;top:16px;width:516px;height:176px;padding:12px 18px;border-right:8px solid #3d7fe0;text-align:right;white-space:nowrap">
+  <div class="name blue"><span class="sty" style="margin:0 10px 0 0">Boxer</span>SONNET</div>
+  <div class="bar"><i style="width:19%;background:#3d7fe0;left:auto;right:0"></i><b style="left:auto;right:10px">7 of 36</b></div>
+  <div class="pips" style="justify-content:flex-end"><span class="small" style="margin-right:8px">3 cards &nbsp; Breath <b class="grn">3</b> left</span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span></div>
+  <span class="chip" style="margin-right:0">Dead Leg 3: Head Kick costs 2</span> <span class="chip" style="margin-right:0">Rhythm 1</span>
+ </div>
+
+ <div class="pan" style="left:560px;top:16px;width:800px;height:92px;padding:9px 18px;display:flex;gap:20px;align-items:center">
+  <div style="white-space:nowrap"><div class="h">Round 2 of 3</div><div style="font-size:28px;font-weight:700" class="blue">HIS TURN 1</div></div>
+  <div style="display:flex;gap:6px"><span style="width:34px;height:28px;background:#3d7fe0;border:3px solid #fff"></span><span style="width:34px;height:28px;background:#5a2a27"></span><span style="width:34px;height:28px;background:#223556"></span><span style="width:34px;height:28px;background:#5a2a27"></span><span style="width:34px;height:28px;background:#223556"></span><span style="width:34px;height:28px;background:#5a2a27"></span></div>
+  <table><tr><td class="dim">Round 1</td><td class="red"><b>YOURS 10-9</b></td></tr><tr><td class="dim">Round 2</td><td>damage <b class="red">0</b>-<b class="blue">4</b>, top 0-0: <span class="blue">his</span></td></tr></table>
+ </div>
+
+ <div class="tag" style="left:470px;top:210px;width:296px">
+  <div class="h amb">Your head, this turn</div>
+  <div><span class="big amb">4</span><span style="font-size:21px"> of 9 &nbsp; 5 more: you drop</span></div>
+  <div class="seg"><span class="f"></span><span class="f"></span><span class="f"></span><span class="f"></span><span class="w"></span><span class="w"></span><span class="w"></span><span class="w"></span><span class="w"></span></div>
+  <div class="small" style="margin-top:5px">Striped = his Uppercut, if he has it</div>
+ </div>
+
+ <div class="target" style="left:816px;top:288px"></div>
+ <div class="line" style="left:918px;top:340px;width:372px;transform:rotate(-9deg)"></div>
+ <div class="tag" style="left:1286px;top:214px;width:372px;background:#2a2210">
+  <div class="h amb">His attack</div>
+  <div class="big">YOUR BODY</div>
+  <div style="font-size:19px">He paid <b class="grn">2 breath</b>. It is one of:</div>
+  <div class="row" style="margin-top:8px"><span class="mini" style="width:164px"><b>Body Hook</b>2, you are Winded</span><span class="mini" style="width:164px"><b>Liver Shot</b>3, as his third punch</span></div>
+ </div>
+
+ <div class="pan" style="left:24px;top:446px;width:440px;height:204px;padding:10px 16px">
+  <div class="h">This turn so far</div>
+  <table style="margin-top:6px">
+   <tr><td class="blue">Read Him</td><td class="dim">he sees your hand</td></tr>
+   <tr><td class="blue">Cross</td><td><b class="red">4</b> to the head, <span class="amb">clean hit</span></td></tr>
+   <tr><td class="blue">Deep Breath</td><td class="dim">+3 breath</td></tr>
+   <tr><td class="blue">Step in</td><td class="dim">close range</td></tr>
+  </table>
+  <div class="small" style="margin-top:8px">Clean hit: 1 strike in 5, half as hard again</div>
+ </div>
+
+ <div class="pan" style="left:660px;top:598px;width:600px;height:52px"><div class="rng"><div>LONG<small>teep, superman punch</small></div><div>MID<small>kicks, jab, cross</small></div><div class="on" style="border:none">CLOSE<small>hooks, uppercut, knee</small></div></div></div>
+
+ <div class="pan" style="right:24px;top:446px;width:500px;height:204px;padding:10px 16px">
+  <div class="h">After this he has 3 breath. It pays for</div>
+  <div class="row" style="margin-top:9px"><span class="mini" style="border-color:#f0b429;width:176px"><b class="amb">Uppercut, 3</b>5 to the head. No answer if you are Winded</span><span class="mini" style="width:132px"><b>Lead Hook, 2</b>3 to the head</span><span class="mini" style="width:132px"><b>Jab, 1</b>1, he draws</span></div>
+  <div class="small" style="margin-top:10px">You saw <b>Uppercut</b> and <b>Lead Hook</b> in his hand last turn.</div>
+ </div>
+</div>
+
+<div class="pan" style="left:24px;top:680px;width:1256px;height:386px;border-color:#f0b429">
+ <div style="padding:12px 18px;font-size:27px;font-weight:700">YOUR ANSWER <span class="small" style="font-weight:400;margin-left:14px">You have 5 breath. What you spend here you do not have for your kicks.</span></div>
+ <div class="opt off" style="left:16px"><span class="key">1</span><div class="t">Check</div><div class="c">1</div><div class="d">Your answer card: stops a low or body KICK.</div>
+  <div class="r"><span>Against a punch</span><b class="dim">nothing</b></div>
+  <div class="f amb">Grey: a boxer throws no kicks</div></div>
+ <div class="opt" style="left:326px"><span class="key">2</span><div class="t">Cover up</div><div class="c">1</div><div class="d">1 off the hit. His card still does the rest.</div>
+  <div class="r"><span>You take</span><b>1 to 2</b></div><div class="r"><span>Winded</span><b class="amb">if Body Hook</b></div><div class="r"><span>Then Uppercut 5</span><b class="red">head 9: DOWN</b></div>
+  <div class="f">After: health 9, breath 2, DOWN</div></div>
+ <div class="opt best" style="left:636px"><span class="key">3</span><div class="t">Give ground <span style="background:#f0b429;color:#141d2e;font-size:14px;padding:2px 7px;vertical-align:middle">NEW</span></div><div class="c">2</div><div class="d">No card needed. Take it and end one range back.</div>
+  <div class="r"><span>You take</span><b>2 to 3</b></div><div class="r"><span>Range after</span><b class="grn">MID: no Uppercut</b></div><div class="r"><span>To reach you</span><b>he pays 1 of his 3</b></div>
+  <div class="f grn">After: health 13, breath 3, standing</div></div>
+ <div class="opt" style="left:946px"><span class="key">4</span><div class="t">Take it</div><div class="c" style="background:#27324a;border-color:#5b6b8a">0</div><div class="d">Keep all 5 breath.</div>
+  <div class="r"><span>You take</span><b>2 to 3</b></div><div class="r"><span>Winded</span><b class="amb">if Body Hook</b></div><div class="r"><span>Then Uppercut 5</span><b class="red">head 9: DOWN</b></div>
+  <div class="f">After: health 8, breath 3, DOWN</div></div>
+</div>
+
+<div class="pan" style="left:1296px;top:680px;width:600px;height:386px;padding:12px 16px">
+ <div style="font-size:27px;font-weight:700">YOUR TURN NEXT <span class="small" style="font-weight:400;margin-left:8px">if you stay on your feet</span></div>
+ <div class="small" style="margin:8px 0 10px">Breath 3 + 4 = <b class="grn">7</b>. He is at <b class="blue">7</b> health. The two green cards finish him for 2 breath.</div>
+ <div class="row"><span class="mini" style="width:180px;height:92px;border-color:#3fbf7f"><b>Low Kick, 1</b>1 to the legs. Superman Punch then costs 1</span><span class="mini" style="width:180px;height:92px;border-color:#3fbf7f"><b>Superman Punch, 1</b>5 to the head after a kick</span><span class="mini" style="width:180px;height:92px"><b>Question Mark Kick, 3</b>6 to the head. He is told LEGS</span></div>
+ <div class="row" style="margin-top:8px"><span class="mini" style="width:180px"><b>Roundhouse, 3</b>4 to the body</span><span class="mini" style="width:180px"><b>Read Him, 1</b>see his hand</span><span class="mini" style="width:180px"><b>Second Wind, 0</b>breath x2, once</span></div>
+ <div class="small" style="margin-top:12px;border-top:2px solid #2b3852;padding-top:10px"><b class="amb">On your back</b> every kick here is dead, and getting up costs 4 breath.</div>
+</div>
+</body></html>
