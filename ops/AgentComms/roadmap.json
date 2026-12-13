@@ -6040,34 +6040,34 @@
   ],
   "next": [
    {
-    "id": "BUILD624",
+    "id": "BUILD625",
     "who": "Claude",
-    "title": "The new .exe (v0.624.1): played through by Claude, then yours to try",
+    "title": "The new .exe (v0.625.1): nobody jumps any more, a low kick is felt; played through by Claude, then yours to try",
     "after": ""
    },
    {
-    "id": "PLAY39",
+    "id": "PLAY310",
     "who": "operator",
-    "title": "Play TEST 3.9 (the TRY button): the end-of-fight screen, his cards with damage and distance, Walk through it, no more beatings from mount",
+    "title": "Play TEST 3.10 (the TRY button): you see every hit, hold and change happen. The Wrestler is still too weak in it",
     "after": ""
    },
    {
     "id": "TAPRULE",
     "who": "Claude, then the laptop",
-    "title": "A submission must be earned: hurting the man who holds you loosens his grip (the laptop measures it now)",
+    "title": "A submission must be earned: holds that hurt, and at most 3 Lock in one turn (the laptop measures the pair; loosening the grip did not help)",
     "after": ""
    },
    {
-    "id": "HITFX2",
+    "id": "KICKREACH1",
     "who": "Claude",
-    "title": "TEST 3.10: nothing changes without being seen (built on the page: the phone check, a bout by hand, then your TRY button)",
-    "after": ""
+    "title": "The teep and the low kick stop a hand's width short of him: stand closer, and the man hit gives ground",
+    "after": "BUILD625"
    },
    {
-    "id": "VIDEO1",
+    "id": "LOOKROOM1",
     "who": "Claude",
-    "title": "Your video (an Unreal game in 3 days): what we can take from it, answered",
-    "after": ""
+    "title": "From your video: a look room - the cage and two men with sliders for light, haze and crowd, saved looks side by side for your eye",
+    "after": "CARDART2"
    },
    {
     "id": "CARDART2",
@@ -6079,13 +6079,13 @@
     "id": "CORNERPICK",
     "who": "Claude, then critics",
     "title": "Between rounds your corner offers three things and you pick one, with the judges' card",
-    "after": "HITFX2"
+    "after": ""
    },
    {
     "id": "PORT39",
     "who": "Claude or a console worker",
     "title": "The new screen and rules into the .exe, with moves that start and pause in 3D",
-    "after": "PLAY39"
+    "after": "PLAY310"
    },
    {
     "id": "WEAKEST",
@@ -6637,6 +6637,21 @@
   },
   "done_recently": [
    {
+    "title": "TEST 3.10 on your TRY button: every hit, hold and change is seen",
+    "who": "Claude",
+    "when": "S625"
+   },
+   {
+    "title": "The men no longer jump 20 to 60 cm at kicks and takedowns; a low kick is felt",
+    "who": "Claude",
+    "when": "S625"
+   },
+   {
+    "title": "Your video answered: react where he is hit, a look room, versions side by side",
+    "who": "Claude",
+    "when": "S625"
+   },
+   {
     "title": "The .exe: the camera stands still, the men flow into the ground and back, every hold is shown",
     "who": "Claude",
     "when": "S624"
@@ -6803,6 +6818,14 @@
   "map": {
    "done_earlier": [
     {
+     "text": ".exe: camera still, men flow",
+     "who": "claude"
+    },
+    {
+     "text": "25 holds shown on the ground",
+     "who": "claude"
+    },
+    {
      "text": "TEST 3.8: icons back, moves pause",
      "who": "claude"
     },
@@ -6849,23 +6872,23 @@
     {
      "text": ".exe v0.622.3: new layout + holo",
      "who": "claude"
-    },
-    {
-     "text": "Screen words ported (Arena)",
-     "who": "claude"
-    },
-    {
-     "text": "Ground picture stays on",
-     "who": "claude"
     }
    ],
    "done_session": [
     {
-     "text": ".exe: camera still, men flow",
+     "text": "TEST 3.10: effects on everything",
      "who": "claude"
     },
     {
-     "text": "25 holds shown on the ground",
+     "text": "Your video: what we take",
+     "who": "claude"
+    },
+    {
+     "text": "Men no longer jump at kicks",
+     "who": "claude"
+    },
+    {
+     "text": "A low kick is felt",
      "who": "claude"
     }
    ],
@@ -6924,6 +6947,10 @@
     },
     {
      "text": "Bench: the league's rule asks",
+     "who": "claude"
+    },
+    {
+     "text": "Build v0.625.1: play, then yours",
      "who": "claude"
     }
    ],
@@ -7081,14 +7108,6 @@
      "who": "claude"
     },
     {
-     "text": "His play: TEST 3.9",
-     "who": "operator"
-    },
-    {
-     "text": "Hit effects on the new fight",
-     "who": "claude"
-    },
-    {
      "text": "Corner choice between rounds",
      "who": "claude"
     },
@@ -7101,19 +7120,19 @@
      "who": "claude"
     },
     {
-     "text": "Build v0.624.1: play, then yours",
+     "text": "Your play: TEST 3.10",
      "who": "claude"
     },
     {
-     "text": "TEST 3.10: effects on everything",
+     "text": "Kicks reach him (teep, low)",
      "who": "claude"
     },
     {
-     "text": "Your video: what we take",
+     "text": "Look room with sliders",
      "who": "claude"
     }
    ],
-   "session": "S624",
+   "session": "S625",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [

@@ -39,6 +39,10 @@ static var circle_on: bool = not OS.get_cmdline_user_args().has("fp2nocircle")
 var p: Node = null            # Player2
 var _want_was := 0.0          # the distance asked for last frame (how fast it changes is how fast the bodies may follow)
 ## S611 (owner on a kick through the other man: "fix the fckin clipping"): a kick holds the pair at least at its own range
+## S625, filmed: a kick's hold that starts or ends and a takedown's new plan change the asked distance at once, and the bodies were let go as fast as
+## it changed: both men 20 to 63 cm in ONE picture at nearly every kick and takedown. Asked faster than this it is a jump: they walk it at HOLD_MPS.
+const JUMP_MPS := 4.0
+var _jumped := false
 const HOLD_MPS := 2.0   # S611: how fast the pair closes to a kick's range (a quick step in)
 var hold_g := 0.0
 var hold_until := -1.0
@@ -172,8 +176,14 @@ func follow(delta: float) -> void:
 	if dist < 0.01:
 		return
 	var axis := line / dist
-	var most := (maxf(absf(Gap.at(gap, p.t) - Gap.at(gap, p.t - delta)), absf(want - _want_was)) / delta + CATCH_MPS) * delta
-	if held:
+	var asked: float = absf(want - _want_was) / delta
+	if asked > JUMP_MPS:
+		_jumped = true
+		asked = 0.0
+	elif absf(want - dist) < 0.02:
+		_jumped = false
+	var most := (maxf(absf(Gap.at(gap, p.t) - Gap.at(gap, p.t - delta)) / delta, asked) + CATCH_MPS) * delta
+	if held or _jumped:
 		most = maxf(most, HOLD_MPS * delta)
 	_want_was = want
 	var err := clampf(want - dist, -most, most)

@@ -582,3 +582,26 @@ TEST 3.3 "it plays ok".
   open), one line when no card can be played. No glow; tooltips explain every label on a card.
 - BALANCE as measured (100 bouts a cell, both think): eleven of twelve cells 41-63 %; the level 4 BJJ man beats the Wrestler 79.
 - Documents: docs/fight2/CARDS_S618.md (every card), RUN_S618.md (the run), BALANCE_S618.md, TEST33_S619.md (the last changes).
+
+## Added S625: THE NEW FIGHT AS IT IS NOW (page TEST 3.10, .exe v0.625.1, 13 Dec) - where this and the S620 section disagree, this wins
+**A critic of the FIGHT reads only this section and the S620 one above; every older fight section is history.**
+Two versions exist. The PAGE has the newest rules and screen. The .EXE plays the two men in 3D, with TEST 3.7's rules (marked [page] = not in the .exe yet).
+- TURNS: a round ends after each man's 3 turns; the man who ended a round starts the next, so he acts twice over the bell.
+- ANSWERS: "resist hard" costs 2 breath. With no answer card: cover up (1 breath, 1 less damage) or [page] WALK THROUGH IT (free: the hit
+  lands in full and your next attack hits 1 harder for each, up to 3, until the bell).
+- CRITS: 10 % from the start, more with Technique; half as much damage again. A feint, a clean slip or a high kick makes the next one sure. The card shows the chance and the damage.
+- THE LOCK: 0 to 6, six is a tap. Only a hold he could have answered can bring the sixth point. Pulling free costs 2 breath + 1 for every 2 Lock. Standing
+  up clears it and costs more the tighter it is. The bell clears it.
+- STOPPED TRIP: if he holds Pull Guard and 1 breath he drops into his guard with Lock 1.
+- THE WRESTLER [page]: starts with a Jab and an Overhand in place of a second Double Leg and Single Leg; a strike to the head makes his next takedown that
+  turn 30 % harder to resist; after a stopped shot his next punch cannot be answered (no breath back).
+- UNDERNEATH [page]: 6 to the head in one turn and he shells up: the rest of that turn does half. The count starts on the ground.
+- THE SCREEN [page]: the cage fills the window. Each man: health, breath, what his head took this turn, his statuses (28, each an icon, shown only while on), our
+  small muscle figure lit by what he took. Top middle: the round, turns left, the range or the ground position, the Lock. His played cards stand on his
+  side, yours on yours; his attack opens large answers with price, chance and what it leaves you. Every change has an effect that travels from its cause
+  to what it changed. A whole end-of-fight screen: the numbers face to face, each man's best turn, one line on what decided it.
+- THE 3D [.exe]: punches, kicks, takedowns, passes, sweeps, 25 holds, knockdowns and the knockout are played; the camera stands still. Not yet: strikes
+  on the ground, the two men tied up in the clinch, some special moves (a stand-in plays); the teep and the low kick stop short of him.
+- BALANCE as measured (the laptop, 600 bouts a cell, both think): TEST 3.7's rules 2 of 24 cells outside 40-65 %. The page's newer rules 8 to 10: the Wrestler
+  wins 37 % (the Boxer beats him 74 to 82). The level 3 Kickboxer loses to the Boxer (25 to 33 %). 20 % of bouts end by tap.
+- KNOWN AND BEING WORKED ON: the BJJ man has no card that does damage, so he taps men at full health, and can go from Lock 2 to 6 in one turn against a man with no breath.

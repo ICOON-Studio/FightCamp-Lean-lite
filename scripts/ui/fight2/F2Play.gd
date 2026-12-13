@@ -21,6 +21,7 @@ const TAP_AT := 0.62         # how far into a hold its Lock number comes up
 const FENCE_M := 0.2         # PC3DGround's own room from the wire
 const LONG_S := 3.4          # a recording longer than this starts part-way in (the scissor sweep grips for 3 s first)
 const BODY_LATE_S := 0.05    # a body shot's glove sinks in a picture or two after the census' contact
+const THERE_M := 0.12   # a kick is on him when the foot is this near its furthest (he stands a little inside its reach)
 
 var ring = null              # F2Ring
 var pc = null                # PC3D
@@ -104,9 +105,7 @@ func _kick(b: Dictionary, falls: Array) -> void:
 	var on: float = _on_him(int(b.k), str(b.move), str(b.zone))
 	row.contact_s = on   # this kick's hit, its sound and the other man's answer come when the foot is on him
 	pc.stage.v2.queue([], pc.t, pc.t + PLAN_S)
-	hit_t = pc.fire(b) - (read - on)
-	pc._last_ct[int(b.k)] = hit_t
-	pc.fired[-1].ct = hit_t
+	hit_t = pc.fire(b)
 	for c in falls:
 		pc.fire(c)
 	await until(hit_t)
@@ -123,16 +122,25 @@ func _on_him(k: int, take: String, zone: String) -> float:
 	var bx: Dictionary = pc.stage.boxers[k]
 	var at: float = float(row.contact_s)
 	if zone != "LEGS" and (bx["ap"] as AnimationPlayer).has_animation(take):
-		var low: float = IdleMatch.pose_point(bx, take, float(row.start_s), "Hips").y * 0.95
-		var best := -9.0
-		var t := float(row.start_s)
-		while t <= float(row.contact_s) + 0.001:
-			for bone in Takes.PART[str(Takes.TAKES[take][1])]:
-				var p: Vector3 = IdleMatch.pose_point(bx, take, t, bone)
-				if p.y >= low and p.z > best + 0.01:
-					best = p.z
-					at = t
-			t += 1.0 / 60.0
+		# S625, filmed: he is hit when the foot GETS there, not when it has slid its furthest (it stays on him 3 to 5 pictures, creeping
+		# forward: the number came that much late). A kick to the head counts from the neck up; a take that never gets there from the hips.
+		var lows: Array = [IdleMatch.pose_point(bx, take, float(row.start_s), "Hips").y * 0.95]
+		if zone == "HEAD":
+			lows.push_front(IdleMatch.pose_point(bx, take, float(row.start_s), "Head").y * 0.92)
+		for low in lows:
+			var path: Array = []   # [t, how far forward] while it is high enough
+			var t := float(row.start_s)
+			while t <= float(row.contact_s) + 0.001:
+				for bone in Takes.PART[str(Takes.TAKES[take][1])]:
+					var p: Vector3 = IdleMatch.pose_point(bx, take, t, bone)
+					if p.y >= low:
+						path.append([t, p.z])
+				t += 1.0 / 60.0
+			if path.is_empty():
+				continue
+			var best: float = path.map(func(x): return x[1]).max()
+			at = float(path.filter(func(x): return x[1] >= best - THERE_M)[0][0])
+			break
 	_seen[key] = at
 	return at
 

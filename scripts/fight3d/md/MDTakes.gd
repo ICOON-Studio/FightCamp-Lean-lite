@@ -23,6 +23,11 @@ const STEP := 1.0 / 30.0
 ## at the punch's 0.15 s that was one picture. It has up to LEAD_IN_S before the contact.
 const JOIN_KICK := Vector2(0.09, 0.32)
 
+## LEGHIT1 (S625): the man a low kick lands on. He had no reaction at all (the sound only). Our own baked react_leg: the front foot is knocked back,
+## he catches himself and steps into his stance (the everyday answer to a leg kick, research/J57). Its library name react_hurt means "he is
+## down" to KnockdownLayers / KnockdownCount, so it plays under its own.
+const LEG_HIT := "md_leg_hit"
+
 static var rows: Dictionary = {}   # take -> {contact_s, start_s, length_s, reach_m, side (the kicking leg: Left / Right)}
 
 
@@ -32,6 +37,8 @@ static func load_into(stage: Node) -> Dictionary:
 		var bx: Dictionary = stage.boxers[i]
 		var ap: AnimationPlayer = bx["ap"]
 		var skel: Skeleton3D = bx["skel"]
+		if ap.has_animation("react_hurt") and not ap.has_animation(LEG_HIT):
+			ap.get_animation_library("").add_animation(LEG_HIT, ap.get_animation("react_hurt").duplicate())
 		for name in TAKES:
 			if ap.has_animation(name):
 				continue
@@ -124,9 +131,9 @@ static func play(stage: Node, tree: SceneTree, who: int, name: String, result: S
 		var rk := str(TAKES[name][2])
 		tree.create_timer(to_contact, false).timeout.connect(func():
 			FightSfx.landed("cross" if rk == "rear_hook" else "body_hook", big)
-			if rk == "":
-				return   # a leg kick: no leg-hit take yet (listed) - the sound only
-			var clip := BeatClips.react(rk, false, has, roll, big)
+			if rk == "" and not has.call(LEG_HIT):
+				return
+			var clip := LEG_HIT if rk == "" else BeatClips.react(rk, false, has, roll, big)
 			var pk := BeatClips.peak(clip)
 			if stage.v2 != null:
 				stage.v2._play(other, clip, maxf(0.0, pk - 0.07) if pk > 0.0 else 0.0, "reaction", true)

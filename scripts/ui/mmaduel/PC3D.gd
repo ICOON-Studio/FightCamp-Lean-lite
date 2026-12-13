@@ -435,7 +435,8 @@ func _fire(b: Dictionary) -> float:
 				_last_ct[k] = t + (dt0 if dt0 >= 0.0 else 0.3)
 			else:   # a method, not a lambda: the timer is dropped with this view (a freed screen never fires it)
 				get_tree().create_timer(wait, false).timeout.connect(_kick_go.bind(b.duplicate(), k))
-				_last_ct[k] = t + wait + 0.45   # the kick's contact after the step in (the takes' own contact is ~0.4 s)
+				var row: Dictionary = MDTakes.rows.get(str(b.move), {})   # the kick's contact after the step in: the take's own
+				_last_ct[k] = t + wait + (float(row.contact_s) - float(row.start_s) if not row.is_empty() else 0.45)
 			return float(_last_ct[k])
 		"takedown", "ground", "standup":
 			return ground.fire(b)

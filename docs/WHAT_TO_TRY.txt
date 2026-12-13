@@ -1,4 +1,11 @@
-FightCamp.exe v0.624.1 (13 Dec 2026) - what to try
+FightCamp.exe v0.625.1 (13 Dec 2026) - what to try
+
+NEW SINCE v0.624.1:
+A. NOBODY JUMPS. After a kick, and before a takedown, both men were moved 20 to 60 cm in a single picture. Now they walk in and step back.
+   Fight as the Kickboxer or the Wrestler and watch their feet.
+B. A LOW KICK IS FELT. The man hit loses his front leg for a moment, catches himself and steps back into his stance.
+C. A KICK LANDS WHEN THE FOOT IS ON HIM. The number, the sound and the fall came late (the head kick by up to 0.2 s).
+Known: the teep and the low kick still stop a hand's width short of him. That is next.
 
 YOUR WORDS ON THE LAST BUILD, AND WHAT CHANGED:
 1. "the camera shakes sometimes and it looks terrible": fight any bout and watch the background. It stands still while they hit, and
@@ -10,7 +17,7 @@ YOUR WORDS ON THE LAST BUILD, AND WHAT CHANGED:
 4. "i didnt eveen notice the lock on me": the Lock closes as a chain on the men, link by link, and flies up to its bar. Two steps from
    tapping, a red frame stands round the picture; one step from it, the frame beats.
 TELL ME: is there still a moment where a man jumps? Which one?
-STILL THE RULES OF TEST 3.7. The page (TRY button) has newer ones (TEST 3.9). You can still be tapped at full health: the fix for that
+STILL THE RULES OF TEST 3.7. The page (TRY button) has newer ones (TEST 3.10). You can still be tapped at full health: the fix for that
 (hurting the man who holds you loosens his grip) is being measured.
 
 THE GAME OPENS ON THE NEW FIGHT, and the two men PLAY it in the 3D cage.
@@ -24,7 +31,6 @@ What you will see that is NOT animated yet (the men hold their position and the 
  - the clinch: they stand close, they do not hold each other;
  - the overhand, the superman punch and the standing elbow are a rear hook; the flying knee is a short knee;
  - the single leg, the mat return and the trip all look like the double leg or the body lock throw;
- - a low kick lands but the man hit does not buckle.
 THE RULES ARE NOW TEST 3.7's (the first changes from the agents' leagues and the bench):
  - RESIST HARD costs 2 breath, not 3;
  - if he holds Pull Guard a stopped Trip still pulls you down, but it costs him 1 breath and starts at Lock 1 (was free, Lock 2);
