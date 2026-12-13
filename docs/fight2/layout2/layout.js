@@ -12,7 +12,8 @@ function card(c, i, n) {
 }
 window.draw = S => {
   document.body.innerHTML = `<div id="frame" class="${S.cls}"><div id="scene" style="background-image:url(${S.scene})"></div><div id="shade"></div>
-  ${plate('you', S.you)}${plate('him', S.him)}
+  <style>${HOLO.css}</style>${plate('you', S.you)}${plate('him', S.him)}
+  ${['you', 'him'].map(k => `<div class="holo ${k}">${HOLO[S[k].holo]}<ul>${S[k].parts.map(p => `<li class="${p[1]}">${p[0]}</li>`).join('')}</ul></div>`).join('')}
   <div id="round"><b>ROUND ${S.round}</b><small>of 3</small><span>turn ${S.turn} of 3</span>${S.places.map(p => `<i class="${p === S.place ? 'on' : ''}">${p}</i>`).join('')}</div>
   ${S.lock ? `<div id="lock"><span>${S.lock.who}</span><em>${pips(S.lock.n, 6)}</em><b>${S.lock.n}<small> of 6</small></b><u>${S.lock.say}</u></div>` : ''}
   <div id="sys"><button>Speed 1x</button><button>How it plays</button><button>Leave</button></div>

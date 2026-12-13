@@ -1,6 +1,6 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Layout 2: answer him on the ground</title><link rel="stylesheet" href="layout.css"><script src="layout.js"></script></head><body><script>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Layout 2: answer him on the ground</title><link rel="stylesheet" href="layout.css"><script src="holo.js"></script><script src="layout.js"></script></head><body><script>
 draw({ cls: 'ground', scene: 'scene_ground.jpg', round: 2, turn: 3, places: ['in guard', 'side control', 'mount', 'back'], place: 'side control',
-  you: { name: 'YOU', art: 'Wrestling', hp: 36, breath: 4, tags: ['Heavy Hips', 'Chain Wrestler'] }, him: { name: 'BLAKE', art: 'BJJ', hp: 32, breath: 6, tags: ['Rubber Guard', 'Spider'], hand: 2 },
+  you: { holo: 'c', parts: [['head 0 of 9', ''], ['body', ''], ['legs', '']], name: 'YOU', art: 'Wrestling', hp: 36, breath: 4, tags: ['Heavy Hips', 'Chain Wrestler'] }, him: { holo: 'c', parts: [['head', ''], ['body', ''], ['legs', '']], name: 'BLAKE', art: 'BJJ', hp: 32, breath: 6, tags: ['Rubber Guard', 'Spider'], hand: 2 },
   lock: { who: 'HIS LOCK ON YOU', n: 3, say: '3 more and you tap' },
   log: [['him', 'Blake plays Angle (1 breath).'], ['him', 'The Lock on you goes up to 3 of 6.'], ['him', 'He goes for a HOLD (3 breath).']],
   chainTitle: 'his turn', chain: [['Angle', 'Lock 2 to 3'], ['?  HOLD', 'waits for you', 's']], sum: '',

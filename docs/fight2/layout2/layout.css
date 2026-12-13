@@ -59,3 +59,10 @@ b, strong { font-weight: 700; } small { font-weight: 400; opacity: .7; }
 .card.live { border-top-color: #2fbf71; }
 #note { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); font-size: 13px; opacity: .45; letter-spacing: 1px; text-transform: uppercase; }
 .ground #note { top: 116px; }
+
+/* OUR HOLO (owner S622: "Yes, bring it back"): the muscle figure beside each man's bar, small, no glow; a lit part says what it is */
+.holo { position: absolute; top: 14px; display: flex; gap: 8px; align-items: flex-start; }
+.holo.you { left: 510px; } .holo.him { right: 510px; flex-direction: row-reverse; }
+.holo ul { list-style: none; margin-top: 8px; font-size: 15px; line-height: 21px; white-space: nowrap; text-shadow: 0 1px 2px #000; }
+.holo.him ul { text-align: right; } .holo li { opacity: .5; } .holo li.amber { color: #ff9a3c; opacity: 1; font-weight: 700; } .holo li.red { color: #ff3b30; opacity: 1; font-weight: 700; }
+#round { top: 20px; } .feet #note, .ground #note { display: none; }

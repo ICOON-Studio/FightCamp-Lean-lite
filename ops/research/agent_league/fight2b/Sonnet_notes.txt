@@ -1,0 +1,28 @@
+FIGHT2LEAGUE3 notes, player Sonnet
+BOUT 1 (vs Agy BJJ, I was Kickboxing) - LOSS by submission round 2 (after I led 10-9, 12 damage to 0 in R1; knockdown with Question Mark Kick).
+- Plan: Switch Stance -> free Head Kick; keep breath to resist takedowns; leave the ground at once; Low Kick dead leg; Teep to long range.
+- Beat me: BJJ Lock. Spider perk (no decay). Holds added Lock even when I "stopped" one: "You stop the Armbar ... Agy plays Armbar (free). Lock up to 5" - I was never asked about the free one. R2: Armbar 3 breath raised Lock 3->5 with NO answer prompt at all; then "Angle" (1 breath, looked like a setup card) added +1 and tapped me: no prompt, no warning, no counterplay.
+- State did not tell me: which of his cards can raise Lock without asking me; what Angle does; how much a hold will add; the price of pulling free in advance; whether his turn comes after mine or before (turn counter "3 of 3" reads as the round's end, it was not - R2 I went first).
+
+BOUT 3 (vs Opus Wrestling, I was Boxing) - LOSS by KO round 2 after winning round 1 10-9 (15-7 damage).
+- Plan: resist takedowns hard, when he is out of breath step in and chain punches (Every Third Punch); from underneath use free elbows to cheapen Get Up; Frame to end his turn.
+- Beat me: Single Leg returns free after a stop, Power Pass to mount, Ground and Pound 7 a time; 3 takedown attempts in one turn - stopping one does not end his turn.
+- Worked very well: Frame (clean stop ends his turn AND my punches went free), elbow chain making Get Up cost 3.
+- State did not tell me: that an answer card (Sit Heavy) can stop Get Up on top of the hold-down roll (menu only shows the roll); "Knee Slice" landed as an elbow when already in mount; breath carried over the bell is not explained (R2 started 7 after ending on 7; other bout ended 3 started 7).
+
+BOUT 5 (vs Agy Kickboxing, I was BJJ) - WIN by submission round 1, turn 2.
+- Plan: Hip Escape catches the low kick -> on top in guard with 10 breath; Patience to throw dead sweeps; Squeeze + Switch the Attack; Read Him to see he has no lock answer; Deep Breath then Armbar; next turn Angle (cannot be answered) then Armbar.
+- Answer for him: only pulling free (5 breath) - once. Nothing else could answer. Spider means no decay between my turns. Kickboxer had no way to stand (lock stays while on the ground).
+- State: "He goes for your LEGS" on the ground is Heel to the Thigh: covering was 1 breath for 1 damage, the menu does not say the damage.
+
+BOUT 7 (vs Opus Boxing, I was Wrestling) - LOSS by body shot (KO) round 2 after winning round 1 10-9 (26-20 damage), I had him at 10 health.
+- Plan: takedown (Single Leg comes back free), Heavy Hips, Sit Heavy to stop his get up, then when he had 0 breath/0 cards: Grind, Power Pass, Knee Slice to mount, Second Wind, G&P 7 + elbows.
+- Beat me: round 2 he stood: Lead Hook knockdown, then Liver hook for 7 with CLEAN HIT while I was on top in guard with 0 cards to answer.
+- State did not tell: how big "he goes for your BODY" is - the same words for a 1-damage elbow/rib hook and a 7-damage liver shot (only the breath he paid differs: 2). That decides whether to cover or keep breath for Sit Heavy. A knockdown's trigger (9 head damage in a turn) is not shown as a running count.
+
+BOUT 9 (vs Ziva BJJ, I was Kickboxing) - WIN by KO round 2 (R1 10-8).
+- Plan: range (Teep), Resist hard on every takedown (95% at mid-bout), let her up at once, head strikes only once Read Him showed Hip Escape, Question Mark Kick into her Hip Escape for the sure crit (9 dmg KO). Best moment of the league so far.
+- Lock: she raised it with Armbar with no answer prompt (after I had pulled free from a Squeeze).
+
+BOUT 11 (vs Ziva Boxing, I was Wrestling) - WIN by KO round 1. Double Leg, Grind, mount, G&P twice with them at 0 breath.
+Ziva came for both bouts. The server answered throughout.

@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Your turn</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;font-family:'Bahnschrift','Arial Narrow',Arial,sans-serif;color:#14181c;background:#3d6470}
+.abs{position:absolute}.cut{position:absolute;background-repeat:no-repeat}
+.wall{left:0;top:0;width:1920px;height:500px;background:#4b7884;overflow:hidden}
+.fence{inset:0;background-image:repeating-linear-gradient(58deg,#3b626d 0 3px,transparent 3px 46px),repeating-linear-gradient(-58deg,#3b626d 0 3px,transparent 3px 46px)}
+.rail{left:0;top:486px;width:1920px;height:34px;background:#22343b;border-bottom:5px solid #14181c}
+.post{top:0;width:34px;height:520px;background:#22343b;border:4px solid #14181c;border-width:0 4px}
+.mat{left:0;top:520px;width:1920px;height:560px;background:#d7dccf}
+.ring{left:310px;top:560px;width:1300px;height:330px;border:9px solid #b4bfb4;border-radius:50%}
+.shadow{background:#aab4a6;border-radius:50%}
+.plate{top:30px;width:470px;background:#f3f4ec;border:4px solid #14181c;padding:12px 18px 14px}
+.plate h2{font-size:30px;line-height:1;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.plate h2 small{font-size:20px;font-weight:400}
+.hp{height:40px;border:3px solid #14181c;background:#c5c9c0;margin:9px 0 8px;position:relative}
+.hp b{position:absolute;left:0;top:0;bottom:0}.hp s{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#14181c 0 4px,#f3f4ec 4px 10px)}
+.hp em{position:absolute;right:10px;top:4px;font-style:normal;font-weight:700;font-size:26px}
+.red .hp b{background:#e02020}.blue .hp b{background:#2456e0}
+.pips{display:flex;gap:4px}.pips i{width:30px;height:20px;border:3px solid #14181c;background:#c5c9c0}.pips i.on{background:#2f9e5b}.pips i.spend{background:repeating-linear-gradient(45deg,#14181c 0 3px,#f4c531 3px 9px)}
+.row{display:flex;align-items:center;gap:12px;font-size:21px;margin-top:6px}.row b{font-size:24px}
+.mark{display:inline-block;border:3px solid #14181c;background:#fff;padding:1px 9px;font-size:20px;margin:10px 8px 0 0}
+.top{left:660px;top:22px;width:600px;text-align:center;color:#f3f4ec}
+.top b{font-size:30px;display:block;line-height:1.1}.top span{font-size:22px}
+.card{position:absolute;background:#f3f4ec;border:4px solid #14181c;height:230px;display:flex}
+.card .pic{position:relative;overflow:hidden;width:124px;border-right:4px solid #14181c;background:#86b0b8;flex:none}
+.card .txt{padding:12px 12px 8px 14px;font-size:21px;line-height:1.22;flex:1}
+.card h3{font-size:28px;line-height:1.02;margin-bottom:8px;font-weight:700}
+.price{position:absolute;left:-18px;top:-18px;width:56px;height:56px;border-radius:50%;background:#2f9e5b;border:4px solid #14181c;color:#fff;font-size:34px;font-weight:700;text-align:center;line-height:47px;z-index:3}
+.price.free{background:#f3f4ec;color:#14181c}
+.sel{background:#f4c531;z-index:4}.dim{background:#c9cec4}.dim .pic{background:#a9b9b9}
+.btn{position:absolute;border:4px solid #14181c;background:#f3f4ec;font:700 24px/1.1 'Bahnschrift','Arial Narrow',Arial,sans-serif;text-align:center;color:#14181c}
+.small{font-size:21px;line-height:1.3}
+.sel .pic{width:186px}</style></head><body><div class="abs wall"><div class="abs fence"></div><div class="abs post" style="left:250px"></div><div class="abs post" style="left:1636px"></div></div><div class="abs rail"></div><div class="abs mat"></div><div class="abs ring"></div>
+<div class="abs shadow" style="left:560px;top:690px;width:330px;height:62px"></div><div class="abs shadow" style="left:1040px;top:690px;width:330px;height:62px"></div>
+<div class="cut " style="width:761px;height:667px;background-image:url('../../../../proto/mmaduel/web/img/men_mma/anim/red_guard_bob_2.webp');background-size:1198px 1198px;background-position:-281px -234px;left:590px;top:88px"></div>
+<div class="abs plate red" style="left:36px"><h2>YOU <small>Boxer</small></h2><div class="hp"><b style="width:33.3%"></b><em>12 of 36</em></div>
+<div class="pips "><i class="on"></i><i class="on"></i><i class="spend"></i><i class="spend"></i><i class="spend"></i><i class="spend"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="row"><b>6 breath</b> this move leaves 2. Next turn +7</div></div>
+<div class="abs plate blue" style="right:36px"><h2>ZIVA <small>Wrestler, Heavy Hips</small></h2><div class="hp"><b style="width:44.4%"></b><s style="left:30.5%;width:13.9%"></s><em>16 of 36</em></div>
+<div class="pips "><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><div class="row"><b>7 breath</b> Next turn +6</div></div>
+<div class="abs top"><b>ROUND 2, TURN 1 OF 3</b><span>Judges 9-10. This round: you 6, him 0</span></div>
+<svg class="abs" style="left:1280px;top:150px;overflow:visible" width="180" height="180"><path d="M172 118 L60 118 L-52 18" fill="none" stroke="#14181c" stroke-width="5"/><circle cx="-56" cy="14" r="10" fill="#f4c531" stroke="#14181c" stroke-width="5"/></svg>
+<div class="abs" style="right:36px;top:226px;width:470px;background:#f3f4ec;border:4px solid #14181c;padding:12px 14px 14px">
+<div style="font-size:26px;font-weight:700;margin-bottom:8px">HEAD HITS THIS TURN: 6 of 9</div><div style="white-space:nowrap;line-height:0"><i style="display:inline-block;width:43px;height:38px;margin-right:5px;border:3px solid #14181c;background:#e02020"></i><i style="display:inline-block;width:43px;height:38px;margin-right:5px;border:3px solid #14181c;background:#e02020"></i><i style="display:inline-block;width:43px;height:38px;margin-right:5px;border:3px solid #14181c;background:#e02020"></i><i style="display:inline-block;width:43px;height:38px;margin-right:5px;border:3px solid #14181c;background:#e02020"></i><i style="display:inline-block;width:43px;height:38px;margin-right:5px;border:3px solid #14181c;background:#e02020"></i><i style="display:inline-block;width:43px;height:38px;margin-right:5px;border:3px solid #14181c;background:#e02020"></i><i style="display:inline-block;width:43px;height:38px;margin-right:5px;border:3px solid #14181c;background:repeating-linear-gradient(45deg,#14181c 0 4px,#f4c531 4px 12px)"></i><i style="display:inline-block;width:43px;height:38px;margin-right:5px;border:3px solid #14181c;background:repeating-linear-gradient(45deg,#14181c 0 4px,#f4c531 4px 12px)"></i><i style="display:inline-block;width:43px;height:38px;margin-right:5px;border:3px solid #14181c;background:repeating-linear-gradient(45deg,#14181c 0 4px,#f4c531 4px 12px)"></i></div>
+<div class="small" style="margin-top:10px">Uppercut does 5, or 4 if he covers.<br><b style="font-size:26px">He goes down either way.</b></div></div>
+<div class="abs" style="right:36px;top:424px;width:400px;background:#f3f4ec;border:4px solid #14181c;padding:10px 14px 12px"><div style="font-size:23px;font-weight:700">HIS 7 CARDS (you read him)</div>
+<div class="small">Takedowns: Double Leg x2, Mat Return<br>Other: Snap Down, Body Blows, Underhook, Second Wind<br><b>Nothing that stops a punch</b></div></div>
+<div class="abs small" style="left:36px;top:212px;width:330px;background:#f3f4ec;border:4px solid #14181c;padding:10px 14px"><b>LAST MOVE</b><br>Overhand, 6 to the head.<br>Clean hit: he fell for the feint.</div>
+<div class="abs" style="left:610px;top:766px;width:700px;height:46px;display:flex;border:4px solid #14181c;background:#f3f4ec;font-size:22px;text-align:center;line-height:38px">
+<div style="width:150px;border-right:4px solid #14181c">&#9664; Step out, 1</div><div style="flex:1">LONG</div><div style="flex:1.1;background:#14181c;color:#fff;font-weight:700">MID</div><div style="flex:1;background:repeating-linear-gradient(45deg,#f4c531 0 12px,#f3f4ec 12px 18px);font-weight:700">CLOSE</div><div style="width:150px;border-left:4px solid #14181c">Step in, 1 &#9654;</div></div>
+<div class="card " style="left:326px;top:834px;width:292px"><div class="price ">3</div><div class="pic"><div class="cut " style="width:235px;height:150px;background-image:url('../../../../proto/mmaduel/web/img/men_mma/anim/red_cross_landed_5.webp');background-size:512px 512px;background-position:-198px -103px;left:-34px;top:40px"></div></div><div class="txt"><h3>Cross</h3>3 to the head.<br>Reaches from here.</div></div>
+<div class="card sel" style="left:640px;top:818px;width:446px"><div class="price ">4</div><div class="pic"><div class="cut " style="width:215px;height:218px;background-image:url('../../../../proto/mmaduel/web/img/men_mma/anim/red_rear_uppercut_ko_6.webp');background-size:799px 399px;background-position:-390px -80px;left:-8px;top:4px"></div></div><div class="txt"><h3>Step in, Uppercut</h3>5 to the head.<br>Step 1 + punch 3.<br><b>He is knocked down</b></div></div>
+<div class="card " style="left:1112px;top:834px;width:310px"><div class="price ">4</div><div class="pic"><div class="cut " style="width:184px;height:207px;background-image:url('../../../../proto/mmaduel/web/img/men_mma/anim/red_body_hook_landed_5.webp');background-size:471px 471px;background-position:-216px -94px;left:-34px;top:14px"></div></div><div class="txt"><h3>Step in, Liver Shot</h3>3 to the body.<br>1 less breath for him next turn.</div></div>
+<div class="card dim" style="left:1450px;top:834px;width:236px"><div class="price ">1</div><div class="pic" style="width:104px"><div class="cut " style="width:153px;height:207px;background-image:url('../../../../proto/mmaduel/web/img/men_mma/anim/red_guard_bob_2.webp');background-size:922px 922px;background-position:-261px -194px;left:-20px;top:12px"></div></div><div class="txt"><h3>High Guard</h3>Kept for his turn</div></div>
+<div class="abs small" style="left:36px;top:958px;width:250px">7 cards to draw<br>4 used</div>
+<div class="btn" style="right:36px;top:868px;width:180px;height:160px;padding-top:34px">END TURN<br><span style="font-weight:400;font-size:21px">keep 6 breath<br>to defend</span></div>
+</body></html>

@@ -1,0 +1,96 @@
+FIGHT2LEAGUE3 - Agy playtest notes
+
+=== BOUT 1 (f2): Agy (BJJ) vs Sonnet (Kickboxing) -> WIN by submission, Round 2 Turn 3 ===
+Perks/Stats:
+- Me (BJJ): Spider (Lock does not go down between turns). Stats: power 4, speed 6, tech 6, iq 4, cond 6.
+- Him (Kick): Chopping Wood (Dead Leg never heals between rounds). Stats: power 7, speed 5, tech 6, iq 4, cond 4.
+
+Plan played:
+- Get to the ground early (Angle + Trip + Pull Guard fallback), install both Powers (Rubber Guard + Old Trick), then Sweep to TOP side control (so he can't tear free & stand up for 2 breath from top guard) and chain Lock cards (Armbar / Arm Triangle / Squeeze / Angle) while holding 1-3 breath to deny his Push Him Off (1-breath get-up).
+- Key turning point: R1T1 I reached Lock 4 from bottom guard, but Sonnet tore free & stood up for only 2 breath (wiping Lock 4->0) and dropped me with Switch Stance + 0-breath Head Kick (6 after cover) + Question Mark Kick (6) -> Knockdown (-2 breath). Learned: bottom guard Lock gets wiped cheap by top man standing up!
+- Adjusted R1T2: Swept from bottom guard to TOP side control while he had 0 breath, then stacked Lock 3->5 (R1T3) and R2T1-T3 got back to top side control, held him down on 50% cover twice, and finished R2T3 with Angle (1-breath Boost, unanswerable!) from Lock 5->6 even though he saved 8 breath!
+
+Clarity / state issues spotted in Bout 1:
+1. R1T1 (standing): Rubber Guard said "Nothing where you are now. CANNOT: Only on the ground." Never showed what it actually DOES on the ground, so you can't tell whether to discard it with Patience! Same for Pull Guard when on the ground ("Nothing where you are now").
+2. R1T1 (standing): Angle said "Circle off: step and draw a card" without saying WHICH direction it steps (it auto-stepped IN to close range).
+3. R1T1 (ground): Pull Guard text says "Closed guard, Lock 2, draw 2 cards. Also played free when your own Trip is stopped." Yet when triggered free off Trip, Lock only went to 1 of 6 (not 2), AND I mysteriously lost 1 extra breath ("You lose 1 breath") with no explanation on Trip or Pull Guard.
+4. R1T1 (answering on ground): Answering Heel to the Thigh on the ground still printed standing kickboxing boilerplate ("Any kick that starts low may go high: a card that answers a head KICK is allowed against it too") and said "80% of the time" (while `help` says 75%). Also printed answer-card hint when I had 0 answer cards.
+5. R1T1 (answering Switch Stance -> Head Kick): Switch Stance said "Nothing where you are now" when seen via Read Him on the ground; when he stood up and played Switch Stance -> Head Kick for 0 breath, I never saw what Switch Stance did (cost reduction?).
+6. R1T2 (standing): Got 6 breath back (not 5 as `help` says - presumably from cond 6, never explained). Trip cost jumped 2 -> 3 (and 4 at Dead Leg 2) without explaining "+1 breath per Dead Leg".
+7. R1T2 (Switch the Attack): Discard-pile picker did NOT show each card's breath cost (or its reduced cost)! Had to guess Sweep/Squeeze costs before taking them.
+8. R1T3 (empty draw pile): Draw pile hit 0 with 8 used, and did NOT reshuffle mid-turn (Old Trick gave breath but no draw; Read Him warned "draws nothing now"). Deck only reshuffled on next turn draw.
+9. R2T1 (Patience): Cards morph between standing and ground WITHOUT telling you their other half! Arm Drag (ID 20) on feet did not say it becomes Armbar on the ground (only noticed from memorizing card ID 20!). Same for Guillotine Grip (Triangle) and Clinch Squeeze (Squeeze).
+10. R2T3 (finish): Angle on the ground is a 1-breath Boost giving Lock +1 with NO defense prompt; tapped Sonnet from Lock 5->6 while he held 8 breath specifically to pull free! Feels super strong / possibly unfair as a finisher.
+
+Good mockup moments saved from Bout 1:
+- R2T2 (my turn, ground top side control): Me (BJJ) hp 23/36, breath 4/10, Dead Leg 3, Rubber Guard, Old Trick, Lock 3/6; Him (Kick) hp 36/36, breath 2/10, 2 cards in hand (Read Him reveals Roll with It, Knee Shield). Hand: Armbar (3, Lock 3->5), Post and Frame (1), Pull Guard (1), Hip Escape (1), Trip/Sweep (2, cannot).
+- R1T3 (answering his Get Up on ground, top side control): Me hp 24/36, breath 4/10, Dead Leg 1, Rubber Guard, Old Trick, Lock 5/6; Him hp 36/36, breath 3/10, 5 cards. Attack: He tries to GET UP (1 breath). Options: Hold him down (1 breath, 50%), Hold him hard (3 breath, 80%), Let him up (0 breath).
+
+=== BOUT 2 (f3): Agy (Boxing) vs Opus (Kickboxing) -> WIN by knockout, Round 2 Turn 2 ===
+Perks/Stats:
+- Me (Boxing): Every Third Punch (Every third punch you land in a turn costs 1 less). Stats: power 4, speed 4, tech 6, iq 4, cond 8.
+- Him (Kick): Chopping Wood (Dead Leg never heals between rounds). Stats: power 7, speed 5, tech 6, iq 4, cond 4.
+
+Plan played:
+- Defend R1T1 cleanly: recognized 3-breath LEGS attack as Question Mark Kick (goes to HEAD!) and answered with High Guard (took 3 instead of 6), then Slipped his 1-breath Superman Punch cleanly (ended his turn, made my first punch free!).
+- Punish Kickboxer's weak body defense: stepped in and led with Body Hook (free!) -> Liver Shot (5 body dmg + -1 breath next turn) -> Breathe Behind the Jab (+3 breath) BEFORE testing his Lean Back with 0-breath Jab. Completely bypassed Lean Back while dealing 7 damage and banking 9 breath!
+- R1T2: Read Him revealed his only kept card was Check (useless vs punches!). Chained Jab -> Cross -> Uppercut -> Lead Hook (Rhythm 3 = 5 dmg!) for a 10-head-dmg Knockdown (even through 4 covers!), then KEPT him on the ground in top guard so his kicks were disabled and he only got 3 breath back.
+- R1T3: Held him down (50%), pounded from top guard (Short Punch -> Straight Down -> Hook from the Top -> Fake the Pass -> Knee to the Ribs) to win R1 10-8 (damage 27-6, Opus down to 9 HP).
+- R2T1-T2: Body Hook + Liver Shot dropped him to 4 HP; R2T2 Shoulder Feint + Overhand (sure crit, 6 -> 5 through cover) finished the KO!
+
+Clarity / state issues spotted in Bout 2:
+1. R1T1 (answering): Kickboxing's 3-breath LEGS attack (Question Mark Kick) allowed High Guard as an option, which was great AND made the tell readable, though the prompt still prints "75% of the time" here (whereas Bout 1 printed "80% of the time" - why? Tech/Speed diff? Never explained!).
+2. R1T1 (my turn): Rhythm counter appeared in my status line (`Rhythm 1`, `Rhythm 2`) without explaining what Rhythm is or how it connects to "Every Third Punch" or Lead Hook until you read Lead Hook.
+3. R1T2 (breath recovery): With Cond 8 and Winded 1, I got 4 breath back on R1T2 (was 6/10 -> 10/10, capped!), then on R1T3 got 6 back, and on R2T2 got 6 back with Winded 1 (so Cond 8 = +7 base breath, minus 1 for Winded = +6!). None of this base-breath formula is shown anywhere on the HUD or in `help` (`help` says flat "5 back").
+4. R1T2 (Dead Leg): At Dead Leg 2 and Dead Leg 3, `Step in` still cost 1 breath (no extra cost, no fail chance seen), whereas in Bout 1 Dead Leg increased Trip cost by +1 per stack. CRITIC_PACK says "steps and takedowns suffer" - unclear what Dead Leg actually does to a Boxer!
+5. R1T3 (on top): Overhand morphed into Hammer Fist, Jab into Short Punch, Cross into Straight Down, Lead Hook into Hook from the Top, Liver Shot into Knee to the Ribs, Shoulder Feint into Fake the Pass, Slip into Frame, High Guard into Shell Up - very flavorful, and `[now: X damage]` preview was super helpful!
+6. R2T1 (Deep Breath warning): `WARNING: No other card to play first: after it your attacks wait until next turn.` Very helpful! (Though notice it's STILL great to play Deep Breath at the END of a turn for +3 defensive breath if you didn't end cleanly.)
+
+Good mockup moments saved from Bout 2:
+- R1T1 (answering Question Mark Kick on feet, mid range): Me (Boxing) hp 36/36, breath 7/10; Him (Kick) hp 36/36, breath 4/10, 5 cards. Attack: He goes for your LEGS (3 breath). Hand: Liver Shot (3), Slip (1), High Guard (1), Shoulder Feint (0), Jab (1), Cross (3). Options: Answer with High Guard (1 breath: Takes 3 off any hit to the head), Cover up (1), Take it (0).
+- R1T2 (my turn, close range, Read Him active): Me (Boxing) hp 30/36, breath 9/10, Dead Leg 2, Winded 1; Him (Kick) hp 29/36, breath 6/10, 1 card (Read Him: Check). Hand: Overhand (3, too close), Lead Hook (2, 2 dmg), Uppercut (3, 5 dmg), Jab (1, 1 dmg), Cross (3, 3 dmg).
+
+=== BOUT 3 (f5): Agy (Kickboxing) vs Sonnet (BJJ) -> LOSS by submission, Round 1 Turn 2 ===
+Perks/Stats:
+- Me (Kick): Chopping Wood (Dead Leg never heals between rounds). Stats: power 7, speed 5, tech 6, iq 4, cond 4.
+- Him (BJJ): Spider (Lock does not go down between turns). Stats: power 4, speed 6, tech 6, iq 4, cond 6.
+
+Plan played & what beat me:
+- Tried to open R1T1 with Low Kick (1 breath) to stack permanent Dead Leg 1 and discount Head Kick 5->4 (leaving 6 breath in case of Hip Escape).
+- Sonnet held Hip Escape in his opening hand -> 80% clean stop ended my turn immediately and put me ON MY BACK in guard with 0 damage done!
+- On his R1T1, he installed Old Trick + Rubber Guard, played Squeeze twice (via Switch the Attack) and Armbar -> Lock 4 of 6. I purposely took the two 1-Lock Squeezes and the last Armbar (when he had 0 cards left) to avoid triggering Old Trick and keep 9 breath for R1T2.
+- R1T2 disaster trap: because Lock was 4 of 6, `getup` jumped from 4 breath to **6 breath** (while he had 4 breath -> 80% chance to hold me down for 3 breath!). I Read Him (drew Heel to the Thigh + Switch Stance, no Push Him Off), landed Heel to the Thigh (Dead Leg 1), and held 7 breath to survive his Turn 2 (miscounted his reshuffle: his deck reshuffled on R1T2 draw!).
+- His R1T2: played Angle (1-breath unanswerable Boost -> Lock 4->5 AND raised Pull Free cost to 5 breath!), then Armbar (I pulled free for 5 breath -> down to 2 breath, triggering Old Trick +1 breath), then 2nd Armbar (3 breath -> Lock 5->6, tap out at 36 full HP in Round 1 Turn 2!).
+- In hindsight: against BJJ, opening with Head Kick (cannot be caught by Hip Escape!) avoids the Turn-1 instant takedown, AND at Lock 4 of 6 on R1T2 maybe gambling the 20% `getup` (or hoping to draw Push Him Off) was my only out once his deck was going to reshuffle into 2 holds.
+
+Clarity / state issues spotted in Bout 3:
+1. R1T2 (ground underneath): `getup` cost jumped from 4 breath to **6 breath** at Lock 4 of 6! Neither `help` nor the prompt ever explains that Lock increases `getup` cost (help only says "Getting up costs 4 breath, 5 from a worse place than guard").
+2. R1T1 (opponent draw pile): Opponent's draw pile size / used pile size is NEVER shown (only `X cards in hand`), so you cannot tell whether he is about to reshuffle his used holds back into his deck!
+3. R1T1 (Squeeze): When Sonnet attacked with HOLD (2 breath) and HOLD (1 breath), I only knew it was Squeeze (+1 Lock because I had >3 breath) from having played BJJ in Bout 1; the game only says "He goes for a HOLD. He paid 2 breath" without distinguishing Lock +1 vs Lock +2 threat.
+4. R1T2 (Read Him -> empty hand): When I played Read Him while he had 0 cards in hand, `HIS HAND (Read Him)` printed completely blank, then on his turn it DID reveal his fresh 6-card hand (nice!), except `Armbar` didn't vanish from the displayed list after he played one of his two Armbars? Wait: it showed 4 cards left (`Arm Triangle, Post and Frame, Trip, Armbar`) while he played the other `Armbar` — accurate!
+5. R1T2 (balance/clarity): Lock + Angle (+1 Lock unanswerable + +1 defense cost) + Spider (no decay) + Old Trick (+1 card/+1 breath when you defend) + Lock raising `getup` cost creates a 2-turn submission death sentence from ONE caught kick at 36 full HP.
+
+=== BOUT 4 (f6): Agy (Kickboxing) vs Opus (Boxing) -> LOSS by body shot, Round 2 Turn 2 ===
+Perks/Stats:
+- Me (Kick): Chopping Wood (Dead Leg never heals between rounds). Stats: power 7, speed 5, tech 6, iq 4, cond 4.
+- Him (Boxing): Every Third Punch (Every third punch you land in a turn costs 1 less). Stats: power 4, speed 4, tech 6, iq 4, cond 8.
+
+Plan played & what beat me:
+- Opened R1T1 cleanly: Low Kick x2 (permanent Dead Leg 2, discounted Head Kick 5->3) -> Head Kick (4 through High Guard) -> Teep (pushed Opus to long range + next attack +1 cost), keeping 1 breath.
+- Covering his R1T1 Jab (0 dmg) DID deny Jab's card draw, but Opus's Cond 8 (+7 breath/turn!) + Breathe Behind the Jab (+4 breath!) + Cross + Lead Hook + Liver Shot (-1 breath next turn) + Overhand still hit for 14 damage + Knockdown and kept me underneath in guard with only 2 breath back!
+- R1T2: Great escape using Second Wind (2->4 breath) -> Get Up (guaranteed while Opus had 0 breath) -> Switch Stance -> free Roundhouse (4 body + Winded 1), leaving me 0 breath.
+- Opus's R1T2: even with Winded 1, got 6 breath + Deep Breath (+3) -> Jab + Cross (crit 5!) + Shoulder Feint + Body Hook + Uppercut -> 13 damage + 2nd Knockdown, dropping me to 9 HP!
+- R1T3: Deep Breath + Read Him + Push Him Off (Opus held me down 50%), kept 3 breath + Knee Shield + Roll with It -> Knee Shield cleanly stopped his Rib Shot (ended his turn, saved me at 9 HP!).
+- R2T1: Read Him stayed active into R2! Covered Jab (crit 1!), Cross (2), Uppercut (4) to survive at 2 HP with 9 breath! Stepped out -> Head Kick (7) + Question Mark Kick (5) -> KNOCKDOWN (Opus down to 16 HP, 0 breath, underneath in guard!), kept 2 breath.
+- R2T2: Even underneath in guard with 0 breath, Opus's Cond 8 gave him **5 breath back** (vs Kickboxing's 2-3 underneath!), plus Deep Breath (+3) -> Punch from Below (covered), Elbow from Below (crit 1!), Hook to the Ribs (2) -> KO at 0 HP!
+
+Clarity / state issues spotted in Bout 4:
+1. R1T1 (Teep at long range): After Teep pushed Opus to long range, my second Teep was STILL playable at long range without saying whether "+1 next attack" stacks or whether pushing past long range does anything.
+2. R1T1 (Jab draw): Covering Jab to 0 damage denied his Jab draw ("If it lands, draw a card"), whereas in R2T1 covering Jab still rolled a random crit (1 dmg) and drew him Uppercut! Random crits (with no crit % shown anywhere!) decided huge moments (Cross crit 5 in R1T2, Jab crit in R2T1, Elbow from Below crit in R2T2).
+3. R2T1 (Read Him duration): Read Him played in R1T3 stayed active across the round bell into R2T1! Helpful, but `Read Him` text only says "until your next turn" so I didn't expect it to survive the round break.
+4. R2T2 (Cond underneath): Opus with Cond 8 got **5 breath back** underneath in guard (whereas `help` says "3 when you are underneath" and Kickboxing with Cond 4 got 3, or 2 with Liver Shot!). Cond 8 +5 breath underneath completely erased the ground penalty for Boxing!
+5. R1T1-R2T2 (Dead Leg vs Boxing): Opus had Dead Leg 2 the entire fight and NEVER paid extra to step in/out (always 1 breath). Dead Leg punished BJJ brutally (+1 per stack on Trip) while barely touching Boxing!
+
+Good mockup moments saved from Bout 4:
+- R1T3 (answering Opus body shot on ground, underneath in guard): Me (Kick) hp 9/36, breath 3/10, Winded 1; Him (Boxing) hp 28/36, breath 3/10, Dead Leg 2, Winded 1, 6 cards (Read Him shows Frame, Hammer Fist, Shell Up, Knee to the Ribs, Straight Down, Hook from the Top). Attack: He goes for your BODY (2 breath). Hand: Roll with It (1), Knee Shield (1). Options: Answer with Knee Shield (1 breath: stops a pass or a shot to the body), Cover up (1 breath: 1 less damage), Take it (keep breath).
+- R2T1 (my turn, on the feet, mid range, 2 HP comeback!): Me (Kick) hp 2/36, breath 8/10; Him (Boxing) hp 28/36, breath 1/10, Dead Leg 2, Rhythm 3, 1 card. Hand: Check (1), Question Mark Kick (3, 6 dmg), Head Kick (3, 7 dmg), Teep (1, 1 dmg), Roundhouse (3, 4 dmg), Teep (1, 1 dmg).

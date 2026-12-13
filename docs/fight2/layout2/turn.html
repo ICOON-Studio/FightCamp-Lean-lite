@@ -1,6 +1,6 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>Layout 2: your turn</title><link rel="stylesheet" href="layout.css"><script src="layout.js"></script></head><body><script>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Layout 2: your turn</title><link rel="stylesheet" href="layout.css"><script src="holo.js"></script><script src="layout.js"></script></head><body><script>
 draw({ cls: 'feet', scene: 'scene_feet.jpg', round: 1, turn: 2, places: ['long', 'mid', 'close'], place: 'close',
-  you: { name: 'YOU', art: 'Wrestling', hp: 36, breath: 6, tags: ['Chain Wrestler'] }, him: { name: 'BLAKE', art: 'BJJ', hp: 36, breath: 3, tags: ['Old Trick', 'Spider'], hand: 1 },
+  you: { holo: 'a', parts: [['head 0 of 9', ''], ['body: Winded 1', 'amber'], ['legs', '']], name: 'YOU', art: 'Wrestling', hp: 36, breath: 6, tags: ['Chain Wrestler'] }, him: { holo: 'b', parts: [['head 5 of 9 this turn', 'amber'], ['body', ''], ['legs: Dead Leg 2', 'red']], name: 'BLAKE', art: 'BJJ', hp: 36, breath: 3, tags: ['Old Trick', 'Spider'], hand: 1 },
   log: [['him', 'He reaches to tie you up (2 breath).'], ['', 'You stop the Clinch Squeeze.'], ['', 'Your turn: 6 breath back, 7 cards.']],
   chainTitle: 'your turn', chain: [['Level Change', 'next shot 1 less', 'g']], sum: '',
   acts: [['Step out <b>1</b>', 'one range back'], ['End turn', 'keep 6 breath to defend', 'main']], piles: '2 cards to draw, 7 used',

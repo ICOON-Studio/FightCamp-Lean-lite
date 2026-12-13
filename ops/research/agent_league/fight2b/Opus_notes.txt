@@ -1,0 +1,73 @@
+OPUS NOTES - FIGHT2LEAGUE3
+BOUT 1 (f3) Kickboxing v Agy (Boxing): LOST by knockout, round 2 turn 2 (me 0, him 24). Judges round 1 8-10.
+Plan: Question Mark Kick + Superman Punch (1 breath after a kick that lands) for a knockdown, low kicks for Dead Leg, finish the turn at long range.
+What beat me: a clean Slip ended my first turn; then his whole turns of 3-4 punches at close with no head answer in my hand (two Checks, useless v punches). R1 T2: covered four punches in a row, still 10 to the head = knockdown, on my back, -2 breath.
+R2: free Shoulder Feint + Overhand = sure crit EVEN AFTER I paid to react. Reacting bought me only the right to cover (no head answer held).
+NOT TOLD:
+- R1 T3: breath goes back to 7 at the bell. I saved 1-2 breath under him for nothing. The bell's reset must be said before the last turn.
+- R1: head damage so far this turn v the 9 that drops a man: I had to add it up in my head.
+- R2 T2: does reacting to the feint cancel the Overhand's sure crit? No. Nothing said so.
+- Dead Leg 3 on him: he still stepped for 1 breath; I never saw what the marks cost him (steps? takedowns? how many lose the bout?).
+- Second Wind / Deep Breath say +5 / +3 but stop at 10 - good that [now: +1] shows it.
+- Card keys differ between two copies of the same card; a wrong guess is refused at no cost (good).
+- "His next attack costs 1 more" (Teep): unclear if it also counted steps or feints (it stuck to all his attack prices, then went after one).
+
+BOUT 2 (f4) Wrestling v Sonnet (Boxing): WON by knockout, round 2 turn 3 (me 13, him 0). Judges round 1 9-10 (damage me 7, him 15, two turns in side control were not enough).
+Plan: make him pay for every takedown (he resisted hard, 3 breath each), then shoot again when he has 0 breath and no cards; pass to mount with the breath, Ground and Pound for 7, keep Sit Heavy for his Get Up.
+Turning points: R2 T1 he threw everything and stopped on 3 breath, 0 cards; one Single Leg took the 3, the second landed for 1; Grind (+2 breath, a card), two passes, two Ground and Pounds = 14 damage and mount in one turn. R2 T3 he needed his Frame and held only Shell Up.
+What nearly beat me: feint + Overhand at mid range (5 through a cover); his Frame (75%) ended my turn twice; three takedowns in a row resisted on R1 T1.
+NOT TOLD:
+- The chance of my takedown landing v a plain resist (1 breath) and a hard resist (3). The top man sees "50%" / "80%" when holding down; the shooter sees nothing.
+- "Single Leg comes back to your hand, FREE this turn" but the hand showed it at 1 breath, and the OTHER Single Leg at 2 (the first said 1 after Level Change). Why 1 and not 0? (a second shot in a turn costs more?) R1 T2 and R2 T1. The card text says "costs 0 this turn".
+- Breath back: I got 5, then 6, then 7, he got 7 and 5; nothing says why (Conditioning? Heavy Hips?).
+- Round 1 was lost 9-10: the control I had earned was not shown during the round, only "Damage: you 7, Sonnet 15" at the bell.
+- After he goes first in a round the turn counter stays at 3 of 3 for both; whose turn is the last before the bell is only worked out by remembering who started.
+- Cards that change name on the ground (Body Blows -> Ground and Pound, Single Leg -> Knee Slice): I could not see before the takedown what my hand would become. That is the most important thing to know when choosing which shot to spend.
+
+BOUT 3 (f6) Boxing v Agy (Kickboxing): WON by a body shot, round 2 turn 2 (me 16, him 0). Judges round 1 10-8 (damage me 27, him 8).
+Plan: he goes first and throws all his breath; on my turn he has 0-1 breath and no cards = Jab, Cross, step in, Lead Hook (Rhythm), Breathe Behind the Jab, Liver Shot, step out, Overhand = 14 damage + a knockdown in one turn. Again next turn with Feint + Uppercut = second knockdown.
+Nearly lost it: his Head Kick 7 + Question Mark Kick 5 = knockdown on me in R2. Finish: on my back, he 2 health / 1 breath: Elbow from Below to draw the last cover, Hook to the Ribs for the win (a forced win I could work out from the numbers = the best moment of the bout).
+My Boxer gets 7 breath a turn (Conditioning 8), the Kickboxer 5: covering on his turn is FREE for me up to the cap of 10.
+NOT TOLD:
+- He had 2 turns in which 0 breath left him a spectator: 14 damage with no decision. The man who spends all his breath loses the bout.
+- Cover against his 3-breath head attack: no Slip offered - that told me it was a KICK. The kit leaks it by what it offers, instead of saying "a kick to the head".
+- "Goes for your LEGS" at 3 breath = Question Mark Kick (nothing else on the legs costs 3). The price names the card. Good for a reader, invisible to a new player.
+- Overhand "Too close: step out first" was not known until I had stepped in. Ranges are not on the cards.
+- Get Up was missing from my options while I had 5 breath: no line said "Get up costs 6 (Dead Leg 2), you have 5". It appeared at 6.
+- A knockdown count (head damage this turn out of 9) is nowhere on the screen. I worked it out every turn.
+
+BOUT 4 (f7) Boxing v Sonnet (Wrestling): WON by a body shot, round 2 turn 2 (me 9, him 0). Judges round 1 9-10 (damage me 20, him 26).
+Plan: never spend breath on the hard resist alone; from my back use the Boxer's short cards (punch / elbow / ribs / liver), Every Third Punch, Breathe Behind the Jab; stand when cheap; at the bell start again at mid range and throw for the 9 that drops him. Wrestler holds NO answer to a punch, he only covers.
+R2 T1: Jab, Cross, Deep Breath, Read Him, step in, Uppercut, Lead Hook = 10 to the head through five covers = knockdown at 10 health each. R2 T2 (THE moment, my turn, on my back in guard): me 9 health 5 breath, him 6 health 2 breath: Punch 1 + Ribs 2 + Liver 5 = 8, he can cover at most 2 = a sure win. I did the sum by hand.
+What nearly beat me: R1 T1 hard resist 70% failed, my Get Up 3 breath met Sit Heavy (75%), that ENDED MY TURN, and he went guard -> mount and hit me for 11 (a clean hit) + 4 in one turn. From 35 to 20.
+The moment to answer (R1 T3): mount, HE is on top, he paid 2 breath and goes for my HEAD; me 20 health 7 breath, Shell Up in hand; him 21 health, 5 breath left, 5 cards.
+NOT TOLD:
+- My hand UNDERNEATH after a failed Get Up is empty: a stopped Get Up costs the whole turn. The option says "he can try to hold you down (50% for 1, 80% for 3)" - nothing about an answer CARD (75%) that ends my turn.
+- Clean hits (half as hard again): no chance is printed anywhere. One did 11 of my 36 health.
+- Control points: I lost the round 20 v 26; how much the mount added was not said.
+- After Deep Breath, does Get Up count as "the next card"? It does not (I had played a card in between, so I still do not know).
+- His answer cards kept from the turn before (Sit Heavy): "1 cards in hand" is the only sign. "1 card kept = an answer" should be said.
+
+
+BOUT 5 (f8, extra) Boxing v Ziva (Wrestling): WON by a body shot, round 2 turn 3 (me 11, him 0). Judges round 1 9-10 (damage me 14, him 24).
+Plan: same as bout 4. R1 I was taken down by a 1-breath Single Leg through a hard resist (70% failed), then lost 24-14 from guard and mount. R2 T1: Deep Breath, Read Him, Feint (he did not react), Overhand 6 (clean), step in, Uppercut 5 = knockdown, Knee to the Ribs 2. Then from my back: punch, elbow, ribs, elbow, Breathe (+5).
+THE moment to answer (R2 T2): guard, HE is on top, pays 2 breath, goes for my HEAD. Me 11 health, 4 breath, two answers that both fit: Shell Up (takes 3 off, his turn goes on) or Frame (75%: his turn ends, my next punch is free). Him 3 health, 6 breath left, 5 cards. I chose Frame, it held, the free punch started the finish.
+NOT TOLD:
+- "An answer card stops it 75%": printed also over Shell Up, which never stops and never fails. Two kinds of answer under one sentence.
+- "Frame comes too late" = the 25%. Good words. 
+- Read Him went on showing his NEW hand during his next turn (R1 T3): great, but the card only says "until your next turn"; I did not expect the new cards.
+- What my elbows become when I stand (Overhand / Lead Hook / Uppercut / Cross) I kept track of by key number only.
+- He lost 2 breath to the knockdown, 1 to the liver: his next-turn breath was never forecast.
+
+
+BOUT 6 (f10, extra) BJJ v Ziva (Kickboxing): WON by a tap, ROUND 1 turn 3 (me 24, him 36 - he never lost a point of health).
+Plan: cover his opening, throw away what I could not use (Patience), keep Hip Escape (catch the kick); his Low Kick was caught = him on his back, me on top; Armbar and Squeeze to burn his breath on T2 (he paid 2 and 2), then T3: Read Him, Angle (Lock 1), Switch the Attack to take the Angle back for free (Lock 2, his next defence dearer), Armbar (4), Armbar (6).
+Luck: the 80% catch; he kept only 3 breath on his back. He could not defend either Armbar.
+ANSWER read by the price: "He goes for your LEGS", 3 breath = Question Mark Kick (a trap for a leg answer), so Post and Frame; the next one at 1 breath = a real Low Kick, so the catch.
+NOT TOLD:
+- What he must pay to pull free of my next hold. I guessed 2, then 2 + something. That number IS the BJJ game; it should be beside the Lock bar ("to pull free: 5, he has 3").
+- The bell clears the Lock although my perk says it does not go down between turns. Only help says so; I had to finish before the bell.
+- Arm Drag and Armbar look the same on the ground (two cards called Armbar) - fine, but Patience and Switch the Attack list the discard pile with ground names, and I had to work out which card is which.
+- Cards I hold only work from underneath (Trip, Triangle): greyed with the reason, good.
+- He had 36 health and lost. The health bar says nothing about a man 1 hold from tapping.
+

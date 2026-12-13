@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Puncher's Chance — Your Turn (Standing)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #141618;
+    color: #efeae0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    user-select: none;
+  }
+
+  .screen {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    display: flex;
+    flex-direction: column;
+    background: #16181b;
+  }
+
+  /* ================= TOP HUD BAR (132px) ================= */
+  .top-hud {
+    height: 132px;
+    padding: 14px 28px 10px 28px;
+    display: grid;
+    grid-template-columns: 1fr 310px 1fr;
+    gap: 20px;
+    align-items: start;
+    background: #111316;
+    border-bottom: 2px solid #2b2f36;
+    z-index: 10;
+  }
+
+  .fighter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .fighter-panel.right {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .fighter-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .fighter-panel.right .fighter-head {
+    flex-direction: row-reverse;
+  }
+  .corner-tag {
+    width: 12px;
+    height: 22px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .corner-red { background: #c93b2b; }
+  .corner-blue { background: #2c6ea8; }
+
+  .fighter-name {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #f6f2e9;
+    line-height: 1;
+  }
+  .fighter-style {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #b7b1a4;
+  }
+  .fighter-perk {
+    font-size: 12px;
+    color: #969083;
+    border-left: 2px solid #353941;
+    padding-left: 10px;
+  }
+  .fighter-panel.right .fighter-perk {
+    border-left: none;
+    border-right: 2px solid #353941;
+    padding-left: 0;
+    padding-right: 10px;
+  }
+
+  .bars-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+  }
+  .fighter-panel.right .bars-row {
+    flex-direction: row-reverse;
+  }
+
+  .hp-wrap {
+    width: 310px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #b7b1a4;
+  }
+  .fighter-panel.right .bar-meta {
+    flex-direction: row-reverse;
+  }
+  .bar-meta strong {
+    color: #f6f2e9;
+    font-size: 14px;
+  }
+  .hp-track {
+    height: 16px;
+    background: #23272d;
+    border: 1px solid #3b4049;
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+  }
+  .hp-fill {
+    height: 100%;
+  }
+  .hp-red { background: #c93b2b; }
+  .hp-blue { background: #2c6ea8; float: right; }
+
+  .breath-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .pips {
+    display: flex;
+    gap: 4px;
+  }
+  .fighter-panel.right .pips {
+    flex-direction: row-reverse;
+  }
+  .pip {
+    width: 18px;
+    height: 16px;
+    border-radius: 2px;
+    background: #22262c;
+    border: 1px solid #3c424c;
+  }
+  .pip.on {
+    background: #d8a238;
+    border-color: #f0c467;
+  }
+  .pip.on-opp {
+    background: #4f92c8;
+    border-color: #7ab4e2;
+  }
+  .regen-note {
+    color: #d8a238;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .fighter-panel.right .status-row {
+    justify-content: flex-end;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 3px;
+    border: 1px solid #3a3f48;
+    background: #1d2025;
+    color: #d5cfc3;
+  }
+  .tag-warn {
+    background: #2f2018;
+    border-color: #a15a2a;
+    color: #f0b17a;
+  }
+  .tag-deck {
+    background: #181b1f;
+    border-color: #30353d;
+    color: #9e998d;
+  }
+  .tag-read {
+    background: #192634;
+    border-color: #3d76a8;
+    color: #b7daf6;
+  }
+
+  /* Center Clock & Turn Box */
+  .center-hud {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #1a1d22;
+    border: 1px solid #353a43;
+    border-radius: 6px;
+    padding: 8px 14px;
+    gap: 6px;
+  }
+  .round-line {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #f5f1e8;
+  }
+  .turn-pill {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 3px;
+    background: #c93b2b;
+    color: #fffaf2;
+  }
+  .kd-meter {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .kd-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: #b7b1a4;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .kd-track {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 3px;
+    height: 8px;
+  }
+  .kd-seg {
+    background: #262a31;
+    border: 1px solid #3b4049;
+    border-radius: 1px;
+  }
+
+  /* ================= MAIN FIGHT STAGE (640px — DOMINANT) ================= */
+  .stage {
+    position: relative;
+    height: 640px;
+    width: 1920px;
+    background: linear-gradient(180deg, #1b1e23 0%, #242830 58%, #35332e 58%, #282622 100%);
+    overflow: hidden;
+  }
+
+  /* Subtle arena overhead rig & cage mesh */
+  .stage-svg {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 640px;
+    display: block;
+  }
+
+  /* Range Strip anchored bottom-center of stage */
+  .range-strip {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #14171b;
+    border: 2px solid #353a43;
+    border-radius: 5px;
+    padding: 6px 12px;
+  }
+  .range-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9a9487;
+    margin-right: 6px;
+  }
+  .range-step {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 3px;
+    color: #777b82;
+    background: #1d2026;
+    border: 1px solid #2d323a;
+  }
+  .range-step.active {
+    background: #efeae0;
+    color: #141618;
+    border-color: #efeae0;
+  }
+
+  /* Read Him Floating Card (compact, right side of stage, never overlaps fighters) */
+  .read-panel {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    width: 268px;
+    background: #151b22;
+    border: 2px solid #3d76a8;
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .read-head {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8cc2ee;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .read-card {
+    background: #1e2630;
+    border: 1px solid #34485c;
+    border-radius: 4px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .read-card-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 800;
+    color: #f4f0e8;
+  }
+  .read-cost {
+    background: #2c6ea8;
+    color: #fff;
+    padding: 0 7px;
+    border-radius: 3px;
+    font-size: 12px;
+    line-height: 20px;
+  }
+  .read-desc {
+    font-size: 12px;
+    color: #c2ccd6;
+    line-height: 1.3;
+  }
+  .read-note {
+    font-size: 11px;
+    font-weight: 700;
+    color: #8cc2ee;
+    margin-top: 2px;
+  }
+
+  /* Compact Fight Log (top-left of stage, tucked cleanly out of the way) */
+  .log-panel {
+    position: absolute;
+    top: 20px;
+    left: 28px;
+    width: 310px;
+    background: rgba(17, 19, 22, 0.92);
+    border: 1px solid #323740;
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .log-head {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9b9588;
+    margin-bottom: 6px;
+  }
+  .log-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.5px;
+    color: #cfc9bc;
+    line-height: 1.3;
+  }
+  .log-list li.latest {
+    color: #f6f2e9;
+    font-weight: 700;
+  }
+
+  /* ================= BOTTOM HAND & ACTION TRAY (308px) ================= */
+  .bottom-tray {
+    height: 308px;
+    background: #121417;
+    border-top: 2px solid #2d323a;
+    padding: 16px 28px 18px 28px;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .hand-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hand-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a59f92;
+  }
+  .hand-hint {
+    color: #d8a238;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-weight: 600;
+  }
+
+  .cards-row {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+    height: 244px;
+  }
+
+  .card {
+    width: 242px;
+    background: #ece5d8;
+    color: #1a1b1d;
+    border: 2px solid #b9af9b;
+    border-radius: 7px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  .card.playable {
+    border-color: #d8a238;
+  }
+  .card.disabled {
+    background: #25282e;
+    color: #8c9098;
+    border-color: #3a3f48;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 10px 6px 10px;
+    background: #dfd7c7;
+    border-bottom: 1px solid #c3b9a5;
+  }
+  .card.disabled .card-top {
+    background: #1e2126;
+    border-bottom-color: #333840;
+  }
+  .card-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+  }
+  .card-price {
+    min-width: 28px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 4px;
+    background: #1b1e23;
+    color: #f0c467;
+    font-size: 15px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card.disabled .card-price {
+    background: #30343c;
+    color: #9398a0;
+  }
+
+  .card-art {
+    height: 102px;
+    background: #22252b;
+    border-bottom: 1px solid #c3b9a5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .card.disabled .card-art {
+    background: #1a1c21;
+    border-bottom-color: #333840;
+    opacity: 0.5;
+  }
+  .card-target {
+    position: absolute;
+    bottom: 6px;
+    left: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: #c93b2b;
+    color: #fff;
+  }
+
+  /* At most 3 short lines per card */
+  .card-lines {
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .card-line-main {
+    font-weight: 800;
+    color: #17181a;
+  }
+  .card-line-sub {
+    color: #46433d;
+    font-weight: 600;
+  }
+  .card-line-now {
+    font-size: 12px;
+    font-weight: 800;
+    color: #8f2d1f;
+  }
+  .card.disabled .card-line-main,
+  .card.disabled .card-line-sub {
+    color: #8e929a;
+  }
+  .card-line-block {
+    font-size: 12px;
+    font-weight: 800;
+    color: #d97757;
+  }
+
+  /* Right-side action column */
+  .actions-col {
+    width: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 24px;
+  }
+  .btn {
+    border-radius: 6px;
+    padding: 14px 16px;
+    border: 2px solid #3f4550;
+    background: #1e2228;
+    color: #f3efe6;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    text-align: left;
+  }
+  .btn-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .btn-cost {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: #2c313a;
+    color: #f0c467;
+  }
+  .btn-sub {
+    font-size: 12.5px;
+    color: #b4afa2;
+  }
+  .btn-end {
+    background: #2a2119;
+    border-color: #c78f2c;
+  }
+  .btn-end .btn-top {
+    color: #f7dca0;
+  }
+  .btn-step-disabled {
+    opacity: 0.45;
+  }
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <!-- TOP HUD BAR -->
+  <header class="top-hud">
+    <!-- YOU (Left) -->
+    <div class="fighter-panel left">
+      <div class="fighter-head">
+        <span class="corner-tag corner-red"></span>
+        <span class="fighter-name">AGY</span>
+        <span class="fighter-style">Boxing</span>
+        <span class="fighter-perk">Every Third Punch: 3rd landed punch costs 1 less</span>
+      </div>
+      <div class="bars-row">
+        <div class="hp-wrap">
+          <div class="bar-meta"><span>Health</span><strong>30 / 36</strong></div>
+          <div class="hp-track"><div class="hp-fill hp-red" style="width: 83.3%;"></div></div>
+        </div>
+        <div class="breath-wrap">
+          <div class="bar-meta"><span>Breath <strong>9 / 10</strong></span><span class="regen-note">+6 next turn</span></div>
+          <div class="pips">
+            <span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span>
+            <span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip"></span>
+          </div>
+        </div>
+      </div>
+      <div class="status-row">
+        <span class="tag tag-warn">Dead Leg 2</span>
+        <span class="tag tag-warn">Winded 1 (-1 breath/turn)</span>
+        <span class="tag">Rhythm 0</span>
+        <span class="tag tag-deck">Deck: 0 draw · 10 used</span>
+      </div>
+    </div>
+
+    <!-- CENTER ROUND / TURN / KNOCKDOWN TRACK -->
+    <div class="center-hud">
+      <div class="round-line">Round 1 of 3 · Turn 2 of 3</div>
+      <div class="turn-pill">Your Turn</div>
+      <div class="kd-meter">
+        <div class="kd-label"><span>Head dmg this turn</span><span>0 / 9 to drop him</span></div>
+        <div class="kd-track">
+          <span class="kd-seg"></span><span class="kd-seg"></span><span class="kd-seg"></span>
+          <span class="kd-seg"></span><span class="kd-seg"></span><span class="kd-seg"></span>
+          <span class="kd-seg"></span><span class="kd-seg"></span><span class="kd-seg"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPPONENT (Right) -->
+    <div class="fighter-panel right">
+      <div class="fighter-head">
+        <span class="corner-tag corner-blue"></span>
+        <span class="fighter-name">OPUS</span>
+        <span class="fighter-style">Kickboxing</span>
+        <span class="fighter-perk">Chopping Wood: Dead Leg never heals</span>
+      </div>
+      <div class="bars-row">
+        <div class="hp-wrap">
+          <div class="bar-meta"><span>Health</span><strong>29 / 36</strong></div>
+          <div class="hp-track"><div class="hp-fill hp-blue" style="width: 80.5%;"></div></div>
+        </div>
+        <div class="breath-wrap">
+          <div class="bar-meta"><span>Breath <strong>6 / 10</strong></span><span class="regen-note">+5 next turn</span></div>
+          <div class="pips">
+            <span class="pip on-opp"></span><span class="pip on-opp"></span><span class="pip on-opp"></span>
+            <span class="pip on-opp"></span><span class="pip on-opp"></span><span class="pip on-opp"></span>
+            <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+          </div>
+        </div>
+      </div>
+      <div class="status-row">
+        <span class="tag tag-read">Read Him active</span>
+        <span class="tag tag-deck">Hand: 1 card (revealed)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN FIGHT STAGE (THE TWO MEN DOMINATE) -->
+  <main class="stage">
+    <svg class="stage-svg" viewBox="0 0 1920 640" xmlns="http://www.w3.org/2000/svg">
+      <!-- Arena back wall & cage fence lines -->
+      <rect x="0" y="0" width="1920" height="372" fill="#1b1f25"/>
+      <!-- Vertical cage posts -->
+      <rect x="260" y="24" width="18" height="360" fill="#2a2f38"/>
+      <rect x="1642" y="24" width="18" height="360" fill="#2a2f38"/>
+      <!-- Top padded rail -->
+      <rect x="260" y="54" width="1400" height="16" fill="#2e333c"/>
+      <rect x="260" y="68" width="1400" height="4" fill="#c93b2b" opacity="0.45"/>
+      <!-- Subtle diamond fence grid -->
+      <g stroke="#2a2f37" stroke-width="1.5" opacity="0.65">
+        <line x1="280" y1="72" x2="540" y2="372"/>
+        <line x1="420" y1="72" x2="680" y2="372"/>
+        <line x1="560" y1="72" x2="820" y2="372"/>
+        <line x1="700" y1="72" x2="960" y2="372"/>
+        <line x1="840" y1="72" x2="1100" y2="372"/>
+        <line x1="980" y1="72" x2="1240" y2="372"/>
+        <line x1="1120" y1="72" x2="1380" y2="372"/>
+        <line x1="1260" y1="72" x2="1520" y2="372"/>
+        <line x1="1400" y1="72" x2="1640" y2="372"/>
+
+        <line x1="540" y1="72" x2="280" y2="372"/>
+        <line x1="680" y1="72" x2="420" y2="372"/>
+        <line x1="820" y1="72" x2="560" y2="372"/>
+        <line x1="960" y1="72" x2="700" y2="372"/>
+        <line x1="1100" y1="72" x2="840" y2="372"/>
+        <line x1="1240" y1="72" x2="980" y2="372"/>
+        <line x1="1380" y1="72" x2="1120" y2="372"/>
+        <line x1="1520" y1="72" x2="1260" y2="372"/>
+        <line x1="1640" y1="72" x2="1400" y2="372"/>
+      </g>
+
+      <!-- Octagon canvas mat -->
+      <polygon points="120,372 1800,372 1920,640 0,640" fill="#3a3731"/>
+      <polygon points="190,384 1730,384 1860,640 60,640" fill="#46423b"/>
+      <!-- Center octagon painted circle & range chalk marks -->
+      <ellipse cx="960" cy="542" rx="420" ry="62" fill="none" stroke="#5c574d" stroke-width="4"/>
+      <ellipse cx="960" cy="542" rx="220" ry="32" fill="none" stroke="#6c665b" stroke-width="2" stroke-dasharray="10 8"/>
+      <!-- Close-range footprint bracket on mat -->
+      <line x1="780" y1="598" x2="1140" y2="598" stroke="#d8a238" stroke-width="3"/>
+      <line x1="780" y1="590" x2="780" y2="606" stroke="#d8a238" stroke-width="3"/>
+      <line x1="1140" y1="590" x2="1140" y2="606" stroke="#d8a238" stroke-width="3"/>
+
+      <!-- Grounded floor shadows (hard flat ellipses, no glow) -->
+      <ellipse cx="820" cy="586" rx="135" ry="22" fill="#23211d"/>
+      <ellipse cx="1105" cy="586" rx="135" ry="22" fill="#23211d"/>
+
+      <!-- ================= LEFT FIGHTER (YOU - BOXER, RED CORNER, CLOSE RANGE) ================= -->
+      <g transform="translate(650, 74)">
+        <!-- Back leg (left/rear) -->
+        <path d="M122,300 L72,418 L48,496 L88,504 L118,420 L166,314 Z" fill="#b88462"/>
+        <!-- Rear bare foot -->
+        <path d="M46,494 L98,502 L102,512 L38,510 Z" fill="#a87555"/>
+        <!-- Front leg (lead right, planted forward into pocket) -->
+        <path d="M186,304 L232,414 L256,498 L216,502 L188,418 L146,316 Z" fill="#cc9672"/>
+        <!-- Lead bare foot -->
+        <path d="M214,498 L280,504 L282,514 L212,512 Z" fill="#bd8864"/>
+        <!-- MMA Shorts (charcoal with red corner stripe) -->
+        <path d="M108,238 L224,238 L236,332 L176,336 L166,294 L154,336 L98,330 Z" fill="#212429" stroke="#141618" stroke-width="3"/>
+        <rect x="108" y="238" width="116" height="16" fill="#c93b2b"/>
+        <path d="M108,256 L124,256 L116,328 L100,326 Z" fill="#c93b2b"/>
+        <!-- Torso (leaning forward in tight boxing stance) -->
+        <path d="M116,96 L220,104 L224,240 L110,240 Z" fill="#cc9672"/>
+        <!-- Rib/abs shading -->
+        <path d="M148,140 L204,144 L200,226 L142,224 Z" fill="#bc8764" opacity="0.55"/>
+        <!-- Rear arm (cocked right hand by chin) -->
+        <path d="M116,112 L86,184 L158,196 L176,162 L134,158 L148,118 Z" fill="#bd8864"/>
+        <!-- Head (chin tucked, facing right) -->
+        <ellipse cx="182" cy="60" rx="34" ry="42" fill="#cc9672"/>
+        <!-- Hair / brow -->
+        <path d="M150,48 C154,18 208,16 214,44 C202,32 166,34 150,48 Z" fill="#2b241f"/>
+        <!-- Jaw/ear detail -->
+        <path d="M168,78 L196,84" stroke="#8f5f42" stroke-width="3" stroke-linecap="round"/>
+        <!-- Lead arm (high jab/hook guard forward) -->
+        <path d="M204,114 L244,186 L284,142 L262,122 L236,154 L218,108 Z" fill="#d6a07c"/>
+        <!-- Open-finger MMA Gloves (RED CORNER) -->
+        <!-- Rear glove by chin -->
+        <rect x="156" y="144" width="42" height="36" rx="8" fill="#c93b2b" stroke="#6e1d14" stroke-width="3"/>
+        <rect x="150" y="158" width="14" height="22" rx="3" fill="#e8e2d5"/>
+        <!-- Lead glove forward -->
+        <rect x="258" y="106" width="44" height="38" rx="8" fill="#c93b2b" stroke="#6e1d14" stroke-width="3"/>
+        <rect x="252" y="128" width="16" height="20" rx="3" fill="#e8e2d5"/>
+      </g>
+
+      <!-- ================= RIGHT FIGHTER (OPPONENT - KICKBOXER, BLUE CORNER, CLOSE RANGE) ================= -->
+      <g transform="translate(955, 70)">
+        <!-- Back leg (rear right) -->
+        <path d="M208,306 L256,422 L274,500 L236,506 L212,424 L168,318 Z" fill="#b3886c"/>
+        <path d="M234,500 L294,508 L292,518 L230,514 Z" fill="#a2785d"/>
+        <!-- Front leg (lead left, slight Dead Leg bend + tape mark) -->
+        <path d="M144,308 L104,418 L86,500 L124,506 L146,422 L182,320 Z" fill="#c79b7e"/>
+        <path d="M62,504 L124,502 L126,514 L60,514 Z" fill="#b5896c"/>
+        <!-- Bruise mark on lead thigh for Dead Leg 2 -->
+        <ellipse cx="122" cy="368" rx="18" ry="11" fill="#8b3b42" opacity="0.55"/>
+        <!-- MMA Trunks (dark navy with blue corner stripe) -->
+        <path d="M104,242 L222,242 L232,336 L172,340 L162,298 L150,340 L94,334 Z" fill="#1d2430" stroke="#11151c" stroke-width="3"/>
+        <rect x="104" y="242" width="118" height="16" fill="#2c6ea8"/>
+        <path d="M206,258 L222,258 L230,332 L214,334 Z" fill="#2c6ea8"/>
+        <!-- Torso (tall upright kickboxing posture) -->
+        <path d="M110,96 L218,92 L222,244 L106,244 Z" fill="#c79b7e"/>
+        <path d="M126,142 L186,140 L188,228 L128,228 Z" fill="#b5886c" opacity="0.5"/>
+        <!-- Rear arm (high shell guard) -->
+        <path d="M206,112 L242,188 L174,174 L166,144 L208,154 L188,116 Z" fill="#b3886c"/>
+        <!-- Head (facing left) -->
+        <ellipse cx="146" cy="58" rx="34" ry="42" fill="#c79b7e"/>
+        <path d="M114,44 C122,16 176,16 180,50 C166,34 130,34 114,44 Z" fill="#262320"/>
+        <!-- Lead arm (long guard pawing out) -->
+        <path d="M122,114 L78,176 L46,132 L72,116 L90,148 L112,108 Z" fill="#d2a689"/>
+        <!-- Open-finger MMA Gloves (BLUE CORNER) -->
+        <rect x="142" y="130" width="42" height="36" rx="8" fill="#2c6ea8" stroke="#183f63" stroke-width="3"/>
+        <rect x="176" y="146" width="14" height="22" rx="3" fill="#e8e2d5"/>
+        <rect x="28" y="102" width="44" height="38" rx="8" fill="#2c6ea8" stroke="#183f63" stroke-width="3"/>
+        <rect x="64" y="122" width="16" height="20" rx="3" fill="#e8e2d5"/>
+      </g>
+    </svg>
+
+    <!-- RANGE BAR (Top-center of stage) -->
+    <div class="range-strip">
+      <span class="range-title">On the feet</span>
+      <span class="range-step active">Close</span>
+      <span class="range-step">Mid</span>
+      <span class="range-step">Long</span>
+    </div>
+
+    <!-- COMPACT FIGHT LOG (Top-left of stage) -->
+    <aside class="log-panel">
+      <div class="log-head">Recent</div>
+      <ul class="log-list">
+        <li>He stepped out to long range (6 breath left).</li>
+        <li>You stepped in twice to close range.</li>
+        <li>You played Deep Breath (+2 breath).</li>
+        <li class="latest">You played Read Him: drew Cross, saw his hand.</li>
+      </ul>
+    </aside>
+
+    <!-- READ HIM REVEAL (Top-right of stage) -->
+    <aside class="read-panel">
+      <div class="read-head">
+        <span>His Hand (Read Him)</span>
+        <span>1 card</span>
+      </div>
+      <div class="read-card">
+        <div class="read-card-top">
+          <span>Check</span>
+          <span class="read-cost">1</span>
+        </div>
+        <div class="read-desc">Answer · Stops a low or body kick. Clean: Dead Leg (1).</div>
+        <div class="read-note">Cannot stop punches.</div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- BOTTOM HAND & ACTIONS TRAY -->
+  <section class="bottom-tray">
+    <div class="hand-area">
+      <div class="hand-header">
+        <span>Your Hand · 5 Cards (4 playable)</span>
+        <span class="hand-hint">Hover any card for ground form &amp; full rule</span>
+      </div>
+      <div class="cards-row">
+
+        <!-- CARD 1: JAB -->
+        <article class="card playable">
+          <div class="card-top">
+            <span class="card-name">Jab</span>
+            <span class="card-price">1</span>
+          </div>
+          <div class="card-art">
+            <svg width="160" height="84" viewBox="0 0 160 84" xmlns="http://www.w3.org/2000/svg">
+              <line x1="18" y1="44" x2="108" y2="44" stroke="#d8a238" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="106,33 136,44 106,55" fill="#c93b2b"/>
+              <circle cx="138" cy="44" r="14" fill="none" stroke="#efeae0" stroke-width="3"/>
+            </svg>
+            <span class="card-target">Head</span>
+          </div>
+          <div class="card-lines">
+            <div class="card-line-main">1 dmg to head</div>
+            <div class="card-line-sub">Hit: draw 1 (deck empty)</div>
+            <div class="card-line-now">Next Cross costs 1 less</div>
+          </div>
+        </article>
+
+        <!-- CARD 2: CROSS -->
+        <article class="card playable">
+          <div class="card-top">
+            <span class="card-name">Cross</span>
+            <span class="card-price">3</span>
+          </div>
+          <div class="card-art">
+            <svg width="160" height="84" viewBox="0 0 160 84" xmlns="http://www.w3.org/2000/svg">
+              <line x1="16" y1="54" x2="112" y2="36" stroke="#efeae0" stroke-width="7" stroke-linecap="round"/>
+              <polygon points="104,24 140,32 110,50" fill="#c93b2b"/>
+              <line x1="22" y1="32" x2="64" y2="26" stroke="#8a8f98" stroke-width="3" stroke-dasharray="6 5"/>
+            </svg>
+            <span class="card-target">Head</span>
+          </div>
+          <div class="card-lines">
+            <div class="card-line-main">3 dmg to head</div>
+            <div class="card-line-sub">Costs 2 right after a Jab</div>
+            <div class="card-line-now">Now: 3 dmg</div>
+          </div>
+        </article>
+
+        <!-- CARD 3: LEAD HOOK -->
+        <article class="card playable">
+          <div class="card-top">
+            <span class="card-name">Lead Hook</span>
+            <span class="card-price">2</span>
+          </div>
+          <div class="card-art">
+            <svg width="160" height="84" viewBox="0 0 160 84" xmlns="http://www.w3.org/2000/svg">
+              <path d="M26,64 C26,24 84,18 118,38" fill="none" stroke="#d8a238" stroke-width="7" stroke-linecap="round"/>
+              <polygon points="116,24 142,46 108,48" fill="#c93b2b"/>
+              <circle cx="136" cy="52" r="10" fill="#3a3f48" stroke="#efeae0" stroke-width="2"/>
+            </svg>
+            <span class="card-target">Head</span>
+          </div>
+          <div class="card-lines">
+            <div class="card-line-main">2 dmg (+1 per Rhythm)</div>
+            <div class="card-line-sub">Close range · Max +3</div>
+            <div class="card-line-now">Now: 2 dmg</div>
+          </div>
+        </article>
+
+        <!-- CARD 4: UPPERCUT -->
+        <article class="card playable">
+          <div class="card-top">
+            <span class="card-name">Uppercut</span>
+            <span class="card-price">3</span>
+          </div>
+          <div class="card-art">
+            <svg width="160" height="84" viewBox="0 0 160 84" xmlns="http://www.w3.org/2000/svg">
+              <path d="M54,72 C58,48 76,34 94,20" fill="none" stroke="#efeae0" stroke-width="8" stroke-linecap="round"/>
+              <polygon points="80,18 112,10 102,38" fill="#c93b2b"/>
+              <line x1="112" y1="68" x2="136" y2="68" stroke="#6f7580" stroke-width="3"/>
+            </svg>
+            <span class="card-target">Head</span>
+          </div>
+          <div class="card-lines">
+            <div class="card-line-main">5 dmg to head</div>
+            <div class="card-line-sub">Winded: cannot answer</div>
+            <div class="card-line-now">Now: 5 dmg</div>
+          </div>
+        </article>
+
+        <!-- CARD 5: OVERHAND (UNPLAYABLE AT CLOSE RANGE) -->
+        <article class="card disabled">
+          <div class="card-top">
+            <span class="card-name">Overhand</span>
+            <span class="card-price">3</span>
+          </div>
+          <div class="card-art">
+            <svg width="160" height="84" viewBox="0 0 160 84" xmlns="http://www.w3.org/2000/svg">
+              <path d="M26,28 C64,8 106,18 128,50" fill="none" stroke="#8c9098" stroke-width="6" stroke-linecap="round"/>
+              <polygon points="116,52 140,64 136,36" fill="#8c9098"/>
+            </svg>
+            <span class="card-target" style="background:#555a63;">Head</span>
+          </div>
+          <div class="card-lines">
+            <div class="card-line-main">4 dmg to head</div>
+            <div class="card-line-sub">After Feint/Slip: sure crit</div>
+            <div class="card-line-block">Too close — step out</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- FOOTWORK & END TURN BUTTONS -->
+    <div class="actions-col">
+      <div class="btn btn-step-disabled">
+        <div class="btn-top"><span>Step In</span><span class="btn-cost">1</span></div>
+        <div class="btn-sub">Already at close range</div>
+      </div>
+      <div class="btn">
+        <div class="btn-top"><span>Step Out</span><span class="btn-cost">1</span></div>
+        <div class="btn-sub">Back to mid range (opens Overhand)</div>
+      </div>
+      <div class="btn btn-end">
+        <div class="btn-top"><span>End Turn</span><span class="btn-cost">Keep 9</span></div>
+        <div class="btn-sub">Hold 9 breath to defend with</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

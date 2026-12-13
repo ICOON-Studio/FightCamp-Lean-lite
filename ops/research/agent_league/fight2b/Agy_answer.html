@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Puncher's Chance — Answering His Move (On the Ground)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #141618;
+    color: #efeae0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    user-select: none;
+  }
+
+  .screen {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    display: flex;
+    flex-direction: column;
+    background: #16181b;
+  }
+
+  /* ================= TOP HUD BAR (132px) ================= */
+  .top-hud {
+    height: 132px;
+    padding: 14px 28px 10px 28px;
+    display: grid;
+    grid-template-columns: 1fr 330px 1fr;
+    gap: 20px;
+    align-items: start;
+    background: #111316;
+    border-bottom: 2px solid #2b2f36;
+    z-index: 10;
+  }
+
+  .fighter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .fighter-panel.right {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .fighter-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .fighter-panel.right .fighter-head {
+    flex-direction: row-reverse;
+  }
+  .corner-tag {
+    width: 12px;
+    height: 22px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .corner-red { background: #c93b2b; }
+  .corner-blue { background: #2c6ea8; }
+
+  .fighter-name {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #f6f2e9;
+    line-height: 1;
+  }
+  .fighter-style {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #b7b1a4;
+  }
+  .fighter-perk {
+    font-size: 12px;
+    color: #969083;
+    border-left: 2px solid #353941;
+    padding-left: 10px;
+  }
+  .fighter-panel.right .fighter-perk {
+    border-left: none;
+    border-right: 2px solid #353941;
+    padding-left: 0;
+    padding-right: 10px;
+  }
+
+  .bars-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+  }
+  .fighter-panel.right .bars-row {
+    flex-direction: row-reverse;
+  }
+
+  .hp-wrap {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #b7b1a4;
+  }
+  .fighter-panel.right .bar-meta {
+    flex-direction: row-reverse;
+  }
+  .bar-meta strong {
+    color: #f6f2e9;
+    font-size: 14px;
+  }
+  .hp-track {
+    height: 16px;
+    background: #23272d;
+    border: 1px solid #3b4049;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .hp-fill { height: 100%; }
+  .hp-red { background: #c93b2b; }
+  .hp-blue { background: #2c6ea8; float: right; }
+
+  .breath-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .pips {
+    display: flex;
+    gap: 4px;
+  }
+  .fighter-panel.right .pips {
+    flex-direction: row-reverse;
+  }
+  .pip {
+    width: 18px;
+    height: 16px;
+    border-radius: 2px;
+    background: #22262c;
+    border: 1px solid #3c424c;
+  }
+  .pip.on {
+    background: #d8a238;
+    border-color: #f0c467;
+  }
+  .pip.on-opp {
+    background: #4f92c8;
+    border-color: #7ab4e2;
+  }
+  .regen-note {
+    color: #d8a238;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .regen-low {
+    color: #88b5da;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  .status-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .fighter-panel.right .status-row {
+    justify-content: flex-end;
+  }
+  .tag {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 3px;
+    border: 1px solid #3a3f48;
+    background: #1d2025;
+    color: #d5cfc3;
+  }
+  .tag-warn {
+    background: #2f2018;
+    border-color: #a15a2a;
+    color: #f0b17a;
+  }
+  .tag-power {
+    background: #1f2b22;
+    border-color: #4f855c;
+    color: #b7e0c0;
+  }
+  .tag-deck {
+    background: #181b1f;
+    border-color: #30353d;
+    color: #9e998d;
+  }
+
+  /* Center Clock & Answer Banner */
+  .center-hud {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #1a1d22;
+    border: 1px solid #353a43;
+    border-radius: 6px;
+    padding: 8px 14px;
+    gap: 6px;
+  }
+  .round-line {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #f5f1e8;
+  }
+  .turn-pill-answer {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 3px;
+    background: #d8a238;
+    color: #16181b;
+  }
+  .bell-note {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #b7b1a4;
+  }
+
+  /* ================= MAIN GROUND STAGE (640px — DOMINANT) ================= */
+  .stage {
+    position: relative;
+    height: 640px;
+    width: 1920px;
+    background: #2f2d28;
+    overflow: hidden;
+  }
+
+  .stage-svg {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 640px;
+    display: block;
+  }
+
+  /* Ground Position Ladder + 6-Step Lock Bar (Top-Center of Stage) */
+  .ground-hud {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: #14171b;
+    border: 2px solid #3a404a;
+    border-radius: 6px;
+    padding: 10px 18px;
+    min-width: 520px;
+  }
+  .pos-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pos-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9e998d;
+    margin-right: 6px;
+  }
+  .pos-step {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 3px;
+    background: #1d2026;
+    border: 1px solid #2e333c;
+    color: #777b82;
+  }
+  .pos-step.active {
+    background: #efeae0;
+    color: #141618;
+    border-color: #efeae0;
+  }
+  .top-badge {
+    margin-left: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    background: #c93b2b;
+    color: #fffaf2;
+  }
+
+  /* 6-Step Lock Bar right under ground position */
+  .lock-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .lock-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f0b17a;
+    white-space: nowrap;
+  }
+  .lock-bar {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    height: 14px;
+  }
+  .lock-seg {
+    background: #23272d;
+    border: 1px solid #3f4550;
+    border-radius: 2px;
+  }
+  .lock-seg.filled {
+    background: #c93b2b;
+    border-color: #e66b5c;
+  }
+  .lock-seg.tap {
+    border-color: #d8a238;
+  }
+  .lock-meta {
+    font-size: 12px;
+    font-weight: 800;
+    color: #efeae0;
+    white-space: nowrap;
+  }
+  .lock-meta span {
+    color: #9e998d;
+    font-weight: 600;
+  }
+
+  /* Incoming Threat Strip anchored near bottom-center of stage */
+  .threat-banner {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #16191e;
+    border: 2px solid #d8a238;
+    border-radius: 6px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-width: 760px;
+    justify-content: space-between;
+  }
+  .threat-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .threat-badge {
+    background: #2c6ea8;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 3px;
+  }
+  .threat-main {
+    font-size: 20px;
+    font-weight: 800;
+    color: #f7f3eb;
+    letter-spacing: 0.02em;
+  }
+  .threat-paid {
+    font-size: 14px;
+    font-weight: 800;
+    color: #f0c467;
+    background: #26221a;
+    border: 1px solid #8a6a26;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+  .threat-stake {
+    font-size: 13px;
+    font-weight: 700;
+    color: #d5cfc3;
+    border-left: 2px solid #353a43;
+    padding-left: 16px;
+  }
+  .threat-stake strong {
+    color: #f0b17a;
+  }
+
+  /* Compact Fight Log (Top-left of stage) */
+  .log-panel {
+    position: absolute;
+    top: 18px;
+    left: 28px;
+    width: 320px;
+    background: rgba(17, 19, 22, 0.92);
+    border: 1px solid #323740;
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .log-head {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9b9588;
+    margin-bottom: 6px;
+  }
+  .log-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.5px;
+    color: #cfc9bc;
+    line-height: 1.3;
+  }
+  .log-list li.latest {
+    color: #f0c467;
+    font-weight: 700;
+  }
+
+  /* ================= BOTTOM ANSWER TRAY (308px) ================= */
+  .bottom-tray {
+    height: 308px;
+    background: #121417;
+    border-top: 2px solid #2d323a;
+    padding: 16px 28px 18px 28px;
+    display: grid;
+    grid-template-columns: 540px 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  /* Left: Held Answer Cards (not valid vs Get Up) */
+  .held-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tray-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a59f92;
+  }
+  .held-cards {
+    display: flex;
+    gap: 14px;
+    height: 244px;
+  }
+  .card {
+    width: 256px;
+    background: #22252b;
+    color: #8c9098;
+    border: 2px solid #353a43;
+    border-radius: 7px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 10px 6px 10px;
+    background: #1a1d22;
+    border-bottom: 1px solid #30353d;
+  }
+  .card-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #b7b3a8;
+  }
+  .card-price {
+    min-width: 26px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 4px;
+    background: #2c313a;
+    color: #9a9fa7;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .card-art {
+    height: 98px;
+    background: #171a1f;
+    border-bottom: 1px solid #30353d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.65;
+  }
+  .card-lines {
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+  .card-line-sub { color: #9c988e; font-weight: 600; }
+  .card-line-block { color: #c77b58; font-weight: 800; font-size: 12px; }
+
+  /* Right: The 3 Answer Decision Buttons */
+  .answer-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .answer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    height: 244px;
+  }
+  .ans-btn {
+    border-radius: 7px;
+    border: 2px solid #414854;
+    background: #1c2026;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ans-btn.primary {
+    background: #272219;
+    border-color: #d8a238;
+  }
+  .ans-btn.letup {
+    background: #181b20;
+    border-color: #363c46;
+  }
+
+  .ans-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ans-title {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #f6f2e9;
+  }
+  .ans-btn.primary .ans-title {
+    color: #f7dca0;
+  }
+  .ans-cost {
+    font-size: 16px;
+    font-weight: 900;
+    padding: 4px 11px;
+    border-radius: 4px;
+    background: #141618;
+    border: 1px solid #4a505c;
+    color: #f0c467;
+  }
+  .ans-btn.primary .ans-cost {
+    background: #d8a238;
+    border-color: #d8a238;
+    color: #141618;
+  }
+
+  .ans-odds {
+    font-size: 36px;
+    font-weight: 900;
+    color: #efeae0;
+    line-height: 1.05;
+  }
+  .ans-btn.primary .ans-odds { color: #f0c467; }
+  .ans-btn.letup .ans-odds { color: #9c988e; font-size: 26px; }
+
+  .ans-desc {
+    font-size: 14px;
+    color: #cfc9bc;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+  .ans-foot {
+    padding-top: 10px;
+    border-top: 1px solid #30353e;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: #a9a396;
+  }
+  .ans-foot strong {
+    color: #efeae0;
+  }
+  .ans-foot .danger {
+    color: #e67c6a;
+  }
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <!-- TOP HUD BAR -->
+  <header class="top-hud">
+    <!-- YOU (Left) -->
+    <div class="fighter-panel left">
+      <div class="fighter-head">
+        <span class="corner-tag corner-red"></span>
+        <span class="fighter-name">AGY</span>
+        <span class="fighter-style">BJJ</span>
+        <span class="fighter-perk">Spider: The Lock does not go down between turns</span>
+      </div>
+      <div class="bars-row">
+        <div class="hp-wrap">
+          <div class="bar-meta"><span>Health</span><strong>24 / 36</strong></div>
+          <div class="hp-track"><div class="hp-fill hp-red" style="width: 66.7%;"></div></div>
+        </div>
+        <div class="breath-wrap">
+          <div class="bar-meta"><span>Breath <strong>4 / 10</strong></span><span class="regen-note">+6 next turn</span></div>
+          <div class="pips">
+            <span class="pip on"></span><span class="pip on"></span><span class="pip on"></span><span class="pip on"></span>
+            <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+          </div>
+        </div>
+      </div>
+      <div class="status-row">
+        <span class="tag tag-power">Rubber Guard</span>
+        <span class="tag tag-power">Old Trick</span>
+        <span class="tag tag-warn">Dead Leg 1 (Trip +1)</span>
+        <span class="tag tag-deck">Deck: 0 draw · 12 used</span>
+      </div>
+    </div>
+
+    <!-- CENTER ROUND / ANSWER STATUS -->
+    <div class="center-hud">
+      <div class="round-line">Round 1 of 3 · Turn 3 of 3</div>
+      <div class="turn-pill-answer">Answer His Move</div>
+      <div class="bell-note">Bell rings after his turn</div>
+    </div>
+
+    <!-- OPPONENT (Right) -->
+    <div class="fighter-panel right">
+      <div class="fighter-head">
+        <span class="corner-tag corner-blue"></span>
+        <span class="fighter-name">SONNET</span>
+        <span class="fighter-style">Kickboxing</span>
+        <span class="fighter-perk">Chopping Wood: Dead Leg never heals</span>
+      </div>
+      <div class="bars-row">
+        <div class="hp-wrap">
+          <div class="bar-meta"><span>Health</span><strong>36 / 36</strong></div>
+          <div class="hp-track"><div class="hp-fill hp-blue" style="width: 100%;"></div></div>
+        </div>
+        <div class="breath-wrap">
+          <div class="bar-meta"><span>Breath <strong>3 / 10</strong></span><span class="regen-low">+3 underneath</span></div>
+          <div class="pips">
+            <span class="pip on-opp"></span><span class="pip on-opp"></span><span class="pip on-opp"></span>
+            <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+          </div>
+        </div>
+      </div>
+      <div class="status-row">
+        <span class="tag tag-deck">Underneath · Side Control</span>
+        <span class="tag tag-deck">Hand: 5 cards</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN GROUND STAGE (TOP-DOWN MAT CAMERA, TWO MEN DOMINATE) -->
+  <main class="stage">
+    <svg class="stage-svg" viewBox="0 0 1920 640" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top-down octagon mat surface -->
+      <rect x="0" y="0" width="1920" height="640" fill="#3a3731"/>
+      <!-- Inner octagon painted mat border -->
+      <polygon points="360,24 1560,24 1850,210 1850,430 1560,616 360,616 70,430 70,210" fill="#46423b" stroke="#5b564c" stroke-width="5"/>
+      <!-- Center mat circle -->
+      <circle cx="960" cy="330" r="245" fill="none" stroke="#5c574d" stroke-width="4"/>
+      <circle cx="960" cy="330" r="145" fill="none" stroke="#666055" stroke-width="2" stroke-dasharray="10 8"/>
+      <!-- Mat seam lines -->
+      <line x1="70" y1="330" x2="1850" y2="330" stroke="#3c3932" stroke-width="2"/>
+      <line x1="960" y1="24" x2="960" y2="616" stroke="#3c3932" stroke-width="2"/>
+
+      <!-- Mat contact shadow under grappling pair (hard flat shape, no glow) -->
+      <ellipse cx="965" cy="348" rx="340" ry="155" fill="#272520"/>
+
+      <!-- ================= BOTTOM FIGHTER (OPPONENT — BLUE CORNER, PINNED ON BACK, TRYING TO FRAME & GET UP) ================= -->
+      <g transform="translate(620, 175)">
+        <!-- Left leg (bent knee trying to shrimp/bridge) -->
+        <path d="M126,184 L48,224 L26,290 L66,296 L94,244 L162,216 Z" fill="#b3886c"/>
+        <path d="M14,288 L68,292 L64,310 L10,304 Z" fill="#a2785d"/>
+        <!-- Right leg (extended, foot planted to bridge) -->
+        <path d="M150,236 L70,298 L94,352 L134,336 L122,300 L188,262 Z" fill="#c79b7e"/>
+        <path d="M90,348 L142,334 L148,350 L96,364 Z" fill="#b3886c"/>
+        <!-- Blue-corner MMA Trunks -->
+        <path d="M144,148 L272,130 L286,254 L158,268 Z" fill="#1d2430" stroke="#11151c" stroke-width="3"/>
+        <rect x="252" y="130" width="22" height="124" fill="#2c6ea8" transform="rotate(-7 262 192)"/>
+        <!-- Torso lying supine across mat (horizontal) -->
+        <path d="M268,124 L486,108 L496,246 L278,256 Z" fill="#c79b7e"/>
+        <!-- Chest/shoulder shading -->
+        <path d="M312,138 L460,126 L466,228 L318,236 Z" fill="#b5886c" opacity="0.5"/>
+        <!-- Head on mat (right side, turned away under cross-face pressure) -->
+        <ellipse cx="546" cy="172" rx="48" ry="42" fill="#c79b7e"/>
+        <path d="M558,134 C588,144 596,192 562,210 C578,186 576,154 558,134 Z" fill="#262320"/>
+        <!-- Near arm (pushing upward/framing against top fighter's hip to GET UP) -->
+        <path d="M430,220 L394,296 L320,270 L334,238 L378,254 L398,208 Z" fill="#d2a689"/>
+        <!-- Far arm (trapped near shoulder/neck under top fighter's grip) -->
+        <path d="M454,116 L418,58 L354,88 L374,116 L412,98 L428,126 Z" fill="#b3886c"/>
+        <!-- Blue open-finger MMA Gloves -->
+        <rect x="304" y="232" width="44" height="38" rx="8" fill="#2c6ea8" stroke="#183f63" stroke-width="3"/>
+        <rect x="342" y="74" width="42" height="36" rx="8" fill="#2c6ea8" stroke="#183f63" stroke-width="3"/>
+      </g>
+
+      <!-- ================= TOP FIGHTER (YOU — BJJ, RED CORNER, HEAVY CROSS-BODY SIDE CONTROL) ================= -->
+      <g transform="translate(760, 126)">
+        <!-- Left sprawled leg (bracing back on mat) -->
+        <path d="M126,282 L44,368 L14,432 L54,444 L94,386 L168,312 Z" fill="#b88462"/>
+        <path d="M2,428 L56,442 L48,458 L-4,444 Z" fill="#a87555"/>
+        <!-- Right knee driving into opponent's hip (heavy wedge) -->
+        <path d="M204,284 L268,362 L322,326 L300,294 L262,316 L236,268 Z" fill="#cc9672"/>
+        <path d="M300,292 L346,318 L336,336 L290,310 Z" fill="#bd8864"/>
+        <!-- Red-corner MMA Trunks (hips low, perpendicular across opponent) -->
+        <path d="M116,226 L252,216 L264,316 L124,324 Z" fill="#212429" stroke="#141618" stroke-width="3"/>
+        <rect x="116" y="220" width="136" height="18" fill="#c93b2b" transform="rotate(-4 184 229)"/>
+        <!-- Broad back/torso driving chest-to-chest across opponent's ribs -->
+        <path d="M128,108 L266,100 L256,226 L120,232 Z" fill="#cc9672"/>
+        <!-- Shoulder blade / spine contour -->
+        <path d="M150,126 L242,120 L236,208 L146,214 Z" fill="#bc8764" opacity="0.55"/>
+        <!-- Head driving heavy into opponent's jaw (cross-face) -->
+        <ellipse cx="222" cy="76" rx="44" ry="40" fill="#cc9672"/>
+        <path d="M182,66 C188,36 254,34 262,68 C246,52 198,52 182,66 Z" fill="#2b241f"/>
+        <!-- Left arm wrapping under opponent's far shoulder/head (tight lock grip) -->
+        <path d="M132,120 L92,76 L176,46 L192,76 L138,94 L162,126 Z" fill="#bd8864"/>
+        <!-- Right arm clamping opponent's near arm/elbow (5/6 Lock pressure!) -->
+        <path d="M254,116 L326,158 L272,220 L242,198 L280,164 L236,144 Z" fill="#d6a07c"/>
+        <!-- Red open-finger MMA Gloves locked in tight -->
+        <rect x="166" y="42" width="44" height="36" rx="8" fill="#c93b2b" stroke="#6e1d14" stroke-width="3"/>
+        <rect x="234" y="188" width="44" height="36" rx="8" fill="#c93b2b" stroke="#6e1d14" stroke-width="3"/>
+      </g>
+
+      <!-- Clean directional escape vector arrow from opponent pushing up -->
+      <g opacity="0.9">
+        <path d="M950,432 L922,478" stroke="#4f92c8" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="908,470 914,496 936,484" fill="#4f92c8"/>
+      </g>
+    </svg>
+
+    <!-- GROUND POSITION LADDER + 6-STEP LOCK BAR -->
+    <div class="ground-hud">
+      <div class="pos-row">
+        <span class="pos-label">On the ground</span>
+        <span class="pos-step">Guard</span>
+        <span class="pos-step active">Side</span>
+        <span class="pos-step">Mount</span>
+        <span class="pos-step">Back</span>
+        <span class="top-badge">You on top</span>
+      </div>
+      <div class="lock-row">
+        <span class="lock-title">Your Lock</span>
+        <div class="lock-bar">
+          <span class="lock-seg filled"></span>
+          <span class="lock-seg filled"></span>
+          <span class="lock-seg filled"></span>
+          <span class="lock-seg filled"></span>
+          <span class="lock-seg filled"></span>
+          <span class="lock-seg tap"></span>
+        </div>
+        <span class="lock-meta">5 / 6 <span>(tap at 6 · no slip)</span></span>
+      </div>
+    </div>
+
+    <!-- COMPACT FIGHT LOG (Top-left) -->
+    <aside class="log-panel">
+      <div class="log-head">Recent</div>
+      <ul class="log-list">
+        <li>Arm Triangle stopped (he paid 3 breath).</li>
+        <li>Free Armbar landed: Lock 3 to 5 of 6.</li>
+        <li>You ended turn with 4 breath.</li>
+        <li>His turn: he got 3 breath back.</li>
+        <li class="latest">He tries to GET UP (paid 1 breath).</li>
+      </ul>
+    </aside>
+
+    <!-- INCOMING THREAT BANNER (Bottom-center of stage) -->
+    <div class="threat-banner">
+      <div class="threat-left">
+        <span class="threat-badge">His Move</span>
+        <span class="threat-main">He tries to GET UP</span>
+        <span class="threat-paid">Paid 1 breath</span>
+      </div>
+      <div class="threat-stake">If he gets up: <strong>feet (mid range) · Lock 5 to 0</strong></div>
+    </div>
+  </main>
+
+  <!-- BOTTOM ANSWER TRAY -->
+  <section class="bottom-tray">
+
+    <!-- LEFT: KEPT ANSWER CARDS (NONE MATCH GET UP) -->
+    <div class="held-area">
+      <div class="tray-header">
+        <span>Your Answer Cards · 0 match Get Up</span>
+      </div>
+      <div class="held-cards">
+        <article class="card">
+          <div class="card-top">
+            <span class="card-name">Hip Escape</span>
+            <span class="card-price">1</span>
+          </div>
+          <div class="card-art">
+            <svg width="140" height="76" viewBox="0 0 140 76" xmlns="http://www.w3.org/2000/svg">
+              <path d="M26,52 C52,22 88,22 114,52" fill="none" stroke="#8a8f98" stroke-width="5" stroke-linecap="round"/>
+              <polygon points="106,56 122,58 118,42" fill="#8a8f98"/>
+            </svg>
+          </div>
+          <div class="card-lines">
+            <div class="card-line-sub">Stops a pass or ground hits</div>
+            <div class="card-line-sub">Clean: back to closed guard</div>
+            <div class="card-line-block">Not usable vs Get Up</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="card-name">Post and Frame</span>
+            <span class="card-price">1</span>
+          </div>
+          <div class="card-art">
+            <svg width="140" height="76" viewBox="0 0 140 76" xmlns="http://www.w3.org/2000/svg">
+              <rect x="44" y="16" width="52" height="44" rx="5" fill="none" stroke="#8a8f98" stroke-width="5"/>
+              <line x1="56" y1="38" x2="84" y2="38" stroke="#8a8f98" stroke-width="5"/>
+            </svg>
+          </div>
+          <div class="card-lines">
+            <div class="card-line-sub">Takes 2 off any hit</div>
+            <div class="card-line-sub">Underneath: Lock +1</div>
+            <div class="card-line-block">Not usable vs Get Up</div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- RIGHT: 3 CLEAR ANSWER CHOICES -->
+    <div class="answer-area">
+      <div class="tray-header">
+        <span>Choose Your Answer · You have 4 breath</span>
+        <span style="color:#f0c467; text-transform:none; letter-spacing:0;">He still has 3 breath left this turn</span>
+      </div>
+      <div class="answer-grid">
+
+        <!-- OPTION 1: HOLD HIM HARD -->
+        <div class="ans-btn primary">
+          <div class="ans-head">
+            <span class="ans-title">Hold Him Hard</span>
+            <span class="ans-cost">3 breath</span>
+          </div>
+          <div class="ans-odds">80%</div>
+          <div class="ans-desc">Keep him pinned in side control and hold Lock 5 of 6 through the bell.</div>
+          <div class="ans-foot">
+            <span>Leaves <strong>1 breath</strong></span>
+            <span>Stops escape</span>
+          </div>
+        </div>
+
+        <!-- OPTION 2: HOLD HIM DOWN -->
+        <div class="ans-btn">
+          <div class="ans-head">
+            <span class="ans-title">Hold Him Down</span>
+            <span class="ans-cost">1 breath</span>
+          </div>
+          <div class="ans-odds">50%</div>
+          <div class="ans-desc">Coin-flip to keep him pinned in side control while saving breath.</div>
+          <div class="ans-foot">
+            <span>Leaves <strong>3 breath</strong></span>
+            <span>Riskier hold</span>
+          </div>
+        </div>
+
+        <!-- OPTION 3: LET HIM UP -->
+        <div class="ans-btn letup">
+          <div class="ans-head">
+            <span class="ans-title">Let Him Up</span>
+            <span class="ans-cost">0 breath</span>
+          </div>
+          <div class="ans-odds">Stand up</div>
+          <div class="ans-desc">Return to the feet at mid range. He keeps 3 breath to strike with.</div>
+          <div class="ans-foot">
+            <span>Keep <strong>4 breath</strong></span>
+            <span class="danger">Lock 5 to 0</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+</div>
+</body>
+</html>

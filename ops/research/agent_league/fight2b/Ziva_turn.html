@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ziva's turn - Puncher's Chance</title>
+<style>
+  html,body{margin:0;padding:0;background:#101318;color:#e8ecf4;
+    font-family:"Segoe UI",Arial,Helvetica,sans-serif;}
+  #screen{width:1920px;height:1080px;display:flex;flex-direction:column;overflow:hidden;}
+  /* ---------- top bar ---------- */
+  #top{height:68px;flex:0 0 68px;display:flex;align-items:center;
+    padding:0 26px;border-bottom:3px solid #2b3140;background:#171b23;}
+  #top .bout{font-size:19px;font-weight:700;letter-spacing:1px;}
+  #top .mid{margin-left:26px;font-size:19px;color:#aab3c4;}
+  #top .whose{margin-left:auto;font-size:22px;font-weight:700;color:#7fc4ff;
+    border:3px solid #7fc4ff;border-radius:8px;padding:6px 16px;}
+  #top .clock{margin-left:20px;font-size:17px;color:#aab3c4;width:190px;text-align:right;}
+  /* ---------- the mat: the two men ---------- */
+  #arena{flex:0 0 700px;display:flex;gap:10px;padding:14px 22px 6px;
+    background:#191d26;border-bottom:3px solid #2b3140;}
+  .fighter{flex:0 0 600px;display:flex;gap:12px;}
+  .fighter.him{flex-direction:row-reverse;}
+  .figbox{width:300px;height:620px;flex:0 0 300px;position:relative;
+    border:2px solid #2b3140;border-radius:10px;background:#151922;}
+  .figbox svg{display:block;width:300px;height:620px;}
+  .figtag{position:absolute;top:8px;left:10px;font-size:15px;font-weight:700;
+    letter-spacing:1px;color:#8fa0b8;}
+  .side{flex:1 1 auto;display:flex;flex-direction:column;gap:9px;padding-top:4px;}
+  .who{font-size:30px;font-weight:700;line-height:1.05;}
+  .who small{display:block;font-size:17px;font-weight:600;color:#93a1b7;margin-top:3px;
+    letter-spacing:.5px;}
+  .meterhead{font-size:14px;font-weight:700;letter-spacing:1px;color:#93a1b7;margin-bottom:3px;}
+  .hpbar{height:40px;display:flex;align-items:center;border:2px solid #2b3140;
+    border-radius:6px;background:#12151c;padding:3px;}
+  .hpfill{height:100%;border-radius:4px;background:#3f8f4f;}
+  .hpfill.low{background:#b3762c;}
+  .hpnum{margin-left:10px;font-size:24px;font-weight:700;}
+  .pips{display:flex;gap:5px;margin-top:2px;}
+  .pip{width:24px;height:24px;border:2px solid #2b3140;border-radius:4px;background:#12151c;}
+  .pip.on{background:#3f7fb0;border-color:#5a9bd0;}
+  .bnum{font-size:22px;font-weight:700;margin-left:10px;}
+  .statrow{display:flex;gap:8px;flex-wrap:wrap;}
+  .stat{font-size:15px;font-weight:700;padding:4px 10px;border-radius:5px;
+    border:2px solid #4a5364;color:#d7dfee;}
+  .stat.warn{border-color:#b3762c;color:#e8b877;}
+  .stat.bad{border-color:#b04a3c;color:#f0a196;}
+  .perk{font-size:15px;color:#aab3c4;line-height:1.3;border-top:1px solid #2b3140;
+    padding-top:6px;margin-top:auto;}
+  /* ---------- centre column ---------- */
+  #mid{flex:1 1 auto;display:flex;flex-direction:column;gap:12px;padding:4px 6px;}
+  .panel{border:2px solid #2b3140;border-radius:10px;background:#151922;padding:10px 12px;}
+  .ptitle{font-size:14px;font-weight:700;letter-spacing:1.4px;color:#93a1b7;margin-bottom:8px;}
+  .ranges{display:flex;gap:8px;}
+  .rng{flex:1 1 0;text-align:center;font-size:17px;font-weight:700;padding:12px 0;
+    border:2px solid #2b3140;border-radius:8px;color:#8fa0b8;background:#12151c;}
+  .rng.now{border-color:#7fc4ff;color:#e8ecf4;}
+  .rng.now{background:#1d3a55;}
+  .rngnote{font-size:15px;color:#e8b877;margin-top:8px;line-height:1.3;}
+  .roundline{font-size:17px;line-height:1.6;}
+  .roundline b{font-size:20px;}
+  .done{font-size:16px;color:#93a1b7;margin-top:4px;}
+  .logline{font-size:15px;line-height:1.45;color:#c7cede;border-left:3px solid #2b3140;
+    padding-left:8px;margin-bottom:5px;}
+  /* ---------- the hand ---------- */
+  #handband{flex:1 1 auto;display:flex;gap:16px;padding:10px 22px 14px;background:#171b23;}
+  #hand{flex:1 1 auto;display:flex;gap:12px;}
+  .card{width:244px;height:284px;flex:0 0 244px;border:2px solid #3a4152;border-radius:9px;
+    background:#1d222c;padding:9px;display:flex;flex-direction:column;}
+  .card.off{border-style:dashed;border-color:#5a5f6b;background:#191d25;}
+  .card .top{display:flex;gap:8px;align-items:flex-start;}
+  .card .pic{width:58px;height:58px;flex:0 0 58px;border:2px solid #2b3140;border-radius:6px;
+    background:#262c38;}
+  .card .pic svg{display:block;width:54px;height:54px;}
+  .card .nm{font-size:16px;font-weight:700;line-height:1.15;}
+  .card .nm span{display:block;font-size:12.5px;font-weight:600;color:#93a1b7;margin-top:2px;}
+  .card .cost{margin-left:auto;text-align:center;border:2px solid #5a9bd0;border-radius:6px;
+    padding:3px 6px;flex:0 0 auto;}
+  .card .cost .n{font-size:18px;font-weight:700;line-height:1;}
+  .card .cost .u{font-size:10.5px;letter-spacing:.6px;color:#93a1b7;}
+  .card.off .cost{border-color:#5a5f6b;}
+  .card ul{list-style:none;margin:8px 0 0;padding:0;font-size:13px;line-height:1.34;
+    color:#c7cede;}
+  .card li{margin-bottom:4px;}
+  .card li.hit{color:#f0e2a6;}
+  .card li.no{color:#e8b877;}
+  /* ---------- actions ---------- */
+  #acts{flex:0 0 322px;display:flex;flex-direction:column;gap:10px;}
+  .btn{border:3px solid #3a4152;border-radius:9px;background:#1d222c;padding:10px 12px;
+    display:flex;flex-direction:column;gap:3px;}
+  .btn.key{border-color:#7fc4ff;}
+  .btn .t{font-size:20px;font-weight:700;}
+  .btn .c{font-size:14px;color:#93a1b7;}
+  .btn .n{font-size:13.5px;color:#c7cede;line-height:1.3;}
+  .handhead{font-size:15px;font-weight:700;letter-spacing:1.2px;color:#93a1b7;
+    display:flex;align-items:baseline;}
+  .handhead b{font-size:19px;color:#e8ecf4;margin:0 6px;}
+</style>
+</head>
+<body>
+<div id="screen">
+
+  <div id="top">
+    <span class="bout">PUNCHER'S CHANCE</span>
+    <span class="mid">ROUND 1 OF 3 &nbsp;&middot;&nbsp; TURN 2 OF 3 &nbsp;&middot;&nbsp; ON THE FEET, MID RANGE</span>
+    <span class="whose">YOUR TURN</span>
+    <span class="clock">9:41 left to move</span>
+  </div>
+
+  <div id="arena">
+
+    <div class="fighter me">
+      <div class="figbox">
+        <span class="figtag">YOU</span>
+        <svg viewBox="0 0 200 400" aria-label="Ziva standing in a kickboxing guard">
+          <g stroke="#0c0f14" stroke-width="3">
+            <rect x="76" y="248" width="22" height="134" rx="9" fill="#3f6f9f"/>
+            <rect x="104" y="248" width="22" height="134" rx="9" fill="#35608c"/>
+            <rect x="68" y="138" width="64" height="122" rx="20" fill="#3f6f9f"/>
+            <rect x="38" y="150" width="18" height="92" rx="8" fill="#35608c" transform="rotate(-13 47 152)"/>
+            <rect x="144" y="150" width="18" height="92" rx="8" fill="#35608c" transform="rotate(13 153 152)"/>
+            <circle cx="42" cy="150" r="15" fill="#22303f"/>
+            <circle cx="158" cy="150" r="15" fill="#22303f"/>
+            <circle cx="100" cy="104" r="33" fill="#d9b48f"/>
+            <rect x="86" y="132" width="28" height="16" rx="6" fill="#c8a37e"/>
+          </g>
+        </svg>
+      </div>
+      <div class="side">
+        <div class="who">ZIVA<small>KICKBOXING</small></div>
+        <div>
+          <div class="meterhead">HEALTH</div>
+          <div class="hpbar"><div class="hpfill" style="width:100%"></div><span class="hpnum">36</span></div>
+        </div>
+        <div>
+          <div class="meterhead">BREATH &mdash; WHAT YOU LEAVE IS WHAT YOU DEFEND WITH</div>
+          <div class="pips">
+            <span class="pip on"></span><span class="pip on"></span><span class="pip on"></span>
+            <span class="pip on"></span><span class="pip on"></span><span class="pip on"></span>
+            <span class="pip on"></span><span class="pip on"></span><span class="pip on"></span>
+            <span class="pip"></span><span class="bnum">9 of 10</span>
+          </div>
+        </div>
+        <div class="statrow">
+          <span class="stat">Rhythm 1</span>
+          <span class="stat">Power 7</span>
+          <span class="stat">Legs fresh</span>
+        </div>
+        <div class="perk">Chopping Wood: a Dead Leg you give him never heals between rounds.</div>
+      </div>
+    </div>
+    <div id="mid">
+      <div class="panel">
+        <div class="ptitle">DISTANCE</div>
+        <div class="ranges">
+          <div class="rng">LONG</div>
+          <div class="rng now">MID &nbsp;&#9679; you are here</div>
+          <div class="rng">CLOSE</div>
+        </div>
+        <div class="rngnote">His takedowns only work at CLOSE. At LONG your Roundhouse cannot reach.</div>
+      </div>
+      <div class="panel">
+        <div class="ptitle">THE ROUND</div>
+        <div class="roundline"><b>ROUND 1</b> &nbsp; damage dealt &mdash; you <b>8</b>, him <b>0</b></div>
+        <div class="roundline">on top &mdash; you <b>0:00</b>, him <b>0:00</b></div>
+        <div class="done">Rounds so far: none finished.</div>
+      </div>
+      <div class="panel" style="flex:1 1 auto">
+        <div class="ptitle">WHAT JUST HAPPENED</div>
+        <div class="logline">You: Teep - 1 to his body, he was pushed to LONG and his next attack costs 1 more.</div>
+        <div class="logline">You: Superman Punch, 1 breath after that kick - 4 to his head.</div>
+        <div class="logline">You: Roundhouse, 3 breath &mdash; 3 to his body, he is now Winded 1.</div>
+        <div class="logline">His turn: he circled off, stepped in to MID and stopped with 7 breath. Nothing landed.</div>
+      </div>
+    </div>
+
+    <div class="fighter him">
+      <div class="figbox">
+        <span class="figtag">HIM</span>
+        <svg viewBox="0 0 200 400" aria-label="Opus standing, squared up and low">
+          <g stroke="#0c0f14" stroke-width="3">
+            <rect x="76" y="252" width="22" height="130" rx="9" fill="#8a5a3c"/>
+            <rect x="104" y="252" width="22" height="130" rx="9" fill="#7a4e33"/>
+            <rect x="66" y="146" width="68" height="116" rx="20" fill="#8a5a3c"/>
+            <rect x="44" y="158" width="18" height="86" rx="8" fill="#7a4e33" transform="rotate(-8 53 160)"/>
+            <rect x="138" y="158" width="18" height="86" rx="8" fill="#7a4e33" transform="rotate(8 147 160)"/>
+            <circle cx="50" cy="162" r="14" fill="#2c2119"/>
+            <circle cx="150" cy="162" r="14" fill="#2c2119"/>
+            <circle cx="100" cy="110" r="33" fill="#d9b48f"/>
+            <rect x="86" y="138" width="28" height="16" rx="6" fill="#c8a37e"/>
+          </g>
+        </svg>
+      </div>
+      <div class="side">
+        <div class="who">OPUS<small>BRAZILIAN JIU-JITSU</small></div>
+        <div>
+          <div class="meterhead">HEALTH</div>
+          <div class="hpbar"><div class="hpfill low" style="width:78%"></div><span class="hpnum">28</span></div>
+        </div>
+        <div>
+          <div class="meterhead">BREATH</div>
+          <div class="pips">
+            <span class="pip on"></span><span class="pip on"></span><span class="pip on"></span>
+            <span class="pip on"></span><span class="pip on"></span><span class="pip on"></span>
+            <span class="pip on"></span><span class="pip"></span><span class="pip"></span>
+            <span class="pip"></span><span class="bnum">7 of 10</span>
+          </div>
+        </div>
+        <div class="statrow">
+          <span class="stat warn">Winded 1 &mdash; his body cards hurt him for 2 more</span>
+          <span class="stat">Old Trick</span>
+        </div>
+        <div class="perk">Spider: the Lock he puts on you does not fade between turns. At 6 he taps you. It is wiped when you stand up or the bell rings.</div>
+      </div>
+    </div>
+
+  </div>
+  <div id="handband">
+    <div id="hand">
+
+      <div class="card">
+        <div class="top">
+          <div class="pic"><svg viewBox="0 0 54 54"><g stroke="#0c0f14" stroke-width="2">
+            <path d="M14 8 h26 v14 c0 14 -13 22 -13 22 s-13 -8 -13 -22 z" fill="#3f7fb0"/>
+            <rect x="20" y="34" width="14" height="6" rx="3" fill="#22303f"/>
+            <rect x="24" y="42" width="18" height="5" rx="2" fill="#22303f"/>
+          </g></svg></div>
+          <div class="nm">CHECK<span>ANSWER</span></div>
+          <div class="cost"><div class="n">1</div><div class="u">BREATH</div></div>
+        </div>
+        <ul>
+          <li>Stops a low or body kick.</li>
+          <li>Clean stop: he takes the Dead Leg instead of you.</li>
+          <li>Does not stop a head kick.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="top">
+          <div class="pic"><svg viewBox="0 0 54 54"><g stroke="#0c0f14" stroke-width="2">
+            <ellipse cx="27" cy="27" rx="21" ry="12" fill="#c7cede"/>
+            <circle cx="27" cy="27" r="6" fill="#22303f"/>
+          </g></svg></div>
+          <div class="nm">READ HIM<span>BOOST</span></div>
+          <div class="cost"><div class="n">1</div><div class="u">BREATH</div></div>
+        </div>
+        <ul>
+          <li>See all the cards in his hand.</li>
+          <li>Draw 2 cards.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="top">
+          <div class="pic"><svg viewBox="0 0 54 54"><g stroke="#0c0f14" stroke-width="2">
+            <rect x="8" y="34" width="10" height="12" rx="2" fill="#3f7fb0"/>
+            <rect x="22" y="26" width="10" height="20" rx="2" fill="#3f7fb0"/>
+            <rect x="36" y="18" width="10" height="28" rx="2" fill="#3f7fb0"/>
+            <path d="M27 14 v-8 M21 12 l6 -7 6 7" fill="none" stroke="#f0e2a6" stroke-width="3"/>
+          </g></svg></div>
+          <div class="nm">SECOND WIND<span>BOOST &mdash; ONCE A FIGHT</span></div>
+          <div class="cost"><div class="n">0</div><div class="u">BREATH</div></div>
+        </div>
+        <ul>
+          <li>Double your breath, up to the cap of 10.</li>
+          <li>Right now that is +1, to 10.</li>
+          <li>Best saved for a turn you have spent it all.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="top">
+          <div class="pic"><svg viewBox="0 0 54 54"><g stroke="#0c0f14" stroke-width="2">
+            <rect x="6" y="30" width="24" height="8" rx="4" fill="#3f7fb0"/>
+            <path d="M28 30 L44 14" stroke="#3f7fb0" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="45" cy="11" r="8" fill="#d9b48f"/>
+            <path d="M12 30 l4 12 l6 -2" fill="none" stroke="#e8b877" stroke-width="3"/>
+          </g></svg></div>
+          <div class="nm">QUESTION MARK KICK<span>ATTACK &mdash; 6 TO THE HEAD</span></div>
+          <div class="cost"><div class="n">3</div><div class="u">BREATH</div></div>
+        </div>
+        <ul>
+          <li class="hit">6 to the head if he answers the legs.</li>
+          <li>4 if he covers, 2 if he stops it with a card.</li>
+          <li class="no">He is told LEGS. He will be offered the wrong answer.</li>
+        </ul>
+      </div>
+
+      <div class="card off">
+        <div class="top">
+          <div class="pic"><svg viewBox="0 0 54 54"><g stroke="#0c0f14" stroke-width="2">
+            <rect x="20" y="10" width="14" height="22" rx="6" fill="#6b7280" transform="rotate(18 27 21)"/>
+            <path d="M18 30 L8 44 l14 4" fill="none" stroke="#6b7280" stroke-width="10" stroke-linecap="round"/>
+            <path d="M34 22 l10 -6" stroke="#6b7280" stroke-width="8" stroke-linecap="round"/>
+          </g></svg></div>
+          <div class="nm">SHORT KNEE<span>ATTACK</span></div>
+          <div class="cost"><div class="n">2</div><div class="u">BREATH</div></div>
+        </div>
+        <ul>
+          <li>2 to the body, 4 if you hold the clinch.</li>
+          <li class="no">You need to be CLOSE: step in first.</li>
+          <li>He wants you close. This is a trap card today.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="top">
+          <div class="pic"><svg viewBox="0 0 54 54"><g stroke="#0c0f14" stroke-width="2">
+            <path d="M12 12 L12 34 l16 8" fill="none" stroke="#3f7fb0" stroke-width="9" stroke-linecap="round"/>
+            <rect x="26" y="38" width="16" height="8" rx="4" fill="#22303f"/>
+            <path d="M40 22 h8 M44 18 v8" stroke="#e8b877" stroke-width="3"/>
+          </g></svg></div>
+          <div class="nm">LOW KICK<span>ATTACK</span></div>
+          <div class="cost"><div class="n">1</div><div class="u">BREATH</div></div>
+        </div>
+        <ul>
+          <li>1 to his legs and a Dead Leg 1.</li>
+          <li>1 breath off every step and every takedown he takes, for the rest of the fight.</li>
+          <li class="hit">Cheap, and it does not heal. Your best card on this screen.</li>
+        </ul>
+      </div>
+
+    </div>
+    <div id="acts">
+      <div class="handhead">YOUR ACTIONS<b>&mdash;</b>one at a time</div>
+      <div class="btn key">
+        <span class="t">STEP IN &nbsp;1 breath</span>
+        <span class="c">MID to CLOSE</span>
+        <span class="n">Short Knee opens, but so do his takedowns.</span>
+      </div>
+      <div class="btn">
+        <span class="t">STEP OUT &nbsp;1 breath</span>
+        <span class="c">MID to LONG</span>
+        <span class="n">He must pay 1 breath to follow you in.</span>
+      </div>
+      <div class="btn">
+        <span class="t">END TURN &nbsp;0 breath</span>
+        <span class="c">you keep 9 breath to defend with</span>
+        <span class="n">Everything you spend now is armour you lose.</span>
+      </div>
+      <div class="handhead" style="margin-top:auto">HIS TURN AFTER YOURS &mdash; 7 breath, Winded, on the feet</div>
+      <div class="btn" style="border-color:#b04a3c">
+        <span class="t">IF HE SHOOTS, THE PRICE IS IN THE PROMPT</span>
+        <span class="c">you will be told his damage and your odds before you pick</span>
+        <span class="n">Resist 1 breath = 40 in 100. Resist hard 3 = 70 in 100. Take it = you go down, he is on top.</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

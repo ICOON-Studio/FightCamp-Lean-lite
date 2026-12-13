@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Answering his attack - Puncher's Chance</title>
+<style>
+  html,body{margin:0;padding:0;background:#101318;color:#e8ecf4;
+    font-family:"Segoe UI",Arial,Helvetica,sans-serif;}
+  #screen{width:1920px;height:1080px;display:flex;flex-direction:column;overflow:hidden;}
+  #top{height:68px;flex:0 0 68px;display:flex;align-items:center;
+    padding:0 26px;border-bottom:3px solid #2b3140;background:#171b23;}
+  #top .bout{font-size:19px;font-weight:700;letter-spacing:1px;}
+  #top .mid{margin-left:26px;font-size:19px;color:#aab3c4;}
+  #top .whose{margin-left:auto;font-size:22px;font-weight:700;color:#f0a196;
+    border:3px solid #f0a196;border-radius:8px;padding:6px 16px;}
+  #top .clock{margin-left:20px;font-size:17px;color:#aab3c4;width:200px;text-align:right;}
+  #arena{flex:0 0 690px;display:flex;gap:10px;padding:14px 22px 6px;
+    background:#191d26;border-bottom:3px solid #2b3140;}
+  .fighter{flex:0 0 600px;display:flex;gap:12px;}
+  .fighter.him{flex-direction:row-reverse;}
+  .figbox{width:300px;height:610px;flex:0 0 300px;position:relative;
+    border:2px solid #2b3140;border-radius:10px;background:#151922;}
+  .figbox svg{display:block;width:300px;height:610px;}
+  .figtag{position:absolute;top:8px;left:10px;font-size:15px;font-weight:700;
+    letter-spacing:1px;color:#8fa0b8;}
+  .side{flex:1 1 auto;display:flex;flex-direction:column;gap:9px;padding-top:4px;}
+  .who{font-size:30px;font-weight:700;line-height:1.05;}
+  .who small{display:block;font-size:17px;font-weight:600;color:#93a1b7;margin-top:3px;}
+  .meterhead{font-size:14px;font-weight:700;letter-spacing:1px;color:#93a1b7;margin-bottom:3px;}
+  .hpbar{height:40px;display:flex;align-items:center;border:2px solid #2b3140;
+    border-radius:6px;background:#12151c;padding:3px;}
+  .hpfill{height:100%;border-radius:4px;background:#3f8f4f;}
+  .hpnum{margin-left:10px;font-size:24px;font-weight:700;}
+  .pips{display:flex;gap:5px;margin-top:2px;}
+  .pip{width:24px;height:24px;border:2px solid #2b3140;border-radius:4px;background:#12151c;}
+  .pip.on{background:#3f7fb0;border-color:#5a9bd0;}
+  .pip.used{background:#8a3a2c;border-color:#b04a3c;}
+  .bnum{font-size:22px;font-weight:700;margin-left:10px;}
+  .stat{font-size:15px;font-weight:700;padding:4px 10px;border-radius:5px;
+    border:2px solid #4a5364;}
+  .perk{font-size:15px;color:#aab3c4;line-height:1.3;border-top:1px solid #2b3140;
+    padding-top:6px;margin-top:auto;}
+  #mid{flex:1 1 auto;display:flex;flex-direction:column;gap:8px;padding:4px 6px;}
+  .panel{border:2px solid #2b3140;border-radius:10px;background:#151922;padding:8px 12px;}
+  .ptitle{font-size:14px;font-weight:700;letter-spacing:1.4px;color:#93a1b7;margin-bottom:8px;}
+  .attack{border:3px solid #b04a3c;border-radius:10px;background:#241a19;padding:10px 12px;}
+  .attack .t{font-size:24px;font-weight:700;line-height:1.15;}
+  .attack .c{font-size:16px;color:#f0c8c0;margin-top:6px;line-height:1.35;}
+  .choice{display:flex;flex-direction:column;gap:8px;}
+  .opt{border:3px solid #3a4152;border-radius:9px;background:#1d222c;padding:7px 11px;
+    display:flex;flex-direction:column;gap:3px;}
+  .opt .t{font-size:19px;font-weight:700;}
+  .opt .c{font-size:13.5px;color:#93a1b7;}
+  .opt .n{font-size:13.5px;color:#c7cede;line-height:1.28;}
+  .opt.good{border-color:#7fc4ff;}
+  .opt.warn{border-color:#b3762c;}
+  .opt.bad{border-color:#b04a3c;}
+  .roundline{font-size:16px;line-height:1.5;}
+  .logline{font-size:14.5px;line-height:1.4;color:#c7cede;border-left:3px solid #2b3140;
+    padding-left:8px;}
+  #handband{flex:1 1 auto;display:flex;gap:16px;padding:10px 22px 14px;background:#171b23;}
+  #hand{flex:1 1 auto;display:flex;gap:11px;}
+  .card{width:228px;height:286px;flex:0 0 228px;border:2px solid #3a4152;border-radius:9px;
+    background:#1d222c;padding:9px;display:flex;flex-direction:column;}
+  .card.off{border-style:dashed;border-color:#6b4a44;background:#1b1a1f;}
+  .card .top{display:flex;gap:8px;align-items:flex-start;}
+  .card .pic{width:52px;height:52px;flex:0 0 52px;border:2px solid #2b3140;border-radius:6px;
+    background:#262c38;}
+  .card .pic svg{display:block;width:48px;height:48px;}
+  .card .nm{font-size:15.5px;font-weight:700;line-height:1.15;}
+  .card .nm span{display:block;font-size:12px;font-weight:600;color:#93a1b7;margin-top:2px;}
+  .card .cost{margin-left:auto;text-align:center;border:2px solid #5a9bd0;border-radius:6px;
+    padding:3px 5px;}
+  .card.off .cost{border-color:#6b4a44;}
+  .card .cost .n{font-size:17px;font-weight:700;line-height:1;}
+  .card .cost .u{font-size:10px;letter-spacing:.5px;color:#93a1b7;}
+  .card ul{list-style:none;margin:8px 0 0;padding:0;font-size:13px;line-height:1.32;color:#c7cede;}
+  .card li{margin-bottom:4px;}
+  .card li.no{color:#e8b877;}
+  #acts{flex:0 0 330px;display:flex;flex-direction:column;gap:10px;}
+  .ahead{font-size:15px;font-weight:700;letter-spacing:1.2px;color:#93a1b7;}
+  .note{border:2px solid #2b3140;border-radius:9px;background:#1d222c;padding:10px 12px;
+    font-size:14px;line-height:1.35;color:#c7cede;}
+  .note b{color:#e8ecf4;}
+</style>
+</head>
+<body>
+<div id="screen">
+
+  <div id="top">
+    <span class="bout">PUNCHER'S CHANCE</span>
+    <span class="mid">ROUND 1 OF 3 &nbsp;&middot;&nbsp; TURN 1 OF 3 &nbsp;&middot;&nbsp; ON THE FEET, MID RANGE</span>
+    <span class="whose">HIS TURN &mdash; YOU MUST ANSWER</span>
+    <span class="clock">9:52 left to answer</span>
+  </div>
+
+  <div id="arena">
+
+    <div class="fighter me">
+      <div class="figbox">
+        <span class="figtag">YOU</span>
+        <svg viewBox="0 0 200 400" aria-label="Ziva standing, hands up in a boxing guard">
+          <g stroke="#0c0f14" stroke-width="3">
+            <rect x="76" y="248" width="22" height="134" rx="9" fill="#3f6f9f"/>
+            <rect x="104" y="248" width="22" height="134" rx="9" fill="#35608c"/>
+            <rect x="68" y="138" width="64" height="122" rx="20" fill="#3f6f9f"/>
+            <rect x="44" y="152" width="18" height="86" rx="8" fill="#35608c" transform="rotate(-16 53 154)"/>
+            <rect x="138" y="152" width="18" height="86" rx="8" fill="#35608c" transform="rotate(16 147 154)"/>
+            <circle cx="52" cy="148" r="15" fill="#22303f"/>
+            <circle cx="148" cy="148" r="15" fill="#22303f"/>
+            <circle cx="100" cy="104" r="33" fill="#d9b48f"/>
+            <rect x="86" y="132" width="28" height="16" rx="6" fill="#c8a37e"/>
+          </g>
+        </svg>
+      </div>
+      <div class="side">
+        <div class="who">ZIVA<small>BOXING</small></div>
+        <div>
+          <div class="meterhead">HEALTH</div>
+          <div class="hpbar"><div class="hpfill" style="width:100%"></div><span class="hpnum">36</span></div>
+        </div>
+        <div>
+          <div class="meterhead">BREATH &mdash; 7 IN HAND, AND 3 OF THEM ARE THE PRICE OF THE BEST DEFENCE</div>
+          <div class="pips">
+            <span class="pip on"></span><span class="pip on"></span><span class="pip on"></span>
+            <span class="pip on"></span><span class="pip on"></span><span class="pip on"></span>
+            <span class="pip on"></span><span class="pip"></span><span class="pip"></span>
+            <span class="pip"></span><span class="bnum">7 of 10</span>
+          </div>
+        </div>
+        <div>
+          <span class="stat">Rhythm 0</span>
+        </div>
+        <div class="perk">Every Third Punch: the third punch you land in a turn costs 1 less.</div>
+      </div>
+    </div>
+    <div id="mid">
+
+      <div class="attack">
+        <div class="t">HE SHOOTS FOR A TAKEDOWN</div>
+        <div class="c">He paid 3 breath. He has 4 left. He goes for your legs with his shoulder low &mdash; nothing lands yet, this is the moment you answer.</div>
+      </div>
+
+      <div class="panel">
+        <div class="ptitle">WHAT IT COSTS YOU IF IT LANDS &mdash; read this before you pick</div>
+        <div class="roundline">He ends up on top in your guard and you take <b>3 to the body</b>. His follow-up cards can take breath off you too.</div>
+        <div class="roundline">Your answer cards do not help: <b>High Guard only stops a head punch</b>, and he is not punching.</div>
+      </div>
+
+      <div class="ptitle">YOUR THREE WAYS OUT</div>
+      <div class="choice">
+        <div class="opt good">
+          <span class="t">RESIST &nbsp;&mdash;&nbsp; 1 breath</span>
+          <span class="c">40 in 100 you stay on your feet</span>
+          <span class="n">If it fails: he is on top in your guard and you take 3 to the body. You still hold 6 breath for the rest of his turn.</span>
+        </div>
+        <div class="opt warn">
+          <span class="t">RESIST HARD &nbsp;&mdash;&nbsp; 3 breath</span>
+          <span class="c">70 in 100 you stay on your feet</span>
+          <span class="n">If it fails: the same landing, and you have only 4 breath left to answer whatever he does next.</span>
+        </div>
+        <div class="opt bad">
+          <span class="t">TAKE IT &nbsp;&mdash;&nbsp; 0 breath</span>
+          <span class="c">he lands on top, you keep every breath</span>
+          <span class="n">Same 3 to your body, but you keep all 7 breath for the fight on the floor. Only pick it if you want the floor.</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ptitle">THE ROUND</div>
+        <div class="roundline">ROUND 1 &mdash; damage dealt &mdash; you 0, him 0 &nbsp;&middot;&nbsp; on top &mdash; you 0:00, him 0:00</div>
+        <div class="logline">He shot for a takedown and paid 3 breath.</div>
+      </div>
+
+    </div>
+
+    <div class="fighter him">
+      <div class="figbox">
+        <span class="figtag">HIM</span>
+        <svg viewBox="0 0 200 400" aria-label="Sonnet driving in for a takedown">
+          <g stroke="#0c0f14" stroke-width="3">
+            <g transform="rotate(-34 100 250)">
+              <rect x="80" y="200" width="20" height="120" rx="9" fill="#8a5a3c"/>
+              <rect x="104" y="200" width="20" height="120" rx="9" fill="#7a4e33"/>
+            </g>
+            <g transform="rotate(-38 100 180)">
+              <rect x="68" y="130" width="64" height="108" rx="20" fill="#8a5a3c"/>
+              <rect x="122" y="150" width="18" height="92" rx="8" fill="#7a4e33" transform="rotate(62 131 154)"/>
+              <rect x="128" y="186" width="18" height="92" rx="8" fill="#7a4e33" transform="rotate(96 137 190)"/>
+              <circle cx="168" cy="236" r="14" fill="#2c2119"/>
+              <circle cx="170" cy="272" r="14" fill="#2c2119"/>
+              <circle cx="100" cy="104" r="32" fill="#d9b48f"/>
+              <rect x="86" y="132" width="28" height="16" rx="6" fill="#c8a37e"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="side">
+        <div class="who">SONNET<small>WRESTLING</small></div>
+        <div>
+          <div class="meterhead">HEALTH</div>
+          <div class="hpbar"><div class="hpfill" style="width:100%"></div><span class="hpnum">36</span></div>
+        </div>
+        <div>
+          <div class="meterhead">BREATH &mdash; 3 SPENT ON THE SHOT</div>
+          <div class="pips">
+            <span class="pip on"></span><span class="pip on"></span><span class="pip on"></span>
+            <span class="pip on"></span><span class="pip"></span><span class="pip"></span>
+            <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+            <span class="pip"></span><span class="bnum">4 of 10</span>
+          </div>
+        </div>
+        <div><span class="stat">Rhythm 0</span></div>
+        <div class="perk">Chain Wrestler: the first time you stop one of his takedowns each turn, he gets 2 breath back. Stopping him does cost him, but it pays him too.</div>
+      </div>
+    </div>
+
+  </div>
+  <div id="handband">
+    <div id="hand">
+
+      <div class="card off">
+        <div class="top">
+          <div class="pic"><svg viewBox="0 0 48 48"><g stroke="#0c0f14" stroke-width="2">
+            <rect x="6" y="18" width="30" height="12" rx="6" fill="#6b7280"/>
+            <circle cx="40" cy="24" r="7" fill="#22303f"/>
+          </g></svg></div>
+          <div class="nm">JAB<span>ATTACK</span></div>
+          <div class="cost"><div class="n">1</div><div class="u">BREATH</div></div>
+        </div>
+        <ul>
+          <li>1 to the head, draw a card.</li>
+          <li class="no">Not an answer: it is your turn only.</li>
+        </ul>
+      </div>
+
+      <div class="card off">
+        <div class="top">
+          <div class="pic"><svg viewBox="0 0 48 48"><g stroke="#0c0f14" stroke-width="2">
+            <path d="M8 20 L36 14" stroke="#6b7280" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="40" cy="14" r="7" fill="#22303f"/>
+          </g></svg></div>
+          <div class="nm">CROSS<span>ATTACK</span></div>
+          <div class="cost"><div class="n">3</div><div class="u">BREATH</div></div>
+        </div>
+        <ul>
+          <li>3 to the head, 1 cheaper right after a Jab.</li>
+          <li class="no">Not an answer.</li>
+        </ul>
+      </div>
+
+      <div class="card off">
+        <div class="top">
+          <div class="pic"><svg viewBox="0 0 48 48"><g stroke="#0c0f14" stroke-width="2">
+            <path d="M10 26 q10 -14 18 0 q-8 12 -18 0 z" fill="#b3762c"/>
+            <rect x="30" y="16" width="12" height="18" rx="4" fill="#6b7280"/>
+          </g></svg></div>
+          <div class="nm">LIVER SHOT<span>ATTACK</span></div>
+          <div class="cost"><div class="n">3</div><div class="u">BREATH</div></div>
+        </div>
+        <ul>
+          <li>3 to the body, +2 for each Winded on him.</li>
+          <li>He starts his next turn with 1 less breath.</li>
+          <li class="no">Not an answer.</li>
+        </ul>
+      </div>
+
+      <div class="card off">
+        <div class="top">
+          <div class="pic"><svg viewBox="0 0 48 48"><g stroke="#0c0f14" stroke-width="2">
+            <ellipse cx="24" cy="24" rx="18" ry="11" fill="#6b7280"/>
+            <circle cx="24" cy="24" r="5" fill="#22303f"/>
+          </g></svg></div>
+          <div class="nm">READ HIM<span>BOOST</span></div>
+          <div class="cost"><div class="n">1</div><div class="u">BREATH</div></div>
+        </div>
+        <ul>
+          <li>See his hand, draw 2 cards.</li>
+          <li class="no">Not an answer, and his hand is already open.</li>
+        </ul>
+      </div>
+      <div class="card off">
+        <div class="top">
+          <div class="pic"><svg viewBox="0 0 48 48"><g stroke="#0c0f14" stroke-width="2">
+            <path d="M12 8 h24 v12 c0 12 -12 20 -12 20 s-12 -8 -12 -20 z" fill="#b04a3c"/>
+            <circle cx="24" cy="22" r="6" fill="#22303f"/>
+          </g></svg></div>
+          <div class="nm">HIGH GUARD<span>ANSWER</span></div>
+          <div class="cost"><div class="n">1</div><div class="u">BREATH</div></div>
+        </div>
+        <ul>
+          <li>3 off any hit to the head.</li>
+          <li class="no">Does NOT stop a takedown. It is offered for head punches only.</li>
+          <li class="no">This is the trap: the only answer card in your hand cannot answer this.</li>
+        </ul>
+      </div>
+
+      <div class="card off">
+        <div class="top">
+          <div class="pic"><svg viewBox="0 0 48 48"><g stroke="#0c0f14" stroke-width="2">
+            <rect x="6" y="16" width="34" height="16" rx="6" fill="#6b7280"/>
+            <circle cx="42" cy="24" r="6" fill="#22303f"/>
+            <path d="M10 14 l4 4" stroke="#e8b877" stroke-width="3"/>
+          </g></svg></div>
+          <div class="nm">JAB<span>ATTACK</span></div>
+          <div class="cost"><div class="n">1</div><div class="u">BREATH</div></div>
+        </div>
+        <ul>
+          <li>1 to the head, draw a card.</li>
+          <li class="no">Not an answer.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div id="acts">
+      <div class="ahead">READ THE THREE BUTTONS, NOT THE LOG</div>
+      <div class="note"><b>Price:</b> what you spend now is armour you lose for the rest of his turn.</div>
+      <div class="note"><b>Odds:</b> printed on every button, in words, before you pick.</div>
+      <div class="note"><b>Cost of losing:</b> printed on every button too, so the choice is honest.</div>
+      <div class="note"><b>What you keep:</b> resist 1 leaves 6, resist hard leaves 4, taking it keeps 7 and puts you on the floor.</div>
+      <div class="note" style="border-color:#b04a3c"><b>Your hand says so too:</b> every card on this screen is marked with whether it can stop a takedown. None can.</div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>
