@@ -11780,6 +11780,26 @@
       "attach": [
         "AgentComms/board_attach/Q-S294-472_0_cards.png"
       ],
+      "answer": "None, try again",
+      "note": null,
+      "answered_at": "2026-12-13T19:48:20Z",
+      "seen_by_claude": true,
+      "comment_only": false
+    },
+    {
+      "id": "Q-S294-473",
+      "asked": "2026-12-13T21:15:50.843244+00:00",
+      "session": "S294",
+      "text": "Which look should the cards get? New pictures, painted by our own code from our own men.",
+      "options": [
+        "A: Ink",
+        "B: Bronze",
+        "C: Oil",
+        "None, try again"
+      ],
+      "attach": [
+        "AgentComms/board_attach/Q-S294-473_0_cards.png"
+      ],
       "answer": null,
       "note": null,
       "answered_at": null,

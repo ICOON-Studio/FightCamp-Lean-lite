@@ -3,14 +3,14 @@
  "updated": "2026-12-13",
  "author": "claude S294",
  "now": {
-  "id": "S625",
+  "id": "S626",
   "owner": "claude",
   "updated": "2026-12-13",
-  "summary": "S625 (13 Dec): THE REAL .EXE. Recording it showed that no build ever had the kicks in it (their files were not shipped) and that both men jumped 20 to 63 cm in one picture at nearly every kick and takedown: both fixed in v0.625.2, with a reaction to a landed low kick, kicks that reach him and numbers that come when the foot is there. TEST 3.10 (every change is seen) is on his TRY button. Three designs of the Double Leg card, made only from our own 3D men, wait for his pick (Q-S294-472); no critics saw them (starting agents was refused). His video is answered. The corner choice was probed twice: equal prizes, but choosing is worth nothing yet. The laptop: the Wrestler's fall comes from two rules, BJJ has no card that hurts.",
-  "last_working_commit": "71921cd82",
-  "verified_playable": "TEST 3.10 (web page, two bouts through it) and .exe v0.625.2 (four kicks recorded in the real .exe, no script errors in 11 minutes of play; v0.625.1 played one whole bout to its end screen).",
-  "next_action": "1. His answers: the card look (Q-S294-472), his notes on v0.625.2 and TEST 3.10. 2. The laptop's Wrestler package and BJJ's holds that hurt + lockTurn 3: decide, put in TEST 3.11, play it. 3. CARDART2 step 4 on his pick: the system, then one style at a time. 4. Motion: a covered hit that still does damage moves nobody; a stopped ground move moves nobody; BLURFIX1 (the .exe only). 5. LOOKROOM1. 6. PORT39. Details: NEXT_SESSION_PROMPT.md.",
-  "next_acceptance": "He plays .exe v0.625.2 and says whether a man still jumps and whether the kicks look right; he picks a card look.",
+  "summary": "S626 (13 Dec, late evening): HE WALKS LIKE A BOXER in the practice room (his 'a small step every time, like a robot'): eight ways on the bounce for as long as the key is held, twice as fast, made from one real boxer's footwork, planted feet still, both cameras keep both men in the picture; .exe v0.626.0, walked by Claude in the real .exe. NO MORE DEAD HANDS, the rules part: two hands (attack on your turn, defence on his, dealt where you are) are in the test branch; a Boxer's turn now starts with 4.6 of 4.7 cards usable (was 3.1 of 6) and no attack in 4-6 % of turns (was 27). 37 of about 90 new cards are in the engine, each tested (Boxer 32, Kickboxer 32); Wrestler, BJJ and the shared cards are on paper. THREE NEW CARD LOOKS (ink, bronze, oil) after his 'None, try again': our own code paints our own men; his pick is Q-S294-473.",
+  "last_working_commit": "6c0c5d6dd",
+  "verified_playable": ".exe v0.626.0 (the practice room walked with held keys in the real .exe, only the known motion blur error in its log); TEST 3.10 (web page).",
+  "next_action": "1. His pick of the card look (Q-S294-473) and his notes on the walk (v0.626.0). 2. DECKFIX: collect the laptop's step A table, balance the Boxer's and the Kickboxer's builds (COMBO is the weak one), build TEST 3.11 (page work for two hands), play it, hand it over. 3. The BJJ and Wrestler cards into the engine. 4. CARDART on his pick. Details: NEXT_SESSION_PROMPT.md.",
+  "next_acceptance": "He walks in PRACTICE (.exe v0.626.0) and says too fast / too slow / right; he picks a card look.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
    "Q-S294-472: which look all 61 cards get",
@@ -2833,6 +2833,12 @@
    "date": "2026-12-13",
    "model": "Opus 5.5",
    "summary": "S625 (13 Dec): THE REAL .EXE. Recording it showed that no build ever had the kicks in it (their files were not shipped) and that both men jumped 20 to 63 cm in one picture at nearly every kick and takedown: both fixed in v0.625.2, with a reaction to a landed low kick, kicks that reach him and numbers that come when the foot is there. TEST 3.10 (every change is seen) is on his TRY button. Three designs of the Double Leg card, made only from our own 3D men, wait for his pick (Q-S294-472); no critics saw them (starting agents was refused). His video is answered. The corner choice was probed twice: equal prizes, but choosing is worth nothing yet. The laptop: the Wrestler's fall comes from two rules, BJJ has no card that hurts."
+  },
+  {
+   "id": "S626",
+   "date": "2026-12-13",
+   "model": "Opus 5.5",
+   "summary": "S626 (13 Dec, late evening): HE WALKS LIKE A BOXER in the practice room (his 'a small step every time, like a robot'): eight ways on the bounce for as long as the key is held, twice as fast, made from one real boxer's footwork, planted feet still, both cameras keep both men in the picture; .exe v0.626.0, walked by Claude in the real .exe. NO MORE DEAD HANDS, the rules part: two hands (attack on your turn, defence on his, dealt where you are) are in the test branch; a Boxer's turn now starts with 4.6 of 4.7 cards usable (was 3.1 of 6) and no attack in 4-6 % of turns (was 27). 37 of about 90 new cards are in the engine, each tested (Boxer 32, Kickboxer 32); Wrestler, BJJ and the shared cards are on paper. THREE NEW CARD LOOKS (ink, bronze, oil) after his 'None, try again': our own code paints our own men; his pick is Q-S294-473."
   }
  ],
  "blocked_on_operator": [],
@@ -6039,35 +6045,29 @@
   },
   "working_now": [
    {
-    "title": "Bench round 10: the Wrestler's new package taken apart, then repeat, the Kickboxer, BJJ standing, the Lock",
+    "title": "The two hands measured over all four styles, then the best rules confirmed, then the Kickboxer",
     "who": "The laptop Impact (Claude session \"Test\", Remote Control, node only)",
-    "started": "2026-12-13T15:40",
+    "started": "2026-12-13T22:35",
     "run": "TOURNEY2_BENCH2"
    }
   ],
   "next": [
    {
     "id": "DECKFIX",
-    "who": "the laptop (rules), Claude (cards)",
-    "title": "No more dead hands, and 61 -> about 150 cards: an attack hand on your turn, a defence hand with counters on his, only cards you can use where you are; three builds for each style",
+    "who": "Claude (cards, page), the laptop (rules)",
+    "title": "No more dead hands: the two hands work in the test branch, 98 of about 150 cards are in (Boxer and Kickboxer complete). Next: balance, the page for it, TEST 3.11 to you; then BJJ and the Wrestler",
     "after": ""
    },
    {
-    "id": "PRACTICE3",
-    "who": "Claude",
-    "title": "Walking like a fighter, not a robot (your words on the practice room): real footwork on the bounce, moving as long as the stick is held, feet that do not slide",
-    "after": ""
-   },
-   {
-    "id": "BUILD625",
-    "who": "Claude",
-    "title": "The new .exe (v0.625.2): the kicks are in it for the first time, nobody jumps, a low kick is felt; played by Claude, then yours",
+    "id": "PLAY626",
+    "who": "operator",
+    "title": "PRACTICE in .exe v0.626.0: walk with the keys held. Too fast, too slow or right?",
     "after": ""
    },
    {
     "id": "PLAY310",
     "who": "operator",
-    "title": "Play TEST 3.10 (the TRY button): you see every hit, hold and change happen. The Wrestler is still too weak in it",
+    "title": "Play TEST 3.10 (the TRY button) if you have not; TEST 3.11 with the two hands is being made",
     "after": ""
    },
    {
@@ -6091,7 +6091,7 @@
    {
     "id": "CARDART2",
     "who": "your pick, then Claude",
-    "title": "The best looking cards, no AI art: three designs of the Double Leg are made from our own 3D men - your pick is on the board, then all 61",
+    "title": "The best looking cards, no AI art: three new looks - ink, bronze, oil - painted by our own code from our own men. Your pick is on the board, then every card",
     "after": ""
    },
    {
@@ -6644,6 +6644,31 @@
   },
   "done_recently": [
    {
+    "title": "PRACTICE: he walks like a boxer - eight ways, on the bounce, as long as you hold the key (.exe v0.626.0)",
+    "who": "Claude",
+    "when": "S626"
+   },
+   {
+    "title": "Both practice cameras keep both men in the picture on the ropes",
+    "who": "Claude",
+    "when": "S626"
+   },
+   {
+    "title": "37 new cards in the engine, each tested: the Boxer 32, the Kickboxer 32",
+    "who": "Claude",
+    "when": "S626"
+   },
+   {
+    "title": "Two hands in the test branch: 4.6 of 4.7 cards usable at the start of a turn",
+    "who": "Claude",
+    "when": "S626"
+   },
+   {
+    "title": "Three new card looks by our own painter: ink, bronze, oil",
+    "who": "Claude",
+    "when": "S626"
+   },
+   {
     "title": "Your notes while playing: his hand with dmg and breath columns, no strip of turns, no body / legs lines, plain words for positions and the reset button (next build)",
     "who": "Claude",
     "when": "S625"
@@ -6752,11 +6777,6 @@
     "title": "A bot tournament on the new fight: the balance at every level, the best build by search, fixed plans, ranked findings",
     "who": "Arena (cloud, lite mirror, chat 01a26c5f-f05a-7bdf-92bc-e1b80a0d1520, branch arena/0a0d1520-fightcamp-lean-lite)",
     "when": "2026-12-13"
-   },
-   {
-    "title": "The agents' match server speaks the new fight: agents play EACH OTHER, with a table and ratings (your \"why you do not use the server for agents for the tournament\")",
-    "who": "Arena (cloud, lite mirror, chat 01a26cd2-fc2a-78b3-8bf3-8b23e537843a, branch arena/e537843a-fightcamp-lean-lite)",
-    "when": "2026-12-13"
    }
   ],
   "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",
@@ -6845,6 +6865,34 @@
   "map": {
    "done_earlier": [
     {
+     "text": "TEST 3.10: effects on everything",
+     "who": "claude"
+    },
+    {
+     "text": "Your video: what we take",
+     "who": "claude"
+    },
+    {
+     "text": "Men no longer jump at kicks",
+     "who": "claude"
+    },
+    {
+     "text": "A low kick is felt",
+     "who": "claude"
+    },
+    {
+     "text": "Kicks reach him (teep, low)",
+     "who": "claude"
+    },
+    {
+     "text": "Kicks shipped in the .exe",
+     "who": "claude"
+    },
+    {
+     "text": "3 card designs, our own men",
+     "who": "claude"
+    },
+    {
      "text": ".exe: camera still, men flow",
      "who": "claude"
     },
@@ -6871,63 +6919,31 @@
     {
      "text": "Bot tournament scripts collected",
      "who": "claude"
-    },
-    {
-     "text": "League played: table + 4 reviews",
-     "who": "claude"
-    },
-    {
-     "text": "League 2 + blind screens",
-     "who": "claude"
-    },
-    {
-     "text": ".exe v0.622.1: men play the fight",
-     "who": "claude"
-    },
-    {
-     "text": "TEST 3.6: page in the new layout",
-     "who": "claude"
-    },
-    {
-     "text": "TEST 3.7: new rules, page + .exe",
-     "who": "claude"
-    },
-    {
-     "text": "League 3 under the new rules",
-     "who": "claude"
-    },
-    {
-     "text": ".exe v0.622.3: new layout + holo",
-     "who": "claude"
     }
    ],
    "done_session": [
     {
-     "text": "TEST 3.10: effects on everything",
+     "text": "He walks like a boxer (.exe)",
      "who": "claude"
     },
     {
-     "text": "Your video: what we take",
+     "text": "Practice cameras at the ropes",
      "who": "claude"
     },
     {
-     "text": "Men no longer jump at kicks",
+     "text": "Boxer: 18 new cards, tested",
      "who": "claude"
     },
     {
-     "text": "A low kick is felt",
+     "text": "Kickboxer: 19 new cards, tested",
      "who": "claude"
     },
     {
-     "text": "Kicks reach him (teep, low)",
+     "text": "Two hands: no more dead hands",
      "who": "claude"
     },
     {
-     "text": "Kicks shipped in the .exe",
-     "who": "claude"
-    },
-    {
-     "text": "3 card designs, our own men",
+     "text": "3 card looks: ink, bronze, oil",
      "who": "claude"
     }
    ],
@@ -7033,10 +7049,6 @@
     {
      "text": "Replay a fight in 3D",
      "who": "agent"
-    },
-    {
-     "text": "Practice mode, Tekken style",
-     "who": "claude"
     },
     {
      "text": "Deck pictures from our own art",
@@ -7163,15 +7175,23 @@
      "who": "claude"
     },
     {
-     "text": "Your pick: the card look",
+     "text": "Motion blur broken in the .exe",
      "who": "claude"
     },
     {
-     "text": "Motion blur broken in the .exe",
+     "text": "Your pick: ink, bronze or oil",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 3.11: two hands",
+     "who": "claude"
+    },
+    {
+     "text": "BJJ and Wrestler: 38 cards",
      "who": "claude"
     }
    ],
-   "session": "S625",
+   "session": "S626",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [
@@ -7801,11 +7821,11 @@
    }
   }
  },
- "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
+ "verified_playable": ".exe v0.626.0 (the practice room walked with held keys in the real .exe, only the known motion blur error in its log); TEST 3.10 (web page).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
- "last_working_commit": "472b7bbad",
- "next_action": "1. The build: check the export, film the Kickboxer's bout and a BJJ bout, look at the chain, play one whole bout in the real .exe, then tell him. 2. The page TEST 3.10: phone layout, a bout by hand, hand it over. 3. Collect the laptop's round 10 answers: the Wrestler's package and the submission rule. 4. His video (3K_fHL6gmEU): study the five chapters named in the handover and answer him. 5. CARDART2, the corner choice, the port. Details: NEXT_SESSION_PROMPT.md.",
- "next_acceptance": "He plays TEST 3.1 and says whether the fight is worth building on.",
+ "last_working_commit": "6c0c5d6dd",
+ "next_action": "1. His pick of the card look (Q-S294-473) and his notes on the walk (v0.626.0). 2. DECKFIX: collect the laptop's step A table, balance the Boxer's and the Kickboxer's builds (COMBO is the weak one), build TEST 3.11 (page work for two hands), play it, hand it over. 3. The BJJ and Wrestler cards into the engine. 4. CARDART on his pick. Details: NEXT_SESSION_PROMPT.md.",
+ "next_acceptance": "He walks in PRACTICE (.exe v0.626.0) and says too fast / too slow / right; he picks a card look.",
  "superseded_archive": [
   {
    "id": "GUARDV4",
