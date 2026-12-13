@@ -116,7 +116,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 80
         },
         {
           "id": "slip",
@@ -175,7 +176,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 73
         },
         {
           "id": "jab",
@@ -234,7 +236,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 63
         },
         {
           "id": "cross",
@@ -293,7 +296,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 62
         },
         {
           "id": "body-hook",
@@ -352,7 +356,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 60
         },
         {
           "id": "shoulder-feint",
@@ -411,7 +416,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 55
         },
         {
           "id": "deep-breath",
@@ -470,7 +476,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 47
         },
         {
           "id": "lead-hook",
@@ -529,7 +536,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 42
         },
         {
           "id": "read-him",
@@ -588,7 +596,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 40
         },
         {
           "id": "breathe-behind-the-jab",
@@ -647,7 +656,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 17
         }
       ],
       "order": [
@@ -776,7 +786,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 72
         },
         {
           "id": "read-him",
@@ -835,7 +846,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 57
         },
         {
           "id": "low-kick",
@@ -894,7 +906,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 52
         },
         {
           "id": "check",
@@ -953,7 +966,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 52
         },
         {
           "id": "teep",
@@ -1012,7 +1026,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 45
         },
         {
           "id": "lean-back",
@@ -1071,7 +1086,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 45
         },
         {
           "id": "head-kick",
@@ -1130,7 +1146,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 38
         },
         {
           "id": "deep-breath",
@@ -1189,7 +1206,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 38
         },
         {
           "id": "switch-stance",
@@ -1248,7 +1266,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 30
         },
         {
           "id": "roundhouse",
@@ -1307,7 +1326,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 27
         }
       ],
       "order": [
@@ -1436,7 +1456,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 70
         },
         {
           "id": "underhook",
@@ -1495,7 +1516,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 68
         },
         {
           "id": "ground-and-pound",
@@ -1554,7 +1576,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 63
         },
         {
           "id": "sprawl",
@@ -1613,7 +1636,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 63
         },
         {
           "id": "level-change",
@@ -1672,7 +1696,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 62
         },
         {
           "id": "single-leg",
@@ -1731,7 +1756,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 57
         },
         {
           "id": "read-him",
@@ -1790,7 +1816,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 57
         },
         {
           "id": "pass",
@@ -1849,7 +1876,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 53
         },
         {
           "id": "grind",
@@ -1908,7 +1936,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 30
         },
         {
           "id": "deep-breath",
@@ -1967,7 +1996,8 @@
               },
               "foe": "bjj"
             }
-          ]
+          ],
+          "bench": 30
         }
       ],
       "order": [
@@ -2096,7 +2126,8 @@
               },
               "foe": "wres"
             }
-          ]
+          ],
+          "bench": 73
         },
         {
           "id": "armbar",
@@ -2155,7 +2186,8 @@
               },
               "foe": "wres"
             }
-          ]
+          ],
+          "bench": 72
         },
         {
           "id": "trip",
@@ -2214,7 +2246,8 @@
               },
               "foe": "wres"
             }
-          ]
+          ],
+          "bench": 68
         },
         {
           "id": "post-and-frame",
@@ -2273,7 +2306,8 @@
               },
               "foe": "wres"
             }
-          ]
+          ],
+          "bench": 65
         },
         {
           "id": "squeeze",
@@ -2332,7 +2366,8 @@
               },
               "foe": "wres"
             }
-          ]
+          ],
+          "bench": 60
         },
         {
           "id": "triangle",
@@ -2391,7 +2426,8 @@
               },
               "foe": "wres"
             }
-          ]
+          ],
+          "bench": 55
         },
         {
           "id": "read-him",
@@ -2450,7 +2486,8 @@
               },
               "foe": "wres"
             }
-          ]
+          ],
+          "bench": 55
         },
         {
           "id": "pull-guard",
@@ -2509,7 +2546,8 @@
               },
               "foe": "wres"
             }
-          ]
+          ],
+          "bench": 53
         },
         {
           "id": "patience",
@@ -2568,7 +2606,8 @@
               },
               "foe": "wres"
             }
-          ]
+          ],
+          "bench": 52
         },
         {
           "id": "angle",
@@ -2627,7 +2666,8 @@
               },
               "foe": "wres"
             }
-          ]
+          ],
+          "bench": 38
         },
         {
           "id": "deep-breath",
@@ -2686,7 +2726,8 @@
               },
               "foe": "wres"
             }
-          ]
+          ],
+          "bench": 27
         }
       ],
       "order": [
