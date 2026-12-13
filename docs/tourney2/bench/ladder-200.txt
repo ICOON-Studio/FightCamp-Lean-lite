@@ -1,0 +1,33 @@
+TOURNEY2 bench, laptop Impact (session "Test"), 13 Dec 2026: ladder at 200 bouts a cell, 4,800 bouts, 3.27 minutes, LANES=10.
+Commit b2b9da51 of arena/0a0d1520-fightcamp-lean-lite. All 24 rows equal Arena's results/ladder-200.json exactly.
+Population: four distinct styles; same rung both sides; thinking / thinking; sides swapped; paired seeds. A = first named. Draw = half.
+level pair         A% +-95      tap/KO/pts/draw %    turns  idle%  idle A/B per bout
+1  box-wres     58.0+-6.9      0.0/42.5/54.5/3.0    16.2   2.7    0.3/0.1
+1  kick-box     51.5+-6.9      0.0/65.5/26.5/8.0    15.4   2.3    0.3/0.1
+1  kick-wres    41.8+-6.9      0.0/25.5/68.0/6.5    17.0   2.2    0.3/0.1
+1  bjj-box      65.0+-6.8      37.5/3.5/48.0/11.0   14.3   5.7    0.2/0.7
+1  bjj-wres     50.0+-6.9      29.0/3.0/60.0/8.0    14.7   9.6    0.4/1.0
+1  kick-bjj     46.8+-6.9      24.0/2.5/62.0/11.5   15.7   9.5    0.8/0.7
+2  box-wres     57.5+-6.9      0.0/47.5/44.5/8.0    15.7   3.0    0.3/0.2
+2  kick-box     47.0+-6.9      0.0/94.0/6.0/0.0     12.4   3.1    0.3/0.1
+2  kick-wres    45.8+-6.9      0.0/29.0/60.5/10.5   16.6   2.7    0.3/0.1
+2  bjj-box      75.0+-6.4      58.0/4.5/31.5/6.0    11.8   8.2    0.1/0.8
+2  bjj-wres     60.0+-6.9      45.5/2.0/47.5/5.0    13.8   11.4   0.3/1.3
+2  kick-bjj     39.8+-6.9      39.5/6.0/50.0/4.5    14.2   8.6    0.9/0.3
+3  box-wres     71.0+-6.6      0.0/85.5/13.5/1.0    12.6   4.3    0.3/0.2
+3  kick-box     19.5+-6.0      0.0/99.5/0.5/0.0     10.2   5.5    0.5/0.0
+3  kick-wres    57.8+-6.9      0.0/54.0/37.5/8.5    15.3   4.5    0.6/0.1
+3  bjj-box      79.8+-6.1      75.5/12.5/11.5/0.5   9.1    9.2    0.1/0.7
+3  bjj-wres     75.5+-6.4      61.0/6.0/29.0/4.0    11.7   13.4   0.3/1.3
+3  kick-bjj     25.5+-6.5      65.0/7.0/23.0/5.0    11.9   10.0   1.0/0.2
+4  box-wres     54.8+-6.9      0.0/92.0/7.5/0.5     11.4   5.5    0.4/0.2
+4  kick-box     46.5+-6.9      0.0/100.0/0.0/0.0    8.4    5.4    0.3/0.1
+4  kick-wres    61.0+-6.9      0.0/81.0/14.0/5.0    12.4   4.4    0.4/0.1
+4  bjj-box      55.0+-6.9      47.5/26.0/25.5/1.0   12.0   10.7   0.2/1.1
+4  bjj-wres     65.0+-6.8      49.5/4.0/41.5/5.0    13.8   17.7   0.4/2.0
+4  kick-bjj     50.0+-6.9      43.5/37.0/16.5/3.0   11.9   9.0    0.8/0.3
+Read (S621): levels 1 and 4 hold (41.8 to 65); the run's level 2 and 3 men do not - BJJ beats the Boxer 75 and 79.8, the
+Wrestler 60 and 75.5; the level 3 Kickboxer wins 19.5 against the Boxer and 25.5 against BJJ. S620's table measured level 4
+and the plain decks only. AI player P1 met the same thing by hand: BJJ 4 of 4, the Boxer lost three times to the level 3 BJJ man.
+Notes from the laptop: the scripts' Windows guards are worked round by a wrapper outside the repo; decks, arms and run_played
+need results/worth-100.json and arms results/ladder-100.json, which the branch does not hold - it makes both first.

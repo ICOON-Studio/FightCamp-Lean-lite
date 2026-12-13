@@ -98,14 +98,14 @@
   },
   "TOURNEY2B_P1": {
    "id": "TOURNEY2B_P1",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Opus 5.5 console worker (PC, tab c1, main checkout, own folder docs/tourney2/P1)",
    "started": "2026-12-13T00:30",
    "eta": "2-4 h",
    "title": "AI player P1 plays two runs of the new fight by hand (BJJ first) and lists every moment the screen did not say what happened",
    "brief": "ops/research/TASK_TOURNEY2B.md",
-   "note": "S620: launch scripts E:/FightCamp/wt_tmp/launch/launch_TOURNEY2B_*.ps1; commits only docs/tourney2/<name> by pathspec, never pushes. An app restart kills the tab: relaunch with the same script."
+   "note": "S621: landed 2026-12-13T01:50 (4e5bf3bd6): docs/tourney2/P1/REVIEW.md - BJJ run won 4 of 4 with one plan (Trip, empty his breath, hold), Boxer run lost bout 3 three times to the BJJ man; OVERALL 6 (clarity 5, control 5, look 5, depth 7, play 7); 101 unclear moments, 12 defects, its 10/10 drawn (ten.png). The defects are fixed on branch s621_page (merge when P2 is done); the design asks go to the owner."
   },
   "TOURNEY2B_P2": {
    "id": "TOURNEY2B_P2",
@@ -129,17 +129,6 @@
    "brief": "ops/research/TASK_TOURNEY2B.md",
    "note": "S620, his \"can cursor join ?\". Prompt E:/FightCamp/wt_tmp/launch/TOURNEY2B_P3_prompt.txt, out E:/FightCamp/wt/TOURNEY2B_P3_out.txt. No LOOK score, no phone check; section 6 is words, not a drawing. | S621: stopped 10 minutes in (13 Dec 00:40): Cursor weekly usage limit, resets in 3 days; 25 lines of notes kept in docs/tourney2/P3/why.txt; seat out until 2026-12-16."
   },
-  "FIGHT2PORT3A": {
-   "id": "FIGHT2PORT3A",
-   "status": "done",
-   "seat": "arena",
-   "agent": "Arena (cloud, lite mirror, chat 01a26c8a-66b6-7ffe-bfe7-0008c48837ad, branch arena/c48837ad-fightcamp-lean-lite)",
-   "started": "2026-12-13T01:17",
-   "eta": "1-2 h",
-   "title": "The new fight in the .exe, step 1: what the screen says (what a card would do now, why its price changed, the log's words) ported and matched to the page",
-   "brief": "ops/research/TASK_FIGHT2PORT3A.md",
-   "note": "S621: collected 2026-12-13T01:35 (d48766dff): tests/fight2_view_match_test.gd on the PC as it came - 16 bouts, 342 states, 1620 card views, 4596 log lines, 0 failures; a one-word mutant reads 4 failures. docs/FIGHT2PORT3A_RESULT.md."
-  },
   "FIGHT2PORT3B": {
    "id": "FIGHT2PORT3B",
    "status": "running",
@@ -152,6 +141,17 @@
    "title": "The .exe plays the new fight, step 2: its screen in Godot - the flow of a bout, the HUD, the fighter and run screens, the two men standing in our 3D cage (the page is the spec)",
    "brief": "ops/research/TASK_FIGHT2PORT3B.md",
    "note": "S621: launch script E:/FightCamp/wt_tmp/launch/launch_FIGHT2PORT3B.ps1 (run_in_terminal, cwd E:/FightCamp/Lean). The S621 session must stay open: closing it or an app restart kills the tab - relaunch with the same script (the worktree keeps its commits). Collect: read docs/FIGHT2PORT3B_RESULT.md, run tests/fight2_screen_test.gd here, open the ten stills, merge by diff. Next: FIGHT2PORT3C (the men play each exchange)."
+  },
+  "TOURNEY2_BENCH": {
+   "id": "TOURNEY2_BENCH",
+   "status": "running",
+   "seat": "claude",
+   "agent": "The laptop Impact (Claude session \"Test\", Remote Control, node only)",
+   "started": "2026-12-13T02:10",
+   "eta": "1-2 h",
+   "title": "The laptop re-runs the bot tournament's tables at full size (ladder done: it equals Arena's; plans, arms, decks, search, runs to come)",
+   "brief": "ops/research/TASK_TOURNEY2A.md",
+   "note": "S621: his 'you can also use the laptop'. Tables come back as messages to the asking session and stay in C:/FightCamp/rows/tourney2/ on the laptop; table 1: docs/tourney2/bench/ladder-200.txt. Ask \"Test\" by SendMessage for the rest."
   }
  },
  "codex_budget": {

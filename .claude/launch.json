@@ -49,6 +49,16 @@
         "twohands"
       ],
       "port": 8795
+    },
+    {
+      "name": "page_side",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "proto/cardgame/serve_side.py",
+        "8795",
+        "E:/FightCamp/wt/s621_page/proto/mmaduel"
+      ],
+      "port": 8795
     }
   ]
 }

@@ -1,0 +1,354 @@
+(Stills named here may be gone: only 60 were kept. Lines starting UNCLEAR: are counted in REVIEW.md.)
+RUN 1 (bjj, seed 2001) / run map. Saw: four men, Blake the Novice Kickboxer lit up, my 13 cards. Chose: Fight Blake, it is the only bout open.
+UNCLEAR: [numbers] 4 Power / 4 Speed / 4 Technique / 4 Fight IQ / 4 Conditioning: nothing says what each does in the fight or out of how many. (s001.png)
+UNCLEAR: [words] the card tips say "Lock +2" but the run map never says what a Lock is or how many I need. (run_tooltip.png)
+B1 R1 T1. Saw: both 36 health, 7 breath, mid range; Trip grey "You need to be close: step in first". Chose: How it plays, to learn the rules before the first card, as a new player would.
+UNCLEAR: [cut text] the Trip card's last line ("into your guard instead") is half hidden under the orange reason line. (s002.png)
+UNCLEAR: [numbers] breath shows 7 of 10 boxes: why do I start at 7, and how much comes back each turn? (s002.png)
+B1 R1 T1. Saw: the help text. Chose: close it, then Read Him (1 breath): I see his hand and draw 2, good before I commit.
+UNCLEAR: [words] "How it plays" never says what the Lock is, that 6 taps him, or that a submission wins: "Empty his health, or win the rounds". I play the BJJ man, this is my main way to win. (s003.png)
+B1 R1 T1. Saw: his hand: 2 Roundhouse, Lean Back, Deep Breath, Read Him, Check: nothing that names a takedown. 6 breath. Chose: hover "Check" in his hand to learn what it stops.
+UNCLEAR: [words] the tip of his Check has the heading "On top" over the words "Underneath it is a Knee Shield": which is it? And 'in its words "you" is Blake' makes me translate every line. (hand_hover.png)
+B1 R1 T1. Saw: 6 breath, Trip needs close. Chose: Deep Breath first (free, +3); its "no attack with the next card" I will spend on Angle.
+B1 R1 T1. Saw: Trips grey "You are catching your breath: play another card first". Chose: Angle, the only card that lights; it draws one and takes a step.
+UNCLEAR: [what a card will do] Angle says "step and draw a card": step which way, in or out? (s005.png)
+B1 R1 T1. Saw: close range, both Trips lit, 8 breath. Chose: point at Trip first to see its chance.
+UNCLEAR: [odds] nothing on Trip or in its tip says how likely it lands, or that he can resist without an answer card. I learn it only by paying. (trip_hover.png)
+UNCLEAR: [words] Trip tip: heading "On top" over "Sweep: from underneath to on top", then the same sentence again under "Underneath: Sweep". (trip_hover.png)
+B1 R1 T1. Saw: close, his hand has no takedown answer, 8 breath. Chose: Trip, leaves 6 for holds or a second Trip.
+UNCLEAR: [what happened] the log says "Blake resists the takedown (1 breath)." in red, then "You land on top": it reads as if he stopped it. It should say he tried and failed, with the chance. (s007.png)
+UNCLEAR: [cut text] on the ground Patience reads only "Also +1 breath when you are underneath": also to what? The main effect (throw away, draw) is gone from the card. (s007.png)
+B1 R1 T1. Saw: on top, side control, Lock bar 0 of 6 "he taps at 6", 6 breath, Trip is dead here. Chose: Patience (free) to swap Trip for a hold.
+B1 R1 T1. Saw: "Throw away what you do not need", 4 cards, 4 left to draw, which must be 2 Armbar, Triangle, Pull Guard. Chose: throw Trip, Hip Escape and Post and Frame: he is underneath, I want holds.
+UNCLEAR: [what a button will do] the pick window has no count ("0 thrown, 0 to draw") and no way to see what is left in my deck. (s008.png)
+B1 R1 T1. Saw: Trip gone at once, the card left the window (no undo, no "thrown" pile). Chose: throw Hip Escape and Post and Frame too, then Done: draw.
+UNCLEAR: [why a card is grey] Pull Guard says "Nothing on the ground" and under it "An answer. Keep it for his turn": the two lines disagree; on the ground it is dead. (s010.png)
+B1 R1 T1. Saw: two Armbars +2 each, 6 breath, Lock 0 of 6. Chose: Armbar, then look.
+UNCLEAR: [numbers] nothing says whether my Lock stays when my turn ends, or how he can bring it down. This decides if I spend all 6 breath now. (s010.png)
+UNCLEAR: [what happened] my Armbar was "stopped": "Blake pulls free (2 breath)" without a card from his hand. Nothing on my card or in the help said any man can pull free of a hold for 2 breath, or how often. (s011.png)
+UNCLEAR: [what happened] the stop shows only as a small grey "stopped" in the turn strip and two log lines: the two men on the mat did not move and the Lock bar stayed 0 with no reason. (s011.png)
+B1 R1 T1. Saw: he has 4 breath left, I have 3, Armbar +2 again. Chose: Armbar: it lands or it costs him 2 more, and getting up costs him 5.
+B1 R1 T1. Saw: 0 breath, the line "No card to play now ... End your turn" and End turn pulsing (good, plain). Chose: End turn.
+(driver restarted once: the pulsing End turn button never stood still for it; the same clicks on the same seed gave the same fight.)
+B1 R1 T1 (his). Saw: he pays 5 to get up, I had no breath to hold him. No choice offered. Waiting.
+(watching his turn)
+UNCLEAR: [numbers] "You get 4 breath back", the help said 5. Probably Winded took 1, but neither the log nor the Winded tag says so. (s016.png)
+UNCLEAR: [what happened] his Roundhouse is 3 breath in his hand list but "He goes for your BODY (0 breath)": why was it free? (s016.png)
+UNCLEAR: [words] Guillotine Grip and Arm Drag are in my hand: I own no such cards. They are Triangle and Armbar under other names on the feet; the card does not say so. (s016.png)
+B1 R1 T2. Saw: 33 health, 4 breath, mid, only Angle lights. Chose: Angle (1): steps in for the price of a step and draws a card.
+B1 R1 T2. Saw: close, 3 breath, he has 2. If he goes down with 1 left he gets 3 back = 4 and getting up from side costs 5: he is stuck. Chose: Trip; if it is stopped Pull Guard catches him free.
+(my click hit the grey Pull Guard, whose text also says Trip: nothing happened on screen, which is right. Now the real Trip.)
+UNCLEAR: [why a card is grey] the line counts "your 2 answer cards are for his turn", but Pull Guard does nothing on the ground and Hip Escape only works from underneath; on top neither can be used. (s019.png)
+B1 R1 T2. Saw: on top, both at 1 breath. Nothing to play. Chose: End turn; he should not afford 5 to get up.
+UNCLEAR: [numbers] "He tries to get up. He paid 1 breath": the help says 5 from side control, last turn he paid 5. I ended my turn counting on 5. Nothing says why it is 1 now. (s020.png)
+B1 R1 T2 (his). Saw: panel HE TRIES TO GET UP: hold him down 1 breath 50 %, hold hard 3 (not enough), let him up. Clear odds, this is the best panel so far. Chose: Hold him down, my last breath has no better use.
+UNCLEAR: [words] "You stop the Push Him Off" in the log: a name I never saw before; the panel called it "get up". (s021.png)
+B1 R1 T3. Saw: still on top, 4 breath, no hold in hand, 2 cards to draw. Chose: Deep Breath (+3), then Read Him as the next card (so the no-attack rule costs nothing): it draws the last two cards.
+B1 R1 T3. Saw: Armbar +2 and Patience; his 2 breath pays for one escape only. Chose: Armbar first: if he pulls free he is at 0 and a Triangle is free this turn, which Patience can dig for.
+UNCLEAR: [what happened] after the Armbar was stopped the two men disappeared: an empty standing ring, while the bar says side control, on top. Still empty 3 seconds later. DEFECT. (def_empty_ring.png, seed 2001, B1 R1 T3)
+UNCLEAR: [what I can do] the Armbar was stopped, so "a Triangle costs 0 this turn", but nothing on screen says that offer is open now. (s023.png)
+B1 R1 T3. Saw: he is at 0 breath, cannot pull free; 3 breath mine; 4 dead cards in hand. Chose: Patience, throw all four to dig for Triangle (free now), Squeeze or Angle.
+UNCLEAR: [what a card will do] I threw away 4 cards with Patience ("draw as many") and drew NONE: "0 cards to draw, 13 used". Nothing warned me the pile was empty and is not refilled in the turn; the log has no line "nothing left to draw". I lost my whole hand, answers too. DEFECT, the worst moment so far. (s024.png, seed 2001, B1 R1 T3)
+B1 R1 T3. Saw: "No card to play now. End your turn", empty hand, 3 breath. Chose: End turn, 3 breath is enough to hold him hard once.
+UNCLEAR: [numbers] HE GOES FOR YOUR LEGS: "cover up: 1 less damage", but how much damage is coming? Less than what? (s025.png)
+B1 R1 T3 (his). Saw: his hand still shows two Push Him Off (1 breath each, his way up). Chose: Take it: last leg hit was 1; I keep 3 breath to hold him down.
+UNCLEAR: [what happened] the round ended and the next began with no stop: one log line "The round: 9-10". Whose is the 9, why, and how much did my time on top count? No score anywhere on the HUD. (s026.png)
+B1 R2 T1 (his). Saw: round 2, he starts, goes for my body for 3; Hip Escape and Post and Frame raised with a gold edge, "stops it 75 % of the time and ends his turn". Very clear. Chose: Hip Escape: clean puts me on top.
+UNCLEAR: [numbers] the panel says "an answer card stops it 75 % of the time and ends his turn", my only answer, Post and Frame, says "Takes 2 off any hit". Does it stop him or only soften? (s027.png)
+B1 R2 T1 (his). Saw: Hip Escape "comes too late" (my 25 %), took 3. Now a low kick for 1. Chose: Post and Frame: 1 breath to cancel it and learn what it does.
+UNCLEAR: [numbers] Post and Frame did NOT end his turn (he went on with Read Him and a step): the panel's "stops it 75 % and ends his turn" is untrue for this card. DEFECT. (s028.png)
+(watching the rest of his turn)
+B1 R2 T1. Saw: 9 breath against his 1, already close because HE stepped in, Trip + Triangle + Squeeze + Deep Breath + Patience in hand. Chose: Trip: after it he has no breath to pull free of any hold.
+UNCLEAR: [what happened] I land on top in side control, the picture still shows both men standing, with their heads hidden behind the Lock bar. DEFECT. (s030.png, seed 2001, B1 R2 T1)
+B1 R2 T1. Saw: he has 0 breath, holds cannot be pulled free. 7 breath. Chose: Arm Triangle +2, then Squeeze +2 (both badges say +2).
+B1 R2 T1. Saw: Lock 4 of 6, "2 more and he taps" (the bar is excellent). 2 breath, 5 cards to draw. Chose: Deep Breath (+3 = 5), then Patience as the next card, throwing Pull Guard: an Armbar (2 of the 5 left) ends the fight.
+B1 R2 T1. Saw: Armbar drawn, badge "+2 TAP", he has 0 breath. Chose: Armbar. (the best moment: the card itself says it ends the fight)
+UNCLEAR: [numbers] result table "Best turn: 0 cards, 0 damage" for me, after a six-card turn that ended the fight; no row for time on top though it counts for the round. (s033.png)
+B1 won: submission, round 2, 28 health left. Round 1 was 9-10 against me.
+Chose: Your reward.
+Reward 1. Saw: Switch the Attack (0, take any used card back, 1 cheaper), Second Wind, Liver Shot; 2 points. Chose: Switch the Attack: a second Armbar every turn is what my finishing turn needed. Both points on Conditioning: +1 breath back each turn.
+UNCLEAR: [numbers] "every 2 points: +1 breath back": do I already have some from the 4, and does it count from 4 or from 0? Only after pressing + twice could it say "5 -> 6 a turn". And "+5% crit": crit is never explained, does it do anything for a hold? (s034.png)
+UNCLEAR: [where to look] when I take a card my deck of 13 is not on the page, so I choose without seeing what it joins. (s034.png)
+Saw: "all points spent", the card gold-edged, the button now lit. Chose: On to bout 2.
+Run map 2. Saw: bout 1 green WON, "4 -> 6 Conditioning", NEW on my card: clear. Chose: Fight Ilves.
+UNCLEAR: [numbers] "1 won card, 2 points" on his panel: which card? I cannot prepare for it. (s036.png)
+B2 R1 T1. Saw: same two men drawn (a wrestler looks exactly like the kickboxer), 7 breath, only Angle lit. Chose: Angle: step in + a card for 1.
+(click repeated only if it had not gone through: see the next still)
+B2 R1 T1. Saw: 6 breath v 7. Holds fail while he has breath to pull free (learned in bout 1). Chose: Clinch Squeeze: tie him up, he loses 2.
+UNCLEAR: [odds] my Clinch Squeeze was stopped clean and my whole turn ended with 4 breath and a Trip in hand. Playing one attack can cost the turn, but the card shows no risk before I click. (s039.png)
+UNCLEAR: [what happened] HE LOCKS HIS HANDS ROUND YOU: what happens if I let him? The panel says the price of stopping it, not what it does to me. (s039.png)
+B2 R1 T1 (his). Saw: 1 breath 50 %, 3 breath 80 %, I have 4. Chose: Fight his grip (1), keep 3 for the takedown that must follow.
+UNCLEAR: [what happened] after "You try to push him off" comes "You lose Post and Frame": the log never says my try failed, nor that the lost card is what his grip does. The panel said "fight his grip", the log says "push him off". (s040.png)
+B2 R1 T1 (his). Saw: HE SHOOTS: resist 1 breath 40 %, hard 3 breath 70 %, go down. Chose: Resist hard: his 5 breath are wasted if I stay up, and I get 6 back.
+UNCLEAR: [what happened] I paid 3 to "resist hard" at 70 % and the next line is "Ilves lands on top": nowhere "your resist failed". (s041.png)
+UNCLEAR: [what happened] I am underneath in side control, the picture still shows us standing in the clinch, heads behind the Lock bar. DEFECT again. (s041.png, seed 2001, B2 R1 T2)
+UNCLEAR: [numbers] "You hit the mat: 3 to the body": taking me down hurts 3? Nothing said so when I chose. (s041.png)
+B2 R1 T2. Saw: 28 health, underneath, HE HAS 0 BREATH: every hold will land. 4 breath. Chose: Deep Breath (7), then Switch the Attack as the next card to fetch Squeeze (+2 on a tired man, 1 cheaper = 1 breath).
+UNCLEAR: [numbers] the Take any card back window shows the old prices (Squeeze 2), not the price I will pay (1), and no "+2, Lock 0 to 2" badge; Triangle's text is cut by its card. (s042.png)
+B2 R1 T2. Chose: Squeeze back, play it (1), then Read Him (1) to draw the last two cards: one of them must be the second Armbar.
+UNCLEAR: [what a card will do] Sweep would put me on top: does my Lock of 4 stay or fall to 0? Neither the card nor its tip says. I do not dare. (s043.png)
+B2 R1 T2. Chose: Armbar (Lock 4), then Patience only for its +1 breath, throwing nothing (pile is empty, learned in bout 1).
+B2 R1 T2. Saw: pick window offers "Done: draw" with nothing left to draw and no warning (same trap as bout 1). Chose: throw only Pull Guard (dead on the mat, it would clog the next hand), Done, then End turn with 3 breath and Hip Escape.
+B2 R1 T2 (his). Saw: my Lock stayed at 4 through his turn (now I know). He passes for 2; Hip Escape lit: 75 % and ends his turn. Chose: Hip Escape (1) over Block him (50 %).
+B2 R1 T3. Saw: "The hold slips: the Lock goes down to 3" (so it loses 1 a turn; the log says it, the bar does not warn before). 5 breath, Triangle, Armbar, Squeeze in hand. Chose: Armbar (3): if it lands Squeeze finishes at 6, if he pulls free the Triangle is free. A real plan with two branches.
+UNCLEAR: [numbers] he paid 3 to pull free here, Blake paid 2. Why the difference? (s047.png)
+B2 R1 T3. Saw: Triangle now 0 in a filled green disc: the chain is shown well. Chose: Triangle free; if it lands Lock 5 and Squeeze ends it.
+UNCLEAR: [numbers] it is turn 3 of 3: will the bell wipe my Lock of 3? If yes, the Squeeze is worthless and the 2 breath better kept. Nothing on the Lock bar says "lost at the bell". (s048.png)
+B2 R1 T3. Saw: 2 breath, Squeeze would make 5, not 6. Red line on Sweep "After it you can play nothing else this turn" (good warning). Chose: End turn with 2 breath and Hip Escape; I guess the bell stands us up.
+B2 R1 T3 (his). Saw: he goes for my head, Hip Escape lit, 75 % and ends his turn; nothing to save breath for. Chose: Hip Escape.
+UNCLEAR: [what happened] round 2 starts with the opponent again; who starts and why is never said. My Lock of 3 is gone without a word. (s050.png)
+B2 R2 T1 (his). Saw: 7 breath v his 4 after a 3-breath shot; Post and Frame gives Lock +1 from underneath. Chose: Go down, keep all 7: he burns his last 4, then every hold of mine lands. A real BJJ choice.
+UNCLEAR: [what happened] picture again standing at mid range while I lie in guard. DEFECT. (s051.png)
+B2 R2 T1. Saw: 10 breath v 4; grey Switch the Attack says "Your discard pile is empty" (clear reason). Chose: Angle (Lock 1, his next defence 1 dearer), then Patience (+1 breath), throwing Sweep and Post and Frame to dig for holds.
+UNCLEAR: [words] I clicked Sweep, the log says "You throw away Trip": two names for one card in one second. (s052.png)
+B2 R2 T1. Saw: Triangle +2, his next defence is 1 dearer, he has 4. Chose: Triangle: lands for Lock 3 or empties him.
+B2 R2 T1. Saw: it landed, Lock 3. Chose: Deep Breath (10), Switch the Attack to take the Triangle back for 2, play it: Lock 5 if it lands, and I still keep 8 breath.
+B2 R2 T1. Saw: he has 1 breath, I have 8, only Sweep left. Chose: Sweep: on top I get 6 a turn and he gets 3, with 6 left to hold him down. I risk the Lock of 3 to learn if it stays.
+B2 R2 T1. Saw: swept, on top, the Lock kept its 3 (good to know; the card should say it). Hand empty, 6 breath. Chose: End turn and hold him down with the 6.
+B2 R2 T2 (his). Saw: he rolls for 3 and is left with 1; fight it 3 breath 80 %. My breath caps at 10 and I get 6 back on top, so 3 spent costs me only 1. Chose: Fight the roll.
+B2 R2 T2. Saw: Lock slipped to 2, I have 8 breath, two Armbars + Squeeze = exactly 8 for +6; he has 2, one escape at most, so two must land. Chose: Squeeze first (cheapest, +2 now because he is tired), then Armbar.
+B2 won: submission, round 2, 25 health left (damage done 0 to 11). No picture of the tap: the men vanish behind the result box.
+UNCLEAR: [numbers] again "Best turn 0 cards, 0 damage" for the man who won by a hold. (s058.png)
+Chose: Your reward.
+Reward 2. Saw: Question Mark Kick, Back Take, Corner Advice; seven perks in plain words. Chose: Corner Advice (free, 2 cards: finds holds), Conditioning +2, perk Spider (my Lock slipped every turn). Good choices, Deep Tank tempted me too.
+UNCLEAR: [words] perk "Two Worlds: the first card of your second art": what is my second art, do I have one? (s059.png)
+Saw: all four picks marked. Chose: On to bout 3, then Fight Okoro.
+B3 R1 T1. Saw: his perk tag; tooltip read (perk_hover.png). Hand has three holds and no takedown. Chose: Patience (free): throw one Arm Drag and Hip Escape (a boxer does not kick); the 9 cards left hold both Trips.
+UNCLEAR: [numbers] pointing at his perk "Every Third Punch" opens a tip with one word: "Perk". What does it do to me? The one thing I need to know about this man is not on any screen. DEFECT. (perk_hover.png)
+B3 R1 T1. Saw: still no Trip. Chose: Switch the Attack to take Patience back and dig again, throwing Arm Drag and Guillotine Grip (dead on the feet).
+B3 R1 T1. Saw: Corner Advice (free, draw 2) and Read Him; the 5 cards left are Trip, Trip, Angle, Squeeze, Deep Breath. Chose: both: I see his hand before I shoot.
+B3 R1 T1. Saw: his hand is Slip, High Guard, two Jabs, a feint: nothing for a takedown. Chose: Deep Breath (9), Angle as the harmless next card (steps in, draws the last Trip), then Trip with Pull Guard behind it.
+B3 R1 T1. Saw: on top (picture still standing, same DEFECT, s065.png); his hand now reads Frame, Shell Up, Buck, Punch from Below: the same cards renamed, I cannot match them to what I saw. Chose: Squeeze: Lock 1 that stays (Spider) or it costs him breath; I keep 4 to hold him.
+B3 R1 T1. Saw: nine cards this turn, nothing left. Chose: End turn with 4 breath to hold him down and Post and Frame for his punches.
+UNCLEAR: [what the other man did] "Okoro stops with 8 breath": he did nothing for a whole turn. Why? Thinking, stuck, saving? It went by in two log lines; nothing on the stage said "he saves his breath". (s067.png)
+B3 R1 T2. Saw: 10 breath v 8, Lock 1. He can pull free two or three times. Chose: Corner Advice, then Patience throwing Pull Guard and Post and Frame: I want every hold at once.
+B3 R1 T2. Saw: two Armbars, Switch, Deep Breath, 10 breath. Chose: Armbar one: either Lock 3 or it burns his breath and opens a free Triangle.
+B3 R1 T2. Saw: he pulled free for 2 (6 left); "a Triangle costs 0 this turn" but mine is still in the pile of 5 and nothing on screen reminds me. Chose: Deep Breath, Read Him, then Switch for Corner Advice: four of the five cards left.
+B3 R1 T2. Saw: the one card I did not draw is the Triangle. Chose: Angle (Lock 2, his next escape costs 3), then Armbar into the dearer escape.
+UNCLEAR: [numbers] his escape prices: 2, then 4 in the same turn (one from Angle, one more for what?). Earlier 2 and 2 (Blake), 3 and 3 (Ilves). I plan my whole game around his breath and the price of an escape is nowhere on the screen. (s071.png)
+B3 R1 T2. Saw: he has 2 breath, Squeeze +2. Chose: Squeeze: he should not afford the way out; Spider keeps Lock 4 for next turn.
+B3 R1 T3. Saw: Lock 4 held, two cards badged TAP, Deep Breath warns "after it your attacks wait until next turn" (new, and right). Chose: Arm Triangle: if he pulls free the Armbar is free and his next escape dearer.
+UNCLEAR: [numbers] he paid 4 here at Lock 4; 2 at Lock 0 and 1, 3 at Lock 3. So the tighter the Lock the dearer the way out: a great rule, I had to work it out from eight escapes. It belongs on the Lock bar ("he needs 4 breath to pull free"). (s073.png)
+B3 R1 T3. Saw: he has 2, Armbar free with TAP. Chose: Armbar.
+B3 won: submission, round 1, 36 health left; he never attacked once. The Contender was easier than the Novice: the same plan (Trip, holds, his breath to 0) won and was not punished.
+Chose: Your reward.
+Reward 3. Saw: two offers repeat from before, none fits a hold deck. Chose: look at "Make a card stronger".
+UNCLEAR: [what a button will do] two Armbars on the page: does "stronger" lift one or both? (s076.png)
+Chose: Angle stronger (Lock +2 for 1 breath and it is a Boost: no one can stop it). Points: Speed +2, my breath is already capped at 10 every turn. Then On to bout 4, Fight Tanaka.
+UNCLEAR: [what happened] my opening hand against Tanaka is card for card the hand I had against Okoro (Arm Drag, Patience, Hip Escape, Arm Drag, Guillotine Grip, Pull Guard), see s061.png and s077.png. Is the shuffle the same every bout? DEFECT.
+B4 R1 T1. Saw: Tanaka, perk "Chopping Wood", tip again only "Perk" (perk_hover2.png). Chose: Patience, throw both Arm Drags, keep Hip Escape: he is a kickboxer.
+Saw: Post and Frame and Switch the Attack came, the same two as in bout 3: the shuffle is the same. A player learns the deal by heart.
+B4 R1 T1. Chose: Switch for Patience, throw Guillotine Grip and Post and Frame (I expect Corner Advice and Read Him), then play both.
+B4 R1 T1. Saw: exactly the hand I expected. Angle+ is worth Lock +2 on the mat, so I do not waste it as a step. Chose: Step in (1), then Trip (2).
+UNCLEAR: [numbers] Angle+ still reads "Lock +1" while its badge says +2: the text of the stronger card is the old one. DEFECT. (s080.png)
+B4 R1 T1. Saw: the Trip landed with no try to resist, he sits on 7 breath. Chose: Deep Breath (6), Angle+ as the harmless next card (Lock 2, kept by Spider), then Squeeze: he pays or it is Lock 3. 3 breath left to hold him.
+B4 R1 T1. Saw: Lock 3 after one turn, he spent nothing, so he will try to get up with 7+ breath. Chose: End turn, 3 breath for "hold him hard".
+UNCLEAR: [what the other man did] the Champion lay underneath with 10 breath and did nothing, though getting up costs 5 and I had 3: "Tanaka stops with 10 breath". Is he saving it to pull free? The screen gives no reason; it looks like he fell asleep. (s082.png)
+B4 R1 T2. Saw: Lock 3, 10 v 10 breath. Chose: Corner Advice, Patience throwing the three dead cards: five new cards to find Angle+ and the Armbars.
+B4 R1 T2. Saw: Arm Triangle + Armbar feed each other, Switch can bring one back free. Chose: Read Him first (1): two of Angle+, Squeeze, Armbar, Post and Frame.
+B4 R1 T2. Saw: Angle+ is a Boost (no Answer stops it), Lock 3 to 5; Switch the Attack gives it back 1 cheaper = free, Lock 5 to 6. A tap he cannot stop with his 10 breath, for 1 breath. Chose: Angle+, Switch, Angle+. (felt brilliant, but it is a hole: two cards beat the Champion whatever he saved)
+B4 won: submission, round 1, 36 health left. RUN 1 WON, no bout lost.
+Chose: The run is won.
+RUN 2 (box, seed 2011) / run map. Saw: the same names with new styles: Blake was a Kickboxer, now a Wrestler; Ilves a Wrestler, now BJJ. Bout 3's picture shows two feet. Read all eight new cards. Chose: Fight Blake.
+UNCLEAR: [words] the men have no identity: the name tells me nothing, the same Blake fights another style in the next run. (box_map.png)
+B1 R1 T1 (box). Saw: 7 breath, two Jabs with a red 1 badge, reach words "mid, close" on the card (good). Chose: Jab: draws if it lands, makes the Cross cheaper.
+UNCLEAR: [words] Lead Hook counts "Rhythm" and the Jab "starts the Rhythm": what is Rhythm, how many do I have, where do I see it? (s086.png)
+B1 R1 T1. Saw: "Jab lands on the guard: no damage" yet I draw a card: so covered counts as landed (the help did say so). Tag Rhythm 1 appeared, tip read (rhythm_hover.png). Chose: second Jab: another card, Rhythm 2, he pays again.
+UNCLEAR: [what a card will do] if I feint first, is the Cross still "straight after a Jab" and 2 breath? Pointing at Feint does not say the Cross gets dearer. (s088.png)
+B1 R1 T1. Saw: Cross at 2 in a filled green disc, 3 damage. Chose: Cross now, then Breathe Behind the Jab (+1 and +1 a landed punch) to refill before the wrestler's turn.
+B1 R1 T1. Saw: refilled to 7 (a nice trick), he has 4. Chose: Shoulder Feint to burn 1 of his, then End turn with 7: two hard resists (70 %) against his takedowns are worth more than a Body Hook.
+UNCLEAR: [what a card will do] I feinted as the last card: "he cannot answer the next one". Does that last into my next turn, or did I throw it away? Nothing says. (s090.png)
+B1 R1 T1 (his). Saw: shot for 2, I have 7. Chose: Resist hard (3, 70 %): underneath a wrestler a boxer has nothing.
+B1 R1 T1 (his). Saw: "Single Leg comes back to his hand, free this turn" (clear log, and "It cost him nothing"). Harsh: I paid 3 for a stop and face the same shot again. Chose: Resist hard again, 4 to 1.
+UNCLEAR: [where to look] I am a boxer with no hold in my deck, underneath: the biggest box says YOUR LOCK ON HIM 0 of 6. It cannot ever move. What I need there is the price of getting up (4) and what he can do next. (s092.png)
+B1 R1 T1 (his). Saw: he goes for my head for 2; Frame and Shell Up lit, the head icons are the same art twice. 1 breath. Chose: Frame: 75 %, ends his turn and my next punch is free.
+UNCLEAR: [numbers] three cards show 0 in a filled disc because ONE next punch is free. I cannot see their real prices, so I cannot see which one is best to make free. (s093.png)
+B1 R1 T2. Saw: underneath, 3 breath, Get up 4, elbows bring it down 1 each. Chose: Deep Breath (6), Read Him as the harmless card (2 new cards, his hand), then elbows and up.
+B1 R1 T2. Saw: Buck (he must pay 1 or cannot stop my Get Up), two Elbows, a Punch, a Hook. Guess: Elbow is my Cross renamed (3), so make that the free one. Chose: Elbow from Below.
+UNCLEAR: [numbers] guessed wrong: the Elbow costs 1, the Hook 2; the free one should have been the Hook. The price with the gift should read "0 (2)". (s095.png)
+B1 R1 T2. Saw: Get up 3 now (the button counts down: very good). Chose: second Elbow (Get up 2), Buck, then Get up.
+UNCLEAR: [odds] the Get up button shows a price and no chance: I paid 2, he answered with Sit Heavy, "Clean: the turn is over". Under HE TRIES I get exact odds; on MY buttons and cards I get none. (s096.png)
+B1 R1 T2 (his). Saw: he passes for 3, then has Ground and Pound (2) with 4 breath. I have 2 and Shell Up. Chose: Block him (1, 50 %), one breath left for Shell Up.
+UNCLEAR: [numbers] the panel: "an answer card ... ends his turn"; the only lit card: "his turn goes on". Same contradiction as Post and Frame. (s097.png)
+B1 R1 T2 (his). Chose: Shell Up (1): 3 off a hit that was about 4-5.
+B1 R1 T3. Saw: last turn of the round, damage 3 to 2 for me; the bell will stand us up anyway, so Get up is a waste. Chose: Punch, Hook to the Ribs, then Breathe Behind the Jab to pay myself back.
+UNCLEAR: [numbers] nothing shows who is winning this round: damage so far and time on top are nowhere until the bell. (s098.png)
+B1 R1 T3. Saw: 5 damage to his 2 this round. Chose: Elbow (one more point), Buck (burns his breath), Deep Breath last (nothing to attack with after it), End turn with about 5 and Frame.
+B1 R1 T3 (his). Saw: "Blake is off balance: he cannot stop the next get-up": good line, but I had Deep Breath first in mind and missed that getting up now was free of risk and time standing might count. He passes for 3. Chose: Block him hard (80 %): the bell refills breath, so spending is free now.
+B1 R1 T3 (his). Saw: ground punch again, Frame lit. Chose: Frame (1), 75 %.
+UNCLEAR: [what happened] round 1 went 9-10: damage was 6 to 6, he was on top longer. I only know this by adding up; the bell should show "Damage 6-6, on top 0-3, round to Blake". (s102.png)
+B1 R2 T1 (his). Saw: 7 breath, two Crosses and a Jab in hand: I want to stand. Chose: Resist hard.
+B1 R2 T1 (his). Saw: underneath again, Frame lit. Chose: Frame: 4 damage is the price of missing it.
+B1 R2 T1 (his). Saw: Frame "comes too late" twice at 75 %, 25 health v 30. He passes; from a worse place getting up costs 5 and punches hit harder. Chose: Block him (1, 50 %), 1 left.
+UNCLEAR: [numbers] the help says 9 to the head in one turn drops a man. I have taken 4 this turn: one more and a crit could do it. No counter "head 4 of 9" anywhere, and no word how hard this one is. (s105.png)
+B1 R2 T1 (his). Chose: Cover up (1): I fear the knockdown, and Breathe Behind the Jab will refill me.
+B1 R2 T2. Saw: 22 v 30, he is down to 2 breath and one card. Chose: Punch, Elbow, Elbow, then Breathe Behind the Jab (+4): each hit makes him pay to cover or bleed, and Get up falls to 2.
+UNCLEAR: [words] "CLEAN HIT, half as hard again" is the crit the reward page sells as "+5% crit": two names for one thing, and "Clean: the turn is over" is a third use. (s107.png)
+UNCLEAR: [numbers] three blows landed, Breathe paid for three, but Rhythm says 1: the tip says "punches landed in a row". Elbows do not count? (s107.png)
+B1 R2 T2. Saw: 4 breath, Get up 2. Chose: Read Him (1): see whether his one card is Sit Heavy, two new cards.
+B1 R2 T2. Saw: his card is Sit Heavy: Get up would be stopped. Read Him paid off. Chose: Punch from Below: it draws one of the last two, Buck or Deep Breath, both help.
+B1 R2 T2. Saw: 6 damage this turn, Deep Breath warns that attacks wait after it. Chose: Hook to the Ribs first (2, Winded: he gets 1 less back), Deep Breath last, End turn with 3 and Shell Up.
+B1 R2 T2 (his). Saw: his whole hand is still shown: after this pass he has 2 breath for one Ground and Pound. Chose: Block him (1), keeping 2 for Shell Up.
+B1 R2 T3. Saw: 5 breath v 2; he surely kept Sit Heavy (his hand box is gone now, I have to remember). Chose: Elbow, Elbow, Punch, Buck: five prods on two breath, then Get up for 2 if he is dry.
+B1 R2 T3. Saw: 22 v 19 from my back; he has exactly the 1 breath Sit Heavy needs. Chose: Punch from Below: damage and a card (Breathe or Deep Breath would change everything).
+B1 R2 T3. Saw: 1 breath: one more point of damage or Shell Up (3 off a 4-damage punch). Chose: keep it, End turn.
+B1 R2 T3 (his). Chose: Shell Up: exactly what I kept the breath for.
+UNCLEAR: [what I can do] he opened this round, so my turn 3 is the LAST thing before the bell and breath kept now is wasted. "turn 3 of 3" does not say it; a "last turn before the bell" line would. (s115.png)
+B1 R2 T3. Saw: under mount, 21 v 18. Chose: spend everything: Deep Breath, Read Him as the harmless card (two more cards), then all the punches.
+B1 R2 T3. Saw: four 1-breath blows and Breathe. Chose: Punch, Punch (two cards), Elbow, Elbow, then Breathe Behind the Jab (+5) to pay for what I drew.
+B1 R2 T3. Saw: 21 v 13, no attack left, 6 breath that the bell will take. Chose: Buck, then Get up for 3: costs me nothing real, less time under him for the judges.
+B1 R2 T3. Saw: he could not answer, I am getting up; the film of it plays with both men cut off by the bottom of the stage (s118.png). Chose: End turn, the bell.
+B1 R3 T1. Saw: 1-1 in rounds, 21 v 13, 7 breath. Chose: Jab (1, a card), then Cross at 2.
+UNCLEAR: [numbers] from which range can he shoot? Stepping out to Long for 1 may make his shot dearer or impossible; nothing on screen shows HIS reach. (s120.png)
+B1 R3 T1. Saw: 21 v 11. Chose: Feint (he may pay), Breathe (+3), Deep Breath (+3) last, Step out to Long and End turn with about 9: three hard resists.
+B1 R3 T1 (his). Saw: he had to step in (1) before shooting: so shots do not reach from Long. I have 9. Chose: Resist hard (70 %).
+B1 R3 T1 (his). Saw: the free second Single Leg, as before; 6 breath. Chose: Resist hard again.
+B1 R3 T1 (his). Saw: third shot this turn (3 of his, 3 left). Two stops and the film showed nothing of it: both men just bob in place. Chose: Resist hard with my last 3: on my feet next turn I can finish him.
+UNCLEAR: [what happened] two takedowns stopped and the stage showed no shot and no sprawl, only the log did. (s123.png)
+B1 R3 T2. Saw: I stopped three shots (tense, the best turn as a boxer). 21 v 11, 5 breath; 1 card left in the pile is the second Jab. Chose: Cross (3 damage) now; stepping in costs 1 and puts me in his clinch. 2 left for a Read Him or resist.
+B1 R3 T2. Saw: 21 v 9, 2 breath; hooks need close range. Chose: End turn and keep 2 breath for his shots; ahead this round 4 to 0 in damage.
+B1 R3 T2 (his). Saw: 2 breath, and I know a stopped Single Leg comes straight back free: two stops at 40 % is 16 %. Chose: Go down, keep 2 for Slip and High Guard against the punches: a real read, learned from his card.
+UNCLEAR: [what I can do] while the takedown plays, the old panel stays up with RESIST and GO DOWN lit: did my click count? (s127.png)
+(waiting for the film)
+B1 R3 T2 (his). Saw: as I read it: Single Leg, then the punch, and I have 2 breath. Chose: Frame (75 %, ends his turn), Shell Up stays as the second line.
+B1 R3 T3. Saw: my last turn of the bout, he has 9. Chose: Punch (free), Punch, Elbow, then Breathe (+4): keep drawing and hitting.
+B1 R3 T3. Saw: damage this round 5 to 1 for me, one turn of his left. Chose: Elbow, Hook (3 more points for the judges, he pays to cover), End turn with 3 breath and Shell Up.
+B1 R3 T3 (his). Saw: last turn of the bout, 4 breath his after this. Chose: Block him (1), 2 left for Shell Up + a cover.
+B1 R3 T3 (his). Chose: Shell Up, as kept.
+B1 (box) won: points 29-28, three rounds, 18 health left. The best bout of the five: every breath counted.
+Saw: "Your reward" button hangs over the bottom edge of the result box. DEFECT, cosmetic. (s133.png)
+Chose: Your reward.
+Reward (box) 1. Saw: three attacks that each name a partner I own: best offer so far. Chose: Overhand: I have the Feint and the Slip that make it a sure crit. Conditioning +2. On to bout 2, Fight Dario.
+UNCLEAR: [what a card will do] the cards offered do not say from which range they work; in the fight Hooks turned out to need close. (s134.png)
+UNCLEAR: [what happened] bout 2 opened on a bare stage for some seconds, no HUD, no hand, me shooting a takedown on him: a boxer v a kickboxer, nobody played it. I thought the page had hung; it then went on by itself. (s135.png)
+B2 R1 T1 (box). Saw: 7 breath: Jab, Cross (2 after it), Overhand = 6. Chose: Jab first for the card, then Cross.
+UNCLEAR: [odds] again one click on an attack lost the whole turn and four cards in hand (Overhand, Deep Breath, Read Him, Body Hook), with no chance shown beforehand. This is the moment that felt unfair. (s136.png)
+B2 R1 T1 (his). Saw: a 1-breath body shot, 4 breath mine. Chose: Cover up: cheap hit, but Winded costs me breath.
+UNCLEAR: [numbers] the log says "You are pushed back. Your next attack costs 1 more", but there is no tag for it beside my name, where Winded and Rhythm live: next turn I will have forgotten. (s137.png)
+B2 R1 T1 (his). Saw: low kick for 1. 3 breath. Chose: Take it: a low kick did 1 in run 1, breath is worth more.
+B2 R1 T1 (his). Saw: second low kick, Dead Leg 1 (tip read). Chose: Take it again: 1 damage, I keep 3 breath for his big kick.
+B2 R1 T1 (his). Saw: a 3-breath body kick (3 damage in run 1); he is nearly dry. Dead Leg only matters for getting up: no worry for a boxer. Chose: Cover up (1).
+UNCLEAR: [numbers] Jab 2, Cross 4, Lead Hook 3: all one dearer (the Teep), in the same plain ring as a normal price; cheaper prices get a filled disc, dearer ones nothing. (s140.png)
+B2 R1 T2. Saw: long range, 7 breath v 4. Chose: Step in, Feint (he pays or cannot stop the next), Jab to eat the dearer price, then Cross at 2.
+B2 R1 T2. Saw: 2 breath, Rhythm 2 makes Lead Hook worth 4, it needs close. Chose: Breathe (+3 = 5), Step in, Lead Hook; 2 left for Slip and High Guard, and kicks need room.
+B2 R1 T2. Saw: 6 damage this turn, 32 v 30, close range. Chose: End turn with 2 breath, two head answers.
+B2 R1 T2 (his). Saw: 3-breath body kick, he has 3 more for another. Chose: Cover up (1), one breath left for High Guard if the head comes.
+UNCLEAR: [numbers] "It cost him nothing" for a full Roundhouse: Switch Stance sat right before it, but nothing says Switch Stance is why. (answers my question from run 1: s016.png) (s144.png)
+B2 R1 T2 (his). Saw: clean hit for 4, Winded 2, a second one coming free, 1 breath. Chose: Cover up.
+(correction: the free card was a Teep, not a Roundhouse.)
+B2 R1 T3. Saw: long range, 4 breath (Winded 2 took two). Chose: Deep Breath (7), Read Him as the harmless card (2 cards, his one card shown), Step in.
+B2 R1 T3. Saw: his only card is Check (legs): my head punches cannot be stopped this turn, only covered. Read Him worth every breath. Chose: Jab, Cross, Breathe.
+B2 R1 T3. Saw: Overhand 4, he cannot stop it and has 1 breath to cover. The damage race this round is 6 to 8 for him, I think. Chose: Overhand, End turn with 1.
+UNCLEAR: [what I can do] HE GOES FOR YOUR LEGS for 3, but High Guard ("any hit to the head") is lit gold and Slip is not. Either the light is wrong, or it gives away that this is a feint (the Question Mark Kick: "he is told LEGS"). DEFECT: the lit card spoils his one trick. (s148.png, seed 2011, B2 R1 T3)
+B2 R1 T3 (his). Chose: High Guard: I trust the light over the words.
+(driver crash here: the same clicks on the same seed were replayed to this exact still, then the High Guard click made)
+
+(what the LEGS attack was: You answer with High Guard. / Question Mark Kick lands: 2 to the head. / Dario plays Deep Breath (free).)
+B2: round 1 lost 9-10. R2 T1 (his). Saw: 23 v 25; his hand still shown after the bell: Teep, Roundhouse, Switch Stance, Check, Teep. Low Kick for 1. Chose: Take it, keep 7 for the Roundhouse.
+CONFIRMED: the "LEGS" attack was the Question Mark Kick to the head; the gold light on High Guard told me. The trick card cannot trick anyone who looks at his own hand.
+B2 R2 T1 (his). Saw: Teep for 1, his hand shown: Roundhouse is the danger. Chose: Take it: covering still pushes me back.
+B2 R2 T1 (his). Saw: second Teep, 1 damage. Chose: Take it: I want all 7 breath for my Feint + Overhand.
+B2 R2 T1 (his). Saw: free Roundhouse (his hand told me), only Check left after it. Chose: Cover up (1): 6 left + 5 = plenty.
+UNCLEAR: [why a card is grey] at CLOSE range Overhand (mid) is grey with "Too far away: step in first", and Step in is grey too: I must step OUT. DEFECT, a wrong instruction. (s153.png, seed 2011, B2 R2 T1)
+B2 R2 T1. Saw: 10 breath v 2, he holds only Check, so nothing stops a punch. The help says 9 to the head in one turn drops a man: Lead Hook with Rhythm + Overhand after a Feint (sure crit). Chose: Body Hook (Rhythm 1, Winded), Lead Hook, Step out, Feint, Overhand.
+B2 R2 T1. Saw: badge "6 no answer": the HUD at its best, the combo made visible on the card. 4 + 6 = 10 to the head. Chose: Overhand.
+UNCLEAR: [numbers] nothing says "this drops him" although 10 is over the 9 of the help page. The tap gets a TAP badge; the knockdown deserves a DOWN badge. (s154.png)
+B2 R2 T1. Saw: KNOCKDOWN, 12 damage, I am on top, he has 0 breath and 13 health. Thrilling; on the stage it just became a guard picture, the fall itself went by unseen in my still. Chose: Deep Breath (4), Read Him as the harmless card: 2 new cards.
+B2 R2 T1. Saw: no punch drawn, 3 breath. On top: he gets only 3 back and must pay to stand. Chose: Breathe (+4 = 7), End turn and hold him down.
+B2 R2 T2 (his). Saw: he spent 4 and has 1 left; hold hard 80 %. I have 7, get 5 back minus Winded. Chose: Hold him hard: then he is empty in my turn.
+UNCLEAR: [what a card will do] "Short Punch: draw a card" with "0 cards to draw": will it draw? (it did not in bout 1 of the first run) (s158.png)
+B2 R2 T2. Saw: 9 breath v 0, 18 v 13, four punches worth 8: none can be covered. Chose: Short Punch, Straight Down (cheaper after a Jab on the feet?), Short Punch, Straight Down.
+Saw: both Short Punches drew nothing and no line said so (DEFECT again, s159.png). Straight Down cost 2 after a Short Punch, but its ground text does not say it is cheaper after a jab.
+B2 R2 T2. Chose: End turn, 3 breath to hold him once.
+B2 R2 T3 (his). Saw: he gets up for 1 with a card, not the 4 of the rule (as in run 1). Chose: Hold him hard (3, 80 %): he is at 5 health, one more turn on top ends it.
+B2 R2 T3. Saw: he has 5 health and 1 breath. Chose: Fake the Pass, Short Punch, Short Punch (two new cards).
+B2 R2 T3. Saw: Hook from the Top 4 (Rhythm 2 in the badge), he has 3 health and 1 breath to take 1 off: 3 is still enough. Chose: the Hook. The badge did all the arithmetic for me.
+Saw: "Dario answers with Roll with It": I HAD seen that card in his hand last turn; the hand box is gone in my turn, so I forgot. UNCLEAR: [where to look] cards I have seen and he still holds should stay shown. (s163.png)
+B2: round 2 won 10-8. R3 T1. Saw: 18 v 3, Feint + Overhand in hand: he must pay 1 to answer, or the 6 cannot be stopped. Chose: Feint first, look at his reaction.
+B2 R3 T1. Saw: badge now "6 sure crit" (a covered one is still 5, and he has 3). Only an answer card saves him. Chose: Overhand.
+B2 (box) won: knockout, round 3, 18 health left, 38 damage to 18. The Overhand I chose as a reward won it: the best link between reward and fight in either run.
+Chose: Your reward.
+Reward (box) 2. Saw: the perk I faced blind in run 1 is explained here ("Every third punch you land in a turn costs 1 less"): so the words exist, the fight screen just does not show them. Chose: Uppercut (my Body Hook winds him, then no one can answer 5 to the head), perk In the Pocket (Rhythm 2 from the start: Lead Hook 4), Conditioning +2 (resists against BJJ takedowns). On to bout 3, Fight Ilves.
+B3 R1 T1 (box). Saw: 7 breath, Body Hook 2 + Uppercut 3 + a step 1. Own perk tip checked: "to draw, 0 used, hand of 6\nSpeed 1x\nHow it plays\nLeave\n\nPerk". Chose: Step in, Body Hook (he is Winded = cannot answer the Uppercut), Uppercut.
+UNCLEAR: [what happened] "Body Hook lands on the guard: no damage" after Post and Frame: he is NOT Winded and I have no Rhythm. After "covers up" the very same words came with the full effect (card drawn, Rhythm). Two results, one sentence. (s168.png v s087.png)
+B3 R1 T1. Saw: the perk tip "In the Pocket" also says only "Perk". Uppercut 5 without the sure thing. Chose: Uppercut: he has spent one answer already; 1 breath left for Slip.
+B3 R1 T1. Saw: "Cross needs 3 breath, Cross needs 3 breath and you have 1": clumsy, the same card named twice. 1 breath: Step out (his Trip needs close, I know from run 1) or keep it to resist at 40 %. Chose: Step out, End turn: he must pay a step.
+B3 R1 T2. Saw: under him, side control, he has 0 cards, 8 breath. 5 breath; Get up 5. Chose: Punch, Punch (two cards), Breathe (+3 = 6), then look.
+B3 R1 T2. Saw: 6 breath, Elbow lowers Get up to 4, Buck costs him 1 or opens the way. Chose: Elbow (5 left), Deep Breath (8), Buck as the harmless card, Get up (4): 4 left to fight the next shot.
+B3 R1 T2. Saw: up again, 36 v 30, 4 breath. Chose: End turn at Mid: 3 for a hard resist beats 1 for a step out.
+B3 R1 T2 (his). Saw: "Ilves plays Old Trick (1 breath)": new card, no line in the log says what it does. Tip of its tag: " used, hand of 6\nSpeed 1x\nHow it plays\nLeave\n\nOnce a turn a stopped card draws a card and gives 1 breath back.". Chose: Resist hard (3, 70 %).
+B3 (box) LOST: submission, round 1, 36 health left (full). I resisted the Trip at 70 %, the log says "You stop the Trip", and the stop itself put me in his guard with Lock 2; two holds later I tapped, with no choice given in between.
+UNCLEAR: [what happened] I won the roll and lost the fight for it. Nothing on the panel said "if you stop this he pulls you into his guard, Lock 2". The worst moment of both runs. (s174.png)
+UNCLEAR: [numbers] the log says twice "You have no breath and no card to answer with", my bar shows 1 breath. Pulling free costs 2 and more: say "Pulling free needs 3 breath, you have 1". DEFECT. (s174.png)
+UNCLEAR: [where to look] he taps me with HIS Lock at 6, and the bar on the screen reads YOUR LOCK ON HIM 0 of 6. DEFECT, the wrong bar at the one moment it matters. (s174.png)
+Chose: Fight him again.
+UNCLEAR: [what happened] the rematch starts with exactly the hand of the lost bout (s167.png = s175.png): a lost bout can be replayed like a puzzle. DEFECT, same shuffle as noted in run 1.
+B3b R1 T1. Lesson: he needs close range and me without breath. Chose: Cross from Mid (3), keep 4: one hard resist + 1.
+B3b R1 T1. Saw: 4 breath, his Post and Frame is gone. Chose: End turn, 4 breath against the Trip and the holds.
+B3b R1 T1 (his). Saw: TIE YOU UP for 3, he keeps 5 and 4 cards. Pushing hard leaves me 1, the state that killed me. Chose: Push him off (1, 50 %), 3 left to pull free.
+B3b R1 T1 (his). Saw: the Trip, and I know now what a stop can cost. He has 3 breath: one hold. Chose: Go down, keep 3 to pull free of it. (a decision I could only make after losing a bout; the panel still shows none of this)
+B3b R1 T2. Saw: the same four cards as in the lost bout; 8 breath now. I know the draw: Elbow, Deep Breath. Chose: Punch, Punch, Breathe, Elbow, Deep Breath, Buck, Get up: should end standing with 7 or so.
+UNCLEAR: [what I can do] underneath with 10 breath and GET UP 4 lit, the line tells me "No card to play now ... End your turn" and End turn pulses. Wrong advice at the moment that decides the round: it should read "Get up for 4, or end your turn". DEFECT. (s180.png, seed 2011, B3 second try, R1 T2)
+B3b R1 T2. Chose: Get up (4), 6 left.
+B3b R1 T2. Saw: standing, 6 breath v 3. Chose: End turn.
+B3b R1 T2 (his). Saw: the same Trip after Old Trick that beat me. Chose: Go down, keep 6 against two holds.
+B3b R1 T3. Saw: 10 breath, damage 2-0 for me, but he was on top two turns. He still has a turn before the bell. Chose: Elbow, Punch, Read Him (his 3 cards + 2 of mine).
+B3b R1 T3. Saw: he holds Hip Escape, Pull Guard, Post and Frame: nothing that stops a get-up. Chose: Elbow, Elbow (Get up 2), Hook to the Ribs, Get up, Deep Breath last.
+B3b R1 T3. Saw: my Rhythm 3 vanished after the hook on the guard, again unsaid. Get up 2. Chose: Get up, Deep Breath, End turn with about 4.
+UNCLEAR: [what I can do] I clicked Deep Breath right after Get up, some four seconds in: nothing happened and the next click, End turn, counted: I ended with 1 breath instead of 4. Cards do not look blocked while the film plays. (s186.png)
+B3b R1 T3 (his). Saw: his hand: Pull Guard, Guillotine Grip (= Triangle), Clinch Squeeze (= Squeeze), 7 breath. If I stop the Trip: Lock 2 + 2 + 2 = tap. If I go down: 4 at most, then the bell. Chose: Go down. (Read Him made this a real puzzle: DEPTH)
+B3b: round 1 lost (score line half hidden at the top of the log). R2 T1. Saw: close range, 10 breath, he has 2 cards. Chose: Read Him (2 cards + his hand) before I swing.
+B3b R2 T1. Saw: he holds Post and Frame (2 off) and Pull Guard: no clean stop possible. 1 + 3 + 5 = 9 to the head = knockdown if he does not cover. Chose: Jab, Cross, Feint, Uppercut.
+B3b R2 T1. Saw: 36 v 26; Jab after Post and Frame: "lands on the guard", no card drawn (same two-meanings line as before). Chose: Breathe (+3), Deep Breath (+3), Step out, End turn with about 8.
+B3b R2 T2 (his). Saw: Pull Guard and Guillotine Grip in his hand: a stopped Trip gives him Lock 2. Chose: Go down with 8 breath.
+UNCLEAR: [what I can do] HE GOES FOR A HOLD: "Take it: keep your breath" does not say the Lock on me goes 0 to 2 of 6, and the bar above reads YOUR LOCK ON HIM. Pull free is certain, 2 breath: said well. (s191.png)
+B3b R2 T2 (his). Chose: Pull free (2): he has 3 breath left after it, 6 mine.
+B3b R2 T2. Saw: 10 breath v 3, 36 v 26. Chose: Punch, Elbow, Elbow, Hook (5 breath), Get up for 3, 2 left.
+B3b R2 T2. Saw: 36 v 22, ten damage to nothing this round. Getting up (3) leaves me dry for the next Trip and hold. Chose: Elbow, End turn with 4: two escapes.
+B3b R2 T3. Saw: he opened the round, so this is the last turn before the bell; four 1-breath blows, 9 breath. Chose: Punch (a card), three Elbows.
+B3b R2 T3. Saw: 12 damage to 0 this round. 5 breath that the bell takes anyway. Chose: Read Him (1), then spend.
+B3b R2 T3. Chose: Punch from Below (a card), then Get up for 3 so the round ends standing.
+B3b R2 T3. Saw: 36 v 19, standing, 0 breath, bell next. Chose: End turn.
+B3b: round 2 won 10-9. R3 T1. Saw: 36 v 19, 7 breath. Chose: Read Him first, then the combination.
+B3b R3 T1. Saw: his six cards hold no answer to a punch: he can only cover. Chose: Jab (a card), Cross at 2, look again with 3 breath.
+B3b R3 T1. Saw: 36 v 16, Rhythm 2. Chose: Jab (card), then Breathe (+4).
+B3b R3 T1. Saw: his hand: Arm Drag, Pull Guard, Switch, Trip, Angle: he needs breath for all of it. Chose: Step in, Body Hook (Winded: 1 less back for him), Feint (1 more of his), Deep Breath, Step out, End turn.
+B3b R3 T1. Saw: eight cards this turn, 36 v 15, 5 breath. (Step in is grey with no reason: one step each way a turn? never said.)
+UNCLEAR: [why a button is grey] STEP IN is grey at mid range with 5 breath, the line below still says "Step in or out". (s202.png)
+Chose: End turn.
+B3b R3 T1 (his). Saw: Pull Guard + Arm Drag (= Armbar) + Switch: stop the Trip and it is Lock 2, 4, 6 again; go down and he has one hold and a repeat. Chose: Go down, 5 breath for two escapes.
+B3b R3 T1 (his). Saw: his hand after this: only Angle could add to a Lock. Chose: Pull free (2), 3 left.
+UNCLEAR: [where to look] HIS LOCK ON YOU shows only once it is above 0, so in the bout I lost I never knew the bar existed until I tapped; both bars hide half the picture. (s205.png)
+B3b R3 T1 (his). Saw: hold for 2 (Squeeze), my escape 3 now, his hand after it holds no more holds. His perk Spider: what he gets stays. Chose: Pull free (3), 0 left, but he has no hold card left.
+UNCLEAR: [words] four cards with the same name, picture and text: ELBOW FROM BELOW x4. They are four different cards of my deck (Cross, Lead Hook, Uppercut, Overhand); my reward cards vanished into one. (s206.png)
+B3b R3 T2. Saw: 36 v 15, he has only Pull Guard and Hip Escape. Get up 6. Elbows are 1 each and cheapen it, but 3 elbows + 3 = 6, I have 5. Chose: Elbow, Elbow, keep 3 for one escape.
+B3b R3 T2. Saw: 36 v 14; the next escape costs 3 at his Lock 1. Chose: End turn with exactly 3.
+UNCLEAR: [numbers] pulling free costs 2 at his Lock 1; last turn at the same Lock 1 it was 3 (his Angle just before?). My rule "the tighter the dearer" was a guess. The panel must say what makes the price. (s205.png v s208.png)
+B3b R3 T2 (his). Saw: he has 3 breath and 6 cards left. Chose: Pull free (2), 1 left.
+UNCLEAR: [numbers] GET UP reads 7 now (5 on the side, 6 at his Lock 1, 7 at Lock 3): the Lock makes standing dearer, nothing says so. And he held me with the log's "You have no breath" while I had 1. (s209.png)
+B3b R3 T3. Saw: 36 v 14, last turn for me, then his last. His Lock 3: he needs 3 more. Chose: Punch (a card), Deep Breath, Read Him: count his holds, keep 6+ breath.
+B3b R3 T3. Saw: his hand: Pull Guard, Hip Escape, Post and Frame. Three Elbows bring Get up 7 to 4 and leave me exactly 4. Standing, he must step, trip and start a Lock from nothing. Chose: Elbow x3, Get up. (a lovely little sum: the best puzzle turn of the run)
+B3b R3 T3. Saw: 4 breath, Get up 4, he has 1 breath. Chose: Get up, End turn.
+B3b (box) LOST: submission, round 3, 36 health left (full!), damage 23 to 0, 1-1 in rounds.
+UNCLEAR: [odds] GET UP 4 showed no chance. He had 1 breath, "tries to hold you down (1 breath)", stopped it, and my whole plan and last breath were gone. The same 50 % is printed on the panel when HE gets up. The worst missing number of the run. (s211.png, s212.png)
+UNCLEAR: [what happened] I lose twice with a full health bar: the screen's biggest bar says nothing about how I am doing against a BJJ man. (s212.png)
+B3c: third try. Lesson: after his Trip stay under him with breath, never spend the last 3. Chose: Fight him again.
+B3c: same hand a third time. Test of the "same shuffle" finding: I repeat every click of B3b (each was decided from its own still) and look whether the bout repeats itself.
+CONFIRMED DEFECT: 39 equal clicks gave an equal bout, number for number (the still of the repeat was overwritten later; s167.png = s175.png shows the equal opening hands). "Fight him again" is a replay, every roll included: a loss can be walked back to the bad choice.
+B3c R3 T1: the one change: after Breathe I play Deep Breath and keep 9 instead of Step in + Body Hook + Feint + Step out (5 left).
+
+B3c R3 T1 (his). Saw: 9 breath this time, his Pull Guard in hand. Chose: Go down, then pull free.
+B3c R3 T1 (his). Chose: Pull free (2), 7 left.
+B3c R3 T1 (his). Chose: Pull free (2), 5 left, his hand then has no hold.
+B3c R3 T2. Saw: 10 breath (5 last time), his Lock 1. Four Elbows bring Get up to 2 and leave 6. Chose: Elbow x4, then Get up with 4 to spare.
+B3c R3 T2. Saw: standing, 4 breath v 4, 2 cards. From Long he pays two steps before a Trip (needs close). Chose: Step out (1), End turn with 3 for one escape.
+B3c R3 T2 (his). Saw: he burnt 2 on steps, 4 left = one hold and a bit. Chose: Go down, 3 for one escape.
+B3c R3 T2 (his). Saw: Lock 0, he has 1 breath; a stopped hold can make the other free (my own cards taught me). Chose: Pull free (2).
+B3c R3 T3. Saw: his Lock 2, he will have about 7 breath: two holds to reach 6. Rounds 1-1; damage this round 5-0, he had the top. Chose: Read Him (2 cards, his hand), then damage, Breathe last.
+B3c R3 T3. Saw: he holds nothing for the get-up and has 2 breath. 5 - 3 + 4 = 6 breath, Get up 4 after two Elbows. Chose: Punch, Elbow, Elbow, Breathe, Buck; then Get up if he is empty.
+B3c R3 T3. Saw: "he cannot stop the next get-up", Get up 4, 5 breath. (the hint line again says only "End your turn", same DEFECT.) Chose: Get up, Step out (1), End turn: he must step twice, trip and hold from 0 with 5 breath: he cannot reach 6.
+B3c (box) LOST: points 28-29, 36 health left, damage 23 to 0.
+UNCLEAR: [numbers] I out-hit him 23 to 0, never lost a point of health, and lost 28-29. The result table has no "time on top" row and no word why rounds 1 and 3 were his; during the round nothing warned me. (s224.png)
+Saw: the two buttons of the result box hang half outside its bottom edge, worse than before (more rows). DEFECT. (s224.png)
+RUN 2 STOPPED: three losses in a row (the brief's rule). Bout 4 was not reached.
+PHONE: the won bout 1 of run 1 (bjj, seed 2001) again, same clicks, at 375x812 and 812x375.

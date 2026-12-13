@@ -28878,6 +28878,18 @@
    "note": "S619: collected by diff as a1b4208eb (PR 494, pure additions). Checked here: check_runprobe2 8/8, runprobe1 7/7, check_run 11/11, kd20 19/19, guard fails=0, routes.png opened. Verdict NOT YET: bars 1b, 3, 4, 5 fail. Old fight run probe: ideas for the run only.",
    "reconciled": "2026-12-12 18:40 board_reconcile: PR #494 open - collect it",
    "landed": "2026-12-12T22:20"
+  },
+  {
+   "id": "FIGHT2PORT3A",
+   "status": "done",
+   "seat": "arena",
+   "agent": "Arena (cloud, lite mirror, chat 01a26c8a-66b6-7ffe-bfe7-0008c48837ad, branch arena/c48837ad-fightcamp-lean-lite)",
+   "started": "2026-12-13T01:17",
+   "eta": "1-2 h",
+   "title": "The new fight in the .exe, step 1: what the screen says (what a card would do now, why its price changed, the log's words) ported and matched to the page",
+   "brief": "ops/research/TASK_FIGHT2PORT3A.md",
+   "note": "S621: collected 2026-12-13T01:35 (d48766dff): tests/fight2_view_match_test.gd on the PC as it came - 16 bouts, 342 states, 1620 card views, 4596 log lines, 0 failures; a one-word mutant reads 4 failures. docs/FIGHT2PORT3A_RESULT.md.",
+   "archived": "2026-12-13 01:41 board_sync"
   }
  ],
  "KNOWBUILD1": {
