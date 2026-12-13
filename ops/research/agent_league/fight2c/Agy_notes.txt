@@ -1,0 +1,141 @@
+FIGHT2LEAGUE4 - Agy Notes
+
+=== BOUT 1 (f1): Agy (BJJ) vs Sonnet (Kickboxing) ===
+Result: WIN by submission (Round 1, Turn 2). HP 36-36.
+Perks/Stats:
+- Agy (BJJ): Spider (Lock does not go down between turns). pow 4, spd 6, tech 6, iq 4, cond 6.
+- Sonnet (Kickboxing): Chopping Wood (Dead Leg never heals). pow 7, spd 5, tech 6, iq 4, cond 4.
+Plan & Flow:
+- R1T1: Patience (0) discarded Triangle + 2nd Arm Drag, kept Hip Escape, Pull Guard, Armbar -> drew Trip + Deep Breath.
+  Stepped in (1), Trip (2) -> Sonnet resisted hard (2), stopped Trip -> Pull Guard auto-fired (1): guard underneath, Lock 1, drew 2 (Post & Frame, Sweep).
+  Crucial decision: played Sweep (2) instead of Armbar while underneath so he couldn't press letup (0) and wipe Lock. Landed on top in Side Control (Sonnet spent 2 failing to keep balance -> 3 breath left). Deep Breath (+3 -> 4 breath), ended turn.
+- R1T1 (Sonnet): got +3 -> 6 breath. Push Him Off (1) -> I held hard (2) and stopped it. Heel to the Thigh (1) -> I answered with Post & Frame (1): no damage, he still played Read Him (1) and ended at 3 breath, 0 cards in hand.
+- R1T2: got +6 -> 7 breath. Switch the Attack (0) -> retrieved Armbar (now 2 breath). Played Armbar first (Lock 1->3; he took it), then Angle (1 breath: Lock 3->4, next defence +1), then Squeeze (2 breath: Lock 4->6 -> TAP!). Playing Armbar before Angle saved the +1 defence cost for the lethal Lock 4->6 hold.
+Takedowns faced: None.
+Clarity issues:
+- R1T1 (ground, side control): when Sonnet threw Heel to the Thigh from underneath, prompt still showed standing hint "Any kick that starts low may go high: a card that answers a head KICK is allowed against it too."
+- R1T1 (ground): answered Heel to the Thigh with Post and Frame; prompt said "An answer card stops it 80% of the time, and a clean stop ends his turn", log said "no damage" and then Sonnet kept playing (Read Him). Unclear if Post and Frame never ends turns or missed the 80% roll.
+- R1T2: help/UI does not state the exact breath cost to pull free of a hold at each Lock level, nor why I regenerated 6 breath instead of 5 (presumably cond 6).
+
+=== BOUT 2 (f4): Agy (Boxing) vs Opus (Kickboxing) ===
+Result: LOSS by body shot KO (Round 2, Turn 2). Final HP: Agy 0 - Opus 1.
+Perks/Stats:
+- Agy (Boxing): Every Third Punch (-1 breath on 3rd punch landed in a turn). pow 4, spd 4, tech 6, iq 4, cond 8.
+- Opus (Kickboxing): Chopping Wood (Dead Leg never heals). pow 7, spd 5, tech 6, iq 4, cond 4.
+Plan & Flow:
+- R1T1 (Opus): Roundhouse (3 body after cover, Winded 1), Teep x2 (both 0 after cover, pushed to long, +1 cost).
+- R1T1 (Agy): Stepped in, Shoulder Feint (Opus paid 1), Jab (2 breath) -> Opus answered with Lean Back (clean stop, ended my turn!).
+- R1T2 (Opus): Switch Stance (0) -> Head Kick (0 breath! 6 dmg after cover) -> Question Mark Kick (3 breath, disguised as LEGS, 5 dmg after cover) -> 11 head dmg KNOCKDOWN! I dropped to 22 HP, underneath in guard.
+- R1T2 (Agy): Hook to the Ribs (2 -> 1 dmg after cover, Winded 1 on Opus), Elbow x2 (1 dmg), Breathe Behind the Jab (+4 -> 8 breath). Stayed in guard at 8 breath (smart: Opus pressed letup for free on T3 anyway).
+- R1T3 (Opus): Read Him (1), letup (0), Switch Stance (0) -> Question Mark Kick (0 breath, disguised as LEGS; I read it and used High Guard -> only 3 dmg!), Low Kick x2 (0 dmg after cover, Dead Leg 2), Roundhouse (3 dmg after cover, Winded 2).
+- R1T3 (Agy): Huge comeback turn! Read Him (1, saw Opus only held Check, drew Jab + Shoulder Feint), stepped in, Jab (0 after cover, drew Body Hook), Cross (2 dmg), Shoulder Feint -> Overhand (2 breath via 3rd punch, sure crit 6 dmg!), Breathe Behind the Jab (+4 -> 6 breath), stepped in to close, Body Hook (1 dmg, Winded 2), Liver Shot (7 dmg, -1 breath next turn!). 16 dmg in one turn -> cut R1 deficit to 18-20 (saved 10-8, lost R1 9-10!). Breath reset to 7 at bell!
+- R2T1 (Agy): Jab x2 (drew Jab + Cross), Cross (1 breath, 2 dmg), Deep Breath (+3) -> Breathe Behind the Jab (+3 -> 10 breath, unlocked attacks!), Overhand (random crit 5 dmg!), stepped in, Liver Shot (2 dmg, -1 breath), Lead Hook (1 breath, 4 dmg -> KNOCKDOWN! Opus at 5 HP, 0 breath, underneath in guard!).
+- R2T1 (Opus): Got 2 breath back, Deep Breath (+3 -> 5), Get Up (4 breath). I held hard (2 breath, 80%) -> FAILED the 80% roll (20% escape)! Opus stood up with 1 breath -> Switch Stance (0) -> Head Kick (0 breath, 7 dmg) -> Superman Punch (1 breath, 5 dmg) -> 12 dmg KNOCKDOWN! Left me at 4 HP underneath in guard!
+- R2T2 (Agy): Opus at 5 HP, 0 breath. Counted deck: 1 card left was Shoulder Feint (Read Him showed [now: draws 1]). Dealt 4 dmg (Hook to Ribs 2 + Elbow 1 + Elbow 1 -> Opus 1 HP, Winded 1) and kept 2 breath + High Guard + Frame.
+- R2T2 (Opus): Read Him (1), Knee from the Top (3 breath, body): I covered (1 breath), but it hit a random "CLEAN HIT, half as hard again" crit for 5 dmg -> KO at 0 vs 1 HP!
+Takedowns faced: None (two knockdowns put me underneath in guard).
+Clarity issues:
+- R1T2 & R2T1: Random crits ("CLEAN HIT, half as hard again") appear without ever showing crit odds anywhere in help or card text. Decided the bout on the final hit (Knee from the Top dealing 5 instead of 3).
+- R1T2: When Opus threw 0-breath Head Kick, my Slip (head punch answer) wasn't offered, silently leaking that it was a kick rather than a punch.
+- R2T2: `getup` disappeared completely from OPTIONS when I had 2 breath and Dead Leg 2 (after 2 Elbows), with no CANNOT line explaining why (presumably Dead Leg raised getup cost).
+- R1T3 -> R2T1: Nothing in help states that breath resets to 7, Winded heals, deck reshuffles, and first-mover alternates between rounds.
+- R2T1: "Switch Stance (0) -> Head Kick (0 breath, 7 dmg) + Superman Punch (1 breath, 5 dmg) = 12 dmg for 1 breath" feels brutal when a single 20% escape from an 80% hold-down swings the fight from 5 HP vs 16 HP to 4 HP vs 5 HP.
+
+=== BOUT 3 (f6): Agy (Boxing) vs Ziva (Wrestling) ===
+Result: WIN by knockout (Round 3, Turn 1). Rounds: 10-9, 10-9. Final HP: Agy 20 - Ziva 0.
+Perks/Stats:
+- Agy (Boxing): Every Third Punch. pow 4, spd 4, tech 6, iq 4, cond 8.
+- Ziva (Wrestling): Chain Wrestler (first time opponent stops a takedown each turn, Ziva gets +2 breath). pow 4, spd 4, tech 4, iq 8, cond 6 (7 cards in hand).
+Plan & Flow:
+- R1T1 (Agy): Deep Breath (+3 -> 10), Shoulder Feint (Ziva paid 1), Overhand (sure crit, 5 dmg after cover), Cross (random crit 4 dmg -> 9 head dmg KNOCKDOWN!), Breathe Behind the Jab (+3 -> 7), Elbow from top guard (random crit 4 dmg -> Ziva 23 HP, 1 breath).
+- R1T1 (Ziva): Second Wind (+5), Heavy Hips (Power, persisted all fight!), Roll Over (I fought hard 2 breath 80% -> failed 20% roll -> Ziva on top in guard), Grind (+2 Ziva, -1 me), Pass (I blocked hard 2 breath 80% -> stopped!), GnP (5 dmg).
+- R1T2 (Agy): Punch from Below (0 after cover), ended keeping 4 breath + Frame + Shell Up (skipping Elbows that Ziva would cover for free).
+- R1T2 (Ziva): Pass #1 (I blocked hard 2 -> stopped!), Pass #2 (I covered 1 to keep 1 breath for Frame -> Ziva passed to side), GnP -> I answered with Frame (1 breath) -> CLEAN STOP, ended his turn + free punch!
+- R1T3 (Agy): Free Hook to Ribs (2 dmg, Winded 1), Punch from Below x2 (1 dmg, drew Slip!), Buck bluff (0 breath -> Ziva paid 1 breath!), ended keeping 4 breath + Frame + Shell Up.
+- R1T3 (Ziva): Pass to mount (I blocked hard 2 -> failed), Mounted GnP -> I answered with Frame (1 breath) -> CLEAN STOP, ended round! Won R1 10-9 (16-5 dmg).
+- R2T1 (Ziva): 3 takedowns in one turn (see Takedowns Faced below!). Landed in guard (1 dmg). Pass -> I chose take to keep 1 breath for Frame -> Side control GnP -> Frame CLEAN STOP!
+- R2T1 (Agy): Free Hook to Liver (3 dmg, -1 breath), 3x Elbow from Below (3 dmg total, one crit), Deep Breath (+3 -> 6) BEFORE getup (crucial!), getup (3) -> Ziva answered Sit Heavy (clean stop, ended turn; I still had 3 breath because of Deep Breath first!).
+- R2T2 (Ziva): Grind (-1 me -> 2 breath), Pass #1 (cover 1 -> stopped!), Pass #2 (take -> keep 1 breath for Shell Up -> Mount), Mounted GnP -> Shell Up (took 4 dmg, 26 HP).
+- R2T2 (Agy): Hook to Ribs (crit 3 dmg, Winded 1), 2x Elbow (1 dmg, Ziva 0 breath), Breathe (+4 -> 6), Buck (unstoppable getup!), getup (4 -> standing with 2 breath).
+- R2T3 (Ziva): Takedown #4 (Level Change + Single Leg at 2 breath: I chose take to deny Chain Wrestler +2 breath & free re-shoot, kept 2 breath!), Pass -> hard (2 breath -> stopped!), GnP (5 dmg).
+- R2T3 (Agy): 2x Punch from Below (drew Slip + Liver Shot), 2-breath Hook to Liver (4 dmg), Elbow (crit 2 dmg -> Ziva 4 HP). Won R2 10-9 (16-11 dmg)!
+- R3T1 (Agy): Deep Breath (+3 -> 10), Read Him (saw 0 answers in Ziva's 7-card hand, drew Overhand), Shoulder Feint -> Overhand (5 dmg after cover -> KO!).
+Takedowns faced (ALL FOUR):
+1. Bout 3 R2T1 TD#1: Ziva Level Change (0) + Single Leg (1 breath). Answered: resist hard (2 breath, 70%). Stopped it! Left with 5 breath. (Ziva got +2 breath from Chain Wrestler and Single Leg back for 0 breath.)
+2. Bout 3 R2T1 TD#2: Ziva Single Leg (0 breath, chained). Answered: resist hard (2 breath, 70%). Stopped it! Left with 3 breath.
+3. Bout 3 R2T1 TD#3: Ziva Takedown (2 breath, 3rd shot in same turn). Answered: resist hard (2 breath, 70%). Failed (went down to guard, 1 dmg). Left with 1 breath.
+4. Bout 3 R2T3 TD#4: Ziva Level Change (0) + Single Leg (1 breath) while I had 2 breath. Answered: go down / take (0 breath). Left with 2 breath! (Deliberate tactical choice: hard resist would leave 0 breath AND trigger Chain Wrestler +2 breath + 0-breath Single Leg re-shoot, guaranteeing I'd go down anyway with 0 breath while giving Ziva +2 breath.)
+Clarity issues:
+- R1T3 & R2T2: Passing from Side Control to Mount still prints "He tries to get PAST YOUR LEGS" (legs are already passed in side control!).
+- R1T3: Ziva got 6 breath back despite showing "Winded 1" (and cond 6) — unclear how conditioning, top control, and Winded combine for breath regen.
+- R2T1: Heavy Hips (Power) persisted across rounds without stating "for the rest of the fight" on the status line (only "Heavy Hips"), and it was never explained in the state printout that Heavy Hips added +1 to Get Up cost (4->5 in guard, 5->6 in side).
+- R1T1 & R2T1: Repeated random crits ("CLEAN HIT, half as hard again") without shown crit % (helped me here, hurt me vs Opus).
+
+=== BOUT 4 (f8): Agy (Kickboxing) vs Sonnet (BJJ) ===
+Result: WIN by body shot KO (Round 2, Turn 1). Round 1: 10-8. Final HP: Agy 36 - Sonnet 0 (flawless shutout).
+Perks/Stats:
+- Agy (Kickboxing): Chopping Wood (Dead Leg never heals). pow 7, spd 5, tech 6, iq 4, cond 4.
+- Sonnet (BJJ): Spider (Lock does not go down). pow 4, spd 6, tech 6, iq 4, cond 6.
+Plan & Flow:
+- R1T1 (Agy): Deep Breath (+3 -> 10), Read Him (saw Sonnet's entire hand: no Pull Guard, no Hip Escape; drew Head Kick!), Switch Stance (0) -> Head Kick (0 breath! Critted through Post & Frame for 9 dmg -> KNOCKDOWN!). Pressed letup (0) immediately so BJJ couldn't work guard, QMK (6 dmg), Low Kick (crit 2 dmg, permanent Dead Leg 1 raising Trip cost from 2 to 3!), skipped Roundhouse to step out to long range with 4 breath (crucial to defend Clinch Squeeze + Trip!).
+- R1T1 (Sonnet): Stepped in twice to close, Clinch Squeeze (I pushed off hard 2 breath -> stopped!), Arm Drag (I chose take to save 2 breath for Trip!), Trip #1 (see Takedowns Faced: I deliberately chose cover 1 breath 65% instead of hard 2 breath 95% because Read Him showed Deep Breath + Switch the Attack for a Trip #2 reshoot!). Stopped Trip #1, then Sonnet played exact Deep Breath -> Switch the Attack -> Trip #2, which got through my 2nd cover (65%). Sonnet played Angle (Lock 1), ended at 1 breath, 0 cards.
+- R1T2 (Agy): Second Wind (3 -> 6 breath) -> Push Him Off (1 breath -> escaped side control, wiped Lock 1 to 0, drained Sonnet to 0 breath!), Low Kick (crit 2 dmg, permanent Dead Leg 2!), 1-breath Superman Punch (5 dmg -> Sonnet 12 HP), stepped out to long range with 2 breath.
+- R1T2 (Sonnet): Completely shut down by long range + Dead Leg 2; only played Read Him and ended with 2 kept Answer cards.
+- R1T3 (Agy): Read Him saw Pull Guard + Hip Escape (Catch the Kick). Disciplined pass: ended turn at long range with 6 breath instead of feeding a kick into Catch the Kick.
+- R1T3 (Sonnet): Patience, stepped in twice, Clinch Squeeze (hard -> stopped), Arm Drag (hard -> stopped), Switch the Attack -> Clinch Squeeze (hard -> failed, ended in clinch). Won R1 10-8 (24-0 dmg)!
+- R2T1 (Sonnet): Stepped out to long range, kept 3 Answer cards (baiting Catch the Kick).
+- R2T1 (Agy): Stepped in, Switch Stance -> Head Kick (cannot be caught by Hip Escape! Critted through Post & Frame for 9 dmg -> KNOCKDOWN, Sonnet 3 HP!). Finished with Knee from the Top (3 dmg after cover -> KO!).
+Takedowns faced (TWO):
+1. Bout 4 R1T1 TD#1: Sonnet Trip (2 breath, after Arm Drag -1 and Dead Leg 1 +1). Resist odds were 65% cover / 95% hard (boosted by Dead Leg 1!). Answered: resist / cover (1 breath, 65%) instead of hard (2 breath, 95%), specifically to keep 1 breath for his visible Deep Breath + Switch the Attack Trip #2 reshoot. Stopped it! Left with 1 breath.
+2. Bout 4 R1T1 TD#2: Sonnet Trip (2 breath, retrieved via Switch the Attack). Answered: resist / cover (1 breath, 65%). Failed (landed in side control). Left with 0 breath.
+Clarity issues:
+- R1T2: In side control with Lock 1 on me, `getup` cost 6 breath instead of 5 (Lock 1 added +1 to getup cost), but neither help nor the getup option text mentions that Lock increases getup cost.
+- R1T1 & R2T1: Head Kick critted through Post and Frame TWICE for 9 damage ("CLEAN HIT, half as hard again"), turning a 7-damage kick into an instant 1-card knockdown both times. Still no visible crit % anywhere!
+- R1T1: Why did Dead Leg 1 raise my takedown resist from 40%/70% to 65%/95% (+25%!) and raise Trip cost from 2 to 3? Neither exact effect of Dead Leg is documented in help.
+
+=== BOUT 5 (f10): Agy (Kickboxing) vs Opus (Boxing) ===
+Result: LOSS by knockout (Round 1, Turn 3). Final HP: Agy 0 - Opus 15.
+Perks/Stats:
+- Agy (Kickboxing): Chopping Wood. pow 7, spd 5, tech 6, iq 4, cond 4.
+- Opus (Boxing): Every Third Punch. pow 4, spd 4, tech 6, iq 4, cond 8.
+Plan & Flow:
+- R1T1 (Agy): Roundhouse (3 dmg, Winded 1), Low Kick (0 after cover, permanent Dead Leg 1), 1-breath Superman Punch (critted through High Guard for 5 dmg!), Teep (1 dmg, long range, +1 next attack cost). Ended with 1 breath at long range. (Hindsight: leaving only 1 breath with no Answer cards against Boxing's cond 8 burst was too greedy!)
+- R1T1 (Opus): Read Him, stepped in, Jab (1), Jab (crit 2), Cross (2 after cover), Shoulder Feint -> Overhand (6 sure crit -> KNOCKDOWN!), Breathe Behind the Jab (+5), Elbow from top guard (3), Hook from the Top (6) -> 20 DAMAGE IN ONE TURN! Dropped me to 16 HP underneath in guard!
+- R1T2 (Agy): Deep Breath (+3 -> 6) -> Second Wind (6 -> 10 breath!). Getup #1 (4 -> 6 breath): Opus held hard (2 -> 0 breath, stopped). Getup #2 (4 -> 2 breath, unstoppable at 0 breath -> standing!), Switch Stance -> free Head Kick (7 dmg -> Opus 20 HP), stepped out to long range with 1 breath (counted Boxing's remaining close-range cards).
+- R1T2 (Opus): Forced to step in twice (2 breath) to close range -> Liver Shot (3 dmg, -1 breath next turn; I took it to keep 1 breath -> 5 breath on T3), Deep Breath (+3 -> 4 breath).
+- R1T3 (Agy): Read Him (saw Slip + High Guard; drew Switch Stance!), stepped out to mid, Switch Stance -> free Head Kick (4 dmg after High Guard -> Opus 16 HP), Teep (1 dmg -> 15 HP, long range, +1 attack cost). Deliberately skipped Low Kick to keep 2 breath + Lean Back so Shoulder Feint couldn't lock out Lean Back!
+- R1T3 (Opus): Read Him, stepped in, played exact Shoulder Feint! I paid 1 breath (1 left), Opus threw Jab (2 breath) -> I answered with Lean Back (75% to end his turn!) -> MISSED the 25% roll! Opus then unloaded Jab (1) + Overhand (6 sure crit — note Overhand STILL got sure crit even after Jab was thrown between Shoulder Feint and Overhand!!) + free Jab (1) + Breathe Behind the Jab (+4) + step in + Uppercut (5) = 13 dmg KO!
+Takedowns faced: None (one knockdown put me underneath in guard).
+Clarity issues:
+- R1T3: Opus played Shoulder Feint -> Jab -> Overhand, and Overhand STILL got "CLEAN HIT, half as hard again" (6 dmg). Unclear whether Overhand's "After a Feint ... sure crit" lasts the whole turn (even after another punch) OR if it was a random crit!
+- R1T2: `getup` can be attempted TWICE in the same turn if the first one is stopped — very cool, but nothing in help or the getup prompt says whether getup is repeatable in a turn.
+- R1T1 & R1T3: Huge 1-turn burst swings (20 dmg in R1T1!) and decisive 75%/25% binary rolls (missing Lean Back's 75% meant instant KO from 13 HP with 0 further counterplay).
+
+=== BOUT 6 (f12): Agy (Wrestling) vs Ziva (Boxing) ===
+Result: WIN by knockout (Round 2, Turn 2). Round 1: 10-9. Final HP: Agy 17 - Ziva 0.
+Perks/Stats:
+- Agy (Wrestling): Chain Wrestler (+2 breath first time opponent stops a takedown each turn). pow 4, spd 4, tech 4, iq 8 (7 cards), cond 6.
+- Ziva (Boxing): Every Third Punch. pow 4, spd 4, tech 6, iq 4, cond 8.
+Plan & Flow:
+- R1T1 (Ziva): Shoulder Feint (I paid 1 breath -> 6 left), Jab (0 after cover), Cross (2), stepped in, Lead Hook (3), Body Hook (1, Winded 1). Ended at 0 breath, 0 cards!
+- R1T1 (Agy): Deep Breath (+3 -> 10), Level Change (0 -> unlocked attacks, -1 shot cost, drew Grind), 2-breath Double Leg (uncontested at 0 breath -> guard, 3 dmg), Grind (+2 -> 10, drew Sit Heavy), Knee Slice x2 (uncontested -> Side -> Mount!), Ground and Pound (crit 9 dmg -> Ziva 24 HP!). Ended in Mount with 4 breath + Sit Heavy + Underhook.
+- R1T2 (Ziva): Covered 1st Elbow, took 3 Elbows/Punches to preserve 3 breath, Ziva Breathe Behind the Jab (+5) -> Get Up (2 breath) -> I answered Sit Heavy (1 breath) -> CLEAN STOP, ended his turn in Mount!
+- R1T2 (Agy): Heavy Hips (1 breath -> +1 dmg, +1 breath/turn, +1 escape cost all fight!), Read Him (saw only Shell Up, drew Pass), Second Wind (5 -> 10 breath!), Ground and Pound (4 after Shell Up), Power Pass (4 after cover), Pass (3 after cover -> Ziva 13 HP, 2 breath). Kept 3 breath in Mount (skipped Mat Return to stay in Mount with 3 breath).
+- R1T3 (Ziva): Buck (I paid 1 -> 2 breath left), Breathe (+1), Read Him, Punch (crit 2), Hook to Ribs (2, Winded 2), Elbow (1), Deep Breath (+3 -> 7 breath, kept Frame + Shell Up, didn't try Get Up).
+- R1T3 (Agy): Grind (+2 -> 9, drew Read Him, -1 Ziva), Read Him (saw Frame + Shell Up, drew GnP + Power Pass), led with Ground and Pound (7 dmg) -> Ziva answered Frame (clean stop, ended round). Won R1 10-9 (23-14 dmg).
+- R2T1 (Agy): Stepped in, Mat Return (2 breath -> landed through Ziva's hard resist! Side Control + 3 dmg -> Ziva 10 HP, 5 breath!), Deep Breath (+3 -> 7), Grind (+2 -> 9, drew Single Leg, -1 Ziva -> 4 breath, unlocked attacks!). Spammed Knee Slice (Ziva blocked hard -> 2 breath) + Pass (Ziva blocked hard -> 0 breath!) to drain Ziva to 0 breath so Frame/Shell Up couldn't fire -> Power Pass (3 -> uncontested Mount!) -> Ground and Pound (2 -> 7 uncontested dmg -> Ziva 3 HP, 0 breath!).
+- R2T1 (Ziva): Elbow (1), Hook to Liver (3, -1 breath), Punch (1) -> stopped at 1 breath keeping Frame + Shell Up.
+- R2T2 (Agy): Led with Ground and Pound (7 dmg, kills even through Shell Up -3 = 4 >= 3 HP!) -> Ziva answered Frame -> MISSED 25% -> 7 dmg KO!
+Takedowns faced: None.
+Clarity issues:
+- R1T2: `Mat Return` on the ground says "If he gets up this turn, he goes straight down again" — "this turn" is ambiguous (means his next turn, not the current turn).
+- R1T2: `Power Pass` card text says "From mount: elbow, 2 to the head" yet `[now: 5 damage]` (2 base + 2 mount bonus + 1 Heavy Hips = 5), and `Pass` says "1 to the head" yet `[now: 4 damage]` — the +1 per ground step above guard isn't stated on those cards (only in help).
+- R2T1: `Read Him` and `Pass` show helpful `WARNING: Your draw pile is empty: this draws nothing now` — good clarity! Wish empty-draw reshuffle rules were also stated in `help`.
+
+=== SUMMARY OF ALL 6 TAKEDOWNS FACED ===
+1. Bout 3 R2T1 (vs Ziva Wres): Level Change + Single Leg (1) -> resist hard (2, 70%) -> stopped, 5 breath left.
+2. Bout 3 R2T1 (vs Ziva Wres): Single Leg (0, chained) -> resist hard (2, 70%) -> stopped, 3 breath left.
+3. Bout 3 R2T1 (vs Ziva Wres): Takedown (2) -> resist hard (2, 70%) -> failed (guard, 1 dmg), 1 breath left.
+4. Bout 3 R2T3 (vs Ziva Wres): Level Change + Single Leg (1) -> go down/take (0) -> guard (1 dmg), 2 breath left.
+5. Bout 4 R1T1 (vs Sonnet BJJ): Trip (2, Dead Leg 1) -> resist/cover (1, 65%) -> stopped, 1 breath left.
+6. Bout 4 R1T1 (vs Sonnet BJJ): Trip (2, Switch the Attack) -> resist/cover (1, 65%) -> failed (side), 0 breath left.

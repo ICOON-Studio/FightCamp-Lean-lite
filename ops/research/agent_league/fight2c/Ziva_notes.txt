@@ -1,0 +1,268 @@
+FIGHT2LEAGUE4 - ZIVA NOTES (written as I go)
+
+RULES I READ OUT OF `help` FIRST (things that changed since my last league)
+- 3 rounds of 3 turns. Health 36. Breath: 5 back at the start of my turn, 3 when
+  underneath, cap 10. Cards cost breath. One card at a time.
+- Every turn a fresh hand: unused ANSWER cards stay, and however many I kept I draw
+  at least 4 new. A failed answer card is still consumed.
+- He can cover up (1 breath = 1 less damage) or answer a card (75% to stop, a clean
+  stop ends his turn). I get the same three choices on his attacks.
+- Getting up costs 4 breath, 5 from a worse place than guard, 7 from side control on
+  the bottom. He may try to hold me down (50% for 1 breath, 80% for 2).
+- Lock taps a man out at 6; it slips 1 a turn (NOT with Spider) and is wiped when the
+  men stand up or the bell rings.
+- On the feet 9 or more to the head in one turn drops a man (knockdown).
+- A round goes to the man who did more damage and spent more time on top.
+
+BOUT f2 - Ziva (Kickboxing) v Opus (Boxing) - LOST by body shot, round 2 (me 0, him 19)
+My perk Chopping Wood (Dead Leg never heals between rounds); his Every Third Punch.
+Plan: as a kicker stay long, stack Dead Leg with low kicks, land Question Mark Kick /
+Head Kick from range, and get off the ground cheaply if he puts me there.
+T1 (he moved first in round 1): Read Him, then head. I answered with Lean Back (75%)
+and it FAILED - "Lean Back comes too late", Cross 3. Covered the next two: Overhand 5
+with "CLEAN HIT, half as hard again", Lead Hook 3 -> KNOCKDOWN, he landed in my guard.
+My turn: Second Wind (4->8 breath), 2x Heel to the Thigh (2 damage, Dead Leg 2 on him),
+then get up (4 breath) - up with 2 breath. Lesson: at long range he just steps in for
+1 breath and hits anyway; stepping out only taxes him one breath.
+T2: Jab 2 (clean), Body Hook 1 + Winded 1 on me, then Uppercut 5 - "You cannot answer
+this one" because I was on 0 breath. 8 damage in one turn, me 17. My turn: step out and
+Question Mark Kick, 6 to the head - from range my kicks print higher with my power 7
+(QMK 5->6, Roundhouse 3->4, Superman Punch 4->5), and after a kick has landed Superman
+Punch costs 1 instead of 3. I ended that turn on 0 breath again.
+His T2: Jab 1, Cross 5 (clean), Cross 3 = 9 to the head in one turn -> KNOCKDOWN, he
+landed in my guard and added Rib Shot 2 + Winded 2. Me 6 health.
+My T3: underneath with Winded 2 I got only 1 breath back (3 minus 2 - Winded eats the
+breath you get back). Deep Breath (+3), Read Him (saw his hand, drew 2), Push Him Off -
+he stopped it with a hold-down for 1 breath. Round 1 to him 8-10 (damage: me 8, him 30).
+R2T1 (7 breath, mid range): Head Kick 7 (he answered High Guard = 3 off a head hit, so 4
+landed) then Question Mark Kick 5 -> 9 to the head in the turn -> KNOCKDOWN, I landed on
+top of him in guard with 1 breath and stopped.
+His turn, from the BOTTOM: Punch from Below (no damage), Hook to the Ribs 3 (a clean hit
+so ~4), Hook to the Liver 5 -> BODY SHOT, me 0. He won it with me on top of him.
+What beat me: ending turns on 0-1 breath (no cover, no answer, 8-9 damage per turn),
+the hidden CLEAN HIT bonus (a printed 3 lands as 5) and head-damage accumulation.
+
+BOUT f3 - Ziva (Boxing) v Sonnet (BJJ) - LOST by submission (Lock 6 of 6), round 2
+My perk Every Third Punch (every third punch I land in a turn costs 1 less), his Spider
+(the Lock does NOT go down between turns - the one perk that ends fights).
+Round 1, my turn first, 7 breath at mid range. Hand: High Guard, Breathe Behind the Jab,
+Uppercut/Liver Shot/Lead Hook/Overhand.
+T1: step in (1), Uppercut 5 (he covered: 4), Lead Hook 3 (he covered: 2), then Breathe
+Behind the Jab - it pays +1 for every punch that landed this turn, so playing it AFTER
+the punches turned 0 breath into +3. Liver Shot 3 (and he starts his next turn 1 breath
+down). 7 damage, he 27, me 36, I stopped on 2 breath.
+His turn: Old Trick, then "he reaches to TIE YOU UP (3 breath)". My choices were cover
+"Push him off, 1 breath - 50% to stay free", hard "Push him hard, 2 breath - 80%", take.
+I chose hard (80%) and he still got me: he stopped nothing, then played Trip (2 breath)
+-> he landed on top in SIDE CONTROL, then Read Him, Switch the Attack (Armbar back to his
+hand), Armbar (Lock 2), Angle (Lock 3), Patience. Lock 3 of 6 in one turn from nowhere.
+T2 (side control, Lock 3, 5 breath): get up printed 7 breath from side control. I played
+Deep Breath (+3), Read Him (drew "Buck (Shoulder Feint), free: he must spend 1 breath now
+or he cannot stop your next Get Up"), Buck (he paid the 1 breath), then Elbow from Below
+(1 breath, 1 damage, "getting up costs 1 less this turn") twice -> the discount STACKS,
+get up went 7 -> 6 -> 5. Note my perk made the third ground punch free, and my ground
+hand changed to Punch from Below / Elbow from Below / Knee Shield / Buck. I got up for 5
+with 0 breath - and the Lock was wiped by standing.
+T3: Body Hook 2 (he answered Post and Frame - "lands on the guard: no damage"), Uppercut 5
++ clean hit = 8. He 16, me 36. Round 1 MINE, 10-9 (damage: me 20, Sonnet 0) - so the round
+score is not just damage: he got 9 with no damage at all for holding the top.
+R2: he opened with Read Him, Deep Breath, Patience, step in, TIE YOU UP (2 breath). I had
+6 breath. I resisted hard (2 breath, 70%) -> "he ties you up in the clinch. You lose 2
+breath" -> 3 breath, then "He SHOOTS for a takedown (2 breath)". Resist hard again (70%) ->
+"You stop the Trip" BUT "the trip fails: Sonnet sits back and pulls you into the guard.
+You land on top, in guard" - and from his guard he tapped me out in ONE turn: Lock 1
+(landing), Switch the Attack (Deep Breath back to his hand), Deep Breath, Angle (Lock 2),
+Armbar (Lock 4), Triangle (Lock 6) = SUBMISSION. Me on top, him on his back, 0 breath of
+his own left when he started and he still finished me: Switch the Attack + Deep Breath
+recycle free cards, and each hold card is +1 or +2 Lock.
+Facts for the review: the clinch costs me 2 breath for free, resisting a takedown that
+SUCCEEDS as "I stopped the trip" still put me on the ground (top of his guard = the worst
+place to be), and a BJJ man is never out of a bout while the Lock is above 0 (its wipe
+points are standing up and the bell only).
+
+TOOL / CLARITY MOMENTS SO FAR (things the printout did not explain)
+- Sonnet played "Arm Drag (3 breath)" at one point and NOTHING visible happened; no line
+  said it failed, was answered or did anything. Same for a printed "Old Trick".
+- "He reaches to TIE YOU UP" is not identified as a clinch or a takedown until after the
+  fact; the three answers I get (cover/hard/take) print percentages (50/80) that are not
+  in `help` at all, and the word "cover" here means push him off, not cover up.
+- The Lock readout only appeared in the state line once it was already non-zero, and the
+  +1 (Angle) / +2 (Armbar, Triangle) values are only visible as the running total.
+- Nothing prints the DAMAGE of his attack before I choose to take it; I only learn a
+  "CLEAN HIT, half as hard again" after it lands on me.
+- "You cannot answer this one" (Uppercut vs me) appears with no explanation of why.
+
+BOUT f6 - Ziva (Wrestling) v Agy (Boxing) - LOST by knockout, round 3 (me 0, him 20)
+My perk Chain Wrestler (the first time he stops a takedown each turn I get 2 breath),
+his Every Third Punch. Plan: use my wrestling to live on top - take him down, pass to
+mount, Ground and Pound - and never trade punches with a boxer.
+R1: he opened (Deep Breath, Shoulder Feint). "He FAKES with the shoulder - pay 1 breath to
+still be able to answer his next punch, or take it and lose that" - I paid, then he landed
+Overhand 5 (clean hit) and I covered the rest. 9+ to the head in one turn = KNOCKDOWN and
+he landed on top of me with 27 health to my ... he then beat me from the top (Hook to the
+Ribs, Hook to the Liver). My comeback turn: Second Wind (5 -> 10 breath), Heavy Hips
+(1 breath: a permanent power - on top your hits are 1 harder, +1 breath a turn, his holds
+put 1 less Lock on you, his escapes cost 1 more), then Come Up on One Leg (2 breath: "grab
+a leg and come up: you end on top, in his guard") - the wrestler's escape, straight to the
+top. His side of the ground game: he blocks a pass by spending 2 breath and he answers a
+Ground and Pound with Frame ("turns the pass/shot away and the turn is over" - a clean stop
+ends my turn, so one Frame card can waste a whole turn of mine).
+Round 1 to him 9-10 (damage: me 5, him 16) - with almost no damage I still took 9 of 10
+because I was on top most of the round, so position counts for a lot.
+R2: Level Change (free: next shot costs 1 less, or my next punch hits 2 harder, he does not
+know which) -> Single Leg 1 breath. He resisted (2 breath) -> my perk paid me 2 breath back
+and the Single Leg came back free -> tried again, resisted again -> third attempt landed:
+on top in his guard, 1 to the body. Pass -> side control (he could not block, he was out of
+breath). Ground and Pound 6. He answered with Frame, my turn ended. He then worked me over
+from the BOTTOM of my mount (Hook to the Liver 3 + "you start the next turn with 1 less
+breath", Elbow from Below 2, clean), made room twice (each "makes room: getting up costs 1
+less this turn"), used Buck to take my balance away entirely ("you cannot stop the next
+get-up") and stood up. Round 2 his, 9-10 (damage: me 11, him 16).
+R3: he opened with Deep Breath, Read Him and another Shoulder Feint. I paid the feint (1
+breath) and covered his Overhand - a clean hit for 5 with me on 4 health = knockout.
+Facts worth keeping: the bottom man is never harmless - a boxer under my mount out-damaged
+my Ground and Pound (his body shots do 3-5 and Winded me, mine did 4-6 to the head but a
+single Frame card cancelled one entirely); a KNOCKDOWN gives the top man everything; Heavy
+Hips + a takedown is a real engine (my health only fell because I got knocked down at the
+start); "he cannot answer it" on Mat Return vs the pass-block economy.
+
+THINGS THE PRINTOUT NEVER EXPLAINED (clarity notes, continued)
+- What "Rhythm" does exactly (it appeared as a number on both men; Lead Hook reads "+1 for
+  each Rhythm up to +3" so it is shared, but the kit never says how it is gained or lost).
+- What "Winded" costs me precisely (I only inferred "-1 breath at the start of turn" from
+  3-2=1).
+- Whether influence "spent more time on top" is worth a whole round: twice I took 9 of 10
+  with 5 and 11 damage done, with the opponent doing 16 - and once, 20 damage with him
+  doing 0, and still 10-9. The scoring is legible only by guessing.
+- A knockdown says "you lose 2 breath" for the man who goes down but never says that the
+  other man lands in guard vs side vs mount.
+- "He reaches to TIE YOU UP" then "he ties you up in the clinch. You lose 2 breath" - the
+  first time, this happened with no choice offered at all (he had already paid).
+- No line ever tells me the DAMAGE of his attack before I answer, and "CLEAN HIT, half as
+  hard again" is printed only after it has landed on me - so my cover/take decision is made
+  blind (I have been covering every head shot purely on guesswork).
+- The order of ground positions (guard, side, mount) is never stated as an order, and get-up
+  prices (4/5/7) are only learnable by reading the option when you are already there.
+
+BOUT f7 - Ziva (Boxing) v Opus (Kickboxing) - WON by knockout, round 2 (him 0, me 5)
+The rematch swapped the sides of f2: I took his boxing, he took my kickboxing, and with it
+Chopping Wood (his Dead Legs on me never heal between rounds). Plan: as the boxer, live at
+close range (a kicker cannot work there - every kick in his hand reads "too close: step out
+first"), take the head, and answer his low-looking kicks carefully.
+R1T1: I stepped straight in and threw a Jab - he answered with Lean Back and ended my turn
+(one answer card can waste a whole opening turn).
+His turn: "He goes for your LEGS (0 breath)", and the kit now WARNS me: "Any kick that starts
+low may go high: a card that answers a head KICK is allowed against it too." It was a real
+Low Kick (1 + Dead Leg 1). Next low kick I answered with High Guard (a head-kick card) and
+the game told me outright "High Guard was the wrong answer" - so the fake is a real risk but
+the tell is not readable before you commit; covering (1 less damage) was the safe play.
+He then took 6 off me in the same turn (Superman Punch 4 + Teep) and I had spent my breath
+on the wrong card.
+R1T2-T3 (my comeback): Shoulder Feint (free) then step in then Overhand - a feint makes the
+Overhand a SURE CRIT (4 -> 6, "he cannot answer it"), which knocked him down at 11 head
+damage in the turn (9+ drops a man). Lead Hook at close range was my best card all fight
+(2 base, +1 per Rhythm up to +3, 1 breath once my perk discounted it - a 6-damage head shot
+for 1 breath). Round 1 mine, 10-8 (damage: me 23, Opus 12).
+R2: he kicked my legs (Low Kick 1 + Dead Leg 3 on me by now), Roundhouse 3 + Winded, Head
+Kick 4, Teep twice (no damage but "your next attack costs 1 more" - my Cross went from 3
+breath to 4), and a Question Mark Kick that read "He goes for your LEGS" and landed 6 to
+my HEAD. That is the second time this card has been a lie in print; the warning line is
+the only thing that has ever admitted it.
+Then the finish: I was on 5 health, he was on 5. Shoulder Feint (he paid 1 breath to react,
+leaving him 1), step in, Overhand = 6 damage "sure crit" -> he tried Lean Back ("comes too
+late") -> KO. Boxing vs a kicker is winnable if you never let him stand at range.
+Facts: a knockdown costs the man who goes down 2 breath; Rhythm climbs as I land punches
+and pays off Lead Hook and Cross discounts; Breathe Behind the Jab pays +1 per punch that
+landed this turn (play it AFTER the punches - a free 3-4 breath); the perf-of-the-perk
+"every third punch costs 1 less" is what made a 5-punch turn affordable.
+
+BOUT f9 - Ziva (BJJ) v Sonnet (Boxing) - LOST by knockout, round 3 (me 0, him 36)
+The rematch of f3 the other way round: I took the BJJ seat and with it SPIDER (the Lock does
+not go down between turns), he took the boxing. Plan: survive his punching, get him down,
+build the Lock to 6 - with Spider, every point I put on him stays.
+R1: he jab-crossed me for 12 (Jab 1, Cross 3, Overhand 3 - he spent the whole round on my
+head with Breathe Behind the Jab recycling the breath) while I tried to close. My way in:
+Clinch Squeeze (he loses 2 breath) then Trip (takedown into SIDE control - better than guard).
+He blocks a pass or a squeeze by paying breath (2), which is a real cost but he always had it.
+I got him down at the end of R1 and put Arm Triangle on: Lock 2 of 6. Round 1 to him, 9-10.
+The Lock then VANISHED: he simply stood up ("the Lock is gone when the men stand up") - he
+Bucks (I am off balance: I cannot stop the next get-up), makes room twice (each get-up 1
+cheaper) and walks out of it in one turn. With Spider the Lock survives the BETWEEN-TURN
+decay but not standing up, so a BJJ man has to keep him down with a Sit-Heavy type card (I
+never drew one) or submit him inside one turn.
+R2: he took me down with a cross and knocked me down (9 to the head in the turn) and then
+butchered me from my own guard: Uppercut 7 (clean), Hammer Fist 5, Body Hook, Liver Shot,
+Lead Hook. I went 24 -> 10 -> 4 in one round. My one good engine: Rubber Guard (1 breath,
+permanent: "you lose nothing by being underneath: his ground punches hit 1 softer, and each
+one gives Lock 1") - every punch he landed on the ground fed my Lock; his Short Punch took
+the Lock to 3 and he stood up next card to wipe it again. Squeeze (2 breath: Lock +1, +1 more
+if he has 3 breath or less) was my best Lock card and it is only +2. Round 2 his, 8-10.
+R3: I was on 1 health - his Uppercut 4 finished it.
+Facts for the review, most useful first:
+- A BJJ Lock card is worth 1-2 points, six are needed, and any stand-up or bell wipes it. My
+  opponent (f3, him as BJJ) tapped me from his guard in ONE turn using Switch the Attack +
+  Deep Breath + Angle + Armbar + Triangle - i.e. the submission is only possible as a
+  one-turn burst of 3-4 cards, and I never managed it because the seats are not equal: he had
+  6 Lock points of cards in one hand, I had 2 per turn at most.
+- Switch the Attack (0 breath, take any card back from the discard, it costs 1 less) is the
+  single strongest card in the game: it recycles the card that was answered, and my opponent
+  used it to replay his best two holds in a row.
+- Read Him (1 breath: see his hand, draw 2) makes the guesswork about answers go away - the
+  best value card on my side of the table.
+- Old Trick (1 breath, once a turn: when he stops a card of mine, draw a card and get 1 breath
+  back) turned a losing turn into a free Armbar, and Patience (0 breath, throw cards away and
+  draw as many) is a free hand-fixer. Both are housekeeping cards the kit never explains.
+- An empty DRAW PILE is possible (I hit "0 cards to draw" in R1) and then Patience/Old Trick
+  do nothing at all - the kit says "WARNING" but not whether the pile comes back (it did, next
+  round).
+
+BOUT f12 - Ziva (Boxing) v Agy (Wrestling) - LOST by knockout, round 2 (me 0, him 17)
+The rematch of f6 the other way round: I boxed, he wrestled. Plan: fight him at range
+where his boxing is weak, make him pay for every takedown with breath, and if he got on
+top get out before his mount game started.
+R1: Shoulder Feint (he paid) -> Jab -> discounted Cross -> step in -> Lead Hook 4 + Body
+Hook (Winded 1 on him). I had him at 30 and 2 breath, and he answered by taking me down
+anyway: Double Leg (2 breath, 3 to my body) -> guard, Grind (+2 to him, -1 to me), Knee
+Slice -> side, Knee Slice -> MOUNT, Ground and Pound 9 to the head (clean hit). One turn
+took me from 30 health to 24 and put him in mount with Heavy Hips. My escape turn: three
+Elbows from Below (1 breath each, each "makes room: getting up costs 1 less this turn" -
+they STACK, getup went 5 -> 2), Breathe Behind the Jab (+5 breath because it pays per punch
+that landed this turn) and a Punch that was free from my perk. He answered my get-up with
+Sit Heavy (clean stop, my turn over) and then Ground-and-Pounded me from mount again with
+Heavy Hips (7 a hit).
+R2: he shot; I resisted hard (70%) and still landed in side control (3 to the body); he
+passed my legs twice and I blocked both (2 breath each, 80%), the third (Power Pass) landed
+-> mount, Ground and Pound 7 -> I was on 3 health. I answered his next Ground and Pound with
+Frame (80% to stop it and end his turn) and it came too late: knockout.
+Facts: Heavy Hips is the whole bout - every turn on top is 7 damage and a +1 breath for
+him, and it is a one-card, 1-breath, permanent power; the mount + Heavy Hips loop cannot be
+played out of from the bottom (three Elbows + Deep Breath + a free punch moved the get-up
+price from 5 to 2 and still cost me the turn); a wrestler's pass can be blocked for 1-2
+breath, which is cheap enough that the top man can be stalled for a whole round.
+
+WRAP - what I learned about the kit's own silence (the fullest list)
+1. An attack going for "your LEGS" can land on the head (Question Mark Kick) and the kit
+   admits it only in the warning line under HIS ATTACK. I lost 6 and 9 health to that trick.
+2. Nothing prints the damage of his attack before I pick cover / take; "CLEAN HIT, half as
+   hard again" is only printed after it has landed on me. Cover (-1) can cost me a breath
+   against a 1 and save me nothing against a 7.
+3. "High Guard was the wrong answer" is printed AFTER High Guard is spent - the kit tells me
+   the card was wrong without ever letting me see the target first.
+4. Cover/hard/resist percentages (40/50/70/80) appear nowhere in `help`.
+5. Some attacks read "You cannot answer this one" with no reason (I worked out it was my
+   breath, not the card).
+6. Points of Lock per card (Armbar +2, Angle +1, Squeeze +1/+2, Arm Triangle +2) are only
+   visible as the running total; the "6 of 6" bar appears only once a Lock is non-zero.
+7. "Rhythm" is a shared counter with no stated gain or loss rule; it silently discounts my
+   Cross/Lead Hook and my perk ("every third punch costs 1 less") is never announced when it
+   fires - I only saw costs drop.
+8. "Winded" is never explained; I inferred -1 breath at the start of the turn from 3-2=1.
+9. An empty draw pile happens (I hit it in R1 of f9); Patience and Old Trick then do nothing
+   and the kit only says WARNING.
+10. What a round is scored on is never stated beyond "more damage and more time on top" - I
+   took 9 of 10 twice with less damage and 10-9 once with 20 damage against 0, and I still
+   cannot say what the 10 and the 9 are.
+11. "He reaches to TIE YOU UP" is not labelled a clinch or a takedown until after I choose,
+   and the word "cover" there means "push him off", not "cover up".
+12. A tie-up can take 2 breath off me with no choice offered at all ("he ties you up in the
+   clinch. You lose 2 breath" - printed as a result, not an attack I answer).

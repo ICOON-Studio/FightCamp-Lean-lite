@@ -1,0 +1,37 @@
+Sonnet notes - FIGHT2LEAGUE4
+B1 kick v Agy(bjj): LOSS, submission R1 T2. Plan: strikes, resist takedown hard, push him off.
+- R1T1: trip stopped by resist hard (2 breath); he sat back to guard, me on top (good). Roll: fought hard (2), still rolled to side ("you try to keep balance" - no roll result odds shown beyond the button; 80% shown).
+- R1T1: Teep "Push him off" was stopped by "tries to hold you down" - no card named.
+- R1T2: asked about ONE hold (took it at Lock 1). Then log: Lock 3, Angle, Lock 4, Squeeze, Lock 6, tap. I was NOT asked to answer Squeeze (had 3 breath, pull free is 2). Did not know one "take" would let him chain to the tap. Needed: a warning of what the Lock can reach this turn, and a prompt per hold.
+- Spider (Lock never slips) decides a lot; I did not read it as dangerous until too late.
+B2 bjj v Ziva(box): WIN, submission R2 (round 1 lost 9-10). Plan: Read Him, drain his breath (Arm Drag / Clinch Squeeze), takedown when he is near 0, Armbar + Angle, Switch the Attack to re-take cards, Deep Breath for a third hold.
+- Holds at 0-1 breath cannot be defended at all: the whole fight is his breath. Very strong.
+- R1T1: cover when at breath cap is free - the screen does not say breath is capped/lost next turn.
+- Printed "You start the next turn with 1 less breath" (Liver Shot) then the turn showed 10 of 10; unclear if it applied.
+- Trip stopped => Pull Guard played for me: the log does not say so in the state I read (I only saw "guard, HE is on top", Lock 1).
+- Switch the Attack and Patience are excellent; Patience throw-away is clear.
+- Armbar cost 2 from top side, 3 from his guard underneath - the card says different costs, no reason shown.
+B3 box v Opus(wres): LOSS, KO R3 T1 (rounds 10-8, 8-10, he was at 6 health). Plan: resist hard every takedown (cheap because breath refills to 10), Read Him, punch when he has no punch answer, elbows from the bottom to drain his breath, Breathe Behind the Jab to refill.
+- R3T1: I spent my last 2 breath pushing off a tie-up (80%, succeeded), then Mat Return and Ground and Pound ran with no prompt (I had 0 breath) and I was KO'd from 9. Screen never warned that 0 breath means the rest of his turn plays without me.
+- R2: "resist hard 70%" failed once; the log says "Opus lands on top" but not "your resist failed".
+- R1T1: Cross on guard moved us to "guard, YOU are on top" - the state I read did not say how (I had chained a state call; after that I read every act output).
+- Frame "comes too late" (R2T2): no explanation why an answer card failed (the 25%?) and it still cost the breath.
+- Clean Slip making punches free: cards show cost 0 for several, but only the first is free - labels change after one play.
+- Wrestler's Single Leg returns free: felt like endless takedowns.
+B4 bjj v Agy(kick): LOSS, body shot R2. Plan: answers for kicks, drain breath with Clinch Squeeze/Arm Drag, Trip when he is empty.
+- Head Kick 9 (clean, x1.5) straight through Post and Frame, twice in the bout; the card says "takes 2 off" - 9 is after it. Crit odds are not shown anywhere.
+- A kick: no card of mine answers head kicks; "Hip Escape" only low/body. I could not tell whether a "LEGS" attack would go high until the log.
+- Breath RESET to 7 at the bell (my drain of him to 0 in R1T3 was wasted). Screen never says breath resets at the bell. Cost me the plan.
+- "He SHOOTS / goes for" shows breath paid but not which card; Switch Stance free kick = "paid 0".
+B5 box v Ziva(bjj): WIN, KO R3 (10-9, 10-8). Plan: jab-cross from mid, step out, resist hard every tie-up, get off the bottom with Buck+elbows, Uppercut in the clinch.
+- Buck "he cannot stop the next get-up" is very clear. Elbows-reduce-get-up is a good idea and readable.
+- "Get up" costs change with discounts and are shown live - good.
+- "[now: 1 damage]" on a 2-damage Hook from the Top under Rubber Guard: nothing says why.
+- Jab tightened his Lock (Rubber Guard: +1) - only learned it from the log after playing.
+- Lock 2 on me said "HIS LOCK ON YOU" after a Squeeze with no prompt to me (I had 0 breath).
+- KNOCKDOWN from a 2-damage cross at 17 health: no knockdown rule visible (help says 9+ to the head in a turn - that is the rule, ok).
+B6 wres v Opus(box): LOSS, body shot R2 T1 (R1 8-10). Plan: resist nothing needed; Single Leg (comes back free) to force the takedown, Heavy Hips, Ground and Pound.
+- Liver Shot 11 (3 + 2x2 Winded, clean x1.5) from underneath while I was on top: the biggest single hit I met. I could not see that coming: Winded's effect on the next hit is not on my own bar.
+- Feint: "react or stay still" - the wrestler has no punch answer, so it is unclear whether Cover still works after "stay still".
+- Two Ground and Pounds (10 to the head) on the ground made no knockdown; help says "On the feet" - ok, but the screen does not say it.
+- Final: 2 wins (Ziva x2), 4 losses (Agy x2, Opus x2).

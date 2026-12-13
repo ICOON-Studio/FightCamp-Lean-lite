@@ -31,7 +31,11 @@ export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, s
   resistBack: 0,
   // tapHold: 1 = only a hold he could answer may bring the Lock to the tap; anything else (Angle, Rubber Guard, a pulled guard)
   // stops one short (S622, both leagues: a 1-breath Angle he cannot answer landed the sixth point on a man holding 8 breath)
-  tapHold: 1 };
+  tapHold: 1,
+  // S622, the third league (docs/fight2/LEAGUE3_S622.md), switches for the bench, defaults = TEST 3.7: swapFirst 1 = the starter
+  // changes every round (so the man who ends a round starts the next: a double turn), 0 = the same man starts every round;
+  // critMul = a clean hit's damage in percent; bbjCap = the most breath Breathe Behind the Jab gives back
+  swapFirst: 1, critMul: 150, bbjCap: 5 };
 export const other = w => (w === 'A' ? 'B' : 'A');
 export const PLACES = ['guard', 'side', 'mount', 'back'];
 export const log = (s, e) => { e.round = s.round; s.log.push(e); return e; };
@@ -100,7 +104,7 @@ function bell(s) {
     }
   }
   s.round++; s.n = 0; s.ground = null; s.clinch = null; s.fence = null; s.range = 'mid';
-  if (s.round > 1) s.first = other(s.first);
+  if (s.round > 1 && s.R.swapFirst) s.first = other(s.first);
   for (const w of ['A', 'B']) {
     const f = s.f[w], o = s.f[other(w)];
     if (!has(o, 'Chopping Wood')) f.dead = 0;
@@ -319,7 +323,7 @@ function stopped(s, p, c, clean) {
 function land(s, p) {
   const a = p.by, w = other(a), f = s.f[a], v = s.f[w], d = p.card ? CARDS[p.card] : null;
   if (p.dmg !== undefined) {
-    let n = p.dmg; const crit = randInt(s, 100) < critPct(s, p); if (crit) n = Math.ceil(n * 1.5);
+    let n = p.dmg; const crit = randInt(s, 100) < critPct(s, p); if (crit) n = Math.ceil(n * s.R.critMul / 100);
     n = Math.max(0, n - (p.less || 0));
     // an answer card that takes all of it off means nothing landed; a cover-up only softens the hit: the card still does what it does
     log(s, { t: 'hit', w: a, card: p.card, dmg: n, zone: p.zone, crit: crit && n > 0, less: p.less || 0, kind: p.kind, at: where(s, a) });

@@ -44,7 +44,8 @@ function newMatch(pa, pb, level = null) {
   const A = bot ? (flip ? bot : pa) : x, B = bot ? (flip ? pa : bot) : y;
   const M = { id, seed, level, tokens: { A: A.token, B: B.token }, names: { A: A.name, B: B.name }, styles: { A: A.style, B: B.style }, picks: [], at: { A: 0, B: 0 }, since: Date.now(), tight: { A: 0, B: 0 }, slow: { A: 0, B: 0 },
     mind: bot ? bots[MINDS[level]] : null, rng: makeRng(seed ^ 0x55aa) };
-  M.s = newFight({ A: fighter(A.style, BUILDS[A.style], A.name), B: fighter(B.style, BUILDS[B.style], B.name), seed, rules: RULES });
+  M.men = [fighter(A.style, BUILDS[A.style], A.name), fighter(B.style, BUILDS[B.style], B.name)];
+  M.s = newFight({ A: M.men[0], B: M.men[1], seed, rules: RULES });
   matches.set(id, M); for (const p of [pa, pb]) if (p) { p.match = id; p.rematch = false; }
   run(M); return M;
 }
@@ -65,7 +66,7 @@ function tick(M) {
 }
 function finish(M) {
   const s = M.s; M.done = true; for (const e of s.log) if (e.t === 'lock') M.tight[e.w] = Math.max(M.tight[e.w], e.at);
-  const r = { id: M.id, names: [M.names.A, M.names.B], styles: [M.styles.A, M.styles.B], house: M.level, seed: M.seed, rules: RULES, picks: M.picks, winner: s.over.w, winnerName: s.over.w ? M.names[s.over.w] : null,
+  const r = { id: M.id, names: [M.names.A, M.names.B], styles: [M.styles.A, M.styles.B], house: M.level, seed: M.seed, rules: RULES, all: RR, men: M.men, picks: M.picks, winner: s.over.w, winnerName: s.over.w ? M.names[s.over.w] : null,
     how: s.over.how, round: s.over.round, total: s.over.total || null, damage: [s.R.health - s.f.B.hp, s.R.health - s.f.A.hp], tightestLock: [M.tight.B, M.tight.A], slow: [M.slow.A, M.slow.B], log: s.log.length, ended: new Date().toISOString() };
   results.push(r); fs.appendFileSync(RESULTS, JSON.stringify(r) + '\n');
   for (const t of Object.values(M.tokens)) { const p = players.get(t); if (p && p.match === M.id) { p.match = null; p.lastMatch = M.id; } }

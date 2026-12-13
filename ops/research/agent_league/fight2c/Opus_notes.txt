@@ -1,0 +1,65 @@
+Opus - notes, FIGHT2LEAGUE4
+BOUT 1 (f2) Boxing v Ziva (Kickboxing): WON, body shot, round 2 turn 1 (round 1 10-8, 2 knockdowns).
+ Plan: Read Him first, then Cross / Overhand / Hook in one turn for 9+ to the head. Breathe Behind the Jab and Deep Breath LAST (refund after spending).
+ R1 T1: 3+5+3 = knockdown on the first turn of the bout. He had spent 3 breath covering and answering.
+ What hurt: Question Mark Kick ("goes for your LEGS", paid 3) landed 6 to the head, later 5 + head kick 4 = I was knocked down from the cover.
+   The line "any kick that starts low may go high" warns, but not that 3 breath = very likely the head. First time I took it.
+ Finish from UNDERNEATH: Hook to the Ribs + Liver Shot, 8 damage in guard from my back. Being knocked down did not cost me the turn.
+ Unclear: my breath went 0 -> 7 at a turn start ("You get 7 breath back") though the help says 5. No line says why (perk? Conditioning 8?). Later it gave 5 when underneath (help says 3).
+ Unclear: Read Him shows his cards but after a knockdown his card names change (Push Him Off = Teep), had to map them.
+ Takedowns faced: none.
+
+BOUT 2 (f4) Kickboxing v Agy (Boxing): WON, body shot, round 2 turn 2, with 1 health left (him 16 -> 0 in two turns). Round 1 10-9.
+ Plan: Switch Stance + free Head Kick, then Question Mark Kick, then Superman Punch at 1 breath: knockdown in one turn (6+5). Same again in round 2 from 5 health.
+ Cheap kicks (Teep, Low Kick, 1 breath each) drain him: he covered every one, 1 breath for 1 breath, and the Dead Leg / push still count.
+ What beat me up: the boxer's chain. R1 last turn: Jab, Cross, Feint, Overhand 6, Breathe +4, Body Hook, Liver Shot 7 = 16 in one turn. The bell, then he started round 2:
+   TWO of his turns in a row (last of round 1, first of round 2), 34 -> 5 health. I could only press cover nine times. That is the weak spot of the fight: no decisions for me in two turns.
+ Luck: the last Knee from the Top did 4, he covered it to 3, he had 4 health: only the clean hit (5) won it. If it had not been clean I was dead the next turn.
+ Unclear: the chance of a CLEAN HIT is never printed, and it decided the bout.
+ Unclear: "Stops a low or body kick" for Check, but a body PUNCH could not be answered with it: the option was just missing, no reason given.
+ Good: a knocked down boxer at 0 breath and 0 cards could not stop my get up + 12 damage: emptying yourself for one turn has a price.
+ Takedowns faced: none.
+
+BOUT 3 (f5) Wrestling v Sonnet (Boxing): WON, KO (Ground and Pound), round 3 turn 1. Rounds 8-10, 10-8. 6 health left at the end.
+ Plan: takedowns to empty him. Single Leg + Chain Wrestler: a stop gives me 2 breath AND the card back for free, so every "resist hard" costs him 2 and me 0.
+   R2: he paid 2+2+2, third one landed, Grind took his last breath, then Pass / Ground and Pound landed free.
+   R3 (the best turn of the league so far): Single Leg (stopped), free Single Leg (stopped), step in, Deep Breath + Lean on Him (10 breath), Body Blows (he covers), Snap Down (he pays 2), he is at 0: Mat Return 3 + Ground and Pound 6 = exactly his 9 health.
+ What hurt: R1 I got 0 damage in: two Double Legs resisted hard (4 of his breath), then Feint + Overhand 6 + Jab 2 + Cross 2 = knocked down. In mount with 10 breath one Frame (75%) ended my whole turn: 12 damage gone for 1 breath.
+ From underneath the boxer still pokes 5-6 times a turn (jabs, elbows, the third one free): 1 damage or 1 breath each, all "cover / take". Slow and dull to answer: 5 clicks for 5 health.
+ Unclear: "Snap Down" does not say he can resist, nor what it costs him (2 breath).
+ Unclear: who goes first each round (it swaps: me, him, me). Nothing printed says it; I kept 4 breath at the end of round 2 for a turn of his that never came.
+ Unclear: "Deep Breath: you cannot attack with the next card" - stepping does not count as the card, another boost does. Found by trying.
+ Takedowns faced: none (he never shot). Takedowns I threw from the feet: 8. He resisted hard (2 breath) 7 times and stopped 6; the 8th (Mat Return) came when he had 0 breath. Plus 1 reversal from below that landed through a 2 breath resist.
+
+BOUT 4 (f7, rematch) Kickboxing v Ziva (Boxing): LOST, KO (Overhand), round 2 turn 2. Round 1 8-10. He had 5 health left, I had 5.
+ Plan: low kicks first (Dead Leg 3 = Head Kick for 2), Teeps to long range at the end of my turn, Lean Back kept. Damage I did: 31 of his 36 in four turns of mine.
+ What beat me: Shoulder Feint (free) + Overhand ("sure crit" 6 damage), twice in this bout it was the opener, 6 damage for 3 or 4 breath, and the feint costs me 1 breath or the answer.
+   Twice a knockdown (6+5, then 4+2+6 clean Lead Hook): a round of 12 damage to 23 was 8-10.
+   The last punch: I paid for the feint (1), answered with Lean Back (1), the right read, 75%: "too late", 6 damage, I had 5. Nothing better was on the table (cover: 5 damage = dead too).
+ Good: he answered a Low Kick with High Guard (wrong answer, card lost), and covered Teeps until he had 3 breath.
+ Good: Push Him Off from below when he is at 0 breath: 1 breath and I am up, then Question Mark Kick 6 free of any answer.
+ Unclear: after a knockdown the state does not say how much damage to the head he / I have taken this turn (9 = down). I had to add it up by hand every turn.
+ Unclear: cover is offered with no word on whether it stops the knockdown.
+ Takedowns faced: none.
+
+BOUT 5 (f10, rematch) Boxing v Agy (Kickboxing): WON, KO (Uppercut), round 1, on my LAST turn of the round (third). 15 health left.
+ Plan: wait for the turn when he has 0-1 breath and no cards, then the whole chain: Read Him, Jab, Jab, Cross, Feint + Overhand (knockdown), Breathe +5, Elbow 3 + Hook from the Top 6 = 20 damage in one turn.
+   Second time: Feint (he pays 1), Jab as bait (he spends Lean Back, too late), Overhand 6, free Jab, Breathe +4, Uppercut 5 = 13.
+ What hurt: he got up from under me with Deep Breath + Second Wind: two get ups at 4 breath in one turn. I paid "hold hard" 2 for the first, had 0 for the second. Then a free Head Kick for 7.
+ The boxer's perk is worth a lot (the cheapest punch order: put the 3-breath card THIRD). The state shows the discount only as a changed price.
+ Unclear: "After a Feint ... sure crit" stayed on the Overhand after another punch in between (Jab, then Overhand still crit). The text does not say so; "[now: 6 damage, sure crit]" did.
+ Unclear: Elbow printed "[now: 3]" with Rhythm 4: which cards use Rhythm has to be read off one by one.
+ Takedowns faced: none.
+
+BOUT 6 (f11, rematch) Boxing v Sonnet (Wrestling): WON, body shot (Hook to the Ribs), round 2 turn 1. Round 1 10-8. 17 health left.
+ Plan: Deep Breath, then Read Him (unblocks the attack and draws 2): 9 breath on the first turn. Jab, Cross, Feint, Cross he cannot answer, Lead Hook at Rhythm 3 = exactly 9 to the head, knockdown.
+   From my back: Frame clean (his turn over, my next punch free), free Hook to the Ribs (Winded 2), Liver Shot for 2 breath: 7, clean = 11. He went 18 -> 4 while HE was on top.
+ What hurt: Ground and Pound 6, 5, 5 and nothing else. The takedowns themselves did 1 damage each.
+ He had 3 health and still spent his last turn down to 1 breath: five damage in my hand, he could stop one hit.
+ Unclear: Overhand cannot be thrown at close range; the card does not say so until you are there (same for Roundhouse / Question Mark Kick).
+ Unclear: his Level Change (free) made my resist 70 / 40 instead of 80 / 50, and it was 70 / 40 again in round 2 with no Level Change played. Nothing says why.
+ TAKEDOWNS FACED (the only bout with any), my breath before -> after:
+   R1 roll from below (paid 2): hard, 6 -> 4, stopped.   R1 roll from below (paid 3): hard, 4 -> 2, stopped.
+   R1 shot after Level Change (paid 1): went down on purpose, 3 -> 3 (Frame in hand).   R1 pass (paid 2): block for 1, 3 -> 2, stopped.
+   R2 shot (paid 2): hard, 7 -> 5, stopped.   R2 free shot (paid 0): hard, 5 -> 3, stopped.   R2 third shot (paid 2): went down on purpose, 3 -> 3.
+How I played: every move chosen by me from the printed state. When I had already decided two or three moves in a row (Deep Breath then end, step in then punch) I sent them together.
