@@ -73,8 +73,9 @@ function summary(data) {
 export async function runs(n, opt = {}) {
   const rank = await ranking(n, opt), rows = runRows(rank), data = await laneRows(rows, n, { ...opt, which: 'worker' });
   const result = rows.map((r, i) => ({ art: r.art, policy: r.policy, mind: r.mind, ...summary(data[i]) }));
-  const premiums = ARTS.flatMap(art => POLICIES.map(policy => { const q = result.find(r => r.art === art && r.policy === policy && r.mind === 'quick'), t = result.find(r => r.art === art && r.policy === policy && r.mind === 'think'); return { art, policy, bouts: t.bouts.map((b, i) => b.independent.rate - q.bouts[i].independent.rate), whole: { clean: t.whole.clean.rate - q.whole.clean.rate, capped: t.whole.capped.rate - q.whole.capped.rate } }; }));
-  return { rows: result, premiums, rank: rank?.map(r => ({ art: r.me, order: r.order })) || 'fallback: prior RUN_S618 (read-him; Wrestler underhook)' };
+  const premiums = (opt.styles || ARTS).flatMap(art => POLICIES.map(policy => { const q = result.find(r => r.art === art && r.policy === policy && r.mind === 'quick'), t = result.find(r => r.art === art && r.policy === policy && r.mind === 'think'); return { art, policy, bouts: t.bouts.map((b, i) => b.independent.rate - q.bouts[i].independent.rate), whole: { clean: t.whole.clean.rate - q.whole.clean.rate, capped: t.whole.capped.rate - q.whole.capped.rate } }; }));
+  const orders = (opt.styles || ARTS).map(art => { const samples = data[rows.findIndex(r => r.art === art && r.policy === 'first' && r.mind === 'quick')], counts = {}; for (const r of samples) { const key = r.foes.join(' > '); counts[key] = (counts[key] || 0) + 1; } return { art, first: samples.slice(0, 5).map(r => ({ seed: r.runSeed, foes: r.foes })), counts }; });
+  return { rows: result, premiums, orders, rank: rank?.map(r => ({ art: r.me, order: r.order })) || 'fallback: prior RUN_S618 (read-him; Wrestler underhook)' };
 }
 if (process.argv[1]?.endsWith('/run_played.mjs')) {
   const q = args(), x = await runs(q.n, q);

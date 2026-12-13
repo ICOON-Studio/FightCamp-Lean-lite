@@ -50,9 +50,11 @@ async function targeted(arm, n, opt) {
   }
   if (a.focus === 'search' || arm === 'guard2') {
     const s = await load(`results/search-${n}.json`);
-    if (s) for (const r of s.fixed.filter(x => (x.extremeFixed || x.extremeFound) && ((!a.style && arm !== 'guard2') || x.art === (a.style || 'box')))) {
-      if (r.extremeFixed) for (const c of r.cells) rows.push({ a: r.art, b: c.him, A: r.build, B: BUILDS[c.him], target: 'search', control: c.rate, controlCI: c.ci, me: r.art, him: c.him });
-      if (r.extremeFound) for (const c of r.foundCells) rows.push({ a: r.art, b: c.him, A: r.build, B: s.found[c.him], target: 'search-found', control: c.rate, controlCI: c.ci, me: r.art, him: c.him });
+    if (s) for (const r of s.fixed.filter(x => ((!a.style && arm !== 'guard2') || x.art === (a.style || 'box')))) {
+      const fixed = r.cells.filter(c => r.extremeFixed || r.field.rate < 35 || r.field.rate > 65 || c.rate < 35 || c.rate > 65);
+      const found = r.foundCells.filter(c => r.extremeFound || r.foundField.rate < 35 || r.foundField.rate > 65 || c.rate < 35 || c.rate > 65);
+      for (const c of fixed) rows.push({ a: r.art, b: c.him, A: r.build, B: BUILDS[c.him], target: 'search', control: c.rate, controlCI: c.ci, me: r.art, him: c.him });
+      for (const c of found) rows.push({ a: r.art, b: c.him, A: r.build, B: s.found[c.him], target: 'search-found', control: c.rate, controlCI: c.ci, me: r.art, him: c.him });
     }
   }
   if (arm === 'guard2' || arm === 'lock7') {
