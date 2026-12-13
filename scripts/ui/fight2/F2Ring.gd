@@ -13,7 +13,7 @@ const CR := preload("res://scripts/fight3d/v2/ChoreoRules.gd")
 const Sound := preload("res://scripts/ui/fight4/Fight4Sound.gd")
 const Beats := preload("res://scripts/fight3d/md/F2Beats.gd")
 const Play := preload("res://scripts/ui/fight2/F2Play.gd")
-const BAND_Y := 12.0      # the 3D band (1920 x 640) under the HUD's top plates, down to the tiles' row at 652
+const FULL := Vector2(1920, 1080)   # F2LAYOUT2: the cage is the whole screen, behind everything (the lens keeps the men in the clear part: F2Play)
 const STRIKE_MS := 260.0  # scene.mjs: a strike with no film waits this long
 const STRIKE_SOUNDS := ["miss", "block", "big", "power", "jab", "body", "oooh"]   # the 3D players sound their own strikes, on the contact
 ## the page's sound names -> the game's kept sounds (SoundBank)
@@ -49,7 +49,7 @@ class Seat extends Control:
 var s := {"range": "mid", "ground": null, "clinch": null}   # what the picture shows (the log's state, as scene.s)
 var fence = null
 var speed := 1.0
-var clear_y := 150.0        # where the HUD's middle panel ends
+var roof := 94.0             # where the HUD's panels over the men end
 var instant := false
 var fast := false          # tools: no waits, the 3D stays
 var pc = null
@@ -91,8 +91,9 @@ func open() -> void:
 	add_child(_host)
 	pc = PC3D.new()
 	add_child(pc)
-	pc.position.y = BAND_Y
 	pc.build(_host)
+	for c in [pc, pc.get_node("View"), pc.get_node("Tint")]:   # built as a band 640 high
+		(c as Control).size = FULL
 	play.ring = self
 	play.pc = pc
 
@@ -288,7 +289,7 @@ func spot(w: String, zone: String) -> Variant:
 	if pc == null or not pc.ready3d():
 		return null
 	var p: Vector2 = pc.contact_pt(0 if w == "A" else 1, zone.to_upper())
-	return Vector2(clampf(p.x, 480.0, 1300.0), clampf(p.y + BAND_Y, 200.0, 600.0))
+	return Vector2(clampf(p.x, 500.0, 1420.0), clampf(p.y, 190.0, 760.0))
 
 
 # ---- where the rules have them -----------------------------------------------------------------------------------------

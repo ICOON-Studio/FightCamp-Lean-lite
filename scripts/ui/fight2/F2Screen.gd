@@ -28,6 +28,11 @@ var live := false             # the player may click
 var lines: Array = []         # the log as shown: {t: words, c: whose}
 var chain: Array = []         # this turn's tiles
 var turn := "A"               # whose tiles they are
+var turn_n := 0               # F2LAYOUT2: as the log has told it - the turn of the round, the round, who started it
+var round_n := 1
+var first := "A"
+var aim := {}                 # what the thing he points at would do (F2HudSays.aim): the stripes on the bars
+var open_log := false
 var speed := 1.0
 var run = null                # the run on (F2Run), or null
 var v := {}                   # what the bars show: follows the log while it plays, then is set to the real state
@@ -160,6 +165,11 @@ func start(cfg: Dictionary) -> void:
 	lines = []
 	chain = []
 	turn = "A"
+	turn_n = 0
+	round_n = 1
+	first = str(s.first)
+	aim = {}
+	open_log = false
 	v = {"A": snap_man(s.f.A), "B": snap_man(s.f.B)}
 	menus.clear()
 	runs.clear()
@@ -237,7 +247,18 @@ func run_on(r: Dictionary) -> void:
 
 # ---- the flow ----------------------------------------------------------------------------------------------------------
 static func snap_man(f: Dictionary) -> Dictionary:
-	return {"hp": f.hp, "breath": f.breath, "dead": f.dead, "wind": f.wind, "lock": f.lock, "rhythm": f.rhythm, "cut": f.cut, "hand": f.hand.size()}
+	return {"hp": f.hp, "breath": f.breath, "dead": f.dead, "wind": f.wind, "lock": f.lock, "rhythm": f.rhythm, "cut": f.cut, "hand": f.hand.size(),
+		"dmg": f.dmg, "ctrl": f.ctrl, "downs": f.downs, "head": 0}
+
+
+## the bars set to the real state; head = what his head took this turn (9 in one turn drops a man). The last punch of a bout is not in
+## the rules' count: what was shown stays.
+func snap() -> void:
+	var o := "B" if s.turn == "A" else "A"
+	var was: int = int(v[o].head)
+	for w in ["A", "B"]:
+		v[w] = snap_man(s.f[w])
+	v[o].head = was if s.over != null else Fight.num(s.f[s.turn].t, "head")
 
 
 func draw_hud() -> void:
@@ -259,8 +280,7 @@ func pump() -> void:
 			await shows.event(log[i], log, i)
 			if g != _gen:
 				return
-		for w in ["A", "B"]:
-			v[w] = snap_man(s.f[w])
+		snap()
 		if s.over != null:
 			draw_hud()
 			finish()
@@ -276,7 +296,7 @@ func pump() -> void:
 			Fight.act(s, o)
 			continue
 		if s.phase == "answer" and Fight.options(s).size() == 1:
-			say("You have no breath to react with." if str(s.pend.kind) == "feint" else "You have no breath and no card to answer with.", "you")
+			say(_no_answer(), "you")
 			draw_hud()
 			await ring.wait(700)
 			if g != _gen:
@@ -285,7 +305,18 @@ func pump() -> void:
 			continue
 		break
 	live = true
+	fx.unstamp()
 	draw_hud()
+
+
+## he cannot answer this one: why (app.mjs pump)
+func _no_answer() -> String:
+	var b := int(s.f.A.breath)
+	if str(s.pend.kind) == "feint":
+		return "Reacting needs %d breath, you have %d." % [int(s.pend.pay), b]
+	if str(s.pend.kind) == "hold":
+		return "Pulling free needs %d breath, you have %d." % [Fight.cover_cost(s), b]
+	return "No answer card for it, and %s to cover up with." % ("only %d breath" % b if b else "no breath")
 
 
 ## his choice, worked out beside the picture (a Champion plays 14 futures through: too long for one frame). The same generator, the
@@ -312,6 +343,7 @@ func choose(o: Dictionary) -> void:
 	if not live or s == null:
 		return
 	live = false
+	aim = {}
 	tips.hide_tip()
 	Fight.act(s, o)
 	pump()

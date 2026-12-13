@@ -255,23 +255,28 @@ func open_end(s: Dictionary, btns: Array) -> void:
 	if int(a.lock) or int(b.lock):
 		rows.append(["Tightest Lock", "%d of %d" % [int(a.lock), int(s.R.lock)], "%d of %d" % [int(b.lock), int(s.R.lock)]])
 	rows.append(["Best turn", "%d cards, %d damage" % [int(a.best[0]), int(a.best[1])], "%d cards, %d damage" % [int(b.best[0]), int(b.best[1])]])
-	var h := 250.0 + 31.0 * (rows.size() + 1)
-	var p := K.box(_page, Rect2(560, 190, 800, h), K.PAGE, K.YOU if w == "A" else K.HIM, 4)
+	# F2LAYOUT2: a strip along the bottom, where the hand was; the men stay in view over it
+	var won: bool = w == "A"
+	var p := K.box(_page, Rect2(20, 808, 1880, 264), K.PANEL)
 	p.name = "End"
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
-	K.word(p, "You win" if w == "A" else ("You lose" if w != null else "A draw"), 92, K.TXT, Rect2(0, 20, 800, 92), K.BIG, HORIZONTAL_ALIGNMENT_CENTER)
+	K.box(p, Rect2(0, 0, 1880, 6), K.YOU if won else K.HIM)
+	K.word(p, "You win" if won else ("You lose" if w != null else "A draw"), 92, K.TXT, Rect2(28, 62, 620, 92), K.BIG)
 	var tail := ", round %d" % int(s.over.round)
 	if pts:
 		tail = " " + " to ".join(PackedStringArray((s.over.total as Array).map(func(x): return str(int(x))))) if s.over.get("total") != null else ""
-	K.word(p, str(HOWS.get(how, how)) + tail, 30, K.TXT, Rect2(0, 114, 800, 34), K.BIG, HORIZONTAL_ALIGNMENT_CENTER)
-	var y := 162.0
-	for row in [["", "You", str(s.f.B.name)]] + rows:
-		var head: bool = row[0] == ""
-		K.word(p, row[0], 20, K.MUT, Rect2(90, y, 180, 28))
-		K.word(p, row[1], 20, K.YOU if head else K.TXT, Rect2(270, y, 220, 28), K.SEMI, HORIZONTAL_ALIGNMENT_CENTER)
-		K.word(p, row[2], 20, K.HIM if head else K.TXT, Rect2(500, y, 220, 28), K.SEMI, HORIZONTAL_ALIGNMENT_CENTER)
-		y += 31.0
-	var bw := 250.0
-	var x := 400.0 - (btns.size() * (bw + 14.0) - 14.0) / 2.0
+	K.word(p, str(HOWS.get(how, how)) + tail, 34, K.GOLD, Rect2(28, 156, 620, 38), K.BIG)
+	var all: Array = [["", "You", str(s.f.B.name)]] + rows
+	var lh := minf(30.0, 240.0 / all.size())
+	var y := 135.0 - lh * all.size() / 2.0
+	for row in all:
+		K.word(p, row[0], 20, K.MUT, Rect2(681, y, 160, lh))
+		K.word(p, row[1], 20, K.TXT, Rect2(832, y, 200, lh), K.SEMI, HORIZONTAL_ALIGNMENT_CENTER)
+		K.word(p, row[2], 20, K.TXT, Rect2(1046, y, 200, lh), K.SEMI, HORIZONTAL_ALIGNMENT_CENTER)
+		y += lh
+	y = 135.0 - (74.0 + 59.0 * (btns.size() - 1)) / 2.0
 	for i in btns.size():
-		K.says(p, "EndBtn_%d" % i, Rect2(x + i * (bw + 14.0), h - 74, bw, 52), btns[i][0], "", 28, btns[i][1], {"bg": K.GO, "rim": K.GO_RIM} if btns[i][2] else {})
+		var main: bool = btns[i][2]
+		var bh := 74.0 if main else 48.0
+		K.says(p, "EndBtn_%d" % i, Rect2(1452, y, 400, bh), btns[i][0], "", 34 if main else 26, btns[i][1], {"bg": K.GO, "rim": K.GO_RIM} if main else {})
+		y += bh + 11.0

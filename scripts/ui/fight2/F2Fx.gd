@@ -4,7 +4,7 @@ extends Control
 
 const K := preload("res://scripts/ui/fight2/F2Kit.gd")
 
-const STAMP_FOOT := 640.0   # the page stamps at 206, where its men have their knees: here that is over both heads, so it sits at their feet
+const STAMP := Vector2(880, 858)   # its middle: in the gap under the men's feet, over the hand (layout.css .stamp)
 
 var quiet := false   # tests: nothing is drawn
 
@@ -50,18 +50,23 @@ func pop(t: String, at: Vector2, cls: String = "") -> void:
 	tw.tween_callback(l.queue_free)
 
 
-func stamp(t: String, cls: String = "") -> void:
-	if quiet:
-		return
+## his choice is open: the question stands where a stamp would
+func unstamp() -> void:
 	for c in get_children():
 		if c.has_meta("stamp"):
 			remove_child(c)
 			c.queue_free()
+
+
+func stamp(t: String, cls: String = "") -> void:
+	if quiet:
+		return
+	unstamp()
 	var big := cls == "big"
-	var px := 110 if big else 60
+	var px := 100 if big else 60
 	var w := K.width(t, px, K.BIG) + 78.0
-	var h := 118.0 if big else 72.0
-	var p := K.box(self, Rect2(960.0 - w / 2.0, STAMP_FOOT - h, w, h), Color(K.GROUND, 0.88))
+	var h := 104.0 if big else 72.0
+	var p := K.box(self, Rect2(STAMP.x - w / 2.0, STAMP.y - h / 2.0, w, h), K.PANEL)
 	p.set_meta("stamp", true)
 	K.edge(p, SIDE_LEFT, 10, K.YOU if cls == "you" else (K.HIM if cls == "him" else K.GOLD))
 	K.word(p, t, px, K.DMG if big else K.TXT, Rect2(10, 0, w - 10, h), K.BIG, HORIZONTAL_ALIGNMENT_CENTER)
@@ -76,5 +81,5 @@ func stamp(t: String, cls: String = "") -> void:
 ## where a number pops with no 3D man to land on (F2Ring.spot asks the man himself first)
 static func spot(w: String, zone: String, ground: bool) -> Vector2:
 	if ground:
-		return Vector2(960 + (-150 if w == "A" else 150), 330)
-	return Vector2(800 if w == "A" else 1120, {"head": 225, "body": 345, "legs": 480}.get(zone, 300))
+		return Vector2(960 + (-180 if w == "A" else 180), 430)
+	return Vector2(800 if w == "A" else 1120, {"head": 230, "body": 400, "legs": 620}.get(zone, 300))

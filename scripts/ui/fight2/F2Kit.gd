@@ -46,6 +46,15 @@ const HOT := Palette.SECOND
 const SOFT := Palette.RING_ROPE
 const WHITE := Palette.F4_WHITE
 const CLEAR := Palette.CLEAR
+const AMBER := Palette.F4_FF9A3C             # F2LAYOUT2: a part of him that is worn (the holo's amber)
+const AMBER_LIGHT := Palette.F4_FFD9A8
+const AMBER_DARK := Palette.F4_5A3A10
+const BREATH_DARK := Palette.F4_CARDSEAT_STAM_INK
+const LOCK_LIGHT := Palette.F4_C58CFF
+const GOOD_BG := Palette.F4_0B1A10           # an answer card that works, on the card
+const GOOD_INK := Palette.F4_5FE08E
+const LEAD := Palette.F4_BLUE                # you lead the round
+const LIT := Palette.LIT_MUL                 # the one button to press, at the top of its breath
 
 static var _data := {}
 static var _bebas: Font = null
@@ -280,7 +289,7 @@ static func says(parent: Node, id: String, r: Rect2, t: String, small: String, p
 
 
 ## rows of plain words in one block (the hover panel, the card he reads): [kind, label, words]
-##   h = a title and its small words, why = the reason (amber), t = plain, p = a small heading over its words, lab = a label in line
+##   h = a title and its small words, do = what it would do now (first, larger), why = the reason (amber), t = plain, p = a small heading over its words, lab = a label in line
 static func rich(parent: Node, r: Rect2, rows: Array, px: int, title_px: int = 26) -> RichTextLabel:
 	var l := RichTextLabel.new()
 	l.bbcode_enabled = false
@@ -306,6 +315,8 @@ static func rich(parent: Node, r: Rect2, rows: Array, px: int, title_px: int = 2
 					_put(l, "  " + str(row[2]), MUT, px - 1)
 			"why":
 				_put(l, str(row[1]), WHY, px)
+			"do":
+				_put(l, str(row[1]), WHITE, px + 2)
 			"has":
 				_put(l, str(row[1]) + "  ", GOLD, px)
 				_put(l, str(row[2]), TXT, px)
@@ -329,6 +340,35 @@ static func _put(l: RichTextLabel, t: String, col: Color, px: int, kind: String 
 	l.pop()
 	l.pop()
 	l.pop()
+
+
+## words that wrap, `lh` px a line, `most` lines at most: the last one then ends in ... (0 = all of them). Returns the lines used.
+static func lines(l: Label, lh: int, most: int = 0) -> int:
+	var px := l.get_theme_font_size("font_size")
+	var f := l.get_theme_font("font")
+	l.add_theme_constant_override("line_spacing", lh - int(roundf(f.get_height(px))))
+	var n := count(l.text, px, l.size.x, f)
+	if most > 0 and n > most:
+		l.max_lines_visible = most
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		l.set_meta("trim", true)
+		n = most
+	l.size.y = n * lh + 2.0
+	return n
+
+
+## how many lines the words take in a width
+static func count(t: String, px: int, w: float, f: Font = null) -> int:
+	if f == null:
+		f = font(SEMI)
+	return int(roundf(f.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, w, px).y / f.get_height(px)))
+
+
+## one line that ends in ... when it is too long for its box
+static func trim(l: Label) -> Label:
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.set_meta("trim", true)
+	return l
 
 
 static func clear(n: Node) -> void:

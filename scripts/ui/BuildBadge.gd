@@ -25,3 +25,22 @@ func _ready() -> void:
 	l.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	l.position -= Vector2(10, 6)
 	add_child(l)
+	_label = l
+	var tick := Timer.new()
+	tick.wait_time = 0.3
+	tick.timeout.connect(_place)
+	add_child(tick)
+	tick.start()
+
+
+var _label: Label
+var _y := INF   # where the line sits once it is laid out (read at the first tick, never in _ready)
+
+
+## S622 (owner: nothing overlaps): in a bout of the new fight the corner holds END TURN, so the line stands just above the buttons.
+func _place() -> void:
+	if _y == INF:
+		_y = _label.position.y
+	var stop: Control = get_tree().root.find_child("Act_end", true, false) as Control
+	var up := 172.0 if stop != null and stop.is_visible_in_tree() else 0.0
+	_label.position.y = _y - up

@@ -18,6 +18,7 @@ const Words := preload("res://scripts/rules/fight2/F2Words.gd")
 const Text := preload("res://scripts/rules/fight2/F2Text.gd")
 const MDRng := preload("res://scripts/rules/mmaduel/MDRng.gd")
 const More := preload("res://tests/fight2_screen_checks.gd")   # the keys, the title
+const SELF_SAID := ["Reacting needs", "Pulling free needs", "No answer card for it, and", "The bell breaks the hold"]   # lines the page itself says
 const SCREEN := Rect2(0, 0, 1920, 1080)
 
 var checks := 0
@@ -46,10 +47,12 @@ func _main() -> void:
 	_wipe()
 	await _bout_one()
 	await _bout_two()
+	await More.legs(self)
 	await _menus()
 	await _run()
 	await More.title(self)
-	for k in ["card", "blocked", "attack", "lock rows", "no move", "ask", "answer card", "hidden", "ground", "end screen"]:
+	for k in ["card", "blocked", "attack", "lock rows", "no move", "ask", "answer card", "hidden", "ground", "end screen",
+			"holo head", "holo body", "holo legs", "leaves you", "leaves you, a card", "card up"]:
 		ok(seen.has(k), "the bouts showed: " + k)
 	_end()
 
@@ -191,7 +194,9 @@ func decision(u: Control) -> void:
 		ok(node.disabled == not can, tag + ": %s can be pressed only when the rules allow it" % str(c.id))
 		if main:
 			var why = Fight.blocked(s, "A", c)
-			if why != null:
+			if why != null and Text.says(Text.card(c.id), where) == "-":
+				ok(at(node, "Why") == null and said(node).contains("Nothing" if s.ground != null else "Only on the ground"), tag + ": " + str(c.id) + " says it does nothing here")
+			elif why != null:
 				seen["blocked"] = true
 				ok(said(at(node, "Why")) == str(why), tag + ": " + str(c.id) + " says why not on the card")
 			elif str(Text.card(c.id).type) == "Attack":
@@ -207,11 +212,14 @@ func decision(u: Control) -> void:
 		elif can:
 			seen["answer card"] = true
 	var down: bool = s.ground != null
-	ok((at(u, "LockMe") != null) == (down or int(s.f.B.lock) > 0), tag + ": YOUR LOCK ON HIM shows when the men are down or it is on")
-	ok((at(u, "LockHim") != null) == (int(f.lock) > 0), tag + ": HIS LOCK ON YOU shows when it is on")
-	if at(u, "LockMe") != null:
-		seen["lock rows"] = true
-		ok(said(at(u, "LockMe")).contains("YOUR LOCK ON HIM") and said(at(u, "LockMe")).contains(str(int(s.f.B.lock))), tag + ": the Lock row reads its number")
+	var mine: bool = int(s.f.B.lock) > 0 or (down and holds(f))   # the page: a Lock row only when it can matter
+	ok((at(u, "LockMe") != null) == mine, tag + ": YOUR LOCK ON HIM shows when it is on, or you are down and hold a card that tightens it")
+	ok((at(u, "LockHim") != null) == (int(f.lock) > 0 or (down and holds(s.f.B) and not holds(f))), tag + ": HIS LOCK ON YOU shows when it can matter")
+	for d in [["LockMe", "YOUR LOCK ON HIM", int(s.f.B.lock)], ["LockHim", "HIS LOCK ON YOU", int(f.lock)]]:
+		var row := at(u, d[0])
+		if row != null:
+			seen["lock rows"] = true
+			ok(said(row).contains(d[1]) and said(row).replace("\n", "").contains("%d of %d" % [d[2], int(s.R.lock)]), tag + ": the Lock row reads its number: " + said(row))
 	var dead := main and not opts.any(func(o): return str(o.k) == "card")
 	ok((at(u, "NoMove") != null) == dead, tag + ": 'No card to play now' shows exactly when no card can be played")
 	if dead and at(u, "NoMove") != null:
@@ -225,6 +233,17 @@ func decision(u: Control) -> void:
 		ask(u, s, f, tag)
 	ok((at(u, "Pick") != null) == (s.phase == "pick"), tag + ": the pick box shows only when he picks")
 	bounds(u, tag)
+	More.layout(self, u, s, tag)
+	if main and not seen.has("card up"):
+		More.pointed(self, u)
+
+
+static func holds(f: Dictionary) -> bool:
+	for c in f.hand + f.pile + f.disc:
+		var t: Dictionary = Text.card(c.id)
+		if (str(t.feet) + str(t.ground) + str(t.get("under", ""))).contains("Lock"):
+			return true
+	return Fight.num(f.powers, "rubber") != 0
 
 
 func ask(u: Control, s: Dictionary, f: Dictionary, tag: String) -> void:
@@ -245,11 +264,13 @@ func ask(u: Control, s: Dictionary, f: Dictionary, tag: String) -> void:
 			ok(str(u.lines[-1].t) == "%s (%d breath)." % [hint, int(p.paid)], tag + ": the log reads the hint: " + str(u.lines[-1].t))
 	ok(said(at(u, "Ask_cover")).contains("%d breath" % Fight.cover_cost(s)), tag + ": Cover up shows its price")
 	var n := 0
+	var sure := 0   # ... that stop it: a soft one only takes something off it
 	for c in f.hand:
 		if Fight.answer_why(s, "A", c) == null:
 			n += 1
+			sure += 0 if c.id in ["high-guard", "counter-right", "post-and-frame"] else 1
 	ok(said(at(u, "AskBody")).contains("You hold no answer card for it.") == (n == 0), tag + ": it says when he holds no answer")
-	if n > 0:
+	if sure > 0 and str(p.hint) != "legs":
 		ok(said(at(u, "AskBody")).contains("%d%%" % Fight.stop_pct(s, "A")), tag + ": it says the stop chance")
 
 
@@ -268,7 +289,7 @@ func lines_match(u: Control, names: Dictionary, what: String) -> void:
 			miss = str(w)
 			break
 		for k in range(i, j):
-			if not str(u.lines[k].t).begins_with("You have no breath"):
+			if not SELF_SAID.any(func(x): return str(u.lines[k].t).begins_with(x)):
 				miss = "extra line: " + str(u.lines[k].t)
 		i = j + 1
 	ok(miss == "", what + ": the log holds every line in order (" + miss + ")")

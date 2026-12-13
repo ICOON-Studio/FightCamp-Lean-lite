@@ -3,6 +3,8 @@ extends Control
 ## app.mjs tip / hisTip / labels: a card in hand (its names elsewhere, why it is blocked, every label printed on it, "Goes with"),
 ## a card of his hand, and every mark and button (the page's data-tip).
 ##   attach(control, words | rows | Callable -> rows, side)   side "" = above it (below when there is no room), "side" = beside it
+## F2LAYOUT2: in the fight the words open on the EDGE of the side he points at, never over the men ("left" = always the left edge);
+## the log steps aside for them (F2Hud.reading). On the menus and the run's screens as before: above the thing.
 
 const K := preload("res://scripts/ui/fight2/F2Kit.gd")
 const Fight := preload("res://scripts/rules/fight2/F2Fight.gd")
@@ -12,6 +14,10 @@ const Text := preload("res://scripts/rules/fight2/F2Text.gd")
 const W := 330.0
 const PAD := Vector2(14, 10)
 const GAP := 14.0
+const EDGE_W := 420.0
+const LEFT := Vector2(20, 206)
+const RIGHT := Vector2(1480, 250)
+const FOOT := 738.0          # over the Whole log button / this turn's tiles
 
 static var cur = null
 
@@ -32,6 +38,14 @@ static func attach(c: Control, spec: Variant, side: String = "") -> void:
 	c.mouse_exited.connect(func() -> void:
 		if is_instance_valid(cur) and cur.on == c:
 			cur.hide_tip())
+
+
+## new words on a thing that has its tip already
+static func put(c: Control, spec: Variant) -> void:
+	if c.has_meta("f2tip"):
+		c.set_meta("f2tip", spec)
+	else:
+		attach(c, spec)
 
 
 func _init() -> void:
@@ -59,6 +73,14 @@ func _process(_d: float) -> void:
 func hide_tip() -> void:
 	panel.visible = false
 	on = null
+	var hud := _hud()
+	if hud != null:
+		hud.reading(Rect2())
+
+
+func _hud() -> Control:
+	var h = get_parent().get("hud") if get_parent() != null else null
+	return h if h is Control and (h as Control).visible else null
 
 
 static func rows_of(c: Control) -> Array:
@@ -75,6 +97,10 @@ func show_for(c: Control) -> void:
 	if rows.is_empty():
 		hide_tip()
 		return
+	var hud := _hud()
+	if hud != null and hud.is_ancestor_of(c):
+		_edge(c, rows, hud)
+		return
 	K.clear(panel)
 	rich = K.rich(panel, Rect2(PAD, Vector2(W - 2 * PAD.x, 40)), rows, 16)
 	var h := float(rich.get_content_height())
@@ -83,6 +109,26 @@ func show_for(c: Control) -> void:
 	panel.position = place(Rect2(c.global_position - global_position, c.size * c.get_global_transform().get_scale()), panel.size, str(c.get_meta("f2tip_side", "")))
 	panel.visible = true
 	on = c
+
+
+## in the fight: on the edge of the side he points at (his hand, when it is on show, has the right one), as small as its words need
+func _edge(c: Control, rows: Array, hud: Control) -> void:
+	var at := LEFT
+	if str(c.get_meta("f2tip_side", "")) != "left" and c.global_position.x - global_position.x >= 960.0 and not hud.his_on():
+		at = RIGHT
+	var h := 0.0
+	for px in [16, 15, 14, 13, 12]:
+		K.clear(panel)
+		rich = K.rich(panel, Rect2(PAD, Vector2(EDGE_W - 2 * PAD.x, 40)), rows, px, 28 if px > 14 else 24)
+		h = float(rich.get_content_height())
+		if at.y + h + 2 * PAD.y + 2.0 <= FOOT:
+			break
+	rich.size.y = h + 2.0
+	panel.size = Vector2(EDGE_W, h + 2 * PAD.y + 2.0)
+	panel.position = at
+	panel.visible = true
+	on = c
+	hud.reading(Rect2(at, panel.size) if at == LEFT else Rect2())
 
 
 ## above the thing; below it when there is no room above; beside it when it fits neither way (or when asked)
@@ -104,16 +150,18 @@ static func _cap(t: String) -> String:
 	return t.left(1).to_upper() + t.substr(1)
 
 
-## one of YOUR cards (app.mjs, the hover on #hand .card)
-static func card_rows(s: Dictionary, card: Dictionary) -> Array:
+## one of YOUR cards (app.mjs, the hover on #hand .card): `does` = what it would do now, `note` = why not, or what it does against this
+static func card_rows(s: Dictionary, card: Dictionary, does: String = "", note: Variant = null) -> Array:
 	var t: Dictionary = Text.card(card.id)
 	var at: String = Fight.where(s, "A")
 	var nm := str(Text.name(card.id, at))
 	var rows: Array = [["h", nm + ("+" if card.up else ""), str(t.name) if nm != str(t.name) else ""]]
-	if s.phase == "main" and s.turn == "A" and str(t.type) != "Answer":
-		var why = Fight.blocked(s, "A", card)
-		if why != null:
-			rows.append(["why", str(why)])
+	if does != "":
+		rows.append(["do", does])
+	if note != null:
+		rows.append(["why", str(note)])
+	if Text.says(t, at) != "-":
+		rows.append(["p", "Here", Text.says(t, at)])
 	for p in PLACES:
 		var w := Text.says(t, p[0])
 		if p[0] == at or w == "-" or w == Text.says(t, at):

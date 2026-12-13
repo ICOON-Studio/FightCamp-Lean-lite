@@ -1,15 +1,15 @@
 extends RefCounted
 ## FIGHT2PORT3C (S621): the beats of F2Beats PLAYED by the two men of PC3D - F2Ring's hands (it decides when, this does it). A punch
 ## and a step by the v2 player, a kick by MDTakes, the ground by PC3DGround (GrappleMap), each up to its contact. It feeds those
-## players and stands the ground lens; it bends no pose (METHOD FIGHTPLAYER2).
-##   exchange(beats) / down(b) / hold(b) / up(b) / fallen(i) / win(b) / lens(delta) / frame(delta)
+## players; it bends no pose (METHOD FIGHTPLAYER2). The camera is F2Lens.
+##   exchange(beats) / down(b) / hold(b) / up(b) / fallen(i) / win(b) / frame(delta)
 
 const Beats := preload("res://scripts/fight3d/md/F2Beats.gd")
 const Hit := preload("res://scripts/ui/mmaduel/PC3DHit.gd")
 const HF := preload("res://scripts/ui/mmaduel/PCHitFx.gd")
 const Takes := preload("res://scripts/fight3d/md/MDTakes.gd")
 const IdleMatch := preload("res://scripts/fight3d/IdleMatch.gd")
-const RopeFade := preload("res://scripts/fight3d/RopeFade.gd")
+const Lens := preload("res://scripts/ui/fight2/F2Lens.gd")
 const DB := preload("res://scripts/grapple/GrappleMapDB.gd")
 const LEAD_S := {"long": 0.40, "mid": 0.22, "close": 0.10}   # a punch starts this long after its card: the step in from that range
 const PLAN_S := 4.0          # the v2 player's plan for one punch: in, the punch, back to the range
@@ -17,28 +17,13 @@ const SHOOT_M := 0.95        # a takedown starts from here: the men close in bef
 const SHOOT_S := 0.40
 const TAP_AT := 0.62         # how far into a hold its Lock number comes up
 const FENCE_M := 0.2         # PC3DGround's own room from the wire
-const WIDEST := 1.8          # the ground lens, times its own angle
-const TALL := 200.0          # the middle panel is the ground's while it ends below this
-const SIDE_ON_DEG := Vector2(8.0, 42.0)   # the ground lens starts to turn this far off side-on, and stops this near it
-const TURN_DPS := 75.0
 const LONG_S := 3.4          # a recording longer than this starts part-way in (the scissor sweep grips for 3 s first)
-## a stand-up is seen from where the standing fight is (PC3DCam's place: 5.07 m off, 0.95 m up), wide enough to hold them lying and
-## standing under the tall panel: one lens from the mat to the guard
-const RISE := {"back": 5.07, "up": 0.95, "fov": 37.0, "shift": 0.62}
 const BODY_LATE_S := 0.05    # a body shot's glove sinks in a picture or two after the census' contact
-const HEAD_ROOM := 14.0      # px kept between the middle panel and the highest head
-const FOOT_ROOM := 18.0      # px kept under the lowest foot
 
 var ring = null              # F2Ring
 var pc = null                # PC3D
 var hit_t := -9.0            # the last contact on the 3D's clock
-var _wide := 1.0
-var _eye := Vector3.ZERO      # the ground lens: which way it stands from the men (flat), zero = not placed yet
-var _turning := false
-var _stand: Array = []       # ... its middle, distance, height, look height, eased
-var _lift := 0.0             # the ground lens raised by this (m): the men stand lower in the picture
-var _rise = null             # a stand-up on: the side its lens is on (flat, from the men)
-var _rise_at := []           # [where that lens is, its angle, its shift]
+var lens := Lens.new()       # the camera (F2Lens)
 var _seen := {}              # take + zone -> when the kick is on him (_on_him)
 
 
@@ -197,8 +182,7 @@ func down(b: Dictionary, snap: Dictionary, landed: Callable) -> void:
 			if js != null:
 				js.set("_shown", [])
 				js.set("_drawn", [])
-		_eye = Vector3.ZERO
-		_ground_lens(pc.stage.camera, 0.0, true)   # the lens is there on this picture, not on the next
+		lens.ground()
 	_shorten(g.player)
 	var there: float = pc.t + _landing()
 	note(b, there)
@@ -270,41 +254,14 @@ func up(b: Dictionary, snap: Dictionary) -> void:
 		return
 	g.fire(b, snap)
 	note(b, pc.t + _landing())
-	_rise_from(g)
+	var last: Array = (g.player.seq["frames"] as Array).back()
+	lens.rise((g.player.at as Transform3D).basis * ((last[1] as PackedVector3Array)[CORE] - (last[0] as PackedVector3Array)[CORE]))
 	var till: float = pc.t + 4.0
 	while ring.plays() and g.active and pc.t < till:
 		if float(g.player.t()) >= float(g.player.length_s()) - 0.1:
 			_stand_here(g)
 		await ring.frame
-	_rise = null
-
-
-## the side from which your man will stand on the left, as he does on the feet: the same side = the lens draws back, the other = a cut
-func _rise_from(g) -> void:
-	var last: Array = (g.player.seq["frames"] as Array).back()
-	var line: Vector3 = (g.player.at as Transform3D).basis * ((last[1] as PackedVector3Array)[CORE] - (last[0] as PackedVector3Array)[CORE])
-	line.y = 0.0
-	if line.length() < 0.05:
-		return
-	_rise = line.normalized().cross(Vector3.UP)
-	var cam: Camera3D = pc.stage.camera
-	var off: Vector3 = cam.global_position - (g._pair().mid as Vector3)
-	_rise_at = [cam.global_position, cam.fov, _lift] if (_rise as Vector3).dot(Vector3(off.x, 0.0, off.z).normalized()) > 0.3 else []
-
-
-func _rise_lens(cam: Camera3D, delta: float) -> void:
-	var mid: Vector3 = pc.ground._pair().get("mid", Vector3.ZERO)
-	var to := Vector3(mid.x, float(RISE.up), mid.z) + (_rise as Vector3) * float(RISE.back)
-	var want := [to, float(RISE.fov), float(RISE.shift)]
-	var k := 1.0 - exp(-delta / 0.16)
-	_rise_at = want if _rise_at.is_empty() else [(_rise_at[0] as Vector3).lerp(to, k), lerpf(_rise_at[1], want[1], k), lerpf(_rise_at[2], want[2], k)]
-	var at: Vector3 = _rise_at[0]
-	cam.call("_place_lens", at, Vector3(mid.x, float(RISE.up), mid.z))
-	cam.fov = _rise_at[1]
-	cam.v_offset = _rise_at[2]
-	_lift = cam.v_offset
-	var ends: Array = [_core(pc.ground, 0), _core(pc.ground, 1)]
-	RopeFade.clear(at, pc.stage._ring_side, ends[0], ends[1], delta * 4.0)
+	lens.risen()
 
 
 func _stand_here(g) -> void:
@@ -328,87 +285,11 @@ static func _core(g, i: int) -> Vector3:
 
 
 static var CORE: int = DB.joint("Core")
-static var HEAD: int = DB.joint("Head")
 
 
 # ---- every frame, after PC3D has placed its lens ----------------------------------------------------------
-## standing: PC3D's lens as it is (wider only while the tall panel of the ground is still up). On the ground: on ONE side of the men,
-## as wide and as high as both need to be whole under the panel. A stand-up has its own lens (RISE).
 func frame(delta: float) -> void:
 	_lie()
-	var cam: Camera3D = pc.stage.camera
-	if cam == null:
-		return
-	if _rise != null and pc.ground.active:
-		_rise_lens(cam, delta)
-	elif pc.ground.active:
-		_ground_lens(cam, delta)
-		_fit(cam, delta, true)
-	else:
-		_eye = Vector3.ZERO
-		_fit(cam, delta, ring.clear_y > TALL)
-		var a: Vector3 = (pc.stage.boxers[0]["node"] as Node3D).global_position
-		var b: Vector3 = (pc.stage.boxers[1]["node"] as Node3D).global_position
-		RopeFade.clear(cam.global_position, pc.stage._ring_side, a, b, delta)   # the stage's own fade, for another lens, pulls each side back half way
-
-
-## both men between the panel and the tiles: PC3D has just set this lens's own angle; it is widened by what they need, then lifted
-func _fit(cam: Camera3D, delta: float, on: bool) -> void:
-	var top := INF
-	var low := -INF
-	var ppm := 1.0
-	for i in 2:
-		var m: Dictionary = pc.man(i)
-		ppm = maxf(ppm, float(m.ppm))
-		top = minf(top, minf((m.head as Vector2).y - 0.2 * float(m.ppm), (m.chest as Vector2).y))
-		for k in ["fl", "fr", "kl", "kr", "hips", "head"]:
-			low = maxf(low, (m[k] as Vector2).y + 0.1 * float(m.ppm))
-			top = minf(top, (m[k] as Vector2).y - 0.1 * float(m.ppm))
-	var h: float = pc.size.y
-	var from: float = ring.clear_y + HEAD_ROOM - ring.BAND_Y
-	var to: float = h - FOOT_ROOM
-	var want := clampf((low - top) / (to - from), 1.0, WIDEST) if on else 1.0
-	_wide = lerpf(_wide, want, 1.0 - exp(-delta / (0.10 if want > _wide else 0.5)))
-	cam.fov = rad_to_deg(atan(tan(deg_to_rad(cam.fov) * 0.5) * _wide)) * 2.0
-	var t := h * 0.5 + (top - h * 0.5) / _wide
-	var l := h * 0.5 + (low - h * 0.5) / _wide
-	var lift := 0.0
-	if on:
-		lift = cam.v_offset + clampf(0.0, from - t, maxf(from - t, to - l)) * _wide / maxf(ppm, 60.0)   # down until the head clears the panel, up only if a foot is cut
-	_lift = lerpf(_lift, clampf(lift, 0.0, 0.9), 1.0 - exp(-delta / 0.15))
-	cam.v_offset = _lift   # kept here: the stage's own lens sets it back to 0 every picture
-
-
-## his ground camera (PC3DGround's "B low side-on": its distance, height and angle), walked ROUND the men. PC3DGround's own goes
-## straight to its next place and takes the other side whenever the men turn past each other: it flew through them on a pass and on a
-## sweep. This one starts on the side the standing lens was on, stays while the men are near enough side-on, and turns at TURN_DPS.
-func _ground_lens(cam: Camera3D, delta: float, cut: bool = false) -> void:
-	var p: Dictionary = pc.ground._pair()
-	if p.is_empty():
-		return
-	var mid: Vector3 = p.mid
-	var side: Vector3 = Vector3.UP.cross(p.ax).normalized()
-	if _eye == Vector3.ZERO:
-		var off: Vector3 = cam.global_position - mid
-		_eye = Vector3(off.x, 0.0, off.z).normalized()
-		cut = true
-	if side.dot(_eye) < 0.0:
-		side = -side
-	var turn := _eye.signed_angle_to(side, Vector3.UP)
-	_turning = absf(turn) > deg_to_rad(SIDE_ON_DEG.y if not _turning else SIDE_ON_DEG.x)
-	if _turning:
-		_eye = _eye.rotated(Vector3.UP, clampf(turn, -deg_to_rad(TURN_DPS) * delta, deg_to_rad(TURN_DPS) * delta)).normalized()
-	var spec: Dictionary = pc.ground.CAMS[pc.ground.cam_mode]
-	var tall := 0.0
-	for gp in pc.ground.poses:
-		tall = maxf(tall, (gp.joints as PackedVector3Array)[HEAD].y)
-	var up := smoothstep(0.85, 1.45, tall)   # the taller they stand the further back, as PC3DGround does
-	var want := [mid, lerpf(float(spec.back), 4.3, up), lerpf(float(spec.up), 1.3, up), lerpf(float(spec.look_y), 0.95, up)]
-	var k := 1.0 - exp(-delta / 0.25)
-	_stand = want if cut or _stand.is_empty() else [(_stand[0] as Vector3).lerp(mid, k), lerpf(_stand[1], want[1], k), lerpf(_stand[2], want[2], k), lerpf(_stand[3], want[3], k)]
-	var foot := Vector3(_stand[0].x, 0.0, _stand[0].z)
-	var at: Vector3 = foot + _eye * float(_stand[1]) + Vector3.UP * float(_stand[2])
-	cam.call("_place_lens", at, foot + Vector3.UP * float(_stand[3]))
-	cam.fov = float(spec.fov)
-	var ends: Array = pc.ground._span(_eye.cross(Vector3.UP), mid)
-	RopeFade.clear(at, pc.stage._ring_side, ends[0], ends[1], 0.0 if cut else delta * 4.0)
+	lens.pc = pc
+	lens.roof = ring.roof
+	lens.frame(delta)

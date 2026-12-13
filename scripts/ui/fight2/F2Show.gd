@@ -44,8 +44,11 @@ func event(e: Dictionary, log: Array, i: int) -> void:
 	await scr.ring.see(e, log.slice(i + 1))   # FIGHT2PORT3C: the 3D is told every event; a hold, a counter, the bell play here
 	match str(e.t):
 		"round":
-			for k in ["A", "B"]:
-				scr.v[k] = scr.snap_man(scr.s.f[k])
+			scr.round_n = int(e.n)
+			scr.turn_n = 0
+			scr.first = str(e.first)
+			for k in ["A", "B"]:   # what the bell does, from what the bars showed: the rules are already ahead of the log here
+				_bell(scr.v[k], scr.s.f[k], int(scr.s.R.start), Fight.has(scr.s.f["B" if k == "A" else "A"], "Chopping Wood"))
 			await scr.ring.place({"range": "mid", "ground": null, "clinch": null})
 			scr.ring.sound("bellStart", 0.7)
 			scr.chain = []
@@ -53,6 +56,9 @@ func event(e: Dictionary, log: Array, i: int) -> void:
 			await _stamp("ROUND %d" % int(e.n))
 		"turn":
 			scr.turn = w
+			scr.turn_n = int(e.n)
+			scr.v.A.head = 0
+			scr.v.B.head = 0
 			scr.chain = []
 			scr.draw_hud()
 			await scr.ring.wait(350 if mine else 500)
@@ -116,6 +122,8 @@ func event(e: Dictionary, log: Array, i: int) -> void:
 			await scr.ring.wait(350)
 		"lock":
 			m.lock = e.at
+			if int(e.n) > 0:
+				scr.v["B" if mine else "A"].ctrl += int(e.n)
 			scr.draw_hud()
 			if int(e.n) > 0:
 				scr.fx.pop("LOCK %d OF %d" % [int(e.at), int(scr.s.R.lock)], _spot(w, "body"), "mk")
@@ -128,6 +136,13 @@ func event(e: Dictionary, log: Array, i: int) -> void:
 			await scr.ring.wait(200)
 		_:
 			await _place_event(e, w, mine, side, tile, line)
+
+
+static func _bell(x: Dictionary, f: Dictionary, start: int, chopped: bool) -> void:
+	x.breath = mini(int(f.max), maxi(int(x.breath), start) + (2 if Fight.attr(f, "cond") >= 10 else 0))
+	x.dead = x.dead if chopped else 0
+	for k in ["wind", "lock", "rhythm", "hand", "dmg", "ctrl", "downs", "head"]:
+		x[k] = 0
 
 
 func _spot(w: String, zone: Variant) -> Vector2:
@@ -150,6 +165,9 @@ func _hit(e: Dictionary, next: Array, mine: bool) -> void:
 	var dmg := int(e.dmg)
 	var less := int(e.get("less", 0)) > 0
 	_mark("-%d" % dmg if dmg else "on the guard", "d" if dmg else "s", dmg)
+	scr.v[str(e.w)].dmg += dmg
+	if str(e.zone) == "head":
+		scr.v["B" if mine else "A"].head += dmg
 	await scr.ring.strike(str(e.w), e.get("card"), "ko" if ko and scr.ring.s.ground == null else ("blocked" if less else "landed"), ("blocklow" if e.zone == "body" else "blockhigh") if less else null)
 	if g != scr._gen:
 		return
@@ -216,6 +234,7 @@ func _place_event(e: Dictionary, w: String, mine: bool, side: String, tile: Dict
 			scr.draw_hud()
 			await scr.ring.wait(280)
 		"down":
+			scr.v["B" if mine else "A"].downs += 1
 			scr.ring.sound("fall", 0.9)
 			scr.ring.sound("oooh", 0.8)
 			await _stamp("KNOCKDOWN", "big")
@@ -229,18 +248,22 @@ func _place_event(e: Dictionary, w: String, mine: bool, side: String, tile: Dict
 			scr.draw_hud()
 			await scr.ring.wait(350)
 		"bell":
+			if int(scr.v.A.lock) or int(scr.v.B.lock):
+				scr.say("The bell breaks the hold: the Lock is gone.", "rnd")
 			scr.ring.sound("bellEnd", 0.7)
 			scr.draw_hud()
 			await _stamp("THE BELL")
 			await scr.ring.wait(700)
 		"over":
-			for k in ["A", "B"]:
-				scr.v[k] = scr.snap_man(scr.s.f[k])
+			scr.snap()
 			scr.draw_hud()
 			scr.ring.sound("cheer" if mine else "bellEnd", 0.9)
 			await scr.ring.finished()
 			await scr.ring.wait(1500)
 		"end":
+			var g_ = scr.ring.s.ground
+			if (g_.top == w) if g_ != null else (scr.ring.s.clinch == w):
+				scr.v[w].ctrl += 1
 			if not mine and e.why != "stopped":
 				await scr.ring.wait(450)
 		"take":
