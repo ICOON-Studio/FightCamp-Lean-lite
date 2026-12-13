@@ -1,0 +1,30 @@
+TOURNEY2 bench round 4, laptop Impact (session "Test"), 13 Dec 2026: the level 3 Boxer taken apart (asked by S622).
+LANES=10 node round4a.mjs ; round4b.mjs (out of the repo; engine b2b9da51); 400 bouts a cell (two seed sets), 36,000 bouts, 26 minutes.
+Base: tap at 7, whole-step points. Level 3 Boxer = uppercut, liver-shot; tech 2, cond 2; Every Third Punch. About +-5; * = outside 40-65.
+arm                                         L3 box-wres     L3 kick-box     L3 bjj-box
+base                                        68.5*           23.5*           57.5
+a  perk at level 4                          56.6  -11.9     32.0*  +8.5     71.0* +13.5
+b  tech 2 cond 1, one point held back       64.4   -4.1     34.5* +11.0     72.4* +14.9
+c  overhand at level 3, liver-shot at 4     57.5  -11.0     18.0*  -5.5     57.1   -0.4
+d  a and b                                  47.9  -20.6     47.5  +24.0     83.0* +25.5
+e1 without uppercut                         69.9*  +1.4     25.0*  +1.5     60.0   +2.5
+e2 without liver-shot                       55.8  -12.8     20.6*  -2.9     61.4   +3.9
+e3 tech 1 cond 3                            62.9   -5.6     22.3*  -1.3     62.8   +5.3
+e4 no points at all                         58.6   -9.9     35.4* +11.9     77.5* +20.0
+e5 no won cards                             48.8  -19.8     26.3*  +2.8     66.4*  +8.9
+f1 a and c                                  43.9  -24.6     30.0*  +6.5     69.8* +12.3
+f3 a, b and c                               37.1* -31.4     47.3  +23.8     83.8* +26.3
+g2 a with tech 1 cond 3                     48.4  -20.1     40.0  +16.5     76.4* +18.9
+g4 cond 4 (no tech)                         70.3*  +1.8     15.8*  -7.7     45.4  -12.1
+Level 2 guard (box-wres / kick-box / bjj-box): 51.0 / 45.8 / 59.3 for every arm that leaves his level 2 man alone.
+Fresh seeds (3000s, 4000s): base 70.0* / 21.3* / 62.0; a 56.4 / 33.3* / 73.3*; c 62.5 / 19.3* / 55.1. Level 2 guard on these
+seeds 47.4 / 47.3 / 66.1*: level 2 bjj-box is not safely inside even in the base.
+READ (the laptop): liver-shot carries box-wres (without it 55.8); the perk is next. Everything on the Boxer's side that helps
+the Kickboxer enough hands the bout to BJJ (bjj-box 70+). TAKE (c): the Boxer wins overhand second and liver-shot third -
+box-wres 57.5 and 62.5 on two seed pairs, bjj-box 57.1 and 55.1, level 2 untouched; kick-box stays out.
+THE SAME TRICK ON THE KICKBOXER (c on the Boxer; his level 4 man unchanged)   v box    v wres   v bjj
+question-mark-kick + superman-punch (now)                                     18.0*    58.3     49.6
+question-mark-kick + second-wind                                              32.0*    57.5     54.1
+second-wind + superman-punch                                                  18.6*    60.1     48.6
+Second-wind before superman-punch gives +14 against the Boxer and leaves his other cells alone; not enough alone. Next step:
+add power 3 to it and watch kick-wres (not run).

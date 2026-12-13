@@ -87,14 +87,14 @@
   },
   "TOURNEY2A": {
    "id": "TOURNEY2A",
-   "status": "running",
+   "status": "done",
    "seat": "arena",
    "agent": "Arena (cloud, lite mirror, chat 01a26c5f-f05a-7bdf-92bc-e1b80a0d1520, branch arena/0a0d1520-fightcamp-lean-lite)",
    "started": "2026-12-13T00:30",
    "eta": "1-3 h",
    "title": "A bot tournament on the new fight: the balance at every level, the best build by search, fixed plans, ranked findings",
    "brief": "ops/research/TASK_TOURNEY2A.md",
-   "note": "S620: measurement only, new files under proto/mmaduel/fight2/engine/tourney2/ + docs/TOURNEY2A_RESULT.md"
+   "note": "S622: scripts collected to main (Windows guard patched); its 10-bout numbers are not used - the laptop's full-size tables are (docs/tourney2/bench)"
   },
   "TOURNEY2B_P3": {
    "id": "TOURNEY2B_P3",
@@ -122,14 +122,25 @@
   },
   "FIGHT2LEAGUE2": {
    "id": "FIGHT2LEAGUE2",
-   "status": "running",
+   "status": "done",
    "seat": "claude",
    "agent": "Four Claude console workers (PC, tabs c2-c5 of S622: Fable, Opus, Sonnet, Haiku) on the match server (tab c1, 127.0.0.1:8794)",
    "started": "2026-12-13T03:10",
    "eta": "1-3 h",
    "title": "The agents' league on the new fight: Fable, Opus, Sonnet and Haiku play each other (12 bouts, both sides of each match-up), then each writes its review with scores",
    "brief": "ops/research/TASK_FIGHT2LEAGUE2.md",
-   "note": "S622: results proto/mmaduel/fight2/site/data/matches.jsonl; reviews ops/research/agent_league/fight2/<name>_REVIEW.md; table: node proto/mmaduel/fight2/site/league.mjs table Fable Opus Sonnet Haiku. Relaunch a seat: E:/FightCamp/wt_tmp/launch/launch_FIGHT2LEAGUE2_<name>.ps1"
+   "note": "S622: 12 bouts played in 45 minutes, four reviews and drawings in ops/research/agent_league/fight2/, digest docs/fight2/LEAGUE_S622.md (Fable 5-1, Opus 4-2, Sonnet 2-4, Haiku 1-5; overall 5.9, balance 4.3); tabs closed; the server (tab c1) still runs"
+  },
+  "TOURNEY2_BENCH2": {
+   "id": "TOURNEY2_BENCH2",
+   "status": "running",
+   "seat": "claude",
+   "agent": "The laptop Impact (Claude session \"Test\", Remote Control, node only)",
+   "started": "2026-12-13T03:20",
+   "eta": "1-2 h",
+   "title": "The laptop measures rule changes on the new fight: the level 3 Boxer taken apart, then the league's asks as switches (Lock capped a turn, Pull Guard paid, the takedown drain, a stop that costs the card, more health)",
+   "brief": "docs/fight2/LEAGUE_S622.md",
+   "note": "S622: rounds 2 and 3 saved in docs/tourney2/bench; the laptop's clone follows the code-only mirror (python ops/Tools/lite_mirror.py push after an engine change)"
   }
  },
  "codex_budget": {
