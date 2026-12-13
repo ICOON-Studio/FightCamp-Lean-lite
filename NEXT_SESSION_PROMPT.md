@@ -15,14 +15,14 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 - PAGE: TEST 3.10 on his TRY button, unchanged. Online page 3.7 on purpose.
 - test38 (pushed): the two-hands switches (OFF), 98 cards (Boxer 32, Kickboxer 32), tools/fight2/deckfix.mjs. All engine checks pass, with the switches on too (`RULES='{...}' node engine/check_flow.mjs 800`).
 - HIS PICK OPEN: Q-S294-473, the card look: A Ink, B Bronze, C Oil (docs/cardart3/cards.png). Claude's own choice: Ink.
-- THE LAPTOP ("Test" in ListAgents) is measuring step A: P2 whole, then T37 / two hands / its own arm / each switch, 200 a cell, then the best at 600, then the Kickboxer's Low Kick (1 breath back on a Dead
-  Leg). It cannot see test38: send code as text. Ask it for the table.
+- THE LAPTOP ("Test" in ListAgents): step A is measured, ops/research/TWOHANDS_LAPTOP_S626.md (read its Decision first). Hands fixed, table not: with the OLD decks the Boxer loses 21 points and BJJ gains 19.
+  Its next table (1234+5 at 600, then what brings BJJ down) is coming: ask it. It cannot see test38: send code as text.
 
 ## DO NEXT
 0. FIRST MESSAGE: the walk (v0.626.0), the card pick, any note he left.
 1. DECKFIX to TEST 3.11 (his order: "this is bad , fix it , we need 2-3 times the cards"). a) What each Boxer card is worth on the starting deck (36 %, 180 bouts a card, noise +-7): test38 docs/fight2/box_cards_worth_s626.txt.
    Too strong: Liver Shot +17, Counter Right +16 (92 % v the Kickboxer), Pull Counter +12, Philly Shell +13, Body Investment +12. Worth nothing: Find the Rhythm -3, Double Jab -1, Catch and Jab -1, Roll and Hook -1,
-   Corkscrew Uppercut 0: Rhythm feeds only the Lead Hook, so COMBO has no pay-off: give Rhythm more to feed. Bar: every card 0 to +10, each build 5 to 10 over the start. His plain deck loses to BJJ (24 %): the new Boxer v old BJJ. b) `LANES=6 node tools/fight2/deckfix.mjs 40 kick` (its three builds are in the file), same bars. c) the laptop's best arm as the rules, with P2.
+   Corkscrew Uppercut 0: Rhythm feeds only the Lead Hook, so COMBO has no pay-off: give Rhythm more to feed. Bar: every card 0 to +10, each build 5 to 10 over the start. His plain deck loses to BJJ (24 %): the new Boxer v old BJJ. b) `LANES=6 node tools/fight2/deckfix.mjs 40 kick` (its three builds are in the file), same bars. c) the rules: two hands 5+3, dealPlace 1 (NOT 2), autoStep 1, reshuffle 2, counter2 45, with P2. The card worths above were taken on dealPlace 2 without counter2: re-take them on this base BEFORE trimming a card.
    d) THE PAGE for it: two hands (his turn deals you defence cards: say so on screen), the price of the step on a card out of range (blocked() gives the price with the step, cost() does not: the card face must add
    reach().step), the deck editor with an attack and a defence part, starting decks 12 + 6 (engine/decks.mjs still has the old ones; splitDeck fills a deck with fewer than 6 answers), rewards 1 of 3 plus a defence card
    every second win. New cards stand on borrowed pictures (web/scene.mjs ART). e) play whole bouts, then hand over. No style may meet another that still has only its old deck without saying so.
