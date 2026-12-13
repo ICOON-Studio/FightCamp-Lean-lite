@@ -3,21 +3,22 @@
  "updated": "2026-12-13",
  "author": "claude S294",
  "now": {
-  "id": "S624",
+  "id": "S625",
   "owner": "claude",
   "updated": "2026-12-13",
-  "summary": "S624 (13 Dec): THE GAME'S MOTION. His verdict on the .exe (the camera shakes, nothing blends) was filmed, measured and fixed: the picture turned back on itself 121 times a minute, now never; a hand or a hip jumped up to 168 cm in one picture when the ground took the men, now 8.5. Every hold is shown (25 from GrappleMap, hands on the arm, the men stay in it while the Lock is on) and the Lock closes as a chain with a red frame. Build v0.624.1 was exporting at the wrap-up and has NOT been played by Claude. The page's next version (TEST 3.10: every change has an effect that travels from cause to result) is finished but for the phone check, on branch test38. The laptop's big run says TEST 3.9's rules make the Wrestler far too weak (44 to 37 %).",
-  "last_working_commit": "247b0acdc",
-  "verified_playable": "TEST 3.9 (web page). .exe v0.624.1: filmed from the project on three whole bouts (numbers in docs/exemotion1/RESULT.md), the exported build itself not yet played.",
-  "next_action": "1. The build: check the export, film the Kickboxer's bout and a BJJ bout, look at the chain, play one whole bout in the real .exe, then tell him. 2. The page TEST 3.10: phone layout, a bout by hand, hand it over. 3. Collect the laptop's round 10 answers: the Wrestler's package and the submission rule. 4. His video (3K_fHL6gmEU): study the five chapters named in the handover and answer him. 5. CARDART2, the corner choice, the port. Details: NEXT_SESSION_PROMPT.md.",
-  "next_acceptance": "He plays .exe v0.624.1 and says whether a man still jumps and whether he sees the Lock.",
+  "summary": "S625 (13 Dec): THE REAL .EXE. Recording it showed that no build ever had the kicks in it (their files were not shipped) and that both men jumped 20 to 63 cm in one picture at nearly every kick and takedown: both fixed in v0.625.2, with a reaction to a landed low kick, kicks that reach him and numbers that come when the foot is there. TEST 3.10 (every change is seen) is on his TRY button. Three designs of the Double Leg card, made only from our own 3D men, wait for his pick (Q-S294-472); no critics saw them (starting agents was refused). His video is answered. The corner choice was probed twice: equal prizes, but choosing is worth nothing yet. The laptop: the Wrestler's fall comes from two rules, BJJ has no card that hurts.",
+  "last_working_commit": "71921cd82",
+  "verified_playable": "TEST 3.10 (web page, two bouts through it) and .exe v0.625.2 (four kicks recorded in the real .exe, no script errors in 11 minutes of play; v0.625.1 played one whole bout to its end screen).",
+  "next_action": "1. His answers: the card look (Q-S294-472), his notes on v0.625.2 and TEST 3.10. 2. The laptop's Wrestler package and BJJ's holds that hurt + lockTurn 3: decide, put in TEST 3.11, play it. 3. CARDART2 step 4 on his pick: the system, then one style at a time. 4. Motion: a covered hit that still does damage moves nobody; a stopped ground move moves nobody; BLURFIX1 (the .exe only). 5. LOOKROOM1. 6. PORT39. Details: NEXT_SESSION_PROMPT.md.",
+  "next_acceptance": "He plays .exe v0.625.2 and says whether a man still jumps and whether the kicks look right; he picks a card look.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
-   "his play of .exe v0.624.1 once Claude has played it",
-   "his notes on TEST 3.9 (the TRY button)"
+   "Q-S294-472: which look all 61 cards get",
+   "his play of .exe v0.625.2",
+   "his notes on TEST 3.10"
   ]
  },
- "next": "S624: see NEXT_SESSION_PROMPT.md - his notes on TEST 3.9, the laptop's round 10, hit effects, the corner choice, then the port to the .exe.",
+ "next": "S625: see NEXT_SESSION_PROMPT.md - his card pick, the laptop's packages, the motion list, then the port.",
  "assessment": {
   "source": "Codex deep audit + Cursor televised-MMA gap assessment, both 2026-09-12",
   "bars": [
@@ -2826,6 +2827,12 @@
    "date": "2026-12-13",
    "model": "Opus 5.5",
    "summary": "S624 (13 Dec): THE GAME'S MOTION. His verdict on the .exe (the camera shakes, nothing blends) was filmed, measured and fixed: the picture turned back on itself 121 times a minute, now never; a hand or a hip jumped up to 168 cm in one picture when the ground took the men, now 8.5. Every hold is shown (25 from GrappleMap, hands on the arm, the men stay in it while the Lock is on) and the Lock closes as a chain with a red frame. Build v0.624.1 was exporting at the wrap-up and has NOT been played by Claude. The page's next version (TEST 3.10: every change has an effect that travels from cause to result) is finished but for the phone check, on branch test38. The laptop's big run says TEST 3.9's rules make the Wrestler far too weak (44 to 37 %)."
+  },
+  {
+   "id": "S625",
+   "date": "2026-12-13",
+   "model": "Opus 5.5",
+   "summary": "S625 (13 Dec): THE REAL .EXE. Recording it showed that no build ever had the kicks in it (their files were not shipped) and that both men jumped 20 to 63 cm in one picture at nearly every kick and takedown: both fixed in v0.625.2, with a reaction to a landed low kick, kicks that reach him and numbers that come when the foot is there. TEST 3.10 (every change is seen) is on his TRY button. Three designs of the Double Leg card, made only from our own 3D men, wait for his pick (Q-S294-472); no critics saw them (starting agents was refused). His video is answered. The corner choice was probed twice: equal prizes, but choosing is worth nothing yet. The laptop: the Wrestler's fall comes from two rules, BJJ has no card that hurts."
   }
  ],
  "blocked_on_operator": [],
