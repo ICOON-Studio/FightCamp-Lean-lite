@@ -3,23 +3,21 @@
  "updated": "2026-12-13",
  "author": "claude S294",
  "now": {
-  "id": "S621",
+  "id": "S622",
   "owner": "claude",
   "updated": "2026-12-13",
-  "summary": "S621 (13 Dec, night): THE .EXE PORT IS UNDER WAY. FIGHT2PORT3A (Arena, 10 minutes of work) ported what the new fight's screen says - what a card would do now, why a price or damage differs, the log's line for every event - and passed on the PC as it came: tests/fight2_view_match_test.gd 16 bouts, 342 states, 1620 card views, 4596 log lines, 0 failures (a one-word mutant reads 4). FIGHT2PORT3B (console worker, worktree fight2port3b) is building the screen in Godot with the page as the spec; FIGHT2PORT3C (the men play each exchange in 3D) is drafted. TOURNEY2B: P1 landed - overall 6 (clarity 5, control 5, look 5, depth 7, play 7), BJJ won 4 of 4 with one plan, the Boxer lost three times to the BJJ man, 101 unclear moments, 12 defects, its 10/10 drawn. Cursor (P3) stopped 10 minutes in on its weekly limit (out until 16 Dec). The worst defect is fixed and online: ONE ground picture that failed to arrive switched the ground view off for the bout (empty ring, then standing men over \"Side control\"). Six batches of page fixes from the players' notes sit on branch s621_page (worktree E:/FightCamp/wt/s621_page), checked at 1920x1080 on a side server (8795), their port changes green - NOT merged while P2 still plays the page. P2 and the bot tournament (Arena) still run; a bench session on this PC re-runs Arena's tables at full size. His laptop: the session he opened (\"Laptop\") ran on this PC; the laptop's own session \"Test\" was offline. THE LAPTOP WORKS as a bench (session \"Test\"): its ladder at 200 bouts equals Arena's row for row - levels 1 and 4 hold, the run's level 2 and 3 men do not (BJJ 75-80 against the Boxer, the level 3 Kickboxer 19.5). TEST 3.5 is named and noted on the branch (docs/fight2/TEST35_S621.md). LATER THAT NIGHT: FIGHT2PORT3B landed in 58 minutes and is on main (the new fight's screen in the game: 2516 checks, 0 failures; the men stand in the 3D cage); FIGHT2PORT3C (the men play each exchange) is running. P2 landed: overall 5.5. TEST 3.5 is merged and online. FIGHT2LEAGUE1 (the agents' server for the new fight) is on Arena: he waits for reviews and ratings.",
-  "last_working_commit": "c0a889ac3",
-  "verified_playable": "Builds/FightCamp.exe v0.609.33 (12 Dec 07:43), one turn played by hand in it",
-  "next_action": "0. Collect FIGHT2LEAGUE1 (Arena) and run the agents' league on the new fight the same hour: the table and every agent's review to him. 1. When P2 lands (docs/tourney2/P2/REVIEW.md): merge branch s621_page into main (git merge or checkout the 8 changed paths), re-run tests/fight2_view_match_test.gd + fight2_rules_test.gd + node check_cards / check_flow, check the page at 375x812 and 812x375, bump the page to TEST 3.5, publish (ops/Tools/publish_test_page.py), tell the FIGHT2PORT3B worker the page words changed (it reads them through tools/fight2/dump_art.mjs). 2. Collect TOURNEY2A (Arena branch arena/0a0d1520-fightcamp-lean-lite: docs/TOURNEY2A_RESULT.md) and the bench session's full-size tables (E:/FightCamp/wt_tmp/tourney2/*.txt); its scripts need a Windows guard fix (argv[1].endsWith(\"/x.mjs\")). 3. ONE ranked list for him with stills (P1 ten.png, P2's drawing): the design asks no defect fix covers - his chance on my own moves, a round score top centre, what happens if I stop a takedown (he may pull guard), ground names hiding the deck, Angle+ with Switch the Attack (Lock 3 to 6 for 1 breath, no answer), BJJ beating every plan, a phone layout. 4. Collect FIGHT2PORT3B when it prints DONE: run tests/fight2_screen_test.gd here, open its ten stills, merge by diff, then launch FIGHT2PORT3C.",
+  "summary": "S622 (13 Dec): THE .EXE PLAYS THE NEW FIGHT IN 3D IN THE NEW LAYOUT - v0.622.3: it opens on the new fight, the two men play every exchange in the cage, the cage is the whole window with slim plates and OUR HOLO in the corners (his 'the fight scene needs to be a lot bigger', 'Yes, bring it back'), and it plays TEST 3.7's rules. THE AGENTS' MATCH SERVER speaks the new fight and three leagues were played on it: under TEST 3.5's rules the ground styles went 7-1 and no bout passed round 2 (overall 5.9); under TEST 3.7 they went 4-4, three bouts reached round 3, depth 8.0, play 7.3, overall 6.8 - balance (5.0) and clarity (6.0) are still under the bar of 7. THE BENCH (the laptop) measured every change first: 24 match-ups outside 40-65 went from 6 to 1. TEST 3.7 = Resist hard costs 2, a Pull Guard after a stopped Trip costs 1 breath and gives Lock 1, only a hold he can answer makes a man tap, the run's men get their points in whole steps (Claude's call from the measurements, reported to him). The web page has the same layout and rules (TEST 3.7 online).",
+  "last_working_commit": "472b7bbad",
+  "verified_playable": ".exe v0.622.3 played by Claude on the hidden desktop (fighter screen, his attack, a turn); the page TEST 3.7 played to an end screen; the owner has not played either yet",
+  "next_action": "0. He plays .exe v0.622.3 and TEST 3.7: his notes on the layout ('some things may need rearranging') go to the page first, then the game. 1. Collect the laptop's round 9 (SendMessage 'Test' if it did not arrive): the double turn over the bell, clean hits, the Boxer's breath refund - decide TEST 3.8, port, test, publish, export, then league 4 with the free seats (Antigravity, Ziva) beside Opus and Sonnet. 2. One bench round each for the Wrestler (weakest on the bench) and the Kickboxer (last in every league), then BJJ's Lock that a stand-up wipes. 3. The open screen asks (0 breath warning, one choice for a run of small hits, the size of the coming hit). 4. The unanimated ground punches and clinch in the .exe (takes, no correction layer). 5. His build mapping measured on the new fight. 6. Bring ops/research/CRITIC_PACK.md up to date. Details: NEXT_SESSION_PROMPT.md.",
   "next_acceptance": "He plays TEST 3.1 and says whether the fight is worth building on.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
-   "HE WAITS FOR REVIEWS AND RATINGS: two are in (P1 6, P2 5.5, both drawings sent); the agents' league on the new fight follows FIGHT2LEAGUE1 (Arena)",
-   "his play of TEST 3.5 (the button at the top of the board)",
-   "keep the S621 session open until the 3D worker (its tab c2) prints FIGHT2PORT3C DONE",
-   "where the .exe should open: the title with the new fight first (my lean) or the old front menu"
+   "his play of .exe v0.622.3 (Builds/) and of TEST 3.7 (the TRY button on the board)",
+   "his notes on the new layout: he said some things may need rearranging"
   ]
  },
- "next": "S602: see NEXT_SESSION_PROMPT.md - collect RINGMOVE1's film for his eye, the two Arena pull requests, Ziva and Dola; then the click-flow mock-up.",
+ "next": "S623: see NEXT_SESSION_PROMPT.md - his play of v0.622.3 / TEST 3.7, the laptop's round 9, TEST 3.8, league 4.",
  "assessment": {
   "source": "Codex deep audit + Cursor televised-MMA gap assessment, both 2026-09-12",
   "bars": [
@@ -2810,6 +2808,12 @@
    "date": "2026-12-13",
    "model": "Fable 5.2",
    "summary": "S621 (13 Dec, night): THE .EXE PORT IS UNDER WAY. FIGHT2PORT3A (Arena, 10 minutes of work) ported what the new fight's screen says - what a card would do now, why a price or damage differs, the log's line for every event - and passed on the PC as it came: tests/fight2_view_match_test.gd 16 bouts, 342 states, 1620 card views, 4596 log lines, 0 failures (a one-word mutant reads 4). FIGHT2PORT3B (console worker, worktree fight2port3b) is building the screen in Godot with the page as the spec; FIGHT2PORT3C (the men play each exchange in 3D) is drafted. TOURNEY2B: P1 landed - overall 6 (clarity 5, control 5, look 5, depth 7, play 7), BJJ won 4 of 4 with one plan, the Boxer lost three times to the BJJ man, 101 unclear moments, 12 defects, its 10/10 drawn. Cursor (P3) stopped 10 minutes in on its weekly limit (out until 16 Dec). The worst defect is fixed and online: ONE ground picture that failed to arrive switched the ground view off for the bout (empty ring, then standing men over \"Side control\"). Six batches of page fixes from the players' notes sit on branch s621_page (worktree E:/FightCamp/wt/s621_page), checked at 1920x1080 on a side server (8795), their port changes green - NOT merged while P2 still plays the page. P2 and the bot tournament (Arena) still run; a bench session on this PC re-runs Arena's tables at full size. His laptop: the session he opened (\"Laptop\") ran on this PC; the laptop's own session \"Test\" was offline. THE LAPTOP WORKS as a bench (session \"Test\"): its ladder at 200 bouts equals Arena's row for row - levels 1 and 4 hold, the run's level 2 and 3 men do not (BJJ 75-80 against the Boxer, the level 3 Kickboxer 19.5). TEST 3.5 is named and noted on the branch (docs/fight2/TEST35_S621.md). LATER THAT NIGHT: FIGHT2PORT3B landed in 58 minutes and is on main (the new fight's screen in the game: 2516 checks, 0 failures; the men stand in the 3D cage); FIGHT2PORT3C (the men play each exchange) is running. P2 landed: overall 5.5. TEST 3.5 is merged and online. FIGHT2LEAGUE1 (the agents' server for the new fight) is on Arena: he waits for reviews and ratings."
+  },
+  {
+   "id": "S622",
+   "date": "2026-12-13",
+   "model": "Fable 5.2",
+   "summary": "S622 (13 Dec): THE .EXE PLAYS THE NEW FIGHT IN 3D IN THE NEW LAYOUT - v0.622.3: it opens on the new fight, the two men play every exchange in the cage, the cage is the whole window with slim plates and OUR HOLO in the corners (his 'the fight scene needs to be a lot bigger', 'Yes, bring it back'), and it plays TEST 3.7's rules. THE AGENTS' MATCH SERVER speaks the new fight and three leagues were played on it: under TEST 3.5's rules the ground styles went 7-1 and no bout passed round 2 (overall 5.9); under TEST 3.7 they went 4-4, three bouts reached round 3, depth 8.0, play 7.3, overall 6.8 - balance (5.0) and clarity (6.0) are still under the bar of 7. THE BENCH (the laptop) measured every change first: 24 match-ups outside 40-65 went from 6 to 1. TEST 3.7 = Resist hard costs 2, a Pull Guard after a stopped Trip costs 1 breath and gives Lock 1, only a hold he can answer makes a man tap, the run's men get their points in whole steps (Claude's call from the measurements, reported to him). The web page has the same layout and rules (TEST 3.7 online)."
   }
  ],
  "blocked_on_operator": [],
@@ -5728,7 +5732,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-13 02:41 board_sync",
+  "updated": "2026-12-13 09:40 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6016,54 +6020,54 @@
   },
   "working_now": [
    {
-    "title": "A bot tournament on the new fight: the balance at every level, the best build by search, fixed plans, ranked findings",
-    "who": "Arena (cloud, lite mirror, chat 01a26c5f-f05a-7bdf-92bc-e1b80a0d1520, branch arena/0a0d1520-fightcamp-lean-lite)",
-    "started": "2026-12-13T00:30",
-    "run": "TOURNEY2A"
-   },
-   {
-    "title": "AI player P2 plays two runs of the new fight by hand (Boxer first) and lists every moment the screen did not say what happened",
-    "who": "Sonnet 5.5 console worker (PC, tab c2, main checkout, own folder docs/tourney2/P2)",
-    "started": "2026-12-13T00:30",
-    "run": "TOURNEY2B_P2"
-   },
-   {
-    "title": "The laptop re-runs the bot tournament's tables at full size (ladder done: it equals Arena's; plans, arms, decks, search, runs to come)",
+    "title": "The laptop measures rule changes on the new fight: the level 3 Boxer taken apart, then the league's asks as switches (Lock capped a turn, Pull Guard paid, the takedown drain, a stop that costs the card, more health)",
     "who": "The laptop Impact (Claude session \"Test\", Remote Control, node only)",
-    "started": "2026-12-13T02:10",
-    "run": "TOURNEY2_BENCH"
-   },
-   {
-    "title": "The agents' match server speaks the new fight: agents play EACH OTHER, with a table and ratings (your \"why you do not use the server for agents for the tournament\")",
-    "who": "Arena (cloud, lite mirror, chat 01a26cd2-fc2a-78b3-8bf3-8b23e537843a, branch arena/e537843a-fightcamp-lean-lite)",
-    "started": "2026-12-13T02:35",
-    "run": "FIGHT2LEAGUE1"
-   },
-   {
-    "title": "The .exe plays the new fight, step 3: the two men PLAY each exchange in our 3D cage (punches, kicks, takedowns, the ground), with films",
-    "who": "Opus 5.5 console worker (PC, tab c2 of S621, worktree E:/FightCamp/wt/fight2port3b, branch fight2port3c)",
-    "started": "2026-12-13T02:38",
-    "run": "FIGHT2PORT3C"
+    "started": "2026-12-13T03:20",
+    "run": "TOURNEY2_BENCH2"
    }
   ],
   "next": [
    {
-    "id": "FIGHT2",
-    "who": "operator, then Claude",
-    "title": "The new fight, TEST 3.4: you said 3.3 \"plays ok\" - Heavy Hips now blunts holds, Deep Breath warns you; your play, then the tournament's findings",
+    "id": "PLAY37",
+    "who": "operator",
+    "title": "Play the .exe v0.622.3 and TEST 3.7: the new fight in 3D, the new layout with the holo, the first rule changes - and say what to rearrange",
     "after": ""
    },
    {
-    "id": "TOURNEY2",
-    "who": "Arena (bots), console workers (played), Claude",
-    "title": "A tournament on the new fight: bots for balance at every level (Arena), AI players playing runs by hand for the HUD - both briefed, starting",
-    "after": "BJJ v Wrestler fixed"
+    "id": "TEST38",
+    "who": "the laptop, then Claude",
+    "title": "The next rule set: no double turn over the bell, clean hits announced or smaller, the Boxer's breath refund capped - measured on the bench, then a fourth league",
+    "after": ""
    },
    {
-    "id": "FIGHT2PORT3",
-    "who": "Claude, then a console worker",
-    "title": "The .exe plays the new fight: the fight screen in Godot on the ported rules, opponent and run",
-    "after": "the tournament's HUD findings"
+    "id": "WEAKEST",
+    "who": "the laptop, then a league",
+    "title": "The weakest styles: the Wrestler on the bench, the Kickboxer in every league, BJJ's Lock that standing up wipes",
+    "after": "TEST38"
+   },
+   {
+    "id": "SCREENASKS",
+    "who": "Claude or a console worker",
+    "title": "What the players still could not see: a warning before you end on 0 breath, one choice for a run of small hits, how big the coming hit is",
+    "after": ""
+   },
+   {
+    "id": "GROUNDANIM",
+    "who": "console worker / Ziva",
+    "title": "In the .exe nobody swings on the ground and the men do not hold each other in the clinch: real takes for both",
+    "after": ""
+   },
+   {
+    "id": "NWMAP2",
+    "who": "the laptop, then Claude",
+    "title": "Your build mapping (levels, five numbers to 30, perks, disciplines as weapons) measured on the new fight - it was due after the league",
+    "after": "TEST38"
+   },
+   {
+    "id": "CRITICPACK",
+    "who": "Claude",
+    "title": "The game description every critic reads brought up to date (the new layout, TEST 3.7's rules)",
+    "after": ""
    },
    {
     "id": "PRACTICE3",
@@ -6096,12 +6100,6 @@
     "after": "RUNPROBE2 passes + critics at 7 + your yes"
    },
    {
-    "id": "REVIEW609",
-    "who": "Ziva (the fixed .exe)",
-    "title": "A fresh critic round on the 3D .exe (Ziva plays it) once the fence walk and the clinch are in - the old brief judged v0.609.9",
-    "after": "CLINCH2"
-   },
-   {
     "id": "ANIM30C",
     "who": "owner",
     "title": "Your filming session (iPhone guide): round start, back on the cage, head kick first - then $12 Rokoko Vision",
@@ -6112,432 +6110,6 @@
     "who": "console worker / Ziva",
     "title": "First 30, part B: the ground pieces (closed / open / half guard, sprawl, single leg, stand-up) from GrappleMap keys",
     "after": "ANIM30A"
-   },
-   {
-    "id": "LOCK3B",
-    "who": "console worker",
-    "title": "Our fight's block: saves damage, not the exchange, and it costs - HELD until MMACORE1 decides the core",
-    "after": "MMACORE1"
-   },
-   {
-    "id": "QFORMAT1",
-    "who": "console worker",
-    "title": "The fight's balance measured with the first punch hidden (the ? rules), at four fighter levels",
-    "after": "a free PC seat (brief ready; the PC was short of memory)"
-   },
-   {
-    "id": "HUDQ1",
-    "who": "console worker",
-    "title": "The click board page: click his head or body to punch, his 4 slots and your 4, the hand behind an icon",
-    "after": "your pick of the layout (Q-430) + a free PC seat"
-   },
-   {
-    "id": "MENUS605",
-    "who": "Claude",
-    "title": "The nine menus of the final format, drawn at a basic level - your comments, then the real screens",
-    "after": "your eye on the mock-ups (the map, frame S605)"
-   },
-   {
-    "id": "LEVERS1",
-    "who": "console worker",
-    "title": "Bigger levers: fewer, bigger exchanges or effects that bite 3x",
-    "after": "LOCK3"
-   },
-   {
-    "id": "RUNCRIT2",
-    "who": "console workers",
-    "title": "Two fresh critics on the run design round 2 (DEPTH 7+), on the fight after LOCK3",
-    "after": "LOCK3 lands"
-   },
-   {
-    "id": "DEFENCE6B",
-    "who": "Arena",
-    "title": "Defence round 6: the runs that were left when memory ran short",
-    "after": "a brief"
-   },
-   {
-    "id": "GROUNDFIX1",
-    "who": "console worker",
-    "after": "your look at the films",
-    "title": "Ground, next: clean ONE move by hand (the shrimp escape) and time it - that number sizes the whole job"
-   },
-   {
-    "id": "RESOLVE4B",
-    "who": "console worker",
-    "after": "the fight-screen seat (free now)",
-    "title": "Beat screen, the rest: live round count in the score boxes, damage chips on the ring in the .exe, his answers as counts; then a fresh critic"
-   },
-   {
-    "id": "OVERHAND4",
-    "who": "console worker",
-    "after": "the fight-screen seat",
-    "title": "Overhand poses round 4, each beside the real film frame - your \"Still wrong\""
-   },
-   {
-    "id": "KICKFILTER1",
-    "who": "console worker",
-    "after": "the fight-screen seat",
-    "title": "Kickboxing hand: filter buttons (head, body, kick) instead of every card at once - your comment"
-   },
-   {
-    "id": "RERENDER1",
-    "who": "console worker",
-    "title": "Every landed punch re-rendered: the man hit at real-film size, on the new guard loops (about 7 hours)",
-    "after": "LIVEGUARD2 (he asked for more movement first)"
-   },
-   {
-    "id": "SCALEUP1",
-    "who": "Claude + workers",
-    "title": "Step 2 of your plan: the fighter scale-up - a trained move becomes a card, upgrades, real belts, and six schools shown by country and flag",
-    "after": "PROGRESS5 + two critics at 7"
-   },
-   {
-    "id": "BUILD6",
-    "who": "Claude",
-    "title": "Step 3 of your plan: a 2-hour .exe career for you, the .exe level with the web page",
-    "after": "SCALEUP1"
-   },
-   {
-    "id": "STRANGERS1",
-    "who": "operator + Claude",
-    "title": "Step 4 of your plan: five strangers play that build",
-    "after": "BUILD6"
-   },
-   {
-    "id": "ARTS14",
-    "who": "Claude + workers",
-    "title": "After the 2-hour build: all fourteen arts as decks on one board, then MMA as their sum (your pick)",
-    "after": "the 2-hour .exe and the strangers"
-   },
-   {
-    "id": "VOICE2",
-    "who": "Opus console worker",
-    "title": "Two announcers talking (our own characters), one fixed voice each - sample first; waits for your money call (Google credits ran out)",
-    "after": ""
-   },
-   {
-    "id": "FREEPLAY1",
-    "who": "console worker",
-    "title": "Free play: your boxer alone in the ring with a heavy bag - walk with WASD, every punch on a key",
-    "after": ""
-   },
-   {
-    "id": "REPLAY3D2",
-    "who": "console worker",
-    "title": "3D replay, part 2: a \"Replay in 3D\" button at the end of every fight (.exe) and \"Save this bout\" on the web page; the body jab clip first",
-    "after": "HUDC3, NARRATE4"
-   },
-   {
-    "id": "HUDFX1",
-    "who": "console worker",
-    "title": "Slicker fight HUD + real hit effects: study, 3 looks to pick",
-    "after": "next free seat"
-   },
-   {
-    "id": "START1",
-    "who": "Claude",
-    "title": "Both men start at Mid (your idea): measure the balance, then make it the default",
-    "after": "now"
-   },
-   {
-    "id": "SILKBODY1",
-    "who": "Claude",
-    "title": "Balance: the out-fighter's body jab first + check hook (65% as a plan) and the habits on the new corner",
-    "after": "PLANWATCH3"
-   },
-   {
-    "id": "FIGHT4PLAY4",
-    "who": "operator",
-    "title": "Your play: the new fight (board button THE NEW FIGHT, v0.595.3) - the remade effects, the corner, whole arms and gloves",
-    "after": "CARDHUD1"
-   },
-   {
-    "id": "FEINT3",
-    "who": "Claude",
-    "title": "The Feint and the hold, round 3 (critics: feint 6/5-7, hold 4-5): bots feint when you slip a lot, the held man gets a move, holds counted per bout, a style twist each - after PLANWATCH1 (in your plan idea they become plan lines and coach moments)",
-    "after": "PLANWATCH1"
-   },
-   {
-    "id": "ROADCRIT2",
-    "who": "two fresh critics",
-    "title": "Two fresh critics on the road between bouts (after PLANWATCH1: the plan may be the bigger lever the road needs)",
-    "after": "PLANWATCH1"
-   },
-   {
-    "id": "IRONFIX1",
-    "who": "Claude",
-    "title": "Balance after the feint and the new clinch went on: the pressure fighter is weak (Silk beats Iron 63-68%) - find the lever",
-    "after": "FEINTON"
-   },
-   {
-    "id": "FIGHT4PLAY3",
-    "who": "operator",
-    "title": "Your play: the new fight v0.590.3 (board button THE NEW FIGHT) - your corner between rounds, the Guard with two punches, a hurt pressure fighter sees red. How does it play?",
-    "after": ""
-   },
-   {
-    "id": "FIGHT4ANS3",
-    "who": "claude",
-    "title": "New fight: Step back with a counter when the chasing punch falls short (Step back 3% -> 9-13% of answers) - read again on the bot that uses his steps; alone it costs the pressure fighter 4 points",
-    "after": "FIGHT4POS1"
-   },
-   {
-    "id": "PERSONA2",
-    "who": "claude",
-    "title": "Personalities: the out-fighter coasts when ahead, the counter-puncher shells up after two counters - as bot behaviours with a tell",
-    "after": "FIGHT4POS1"
-   },
-   {
-    "id": "FIGHT4CRIT",
-    "who": "claude",
-    "title": "New fight: two fresh critics at 8 depth / 8 play, each drawing their 10/10",
-    "after": "his play"
-   },
-   {
-    "id": "GENRE1",
-    "who": "john",
-    "title": "Study: how the best duel games (BattleCON, Exceed, Yomi, Sakura Arms, HUSTLE) turn a hidden pick into a read, and what the best run games put between fights - John + Dola (SQ354, SQ355)",
-    "after": ""
-   },
-   {
-    "id": "OUTBOX1",
-    "who": "john",
-    "title": "John: what a real out-boxer has against pressure (SQ353) - collect",
-    "after": ""
-   },
-   {
-    "id": "RENDEROFF1",
-    "who": "operator",
-    "title": "Your click: suspend the old public site (Render > punchers-chance-test > Settings > Suspend Web Service) - the safety check stops Claude clicking it",
-    "after": ""
-   },
-   {
-    "id": "PCDESIGN3",
-    "who": "claude",
-    "title": "The Steam design rewritten around the grid fight; two fresh critics at 8+",
-    "after": "GRIDLINES2"
-   },
-   {
-    "id": "ONERULES1",
-    "who": "claude",
-    "title": "One rules core: head.html and one.html now built from the main page (feint fix + pull counter reach them); kick.html swaps when the kicks run ends, then the kicks winner re-measured and the winners stacked",
-    "after": "KICKFIX5"
-   },
-   {
-    "id": "BUILD1",
-    "who": "claude",
-    "title": "Your Breachway idea: the fighter's body as a ship - discipline cards on each body part are your fight deck, pools grow from 50 toward 100, moves that blend and flow (design, probe, critics at 8+)",
-    "after": ""
-   },
-   {
-    "id": "KICKFIX5",
-    "who": "claude",
-    "title": "Kicks finished today (Fable console): F4, up to three own fixes, the winner on kick.html - stopped for memory while ArcheAge is open, restarts when it closes",
-    "after": ""
-   },
-   {
-    "id": "LONG3",
-    "who": "arena",
-    "title": "Long range round three: the jab that meets his step in does health (Arena when its daily limit resets)",
-    "after": ""
-   },
-   {
-    "id": "ONEACT1",
-    "who": "claude",
-    "title": "One action a beat (Fable worker): one.html built, V1 1 of 9 bars, V2 3 of 9; Fable beat Dola on it; collect the result page",
-    "after": ""
-   },
-   {
-    "id": "GUARDSTANCE1",
-    "who": "claude",
-    "title": "Your idea: each guard set-up is its own stance you can tell at a glance (high guard, Philly shell, long guard, low crouch); the preview shifts into it first, the fighter hops into it on Fight - brief ready, waits for the knockdown pack you buy tomorrow",
-    "after": ""
-   },
-   {
-    "id": "TESTLINK1",
-    "who": "claude",
-    "title": "A test link for your brother, through Tailscale: READY - the game, the notice (approved), your log, and the rule that keeps a guest on the game only are all in place. Left: you send the invite (Machines -> beast -> Share)",
-    "after": ""
-   },
-   {
-    "id": "ALLIN1",
-    "who": "operator",
-    "title": "The 'All in' comeback switch (built by mistake under the game's name): you said 'sounds fun if it is balanced properly' - it stays as a trial page; next: real players try it (you, then the playtester seats), and a ground version is designed before MMA",
-    "after": ""
-   },
-   {
-    "id": "LONG2",
-    "who": "claude",
-    "title": "Long range, Kalli's pick measured: nothing for the page yet - the page already lands the waiting cross, and a points-only rule changes no bout; next the jab that meets him does real damage (judged with LONG1)",
-    "after": ""
-   },
-   {
-    "id": "AIEMPTY1",
-    "who": "arena",
-    "title": "He never throws a beat that cannot do anything (push off after his back off, a feint with no punch): counted, then filtered - running in the cloud",
-    "after": ""
-   },
-   {
-    "id": "GLIDE1",
-    "who": "claude",
-    "title": "The men never jump when a clip plays: 33 jumps down to 2 on the punches, 43 to 8 on head moves and kicks - left: the low kicks' last picture and two misses the camera refuses",
-    "after": ""
-   },
-   {
-    "id": "PUNCHCHANCE2",
-    "who": "arena",
-    "title": "All in (the comeback switch): version C with the knockdowns back under the bar (three versions, two seeds each) - running in the cloud",
-    "after": ""
-   },
-   {
-    "id": "KICKFIX2",
-    "who": "arena",
-    "title": "The next kick version: kicks back at Long, the low kick as the answer to a man stepping in (running in the cloud)",
-    "after": ""
-   },
-   {
-    "id": "PROGP3",
-    "who": "arena",
-    "title": "Attributes on the fight board: how much health, stamina, recovery and guard each decide a bout (running in the cloud)",
-    "after": ""
-   },
-   {
-    "id": "BOUNCE1",
-    "who": "claude",
-    "title": "Never still: both men bounce lightly while you plan - BUILT, on every page (v0.565.4). Your play: is the bounce the right size?",
-    "after": "HEADPICS1"
-   },
-   {
-    "id": "BODYUI1",
-    "who": "claude",
-    "title": "Your idea: the switches on the fighters' bodies | BODYUI2 is building it on the main page now (your 'Yes, replace the board')",
-    "after": ""
-   },
-   {
-    "id": "CLINCHFIX1",
-    "who": "claude",
-    "title": "The clinch pays too well: the clinch was paying for a feint-then-overhand nobody could cover. The two feint fixes end the loop (22-25%) but kill the feint and the overhand in normal play (1-2% of beats): no page change yet - next: a milder feint rule that keeps both alive",
-    "after": "RUNESTEP1"
-   },
-   {
-    "id": "SOUTHPAW1",
-    "who": "claude",
-    "title": "Puncher's chance: a southpaw opponent | seven rule versions measured, none passes (Kalli's cover table: 4, 4 and 6 of 9 bars; whichever rear punch no hold stops fully becomes the only punch). NOT built (your 'Wait for Kalli'; build at 8 bars or more)",
-    "after": ""
-   },
-   {
-    "id": "RINGSWITCH1",
-    "who": "claude",
-    "title": "Puncher's chance, the main line: 8 of 9 bars with the body jab and 'an even round goes to the man who backed off less' | NEXT: your play on it; the opponents learn to play for level rounds; the lead uppercut against the clinch, hurt, a circle step - each measured first | KEPT IN RESERVE (your S556 note: 'Maybe breath can be used to put a limit on movements if that becomes an issue'): moving costs breath is measured and off the page; it comes back only if moving becomes a problem",
-    "after": "BODYJAB1"
-   },
-   {
-    "id": "STYLEPLACE1",
-    "who": "claude",
-    "title": "PARKED (S553): opponents in different places - checked against the code, FAIL stands (plan still 1-2 wins)",
-    "after": ""
-   },
-   {
-    "id": "BODYREACT2",
-    "who": "claude",
-    "title": "In the 3D fight a landed body punch folds the hit boxer (your 'the reaction should force the opponent to bend hisposture a bit'; S305, S310, S369 on the live fight) | NEXT: collect BODYREACT2 (Fable tab): the ruler, the control arm, the films on /review for your eye",
-    "after": ""
-   },
-   {
-    "id": "PLANREAD1",
-    "who": "claude",
-    "title": "PARKED (S553, Puncher's chance first): The card promises +11.6 for a plan the bout pays +1.7 to +2.9 for | NEXT: collect PLANREAD2 (Opus tab, launched 05:50)",
-    "after": ""
-   },
-   {
-    "id": "PLANCORNER1",
-    "who": "claude",
-    "title": "PARKED (S553, Puncher's chance first): The written plan: two plan-rule probes failed, PLANIMPACT2 checked against the code (S551): the cap is that every style fights in the same four places | NEXT: STYLEPLACE1 (his Q-335 'Yes, scope it')",
-    "after": ""
-   },
-   {
-    "id": "TELLPLAY1",
-    "who": "claude",
-    "title": "PARKED (S553, Puncher's chance first): Tells: FAIL (under 1 point in the ring). PLANWORTH1 measured: a whole written plan +1.7 over the coach's | NEXT: PLANCORNER1",
-    "after": ""
-   },
-   {
-    "id": "TURNPRO1",
-    "who": "claude",
-    "title": "Turning pro v17: BUILT, merged, exported (S544), its screens redone after his play (a scene with art, what changed after the click) | NEXT: his play of the build; then KNOWBUILD1 (the signing card)",
-    "after": ""
-   },
-   {
-    "id": "COACHDEEP1",
-    "who": "claude",
-    "title": "PARKED (S553, Puncher's chance first): Coaches: nine rounds, cannot reach 8 - COACHMAP2 checked by hand, the FAIL stands | NEXT: your answer to Q-336 (keep the two hire cards, or cut)",
-    "after": ""
-   },
-   {
-    "id": "KNOWLEDGE1",
-    "who": "claude",
-    "title": "Knowledge: the signing card is IN THE GAME (S547 build): a scene, three ranges, the rival's window, the trial by the day | NEXT: your play (WHAT_TO_TRY O); KNOWBUILD2: the got-away boxer's return bout",
-    "after": ""
-   },
-   {
-    "id": "DEPTH1",
-    "who": "claude",
-    "title": "Depth prices: neither passing price survives a code check (fight-week load 4/5, sponsorship or day job 3/4); FWLOAD2 FAIL (under 1 win in 100) | NEXT: the owner's Q-324 cut or keep on the fight-week load; sponsorship as one budget split across the boxers (probe); the loan's timing",
-    "after": ""
-   },
-   {
-    "id": "PUSHTANK1",
-    "who": "claude",
-    "title": "Corner commands round 2: reading the moment +15 (3 rounds) to +22 (6 rounds), measured against a coach's call that never reads the opponent or rests a tired boxer; three checks fail again | NEXT: collect CORNERBASE1 (Opus tab, launched 06:33: the same probe against a coach who does both); your answer Q-330 (cut the two ring calls); then the code-checked critic",
-    "after": ""
-   },
-   {
-    "id": "PROGBUILD1",
-    "who": "claude",
-    "title": "Progression plan build (his Q-211 'Yes, go ahead'): the six named styles BUILT AND WIRED ( | NEXT: Decide by probe: hiring a better pads coach as a real choice (SIGPACE1 says it is the only road to a Signature) - wire C",
-    "after": ""
-   },
-   {
-    "id": "CARDGAME1",
-    "who": "claude",
-    "title": "Card game: the deck form is parked (your 'there are 1 million deckbuilding games'); the fight game is now Puncher's chance | NEXT: see RINGSWITCH1",
-    "after": ""
-   },
-   {
-    "id": "STEPSCOPE1",
-    "who": "claude",
-    "title": "Footwork steps: STEPPAY4 gate 8/10 (was 5) | NEXT: STEPPAY5 fixes cut_off + step_back v Slugger, Claude merges the branch by diff",
-    "after": ""
-   },
-   {
-    "id": "FIGHTFILM1",
-    "who": "claude",
-    "title": "Film nights + fight analysis: S510 watch-it-yourself; S511 plan line marks, result PUNCH B | NEXT: Put the v2 fight film in the film slot once fight player v2 is settled; add the live log panel + its Settings switch.",
-    "after": ""
-   },
-   {
-    "id": "DAMAGESHOW1",
-    "who": "claude",
-    "title": "Show the damage already in the game, step 2 and 3: the 3D face during the fight, then the  | NEXT: Marks on the painted portraits after a bout (FaceMarks over the painting); the 3D face after the body/skin work settles.",
-    "after": ""
-   },
-   {
-    "id": "ONELOOK1",
-    "who": "claude",
-    "title": "One look across every screen (his S491 'we need to have a cohesive interface /hud/ui/ux'): | NEXT: One sweep: playbook step buttons onto the house kit; fight HUD colours with the v2 fight.",
-    "after": ""
-   },
-   {
-    "id": "CASC_MCP",
-    "who": "operator",
-    "title": "Cascadeur 2026.3 by instruction: FIRST the overhand (no take anywhere), then kicks - 2026.3 is installed and our link works on it; waits only for your paid plan (Free cannot export)",
-    "after": "KDPIC1"
-   },
-   {
-    "id": "CARDFACE6",
-    "who": "console worker",
-    "after": "your OK on the mock-up (Q-395)",
-    "title": "The holo on the other cards: the mock-up is on the board (small faces get it, defence cover in blue); the build waits for your OK"
    }
   ],
   "waiting_seat": [
@@ -7023,64 +6595,64 @@
   },
   "done_recently": [
    {
-    "title": "The .exe plays the new fight, step 2: its screen in Godot - the flow of a bout, the HUD, the fighter and run screens, the two men standing in our 3D cage (the page is the spec)",
-    "who": "Opus 5.5 console worker (PC, tab c1 of S621, worktree E:/FightCamp/wt/fight2port3b, branch fight2port3b)",
+    "title": "The same new layout in the .exe: the 3D cage fills the window, panels on the edges, our holo beside each bar, nothing overlapping - the page of TEST 3.6 is the spec",
+    "who": "Opus 5.5 console worker (PC, tab c13 of S622, worktree E:/FightCamp/wt/f2layout1, branch f2layout2)",
     "when": "2026-12-13"
    },
    {
-    "title": "AI player P1 plays two runs of the new fight by hand (BJJ first) and lists every moment the screen did not say what happened",
-    "who": "Opus 5.5 console worker (PC, tab c1, main checkout, own folder docs/tourney2/P1)",
+    "title": "The .exe plays the new fight in 3D in your new layout (v0.622.3), with the holo back",
+    "who": "console workers, Claude",
+    "when": "S622"
+   },
+   {
+    "title": "Three agents' leagues on a match server: the table, ratings and every agent's review - the ground styles 7-1 -> 4-4, the first bouts to reach round 3",
+    "who": "Fable, Opus, Sonnet, Haiku, Antigravity, Ziva",
+    "when": "S622"
+   },
+   {
+    "title": "TEST 3.7: the first rule changes that came out of the leagues and the bench",
+    "who": "Claude, the laptop",
+    "when": "S622"
+   },
+   {
+    "title": "TEST 3.6: the web page in your new layout, nothing overlapping",
+    "who": "console worker",
+    "when": "S622"
+   },
+   {
+    "title": "The third agents' league, under TEST 3.7's rules (Resist hard 2, a paid Pull Guard, only an answerable hold taps): do the agents still run out of breath, does the ground still win?",
+    "who": "Opus 5.5 and Sonnet 5.5 console workers (tabs c15, c16 of S622), Antigravity (free; background run, folder E:/FightCamp/wt/L3_AGY), Ziva (free; her chat, editor on the hidden desktop) on the match server (tab c14, TEST 3.7's rules)",
     "when": "2026-12-13"
    },
    {
-    "title": "The new fight in the .exe, step 1: what the screen says (what a card would do now, why its price changed, the log's words) ported and matched to the page",
-    "who": "Arena (cloud, lite mirror, chat 01a26c8a-66b6-7ffe-bfe7-0008c48837ad, branch arena/c48837ad-fightcamp-lean-lite)",
+    "title": "The new fight's page in your new layout: the fight fills the screen, every panel on an edge, our holo beside each bar, nothing overlapping (your 'build it but some things may need rearranging')",
+    "who": "Opus 5.5 console worker (PC, tab c11 of S622, worktree E:/FightCamp/wt/f2layout1, branch f2layout1)",
     "when": "2026-12-13"
    },
    {
-    "title": "The new fight's rules in the game's own code match the page move for move (104 recorded bouts, 0 differences)",
-    "who": "Arena + Claude",
+    "title": "The second agents' league, under the rules the first league asked for; each agent designs its own fight screen blind (two pictures each)",
+    "who": "Opus 5.5 and Sonnet 5.5 console workers (tabs c8, c9 of S622) and Antigravity (free; tab c10, folder E:/FightCamp/wt/L3_AGY) on the match server (tab c7, rules pullLock 1, pullCost 1, slBack 1, chainPay 1)",
     "when": "2026-12-13"
    },
    {
-    "title": "The opponent's brain and the four-bout run ported too: 112 bouts and 12 runs replay with 0 differences",
-    "who": "Arena + Claude",
+    "title": "The .exe plays the new fight, step 3: the two men PLAY each exchange in our 3D cage (punches, kicks, takedowns, the ground), with films",
+    "who": "Opus 5.5 console worker (PC, tab c2 of S621, worktree E:/FightCamp/wt/fight2port3b, branch fight2port3c)",
     "when": "2026-12-13"
    },
    {
-    "title": "TEST 3.4: Heavy Hips blunts holds (BJJ v Wrestler 79 -> 62, all twelve pairings 41-63), Deep Breath warns before it kills a turn",
-    "who": "Claude",
+    "title": "The agents' league on the new fight: Fable, Opus, Sonnet and Haiku play each other (12 bouts, both sides of each match-up), then each writes its review with scores",
+    "who": "Four Claude console workers (PC, tabs c2-c5 of S622: Fable, Opus, Sonnet, Haiku) on the match server (tab c1, 127.0.0.1:8794)",
     "when": "2026-12-13"
    },
    {
-    "title": "The tournament briefed in two halves; the new fight added to the critics' pack",
-    "who": "Claude",
+    "title": "A bot tournament on the new fight: the balance at every level, the best build by search, fixed plans, ranked findings",
+    "who": "Arena (cloud, lite mirror, chat 01a26c5f-f05a-7bdf-92bc-e1b80a0d1520, branch arena/0a0d1520-fightcamp-lean-lite)",
     "when": "2026-12-13"
    },
    {
-    "title": "TEST 3.3: a Lock meter, a dead turn says why, the whole deck editable for one bout, Read Him fixed, played by hand",
-    "who": "Claude",
-    "when": "2026-12-12"
-   },
-   {
-    "title": "The Wrestler rebalanced after the card changes (Level Change draws a card, a dead leg resists takedowns better)",
-    "who": "Claude",
-    "when": "2026-12-12"
-   },
-   {
-    "title": "Arena's run probe round 2 collected: the roads carry a choice, four of seven bars still fail (old fight, ideas only)",
-    "who": "Claude",
-    "when": "2026-12-12"
-   },
-   {
-    "title": "The cards you can win made worth taking: 19 cards reworked, each measured",
-    "who": "Claude",
-    "when": "2026-12-12"
-   },
-   {
-    "title": "A run of four bouts (Novice to Champion), rewards after each win, opponent levels: TEST 3.2, measured and played by hand",
-    "who": "Claude",
-    "when": "2026-12-12"
+    "title": "The agents' match server speaks the new fight: agents play EACH OTHER, with a table and ratings (your \"why you do not use the server for agents for the tournament\")",
+    "who": "Arena (cloud, lite mirror, chat 01a26cd2-fc2a-78b3-8bf3-8b23e537843a, branch arena/e537843a-fightcamp-lean-lite)",
+    "when": "2026-12-13"
    }
   ],
   "scope_note": "S294: lean restart (E:\\FightCamp\\Lean\\docs\\RESTART_PLAN.md). Old roadmap items are parked until the weekly builds reach them.",
@@ -7169,6 +6741,18 @@
   "map": {
    "done_earlier": [
     {
+     "text": "Screen words ported (Arena)",
+     "who": "claude"
+    },
+    {
+     "text": "Ground picture stays on",
+     "who": "claude"
+    },
+    {
+     "text": "P1 review: screen scored 6",
+     "who": "claude"
+    },
+    {
      "text": "He played TEST 3.3: plays ok",
      "who": "operator"
     },
@@ -7211,31 +6795,43 @@
     {
      "text": "Read Him fixed: draws 2",
      "who": "claude"
-    },
-    {
-     "text": "Port sent to Arena, compiles on PC",
-     "who": "claude"
-    },
-    {
-     "text": "Kickboxer + BJJ in: TEST 3.1",
-     "who": "claude"
-    },
-    {
-     "text": "Six pairings measured, 2 by hand",
-     "who": "claude"
     }
    ],
    "done_session": [
     {
-     "text": "Screen words ported (Arena)",
+     "text": "Agents' server for the new fight",
      "who": "claude"
     },
     {
-     "text": "Ground picture stays on",
+     "text": "Bot tournament scripts collected",
      "who": "claude"
     },
     {
-     "text": "P1 review: screen scored 6",
+     "text": "League played: table + 4 reviews",
+     "who": "claude"
+    },
+    {
+     "text": "League 2 + blind screens",
+     "who": "claude"
+    },
+    {
+     "text": ".exe v0.622.1: men play the fight",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 3.6: page in the new layout",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 3.7: new rules, page + .exe",
+     "who": "claude"
+    },
+    {
+     "text": "League 3 under the new rules",
+     "who": "claude"
+    },
+    {
+     "text": ".exe v0.622.3: new layout + holo",
      "who": "claude"
     }
    ],
@@ -7282,6 +6878,30 @@
     },
     {
      "text": "New fight screen for the .exe",
+     "who": "claude"
+    },
+    {
+     "text": "League: 4 agents play each other",
+     "who": "claude"
+    },
+    {
+     "text": "Fight screen layout 2 (Q-471)",
+     "who": "claude"
+    },
+    {
+     "text": "Bench: the league's rule asks",
+     "who": "claude"
+    },
+    {
+     "text": "Page in the new layout (F2LAYOUT1)",
+     "who": "claude"
+    },
+    {
+     "text": ".exe in the new layout (F2LAYOUT2)",
+     "who": "claude"
+    },
+    {
+     "text": "Bench: double turn, clean hits",
      "who": "claude"
     }
    ],
@@ -7461,9 +7081,17 @@
     {
      "text": "Ranked list for him + stills",
      "who": "claude"
+    },
+    {
+     "text": "His play: .exe v0.622.3, TEST 3.7",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 3.8: double turn, clean hits",
+     "who": "claude"
     }
    ],
-   "session": "S621",
+   "session": "S622",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [
@@ -8095,8 +7723,8 @@
  },
  "verified_playable": "S294 2026-10-28: E:\\FightCamp\\Lean\\Builds\\FightCamp.exe (week 1 build, Lean 4437ac0). tests/golden_path_test.gd: quick start -> sign Lucy -> hire Luke Reid -> four weeks of CONTINUE that stops by itself -> week review shows a whole-point gain -> goal MET. Real screenshots checked on the hidden desktop (tools/hidden_desktop.py).",
  "backlog_note_S188": "Ludo Q1.1 (dead arms) partly folded into FLOORGAIN2/SPAR1 tuning; Q1.3 footwork budget deferred until R16 (ring cutting) lands; Q3 spy day deferred (rival gyms EA).",
- "last_working_commit": "98026e6df",
- "next_action": "0. Collect FIGHT2LEAGUE1 (Arena) and run the agents' league on the new fight the same hour: the table and every agent's review to him. 1. When P2 lands (docs/tourney2/P2/REVIEW.md): merge branch s621_page into main (git merge or checkout the 8 changed paths), re-run tests/fight2_view_match_test.gd + fight2_rules_test.gd + node check_cards / check_flow, check the page at 375x812 and 812x375, bump the page to TEST 3.5, publish (ops/Tools/publish_test_page.py), tell the FIGHT2PORT3B worker the page words changed (it reads them through tools/fight2/dump_art.mjs). 2. Collect TOURNEY2A (Arena branch arena/0a0d1520-fightcamp-lean-lite: docs/TOURNEY2A_RESULT.md) and the bench session's full-size tables (E:/FightCamp/wt_tmp/tourney2/*.txt); its scripts need a Windows guard fix (argv[1].endsWith(\"/x.mjs\")). 3. ONE ranked list for him with stills (P1 ten.png, P2's drawing): the design asks no defect fix covers - his chance on my own moves, a round score top centre, what happens if I stop a takedown (he may pull guard), ground names hiding the deck, Angle+ with Switch the Attack (Lock 3 to 6 for 1 breath, no answer), BJJ beating every plan, a phone layout. 4. Collect FIGHT2PORT3B when it prints DONE: run tests/fight2_screen_test.gd here, open its ten stills, merge by diff, then launch FIGHT2PORT3C.",
+ "last_working_commit": "472b7bbad",
+ "next_action": "0. He plays .exe v0.622.3 and TEST 3.7: his notes on the layout ('some things may need rearranging') go to the page first, then the game. 1. Collect the laptop's round 9 (SendMessage 'Test' if it did not arrive): the double turn over the bell, clean hits, the Boxer's breath refund - decide TEST 3.8, port, test, publish, export, then league 4 with the free seats (Antigravity, Ziva) beside Opus and Sonnet. 2. One bench round each for the Wrestler (weakest on the bench) and the Kickboxer (last in every league), then BJJ's Lock that a stand-up wipes. 3. The open screen asks (0 breath warning, one choice for a run of small hits, the size of the coming hit). 4. The unanimated ground punches and clinch in the .exe (takes, no correction layer). 5. His build mapping measured on the new fight. 6. Bring ops/research/CRITIC_PACK.md up to date. Details: NEXT_SESSION_PROMPT.md.",
  "next_acceptance": "He plays TEST 3.1 and says whether the fight is worth building on.",
  "superseded_archive": [
   {

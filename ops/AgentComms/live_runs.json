@@ -106,30 +106,6 @@
    "title": "The laptop measures rule changes on the new fight: the level 3 Boxer taken apart, then the league's asks as switches (Lock capped a turn, Pull Guard paid, the takedown drain, a stop that costs the card, more health)",
    "brief": "docs/fight2/LEAGUE_S622.md",
    "note": "S622: rounds 2 to 8 saved in docs/tourney2/bench; round 9 asked (the double turn over the bell, clean hits, the Boxer's breath refund - switches swapFirst, critMul, crit, bbjCap). The laptop's clone follows the code-only mirror: python ops/Tools/lite_mirror.py push after an engine change"
-  },
-  "F2LAYOUT2": {
-   "id": "F2LAYOUT2",
-   "status": "running",
-   "seat": "claude",
-   "agent": "Opus 5.5 console worker (PC, tab c13 of S622, worktree E:/FightCamp/wt/f2layout1, branch f2layout2)",
-   "worktree": "E:/FightCamp/wt/f2layout1",
-   "branch": "f2layout2",
-   "started": "2026-12-13T07:40",
-   "eta": "2-4 h",
-   "title": "The same new layout in the .exe: the 3D cage fills the window, panels on the edges, our holo beside each bar, nothing overlapping - the page of TEST 3.6 is the spec",
-   "brief": "ops/research/TASK_F2LAYOUT2.md",
-   "note": "S622: collect when it prints F2LAYOUT2 DONE - run fight2_screen_test + fight2_beats_test here, open docs/f2layout2 stills beside docs/f2layout1, the films; merge by diff; sh tools/export.sh; play the .exe on the hidden desktop (tools/hidden_play.py); WHAT_TO_TRY. Relaunch: E:/FightCamp/wt_tmp/launch/launch_F2LAYOUT2.ps1"
-  },
-  "FIGHT2LEAGUE4": {
-   "id": "FIGHT2LEAGUE4",
-   "status": "done",
-   "seat": "claude",
-   "agent": "Opus 5.5 and Sonnet 5.5 console workers (tabs c15, c16 of S622), Antigravity (free; background run, folder E:/FightCamp/wt/L3_AGY), Ziva (free; her chat, editor on the hidden desktop) on the match server (tab c14, TEST 3.7's rules)",
-   "started": "2026-12-13T08:05",
-   "eta": "1-2 h",
-   "title": "The third agents' league, under TEST 3.7's rules (Resist hard 2, a paid Pull Guard, only an answerable hold taps): do the agents still run out of breath, does the ground still win?",
-   "brief": "ops/research/TASK_FIGHT2LEAGUE4.md",
-   "note": "S622: 12 bouts, four reviews in ops/research/agent_league/fight2c/, digest docs/fight2/LEAGUE3_S622.md (Opus 5-1, Antigravity 4-2, Sonnet 2-4, Ziva 1-5; ground 4-4; 3 bouts reached round 3; overall 6.8, balance 5.0). Tabs closed, Ziva's editor stopped; the server (tab c14) still runs"
   }
  },
  "codex_budget": {
