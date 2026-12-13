@@ -1,0 +1,68 @@
+TOURNEY2 bench, laptop Impact (session "Test"), 13 Dec 2026, tables 2 of 6 and the worth prerequisite. Commit b2b9da51 of Arena's branch.
+
+== plans at 100 bouts (LANES=10 node run.mjs plans 100; 144 cells, 14,400 bouts, 4.72 minutes)
+Population: a fixed plan as each style v each of the three other styles; the opponent thinks; plain (P) and level 4 (L4);
+sides swapped, paired seeds. Draw = half. The number is the FIXED PLAN's win %.
+READ (S621): NO fixed plan gets over 50 % in any cell; the highest is 35.5 (grounder, BJJ v Wrestler, L4). 34 cells at 0 %.
+The old fight's fault (one fixed plan won 72 %, METHOD S604) is not in the new fight: thinking beats every habit.
+plan     style lvl  field | v each other style
+dearest  box  P   13.5 | kick 14.0 | wres 1.0 | bjj 25.5
+dearest  box  L4  19.0 | kick 17.0 | wres 6.0 | bjj 34.0
+dearest  kick P    9.2 | box 0.0 | wres 0.0 | bjj 27.5
+dearest  kick L4   8.2 | box 0.0 | wres 3.0 | bjj 21.5
+dearest  wres P    4.5 | box 8.0 | kick 4.5 | bjj 1.0
+dearest  wres L4   2.0 | box 5.0 | kick 1.0 | bjj 0.0
+dearest  bjj  P    6.0 | box 8.0 | kick 2.0 | wres 8.0
+dearest  bjj  L4  12.7 | box 12.5 | kick 8.0 | wres 17.5
+defence  box  P    6.8 | kick 13.0 | wres 0.5 | bjj 7.0
+defence  box  L4   9.2 | kick 18.0 | wres 4.5 | bjj 5.0
+defence  kick P    3.7 | box 4.0 | wres 0.0 | bjj 7.0
+defence  kick L4   0.8 | box 0.0 | wres 0.0 | bjj 2.5
+defence  wres P   14.2 | box 6.5 | kick 21.0 | bjj 15.0
+defence  wres L4   3.0 | box 1.0 | kick 3.5 | bjj 4.5
+defence  bjj  P   23.7 | box 15.5 | kick 25.0 | wres 30.5
+defence  bjj  L4  25.7 | box 14.0 | kick 29.5 | wres 33.5
+grounder box  P   11.7 | kick 25.5 | wres 3.5 | bjj 6.0
+grounder box  L4  11.3 | kick 22.0 | wres 9.0 | bjj 3.0
+grounder kick P    2.2 | box 2.0 | wres 1.0 | bjj 3.5
+grounder kick L4   2.7 | box 0.0 | wres 4.0 | bjj 4.0
+grounder wres P   13.5 | box 8.0 | kick 25.5 | bjj 7.0
+grounder wres L4   6.3 | box 8.5 | kick 6.5 | bjj 4.0
+grounder bjj  P   23.8 | box 30.0 | kick 23.0 | wres 18.5
+grounder bjj  L4  31.2 | box 35.0 | kick 23.0 | wres 35.5
+upright  box  P    9.7 | kick 20.5 | wres 3.0 | bjj 5.5
+upright  box  L4   9.0 | kick 22.0 | wres 0.0 | bjj 5.0
+upright  kick P    3.5 | box 1.5 | wres 1.0 | bjj 8.0
+upright  kick L4   2.8 | box 0.0 | wres 1.0 | bjj 7.5
+upright  wres P    2.5 | box 0.0 | kick 0.0 | bjj 7.5
+upright  wres L4   2.5 | box 0.0 | kick 0.0 | bjj 7.5
+upright  bjj  P    0.0 | box 0.0 | kick 0.0 | wres 0.0
+upright  bjj  L4   0.0 | box 0.0 | kick 0.0 | wres 0.0
+cover    box  P   11.3 | kick 27.0 | wres 2.0 | bjj 5.0
+cover    box  L4   5.7 | kick 14.0 | wres 1.0 | bjj 2.0
+cover    kick P    0.8 | box 0.0 | wres 0.0 | bjj 2.5
+cover    kick L4   1.3 | box 0.0 | wres 3.0 | bjj 1.0
+cover    wres P    7.2 | box 11.0 | kick 10.5 | bjj 0.0
+cover    wres L4   8.2 | box 9.0 | kick 15.5 | bjj 0.0
+cover    bjj  P    5.3 | box 6.5 | kick 6.5 | wres 3.0
+cover    bjj  L4  12.8 | box 11.0 | kick 13.0 | wres 14.5
+cheap    box  P    0.0 | kick 0.0 | wres 0.0 | bjj 0.0
+cheap    box  L4   0.8 | kick 0.0 | wres 0.0 | bjj 2.5
+cheap    kick P    1.5 | box 1.0 | wres 1.0 | bjj 2.5
+cheap    kick L4   1.7 | box 0.0 | wres 2.0 | bjj 3.0
+cheap    wres P   12.0 | box 1.5 | kick 2.0 | bjj 32.5
+cheap    wres L4   8.5 | box 0.5 | kick 0.0 | bjj 25.0
+cheap    bjj  P    4.5 | box 0.0 | kick 8.0 | wres 5.5
+cheap    bjj  L4   4.5 | box 0.0 | kick 1.0 | wres 12.5
+(each cell +- 3.7 to 9.8 at 95 %.) The laptop's note: upright BJJ lost all 600 bouts - real (a BJJ man who never goes down has
+little to win with) or the plan leaves him nothing to play: not checked. arms adds "target plan" rows only for plans over 50 %.
+
+== worth at 100 (LANES=10 node run.mjs worth 100; 9.67 minutes; field n=300)
+The change in the field win % when ONE copy of the card is thrown out of the plain deck (+ = the man wins MORE without it).
+box:  plain 47.2 +- 5.6; slip +29.5 | high-guard +25.5 | cross +17.2 | shoulder-feint +13.2 | body-hook +8.8 | lead-hook -1.7 | jab -2.3 | read-him -10.3 | deep-breath -13.3 | breathe-behind-the-jab -26.0
+kick: plain 49.5 +- 5.6; check +14.3 | short-knee +10.3 | low-kick -1.2 | teep -4.0 | read-him -5.2 | roundhouse -6.3 | lean-back -7.5 | head-kick -10.3 | deep-breath -11.3 | switch-stance -16.0
+wres: plain 49.5 +- 5.6; underhook +10.5 | double-leg +7.7 | pass +7.3 | ground-and-pound +5.5 | single-leg +5.0 | level-change +1.8 | sprawl +1.3 | read-him +1.2 | grind -16.7 | deep-breath -18.2
+bjj:  plain 53.8 +- 5.7; hip-escape +7.3 | squeeze +4.8 | armbar +4.3 | post-and-frame +4.0 | read-him +3.3 | trip +1.8 | triangle -0.7 | pull-guard -2.5 | patience -4.2 | angle -8.5 | deep-breath -24.5
+READ (S621): the free breath cards carry every deck (Deep Breath -11 to -25, Breathe Behind the Jab -26, Switch Stance -16,
+Grind -17); the Boxer's two answers and his Cross are worth LESS than nothing to the bot (+17 to +30 without them) - a thinner
+deck, or answers the bot cannot use well: to be checked before any change (the thin deck's counterweight is an open item).
