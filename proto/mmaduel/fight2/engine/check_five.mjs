@@ -12,6 +12,7 @@ ok(Object.values(MEN.striker.attrs).reduce((a, x) => a + x) === Object.values(ME
 { const s = start(), c = s.f.B.hand.find(x => x.u === s.f.B.load); ok(!!c, 'he holds the card he shows'); hurt(s, 'B', 3, 'head', 'hit'); ok(s.f.B.load, '3 damage does not break it'); hurt(s, 'B', 4, 'head', 'hit'); ok(!s.f.B.load && !s.f.B.hand.includes(c), '4 in one hit takes it'); }
 { const s = start(); down(s, 'B', 'guard', 'shot'); s.f.A.breath = 9; s.f.A.t.ridden = true; s.f.A.hand.push({ u: 999, id: 'teep', up: false }); ok(!options(s).some(o => o.k === 'getup') && blocked(s, 'A', s.f.A.hand.at(-1)), 'a ridden man gets up by no means'); }
 { const s = start(); down(s, 'A', 'guard', 'shot'); act(s, { k: 'letup' }); ok(s.turn === 'B' && !s.ground, 'letting him up ends your turn'); }
+{ const s = start(), t = k => { s.f.B.hp = k; s.f.B.cut = 2; hurt(s, 'B', 2, 'head', 'cut'); return s.f.B.hp; }; ok(t(9) === 7 && t(2) === 1 && t(1) === 1 && !s.over, 'a cut never knocks a man out'); hurt(s, 'B', 1, 'head', 'hit'); ok(s.over && s.over.w === 'A', 'a punch does'); }
 let shown = 0, kept = 0, broke = 0, most = 0, swaps = 0;
 for (let i = 0; i < 160; i++) { const me = i % 2 ? 'striker' : 'grappler', s = start(me, 40 + i), r = makeRng(i + 1), B = s.f.B; let cur = null, at = 0, moves = 0;
   while (!s.over && moves++ < 3000) { const w = actor(s), f = s.f[w];

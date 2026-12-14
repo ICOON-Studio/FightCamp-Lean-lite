@@ -28,7 +28,7 @@ export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, s
   // ADOPTED S622 (TEST 3.7; docs/tourney2/bench/round8_package.txt, docs/fight2/LEAGUE2_S622.md): hardCost 3 -> 2 ("Resist hard" was a trap:
   // the agents paid it for 52 % of takedowns and were left on 2.0 breath), pullLock 2 -> 1 and pullCost 0 -> 1 (a stopped Trip was not
   // stopped), tapHold 0 -> 1 (a 1-breath Angle he cannot answer landed the sixth point). The ladder: 6 cells outside 40-65 -> 1.
-  lockTurn: 0, chainPay: 2, slBack: 2, pullLock: 1, pullCost: 1, stopCard: 0,
+  lockTurn: 0, chainPay: 2, slBack: 2, pullLock: 1, pullCost: 1, stopCard: 0, cutLeaves: 0,
   // resistBack: breath the defender gets back when his resist (not an answer card) stops a takedown, a tie-up, a pass, a sweep or a
   // get-up (S622: in the league the agents resisted hard 52 % of shots and were left on 2.0 breath; the bots resist hard 4-19 %)
   resistBack: 0,
@@ -244,7 +244,8 @@ export function endTurn(s, why) {
   commit(s, w);
   if (s.n >= s.R.turns * 2) bell(s); else startTurn(s, other(w));
 }
-export function hurt(s, w, n, zone, why) { const f = s.f[w]; f.hp = Math.max(0, f.hp - n); log(s, { t: 'hurt', w, n, zone, hp: f.hp, why }); if (s.R.loosen && f.hp > 0 && n > 0) loosen(s, w, n); if ((s.R.load || s.R.warn) && n >= s.R.loadBreak && why !== 'cut' && f.load) knockOut(s, w, 'hit'); if (f.hp <= 0) finish(s, other(w), zone === 'legs' ? 'legs' : zone === 'body' ? 'body' : 'ko'); }
+// cutLeaves N: a cut never knocks a man out, it leaves him N health (S627, owner: "knocked out on his own turn due to statuses")
+export function hurt(s, w, n, zone, why) { const f = s.f[w]; if (why === 'cut' && s.R.cutLeaves) { n = Math.min(n, f.hp - s.R.cutLeaves); if (n <= 0) return; } f.hp = Math.max(0, f.hp - n); log(s, { t: 'hurt', w, n, zone, hp: f.hp, why }); if (s.R.loosen && f.hp > 0 && n > 0) loosen(s, w, n); if ((s.R.load || s.R.warn) && n >= s.R.loadBreak && why !== 'cut' && f.load) knockOut(s, w, 'hit'); if (f.hp <= 0) finish(s, other(w), zone === 'legs' ? 'legs' : zone === 'body' ? 'body' : 'ko'); }
 
 // the man who is holding is hit: his grip goes
 function loosen(s, w, n) { const f = s.f[w], o = other(w); if (!s.f[o].lock) { f.beat = 0; return; } f.beat = (f.beat || 0) + n; const k = Math.floor(f.beat / s.R.loosen); if (k) { f.beat -= k * s.R.loosen; addLock(s, o, -k, 'loose'); } }

@@ -4,3 +4,5 @@
 3. Wrong this session: I told him Amateur was the easy start. The table behind it used a player who plans two turns ahead; one who does not lost 72 %. I also told him not to end on 0 stamina: measured after, it does not help such a player (28 v 31 %).
 4. NOT done: the fresh reader (the app refused the agent; not tried another way). He has not yet answered TEST 5's question: did he know what he was trying to do?
 Tools new: tools/fight2/mma5.mjs (PLAYER=quick MIND=rookie,novice,amateur), step5.mjs (a bout by hand in words), playall5.mjs (whole bouts through the page + the banned words), layout_check.mjs --five, engine/check_five.mjs, engine/check_terms.mjs.
+
+AFTER THE HANDOVER: he played 5.1 ("i found it easy with the kickboxer, also the opponent got knocked out on his own turn due to statuses") -> TEST 5.2: Bleed leaves 1 HP, own opponents per side, tools/fight2/plans5.mjs (a repeated plan won 89 % on Normal as the Striker, 7 % v Champion: the opponent was weak, not the card strong). Numbers: docs/fight2/TEST5_S627.md.

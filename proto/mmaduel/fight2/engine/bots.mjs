@@ -87,3 +87,5 @@ export const novice = quick, amateur = some(35), contender = some(70), champion 
 // S627: the first level of TEST 5 (a third of his moves are by chance), and two stand-ins for a new player: greedy = quick, careful = quick that ends his turn with 2 stamina left
 export const rookie = (s, rng) => (rng.int(100) < 35 ? random(s, rng) : quick(s, rng));
 export const careful = (s, rng) => { const o = options(s), w = actor(s); if (s.phase === 'main' && s.turn === w && s.f[w].breath <= 2 && s.n < s.R.turns * 2 && o.some(x => x.k === 'end') && o.length > 1) return { k: 'end' }; return quick(s, rng); };
+// S627: the steps between novice and contender, for the Striker's opponent (he found the Striker easy: one repeated plan won 89 % on Normal)
+export const think20 = some(20), think50 = some(50);

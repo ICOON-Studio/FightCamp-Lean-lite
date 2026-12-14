@@ -22,3 +22,14 @@ The fresh reader (a person or agent who does not know the cards says what the pl
 - "how i know if he can stop the pushing off": every takedown, pass, sweep and stand-up card prints its success chance (his stamina: 0 = he cannot, 1, 2+; the Ground gap; his defence card is extra). Bridge now also makes the stand-up CARD unblockable, as it says.
 - Levels one step easier. My table used a player who looks two turns ahead; one who never looks ahead won 31 % as the Striker on the old Amateur and 9 % as the Grappler. Now Novice / Amateur / Contender: Striker 85 / 67 / 31 %, Grappler 41 / 24 / 9 %. Ending with 2 stamina in reserve did not help that player (28 v 31 %).
 - At equal skill: Grappler 54 %, Striker 58 % as the player v Champion.
+## TEST 5.2 (same day: "i found it easy with the kickboxer, also the opponent got knocked out on his own turn due to statuses")
+- A cut scored the knockout: Bleed takes 1 at the start of a man's turn and could be the last. v Amateur it ended 1 bout in 100 for the Striker and 14 in 100 AGAINST him. Now Bleed stops at 1 HP (rule `cutLeaves`, TEST 5 only); a strike, slam or hold has to finish him.
+- Striker: one repeated plan (Push Kick and low kicks, 2 stamina saved, always defend) won 89 % on Normal. The card is not the cause: the same plan wins 16 % v Contender, 7 % v Champion. The opponent was too weak, so each side has its own opponents now (web/pick5.mjs MIND).
+| level | Striker: never looks ahead / best repeated plan | Grappler: the same |
+|---|---|---|
+| Novice (Easy) | 67 / 89 % | 41 / 85 % |
+| Amateur (Normal) | 47 / 76 % | 24 / 68 % |
+| Contender (Hard) | 12 / 43 % | 9 / 50 % |
+| Champion (Very hard) | 4 / 7 % | 3 / not measured |
+- New tool: tools/fight2/plans5.mjs (twelve repeated plans v one opponent). Run it on every later change: a repeated plan over 60 % v Contender is a fault.
+- Checks: five (cut check red first, then 189,952 pass), the eight older ones, 444 choices through the page, layout 812x375 32 states 0 / 0, a bout starts on all eight level buttons.

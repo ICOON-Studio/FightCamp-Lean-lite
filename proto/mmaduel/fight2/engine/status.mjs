@@ -24,7 +24,7 @@ export function statuses(s, w, me = true) {
   if (f.wind) add('wind', 'Winded', `${f.wind}/3`, false, `Stamina recovery: -${f.wind} each turn. Removed at the bell.`);
   if (f.rock) add('rock', 'Rocked', `${f.rock}/2`, false, `Knockdown at ${s.R.kd - 2 * f.rock} head damage in one turn, not ${s.R.kd}.`);
   if (nx.fewer) add('fewer', 'Next draw', '-1', false, `${Y} draw${S} 1 card fewer next turn.`);
-  if (f.cut) add('cut', 'Bleed', f.cut, false, `${f.cut} damage at the start of each of ${your} turns.`);
+  if (f.cut) add('cut', 'Bleed', f.cut, false, `${f.cut} damage at the start of each of ${your} turns.${s.R.cutLeaves ? ' Bleed cannot knock out.' : ''}`);
   if (!f.breath && !mine) add('zero', 'Exhausted', '', false, `0 stamina: ${y} cannot defend.`);
   if (t.dear || nx.dear) add('dear', s.R.twoDecks ? 'Next attack' : 'Pushed back', `+${t.dear || nx.dear}`, false, `${me ? 'Your' : 'His'} next attack costs ${t.dear || nx.dear} more stamina.`);
   if (nx.lessBreath) add('lessBreath', 'Liver', `-${nx.lessBreath}`, false, `${Y} start${S} ${your} next turn with ${nx.lessBreath} less stamina.`);

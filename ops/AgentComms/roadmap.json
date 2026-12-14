@@ -8,12 +8,12 @@
   "updated": "2026-12-14",
   "summary": "S627 (14 Dec): TEST 5 built and on his TRY button as TEST 5.1 - one MMA fight, Striker v Grappler, a standing and a ground deck each, his next attack shown and always kept, the game plan on screen, Load out. He played it once as the Striker: 'got recked by grappler'; 'i keep reading the same weird wording'; 'how i know if he can stop the pushing off'. Done the same day: standard MMA / card game terms on every screen (terms5.mjs + a banned list), success chance on every grappling card, incoming damage as a number, levels one step easier (a player who does not look ahead lost 72 % on the old Amateur).",
   "last_working_commit": "80ab64068",
-  "verified_playable": "TEST 5.1 (web page, TRY button): 12 bouts through the page, two by hand. .exe v0.626.0 (practice walk).",
+  "verified_playable": "TEST 5.2 (web page, TRY button): 12 bouts through the page, two by hand. .exe v0.626.0 (practice walk).",
   "next_action": "His answer to the one question TEST 5 is for: did he know what he was trying to do? YES -> DECKFIX (the other fighters as MMA men, balance). NO -> the plan is still not there: no patch, rethink. Until then no new card-fight rules. Work that does not wait: BLURFIX1.",
-  "next_acceptance": "He says what his plan was in a TEST 5.1 bout.",
+  "next_acceptance": "What he says after a TEST 5.2 bout (a fight he finds neither easy nor hopeless, with a plan he can name).",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
-   "his answer on TEST 5.1: did you know what you were trying to do?",
+   "his play of TEST 5.2 (he found 5.1 easy as the Striker; a bleed knockout on the man's own turn is gone)",
    "PRACTICE in .exe v0.626.0: too fast, too slow or right?"
   ]
  },
@@ -6060,7 +6060,7 @@
    {
     "id": "TEST5",
     "who": "operator",
-    "title": "TEST 5.1 on your TRY button: one bout, then say what your plan was"
+    "title": "TEST 5.2 on your TRY button: bleed cannot knock out, harder opponents for the Striker"
    },
    {
     "id": "DECKFIX",
@@ -6649,7 +6649,7 @@
   "done_recently": [
    {
     "who": "Claude",
-    "title": "TEST 5.1: Striker v Grappler, two decks a man, his next attack shown, real MMA terms, success chance on the cards, easier levels"
+    "title": "TEST 5.2: Striker v Grappler, two decks a man, his next attack shown, real MMA terms, success chance on the cards, easier levels"
    },
    {
     "title": "PRACTICE: he walks like a boxer - eight ways, on the bounce, as long as you hold the key (.exe v0.626.0)",

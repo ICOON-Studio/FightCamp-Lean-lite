@@ -49,7 +49,7 @@ export function keepsWord(s, w, pick) {
 // ---- the two men ------------------------------------------------------------------------------------------------------------
 const D = t => t.split(' ');
 export const RULES5 = { health: 40, hand: 5, twoHands: 3, dealPlace: 1, autoStep: 1, reshuffle: 2, dealDef: 2, counter2: 45, counterBig: 3, keepHand: 3, handCap: 7, holdDef: 1, junk: 1, load: 0,
-  slBack: 2, chainHit: 1, mixShot: 30, holdDmg: 1, grit: 0, tie: 1, twoDecks: 1, stopCard: 2, lockTurn: 5, downShell: 1, upEnds: 1, warn: 1, better: 1, gapPct: 3, speedStep: 8 };
+  slBack: 2, chainHit: 1, mixShot: 30, holdDmg: 1, grit: 0, tie: 1, twoDecks: 1, stopCard: 2, lockTurn: 5, downShell: 1, upEnds: 1, warn: 1, better: 1, gapPct: 3, speedStep: 8, cutLeaves: 1 };
 export const MEN = {
   striker: { name: 'Varga', art: 'kick', rate: { feet: 8, mat: 4 }, attrs: { power: 8, speed: 8, tech: 6, iq: 4, cond: 4 }, perks: ['Chopping Wood', 'Sniper'],
     feet: D('low-kick low-kick calf-kick teep teep jab cross chop-the-tree head-kick head-kick'), mat: D('upkick upkick teep teep elbow elbow jab shoulder-feint grind deep-breath'),

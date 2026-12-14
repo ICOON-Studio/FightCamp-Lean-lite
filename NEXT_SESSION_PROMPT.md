@@ -2,7 +2,7 @@
 Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 
 ## METHOD lines (quote them in the first message)
-- THE ONE TEST OF THE CARD FIGHT: after a bout he can say what his plan was. TEST 3.11 and TEST 4 failed it. TEST 5.1 is on his TRY button; his answer is NOT in yet. No new cards, INK art or balance rounds before it.
+- THE ONE TEST OF THE CARD FIGHT: after a bout he can say what his plan was. TEST 3.11 and TEST 4 failed it. TEST 5.2 is on his TRY button. He was asked twice about 5.1 and answered something else ('i found it easy with the kickboxer, also the opponent got knocked out on his own turn due to statuses'): that is neither a yes nor a no, and the question is not to be asked a third time; read it from what he says about 5.2. No new cards, INK art or balance rounds before it.
 - A WIN TABLE IS MEASURED WITH A PLAYER WHO DOES NOT LOOK AHEAD (PLAYER=quick) before any level is called easy. The thinking bot won 94 % where he got wrecked.
 - WORDS: every word on the fight screen comes from engine/terms5.mjs. A phrase he throws out goes into terms_ban.mjs the same turn, then tools/fight2/playall5.mjs. Never fix one word alone.
 - NEVER EDIT THE PAGE HE PLAYS: his TRY button (8797) serves E:/FightCamp/Lean/proto live. Work in E:/FightCamp/wt/test38 (branch test38), then publish as in COMMANDS.
@@ -12,12 +12,12 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 - CONTEXT: S627 ran to 585k by printing whole source files early. Hand over near 420k: get_usage after each stage.
 
 ## WHERE IT STANDS
-- TEST 5.1 (docs/fight2/TEST5_S627.md): one MMA fight, Striker v Grappler, two decks a man, his next attack shown and kept, game plan on screen, success chance on grappling cards. He played TEST 5 once as the Striker and lost ("got recked by grappler"); 5.1 (easier levels, new words) came after it.
+- TEST 5.1 (docs/fight2/TEST5_S627.md): one MMA fight, Striker v Grappler, two decks a man, his next attack shown and kept, game plan on screen, success chance on grappling cards. He played TEST 5 once as the Striker and lost ("got recked by grappler"); 5.1 (easier levels, new words) came after it. TEST 5.2 (after "i found it easy with the kickboxer, also the opponent got knocked out on his own turn due to statuses"): Bleed stops at 1 HP, the Striker has his own stronger opponents; a repeated plan (Push Kick + low kicks) had won 89 % on Normal. Run tools/fight2/plans5.mjs on every later change.
 - .exe v0.626.0 still has TEST 3.7's fight. Online page 3.7 on purpose.
 - The fresh reader of the screens was refused by the app (agent launch); he may allow it.
 
 ## DO NEXT
-0. Ask for his one answer if the board has none: in a TEST 5.1 bout, did he know what he was trying to do, even while losing?
+0. His words on TEST 5.2 if there are any (do not ask the plan question again: passed over twice).
 1. YES -> DECKFIX: the other fighters as MMA men with two decks, balance (both PLAYER=think and PLAYER=quick), then INK cards, then the port to the .exe (PORT39). The Grappler is too hard for a new player (41 / 24 / 9 % on Novice / Amateur / Contender): first candidate.
    NO -> no patch. Ask what he was thinking at each turn, then rethink the plan layer.
 2. Work that does not wait for him: BLURFIX1 ("uniform_set is null" 2 a picture in the .exe only: draw_list_bind_uniform_set, the engine's side of needs_motion_vectors, not the add-on's compute). It is the next item.
