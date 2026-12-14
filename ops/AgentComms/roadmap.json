@@ -9,7 +9,7 @@
   "summary": "S626 (13 Dec, late evening): HE WALKS LIKE A BOXER in the practice room (his 'a small step every time, like a robot'): eight ways on the bounce for as long as the key is held, twice as fast, made from one real boxer's footwork, planted feet still, both cameras keep both men in the picture; .exe v0.626.0, walked by Claude in the real .exe. NO MORE DEAD HANDS, the rules part: two hands (attack on your turn, defence on his, dealt where you are) are in the test branch; a Boxer's turn now starts with 4.6 of 4.7 cards usable (was 3.1 of 6) and no attack in 4-6 % of turns (was 27). 37 of about 90 new cards are in the engine, each tested (Boxer 32, Kickboxer 32); Wrestler, BJJ and the shared cards are on paper. THREE NEW CARD LOOKS (ink, bronze, oil) after his 'None, try again': our own code paints our own men; his pick is Q-S294-473.",
   "last_working_commit": "6c0c5d6dd",
   "verified_playable": ".exe v0.626.0 (the practice room walked with held keys in the real .exe, only the known motion blur error in its log); TEST 3.10 (web page).",
-  "next_action": "1. His pick of the card look (Q-S294-473) and his notes on the walk (v0.626.0). 2. DECKFIX: collect the laptop's step A table, balance the Boxer's and the Kickboxer's builds (COMBO is the weak one), build TEST 3.11 (page work for two hands), play it, hand it over. 3. The BJJ and Wrestler cards into the engine. 4. CARDART on his pick. Details: NEXT_SESSION_PROMPT.md.",
+  "next_action": "Order changed 14 Dec on the owner's 'shouldnt we build the mechanics first': 1. the two-hands screen (test38), 2. BJJ 19 + Wrestler 19 + shared 14 into the engine, 3. play whole bouts, TEST 3.11, 4. fine balance after he has played (the laptop only keeps the rules from being broken), 5. the cards in INK (docs/cardart3/ink.html).",
   "next_acceptance": "He walks in PRACTICE (.exe v0.626.0) and says too fast / too slow / right; he picks a card look.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
@@ -6055,7 +6055,7 @@
    {
     "id": "DECKFIX",
     "who": "Claude (cards, page), the laptop (rules)",
-    "title": "No more dead hands: the two hands work in the test branch, 98 of about 150 cards are in (Boxer and Kickboxer complete). Next: balance, the page for it, TEST 3.11 to you; then BJJ and the Wrestler",
+    "title": "TWO HANDS, MECHANICS FIRST (your question, 14 Dec): the fight screen for them, the BJJ and Wrestler cards in the game, whole bouts played, TEST 3.11 to you; the fine balance comes after you have played",
     "after": ""
    },
    {
@@ -6090,8 +6090,8 @@
    },
    {
     "id": "CARDART2",
-    "who": "your pick, then Claude",
-    "title": "The best looking cards, no AI art: three new looks - ink, bronze, oil - painted by our own code from our own men. Your pick is on the board, then every card",
+    "who": "Claude",
+    "title": "Cards in INK (your pick, 14 Dec; the price is see-through as you marked): the four kinds of card and the better version, then one fighter's deck at a time",
     "after": ""
    },
    {

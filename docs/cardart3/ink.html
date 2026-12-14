@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- CARDART3 (S626): after "None, try again" on three cards made of raw renders. The PICTURE gets a hand now: tools/cardart3_paint.py, our own code, on
+     passes of our own two men (tools/cardart3_pose.gd). No generator, nothing bought. Two moves each, so it is a set and not one lucky picture. -->
+<html lang="en"><head><meta charset="utf-8"><title>Ink</title>
+<style>
+@font-face { font-family: Bebas; src: url(../../proto/mmaduel/web/fonts/BebasNeue-Regular.ttf); }
+@font-face { font-family: Barlow; src: url(../../proto/mmaduel/web/fonts/Barlow-SemiBold.ttf); }
+:root { --sta: #35d073; --red: #d8342a; --ink: #0d0c0f; --paper: #ece6d8; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 690px; height: 830px; overflow: hidden; background: #171a21; color: #eceff4; font: 600 20px/1.3 Barlow; padding: 34px 44px; }
+main { display: grid; grid-template-columns: 1fr; gap: 34px; }
+h2 { font: 400 44px/1 Bebas; margin-bottom: 20px; }
+.pair { display: flex; gap: 14px; } .sizes { display: flex; align-items: flex-end; gap: 14px; margin-top: 22px; }
+.k { position: relative; container-type: size; aspect-ratio: 5 / 7; flex: none; overflow: hidden; } .k > * { position: absolute; }
+.big { width: 290px; } .mid { width: 178px; } .hand { width: 190px; } .hand .ty, .tx { display: none; }
+.nm { font-family: Bebas; white-space: nowrap; } .pic { inset: 0; background-size: cover; background-position: 50% 0; }
+.double .nm { --f: 1; } .box { --c: #c8372d; } .wres { --c: #2f6fc4; }
+.off .pic { filter: grayscale(1) brightness(.5); } .why { display: none; } .off .why { display: block; left: 0; right: 0; top: 46%; background: #f2c230; color: #0d0c0f; font: 400 13cqw/18cqw Bebas; text-align: center; }
+
+/* INK: a two-colour print. The words sit on the paper, torn off along the brush's own slant */
+.I { background: var(--paper); border-radius: 5% / 3.57%; }
+.I .foot { inset: 68% 0 0 0; background: var(--paper); clip-path: polygon(0 24%, 12% 19%, 30% 17%, 47% 11%, 66% 9%, 83% 2%, 100% 0, 100% 100%, 0 100%); }
+.I .cut { inset: 66.8% 0 0 0; background: var(--ink); clip-path: polygon(0 24%, 12% 19%, 30% 17%, 47% 11%, 66% 9%, 83% 2%, 100% 0, 100% 8%, 83% 9%, 66% 15%, 47% 17%, 30% 23%, 12% 25%, 0 31%); }
+.I .nm { left: 5cqw; top: 76.5%; font-size: 24cqw; line-height: 20cqw; color: var(--ink); }
+.I .ty { left: 5.4cqw; top: 90.6%; font: 600 5.4cqw/6cqw Barlow; color: var(--c); } .I .tx { left: 5.4cqw; top: 95%; display: none; }
+.I .co { left: 5cqw; top: 2.5cqw; color: var(--sta); font: 400 27cqw/27cqw Bebas; -webkit-text-stroke: 3.4cqw var(--ink); paint-order: stroke fill; } /* his mark, 14 Dec: no disc, the man is seen behind the price */
+.I .dm { right: 4cqw; top: 80.5%; width: 21cqw; height: 22cqw; background: var(--red); clip-path: polygon(3% 8%, 96% 0, 100% 90%, 6% 100%); color: #fff; font: 400 22cqw/24cqw Bebas; text-align: center; }
+.I::after { content: ''; position: absolute; inset: 0; border: 1.5cqw solid var(--ink); border-radius: 5cqw; }
+
+/* BRONZE: a trophy on a dark wall; the name is cut into its plate */
+.Z { background: #0b0908; border-radius: 5% / 3.57%; }
+.Z .pic { inset: 0 0 12% 0; } .Z .shade { inset: 55% 0 0 0; background: linear-gradient(transparent, #0b0908 52%); }
+.Z .plate { left: 5cqw; right: 5cqw; bottom: 5cqw; height: 33cqw; border-radius: 1.6cqw; background: linear-gradient(176deg, #f3cf86 0, #c08a3c 22%, #8a5a22 60%, #b98239 88%, #6e4518 100%); box-shadow: inset 0 .7cqw 0 #ffe9b8, inset 0 -.9cqw 0 #4b2c0d, 0 1.4cqw 3cqw #000; }
+.Z .nm { left: 9cqw; bottom: 17cqw; font-size: 20cqw; line-height: 16cqw; color: #2a1605; text-shadow: 0 .45cqw 0 #f7d998; }
+.Z .ty { left: 9.4cqw; bottom: 8.6cqw; font: 600 5.6cqw/6cqw Barlow; color: #2a1605; }
+.Z .co, .Z .dm { width: 22cqw; height: 22cqw; border-radius: 50%; border: 1.5cqw solid #c9964a; box-shadow: inset 0 1cqw 1.6cqw #000a, 0 .8cqw 1.6cqw #000; font: 400 18.5cqw/20.5cqw Bebas; text-align: center; }
+.Z .co { left: 4cqw; top: 4cqw; background: #14110f; color: var(--sta); } .Z .dm { right: 8cqw; bottom: 10.5cqw; background: var(--red); color: #fff; }
+.Z::after { content: ''; position: absolute; inset: 0; border: 1.5cqw solid; border-color: #d9ab5f #7a4f1e #57340f #b98239; border-radius: 5cqw; }
+
+/* OIL: a painting; the words on the dark of its own foot, one thin line of the style's colour */
+.O { background: #0c0b0d; border-radius: 5% / 3.57%; }
+.O .foot { inset: 56% 0 0 0; background: linear-gradient(transparent, #0c0b0d 50%); } .O .line { left: 6cqw; right: 6cqw; bottom: 15.6cqw; height: .9cqw; background: var(--c); }
+.O .nm { left: 6cqw; bottom: 17.6cqw; font-size: 24cqw; line-height: 19cqw; color: #fbf3e2; text-shadow: 0 .8cqw 2cqw #000; }
+.O .ty { left: 6.2cqw; bottom: 7cqw; font: 600 5.6cqw/6cqw Barlow; color: #d9d0bf; }
+.O .co, .O .dm { width: 20cqw; height: 22cqw; font: 400 20cqw/23.5cqw Bebas; text-align: center; border-radius: 1.6cqw; }
+.O .co { left: 5cqw; top: 5cqw; background: #0c0b0ddd; color: var(--sta); } .O .dm { right: 6cqw; bottom: 18.5cqw; background: var(--red); color: #fff; }
+.O::after { content: ''; position: absolute; inset: 0; border: 1.2cqw solid var(--c); border-radius: 5cqw; }
+.hand .nm { font-size: 27cqw; } .hand.Z .nm { font-size: 24cqw; bottom: 12cqw; } .hand.Z .plate { height: 30cqw; } .hand.I .nm { top: 81%; } .hand.O .nm { bottom: 9cqw; } .hand.O .line { bottom: 6cqw; }
+.hand .co { width: 29cqw; height: 29cqw; font-size: 26cqw; line-height: 31cqw; } .hand.Z .co { line-height: 28cqw; } .hand.I .co { width: auto; height: auto; font-size: 36cqw; line-height: 34cqw; -webkit-text-stroke-width: 4.4cqw; }
+.hand.I .dm { top: 60%; width: 27cqw; height: 28cqw; font-size: 28cqw; line-height: 31cqw; } .hand.Z .dm { bottom: auto; top: 4cqw; right: 4cqw; width: 29cqw; height: 29cqw; font-size: 26cqw; line-height: 28cqw; } .hand.O .dm { bottom: auto; top: 5cqw; right: 5cqw; width: 27cqw; height: 29cqw; font-size: 27cqw; line-height: 31cqw; }
+.double.I .nm, .double.O .nm { font-size: 18.6cqw; } .double.Z .nm { font-size: 15.6cqw; } .double.hand.I .nm, .double.hand.O .nm { font-size: 25cqw; } .double.hand.Z .nm { font-size: 22cqw; }
+</style></head><body><main id="m"></main>
+<script>
+const A = { cross: ['Cross', 3, 3, 'Attack · Mid, Close', 'box'], double: ['Double Leg', 3, 3, 'Attack · Mid, Close', 'wres'] };
+const card = (L, f, id, size, off) => { const [n, c, d, t, s] = A[id]; return `<div class="k ${L} ${size} ${id} ${s} ${off ? 'off' : ''}"><div class="pic" style="background-image:url(art/${id}_${f}.webp)"></div><div class="shade"></div><div class="cut"></div><div class="foot"></div><div class="plate"></div><div class="line"></div><div class="co">${c}</div><div class="dm">${d}</div><div class="nm">${n}</div><div class="ty">${t}</div><div class="why">Step in</div></div>`; };
+document.getElementById('m').innerHTML = [['I', 'ink', 'Ink']].map(([L, f, t]) => `<section><h2>${t}</h2><div class="pair">${card(L, f, 'cross', 'big')}${card(L, f, 'double', 'big')}</div><div class="sizes">${card(L, f, 'cross', 'hand')}${card(L, f, 'double', 'hand')}${card(L, f, 'cross', 'hand', 1)}</div></section>`).join('');
+</script></body></html>

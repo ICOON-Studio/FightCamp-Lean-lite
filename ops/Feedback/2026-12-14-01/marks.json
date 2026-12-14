@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-14-01",
+  "title": "",
+  "source": "media:_sent/2026-12-13_2315_three_card_looks_ink_bronze_oil_cross_an/cards.png",
+  "saved": "2026-12-14T04:18:48",
+  "image": {
+    "file": "original.png",
+    "width": 1920,
+    "height": 820
+  },
+  "marked": "marked.png",
+  "coordinates": "percent of image size, origin top-left, x right, y down",
+  "marks": [
+    {
+      "n": 1,
+      "tool": "box",
+      "intent": "wrong",
+      "note": "can  you make this transparent",
+      "x": 18.4,
+      "y": 12.6,
+      "w": 4.2,
+      "h": 10.4
+    }
+  ]
+}

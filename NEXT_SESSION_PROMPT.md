@@ -19,6 +19,8 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
   Its next table (1234+5 at 600, then what brings BJJ down) is coming: ask it. It cannot see test38: send code as text.
 
 ## DO NEXT
+ORDER CHANGED by him 14 Dec ('shouldnt we build the mechanics first or we do it at the same time ?'): MECHANICS FIRST - the two-hands screen, then the BJJ / Wrestler / shared cards, whole bouts played, TEST 3.11; the fine balance of 1a-b comes AFTER he has played.
+CARD LOOK = INK (Q-S294-473), his mark on it: no black disc behind the price (docs/cardart3/ink.html, done).
 0. FIRST MESSAGE: the walk (v0.626.0), the card pick, any note he left.
 1. DECKFIX to TEST 3.11 (his order: "this is bad , fix it , we need 2-3 times the cards"). a) What each Boxer card is worth on the starting deck (36 %, 180 bouts a card, noise +-7): test38 docs/fight2/box_cards_worth_s626.txt.
    Too strong: Liver Shot +17, Counter Right +16 (92 % v the Kickboxer), Pull Counter +12, Philly Shell +13, Body Investment +12. Worth nothing: Find the Rhythm -3, Double Jab -1, Catch and Jab -1, Roll and Hook -1,
