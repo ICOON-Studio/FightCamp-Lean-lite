@@ -3,6 +3,7 @@
 // calculayted correctly ?"). check_flow.mjs holds this file to cost(): the steps must add up to the price in every state of 1,200 bouts.
 import { cost, stepFirst, kindOf, attr, has, top, under, place, other, turnNo } from './fight.mjs';
 import { CARDS } from './cards.mjs';
+import { charged } from './deckgame.mjs';
 
 const PRICE = {
   'cross': () => 'straight after a Jab',
@@ -21,6 +22,7 @@ export function costWhy(s, w, c) {
   if (d.price) { const m = d.price(s, w, n, c); to(m, under(s, w) && !['armbar', 'triangle'].includes(c.id) ? 'from underneath it is a short elbow' : PRICE[c.id] ? PRICE[c.id](s, w) : 'its own rule'); }
   const first = () => { if (f.t.cards === 0 && attr(f, 'speed') >= 10) to(n - 1, 'Speed 10, your first card of the turn'); };
   if (d.type === 'Answer' && w !== s.turn) { if (f.bait) to(0, 'Draw Him In makes it free'); else if (f.powers.philly && f.shellAt !== turnNo(s)) to(0, 'Philly Shell: the first one in his turn is free'); }
+  if (d.type === 'Junk') return { base, now: cost(s, w, c), why, sum: n };
   if (d.type !== 'Attack') { if (w === s.turn) first(); return { base, now: cost(s, w, c), why, sum: Math.max(0, n) }; }
   if (k === 'shot') {
     to(n - (f.t.shotOff || 0), 'set up this turn');
@@ -36,6 +38,7 @@ export function costWhy(s, w, c) {
   if ((k === 'hold' || k === 'clinch') && f.t.gripOff) to(n - 1, 'Grip Fight');
   if (k === 'pass' && s.f[other(w)].powers.closed && top(s, w)) to(n + 1, 'his Closed Guard');
   if ((k === 'shot' || k === 'sweep') && f.t.freeRoll) to(0, 'your Kimura was stopped, so this one is free');
+  if (charged(s, w, c)) to(n - 1, 'you loaded it last turn');
   to(n + (f.t.dear || 0), 'his last body shot or push');
   if (has(f, 'Two Worlds') && d.art !== f.art && d.art !== 'any' && !f.t.second) to(n - 1, 'Two Worlds');
   first();
@@ -47,6 +50,7 @@ const zoneOf = (s, w, c) => { const a = CARDS[c.id].attack(s, w, c); return a &&
 export function dmgWhy(s, w, c) {
   const f = s.f[w], d = CARDS[c.id], k = kindOf(s, w, c), o = other(w), why = [];
   if (d.type !== 'Attack') return why;
+  if (charged(s, w, c)) why.push([2, 'loaded']);
   if (f.t.grit) why.push([f.t.grit, 'Fired up']);
   if (k === 'punch') { if (f.t.lift && zoneOf(s, w, c) === 'head') why.push([f.t.lift, 'Body Jab']); if (f.t.side) why.push([f.t.side, 'Pivot Out']); if (f.powers.invest && zoneOf(s, w, c) === 'body') why.push([1, 'Body Investment']); }
   if (k === 'kick') { if (f.t.skip) why.push([f.t.skip, 'Skip Step']); if (f.powers.base && !s.ground && zoneOf(s, w, c) === 'legs') why.push([1, 'Break the Base']); }

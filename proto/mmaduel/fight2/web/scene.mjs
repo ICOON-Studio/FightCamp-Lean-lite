@@ -3,7 +3,7 @@ import { StageArt, RX, TY, PX } from '../../web/stage_art.mjs';
 import { ASSET } from '../../web/clips.mjs';
 import { play, initSound } from '../../web/sound.mjs';
 
-const ART = { 'jab': 'mma_jab', 'cross': 'mma_cross', 'lead-hook': 'mma_hook', 'body-hook': 'mma_bhook', 'breathe-behind-the-jab': 'bjab', 'shoulder-feint': 'feint', 'slip': 'slip', 'high-guard': 'blockhigh', 'one-two': 'cross', 'uppercut': 'mma_upper', 'overhand': 'mma_over',
+const ART = { 'dead-leg': 'mma_lowk', 'winded': 'mma_bhook', 'rocked': 'mma_hook', 'jab': 'mma_jab', 'cross': 'mma_cross', 'lead-hook': 'mma_hook', 'body-hook': 'mma_bhook', 'breathe-behind-the-jab': 'bjab', 'shoulder-feint': 'feint', 'slip': 'slip', 'high-guard': 'blockhigh', 'one-two': 'cross', 'uppercut': 'mma_upper', 'overhand': 'mma_over',
   'liver-shot': 'bhook', 'pour-it-on': 'rhook', 'counter-right': 'kb_cross', 'low-kick': 'mma_lowk', 'teep': 'mma_teep', 'roundhouse': 'mma_bodyk', 'head-kick': 'mma_headk', 'switch-stance': 'kb_lowk', 'check': 'check', 'lean-back': 'back', 'short-knee': 'mma_knee', 'elbow': 'mma_elbow',
   'question-mark-kick': 'kb_headk', 'thai-clinch': 'mt_tie', 'kick-off-the-jab': 'kb_jab', 'conditioned-shins': 'kb_bodyk', 'double-leg': 'wr_shot', 'single-leg': 'mma_shot', 'ground-and-pound': 'mma_gpunch', 'grind': 'mma_gbody', 'level-change': 'stiff', 'pass': 'mma_bpunch', 'sprawl': 'wr_lock',
   'underhook': 'wr_tie', 'body-lock': 'mma_lock', 'mat-return': 'wr_lock', 'cage-pressure': 'stepin', 'heavy-hips': 'mma_gbody', 'cradle': 'mma_hhit', 'pull-guard': 'mma_pull', 'trip': 'mma_tie', 'armbar': 'mma_gsub', 'triangle': 'mma_tsub', 'angle': 'circle', 'squeeze': 'bjj_tsub', 'patience': 'guard',

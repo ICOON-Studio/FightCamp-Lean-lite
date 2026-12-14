@@ -26,7 +26,7 @@ const def = (atk, ans, o = {}, up = false) => { const s = set(o); s.turn = 'B'; 
 
 // ---- the list itself ----
 for (const [id, t] of Object.entries(TEXT)) { ok(CARDS[id], 'no rule for ' + id); if (!CARDS[id]) continue; eq([CARDS[id].cost, CARDS[id].type, CARDS[id].art], [t.cost, t.type, t.art], id + ' cost, type, art'); eq((START[t.art] || []).filter(x => x === id).length, t.start, id + ' copies in the starting deck'); }
-eq(Object.keys(CARDS).length, 150, 'cards');
+eq(Object.keys(CARDS).length, 153, 'cards: 150 and the three bad ones');
 // ---- boxing ----
 { let s = set(); s.f.A.pile.push({ u: 900, id: 'cross' }); go(s, 'jab'); take(s); eq([hp(s), s.f.A.hand.map(c => c.id), s.f.A.rhythm], [1, ['cross'], 1], 'jab lands');
   eq(cost(s, 'A', s.f.A.hand[0]), 2, 'cross straight after a jab'); s = set(); go(s, 'jab', true); take(s); eq(s.f.A.breath, 8, 'jab+ breath back');
@@ -216,6 +216,19 @@ no('look-down', {}, 'without a Dead Leg'); { const s = set(); s.f.B.dead = 1; go
   { const r = def('double-leg', 'circle-away'); eq([r.can, r.s.range, r.s.ground], [true, 'long', null], 'circle away from a takedown'); ok(def('squeeze', 'circle-away', CL).can, 'and from a clinch'); price('circle-away', 1, {}, null, true); }
   { const r = def('cross', 'trade'); eq([r.can, hp(r.s, 'A'), hp(r.s), r.s.turn], [true, 3, 3, 'B'], 'trade'); eq(hp(def('cross', 'trade', {}, true).s), 4, 'trade+'); }
   { const run = v => { const s = set({ rules: { stop: 5 } }); if (v) s.f.A.powers.vet = 1; s.turn = 'B'; s.f.B.t = { cards: 0, landed: 0, head: 0 }; const a = give(s, 'B', 'jab'), d = give(s, 'A', 'slip'); s.f.A.attrs.speed = 4; act(s, { k: 'card', u: a.u }); act(s, { k: 'answer', u: d.u }); return s; }; eq([run(1).log.some(e => e.t === 'stop'), run(1).f.A.vetAt], [true, 0 + run(1).round], 'veteran: never too late'); const s = set(); go(s, 'veteran'); eq(A0(s).powers.vet, 1, 'veteran'); price('veteran', 0, {}, null, true); }
+}
+// ---- S626: the deck game (deckgame.mjs) ----
+{ const D = { rules: { keepHand: 3, handCap: 7, junk: 1, load: 1, twoHands: 3, holdDef: 1, loadBreak: 4 } }, H = (s, w = 'A') => s.f[w].hand.map(c => c.id), clean = s => { for (const w of ['A', 'B']) Object.assign(s.f[w], { held: [], def: [], defUsed: [], began: true }); return s; };
+  { const s = clean(set(D)); go(s, 'low-kick'); take(s); eq(H(s, 'B'), ['dead-leg'], 'a Low Kick puts a Dead Leg in his hand'); eq(cost(s, 'A', give(s, 'A', 'head-kick')), 4, 'and the Head Kick is cheaper'); }
+  { const s = clean(set(D)); s.f.A.dead = 2; s.f.A.wind = 1; s.f.A.rock = 1; s.f.A.pile = []; go(s, 'jab'); take(s); eq(H(s).sort(), ['dead-leg', 'dead-leg', 'rocked', 'winded'], 'what he carries is in his hand'); const n = s.f.A.breath; for (const id of ['dead-leg', 'winded', 'rocked']) { seen.add(id); act(s, { k: 'card', u: s.f.A.hand.find(c => c.id === id).u }); } eq([H(s), s.f.A.dead, s.f.A.wind, s.f.A.rock, n - s.f.A.breath], [['dead-leg'], 1, 0, 0, 4], 'played, they are gone'); }
+  { const s = clean(set(D)); const k = give(s, 'A', 'jab'); act(s, { k: 'end' }); ok(s.f.A.hand.includes(k), 'he keeps what he does not play'); s.f.A.pile = [1, 2, 3, 4, 5].map(i => ({ u: 900 + i, id: 'cross', up: false })); act(s, { k: 'end' }); eq(H(s), ['jab', 'cross', 'cross', 'cross'], 'and draws three'); }
+  { const s = clean(set(D)); const c = give(s, 'A', 'cross'); ok(options(s).some(o => o.k === 'load' && o.u === c.u), 'he can load'); act(s, { k: 'load', u: c.u }); eq(cost(s, 'A', c), 3, 'nothing yet this turn'); act(s, { k: 'end' }); act(s, { k: 'end' }); eq(cost(s, 'A', c), 2, 'loaded: 1 cheaper'); act(s, { k: 'card', u: c.u }); take(s); eq(hp(s), 5, 'and 2 harder'); eq(s.f.A.load, 0, 'once'); }
+  { const s = clean(set({ ...D, range: 'close' })); const c = give(s, 'B', 'cross'); s.f.B.load = c.u; go(s, 'lead-hook'); take(s); ok(s.f.B.hand.includes(c), '2 damage does not shake it'); go(s, 'uppercut'); take(s); ok(!s.f.B.hand.includes(c) && s.f.B.disc.includes(c), 'one hit of 4 or more knocks the loaded card out'); }
+  { const s = clean(set(D)); s.f.B.pile = [1, 2, 3, 4].map(i => ({ u: 900 + i, id: 'cross', up: false })); go(s, 'teep'); take(s); act(s, { k: 'end' }); eq(H(s, 'B').filter(x => x === 'cross').length, 2, 'teep: he draws 1 fewer'); }
+  { const s = clean(set({ ...D, range: 'close' })); give(s, 'B', 'cross'); go(s, 'dirty-boxing'); take(s); eq(s.f.B.disc.map(c => c.id), ['cross'], 'dirty boxing: he drops an attack card'); }
+  { const s = clean(set(D)); s.f.A.pile = [{ u: 901, id: 'head-kick', up: false }, { u: 902, id: 'jab', up: false }]; go(s, 'corner-advice'); act(s, { k: 'pick', u: 901 }); eq(H(s), ['head-kick'], 'corner advice: any card from the draw pile'); }
+  { const s = clean(set({ ...D, range: 'close' })); go(s, 'uppercut'); take(s); act(s, { k: 'end' }); eq([s.f.B.rock, H(s, 'B').includes('rocked')], [1, true], '5 to the head in a turn: Rocked'); }
+  { const s = clean(set(D)); s.f.A.def = ['slip', 'check', 'sprawl', 'slip'].map((id, i) => ({ u: 950 + i, id, up: false })); act(s, { k: 'end' }); act(s, { k: 'end' }); eq(s.f.A.held.length, 3, 'he sees his three defence cards on his own turn'); const was = s.f.A.held.map(c => c.u).sort(); act(s, { k: 'end' }); eq(s.f.A.hand.filter(c => CARDS[c.id].type === 'Answer').map(c => c.u).sort(), was, 'and they are the ones he has in the other turn'); }
 }
 for (const id of Object.keys(CARDS)) ok(seen.has(id), id + ' is never tested');
 console.log(bad ? `FAIL: ${bad} of ${n} checks wrong` : `PASS: ${n} checks, ${Object.keys(CARDS).length} cards`); process.exit(bad ? 1 : 0);

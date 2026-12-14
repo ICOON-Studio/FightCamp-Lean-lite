@@ -2,6 +2,7 @@
 // The state is plain data (JSON-safe, its own RNG inside): options(s) lists what the man to decide may do, act(s, o) does it.
 // The approved card list is docs/fight2/cards.json; what each card DOES is cards.mjs; this file is the flow of a bout.
 import { shuffle, randInt } from './rng.mjs';
+import { syncJunk, rocked, kdAt, hands, drawTurn, charged, canLoad, loadIt, knockOut } from './deckgame.mjs';
 import { CARDS } from './cards.mjs';
 import { TEXT } from './cards_text.mjs';
 
@@ -76,7 +77,10 @@ export const R = { health: 36, max: 10, back: 5, hand: 6, rounds: 3, turns: 3, s
   // tie 1: level on the judges' cards, the man with more health left wins (a draw only when that is level too)
   tie: 0,
   // dealDef 2: setting 2 of dealPlace for the defence hand only
-  twoHands: 0, dealPlace: 0, dealDef: 0, autoStep: 0, counter2: 0 };
+  // counterBig N (owner, 14 Dec: "Yes, big swings only"): only a strike whose card normally costs N breath or more can be countered
+  // THE DECK GAME (deckgame.mjs): keepHand N, handCap, holdDef, junk, load, loadBreak
+  keepHand: 0, handCap: 7, holdDef: 0, junk: 0, load: 0, loadBreak: 4,
+  twoHands: 0, dealPlace: 0, dealDef: 0, autoStep: 0, counter2: 0, counterBig: 0 };
 export const CORNER = {
   ice: (s, f, n) => { f.hp = Math.min(s.R.health, f.hp + n); }, breath: (s, f, n) => { f.breath += n; }, film: (s, f) => { f.film = s.round; },
   cards: (s, f, n) => { f.next.cards = n; }, push: (s, f, n) => { f.next.grit = n; },
@@ -124,14 +128,14 @@ const isAns = c => CARDS[c.id].type === 'Answer';
 // a deck that brings six answers or more is dealt as it is; today's decks (two or three) are filled up for the bench
 function splitDeck(s, f) { const a = f.pile.filter(isAns), ids = new Set(a.map(c => c.id)); f.pile = f.pile.filter(c => !isAns(c)); f.def = []; f.defUsed = []; if (a.length >= 6) { f.def = a; return; } for (const c of a) f.def.push(c, { ...c, u: s.uid++ }); for (const id of ['slip', 'high-guard', 'sprawl', 'underhook']) if (!ids.has(id)) f.def.push({ u: s.uid++, id, up: false }); }
 function sweep(f) { f.def.push(...f.hand.filter(isAns)); f.hand = f.hand.filter(c => !isAns(c)); f.defUsed.push(...f.disc.filter(isAns)); f.disc = f.disc.filter(c => !isAns(c)); }
-function dealDef(s, w) { const f = s.f[w], got = [], smart = Math.max(s.R.dealPlace, s.R.dealDef) > 1, th = smart ? threats(s, w) : null; f.def = shuffle(s, f.def);
+function dealDef(s, w, want = s.R.twoHands, quiet = false) { const f = s.f[w], got = [], smart = Math.max(s.R.dealPlace, s.R.dealDef) > 1, th = smart ? threats(s, w) : null; f.def = shuffle(s, f.def);
   const find = () => { let i = f.def.length - 1; if (smart) { while (i >= 0 && (got.includes(f.def[i].id) || !fits(s, w, f.def[i], th))) i--; if (i >= 0) return i; i = f.def.length - 1; } while (i >= 0 && !fits(s, w, f.def[i], th)) i--; return i; };
-  while (got.length < s.R.twoHands && f.hand.length < 10) { let i = find(); if (i < 0) { if (!f.defUsed.length) break; f.def = shuffle(s, [...f.def, ...f.defUsed]); f.defUsed = []; i = find(); if (i < 0) break; } const c = f.def.splice(i, 1)[0]; f.hand.push(c); got.push(c.id); }
-  log(s, { t: 'dealdef', w, n: got.length, ids: got }); }
+  while (got.length < want && f.hand.length < 16) { let i = find(); if (i < 0) { if (!f.defUsed.length) break; f.def = shuffle(s, [...f.def, ...f.defUsed]); f.defUsed = []; i = find(); if (i < 0) break; } const c = f.def.splice(i, 1)[0]; f.hand.push(c); got.push(c.id); }
+  log(s, { t: 'dealdef', w, n: got.length, ids: got, ...(quiet ? { held: true } : {}) }); }
 // ---- piles -------------------------------------------------------------------------------------------------------------
 export function draw(s, w, n, refill = false) {
   const f = s.f[w], got = [];
-  while (got.length < n && f.hand.length < 10) {
+  while (got.length < n && f.hand.length < (s.R.keepHand ? 14 : 10)) {
     let at = f.pile.length - 1; while (at >= 0 && !fits(s, w, f.pile[at])) at--;
     if (at < 0) { const key = turnNo(s), back = (refill || s.R.reshuffle === 1 ? f.disc : s.R.reshuffle === 2 ? f.disc.filter(c => c.now !== key) : []).filter(c => !s.R.twoHands || !isAns(c));
       if (!back.some(c => fits(s, w, c))) break; const keep = f.disc.filter(c => !back.includes(c)); f.pile = shuffle(s, f.pile.length ? [...f.pile, ...back] : back); f.disc = keep; for (const c of f.pile) delete c.off;
@@ -180,11 +184,14 @@ function bell(s) {
   if (s.round > 1 && s.R.swapFirst) s.first = other(s.first);
   for (const w of ['A', 'B']) {
     const f = s.f[w], o = s.f[other(w)];
-    if (!has(o, 'Chopping Wood')) f.dead = 0;
-    if (!o.powers.invest) f.wind = 0;
+    const less = n => (s.R.junk ? Math.max(0, (n || 0) - 1) : 0);   // the deck game: the corner takes one of each away
+    if (!has(o, 'Chopping Wood')) f.dead = less(f.dead);
+    if (!o.powers.invest) f.wind = less(f.wind);
+    f.rock = less(f.rock);
     f.bait = 0; f.lock = 0; f.rhythm = 0; f.dmg = 0; f.ctrl = 0; f.downs = 0; f.chin = false; f.shotLast = false; f.next = {}; f.t = {};
     f.breath = Math.min(f.max, Math.max(f.breath, s.R.start) + (attr(f, 'cond') >= 10 ? 2 : 0));
-    if (s.R.twoHands) { sweep(f); f.def.push(...f.defUsed); f.defUsed = []; }
+    if (s.R.twoHands) { f.hand.push(...(f.held || [])); f.held = []; sweep(f); f.def.push(...f.defUsed); f.defUsed = []; }
+    if (s.R.keepHand && s.round > 1) { for (const c of [...f.pile, ...f.disc]) delete c.off; syncJunk(s); continue; }   // the piles and the hand go on into the next round
     f.pile = shuffle(s, [...f.pile, ...f.hand, ...f.disc]); f.hand = []; f.disc = []; for (const c of f.pile) delete c.off;
   }
   if (s.round > 1 && s.R.corner) for (const w of ['A', 'B']) { const c = s.R.corner[w]; if (c) CORNER[c[0]](s, s.f[w], c[1]); }
@@ -203,8 +210,10 @@ function startTurn(s, w) {
   const keep = Math.max(has(f, 'In the Pocket') ? 2 : 0, nx.rhythm || 0); f.rhythm = nx.rhythm ? keep : Math.min(f.rhythm, keep);
   if (o.lock > 0 && !has(f, 'Spider')) addLock(s, other(w), -1, 'slack');
   if (s.n > 1 || !s.R.slowStart) gain(s, w, Math.max(0, s.R.back + step2(attr(f, 'cond')) - f.wind - (nx.lessBreath || 0) - (under(s, w) ? s.R.under : 0) + (under(s, w) && has(f, 'Comfortable Down There') ? 2 : 0) + (top(s, w) && f.powers.hips ? 1 : 0)), 'turn');
-  if (s.R.twoHands) { sweep(f); sweep(o); dealDef(s, other(w)); }
+  syncJunk(s);
+  if (s.R.holdDef) hands(s, w, dealDef); else if (s.R.twoHands) { sweep(f); sweep(o); dealDef(s, other(w)); }
   const want = handMax(s, f) + (top(s, w) && has(f, 'Mat Boss') ? 1 : 0) + (nx.cards || 0);
+  if (s.R.keepHand) { drawTurn(s, w, handMax(s, f), (top(s, w) && has(f, 'Mat Boss') ? 1 : 0) + (nx.cards || 0) - (nx.fewer || 0)); return; }
   // answer cards he kept must not eat his turn: with them set aside he holds at least minNew cards (owner S619, three answers in a hand of six:
   // "i can't play anything here")
   draw(s, w, Math.max(want - f.hand.length, Math.min(s.R.minNew || 0, want) - f.hand.filter(c => def(c).type !== 'Answer').length), true);
@@ -213,9 +222,10 @@ export function endTurn(s, why) {
   const w = s.turn, f = s.f[w]; if (s.over) return;
   for (const c of f.hand) delete c.off;
   // a fresh hand every turn: what he did not play is used up, his answers stay for the other man's turn (no hand of dead cards)
-  if (s.R.fresh) { const keep = f.hand.filter(c => def(c).type === 'Answer'), gone = f.hand.filter(c => def(c).type !== 'Answer'); f.hand = keep; f.disc.push(...gone); }
+  if (s.R.fresh && !s.R.keepHand) { const keep = f.hand.filter(c => def(c).type === 'Answer'), gone = f.hand.filter(c => def(c).type !== 'Answer'); f.hand = keep; f.disc.push(...gone); }
   if (f.t.cards >= 6 && has(f, 'Crowd Favourite')) f.next.cards = 2;
   if (f.t.empty) f.breath = 0;
+  if (f.t.head >= 5 && !f.t.kd) rocked(s, other(w));
   if (s.fence && s.fence.by === w && s.fence.turns-- <= 0) s.fence = null;
   if (top(s, w)) f.ctrl += s.R.ctrl; else if (s.clinch === w) f.ctrl += 1;
   f.shotLast = f.t.shot; f.cameIn = !!f.t.inn; f.pour = false;
@@ -223,7 +233,7 @@ export function endTurn(s, why) {
   log(s, { t: 'end', w, why, cards: f.t.cards, breath: f.breath });
   if (s.n >= s.R.turns * 2) bell(s); else startTurn(s, other(w));
 }
-export function hurt(s, w, n, zone, why) { const f = s.f[w]; f.hp = Math.max(0, f.hp - n); log(s, { t: 'hurt', w, n, zone, hp: f.hp, why }); if (s.R.loosen && f.hp > 0 && n > 0) loosen(s, w, n); if (f.hp <= 0) finish(s, other(w), zone === 'legs' ? 'legs' : zone === 'body' ? 'body' : 'ko'); }
+export function hurt(s, w, n, zone, why) { const f = s.f[w]; f.hp = Math.max(0, f.hp - n); log(s, { t: 'hurt', w, n, zone, hp: f.hp, why }); if (s.R.loosen && f.hp > 0 && n > 0) loosen(s, w, n); if (s.R.load && n >= s.R.loadBreak && why !== 'cut' && f.load) knockOut(s, w, 'hit'); if (f.hp <= 0) finish(s, other(w), zone === 'legs' ? 'legs' : zone === 'body' ? 'body' : 'ko'); }
 
 // the man who is holding is hit: his grip goes
 function loosen(s, w, n) { const f = s.f[w], o = other(w); if (!s.f[o].lock) { f.beat = 0; return; } f.beat = (f.beat || 0) + n; const k = Math.floor(f.beat / s.R.loosen); if (k) { f.beat -= k * s.R.loosen; addLock(s, o, -k, 'loose'); } }
@@ -235,6 +245,7 @@ export function cost(s, w, c) {
   if (c.off !== undefined) n = Math.min(n, c.off < 0 ? Math.max(0, n + c.off) : c.off);
   if (d.price) n = d.price(s, w, n, c);
   if (d.type === 'Answer' && w !== s.turn && (f.bait || (f.powers.philly && f.shellAt !== turnNo(s)))) return 0;   // Draw Him In, Philly Shell (S626)
+  if (d.type === 'Junk') return n;
   if (d.type !== 'Attack') return w === s.turn && f.t.cards === 0 && attr(f, 'speed') >= 10 ? Math.max(0, n - 1) : Math.max(0, n);
   if (k === 'shot') n -= (f.t.shotOff || 0) + (s.fence && s.fence.by === w ? 1 : 0) - Math.min(f.dead, s.R.deadShot);
   if (k === 'kick' && f.powers.south && !f.t.south) n -= 1;
@@ -246,6 +257,7 @@ export function cost(s, w, c) {
   if ((k === 'hold' || k === 'clinch') && f.t.gripOff) n -= 1;
   if (k === 'pass' && s.f[other(w)].powers.closed && top(s, w)) n += 1;
   if ((k === 'shot' || k === 'sweep') && f.t.freeRoll) n = 0;
+  if (charged(s, w, c)) n -= 1;
   n += f.t.dear || 0;
   if (has(f, 'Two Worlds') && d.art !== f.art && d.art !== 'any' && !f.t.second) n -= 1;
   if (f.t.cards === 0 && attr(f, 'speed') >= 10) n -= 1;
@@ -274,7 +286,9 @@ export const stepCost = (s, w, d = 'in') => (s.f[w].t.stepFree ? 0 : 1 + Math.mi
 export const getupCost = (s, w) => Math.max(1, -(s.f[w].t.room || 0) + s.R.getup + s.f[w].dead + Math.min(s.R.worse, place(s)) + (s.f[other(w)].powers.hips ? 1 : 0) + (s.fence ? 1 : 0) + s.R.lockUp * Math.ceil(s.f[w].lock / 2));
 export const letupCost = (s, w) => s.R.lockUp * Math.ceil(s.f[w].lock / 2) + (s.f[other(w)].powers.closed ? 1 : 0);   // a hold on the man on top: he pays to stand out of it
 // a counter without a card: any strike on the feet, 2 breath, once in each turn of the other man
-export const canCounter = (s, w, p) => !!s.R.counter2 && isStrike(p) && !s.ground && s.f[w].breath >= 2 && s.f[w].countered !== turnNo(s);
+// a big swing: by the price printed on the card, so a Cross made cheap by a Jab is still one
+export const bigSwing = (s, id) => !!id && CARDS[id].cost >= s.R.counterBig;
+export const canCounter = (s, w, p) => !!s.R.counter2 && isStrike(p) && bigSwing(s, p.card) && !s.ground && s.f[w].breath >= 2 && s.f[w].countered !== turnNo(s);
 export const actor = s => (s.phase === 'answer' ? other(s.turn) : s.turn);
 
 export function options(s) {
@@ -293,6 +307,7 @@ export function options(s) {
     out.push({ k: 'take' }); return out;
   }
   for (const c of f.hand) if (blocked(s, w, c) === null) out.push({ k: 'card', u: c.u });
+  if (s.R.load) for (const c of f.hand) if (canLoad(s, w, c)) out.push({ k: 'load', u: c.u });
   if (f.t.cradle) { if (f.breath >= f.t.cradle) out.push({ k: 'uncradle' }); }
   else if (!s.ground) {
     if (s.clinch && f.breath >= 2 + f.dead) out.push({ k: 'break' });
@@ -336,12 +351,14 @@ export const shelled = (s, w) => !!s.R.shell && s.turn !== w && under(s, w) && s
 export const critPct = (s, p) => (p.crit ? 100 : s.R.crit + 5 * step2(attr(s.f[p.by], 'tech')));
 
 // ---- acting ------------------------------------------------------------------------------------------------------------
-export function act(s, o) {
+export function act(s, o) { const r = step(s, o); if (!s.over) syncJunk(s); return r; }
+function step(s, o) {
   const w = actor(s), f = s.f[w];
   if (s.phase === 'over') return s;
   if (!options(s).some(x => x.k === o.k && x.u === o.u)) return s;
   if (s.phase === 'pick') return pick(s, w, o);
   if (s.phase === 'answer') return answer(s, w, o);
+  if (o.k === 'load') { loadIt(s, w, f.hand.find(c => c.u === o.u)); return s; }
   if (o.k === 'end') { endTurn(s, 'stop'); return s; }
   if (o.k === 'card') { play(s, w, f.hand.find(c => c.u === o.u)); return s; }
   if (o.k === 'in' || o.k === 'out') {
@@ -355,7 +372,7 @@ export function act(s, o) {
 }
 export function play(s, w, c) {
   const f = s.f[w], d = def(c); if (s.R.autoStep && d.can && d.can(s, w, c)) { const r = reach(s, w, c); if (r) { f.breath -= r.step; s.range = r.range; f.t.stepFree = false; f.t.stepped = true; if (r.d === 'in') f.t.inn = true; log(s, { t: 'step', w, d: r.d, range: r.range, auto: r.step }); } }
-  const n = cost(s, w, c), k = kindOf(s, w, c);
+  const n = cost(s, w, c), k = kindOf(s, w, c), hot = charged(s, w, c); if (f.load === c.u) f.load = 0;
   f.hand.splice(f.hand.indexOf(c), 1); f.breath -= n;
   log(s, { t: 'play', w, id: c.id, u: c.u, cost: n, breath: f.breath, where: where(s, w), kind: k });
   if (s.R.reshuffle === 2) c.now = turnNo(s);
@@ -363,7 +380,7 @@ export function play(s, w, c) {
   if (d.type === 'Attack') { if (k === 'hold' || k === 'clinch') f.t.gripOff = 0; if (k === 'shot' || k === 'sweep') f.t.freeRoll = false; if (k === 'punch' && f.t.free) f.t.free--; if (k === 'kick') { f.t.kickFree = false; f.t.south = true; } if (s.R.dearOnce) f.t.dear = 0; }
   if (d.once) f.gone.push(c); else if (d.type === 'Power') f.gone.push(c); else f.disc.push(c);
   delete c.off;
-  if (d.type === 'Attack') offer(s, w, d.attack(s, w, c), c, n); else d.use(s, w, c);
+  if (d.type === 'Attack') { const p = d.attack(s, w, c); if (hot) { p.hot = true; if (p.dmg !== undefined) p.dmg += 2; else if (p.lock) p.lock += 1; else p.easy = (p.easy || 0) - 25; } offer(s, w, p, c, n); } else d.use(s, w, c);
 }
 const HINT = { punch: 'head', kick: 'legs', knee: 'body', elbow: 'head', shot: 'shot', clinch: 'clinch', hold: 'hold', pass: 'pass', sweep: 'sweep', escape: 'escape', feint: 'feint' };
 // an attack waits for the other man's answer
@@ -461,7 +478,7 @@ function land(s, p) {
     if (p.zone === 'body' && has(f, 'Body Snatcher')) { gain(s, w, -1, 'snatch'); gain(s, a, 1, 'snatch'); }
     if (under(s, w) && v.powers.rubber) addLock(s, a, 1, 'rubber');
     if (crit && !s.ground && attr(f, 'power') >= 10 && s.range !== 'long') { s.range = s.range === 'close' ? 'mid' : 'long'; log(s, { t: 'step', w, d: 'knocked', range: s.range }); }
-    if (p.zone === 'head') { const was = shelled(s, w); f.t.head += n; if (!was && shelled(s, w)) log(s, { t: 'shell', w }); if (!s.ground && f.t.head >= s.R.kd && !f.t.kd) knock(s, a); }
+    if (p.zone === 'head') { const was = shelled(s, w); f.t.head += n; if (!was && shelled(s, w)) log(s, { t: 'shell', w }); if (!s.ground && f.t.head >= kdAt(s, w) && !f.t.kd) knock(s, a); }
   }
   f.t.last = p.card;
   if (p.kind === 'escape' && !p.card) { getUp(s, a); return; }

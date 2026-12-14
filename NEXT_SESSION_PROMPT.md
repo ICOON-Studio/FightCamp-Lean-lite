@@ -12,21 +12,19 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 
 ## WHERE IT STANDS (13 Dec, about 23:30)
 - .exe v0.626.0 in Builds/: PRACTICE = he walks like a boxer (WHAT_TO_TRY.txt). The fight's rules and screen in it are still TEST 3.7's.
-- PAGE: TEST 3.11 on his TRY button (main = test38 for proto/mmaduel/fight2). Online page 3.7 on purpose (he compares; S623).
-- test38 (pushed) = main for the page: 150 cards, two hands ON through engine/twohands.mjs RULES (fight.mjs defaults stay off: the old benches). Checks: check_cards, flow, status, events, two.
+- PAGE: TEST 4 on his TRY button (main = test38 for proto/mmaduel/fight2). Online page 3.7 on purpose (he compares; S623).
+- test38 (pushed) = main for the page: 150 cards, two hands and the deck game ON through engine/twohands.mjs RULES (fight.mjs defaults stay off: the old benches). Checks: check_cards, flow, status, events, two.
 - THE LAPTOP ("Test" in ListAgents): step A is measured, ops/research/TWOHANDS_LAPTOP_S626.md (read its Decision first). Hands fixed, table not: with the OLD decks the Boxer loses 21 points and BJJ gains 19.
   Its next table (1234+5 at 600, then what brings BJJ down) is coming: ask it. It cannot see test38: send code as text.
 
 ## DO NEXT
-## METHOD (his verdict on TEST 3.11, 14 Dec): "the fight is not engaging ... it feels like you play whatever you have in hand without any real plan". No cards, INK art or balance until the fight gives him a plan:
-ops/research/PLAN_SCOPE_S626.md (keep your cards, see what he is loading, damage that stays). His yes to it comes first. Counters only against big swings (his yes) is on test38, NOT published: it ships with that version.
-0. FIRST MESSAGE: his notes on TEST 3.11 (his TRY button since 14 Dec 05:30), on the walk (v0.626.0).
-1. TEST 3.11 IS OUT: two hands on the screen, all 150 cards in the engine with a test each, docs/fight2/TEST311_S626.md. The order was his ("shouldnt we build the mechanics first"): the fine balance comes AFTER his notes.
-   Rules and decks: engine/twohands.mjs (the page, the run and tools/fight2 read it). Tools: table4.mjs (the four styles, `'{"rule":n}' level4`), picks.mjs (is a card a choice), deckfix.mjs (old), E:/FightCamp/tmp/s626b/hand.mjs (play by hand).
-   Balance to do: the Kickboxer wins only 25-30 % against the Wrestler, the Boxer 29 % against BJJ; Liver Shot, Counter Right, Philly Shell, Pull Counter, Body Investment too strong (trim by side effect or place, never price 1 -> 2);
-   Switch Stance plays itself (86 %). Card worths with a deep thinker (ops/research/CARDCHOICE_S626.md). Collect the laptop's BJJ table (its base has dealDef 0, ours has dealDef 2: tell it).
-   Asked of him nothing yet: is the Counter (both men, 45 %, ends the turn) fair? Played by hand it decided the bout twice.
-2. After his yes: port to the .exe (PORT39 becomes the 3.11 port), online page moves from 3.7.
+## METHOD (his verdict on TEST 3.11): "it feels like you play whatever you have in hand without any real plan". No new cards, INK art or balance rounds until he says he had a plan. ops/research/PLAN_SCOPE_S626.md.
+HOW TO TALK TO HIM: no "you're right"; challenge him with evidence (memory feedback_no_yesman_challenge_s626). Open the ALL_CARDS sheet before any card or rule (feedback_use_all_cards_sheet_s626).
+0. FIRST MESSAGE: his notes on TEST 4 and on the walk (v0.626.0).
+1. TEST 4 = THE DECK GAME is on his TRY button: docs/fight2/TEST4_S626.md. Rules: engine/deckgame.mjs, switches in engine/twohands.mjs RULES (keepHand, handCap, holdDef, junk, load, loadBreak; each can be dropped alone).
+   Tools (tools/fight2): hand.mjs (play by hand: `node tools/fight2/hand.mjs kick wres 33 shot.png "low-kick,load:head-kick,end"`), playall.mjs, use.mjs (how often each tool is used), planlab.mjs (does a plan pay), table4.mjs, layout_check.mjs.
+   If he still has no plan: look at the load first (is he using it?), not at more cards. BJJ's starting deck 37 %; BJJ taps weak men in round 1.
+2. After his yes: fine balance (a deep thinker, CARDCHOICE_S626.md), then the port to the .exe, the online page moves from 3.7.
 3. CARDART = INK (his pick, Q-S294-473; his mark: no disc behind the price, docs/cardart3/ink.html): the system (Answer, Boost, Power, the + version), then one style at a time. README in docs/cardart3. The head kick's foot never meets his head from any side: fix or pick another moment.
 4. THE ANIMATION ITEM: a hit on the guard that still does damage moves nobody; a stopped ground move moves nobody; GROUNDANIM. The walk (FreeWalk) is in PRACTICE only: the 3D fight still uses the old steps - the next
    place for it (a fight's range changes), through the fight player, never as a layer.

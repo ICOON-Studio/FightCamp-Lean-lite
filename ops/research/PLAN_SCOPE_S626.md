@@ -43,3 +43,18 @@ Counted in our 150 cards: 0 touch his deck, 0 put a bad card in a deck, 0 keep a
 - Load -> big hit -> knocks HIS load out -> he never gets one off: cap 1 load a man, 4+ in ONE hit, and a man can load behind a defence hand he can see.
 - Keeping cards + draw cards: hold 7.
 Bars: planlab (a man who looks past the next turn must gain, not lose); no style under 35 or over 65; a bout by hand where Claude can say the plan before each turn. Then him.
+
+## TEST 4 FAILED (his words, 14 Dec): "No, still no plan"; "got recked on the ground"; "sitll didnt understand what load does when to use it etc"
+- My fault first: I told him to take the Kickboxer v the Wrestler. Measured after (60 bouts, starting decks): he wins 32 %, starts 57 % of his turns underneath, 81 % of the damage he takes is on the ground, only 6 of his 12 attack cards do anything there.
+- My own "I had a plan" is no evidence: I know the cards. LOAD was a button that only shows on the card pointed at.
+## HIS QUESTION: "how the fight would go mma vs mma , both fighters have all cards ?"
+Probe (80 bouts a row, think v think, same rules, decks of 24-33 cards out of the 150; E:/FightCamp/tmp/s626b/mma.mjs):
+| | first wins | ground, % of turns | the place changes, a bout | KO / body+legs / tap / judges | underneath, cards usable |
+|---|---|---|---|---|---|
+| all arts v the same | 44 | 41 | 4.8 | 11 / 9 / 8 / 73 | 5.8 of 6.0 |
+| striker v grappler, both MMA | 56 | 49 | 5.0 | 28 / 8 / 5 / 60 | 5.7 of 6.0 |
+| striker v striker | 59 | 30 | 3.4 | 30 / 13 / 0 / 56 | 5.5 of 5.8 |
+| grappler v grappler | 54 | 63 | 5.5 | 9 / 0 / 13 / 79 | 6.0 of 6.3 |
+No hopeless pairing, nobody helpless on the ground. Nothing here shows that HE will feel a plan.
+## PROPOSED (waits for his yes): two MMA fighters, each with a base (about two thirds of his deck), and TWO DECKS A MAN - standing and ground. Where the fight is decides which one you draw from, so the plan is WHERE: "he is better on the ground, keep it standing".
+Both men's strength per place on screen before and during the fight. LOAD goes out (the player's button); the warning of what he is about to do stays. Sheet: Mixed Martial Cards has a striking deck and a grappling deck.

@@ -8,6 +8,7 @@ import * as bots from './bots.mjs';
 import { makeRng } from './rng.mjs';
 import { CARDS } from './cards.mjs';
 import { deckOf } from './decks.mjs';
+import { RULES } from './twohands.mjs';
 import { PERKS } from './cards_text.mjs';
 import { statuses, ICON, SILENT } from './status.mjs';
 const DIR = path.dirname(fileURLToPath(import.meta.url)), src = ['cards.mjs', 'cards_box.mjs', 'cards_kick.mjs', 'cards_wres.mjs', 'cards_bjj.mjs', 'cards_any.mjs', 'fight.mjs'].map(f => fs.readFileSync(path.join(DIR, f), 'utf8')).join('\n');
@@ -20,10 +21,10 @@ if (flags.size < 25) no(`only ${flags.size} flags found: the search is broken`);
 for (const k of flags) if (!ICON[k] && !SILENT[k]) no(`the rules set "${k}" and the player is never told (add a chip, or a reason in SILENT)`);
 const img = path.join(DIR, '../../web/img/status');
 for (const [k, i] of Object.entries(ICON)) if (!fs.existsSync(path.join(img, i + '.svg'))) no(`no picture for ${k}: ${i}.svg`);
-const seen = {}, K = ['box', 'kick', 'wres', 'bjj'], all = Object.keys(CARDS), perks = PERKS.map(p => p[0]); let states = 0, most = 0;
+const seen = {}, K = ['box', 'kick', 'wres', 'bjj'], all = Object.keys(CARDS).filter(id => CARDS[id].type !== 'Junk'), perks = PERKS.map(p => p[0]); let states = 0, most = 0;
 for (let seed = 1; seed <= 420; seed++) {
   const R0 = makeRng(seed * 77), r = () => R0.int(1000) / 1000, pick = a => a[R0.int(a.length)], man = art => ({ name: art, art, deck: [...deckOf(art), ...Array.from({ length: 8 }, () => pick(all.filter(id => [art, 'any'].includes(CARDS[id].art) || r() < 0.25)))].map(id => ({ id, up: r() < 0.3 })), attrs: {}, perks: [pick(perks), pick(perks)] });
-  const s = newFight({ A: man(K[seed % 4]), B: man(K[(seed >> 2) % 4]), seed }), rng = makeRng(seed), q = n => R0.int(n);
+  const s = newFight({ A: man(K[seed % 4]), B: man(K[(seed >> 2) % 4]), seed, rules: seed % 2 ? RULES : {} }), rng = makeRng(seed), q = n => R0.int(n);
   for (let n = 0; !s.over && n < 900; n++) {
     for (const w of ['A', 'B']) for (const me of [true, false]) { const L = statuses(s, w, me); most = Math.max(most, L.length); states++;
       for (const x of L) { seen[x.k] = (seen[x.k] || 0) + 1; if (!x.icon || !x.name || !x.tip || /undefined|NaN|null/.test(x.name + x.n + x.tip)) no(`${x.k}: ${JSON.stringify(x)}`); } }

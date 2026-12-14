@@ -3,7 +3,7 @@
 import { TEXT } from './cards_text.mjs';
 import { STATS } from './builds.mjs';
 
-export const RULES = { hand: 5, twoHands: 3, dealPlace: 1, autoStep: 1, reshuffle: 2, dealDef: 2, counter2: 45,   // the hands, measured: ops/research/TWOHANDS_LAPTOP_S626.md
+export const RULES = { health: 30, hand: 5, twoHands: 3, dealPlace: 1, autoStep: 1, reshuffle: 2, dealDef: 2, counter2: 45, counterBig: 3, keepHand: 3, handCap: 7, holdDef: 1, junk: 1, load: 1,   // the hands, measured: ops/research/TWOHANDS_LAPTOP_S626.md
   slBack: 2, chainHit: 1, mixShot: 40, holdDmg: 1, grit: 0, tie: 1 };                                        // P2: the Wrestler who strikes
 const D = t => t.split(' ');
 export const START = {
@@ -22,7 +22,7 @@ export function deckWhy(deck) {
 }
 // what a win can offer him: his own style's cards and the ones any style may use, that are not in his starting deck
 const ARTS = ['box', 'kick', 'wres', 'bjj'];
-export const won = (art, def) => Object.keys(TEXT).filter(id => (TEXT[id].art === art || TEXT[id].art === 'any' || !ARTS.includes(TEXT[id].art)) && isAnswer(id) === !!def && !START[art].includes(id));
+export const won = (art, def) => Object.keys(TEXT).filter(id => (TEXT[id].art === art || TEXT[id].art === 'any' || !ARTS.includes(TEXT[id].art)) && TEXT[id].type !== 'Junk' && isAnswer(id) === !!def && !START[art].includes(id));
 // the test fighters: level 4 = the cards, points and perk three wins would have given them
 export const BUILDS = {
   box: { extra: ['uppercut', 'liver-shot', 'shovel-hook'], attrs: { tech: 2, cond: 4 }, perk: 'Every Third Punch' },

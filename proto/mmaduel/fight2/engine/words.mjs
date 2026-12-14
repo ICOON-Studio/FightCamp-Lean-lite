@@ -7,12 +7,13 @@ const ZONE = { head: 'to the head', body: 'to the body', legs: 'to the legs' };
 // what every label printed on a card means, for the tooltip (owner S618: "when you put a label in the card like boost you
 // need to explain what it does in the tooltip")
 // the name on the screen: the cards of your defence hand are Defence cards (the data calls them Answer)
-export const TY = t => (t === 'Answer' ? 'Defence' : t);
+export const TY = t => (t === 'Answer' ? 'Defence' : t === 'Junk' ? 'Bad card' : t);
 export const LABEL = {
   Attack: 'Aimed at him. He may stop it with a Defence card.',
   Answer: 'Played in HIS turn, to stop his attack. It comes in your defence hand, dealt when his turn starts.',
   Boost: 'Works the moment you play it. No Defence card stops it.',
   Power: 'Played once a bout. It does not come back to your deck.',
+  Junk: 'Damage you carry. It takes a place in your hand until you play it: then it is gone for good.',
   'sure crit': 'If it lands it is certain to hit half as hard again.',
   'no answer': 'He cannot stop this one.' };
 // the same labels on HIS cards (his hand, shown by Read Him)
@@ -43,7 +44,11 @@ export function words(e, me, names) {
     case 'sure': return e.kind === 'set' ? null : `${mine ? 'He' : 'You'} cannot answer this one.`;
     case 'draw': return mine ? `You draw ${e.n === 1 ? N(e.ids[0]) : e.n + ' cards'}.` : null;
     case 'breath': return e.why === 'turn' ? `${S} get${s} ${e.n} breath back.` : ['step', 'getup', 'break', 'feint', 'cradle', 'letup'].includes(e.why) ? null : e.n > 0 ? `${S} get${s} ${e.n} breath back.` : `${S} lose${s} ${-e.n} breath.`;
-    case 'mark': return e.n < 0 ? `${S} shake${s} off ${e.k === 'dead' ? 'a Dead Leg' : 'the wind'} (${e.at} left).` : `${S} ${got('have')} ${e.k === 'dead' ? 'a Dead Leg' : 'been Winded'} (${e.at}).`;
+    case 'mark': return e.n < 0 ? `${S} shake${s} off ${e.k === 'dead' ? 'a Dead Leg' : 'the wind'} (${e.at} left).` : `${S} ${got('have')} ${e.k === 'rock' ? 'been Rocked' : e.k === 'dead' ? 'a Dead Leg' : 'been Winded'} (${e.at}).`;
+    case 'burn': return `${S} get${s} rid of ${e.k === 'rock' ? 'a Rocked' : e.k === 'dead' ? 'a Dead Leg' : 'a Winded'}.`;
+    case 'load': return `${S} load${s} ${mine ? N(e.id) : 'a big one'} for next turn.`;
+    case 'knock': return e.why === 'hit' ? `The hit knocks ${N(e.id)} out of ${his} hands.` : `${S} drop${s} ${N(e.id)}.`;
+    case 'fewer': return `${S} draw${s} 1 card fewer next turn.`;
     case 'lock': { // a Lock that moves without a hold card says what moved it (S619: a low kick into Rubber Guard ended a bout with no reason given)
       const who = mine ? 'you' : S, by = { rubber: 'Rubber Guard: the hit tightens it. ', frame: 'Post and Frame: the hit tightens it. ', pull: '', slack: 'The hold slips: ', loose: 'The hits loosen the grip: ' }[e.why] || '';
       if (e.less) return e.n > 0 ? `Heavy Hips takes ${e.less} off the hold: the Lock on ${who} goes up to ${e.at} of 6.` : `Heavy Hips: the hold does not tighten (the Lock on ${who} stays at ${e.at}).`;

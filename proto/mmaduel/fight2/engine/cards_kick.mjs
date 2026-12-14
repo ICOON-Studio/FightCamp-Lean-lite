@@ -1,5 +1,6 @@
 // DECKFIX (S626): the Kickboxer's 19 new cards (13 -> 32), docs/fight2/CARDS_DECKFIX_REST.md. Three builds: LEGS, HEAD, DISTANCE. cards.mjs hands its makers in (T).
 import { draw, gain, mark, log, other, top, under } from './fight.mjs';
+import { fewer } from './deckgame.mjs';
 import { again } from './cards_box.mjs';
 const UP = { close: 'mid', mid: 'long', long: 'long' };
 const out = (s, w, why) => { if (s.ground || s.clinch || s.range === 'long') return; s.range = UP[s.range]; log(s, { t: 'step', w, d: why || 'out', range: s.range }); };
@@ -12,7 +13,7 @@ export function kickNew(T) {
     // ---- attacks
     'range-jab': { art: 'kick', cost: 1, type: 'Attack', kind: 'punch', can: s => (s.ground ? G : near(s, 'long', 'mid')), attack: (s, w, c) => ({ kind: 'punch', zone: 'head', dmg: c.up ? 2 : 1, far: s.range === 'long' }), land: (s, w, p) => { if (p.far) draw(s, w, 1); } },
     'calf-kick': K(2, ['mid'], (s, w, c) => ({ zone: 'legs', dmg: c.up ? 2 : 1 }), (s, w) => { const n = mark(s, other(w), 'dead', 2); if (s.f[w].powers.shins) gain(s, w, Math.max(1, n), 'shins'); }),
-    'oblique-kick': K(1, ['long', 'mid'], (s, w, c) => ({ zone: 'legs', dmg: c.up ? 2 : 1 }), (s, w) => { v(s, w).next.noin = true; log(s, { t: 'jam', w: other(w) }); }),
+    'oblique-kick': K(1, ['long', 'mid'], (s, w, c) => ({ zone: 'legs', dmg: c.up ? 2 : 1 }), (s, w) => { v(s, w).next.noin = true; log(s, { t: 'jam', w: other(w) }); fewer(s, other(w)); }),
     'switch-kick': K(2, ['mid'], (s, w, c) => ({ zone: 'body', dmg: (c.up ? 4 : 3) + (s.f[w].t.stance ? 2 : 0) })),
     'spinning-back-kick': K(3, ['mid'], (s, w, c) => ({ zone: 'body', dmg: c.up ? 5 : 4 }), (s, w) => shove(s, w)),
     'axe-kick': K(4, ['mid'], (s, w, c) => ({ zone: 'head', dmg: c.up ? 6 : 5, pierce: true })),

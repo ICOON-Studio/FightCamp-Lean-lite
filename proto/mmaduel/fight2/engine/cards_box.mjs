@@ -1,6 +1,7 @@
 // DECKFIX (S626): the Boxer's 18 new cards (14 -> 32), docs/fight2/CARDS_DECKFIX_BOXER.md. Three builds: COMBO, BODY, COUNTER.
 // cards.mjs hands its card makers in (T), so the two files never wait for each other while loading.
 import { draw, gain, mark, log, other, hurt } from './fight.mjs';
+import { fewer } from './deckgame.mjs';
 
 // what a man can tell apart as it comes: a straight punch, or one that comes round
 const STRAIGHT = ['range-jab', 'jab', 'cross', 'double-jab', 'corkscrew-uppercut', 'superman-punch'], ROUND = ['lead-hook', 'overhand', 'uppercut', 'check-hook', 'finishing-hook', 'dirty-boxing'];
@@ -24,7 +25,7 @@ export function boxNew(T) {
     // ---- boosts
     'find-the-rhythm': boost('box', 1, (s, w, c) => { s.f[w].rhythm += c.up ? 3 : 2; log(s, { t: 'rhythm', w, n: c.up ? 3 : 2, at: s.f[w].rhythm }); draw(s, w, 1); }, { can: T.feetOnly }),
     'feint-high': boost('box', 0, (s, w, c) => { s.f[w].t.low = c.up ? 2 : 1; log(s, { t: 'feinthigh', w }); }, { can: T.feetOnly }),
-    'cut-the-ring': boost('box', 1, (s, w, c) => { if (s.range !== 'close') { s.range = 'close'; log(s, { t: 'step', w, d: 'in', range: 'close' }); } v(s, w).next.ring = true; log(s, { t: 'ring', w: other(w) }); draw(s, w, c.up ? 2 : 1); },
+    'cut-the-ring': boost('box', 1, (s, w, c) => { if (s.range !== 'close') { s.range = 'close'; log(s, { t: 'step', w, d: 'in', range: 'close' }); } v(s, w).next.ring = true; log(s, { t: 'ring', w: other(w) }); fewer(s, other(w)); draw(s, w, c.up ? 2 : 1); },
       { can: s => T.feetOnly(s) || (s.clinch ? 'Not in the clinch.' : null) }),
     'draw-him-in': boost('box', 0, (s, w, c) => { s.f[w].bait = c.up ? 2 : 1; log(s, { t: 'bait', w }); }, { can: T.feetOnly }),
     // ---- defence: four that hit back

@@ -9,7 +9,7 @@
   "summary": "S626 (13 Dec, late evening): HE WALKS LIKE A BOXER in the practice room (his 'a small step every time, like a robot'): eight ways on the bounce for as long as the key is held, twice as fast, made from one real boxer's footwork, planted feet still, both cameras keep both men in the picture; .exe v0.626.0, walked by Claude in the real .exe. NO MORE DEAD HANDS, the rules part: two hands (attack on your turn, defence on his, dealt where you are) are in the test branch; a Boxer's turn now starts with 4.6 of 4.7 cards usable (was 3.1 of 6) and no attack in 4-6 % of turns (was 27). 37 of about 90 new cards are in the engine, each tested (Boxer 32, Kickboxer 32); Wrestler, BJJ and the shared cards are on paper. THREE NEW CARD LOOKS (ink, bronze, oil) after his 'None, try again': our own code paints our own men; his pick is Q-S294-473.",
   "last_working_commit": "6c0c5d6dd",
   "verified_playable": ".exe v0.626.0 (practice walk); TEST 3.11 (web page, TRY button): 12 bouts through the page, one by hand.",
-  "next_action": "TEST 3.11 is on his TRY button (two hands, 150 cards, docs/fight2/TEST311_S626.md). 1. His notes on it. 2. The cards in INK, one style at a time (docs/cardart3/ink.html). 3. Fine balance on his notes: kick v wres, box v bjj; collect the laptop's BJJ table. 4. Port to the .exe once he approves.",
+  "next_action": "TEST 4 = the deck game is on his TRY button (docs/fight2/TEST4_S626.md). Its one test: can he say his plan after a bout. Then: keep / drop each switch (keepHand, holdDef, junk, load), balance, INK cards, port.",
   "next_acceptance": "He walks in PRACTICE (.exe v0.626.0) and says too fast / too slow / right; he picks a card look.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
@@ -6055,7 +6055,7 @@
    {
     "id": "DECKFIX",
     "who": "Claude (cards, page), the laptop (rules)",
-    "title": "Fine balance of the 150 cards AFTER you have played TEST 3.11: the Kickboxer loses to the Wrestler, the Boxer to BJJ",
+    "title": "After your notes on TEST 4: keep or drop each of its parts, then fine balance (BJJ's starting deck is weak)",
     "after": ""
    },
    {
@@ -6065,9 +6065,9 @@
     "after": ""
    },
    {
-    "id": "PLAY311",
+    "id": "PLAY4",
     "who": "operator",
-    "title": "Play TEST 3.11 (the TRY button): two hands, 150 cards. Do the hands feel right, is the counter fair?",
+    "title": "Play TEST 4 (the TRY button). After one fight: can you say what your plan was?",
     "after": ""
    },
    {
@@ -6091,7 +6091,7 @@
    {
     "id": "CARDART2",
     "who": "Claude",
-    "title": "Cards in INK (your pick, 14 Dec; the price is see-through as you marked): the four kinds of card and the better version, then one fighter's deck at a time",
+    "title": "Cards in INK (your pick; the price is see-through as you marked): after the fight has a plan you like",
     "after": ""
    },
    {
@@ -6104,7 +6104,7 @@
     "id": "PORT39",
     "who": "Claude or a console worker",
     "title": "The new screen and rules into the .exe, with moves that start and pause in 3D",
-    "after": "PLAY311"
+    "after": "PLAY4"
    },
    {
     "id": "WEAKEST",
@@ -6944,6 +6944,14 @@
     },
     {
      "text": "3 card looks: ink, bronze, oil",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 3.11: two hands, 150 cards",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 4: the deck game",
      "who": "claude"
     }
    ],

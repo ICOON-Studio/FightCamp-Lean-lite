@@ -1,4 +1,5 @@
 // DECKFIX (S626): the BJJ fighter's 19 new cards (13 -> 32), docs/fight2/CARDS_DECKFIX_REST.md. Three builds: GUARD, BACK, TRAPS. cards.mjs hands its makers in (T).
+import { knockOut } from './deckgame.mjs';
 import { draw, gain, down, tie, under, stand, addLock, log, other } from './fight.mjs';
 const STRIKE = ['punch', 'kick', 'knee', 'elbow'];
 
@@ -18,7 +19,7 @@ export function bjjNew(T) {
     'upkick': { art: 'bjj', cost: 1, type: 'Attack', kind: 'kick', can: from, attack: (s, w, c) => ({ kind: 'kick', zone: 'head', dmg: c.up ? 3 : 2, below: true }), land: (s, w) => room(s, w, 1) },
     // ---- boosts
     'break-his-posture': boost('bjj', 0, (s, w, c) => { s.f[w].brace = c.up ? 3 : 2; s.f[w].t.angle = 1; aim(s, w, 'brace'); }, { can: from }),
-    'grip-fight': boost('bjj', 0, (s, w, c) => { gain(s, other(w), c.up ? -2 : -1, 'squeeze'); s.f[w].t.gripOff = 1; aim(s, w, 'grip'); }, { can: s => (s.ground || s.clinch ? null : near(s, 'close')) }),
+    'grip-fight': boost('bjj', 0, (s, w, c) => { gain(s, other(w), c.up ? -2 : -1, 'squeeze'); if (s.R.keepHand) knockOut(s, other(w), 'grab'); s.f[w].t.gripOff = 1; aim(s, w, 'grip'); }, { can: s => (s.ground || s.clinch ? null : near(s, 'close')) }),
     'bait-the-pass': boost('bjj', 0, (s, w, c) => { s.f[w].bait = c.up ? 2 : 1; s.f[w].trap = true; log(s, { t: 'bait', w }); }, { can: from }),
     'hidden-hand': boost('bjj', 1, (s, w, c) => { s.f[w].t.hidden = c.up ? 2 : 1; aim(s, w, 'hidden'); draw(s, w, 1); }, { can: mat }),
     // ---- defence: four that hit back
