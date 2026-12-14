@@ -4,6 +4,7 @@
 import { cost, stepFirst, kindOf, attr, has, top, under, place, other, turnNo } from './fight.mjs';
 import { CARDS } from './cards.mjs';
 import { charged } from './deckgame.mjs';
+import { betterBy } from './twodecks.mjs';
 
 const PRICE = {
   'cross': () => 'straight after a Jab',
@@ -59,6 +60,7 @@ export function dmgWhy(s, w, c) {
   const pow = d.cost >= 3 ? Math.max(0, Math.floor((attr(f, 'power') - 4) / s.R.pow)) : 0;
   if (pow) why.push([pow, `your Power ${attr(f, 'power')}`]);
   if (top(s, w)) { const n = Math.min(2, place(s)); if (n) why.push([n, { side: 'side control', mount: 'mount', back: 'his back' }[s.ground.place] || 'your place on top']); if (f.powers.hips) why.push([1, 'Heavy Hips']); }
+  if (betterBy(s, w) && ['punch', 'elbow', 'knee', 'kick'].includes(k)) why.push([betterBy(s, w), s.ground ? 'you are the better man on the ground' : 'you are the better man standing']);
   if (under(s, o) && s.f[o].powers.rubber) why.push([-1, 'his Rubber Guard']);
   return why;
 }

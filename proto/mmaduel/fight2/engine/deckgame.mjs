@@ -3,6 +3,7 @@
 // your own turn and kept), junk (Dead Leg, Winded and Rocked are cards in the hurt man's hand), load (one attack marked: cheaper and harder next turn, the
 // other man sees its kind, one hard hit knocks it out). Numbers from the six games: ALL_CARDS sheet, "rules" tabs.
 import { log, other, turnNo, def, draw, fits } from './fight.mjs';
+import { drawN } from './twodecks.mjs';
 import { CARDS } from './cards.mjs';
 
 export const JUNK = { dead: 'dead-leg', wind: 'winded', rock: 'rocked' }, isJunk = id => CARDS[id].type === 'Junk';
@@ -34,4 +35,8 @@ export function hands(s, w, deal) { const f = s.f[w], o = s.f[other(w)];
   const th = undefined, keep = o.held.filter(c => fits(s, other(w), c, th)); o.def.push(...o.held.filter(c => !keep.includes(c))); o.held = []; o.hand.push(...keep);   // what cannot work where he is now goes back
   const n = s.R.twoHands - keep.length; if (n > 0) deal(s, other(w), n); }
 function fill(s, w, deal) { const f = s.f[w], n = s.R.twoHands - f.held.length; if (n > 0) deal(s, w, n, true); f.held.push(...f.hand.filter(ans)); f.hand = f.hand.filter(c => !ans(c)); }
-export function drawTurn(s, w, full, extra) { const f = s.f[w], more = full - s.R.hand, cap = s.R.handCap + more, n = f.began ? s.R.keepHand + more + extra : full + extra; f.began = true; draw(s, w, Math.max(0, Math.min(n, cap - f.hand.length)), true); }
+// the fight changed places: the defence cards in hand or aside that stop nothing here go back, new ones are dealt
+export function refit(s, deal) { for (const w of ['A', 'B']) { const f = s.f[w]; f.held = f.held || []; const inHand = s.turn !== w, L = inHand ? f.hand.filter(ans) : f.held, bad = L.filter(c => !fits(s, w, c)); if (!bad.length) continue; f.def.push(...bad);
+  if (inHand) { f.hand = f.hand.filter(c => !bad.includes(c)); deal(s, w, Math.max(0, s.R.twoHands - f.hand.filter(ans).length)); } else { f.held = f.held.filter(c => !bad.includes(c)); fill(s, w, deal); } } }
+export function drawTurn(s, w, full, extra, now = false) { const f = s.f[w]; if (s.R.twoDecks) { const n = now && f.seen ? Math.max(0, 4 - f.hand.filter(c => !ans(c) && def(c).type !== 'Junk').length) : drawN(s, f, full, s.R.keepHand + full - s.R.hand + extra); f.began = true; draw(s, w, Math.max(0, Math.min(n, s.R.handCap + full - s.R.hand - f.hand.length)), true); return; }
+  const more = full - s.R.hand, cap = s.R.handCap + more, n = f.began ? s.R.keepHand + more + extra : full + extra; f.began = true; draw(s, w, Math.max(0, Math.min(n, cap - f.hand.length)), true); }

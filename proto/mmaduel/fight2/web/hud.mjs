@@ -1,10 +1,12 @@
 // What is drawn around the men: each man's corner (plate, our holo), the round, the log, his hand, this turn's cards, the buttons, the
 // question and its answers, your hand. F2LAYOUT1 (S622): the fight is the screen, everything here hangs on an edge (layout.css).
 import { TEXT, PERKS } from '../engine/cards_text.mjs';
-import { clone, act, def, actor, options, cost, price, stepFirst, canCounter, bigSwing, isStrike as strikes, kindOf, blocked, stepCost, getupCost, letupCost, coverCost, coverSays, wrestled, isStrike, stopPct, answerWhy, top, handMax, has, where as spot } from '../engine/fight.mjs';
+import { penned, holdPct, clone, act, def, actor, options, cost, price, stepFirst, canCounter, bigSwing, isStrike as strikes, kindOf, blocked, stepCost, getupCost, letupCost, coverCost, coverSays, wrestled, isStrike, stopPct, answerWhy, top, handMax, has, where as spot } from '../engine/fight.mjs';
 import { peek, trap, threat } from '../engine/peek.mjs';
 import { loadHint, loadCard, canLoad, charged, kdAt } from '../engine/deckgame.mjs';
 import { endSays } from '../engine/why.mjs';
+import { planOf, KIND, PERKSAY, PERKHIS } from '../engine/plan.mjs';
+import { betterBy } from '../engine/twodecks.mjs';
 import { statuses } from '../engine/status.mjs';
 import { HINT, N, TY } from '../engine/words.mjs';
 import { holo } from '../../web/holo.mjs';
@@ -12,6 +14,7 @@ import { ASSET } from '../../web/clips.mjs';
 import { artOf } from './scene.mjs';
 
 export const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+export const styleOf = f => KIND[f.kind] || ARTN[f.art];
 export const ARTN = { box: 'Boxing', kick: 'Kickboxing', wres: 'Wrestling', bjj: 'BJJ', any: 'Any style' };
 // steps of a bar: n full; the thing he points at would take or add some of them (aim: from - to)
 const pips = (n, max, to = n) => Array.from({ length: max }, (_, i) => `<i class="${i < Math.min(n, to) ? 'on' : i < n ? 'use' : i < to ? 'add' : ''}"></i>`).join('');
@@ -27,7 +30,7 @@ function marksOf(s, v, w) {
   const f = s.f[w], x = v[w], me = w === 'A', marks = [];
   for (const [k, n, t] of POWERS) if (f.powers[k]) marks.push([n, '', t]);
   // S621 (player P1: pointing at his perk opened a tip with one word, "Perk"): the perk's own words
-  for (const p of f.perks) { const t = (PERKS.find(x => x[0] === p) || [])[2]; marks.push([p, '', t ? (me ? t : `His perk. In its words "you" is ${f.name}: ${t}`) : 'Perk']); }
+  for (const p of f.perks) { const t = f.kind && PERKSAY[p] ? (me ? PERKSAY : PERKHIS)[p] : (PERKS.find(x => x[0] === p) || [])[2]; marks.push([p, '', t ? (me || f.kind ? t : `His perk. In its words "you" is ${f.name}: ${t}`) : 'Perk']); }
   return marks;
 }
 // a status: our icon, its name, its number; green = good for the man it is on, red = bad. Shown only while it is on (his rule, S610)
@@ -36,11 +39,11 @@ const chip = m => `<span class="stt ${m.good ? 'up' : 'down'}" data-tip="${esc(m
 function man(s, v, w, A = {}, g = s.ground) {
   const f = s.f[w], x = v[w], me = w === 'A', kd = kdAt(s, w), low = !!g && g.top !== w, most = g ? (low ? s.R.shell : 0) : kd, dmg = Math.min(x.hp, A.dmg || 0), head = Math.min(most, x.head), more = Math.min(most, head + (A.head || 0)), to = A.breath ?? x.breath;
   const his = me ? 'your' : 'his';
-  return `<div class="man ${me ? 'you' : 'him'}"><div class="nm">${esc(f.name)} <small>${ARTN[f.art]}</small><b>${x.hp}${dmg ? ` <small>to</small> ${x.hp - dmg}` : ''}</b></div>
+  return `<div class="man ${me ? 'you' : 'him'}"><div class="nm">${esc(f.name)} <small>${styleOf(f)}</small><b>${x.hp}${dmg ? ` <small>to</small> ${x.hp - dmg}` : ''}</b></div>
   <div class="hp" data-tip="Health. Every hit comes off it, wherever it lands."><i style="width:${100 * x.hp / s.R.health}%"></i>${dmg ? `<u style="${me ? 'left' : 'right'}:${100 * (x.hp - dmg) / s.R.health}%;width:${100 * dmg / s.R.health}%"></u>` : ''}</div>
   <div class="br"><em>${pips(x.breath, f.max, to)}</em><b>${x.breath}${to !== x.breath ? ` <small>to</small> ${to}` : ''}</b><span>breath</span></div>
-  <div class="pt"><p class="${head >= most - 2 && most ? 'red' : head && most ? 'amber' : ''}" data-tip="${g ? (low ? `What ${his} head took this turn. At ${most} ${me ? 'you shell' : 'he shells'} up and the rest of the turn does half the damage.` : 'On top: nobody is knocked down on the ground.') : `What ${his} head took this turn. ${kd} in one turn knocks ${me ? 'you' : 'him'} down. It starts again at 0 every turn.`}">${most ? `<em>${pips(head, most, more)}</em>head ${x.head} of ${most}${g ? `, then ${me ? 'you shell' : 'he shells'} up` : ' this turn'}` : '<span>on top: head safe</span>'}</p></div>
-  <div class="mk">${x.st.map(chip).join('')}${marksOf(s, v, w).map(m => `<span data-tip="${esc(m[2])}">${m[0]}${m[1] !== '' ? ` <b>${m[1]}</b>` : ''}</span>`).join('')}${me ? '' : `${counterReady(s) ? `<span class="ctr" data-tip="${esc(`He can counter one big swing a turn (a strike that normally costs ${s.R.counterBig} breath or more): ${s.R.counter2}% that he stops it, does 2 to you and ends your turn. It costs him 2 breath, and if he is late your hit lands in full. Jabs and light kicks are safe. So is a hit he cannot answer.`)}">Counter ready</span>` : ''}<span class="plain" data-tip="${s.turn === 'A' ? 'Defence cards: he uses them to stop your attacks.' : 'His attack cards for this turn.'}">${x.hand} card${x.hand === 1 ? '' : 's'} in hand</span>`}</div></div>`;
+  <div class="pt"><p class="${head >= most - 2 && most ? 'red' : head && most ? 'amber' : ''}" data-tip="${g ? (low ? `What ${his} head took this turn. At ${most} ${me ? 'you shell' : 'he shells'} up and the rest of the turn does half the damage.` : 'On top: nobody is knocked down on the ground.') : `What ${his} head took this turn. ${kd} in one turn knocks ${me ? 'you' : 'him'} down. It starts again at 0 every turn.`}">${most ? `<em>${pips(head, most, more)}</em>${s.R.twoDecks && g && x.head >= most ? (me ? 'you are shelled up: half damage' : 'he is shelled up: half damage') : `head ${x.head} of ${most}`}${s.R.twoDecks && g && x.head >= most ? '' : g ? `, then ${me ? 'you shell' : 'he shells'} up` : ' this turn'}` : '<span>on top: head safe</span>'}</p></div>
+  <div class="mk">${x.st.map(chip).join('')}${marksOf(s, v, w).map(m => `<span class="perk" data-tip="${esc(m[2])}">${m[0]}${m[1] !== '' ? ` <b>${m[1]}</b>` : ''}</span>`).join('')}${me ? '' : `${counterReady(s) ? `<span class="ctr" data-tip="${esc(`He can counter one big swing a turn (a strike that normally costs ${s.R.counterBig} breath or more): ${s.R.counter2}% that he stops it, does 2 to you${s.R.stopCard ? '' : ' and ends your turn'}. It costs him 2 breath, and if he is late your hit lands in full. Jabs and light kicks are safe. So is a hit he cannot answer.`)}">Counter ready</span>` : ''}${s.R.twoDecks ? '' : `<span class="plain" data-tip="${s.turn === 'A' ? 'Defence cards: he uses them to stop your attacks.' : 'His attack cards for this turn.'}">${x.hand} card${x.hand === 1 ? '' : 's'} in hand</span>`}`}</div></div>`;
 }
 // OUR HOLO (owner S622: "Yes, bring it back"): the bought muscle figure; a lit part is what the line beside it says
 const figure = (v, w) => { const x = v[w]; return `<div class="holo ${w === 'A' ? 'you' : 'him'}">${holo({ h: 150, flash: x.flash || null, cls: 'pholo', lit: { head: x.head >= 7 ? 'red' : x.head ? 'amber' : null, body: x.wind ? 'amber' : null, legs: x.dead ? 'red' : null } })}</div>`; };
@@ -56,7 +59,7 @@ function lockRow(s, v, on, more = 0) {
 // a man who can put a Lock on: one of his cards speaks of it (S621, player P1 as a Boxer underneath: "the biggest box says YOUR
 // LOCK ON HIM 0 of 6. It cannot ever move")
 const holds = f => [...f.hand, ...f.pile, ...f.disc].some(c => c.id !== 'heavy-hips' && /Lock/.test(TEXT[c.id].feet + TEXT[c.id].ground + (TEXT[c.id].under || ''))) || !!f.powers.rubber;
-const locks = (s, v, sc, A) => { const g = sc.ground, L = [v.B.lock || (g && holds(s.f.A)) ? lockRow(s, v, 'B', A.lock) : '', v.A.lock || (g && holds(s.f.B) && !holds(s.f.A)) ? lockRow(s, v, 'A') : ''].filter(Boolean); return L.length ? `<div id="locks" class="${L.length > 1 ? 'two' : ''}">${L.join('')}</div>` : ''; };
+const locks = (s, v, sc, A) => { const g = sc.ground && !s.R.twoDecks, L = [v.B.lock || (g && holds(s.f.A)) ? lockRow(s, v, 'B', A.lock) : '', v.A.lock || (g && holds(s.f.B) && !holds(s.f.A)) ? lockRow(s, v, 'A') : ''].filter(Boolean); return L.length ? `<div id="locks" class="${L.length > 1 ? 'two' : ''}">${L.join('')}</div>` : ''; };
 // the round: where they are, and who leads it. S623: the strip of the six turns and the bell's sentence are gone (owner: "it looks more like
 // unecessary noise"); what the bell brings stands on End turn, on the last turn only (why.mjs endSays)
 function where(s, v, sc, U) {
@@ -68,13 +71,26 @@ function where(s, v, sc, U) {
   const now = Math.max(1, n), left = Array.from({ length: T * 2 }, (_, i) => i + 1).filter(i => i >= now && ((i % 2 === 1) === (first === 'A'))).length, myTurn = (now % 2 === 1) === (first === 'A');
   const clock = !left ? 'HIS LAST TURN' : left === 1 && myTurn ? 'LAST TURN' : `${left} TURN${left > 1 ? 'S' : ''} LEFT`;
   return `<div class="mid"><div id="round"><b>ROUND ${U.round || 1} <small>of ${s.R.rounds}</small></b><b class="clock ${left <= 1 ? 'last' : ''}" data-tip="Your turns before the bell rings, this one included. ${last ? 'After this round the judges decide.' : 'The bell stands you both up, clears every hold and gives breath back up to ' + s.R.start + '.'}">${clock}</b></div>
-  <div id="stand"><div class="pl ${g ? (g.top === 'A' ? 'good' : 'bad') : ''}">${L.map(x => `<span class="${x === at ? 'on' : ''}">${PLACE[x]}</span>`).join('')}</div>${who === 'on the feet' ? '' : `<em>${who}</em>`}<span data-tip="${esc(`This round - damage: you ${v.A.dmg}, him ${v.B.dmg}. Time on top: you ${v.A.ctrl}, him ${v.B.ctrl}. Knockdowns: you ${v.A.downs}, him ${v.B.downs}. A turn ended on top or holding the clinch counts 1, a step of Lock 1, a knockdown 6; with the damage that decides the round. The man who ends a round starts the next.`)}">${won.map((r, i) => `round ${i + 1}: <b>${r[0]}-${r[1]}</b> · `).join('')}<span class="${a > b ? 'good' : a < b ? 'bad' : ''}">${lead}</span></span></div></div>`;
+  <div id="stand"><div class="pl ${g ? (g.top === 'A' ? 'good' : 'bad') : ''}">${L.map(x => `<span class="${x === at ? 'on' : ''}">${PLACE[x]}</span>`).join('')}</div>${who === 'on the feet' ? '' : `<em>${who}</em>`}${s.R.better ? betterSays(s, sc) : ''}<span data-tip="${esc(`This round - damage: you ${v.A.dmg}, him ${v.B.dmg}. Time on top: you ${v.A.ctrl}, him ${v.B.ctrl}. Knockdowns: you ${v.A.downs}, him ${v.B.downs}. A turn ended on top or holding the clinch counts 1, a step of Lock 1, a knockdown 6; with the damage that decides the round. The man who ends a round starts the next.`)}">${won.map((r, i) => `round ${i + 1}: <b>${r[0]}-${r[1]}</b> · `).join('')}<span class="${a > b ? 'good' : a < b ? 'bad' : ''}">${lead}</span></span></div></div>`;
 }
+// who is the better man where the fight is: he hits harder there (twodecks.mjs betterBy)
+const betterSays = (s, sc) => { const x = { ...s, ground: sc.ground }, n = betterBy(x, 'A'), m = betterBy(x, 'B'); return n || m ? `<em class="${n ? 'good' : 'bad'}">${n ? `you hit ${n} harder` : `he hits ${m} harder`} ${sc.ground ? 'on the ground' : 'standing'}</em>` : ''; };
+// your plan, in two or three steps with the numbers they stand at (engine/plan.mjs)
+function planBox(s) { const p = planOf(s, 'A'); return `<div id="plan"><small>YOUR PLAN</small><h3>${p.title}</h3>${p.steps.map((x, i) => `<div class="ps ${x.done ? 'done' : ''}"><i>${x.done ? '&#10003;' : i + 1}</i><b>${x.t}${x.pips ? `<em>${pips(Math.min(x.pips[0], x.pips[1]), x.pips[1])}</em>` : ''}</b><span>${x.note}</span></div>`).join('')}</div>`; }
+// what he does first on his next turn: the card and its size, and what takes it from him, in the box itself
+function nextBox(s) { const f = s.f.B, c = loadCard(s, 'B'), box = (h, t, r) => `<div id="next"><small>HIS NEXT ATTACK</small><h3>${h}</h3>${t ? `<b>${t}</b>` : ''}<span>${r}</span></div>`;
+  if (f.wants === 'getup') return box('Get up', '', 'Keep breath for his turn: you need it to hold him down.');
+  if (!c) { const L = s.log, i = L.findLastIndex(e => e.t === 'turn'), off = L.slice(i + 1).some(e => e.w === 'B' && (e.t === 'setupoff' || (e.t === 'knock' && e.why === 'hit'))); return off ? box('Broken', '', 'You took it from him. He starts his next turn without a plan.') : box('Nothing ready', '', 'He holds no attack he can pay for next turn.'); }
+  const x = threat(s, 'B', c), at = spot(s, 'B'), k = kindOf(s, 'B', c), what = x.lock ? `Lock +${x.lock}` : x.dmg ? `${x.dmg} damage` : '';
+  const D = (f.held || []).length, mine = (s.f.A.held || []).filter(h => STOPKIND(s, h, c)).map(h => N(h.id))[0];
+  return box(N(c.id, at), [k === 'shot' ? 'takes you down' : k === 'pass' ? 'a better place' : (def(c).attack(s, 'B', c) || {}).kind === 'escape' ? 'back to his feet' : '', what].filter(Boolean).join(', '), `Hit him for ${s.R.loadBreak} or more in one hit and he loses it${s.ground ? (top(s, 'B') ? ', or get up' : '') : s.f.A.kind === 'grappler' ? ', or take him down' : ''}.${mine ? ` You hold <u>${mine}</u> for it.` : ''}`); }
+// would this defence card stop the one he is showing?
+function STOPKIND(s, h, c) { try { const d = def(c), p = d.attack(s, 'B', c) || {}; p.kind = p.kind || kindOf(s, 'B', c); p.by = 'B'; p.card = c.id; return !!def(h).stops(s, 'A', p, h); } catch (e) { return false; } }
 // the words for where he is now: on the feet, on top, or underneath
 export const says = (t, at) => (at === 'feet' ? t.feet : at === 'under' && t.under ? t.under : t.ground);
 // one card, with what it does HERE and NOW (o.peek = engine/peek.mjs)
 export function face(s, w, c, o = {}) {
-  const t = TEXT[c.id], g = !!s.ground, at = spot(s, w), txt = says(t, at), p = o.peek, ans = t.type === 'Answer', n = p ? p.cost : cost(s, w, c), st = p && p.step, base = t.cost + (st ? st.step : 0);
+  const t = TEXT[c.id], g = !!s.ground, at = spot(s, w), p = o.peek, txt = s.R.better && p && p.dmg ? says(t, at).replace(/^\d+(?= to the)/, p.dmg) : says(t, at), ans = t.type === 'Answer', n = p ? p.cost : cost(s, w, c), st = p && p.step, base = t.cost + (st ? st.step : 0);
   const line = txt === '-' ? `<span class="na">${at === 'under' ? 'Nothing from underneath' : g ? 'Nothing on the ground' : 'Only on the ground'}</span>` : esc(txt);
   const lk = p && p.lock ? `<div class="lkb">+${p.lock}<small>${p.lockAt >= s.R.lock ? 'TAP' : `Lock ${p.lockAt - p.lock} to ${p.lockAt}`}</small></div>` : '';
   const big = lk ? lk : p && p.dmg ? `<div class="dm">${p.dmg}${p.crit ? '<small>sure crit</small>' : p.critPct ? `<small>${p.critPct}% crit ${p.critDmg}</small>` : ''}${p.sure ? '<small>no answer</small>' : ''}</div>` : '';
@@ -91,13 +107,13 @@ const kickFor = (s, c) => { const p = s.pend; if (p.kind !== 'kick' || p.hint !=
 function answerSays(s, c) {
   const why = answerWhy(s, 'A', c), at = kickFor(s, c); if (why) return { why };
   if (at === 'high') return { warn: `Only if the kick goes high: no use against a low one. Leaves you ${s.f.A.breath - cost(s, 'A', c)} breath.` };
-  const left = s.f.A.breath - cost(s, 'A', c), d = def(c); if (softens(s, c)) return { good: `Softens it, his turn goes on. Leaves you ${left} breath.` };
-  return { good: `${d.sure ? 100 : stopPct(s, 'A')}% stops it${s.pend.chain ? '' : ' and ends his turn'}. Leaves you ${left} breath.` };
+  const left = s.f.A.breath - cost(s, 'A', c), d = def(c); if (softens(s, c)) return { good: `${s.R.stopCard ? 'Softens the hit' : 'Softens it, his turn goes on'}. Leaves you ${left} breath.` };
+  return { good: `${d.sure ? 100 : stopPct(s, 'A')}% stops it${s.pend.kind === 'shot' && has(s.f.B, 'Chain Wrestler') && !s.f.B.t.chainW ? ', then you cannot stop his next punch (Chain Wrestler)' : s.pend.chain ? '' : s.R.stopCard ? `. His next attack costs ${s.R.stopCard} more` : ' and ends his turn'}. Leaves you ${left} breath.` };
 }
 // where you are if it lands: worked out by letting it land on a copy. Only the place and the Lock: how hard his hit is stays hidden
 // until it lands, unless the page already names his card (Film Study, Fight IQ 10)
 function lands(s) {
-  const c = clone(s), p = s.pend, k = knows(s) && p.card; c.R = { ...c.R, crit: -9999, kd: 9999 }; for (const w of ['A', 'B']) c.f[w].hp += 500;
+  const c = clone(s), p = s.pend, k = (knows(s) || p.told) && p.card; c.R = { ...c.R, crit: -9999, kd: 9999 }; for (const w of ['A', 'B']) c.f[w].hp += 500;
   act(c, { k: 'take' }); const hit = k ? s.f.A.hp + 500 - c.f.A.hp : 0, lock = c.f.A.lock, g = c.ground;
   const at = p.kind === 'hold' ? (lock >= s.R.lock ? `Lock ${s.f.A.lock} to ${lock}: you TAP` : `the Lock goes ${s.f.A.lock} to ${lock} of ${s.R.lock}`) : p.kind === 'escape' ? `he is up, ${c.range} range${s.f.B.lock ? ', your Lock is gone' : ''}`
     : g ? (g.top === 'A' ? 'you stay on top' : { guard: 'under him, in guard', side: 'under him, side control', mount: 'under him, in mount', back: 'he has your back' }[g.place]) : c.clinch === 'B' ? 'he holds you in the clinch' : 'still on your feet';
@@ -123,15 +139,15 @@ function askBox(s, f, can, at) {
   const strike = isStrike(p), hold = p.kind === 'hold', w = wrestled(p);
   const [cn, cs, hn, hs, tn] = coverSays(s), L = lands(s), cc = coverCost(s), drop = d => (L.hit ? ` You drop to ${Math.max(0, f.hp - d)}.` : '');
   const after = c => (strike ? `Leaves you ${b - c} breath.${drop(Math.max(0, L.hit - s.R.guard))}` : hold ? `Leaves you ${b - c} breath. The Lock stays at ${f.lock} of ${s.R.lock}.` : `Leaves you ${b - c} breath.<s> If it fails: ${L.at}.</s>`);
-  return box(`${knows(s) && p.card ? `${N(p.card, spot(s, 'B'))}: ` : ''}${HINT[p.hint] || 'He attacks'}`,
-    `${p.paid ? `${p.paid} breath paid, he has <b>${s.f.B.breath}</b> left.` : `It cost him nothing: he has <b>${s.f.B.breath}</b> breath.`}${p.hint === 'legs' ? ' A kick that starts low may go high.' : ''}${p.hot ? ' <b class="bsw">This is the one he loaded.</b>' : ''}${canCounter(s, 'A', p) ? ' <b class="bsw">A big swing: you can counter it.</b>' : ''}`,
+  return box(`${(knows(s) || p.told) && p.card ? `${N(p.card, spot(s, 'B'))}: ` : ''}${HINT[p.hint] || 'He attacks'}`,
+    `${p.paid ? `${p.paid} breath paid, he has <b>${s.f.B.breath}</b> left.` : `It cost him nothing: he has <b>${s.f.B.breath}</b> breath.`}${p.hint === 'legs' ? ' A kick that starts low may go high.' : ''}${p.hot ? ' <b class="bsw">This is the one he loaded.</b>' : p.told ? ' <b class="bsw">The one he showed you.</b>' : ''}${canCounter(s, 'A', p) ? ' <b class="bsw">A big swing: you can counter it.</b>' : ''}`,
     btn('cover', cn, cc, cs, after(cc), can('cover')) + (w ? btn('hard', hn, s.R.hardCost, hs, after(s.R.hardCost), can('hard'), p.nohard ? 'Not after his hit' : '') : '')
-    + (canCounter(s, 'A', p) ? btn('counter', 'Counter', 2, `${s.R.counter2}% he takes 2`, `and his turn ends. If not, his hit lands in full. Leaves you ${b - 2}.`) : '')
+    + (canCounter(s, 'A', p) ? btn('counter', 'Counter', 2, `${s.R.counter2}% he takes 2`, `${s.R.stopCard ? 'and his hit is stopped' : 'and his turn ends'}. If not, his hit lands in full. Leaves you ${b - 2}.`) : '')
     + btn('take', tn || (strike && s.R.grit ? 'Walk through it' : 'Take it'), 0, strike ? (s.R.grit ? `your next attack hits ${Math.min(s.R.grit, (f.next.grit || 0) + 1)} harder` : 'the hit lands in full') : cap(L.at), `${strike && s.R.grit ? 'The hit lands in full. ' : ''}You keep ${b} breath.${strike ? drop(L.hit) : ''}`));
 }
 // what he loads, in two or three words; what a defence card is for, in one
 const KINDS = { punch: 'PUNCH', kick: 'KICK', knee: 'KNEE', elbow: 'ELBOW', shot: 'TAKEDOWN', clinch: 'CLINCH', hold: 'HOLD', pass: 'PASS', sweep: 'SWEEP' }, LOADS = h => `<b>${KINDS[h.kind] || 'BIG MOVE'}</b>${['head', 'body', 'legs'].includes(h.zone) ? ` to the ${h.zone}` : ''}`;
-const STOPS = id => { const t = TEXT[id], x = `${t.feet} ${t.ground}`, g = t.feet === '-' ? 'ground: ' : ''; return g + ([[/takedown/, 'takedown'], [/kick/, 'kick'], [/head punch|punch to the head|to the head/, 'head'], [/body/, 'body'], [/punch/, 'punch'], [/clinch|tie-up|ties you/, 'clinch'], [/sweep/, 'sweep'], [/hold/, 'hold'], [/hit/, 'any hit']].filter(([r]) => r.test(x.split('.')[0])).map(q => q[1]).slice(0, 2).join(', ') || 'defence'); };
+const STOPS = (id, at) => { const t = TEXT[id], x = at ? says(t, at) : `${t.feet} ${t.ground}`, g = !at && t.feet === '-' ? 'ground: ' : ''; return g + ([...(at ? [[/getting up|way up/, 'getting up'], [/pass/, 'pass']] : []), [/takedown/, 'takedown'], [/kick/, 'kick'], [/head punch|punch to the head|to the head/, 'head'], [/body/, 'body'], [/punch/, 'punch'], [/clinch|tie-up|ties you/, 'clinch'], [/sweep/, 'sweep'], [/hold/, 'hold'], [/hit/, 'any hit']].filter(([r]) => r.test(x.split('.')[0])).map(q => q[1]).slice(0, 2).join(', ') || 'defence'); };
 // the piles, opened (S626): every deckbuilder lets you look
 export function pilesPanel(host, s) {
   let h = document.querySelector('#screen2'); if (!h) { h = document.createElement('div'); h.id = 'screen2'; host.parentElement.appendChild(h); }
@@ -146,9 +162,10 @@ export function hud(s, v, U) {
   add('you', man(s, v, 'A', A.me, U.scene.ground)); add('him', man(s, v, 'B', A.him, U.scene.ground)); add('holoA', figure(v, 'A')); add('holoB', figure(v, 'B'));
   add('mid', where(s, v, U.scene, U)); add('locks', locks(s, v, U.scene, A));
   // the deck game (S626): what he is loading, on his side, all through your turn; what you can stop on his turn, on yours
-  const LH = s.over || U.turn === 'B' ? null : loadHint(s, 'B');
+  add('plan', s.R.warn && !s.over ? planBox(s) : ''); add('next', s.R.warn && !s.over && U.turn === 'A' ? nextBox(s) : '');
+  const LH = s.over || s.R.warn || U.turn === 'B' ? null : loadHint(s, 'B');
   add('loadw', LH ? `<div id="loadw" data-tip="${esc(`He has one card ready for his next turn: it will cost him 1 less and hit harder. One hit of ${s.R.loadBreak} damage or more knocks it out of his hand.`)}"><small>HE IS LOADING</small>${LOADS(LH)}</div>` : '');
-  add('held', s.over || U.turn === 'B' || !s.R.holdDef || !(f.held || []).length ? '' : `<div id="held" data-tip="Dealt already. On his turn these are the cards you can stop him with."><small>FOR HIS TURN YOU HOLD</small>${f.held.map(c => `<p>${N(c.id)}${c.up ? '+' : ''}<i>${STOPS(c.id)}</i></p>`).join('')}</div>`);
+  add('held', s.over || U.turn === 'B' || !s.R.holdDef || !(f.held || []).length ? '' : `<div id="held" data-tip="Dealt already. On his turn these are the cards you can stop him with."><small>FOR HIS TURN YOU HOLD</small>${f.held.map(c => `<p>${N(c.id)}${c.up ? '+' : ''}<i>${STOPS(c.id, s.R.twoDecks ? spot(s, 'A') : null)}</i></p>`).join('')}</div>`);
   add('log', U.open ? `<div id="log" class="open">${U.lines.slice(-90).map(l => `<p class="${l.c}">${esc(l.t)}</p>`).join('')}</div>` : '');
   add('his', f.reading ? `<div id="his" class="${U.turn === 'B' ? 'low' : ''}"><div class="lt">HIS HAND<small>from · damage · breath</small></div>${s.f.B.hand.map(c => `<p data-hu="${c.u}"><span>${N(c.id, spot(s, 'B'))}${c.up ? '+' : ''}</span>${threatRow(s, c)}<b>${cost(s, 'B', c)}</b></p>`).join('') || '<p class="none">He holds no cards.</p>'}</div>` : '');
   // what each man played this turn, on his own side of the fight, newest at the bottom (owner S623: "you put things in wierd places")
@@ -163,7 +180,7 @@ export function hud(s, v, U) {
   // the hand, or the cards to choose from
   const src = u => ['hand', 'disc', 'pile'].map(k => f[k].find(c => c.u === u)).find(Boolean), H = s.over ? [] : pick ? s.pend.from.map(src) : U.turn === 'B' && !ask ? hand.filter(c => TEXT[c.id].type === 'Answer') : ask ? hand : [...hand].sort((a, b) => (TEXT[a.id].type === 'Junk') - (TEXT[b.id].type === 'Junk')), n = H.length, room = pick || U.turn === 'B' ? 1880 : 1440, W = picked ? OW : Math.min(pick ? 220 : 226, Math.floor((room - 8 * (n - 1)) / Math.max(1, n))), x0 = 20 + (room - (n * (W + 8) - 8)) / 2;
   const two = !!s.R.twoHands, dh = U.turn === 'B';
-  add('handt', s.over || pick || !two ? '' : `<div id="handt" class="${dh ? 'def' : 'atk'}" data-tip="${dh ? 'Dealt for this turn of his. What you do not use goes back.' : 'What you do not play stays in your hand. You draw ' + (s.R.keepHand || 5) + ' more next turn and hold ' + s.R.handCap + ' at most.'}">${dh ? 'YOUR DEFENCE' : 'YOUR ATTACK'}</div>`);
+  add('handt', s.over || pick || !two ? '' : `<div id="handt" class="${dh ? 'def' : 'atk'} ${s.R.twoDecks && U.scene.ground ? 'mat' : ''}" data-tip="${dh ? 'Dealt for this turn of his. What you do not use goes back.' : 'What you do not play stays in your hand. You draw ' + (s.R.keepHand || 5) + ' more next turn and hold ' + s.R.handCap + ' at most.'}">${dh ? 'YOUR DEFENCE' : s.R.twoDecks ? (U.scene.ground ? 'GROUND DECK' : 'STANDING DECK') : 'YOUR ATTACK'}</div>`);
   add('hand', `<div id="hand" class="${ask ? 'asking' : pick ? 'picking' : main ? 'free' : ''} ${W < 170 ? 'many' : ''}">${H.map((c, i) => { const x = picked ? ox(i < nGood ? i : i + nOpt) : x0 + i * (W + 8), at = `style="left:${x.toFixed(0)}px;width:${W}px;--dx:${(Math.max(20, Math.min(1460 - 250, x + W / 2 - 125)) - x).toFixed(0)}px"`; if (pick) return face(s, 'A', c, { live: true, attr: 'data-pick="1" ' + at });
     const ok = opts.some(o => (o.k === 'answer' || o.k === 'card') && o.u === c.u), ans = ask && TEXT[c.id].type === 'Answer' && s.pend.kind !== 'feint' ? answerSays(s, c) : {};
     const pk = s.phase === 'main' && s.turn === 'A' ? peek(s, 'A', c) : null; return face(s, 'A', c, { peek: pk, live: ok, off: !ok, good: ans.good, why: ans.why || (main && !ok && says(TEXT[c.id], spot(s, 'A')) !== '-' ? blocked(s, 'A', c) : null), warn: ans.warn || (main && ok ? trap(s, 'A', c) || (risky(s, c, pk) ? `Big swing: he can counter, ${s.R.counter2}%.` : null) : null), attr: at, load: main && canLoad(s, 'A', c), hot: charged(s, 'A', c) ? 'LOADED' : f.load === c.u ? 'LOADING' : '' }); }).join('')}</div>`);
@@ -172,17 +189,18 @@ export function hud(s, v, U) {
   return out;
 }
 // a grey step button says why (he cannot step in and straight back out: a card has to come between)
-const stepSays = (s, f, k, to) => (/^already/.test(to) ? to : f.t.step === (k === 'in' ? 'out' : 'in') ? 'play a card first' : k === 'out' && s.fence && s.fence.by !== 'A' ? 'the fence is behind you' : f.breath < stepCost(s, 'A') ? 'not enough breath' : to);
+const stepSays = (s, f, k, to) => (/^already/.test(to) ? to : f.t.step === (k === 'in' ? 'out' : 'in') ? 'play a card first' : k === 'out' && penned(s, 'A') ? 'the fence is behind you' : f.breath < stepCost(s, 'A') ? 'not enough breath' : to);
+const UP = { kind: 'escape', by: 'A' };
 // the buttons that are not cards, low right
 function acts(s, f, opts, main, can, U) {
   const B = (o, t, n, tip, sm = '') => `<button data-o="${o}" data-cost="${n}" ${can(o) && main ? '' : 'disabled'} data-tip="${esc(tip)}">${t} <b>${n}</b>${sm ? `<small>${sm}</small>` : ''}</button>`, none = main && !opts.some(o => o.k === 'card');
   let h = none ? nomove(s, f, opts) : '';
   if (f.t.cradle) h += B('uncradle', 'Break the cradle', f.t.cradle, 'You cannot play a card until you do.');
-  else if (s.ground) h += top(s, 'A') ? (letupCost(s, 'A') ? B('letup', 'Tear free and stand up', letupCost(s, 'A'), 'He has a hold on you: standing up out of it costs 1 breath for every 2 Lock.') : B('letup', 'Let him up', 0, 'Back to the feet at mid range.')) : B('getup', 'Get up', getupCost(s, 'A'), s.f.A.t.buck ? 'He cannot stop this one.' : `He can try to hold you down: ${s.R.hang}% for 1 breath, ${Math.min(95, s.R.hang + s.R.hard)}% for ${s.R.hardCost}. An defence card of his can stop it too.`,
+  else if (s.ground) h += top(s, 'A') ? (letupCost(s, 'A') ? B('letup', 'Tear free and stand up', letupCost(s, 'A'), 'He has a hold on you: standing up out of it costs 1 breath for every 2 Lock.') : B('letup', 'Let him up', 0, 'Back to the feet at mid range.', s.R.twoDecks ? 'ends your turn' : '')) : B('getup', 'Get up', getupCost(s, 'A'), s.f.A.t.buck ? 'He cannot stop this one.' : `He can try to hold you down: ${holdPct(s, false, UP)}% for 1 breath, ${holdPct(s, true, UP)}% for ${s.R.hardCost}. A defence card of his can stop it too.`,
       // S621 (P1: "when HE gets up the panel prints 50 % and 80 %; my button shows a price only"): his chance to hold you, on the button
-      s.f.A.t.buck ? 'he cannot stop it' : s.f.B.breath < 1 ? 'he has no breath to hold you' : `he can hold you: ${s.f.B.breath >= s.R.hardCost ? Math.min(95, s.R.hang + s.R.hard) : s.R.hang}% at most`);
+      f.t.ridden ? 'he rides you: not this turn' : s.f.A.t.buck ? 'he cannot stop it' : s.f.B.breath < 1 ? 'he has no breath to hold you' : `he can hold you: ${holdPct(s, s.f.B.breath >= s.R.hardCost, UP)}% at most`);
   else if (s.clinch) h += B('break', 'Break free', 2 + f.dead, 'Out of the clinch, back to mid range.');
-  else { const R3 = ['close', 'mid', 'long'], i = R3.indexOf(s.range); h += B('in', 'Step in', stepCost(s, 'A'), 'One range closer.', stepSays(s, f, 'in', i ? `to ${R3[i - 1]} range` : 'already close')) + B('out', 'Step out', stepCost(s, 'A'), 'One range back. Takedowns and most punches do not reach long range.', stepSays(s, f, 'out', i < 2 ? `to ${R3[i + 1]} range` : 'already long')); }
+  else { const R3 = ['close', 'mid', 'long'], i = R3.indexOf(s.range); h += B('in', 'Step in', stepCost(s, 'A'), 'One range closer.', stepSays(s, f, 'in', i ? `to ${R3[i - 1]} range` : 'already close')) + B('out', 'Step out', stepCost(s, 'A', 'out'), 'One range back. Takedowns and most punches do not reach long range.', stepSays(s, f, 'out', i < 2 ? `to ${R3[i + 1]} range` : 'already long')); }
   return `<div id="acts" class="${none ? 'tight' : ''}">${h}<button id="stop" class="${none ? 'next' : ''}" data-o="end" ${main ? '' : 'disabled'}>End turn<small class="${main && s.n < s.R.turns * 2 && (!f.breath || /TWICE/.test(endSays(s, 'A'))) ? 'warn' : ''}">${main ? endSays(s, 'A') : U.turn === 'B' ? 'his turn' : ''}</small></button></div>`;
 }
 // a turn with nothing left to play says so, and why (owner S619, a hand of three answers and an Armbar he could not pay: "i can't play anything here")

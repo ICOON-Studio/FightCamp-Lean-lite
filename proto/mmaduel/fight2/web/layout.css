@@ -211,3 +211,32 @@
 #held p { margin: 0; white-space: nowrap; overflow: hidden; } #held { top: 642px; } #hand.free .card.up .ldb { position: static; align-self: flex-end; margin: auto 8px 5px; } #hand.free .card.up .ldb ~ .whyno { margin-top: 0 !important; }
 .phone #held { top: 560px; }
 .phone #chain .st:nth-last-child(n+6) { display: none; }
+
+/* TEST 5 (S627): the plan on your side, his next attack on his, the deck in play on the hand, the screen before the bell */
+#plan { position: absolute; left: 20px; top: 206px; width: 340px; padding: 7px 14px 10px; background: #0d1422e0; border-left: 5px solid var(--you); }
+#plan small, #next small { display: block; font: 600 15px/18px Barlow; color: #9cc0ff; letter-spacing: .5px; } #next small { color: #ffb1a8; }
+#plan h3, #next h3 { font: 40px/42px Bebas; margin: 0 0 4px; color: #fff; white-space: nowrap; }
+.ps { display: grid; grid-template-columns: 30px 1fr; margin-top: 5px; } .ps > i { grid-row: span 2; width: 23px; height: 23px; border-radius: 50%; background: #2b3a57; color: #fff; font: 18px/24px Bebas; text-align: center; }
+.ps.done > i { background: var(--sta); color: #08140c; font: 700 15px/23px Barlow; } .ps b { font: 24px/24px Bebas; display: flex; align-items: center; gap: 10px; } .ps span { font-size: 16px; line-height: 19px; color: #b7c2d6; }
+.ps b em { display: flex; gap: 3px; } .ps b em i { width: 15px; height: 12px; border-radius: 0; background: #2b3546; } .ps b em i.on { background: var(--gold); }
+#next { position: absolute; right: 20px; top: 246px; width: 340px; padding: 7px 14px 10px; background: #2b1110e8; border-right: 5px solid var(--him); text-align: right; }
+#next b { display: block; font: 27px/28px Bebas; color: #ffc9c2; font-weight: 400; } #next span { display: block; margin-top: 4px; font-size: 16px; line-height: 20px; color: #e9d3d0; } #next u { color: #8db8ff; text-decoration: none; }
+#hud:has(#plan) #chain.you { top: 438px; } #hud:has(#plan) #chain.you .st:nth-last-child(n+4) { display: none; }
+#hud:has(#next) #his { top: 440px; } #hud:has(#log) #plan, #frame.reading #plan { visibility: hidden; }
+#handt.mat { background: #7a5a1e; } #handt.swap { animation: swapd .7s; } @keyframes swapd { 0% { transform: scale(1); } 35% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.stamp.deck { font-size: 64px; color: var(--gold); }
+#stand em.good { color: #8db8ff; } #stand em.bad { color: #ff9d94; }
+.scr.pick5 { background: linear-gradient(90deg, #0b111c 0 30%, #0b111c55 35%, #0b111c22 50%, #0b111c55 65%, #0b111c 70% 100%); }
+.pick5 h1 { position: absolute; left: 0; right: 0; text-align: center; top: 18px; }
+.p5 { position: absolute; top: 34px; bottom: 150px; width: 560px; display: flex; flex-direction: column; gap: 12px; } .p5 > * { margin: 0 !important; } .p5 button { margin-top: auto !important; } .p5 .pk { display: grid; gap: 10px; } .p5 .pk div { margin: 0; min-height: 92px; } .p5.you { left: 34px; } .p5.him { right: 34px; }
+.p5 h3 { font: 600 19px/22px Barlow; margin: 0; color: #8db8ff; letter-spacing: 1px; } .p5.him h3 { color: #ff9d94; }
+.p5 h2 { font-size: 76px; line-height: 74px; } .p5 h2 small { font-size: 22px; }
+.p5 .ln { margin: 6px 0 16px; font-size: 25px; line-height: 31px; color: #fff; border-left: 5px solid var(--you); padding-left: 14px; } .p5.him .ln { border-color: var(--him); } .p5 .ln i { display: block; font: 600 16px/20px Barlow; color: var(--mut); }
+.pb { display: flex; align-items: center; gap: 14px; height: 42px; } .pb span { font: 30px/42px Bebas; width: 120px; } .pb em { display: flex; gap: 4px; } .pb em i { width: 17px; height: 22px; background: #26334a; } .pb em i.on { background: #7d8aa0; } .pb em.up i.on { background: var(--gold); } .pb b { font: 36px/42px Bebas; width: 26px; } .pb u { text-decoration: none; font-size: 18px; color: var(--gold); white-space: nowrap; }
+.nb div { display: flex; align-items: center; gap: 12px; height: 43px; border-top: 1px solid #223049; font-size: 21px; } .nb span { width: 130px; color: #c4cee0; } .nb b { font: 28px/33px Bebas; width: 26px; } .nb em { font-style: normal; color: var(--mut); } .nb .up b, .nb .up em { color: #fff; }
+.pk div { background: #172135; padding: 8px 14px; margin-top: 8px; font-size: 18px; line-height: 23px; color: #c4cee0; } .pk b { display: block; font: 27px/28px Bebas; color: #fff; font-weight: 400; }
+.p5 button { margin-top: 8px; min-height: 58px; width: 100%; font-size: 30px; }
+.ft5 { position: absolute; left: 34px; right: 34px; bottom: 26px; height: 112px; display: flex; gap: 12px; align-items: stretch; } .ft5 span { align-self: center; font: 30px/30px Bebas; margin-right: 6px; } .ft5 button { width: 225px; font-size: 32px; padding: 4px 8px; } .ft5 button small { font-size: 17px; line-height: 20px; } .ft5 button.on { border-color: var(--gold); background: #2e3d5f; border-width: 3px; } .ft5 .go { flex: 1; font-size: 66px; background: #2b4d8c; border-color: #8db8ff; }
+.pick5 .hw { position: absolute; left: 50%; transform: translateX(-50%); bottom: 156px; width: 220px; }
+#hud:has(#plan) .man .mk { gap: 3px 4px; } .phone #hud:has(#plan) .mk .perk, .phone .man .mk .perk { display: none; } .phone #plan { top: 230px; width: 430px; } .phone #plan small, .phone #next small { font-size: 22px; line-height: 25px; } .phone #plan h3, .phone #next h3 { font-size: 50px; line-height: 50px; } .phone .ps b { font-size: 34px; line-height: 34px; } .phone .ps span { font-size: 23px; line-height: 26px; } .phone .ps { grid-template-columns: 40px 1fr; } .phone .ps > i { width: 32px; height: 32px; font-size: 25px; line-height: 33px; }
+.phone #next { top: 312px; width: 430px; } .phone #next b { font-size: 36px; line-height: 38px; } .phone #next span { font-size: 23px; line-height: 27px; } .phone #hud:has(#plan) #chain.you, #frame.phone #hud:has(#plan) #chain.you { display: none; }

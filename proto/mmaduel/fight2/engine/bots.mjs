@@ -4,12 +4,13 @@ import { options, act, clone, other, actor, top, under, isStrike, kindOf, where,
 import { CARDS } from './cards.mjs';
 import { makeRng, shuffle } from './rng.mjs';
 import { charged, loadCard } from './deckgame.mjs';
+import { keepsWord } from './twodecks.mjs';
 
 export const score = (s, w) => { // how good a position is for w, in points of health
   const f = s.f[w], v = s.f[other(w)]; if (s.over) return s.over.w === w ? 200 : s.over.w ? -200 : 0;
   let n = f.hp - v.hp + 0.3 * (f.breath - v.breath) + 0.9 * (v.dead - f.dead) + 1.3 * (v.wind - f.wind) + 0.28 * ((v.lock ** 2) - (f.lock ** 2)) + 0.15 * (f.hand.length - v.hand.length);
   if (s.R.junk) n += 1.5 * ((v.rock || 0) - (f.rock || 0));
-  if (s.R.load) n += 1.2 * ((loadCard(s, w) ? 1 : 0) - (loadCard(s, other(w)) ? 1 : 0));
+  if (s.R.load || s.R.warn) n += 1.2 * ((loadCard(s, w) ? 1 : 0) - (loadCard(s, other(w)) ? 1 : 0));
   if (s.ground) { const m = top(s, w) ? 1 : -1, t = s.f[s.ground.top], g = ground(t) - ground(s.f[other(s.ground.top)]) * 0.5; n += m * (1 + 1.4 * ['guard', 'side', 'mount', 'back'].indexOf(s.ground.place) + g); }
   return n;
 };
@@ -52,6 +53,7 @@ export function quick(s, rng) {
 function kept(s, o) { const H = o.hand.filter(c => CARDS[c.id].type !== 'Answer'); if (!s.R.keepHand) return H; const open = H.filter(c => CARDS[c.id].type === 'Junk' || c.u === o.load), n = H.length - open.length, all = shuffle(s, [...H.filter(c => !open.includes(c)), ...o.pile]); o.pile = all.slice(n); return [...open, ...all.slice(0, n)]; }
 export function hide(s, w, rng) {
   const o = s.f[other(w)], f = s.f[w]; s.rng = rng.u32(); shuffle(s, f.pile);
+  if (s.R.twoDecks) { shuffle(s, f.side.pile); const n = o.side.hand.length, all = shuffle(s, [...o.side.hand, ...o.side.pile]); o.side.hand = all.slice(0, n); o.side.pile = all.slice(n); }
   if (s.R.twoHands) { shuffle(s, f.def); if (s.turn !== other(w) && !f.reading) { const k = o.hand.filter(c => CARDS[c.id].type === 'Answer').length, rest = kept(s, o), all = shuffle(s, [...o.hand.filter(c => CARDS[c.id].type === 'Answer'), ...o.def]); o.hand = [...rest, ...all.slice(0, k)]; o.def = all.slice(k); shuffle(s, o.pile); return; } shuffle(s, o.def); if (o.held && o.held.length && !f.reading) { const k = o.held.length, all = shuffle(s, [...o.held, ...o.def]); o.held = all.slice(0, k); o.def = all.slice(k); } if (s.turn === other(w)) { if (!f.reading) o.hand = kept(s, o); shuffle(s, o.pile); return; } }
   if (!f.reading) { const n = o.hand.length, all = shuffle(s, [...o.hand, ...o.pile]); o.hand = all.slice(0, n); o.pile = all.slice(n); } else shuffle(s, o.pile);
 }
@@ -67,7 +69,7 @@ export function think(s, rng, { n = 14, horizon = 2 } = {}) {
     const base = clone(s); hide(base, w, rng); const seed = rng.u32(), bn = turnKey(base);
     for (const t of tries) {
       const c = clone(base), r = makeRng(seed ^ (i * 7919)); act(c, t.x);
-      let guard = 0; while (!c.over && turnKey(c) < bn + horizon && guard++ < 90) act(c, quick(c, r));
+      let guard = 0; while (!c.over && turnKey(c) < bn + horizon && guard++ < 90) act(c, keepsWord(c, actor(c), quick(c, r)));
       t.sum += score(c, w);
     }
   }

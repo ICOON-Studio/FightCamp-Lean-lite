@@ -39,15 +39,17 @@ export function words(e, me, names) {
     case 'hit': return e.dmg ? `${HIT(e)} lands: ${e.dmg} ${ZONE[e.zone]}${e.crit ? '. CRIT, half as hard again' : ''}.` : e.zone === 'legs' ? `${HIT(e)} is taken on the shin: no damage.` : `${HIT(e)} lands on the guard: no damage.`;
     case 'hurt': return e.why === 'cut' ? `${mine ? 'Your' : 'His'} cut bleeds: ${e.n}.` : e.why === 'hold' ? `The hold hurts: ${e.n} to the body.` : e.why === 'slam' ? `${S} hit${s} the mat: ${e.n} to the body.` : e.why === 'counter' ? `The counter lands: ${e.n} ${ZONE[e.zone]}.` : null;
     case 'shell': return `${S} shell${s} up: the rest of this turn does half the damage.`;
-    case 'stop': { if (!e.card && e.kind === 'escape') return `${S} stop${s} ${mine ? 'him' : 'you'} getting up${e.clean ? '. Clean: the turn is over' : ''}.`;   // S621: it read "You stop the getting up."
-      const what = e.kind === 'elbow' && HIT(e) === 'The elbow' ? 'elbow' : e.card && e.kind !== 'pass' ? N(e.card, e.at) : KIND[e.kind]; return `${S} stop${s} the ${what}${e.clean ? '. Clean: the turn is over' : ''}.`; }
+    case 'stop': { if (!e.card && e.kind === 'escape') return `${S} stop${s} ${mine ? 'him' : 'you'} getting up${e.dear ? `. ${mine ? 'His' : 'Your'} next attack costs ${e.dear} more` : e.clean ? '. Clean: the turn is over' : ''}.`;   // S621: it read "You stop the getting up."
+      const what = e.kind === 'elbow' && HIT(e) === 'The elbow' ? 'elbow' : e.card && e.kind !== 'pass' ? N(e.card, e.at) : KIND[e.kind]; return `${S} stop${s} the ${what}${e.dear ? `. ${mine ? 'His' : 'Your'} next attack costs ${e.dear} more` : e.clean ? '. Clean: the turn is over' : ''}.`; }
     case 'sure': return e.kind === 'set' ? null : `${mine ? 'He' : 'You'} cannot answer this one.`;
     case 'draw': return mine ? `You draw ${e.n === 1 ? N(e.ids[0]) : e.n + ' cards'}.` : null;
     case 'breath': return e.why === 'turn' ? `${S} get${s} ${e.n} breath back.` : ['step', 'getup', 'break', 'feint', 'cradle', 'letup'].includes(e.why) ? null : e.n > 0 ? `${S} get${s} ${e.n} breath back.` : `${S} lose${s} ${-e.n} breath.`;
     case 'mark': return e.n < 0 ? `${S} shake${s} off ${e.k === 'dead' ? 'a Dead Leg' : 'the wind'} (${e.at} left).` : `${S} ${got('have')} ${e.k === 'rock' ? 'been Rocked' : e.k === 'dead' ? 'a Dead Leg' : 'been Winded'} (${e.at}).`;
     case 'burn': return `${S} get${s} rid of ${e.k === 'rock' ? 'a Rocked' : e.k === 'dead' ? 'a Dead Leg' : 'a Winded'}.`;
+    case 'setup': case 'setupoff': return null;
+    case 'deck': return e.at === 'mat' ? 'Both men take up their ground decks.' : 'Both men take up their standing decks.';
     case 'load': return `${S} load${s} ${mine ? N(e.id) : 'a big one'} for next turn.`;
-    case 'knock': return e.why === 'hit' ? `The hit knocks ${N(e.id)} out of ${his} hands.` : `${S} drop${s} ${N(e.id)}.`;
+    case 'knock': return e.why === 'hit' ? `A hard hit: ${his} ${N(e.id)} is gone.` : `${S} drop${s} ${N(e.id)}.`;
     case 'fewer': return `${S} draw${s} 1 card fewer next turn.`;
     case 'lock': { // a Lock that moves without a hold card says what moved it (S619: a low kick into Rubber Guard ended a bout with no reason given)
       const who = mine ? 'you' : S, by = { rubber: 'Rubber Guard: the hit tightens it. ', frame: 'Post and Frame: the hit tightens it. ', pull: '', slack: 'The hold slips: ', loose: 'The hits loosen the grip: ' }[e.why] || '';

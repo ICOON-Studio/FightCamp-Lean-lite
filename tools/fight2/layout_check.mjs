@@ -31,6 +31,7 @@ const STATES = {
   round_end: s => main(s) && s.round === 2 && s.f.A.t.cards === 0 && s.n < 3, bout_end: s => !!s.over, bout_end_ko: s => !!s.over && s.over.how === 'ko' && s.over.w === 'A' && !s.ground,
   card_first: s => feet(s) && s.f.A.hand.length >= 5, card_last: s => main(s) && s.ground && s.f.A.hand.length >= 5,
   card_up: s => feet(s) && s.range === 'mid' && s.f.A.hand.length >= 5, log_open: s => feet(s) && s.n > 4 };
+const FIVE = process.argv.includes('--five'), T5 = await eng('twodecks.mjs');   // TEST 5's two men
 const HOVER = { loadw: .3,  card_up: .5, card_first: 0, card_last: .999, big_hand: .5 }, ORDER = Object.keys(STATES);
 // no test deck holds a card that takes the back: the mount, with the place changed on the page
 const PATCH = { top_back: () => { const f = window.f2; f.s.ground.place = 'back'; const p = f.scene.place({ ground: { top: 'A', place: 'back' } }); if (f.draw) f.draw(); return p; } };
@@ -39,11 +40,11 @@ function seek(want) {
   for (let seed = 1; left.size && seed < 900; seed++) {
     const me = K[seed % 4], him = K[(seed % 4 + 1 + (seed >> 2) % 3) % 4], my = makeRng(seed * 31), rng = makeRng(seed ^ 0x55aa), picks = [];
     const rare = seed > 300 ? ['read-him', 'read-him', 'patience', 'patience', 'kick-off-the-jab', 'switch-the-attack'] : [];   // the choosing cards are in no starting deck
-    const s = newFight({ A: { ...fighter(me, BUILDS[me], 'You'), deck: [...fighter(me).deck, ...rare] }, B: fighter(him, BUILDS[him], 'Blake'), seed, rules: RULES });
-    const look = () => { for (const k of left) if (seed > ORDER.indexOf(k) % 9 && STATES[k](s)) { left.delete(k); out[k] = { me, him, seed, rare: rare.length ? 1 : 0, picks: picks.map(p => ({ ...p })) }; } };
+    const k5 = seed % 2 ? 'striker' : 'grappler', s = FIVE ? newFight({ A: T5.mma(k5, 'You'), B: T5.mma(T5.rival(k5), T5.MEN[T5.rival(k5)].name, true), seed, rules: T5.RULES5, first: 'A' }) : newFight({ A: { ...fighter(me, BUILDS[me], 'You'), deck: [...fighter(me).deck, ...rare] }, B: fighter(him, BUILDS[him], 'Blake'), seed, rules: RULES });
+    const look = () => { for (const k of left) if (seed > ORDER.indexOf(k) % 9 && STATES[k](s)) { left.delete(k); out[k] = { me: FIVE ? k5 : me, him, seed, rare: rare.length ? 1 : 0, picks: picks.map(p => ({ ...p })) }; } };
     for (let n = 0; n < 400; n++) {
       if (s.over) { look(); break; }
-      if (actor(s) === 'B') { act(s, bots.novice(s, rng)); continue; }
+      if (actor(s) === 'B') { act(s, FIVE ? T5.keepsWord(s, 'B', bots.novice(s, rng)) : bots.novice(s, rng)); continue; }
       const o = options(s); if (s.phase === 'answer' && o.length === 1) { act(s, { k: 'take' }); continue; }
       look(); const p = my.int(5) ? bots.quick(s, my) : o[my.int(o.length)]; picks.push(p); act(s, p);
     }
@@ -77,7 +78,7 @@ export async function read(page) {
   return page.evaluate(async () => {
     const fr = document.querySelector('#frame').getBoundingClientRect(), k = 1920 / fr.width, box = r => [(r.left - fr.left) * k, (r.top - fr.top) * k, (r.right - fr.left) * k, (r.bottom - fr.top) * k];
     const seen = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 2 && r.height > 2 && c.visibility !== 'hidden' && c.display !== 'none' && +c.opacity > 0.05; };
-    const SEL = '.man,.holo,.mid,#round,#order,#stand,.lk,#log,#wholelog,#his,#chain,#acts button,#top button,#ask,.opt,#pick,#pickbar,#pick .card,#pick button,#hand .card,#nomove,#piles,#handt,#loadw,#held,.fin h1,.fin h2,.en,.el,.et,.rnds,.er,.why,.fin .bt button,#tip';
+    const SEL = '.man,.holo,.mid,#round,#order,#stand,.lk,#log,#wholelog,#his,#chain,#acts button,#top button,#ask,.opt,#pick,#pickbar,#pick .card,#pick button,#hand .card,#nomove,#piles,#handt,#loadw,#held,#plan,#next,.fin h1,.fin h2,.en,.el,.et,.rnds,.er,.why,.fin .bt button,#tip';
     const fin = document.querySelector('.scr.fin'), els = [...(fin || document).querySelectorAll(SEL)].filter(seen), C = els.map((e, i) => ({ i, n: (e.id ? '#' + e.id : '.' + e.className.split(' ').slice(0, 2).join('.')) + (e.dataset.o ? ':' + e.dataset.o : e.dataset.sys ? ':' + e.dataset.sys : e.dataset.id ? ':' + e.dataset.id : ''), r: box(e.getBoundingClientRect()), hand: !!e.closest('#hand'), up: e.matches('.up'), in: els.map((o, j) => (o !== e && o.contains(e) ? j : -1)).filter(j => j >= 0),
       cut: (e.matches('button,#nomove,#ask,#pickbar,.man,#tip,.et,.rnds,.er,.why') && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 2)) }));
     // the men: the opaque part of the pictures shown now, looked at for two seconds (they walk about while they wait)
