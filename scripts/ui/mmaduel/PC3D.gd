@@ -201,8 +201,7 @@ func man(i: int) -> Dictionary:
 	var face := head + (head - neck) * 0.7
 	var m := {"head": _px(face), "neck": _px(neck), "chest": _px(_bone(i, "Chest")), "hips": _px(_bone(i, "Hips")),
 		"kl": _px(_bone(i, "LeftLowerLeg")), "kr": _px(_bone(i, "RightLowerLeg")), "fl": _px(_bone(i, "LeftFoot")), "fr": _px(_bone(i, "RightFoot"))}
-	var ppm: float = (m.hips as Vector2).distance_to(m.neck) / 0.62
-	m["ppm"] = ppm
+	m["ppm"] = (m.hips as Vector2).distance_to(m.neck) / 0.62
 	return m
 
 
