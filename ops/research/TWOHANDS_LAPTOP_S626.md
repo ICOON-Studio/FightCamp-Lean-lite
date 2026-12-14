@@ -40,3 +40,12 @@ P2 gives the Wrestler his strikes; it is NOT a balance gain (round 3 -7, KO +9).
 3. T37's table is no bar for the new decks; the bar is a fresh table on the base above with the new decks.
 4. test38's card worths (box_cards_worth_s626.txt) were taken on the dealPlace 2 arm: re-take them on the base before trimming a card.
 5. The laptop looks for what brings BJJ down (dearer takedown, his auto step at 2 breath, twoHands 2, fewer head answers in the four basics); the Boxer's side waits for his new cards.
+
+## BJJ's extra points: one line of the patch (found by the laptop after this table)
+A stopped Trip took Pull Guard out of the defence pile (1 breath, about once a bout; 0.39 in T37). On the base (1234+5, reshuffle 2, P2), 200 a cell, one seed set:
+| | T37 | base | base without that pull |
+|---|---|---|---|
+| BJJ win % | 49.8 | 73.6 | 58.8 |
+| cells outside | 4 | 16 | 12 |
+Against a man who always resists the base gave BJJ 90.4 %. Taken out on test38 (S626) with a check that fails on the old line. With two hands the Trip and Pull Guard texts
+(docs/fight2/cards.json) must lose their sentence about pulling guard; with the switch off (TEST 3.10) the sentence is still true.
