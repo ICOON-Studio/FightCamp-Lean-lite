@@ -1,0 +1,6 @@
+# S627 digest (14 Dec 2026, Opus 5.5)
+1. TEST 5 built from its spec, then TEST 5.1 after his first bout. All of it: docs/fight2/TEST5_S627.md (rules, why each differs from the spec, tables, his words). Code: proto/mmaduel/fight2/engine/twodecks.mjs, plan.mjs, terms5.mjs, terms_ban.mjs, web/pick5.mjs.
+2. His words: "how do i try it ?"; "this shows how much damage is incoming ... you do not eseem to have put a lot of thought into this i am afraid, i keep reading the same weird wording"; "how i know if he can stop the pushing off or no . from what it depends ?"; "got recked by grappler".
+3. Wrong this session: I told him Amateur was the easy start. The table behind it used a player who plans two turns ahead; one who does not lost 72 %. I also told him not to end on 0 stamina: measured after, it does not help such a player (28 v 31 %).
+4. NOT done: the fresh reader (the app refused the agent; not tried another way). He has not yet answered TEST 5's question: did he know what he was trying to do?
+Tools new: tools/fight2/mma5.mjs (PLAYER=quick MIND=rookie,novice,amateur), step5.mjs (a bout by hand in words), playall5.mjs (whole bouts through the page + the banned words), layout_check.mjs --five, engine/check_five.mjs, engine/check_terms.mjs.

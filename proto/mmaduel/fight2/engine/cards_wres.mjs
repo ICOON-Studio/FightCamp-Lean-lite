@@ -4,7 +4,7 @@ import { again } from './cards_box.mjs';
 const STRIKE = ['punch', 'kick', 'knee', 'elbow'];
 
 export function wresNew(T) {
-  const { punch, boost, power, ans, counter, near, feetOnly, onTop, shot, bump, snap } = T, v = (s, w) => s.f[other(w)], G = 'Only on the feet.';
+  const { punch, boost, power, ans, counter, near, feetOnly, onTop, shot, bump, snap } = T, v = (s, w) => s.f[other(w)], G = 'Standing only.';
   const off = (s, w, n) => { const t = s.f[w].t; t.shotOff = (t.shotOff || 0) + n; log(s, { t: 'aim', w, k: 'shot', n }); };
   const S = (cost, r, o, land, x = {}) => ({ art: 'wres', cost, type: 'Attack', kind: 'shot', can: s => (s.ground ? G : near(s, ...r)), attack: (s, w, c) => shot(o ? o(s, w, c) : {}), land, ...x });
   const M = (cost, kind, attack, land) => ({ art: 'wres', cost, type: 'Attack', kind, can: onTop, attack: (s, w, c) => ({ kind, zone: 'head', ...attack(s, w, c) }), land });

@@ -285,12 +285,12 @@ export const price = (s, w, c) => { const r = stepFirst(s, w, c); return r ? r.n
 // why a card cannot be played now (null = it can)
 export function blocked(s, w, c) {
   const f = s.f[w], d = def(c);
-  if (d.type === 'Answer') return 'A defence card. Keep it for his turn.';
+  if (d.type === 'Answer') return 'Defence card: for his turn.';
   if (f.t.cradle) return 'He holds you in the cradle. Break it first.';
-  if (s.R.twoDecks && f.t.ridden && under(s, w) && d.type === 'Attack' && d.attack(s, w, c).kind === 'escape') return 'He rides you: no getting up this turn.';
-  if (d.type === 'Attack' && f.t.calm) return 'You are catching your breath: play another card first.';
-  const why = d.can ? d.can(s, w, c) : null; if (why) { const r = reach(s, w, c); if (!r) return why; return r.n > f.breath ? `Needs ${r.n} breath with the step, you have ${f.breath}.` : null; }
-  const n = cost(s, w, c); if (n > f.breath) return `Needs ${n} breath, you have ${f.breath}.`;
+  if (s.R.twoDecks && f.t.ridden && under(s, w) && d.type === 'Attack' && d.attack(s, w, c).kind === 'escape') return 'Leg Ride: you cannot stand up this turn.';
+  if (d.type === 'Attack' && f.t.calm) return 'After Recover: play another card first.';
+  const why = d.can ? d.can(s, w, c) : null; if (why) { const r = reach(s, w, c); if (!r) return why; return r.n > f.breath ? `Not enough stamina: ${r.n} with the step.` : null; }
+  const n = cost(s, w, c); if (n > f.breath) return `Not enough stamina.`;
   return null;
 }
 // his back on the fence: no step out; with two decks (TEST 5) the step off it costs 1 more (a free card locked every kick of the Striker, played by hand S627)
@@ -342,8 +342,8 @@ export function answerWhy(s, w, c) {
   const d = def(c), p = s.pend; if (d.type !== 'Answer') return 'Not an answer.'; if (s.f[w].curled === turnNo(s)) return 'Weather the Storm: no more this turn.';
   // he decides on what he SEES: a kick that looks like a leg kick may be answered as one, or as a head kick if he smells the trick
   const seen = p.kind === 'kick' && p.hint === 'legs' ? ['legs', 'head'] : [null];
-  if (!seen.some(z => d.stops(s, w, z ? { ...p, zone: z } : p, c))) return 'Does not stop this.';
-  if (cost(s, w, c) > s.f[w].breath) return `Needs ${cost(s, w, c)} breath.`;
+  if (!seen.some(z => d.stops(s, w, z ? { ...p, zone: z } : p, c))) return 'Does not defend this.';
+  if (cost(s, w, c) > s.f[w].breath) return `Needs ${cost(s, w, c)} stamina.`;
   return null;
 }
 const STRIKE = ['punch', 'kick', 'knee', 'elbow'];
@@ -353,12 +353,12 @@ export const holdPct = (s, hard, p = s.pend) => Math.max(s.R.gapPct ? 5 : -99, M
 export const coverCost = (s, p = s.pend) => (p.kind === 'hold' ? 2 + (p.dearDef || 0) + s.R.freeUp * Math.floor(s.f[other(p.by)].lock / 2) : 1);
 // the three buttons when he tries to take you down, tie you up, get past your legs, roll you or stand up: what you DO, dearer, and not at all,
 // and the one thing both chances are about (owner S617 on a button called Everything: "wtf is this akward labelling")
-export const WRESTLE = { shot: ['Resist', 'Resist hard', 'Go down', 'to stay on your feet'], clinch: ['Push him off', 'Push him hard', 'Let him hold you', 'to stay free'], grip: ['Fight his grip', 'Fight it hard', 'Let him lock his hands', 'to break his grip'], escape: ['Hold him down', 'Hold him hard', 'Let him up', 'to keep him down'],
-  pass: ['Block him', 'Block him hard', 'Let him past', 'to keep him there'], sweep: ['Keep your balance', 'Fight the roll', 'Let him roll you', 'to stay on top'] };
+export const WRESTLE = { shot: ['Defend', 'Full Defence', 'No Defence', 'to stop the takedown'], clinch: ['Defend', 'Full Defence', 'No Defence', 'to stop the clinch'], grip: ['Defend', 'Full Defence', 'No Defence', 'to stop the body lock'], escape: ['Defend', 'Full Defence', 'No Defence', 'to keep top position'],
+  pass: ['Defend', 'Full Defence', 'No Defence', 'to stop the guard pass'], sweep: ['Defend', 'Full Defence', 'No Defence', 'to keep top position'] };
 export function coverSays(s) {
   const k = s.pend.kind, r = s.R;
-  if (isStrike(s.pend)) return ['Cover up', `${r.guard} less damage`];
-  if (k === 'hold') return ['Pull free', 'the Lock does not go up'];
+  if (isStrike(s.pend)) return ['Block', `${r.guard} less damage`];
+  if (k === 'hold') return ['Escape', 'the submission does not advance'];
   const w = WRESTLE[s.pend.hint === 'grip' ? 'grip' : k] || WRESTLE.pass; return [w[0], `${holdPct(s)}% ${w[3]}`, w[1], `${holdPct(s, true)}% ${w[3]}`, w[2]];
 }
 // underneath, and his head took enough this turn: he is curled up, the rest of the turn does half
@@ -427,6 +427,7 @@ export function offer(s, w, p, c = null, paid = 0) {
   }
   if (p.kind === 'kick' && has(f, 'Sniper') && s.range === 'long' && !f.t.sniped) { p.sure = true; f.t.sniped = true; }
   if (s.R.mixShot && isStrike(p) && p.zone === 'head' && !s.ground && f.t.hands === undefined) f.t.hands = true;
+  if (s.R.twoDecks && p.kind === 'escape' && f.t.buck) { p.sure = true; f.t.buck = false; }   // Bridge: the next stand-up, card or button
   if (p.kind === 'shot' && f.t.hands) { p.mixed = true; f.t.hands = false; }
   if (p.kind === 'shot') { f.t.shot = true; if (c) { if (f.t.level) f.t.level = false; f.t.shotOff = 0; } if (s.clinch === w && f.bodyLock) { p.sure = true; f.bodyLock = false; } }
   if (p.kind === 'hold' && f.t.hidden) { p.lock += f.t.hidden; f.t.hidden = 0; }

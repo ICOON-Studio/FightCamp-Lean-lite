@@ -13,9 +13,9 @@ export const RANKSAYS = ['Plays by habit, never looks ahead.', 'Thinks about a t
 // what "thinks a move through" means, for the fighter screen (owner S618: "how the other difficulties work, why they ar emore difficult")
 const AHEAD = 'he tries every move he could make, plays the rest of his turn and your next turn out in his head, and takes the best one';
 export const RANKWHY = [
-  'He plays by habit: an attack when he has the breath, an answer now and then, a step in when he is too far. He never looks ahead, so he does not set anything up, does not save breath for your turn on purpose, and walks into the same thing twice.',
+  'He plays by habit: an attack when he has the stamina, an answer now and then, a step in when he is too far. He never looks ahead, so he does not set anything up, does not save stamina for your turn on purpose, and walks into the same thing twice.',
   `About one move in three he thinks through: ${AHEAD}. The other two are habit, so he still leaves openings.`,
-  `About seven moves in ten he thinks through: ${AHEAD}. He keeps breath to answer you, sets his big cards up, and goes where your deck is weak.`,
+  `About seven moves in ten he thinks through: ${AHEAD}. He keeps stamina to answer you, sets his big cards up, and goes where your deck is weak.`,
   `Every move he thinks through: ${AHEAD}. He makes no careless move. He still cannot see your hand or the order of the cards: he guesses, as you do.`];
 // The cards a run offers: those measured as a gain of 3 points or more for a plain man of that style, his own style's, any style's or
 // another's, best first (runlab.mjs won / far after the S618 card rework, 12 Dec 2026, 120-150 bouts a card, noise about 4 points).

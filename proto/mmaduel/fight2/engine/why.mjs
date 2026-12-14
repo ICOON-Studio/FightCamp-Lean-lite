@@ -20,14 +20,14 @@ export function costWhy(s, w, c) {
   const f = s.f[w], d = CARDS[c.id], k = kindOf(s, w, c), why = [], base = c.up && d.upCost !== undefined ? d.upCost : d.cost; let n = base;
   const to = (m, t) => { if (m !== n) why.push([m - n, t]); n = m; };
   if (c.off !== undefined) to(Math.min(n, c.off < 0 ? Math.max(0, n + c.off) : c.off), 'the card that brought it to your hand');
-  if (d.price) { const m = d.price(s, w, n, c); to(m, under(s, w) && !['armbar', 'triangle'].includes(c.id) ? 'from underneath it is a short elbow' : PRICE[c.id] ? PRICE[c.id](s, w) : 'its own rule'); }
+  if (d.price) { const m = d.price(s, w, n, c); to(m, under(s, w) && !['armbar', 'triangle'].includes(c.id) ? 'bottom position' : PRICE[c.id] ? PRICE[c.id](s, w) : 'its own rule'); }
   const first = () => { if (f.t.cards === 0 && attr(f, 'speed') >= 10) to(n - 1, 'Speed 10, your first card of the turn'); };
   if (d.type === 'Answer' && w !== s.turn) { if (f.bait) to(0, 'Draw Him In makes it free'); else if (f.powers.philly && f.shellAt !== turnNo(s)) to(0, 'Philly Shell: the first one in his turn is free'); }
   if (d.type === 'Junk') return { base, now: cost(s, w, c), why, sum: n };
   if (d.type !== 'Attack') { if (w === s.turn) first(); return { base, now: cost(s, w, c), why, sum: Math.max(0, n) }; }
   if (k === 'shot') {
     to(n - (f.t.shotOff || 0), 'set up this turn');
-    if (s.fence && s.fence.by === w) to(n - 1, 'he is on the fence');
+    if (s.fence && s.fence.by === w) to(n - 1, 'he is against the cage');
     to(n + Math.min(f.dead, s.R.deadShot), 'your Dead Leg');
   }
   if (k === 'kick' && f.powers.south && !f.t.south) to(n - 1, 'Southpaw: the first kick of your turn');
@@ -40,7 +40,7 @@ export function costWhy(s, w, c) {
   if (k === 'pass' && s.f[other(w)].powers.closed && top(s, w)) to(n + 1, 'his Closed Guard');
   if ((k === 'shot' || k === 'sweep') && f.t.freeRoll) to(0, 'your Kimura was stopped, so this one is free');
   if (charged(s, w, c)) to(n - 1, 'you loaded it last turn');
-  to(n + (f.t.dear || 0), 'his last body shot or push');
+  to(n + (f.t.dear || 0), 'he stopped your last attack, or pushed you back');
   if (has(f, 'Two Worlds') && d.art !== f.art && d.art !== 'any' && !f.t.second) to(n - 1, 'Two Worlds');
   first();
   return { base, now: cost(s, w, c), why, sum: Math.max(0, n) };
@@ -60,7 +60,7 @@ export function dmgWhy(s, w, c) {
   const pow = d.cost >= 3 ? Math.max(0, Math.floor((attr(f, 'power') - 4) / s.R.pow)) : 0;
   if (pow) why.push([pow, `your Power ${attr(f, 'power')}`]);
   if (top(s, w)) { const n = Math.min(2, place(s)); if (n) why.push([n, { side: 'side control', mount: 'mount', back: 'his back' }[s.ground.place] || 'your place on top']); if (f.powers.hips) why.push([1, 'Heavy Hips']); }
-  if (betterBy(s, w) && ['punch', 'elbow', 'knee', 'kick'].includes(k)) why.push([betterBy(s, w), s.ground ? 'you are the better man on the ground' : 'you are the better man standing']);
+  if (betterBy(s, w) && ['punch', 'elbow', 'knee', 'kick'].includes(k)) why.push([betterBy(s, w), s.ground ? 'your Ground advantage' : 'your Striking advantage']);
   if (under(s, o) && s.f[o].powers.rubber) why.push([-1, 'his Rubber Guard']);
   return why;
 }
@@ -71,7 +71,7 @@ export function dmgWhy(s, w, c) {
 export const bellBreath = (s, w) => { const f = s.f[w]; return Math.min(f.max, Math.max(f.breath, s.R.start) + (attr(f, 'cond') >= 10 ? 2 : 0)); };
 export function endSays(s, w) {
   const b = s.f[w].breath, T = s.R.turns * 2, last = s.round >= s.R.rounds, twice = s.R.swapFirst && !last;
-  if (s.n >= T) return last ? 'the last bell: the judges decide' : `the bell: ${bellBreath(s, w)} breath${twice ? ', then you go again' : ''}`;
-  const keep = b ? `keep ${b} breath to defend with` : '0 breath: nothing to defend with';
-  return s.n === T - 1 && twice ? `${keep}, he goes TWICE` : keep;
+  if (s.n >= T) return last ? 'end of fight: judges decide' : `end of round: ${bellBreath(s, w)} stamina${twice ? ', then your turn again' : ''}`;
+  const keep = b ? `${b} stamina left to defend` : '0 stamina: no defence';
+  return s.n === T - 1 && twice ? `${keep}, he plays TWICE` : keep;
 }

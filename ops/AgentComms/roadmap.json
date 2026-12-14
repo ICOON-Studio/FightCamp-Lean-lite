@@ -1,21 +1,20 @@
 {
  "_note": "SINGLE SOURCE OF TRUTH for the roadmap. The ops board reads this file directly and ROADMAP.md is GENERATED from it by Tools/render_roadmap.py. Do not hand-maintain a second copy anywhere - that is the defect R136/U62 named and it has cost this project eight times.",
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "author": "claude S294",
  "now": {
-  "id": "S626",
+  "id": "S627",
   "owner": "claude",
-  "updated": "2026-12-13",
-  "summary": "S626 (13 Dec, late evening): HE WALKS LIKE A BOXER in the practice room (his 'a small step every time, like a robot'): eight ways on the bounce for as long as the key is held, twice as fast, made from one real boxer's footwork, planted feet still, both cameras keep both men in the picture; .exe v0.626.0, walked by Claude in the real .exe. NO MORE DEAD HANDS, the rules part: two hands (attack on your turn, defence on his, dealt where you are) are in the test branch; a Boxer's turn now starts with 4.6 of 4.7 cards usable (was 3.1 of 6) and no attack in 4-6 % of turns (was 27). 37 of about 90 new cards are in the engine, each tested (Boxer 32, Kickboxer 32); Wrestler, BJJ and the shared cards are on paper. THREE NEW CARD LOOKS (ink, bronze, oil) after his 'None, try again': our own code paints our own men; his pick is Q-S294-473. || 14 Dec: card look = INK; TEST 3.11 (two hands, 150 cards) and TEST 4 (the deck game) both played by him and failed ('No, still no plan'); his question 'mma vs mma' became TEST 5.",
-  "last_working_commit": "6c0c5d6dd",
-  "verified_playable": ".exe v0.626.0 (practice walk); TEST 3.11 (web page, TRY button): 12 bouts through the page, one by hand.",
-  "next_action": "Build TEST 5 (ops/research/TEST5_ONEFIGHT_S627.md): one MMA fight, Striker v Grappler, two decks a man, attributes and perks that count, LOAD out. Ask him nothing first.",
-  "next_acceptance": "He walks in PRACTICE (.exe v0.626.0) and says too fast / too slow / right; he picks a card look.",
+  "updated": "2026-12-14",
+  "summary": "S627 (14 Dec): TEST 5 built and on his TRY button as TEST 5.1 - one MMA fight, Striker v Grappler, a standing and a ground deck each, his next attack shown and always kept, the game plan on screen, Load out. He played it once as the Striker: 'got recked by grappler'; 'i keep reading the same weird wording'; 'how i know if he can stop the pushing off'. Done the same day: standard MMA / card game terms on every screen (terms5.mjs + a banned list), success chance on every grappling card, incoming damage as a number, levels one step easier (a player who does not look ahead lost 72 % on the old Amateur).",
+  "last_working_commit": "80ab64068",
+  "verified_playable": "TEST 5.1 (web page, TRY button): 12 bouts through the page, two by hand. .exe v0.626.0 (practice walk).",
+  "next_action": "His answer to the one question TEST 5 is for: did he know what he was trying to do? YES -> DECKFIX (the other fighters as MMA men, balance). NO -> the plan is still not there: no patch, rethink. Until then no new card-fight rules. Work that does not wait: BLURFIX1.",
+  "next_acceptance": "He says what his plan was in a TEST 5.1 bout.",
   "incomplete_blocked": "The practice room's controls / camera / reach (PRACTICE2, waits on his camera pick). The way to the ground is one card and one roll (WRESTLE scope: P0 briefed). Old-player tests hit_frame / punch_speed / uppercut_tail are red on main and not in the nightly (hooks and uppercuts carry too far, one uppercut arrives slow and off) - found by the ARMSTRAIGHT1 gate, not chased. The clinch is OFF. The run design and the builds layer are unmeasured / OFF. No .exe since v0.609.29.",
   "awaiting_operator": [
-   "Q-S294-472: which look all 61 cards get",
-   "his play of .exe v0.625.2",
-   "his notes on TEST 3.10"
+   "his answer on TEST 5.1: did you know what you were trying to do?",
+   "PRACTICE in .exe v0.626.0: too fast, too slow or right?"
   ]
  },
  "next": "S625: see NEXT_SESSION_PROMPT.md - his card pick, the laptop's packages, the motion list, then the port.",
@@ -2839,6 +2838,12 @@
    "date": "2026-12-13",
    "model": "Opus 5.5",
    "summary": "S626 (13 Dec, late evening): HE WALKS LIKE A BOXER in the practice room (his 'a small step every time, like a robot'): eight ways on the bounce for as long as the key is held, twice as fast, made from one real boxer's footwork, planted feet still, both cameras keep both men in the picture; .exe v0.626.0, walked by Claude in the real .exe. NO MORE DEAD HANDS, the rules part: two hands (attack on your turn, defence on his, dealt where you are) are in the test branch; a Boxer's turn now starts with 4.6 of 4.7 cards usable (was 3.1 of 6) and no attack in 4-6 % of turns (was 27). 37 of about 90 new cards are in the engine, each tested (Boxer 32, Kickboxer 32); Wrestler, BJJ and the shared cards are on paper. THREE NEW CARD LOOKS (ink, bronze, oil) after his 'None, try again': our own code paints our own men; his pick is Q-S294-473."
+  },
+  {
+   "id": "S627",
+   "date": "2026-12-14",
+   "model": "Opus 5.5",
+   "summary": "S627 (14 Dec): TEST 5 built and on his TRY button as TEST 5.1 - one MMA fight, Striker v Grappler, a standing and a ground deck each, his next attack shown and always kept, the game plan on screen, Load out. He played it once as the Striker: 'got recked by grappler'; 'i keep reading the same weird wording'; 'how i know if he can stop the pushing off'. Done the same day: standard MMA / card game terms on every screen (terms5.mjs + a banned list), success chance on every grappling card, incoming damage as a number, levels one step easier (a player who does not look ahead lost 72 % on the old Amateur)."
   }
  ],
  "blocked_on_operator": [],
@@ -5757,7 +5762,7 @@
  },
  "plan": {
   "_rule": "THE OPS BOARD'S MAIN PAGE READS THIS (S157, operator: 'a detailed roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running'). Plain words, no task jargon in titles. 'Running' is NOT listed here - the board derives it from live_runs.json (status running). Update this block at every landing, launch and handover. S164: the next session's first 15 minutes are an AGENT SWEEP (CLAUDE.md section 3) - `ship` refuses without a delegated run today.",
-  "updated": "2026-12-13 23:41 board_sync",
+  "updated": "2026-12-14 07:21 board_sync",
   "goal": "SCOPE S428 (operator: 'ok p[roceed with this plan'): FOUR FIGHTERS from the start (three boxers + one BJJ, four weight classes), amateur bouts with NO camp (a light fight week, 1 to 2 weeks out), the RANK shown on every fight (regional ladder first), then a small HOSTED CLUB SHOW; the full promotion waits until after the small living world. Each new mechanic: design map with its menu table, two fresh critics 7+ (ask him first: critics cost real money), then build. One playable .exe a week, judged by him. Details: ops/research/SCOPE_FOUR_FIGHTERS_S428.md.",
   "titles": {
    "Q213H": "Measure how far the steps between punches in the 3 failing combos push the boxer into his opponent",
@@ -6043,13 +6048,19 @@
    "RULEIDEAS1": "Four of your rule ideas, measured one at a time",
    "CLINCHTOOL1": "The clinch as cards only: the measuring tool first"
   },
-  "working_now": [],
+  "working_now": [
+   {
+    "title": "Two hands: what brings the BJJ fighter down, measured on the new base rules",
+    "who": "The laptop Impact (Claude session \"Test\", Remote Control, node only)",
+    "started": "2026-12-13T15:40",
+    "run": "TOURNEY2_BENCH2"
+   }
+  ],
   "next": [
    {
     "id": "TEST5",
-    "who": "Claude",
-    "title": "TEST 5, one MMA fight: Striker against Grappler, each with a standing deck and a ground deck, and attributes and perks you can feel. TEST 4 did not give you a plan",
-    "after": ""
+    "who": "operator",
+    "title": "TEST 5.1 on your TRY button: one bout, then say what your plan was"
    },
    {
     "id": "DECKFIX",
@@ -6637,6 +6648,10 @@
   },
   "done_recently": [
    {
+    "who": "Claude",
+    "title": "TEST 5.1: Striker v Grappler, two decks a man, his next attack shown, real MMA terms, success chance on the cards, easier levels"
+   },
+   {
     "title": "PRACTICE: he walks like a boxer - eight ways, on the bounce, as long as you hold the key (.exe v0.626.0)",
     "who": "Claude",
     "when": "S626"
@@ -6858,64 +6873,6 @@
   "map": {
    "done_earlier": [
     {
-     "text": "TEST 3.10: effects on everything",
-     "who": "claude"
-    },
-    {
-     "text": "Your video: what we take",
-     "who": "claude"
-    },
-    {
-     "text": "Men no longer jump at kicks",
-     "who": "claude"
-    },
-    {
-     "text": "A low kick is felt",
-     "who": "claude"
-    },
-    {
-     "text": "Kicks reach him (teep, low)",
-     "who": "claude"
-    },
-    {
-     "text": "Kicks shipped in the .exe",
-     "who": "claude"
-    },
-    {
-     "text": "3 card designs, our own men",
-     "who": "claude"
-    },
-    {
-     "text": ".exe: camera still, men flow",
-     "who": "claude"
-    },
-    {
-     "text": "25 holds shown on the ground",
-     "who": "claude"
-    },
-    {
-     "text": "TEST 3.8: icons back, moves pause",
-     "who": "claude"
-    },
-    {
-     "text": "TEST 3.9: end-of-fight screen",
-     "who": "claude"
-    },
-    {
-     "text": "Wrestler with hands (trial rules)",
-     "who": "claude"
-    },
-    {
-     "text": "Agents' server for the new fight",
-     "who": "claude"
-    },
-    {
-     "text": "Bot tournament scripts collected",
-     "who": "claude"
-    }
-   ],
-   "done_session": [
-    {
      "text": "He walks like a boxer (.exe)",
      "who": "claude"
     },
@@ -6945,6 +6902,36 @@
     },
     {
      "text": "TEST 4: the deck game",
+     "who": "claude"
+    },
+    {
+     "text": "TEST 3.10: effects on everything",
+     "who": "claude"
+    },
+    {
+     "text": "Your video: what we take",
+     "who": "claude"
+    },
+    {
+     "text": "Men no longer jump at kicks",
+     "who": "claude"
+    },
+    {
+     "text": "A low kick is felt",
+     "who": "claude"
+    },
+    {
+     "text": "Kicks reach him (teep, low)",
+     "who": "claude"
+    },
+    {
+     "text": "Kicks shipped in the .exe",
+     "who": "claude"
+    }
+   ],
+   "done_session": [
+    {
+     "text": "TEST 5.1: Striker v Grappler",
      "who": "claude"
     }
    ],
@@ -7192,7 +7179,7 @@
      "who": "claude"
     }
    ],
-   "session": "S626",
+   "session": "S627",
    "parked_s581": {
     "note": "S581: cards moved off the map (old card fight + parked FightCamp work); kept here, not lost",
     "now": [

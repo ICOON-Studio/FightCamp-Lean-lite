@@ -11,7 +11,7 @@ import { ARTN, esc } from './hud.mjs';
 export const WHO = {
   box: { pic: 'cross', name: 'Boxer', line: 'Every punch that lands makes the next one better. Cheap punches feed the big ones.' },
   kick: { pic: 'low-kick', name: 'Kickboxer', line: 'Kicks leave marks that last the round. Dead legs and a winded man make the big kicks cheap.' },
-  wres: { pic: 'double-leg', name: 'Wrestler', line: 'Take him down, climb, get breath back while he loses it. A stopped shot feeds the next.' },
+  wres: { pic: 'double-leg', name: 'Wrestler', line: 'Take him down, climb, get stamina back while he loses it. A stopped shot feeds the next.' },
   bjj: { pic: 'armbar', name: 'BJJ', line: 'The Lock. Every hold tightens it, at 6 he taps. Being underneath is fine.' } };
 const SN = { power: ATTRS[0], speed: ATTRS[1], tech: ATTRS[2], iq: ATTRS[3], cond: ATTRS[4] };
 export const loadRun = () => { try { return JSON.parse(localStorage.getItem('f2_run2') || 'null'); } catch (e) { return null; } };
@@ -25,7 +25,7 @@ const big = (id, on, k = 'take') => { const t = TEXT[id];
 function read(host, ev) {
   const c = ev.target.closest('[data-card]'), d = host.querySelector('#cd'); if (!d || !c) return;
   const t = TEXT[c.dataset.card], up = c.dataset.plus === '1';
-  d.innerHTML = `<h3>${t.name}${up ? '+' : ''} <small>${TY(t.type)}, ${t.cost} breath, ${ARTN[t.art]}</small></h3>${t.feet !== '-' ? `<p><b>On the feet</b>${esc(t.feet)}</p>` : ''}${t.ground !== '-' ? `<p><b>On the ground</b>${esc(t.ground)}</p>` : ''}
+  d.innerHTML = `<h3>${t.name}${up ? '+' : ''} <small>${TY(t.type)}, ${t.cost} stamina, ${ARTN[t.art]}</small></h3>${t.feet !== '-' ? `<p><b>On the feet</b>${esc(t.feet)}</p>` : ''}${t.ground !== '-' ? `<p><b>On the ground</b>${esc(t.ground)}</p>` : ''}
   <p class="${up ? 'has' : ''}"><b>${up ? 'Stronger' : 'Made stronger'}</b>${esc(t.up)}</p><p><b>${TY(t.type)}</b>${esc(LABEL[t.type])}</p><p><b>Goes with</b>${esc(t.goes)}</p>`;
 }
 const built = b => [b.extra.length ? `${b.extra.length} won card${b.extra.length > 1 ? 's' : ''}` : 'starting deck', ...(Object.keys(b.attrs).length ? [`${Object.values(b.attrs).reduce((a, n) => a + n, 0)} points`] : []), ...(b.perk ? [b.perk] : [])].join(', ');

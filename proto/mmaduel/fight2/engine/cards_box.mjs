@@ -11,7 +11,7 @@ export const roundArm = p => headShot(p) && (p.kind === 'elbow' || ROUND.include
 
 export function boxNew(T) {
   const { punch, boost, power, ans, counter } = T, v = (s, w) => s.f[other(w)];
-  const feet = { ground: 'Only on the feet.' };   // these are a boxer's cards: on the ground they stay in the deck
+  const feet = { ground: 'Standing only.' };   // these are a boxer's cards: on the ground they stay in the deck
   const P = (cost, r, dmg, o = {}) => punch('box', cost, r, dmg, { ...o, rest: { ...(o.rest || {}), can: s => (s.ground ? feet.ground : T.near(s, ...r)) } });
   return {
     // ---- attacks

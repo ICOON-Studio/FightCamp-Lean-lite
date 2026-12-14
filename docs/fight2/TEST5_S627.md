@@ -16,3 +16,9 @@ Checks: check_five + the eight older ones pass; 12 bouts through the page (445 c
 Played by hand, whole bouts v contender: Striker won by KO in round 2 (seed 61), Grappler lost by KO in round 3 (seed 62: left 0 breath).
 ## NOT DONE
 The fresh reader (a person or agent who does not know the cards says what the plan is): the agent launch was refused on 14 Dec. Claude's own "I had a plan" is no evidence. Not yet on his TRY button.
+## TEST 5.1 (same day, after his first bout as the Striker: "got recked by grappler")
+- His words: "i keep reading the same weird wording like underneath instead of from bottom position etc." -> one glossary, engine/terms5.mjs (stamina, top / bottom position, submission, cage, unblockable, power strike, block, injury). check_terms.mjs holds every number in the words to what the card does; terms_ban.mjs is the list no screen may show (playall5 reads every screen: 448, none).
+- "this shows how much damage is incoming": Block and No Defence show -3 HP / -4 HP, not "You drop to 29". An attack he did not announce shows -? HP.
+- "how i know if he can stop the pushing off": every takedown, pass, sweep and stand-up card prints its success chance (his stamina: 0 = he cannot, 1, 2+; the Ground gap; his defence card is extra). Bridge now also makes the stand-up CARD unblockable, as it says.
+- Levels one step easier. My table used a player who looks two turns ahead; one who never looks ahead won 31 % as the Striker on the old Amateur and 9 % as the Grappler. Now Novice / Amateur / Contender: Striker 85 / 67 / 31 %, Grappler 41 / 24 / 9 %. Ending with 2 stamina in reserve did not help that player (28 v 31 %).
+- At equal skill: Grappler 54 %, Striker 58 % as the player v Champion.

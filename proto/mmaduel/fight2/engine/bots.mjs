@@ -84,4 +84,6 @@ export const random = (s, rng) => { const o = options(s); return o[rng.int(o.len
 // playing the first thing he sees. The page's opponent and the bench use the same four, so what is measured is what is played.
 const some = pct => (s, rng) => (rng.int(100) < pct ? think(s, rng) : quick(s, rng));
 export const novice = quick, amateur = some(35), contender = some(70), champion = think;
-
+// S627: the first level of TEST 5 (a third of his moves are by chance), and two stand-ins for a new player: greedy = quick, careful = quick that ends his turn with 2 stamina left
+export const rookie = (s, rng) => (rng.int(100) < 35 ? random(s, rng) : quick(s, rng));
+export const careful = (s, rng) => { const o = options(s), w = actor(s); if (s.phase === 'main' && s.turn === w && s.f[w].breath <= 2 && s.n < s.R.turns * 2 && o.some(x => x.k === 'end') && o.length > 1) return { k: 'end' }; return quick(s, rng); };

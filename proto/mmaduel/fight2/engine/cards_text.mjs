@@ -10,7 +10,7 @@ export const TEXT = {
 "feet": "1 to the head. If it lands, draw a card.",
 "ground": "1 to the head, draw a card.",
 "goes": "Everything. It starts the Rhythm and makes the Cross cheaper.",
-"up": "Lands: also +1 breath.",
+"up": "Lands: also +1 stamina.",
 "top": "Short Punch",
 "un": "Punch from Below"
 },
@@ -65,8 +65,8 @@ export const TEXT = {
 "cost": 0,
 "type": "Boost",
 "where": "any",
-"feet": "+1 breath, and +1 for every punch that landed this turn (up to +5).",
-"ground": "+1 breath, and +1 for every punch that landed this turn (up to +5).",
+"feet": "+1 stamina, and +1 for every punch that landed this turn (up to +5).",
+"ground": "+1 stamina, and +1 for every punch that landed this turn (up to +5).",
 "goes": "A long combination. Play it late, not first.",
 "up": "Also draw a card."
 },
@@ -77,13 +77,13 @@ export const TEXT = {
 "cost": 0,
 "type": "Boost",
 "where": "any",
-"feet": "He must spend 1 breath now, or he cannot answer your next punch.",
-"ground": "He must spend 1 breath now, or he cannot answer your next hit.",
+"feet": "He must spend 1 stamina now, or he cannot answer your next punch.",
+"ground": "He must spend 1 stamina now, or he cannot answer your next hit.",
 "goes": "Overhand, Uppercut",
-"up": "Costs him 2 breath.",
+"up": "Costs him 2 stamina.",
 "top": "Fake the Pass",
 "un": "Buck",
-"under": "Throw your hips up: he must spend 1 breath now, or he cannot stop your next Get Up this turn."
+"under": "Throw your hips up: he must spend 1 stamina now, or he cannot stop your next Get Up this turn."
 },
 "slip": {
 "name": "Slip",
@@ -162,8 +162,8 @@ export const TEXT = {
 "cost": 3,
 "type": "Attack",
 "where": "close",
-"feet": "3 to the body, +2 for each Winded on him, then Winded goes to 0. He starts his next turn with 1 less breath.",
-"ground": "3 to the body, +2 for each Winded on him, then Winded goes to 0. He starts his next turn with 1 less breath.",
+"feet": "3 to the body, +2 for each Winded on him, then Winded goes to 0. He starts his next turn with 1 less stamina.",
+"ground": "3 to the body, +2 for each Winded on him, then Winded goes to 0. He starts his next turn with 1 less stamina.",
 "goes": "Body Hook, Roundhouse",
 "up": "Winded stays.",
 "top": "Knee to the Ribs",
@@ -176,10 +176,10 @@ export const TEXT = {
 "cost": 1,
 "type": "Power",
 "where": "any",
-"feet": "Until your turn ends every punch that lands gives 1 breath back. The first one he stops ends your turn.",
-"ground": "Until your turn ends every punch that lands gives 1 breath back. The first one he stops ends your turn.",
+"feet": "Until your turn ends every punch that lands gives 1 stamina back. The first one he stops ends your turn.",
+"ground": "Until your turn ends every punch that lands gives 1 stamina back. The first one he stops ends your turn.",
 "goes": "A hand full of punches",
-"up": "The first stop only costs you 2 breath."
+"up": "The first stop only costs you 2 stamina."
 },
 "counter-right": {
 "name": "Counter Right",
@@ -396,8 +396,8 @@ export const TEXT = {
 "cost": 1,
 "type": "Answer",
 "where": "-",
-"feet": "Takes 3 off a hit to the body, and he loses 1 breath.",
-"ground": "Takes 3 off a hit to the body, and he loses 1 breath.",
+"feet": "Takes 3 off a hit to the body, and he loses 1 stamina.",
+"ground": "Takes 3 off a hit to the body, and he loses 1 stamina.",
 "goes": "The answer to body shots",
 "up": "Takes 4 off.",
 "new": 1,
@@ -587,10 +587,10 @@ export const TEXT = {
 "cost": 1,
 "type": "Boost",
 "where": "mid, close",
-"feet": "Step in and tie him up: he loses 1 breath. Take a Short Knee from your piles, free this turn. Knees and elbows cost 1 less while you hold him.",
+"feet": "Step in and tie him up: he loses 1 stamina. Take a Short Knee from your piles, free this turn. Knees and elbows cost 1 less while you hold him.",
 "ground": "-",
 "goes": "Short Knee, Elbow",
-"up": "Also +1 breath."
+"up": "Also +1 stamina."
 },
 "kick-off-the-jab": {
 "name": "Kick Off the Jab",
@@ -611,7 +611,7 @@ export const TEXT = {
 "cost": 1,
 "type": "Power",
 "where": "feet",
-"feet": "For the rest of the fight every Low Kick that lands gives you 1 breath back, and so does every Dead Leg from a Check.",
+"feet": "For the rest of the fight every Low Kick that lands gives you 1 stamina back, and so does every Dead Leg from a Check.",
 "ground": "-",
 "goes": "Low Kick, Check",
 "up": "Costs 0."
@@ -819,7 +819,7 @@ export const TEXT = {
 "cost": 2,
 "type": "Answer",
 "where": "-",
-"feet": "Stops a kick to the body or head. He takes 2 and loses 2 breath.",
+"feet": "Stops a kick to the body or head. He takes 2 and loses 2 stamina.",
 "ground": "-",
 "goes": "The answer to a kicker",
 "up": "He takes 3.",
@@ -850,7 +850,7 @@ export const TEXT = {
 "feet": "Stops a tie-up. You end at mid range.",
 "ground": "Underneath: stops a pass, back to his guard.",
 "goes": "The answer to a grappler",
-"up": "Also +1 breath.",
+"up": "Also +1 stamina.",
 "new": 1,
 "build": "DISTANCE"
 },
@@ -935,13 +935,13 @@ export const TEXT = {
 "cost": 0,
 "type": "Boost",
 "where": "close",
-"feet": "Lean on him: +1 breath.",
-"ground": "On top: +2 breath and draw a card. He loses 1 breath and drops an attack card he holds.",
+"feet": "Lean on him: +1 stamina.",
+"ground": "On top: +2 stamina and draw a card. He loses 1 stamina and drops an attack card he holds.",
 "goes": "Everything on top",
-"up": "He loses 2 breath.",
+"up": "He loses 2 stamina.",
 "top": "Grind",
 "un": "Hold Him Close",
-"under": "+1 breath, and he loses 1.",
+"under": "+1 stamina, and he loses 1.",
 "ft": "Lean on Him"
 },
 "level-change": {
@@ -997,7 +997,7 @@ export const TEXT = {
 "feet": "Stops a clinch or a knee. Clean: you have the clinch.",
 "ground": "Stops a sweep.",
 "goes": "Body Lock",
-"up": "Also +1 breath.",
+"up": "Also +1 stamina.",
 "top": "Underhook",
 "un": "Underhook",
 "under": "-"
@@ -1042,7 +1042,7 @@ export const TEXT = {
 "feet": "Walk him to the fence and draw a card. He draws 1 card fewer, cannot step back, and your shots cost 1 less there.",
 "ground": "Draw a card, he draws 1 fewer. His escapes cost 1 more.",
 "goes": "Single Leg, Elbow",
-"up": "Also +1 breath.",
+"up": "Also +1 stamina.",
 "top": "Cage Pressure",
 "un": "Cage Pressure",
 "under": "-"
@@ -1054,8 +1054,8 @@ export const TEXT = {
 "cost": 1,
 "type": "Power",
 "where": "any",
-"feet": "For the rest of the fight, on top: your hits are 1 harder, 1 more breath a turn, his holds put 1 less Lock on you, his escapes cost 1 more and each one that fails gives you 1 breath.",
-"ground": "For the rest of the fight, on top: your hits are 1 harder, 1 more breath a turn, his holds put 1 less Lock on you, his escapes cost 1 more and each one that fails gives you 1 breath.",
+"feet": "For the rest of the fight, on top: your hits are 1 harder, 1 more stamina a turn, his holds put 1 less Lock on you, his escapes cost 1 more and each one that fails gives you 1 stamina.",
+"ground": "For the rest of the fight, on top: your hits are 1 harder, 1 more stamina a turn, his holds put 1 less Lock on you, his escapes cost 1 more and each one that fails gives you 1 stamina.",
 "goes": "Grind, Pass",
 "up": "Costs 0.",
 "top": "Heavy Hips",
@@ -1069,7 +1069,7 @@ export const TEXT = {
 "type": "Attack",
 "where": "-",
 "feet": "Knee pick: takedown into side control, draw a card.",
-"ground": "From guard: move up to side control and draw a card. From side control or mount: he cannot play a card for one turn unless he pays 3 breath.",
+"ground": "From guard: move up to side control and draw a card. From side control or mount: he cannot play a card for one turn unless he pays 3 stamina.",
 "goes": "Ground and Pound",
 "up": "He pays 4.",
 "top": "Cradle",
@@ -1328,7 +1328,7 @@ export const TEXT = {
 "cost": 1,
 "type": "Power",
 "where": "any",
-"feet": "While he is on the fence or in your clinch he loses 1 breath when your turn ends.",
+"feet": "While he is on the fence or in your clinch he loses 1 stamina when your turn ends.",
 "ground": "The same, once you are back on the feet.",
 "goes": "Cage Pressure, Body Lock",
 "up": "Costs 0.",
@@ -1342,7 +1342,7 @@ export const TEXT = {
 "cost": 2,
 "type": "Power",
 "where": "any",
-"feet": "Every takedown of yours he stops gives you 1 breath back.",
+"feet": "Every takedown of yours he stops gives you 1 stamina back.",
 "ground": "The same.",
 "goes": "Single Leg, Re-Shot",
 "up": "Costs 1.",
@@ -1422,8 +1422,8 @@ export const TEXT = {
 "cost": 2,
 "type": "Attack",
 "where": "close",
-"feet": "Clinch squeeze from close range: you tie him up and he loses 2 breath.",
-"ground": "Lock +1, +1 more if he has 3 breath or less.",
+"feet": "Clinch squeeze from close range: you tie him up and he loses 2 stamina.",
+"ground": "Lock +1, +1 more if he has 3 stamina or less.",
 "goes": "A tired man. Grind, Roundhouse, Liver Shot",
 "up": "+2 more.",
 "ft": "Clinch Squeeze"
@@ -1436,7 +1436,7 @@ export const TEXT = {
 "type": "Boost",
 "where": "any",
 "feet": "Throw away any number of cards and draw as many.",
-"ground": "Also +1 breath when you are underneath.",
+"ground": "Also +1 stamina when you are underneath.",
 "goes": "Finding the hold you need",
 "up": "Draw one more than you threw away."
 },
@@ -1654,8 +1654,8 @@ export const TEXT = {
 "cost": 0,
 "type": "Boost",
 "where": "close",
-"feet": "He loses 1 breath and drops an attack card he holds. Your next hold or clinch this turn costs 1 less.",
-"ground": "He loses 1 breath and drops an attack card he holds. Your next hold this turn costs 1 less.",
+"feet": "He loses 1 stamina and drops an attack card he holds. Your next hold or clinch this turn costs 1 less.",
+"ground": "He loses 1 stamina and drops an attack card he holds. Your next hold this turn costs 1 less.",
 "goes": "Squeeze, Armbar",
 "up": "He loses 2.",
 "new": 1,
@@ -1798,10 +1798,10 @@ export const TEXT = {
 "cost": 0,
 "type": "Boost",
 "where": "any",
-"feet": "+3 breath. Your turn goes on, but you cannot attack with the next card.",
-"ground": "+3 breath. Your turn goes on, but you cannot attack with the next card.",
+"feet": "+3 stamina. Your turn goes on, but you cannot attack with the next card.",
+"ground": "+3 stamina. Your turn goes on, but you cannot attack with the next card.",
 "goes": "A big hand and an empty tank",
-"up": "+4 breath."
+"up": "+4 stamina."
 },
 "read-him": {
 "name": "Read Him",
@@ -1822,8 +1822,8 @@ export const TEXT = {
 "cost": 0,
 "type": "Boost",
 "where": "any",
-"feet": "Double your breath. Once a fight.",
-"ground": "Double your breath. Once a fight.",
+"feet": "Double your stamina. Once a fight.",
+"ground": "Double your stamina. Once a fight.",
 "goes": "Keep it for the turn you want to finish him",
 "up": "Also take one Winded or Dead Leg off."
 },
@@ -1846,8 +1846,8 @@ export const TEXT = {
 "cost": 1,
 "type": "Power",
 "where": "any",
-"feet": "Once a turn, when he stops a card of yours, draw a card and get 1 breath back.",
-"ground": "Once a turn, when he stops a card of yours, draw a card and get 1 breath back.",
+"feet": "Once a turn, when he stops a card of yours, draw a card and get 1 stamina back.",
+"ground": "Once a turn, when he stops a card of yours, draw a card and get 1 stamina back.",
 "goes": "Single Leg, Armbar, Feints",
 "up": "Draw 2."
 },
@@ -1907,10 +1907,10 @@ export const TEXT = {
 "cost": 0,
 "type": "Boost",
 "where": "any",
-"feet": "Only at 0 or 1 breath: +2 breath.",
+"feet": "Only at 0 or 1 breath: +2 stamina.",
 "ground": "The same.",
 "goes": "Any big card",
-"up": "+3 breath.",
+"up": "+3 stamina.",
 "new": 1
 },
 "read-the-shoulder": {
@@ -1985,7 +1985,7 @@ export const TEXT = {
 "cost": 1,
 "type": "Attack",
 "where": "clinch",
-"feet": "2 to the head, he loses 1 breath and drops an attack card he holds.",
+"feet": "2 to the head, he loses 1 stamina and drops an attack card he holds.",
 "ground": "-",
 "goes": "Body Lock, Dirty Boxing",
 "up": "Does 3.",
@@ -2088,8 +2088,8 @@ export const TEXT = {
 "cost": 1,
 "type": "Junk",
 "where": "-",
-"feet": "While you hold it you get 1 less breath back each turn. Play it to get your wind back.",
-"ground": "While you hold it you get 1 less breath back each turn. Play it to get your wind back.",
+"feet": "While you hold it you get 1 less stamina back each turn. Play it to get your wind back.",
+"ground": "While you hold it you get 1 less stamina back each turn. Play it to get your wind back.",
 "goes": "-",
 "up": "-"
 },
@@ -2106,5 +2106,5 @@ export const TEXT = {
 "up": "-"
 }
 };
-export const PERKS = [["In the Pocket", "Boxing", "Keep 2 Rhythm from one turn to the next.", "Makes Lead Hook and Counter Right dangerous from your first card"], ["Every Third Punch", "Boxing", "Every third punch you land in a turn costs 1 less.", "Long combinations"], ["Body Snatcher", "Boxing, Kickboxing", "Every hit to the body takes 1 breath from him and gives it to you.", "Body Hook, Roundhouse"], ["Chopping Wood", "Kickboxing", "Dead Leg never heals between rounds.", "A plan over three rounds"], ["Sniper", "Kickboxing", "Your first kick each turn from long range cannot be answered.", "Teep, Superman Punch"], ["Chain Wrestler", "Wrestling", "The first time he stops a takedown each turn, your turn goes on and he cannot answer your next punch.", "Jab, Overhand, Single Leg"], ["Mat Boss", "Wrestling", "You start every ground turn on top with 1 extra card.", "Grind, Pass"], ["Spider", "BJJ", "The Lock does not go down between turns.", "Slow, sure submissions"], ["Comfortable Down There", "BJJ", "Underneath you get 2 more breath each turn.", "Pull Guard, Rubber Guard"], ["Iron Chin", "Any", "Once a round, a knockdown becomes a stumble.", "Going all in"], ["Deep Tank", "Any", "Your breath can go up to 13.", "Second Wind, big turns"], ["Film Study", "Any", "You see which card he is attacking you with.", "Saving breath on defence"], ["Crowd Favourite", "Any", "After a turn with 6 or more cards, draw 2 more next turn.", "Engines"], ["Two Worlds", "Any", "The first card of your second art each turn costs 1 less.", "A mixed deck"]];
-export const ATTRS = [["Power", "Big punches, kicks and slams", "every 3 points: +1 damage on cards that cost 3 or more", "at 10: crits also knock him back one range"], ["Speed", "Cheap cards and getting out of the way", "every 2 points: your defence cards stop him 5% more often", "at 10: your first card each turn costs 1 less"], ["Technique", "Crits, marks and the Lock", "every 2 points: +5% crit", "at 10: your first mark or Lock each turn counts double"], ["Fight IQ", "Cards in hand and knowing what is coming", "every 4 points: +1 card in hand", "at 10: you see which card he is attacking you with"], ["Conditioning", "Breath", "every 2 points: +1 breath back each turn", "at 10: +2 breath at the start of each round"]];
+export const PERKS = [["In the Pocket", "Boxing", "Keep 2 Rhythm from one turn to the next.", "Makes Lead Hook and Counter Right dangerous from your first card"], ["Every Third Punch", "Boxing", "Every third punch you land in a turn costs 1 less.", "Long combinations"], ["Body Snatcher", "Boxing, Kickboxing", "Every hit to the body takes 1 stamina from him and gives it to you.", "Body Hook, Roundhouse"], ["Chopping Wood", "Kickboxing", "Dead Leg never heals between rounds.", "A plan over three rounds"], ["Sniper", "Kickboxing", "Your first kick each turn from long range cannot be answered.", "Teep, Superman Punch"], ["Chain Wrestler", "Wrestling", "The first time he stops a takedown each turn, your turn goes on and he cannot answer your next punch.", "Jab, Overhand, Single Leg"], ["Mat Boss", "Wrestling", "You start every ground turn on top with 1 extra card.", "Grind, Pass"], ["Spider", "BJJ", "The Lock does not go down between turns.", "Slow, sure submissions"], ["Comfortable Down There", "BJJ", "Underneath you get 2 more stamina each turn.", "Pull Guard, Rubber Guard"], ["Iron Chin", "Any", "Once a round, a knockdown becomes a stumble.", "Going all in"], ["Deep Tank", "Any", "Your stamina can go up to 13.", "Second Wind, big turns"], ["Film Study", "Any", "You see which card he is attacking you with.", "Saving stamina on defence"], ["Crowd Favourite", "Any", "After a turn with 6 or more cards, draw 2 more next turn.", "Engines"], ["Two Worlds", "Any", "The first card of your second art each turn costs 1 less.", "A mixed deck"]];
+export const ATTRS = [["Power", "Big punches, kicks and slams", "every 3 points: +1 damage on cards that cost 3 or more", "at 10: crits also knock him back one range"], ["Speed", "Cheap cards and getting out of the way", "every 2 points: your defence cards stop him 5% more often", "at 10: your first card each turn costs 1 less"], ["Technique", "Crits, marks and the Lock", "every 2 points: +5% crit", "at 10: your first mark or Lock each turn counts double"], ["Fight IQ", "Cards in hand and knowing what is coming", "every 4 points: +1 card in hand", "at 10: you see which card he is attacking you with"], ["Conditioning", "Breath", "every 2 points: +1 stamina back each turn", "at 10: +2 stamina at the start of each round"]];

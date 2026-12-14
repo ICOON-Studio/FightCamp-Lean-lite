@@ -4,8 +4,8 @@ import { draw, gain, down, tie, under, stand, addLock, log, other } from './figh
 const STRIKE = ['punch', 'kick', 'knee', 'elbow'];
 
 export function bjjNew(T) {
-  const { punch, boost, power, ans, counter, near, feetOnly, hold, grip, room, shot, bump } = T, v = (s, w) => s.f[other(w)], G = 'Only on the feet.';
-  const from = (s, w) => (under(s, w) ? null : s.ground ? 'Only from underneath.' : 'Only on the ground, underneath.'), mat = s => (s.ground ? null : 'Only on the ground.');
+  const { punch, boost, power, ans, counter, near, feetOnly, hold, grip, room, shot, bump } = T, v = (s, w) => s.f[other(w)], G = 'Standing only.';
+  const from = (s, w) => (under(s, w) ? null : s.ground ? 'Bottom position only.' : 'Only on the ground, underneath.'), mat = s => (s.ground ? null : 'Ground only.');
   const aim = (s, w, k) => log(s, { t: 'aim', w, k });
   return {
     // ---- attacks: four of the eight are standing ones

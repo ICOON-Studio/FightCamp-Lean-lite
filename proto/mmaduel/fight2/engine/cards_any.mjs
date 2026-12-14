@@ -8,7 +8,7 @@ export function anyNew(T) {
   return {
     'shake-it-off': boost('any', 1, (s, w, c) => { const f = s.f[w]; for (const k of ['dead', 'wind']) if (f[k]) { const n = Math.min(f[k], c.up ? 2 : 1); f[k] -= n; log(s, { t: 'mark', w, k, n: -n, at: f[k] }); } if (f.cut) { f.cut = 0; log(s, { t: 'cut', w, n: 0 }); } },
       { can: (s, w) => (s.f[w].dead || s.f[w].wind || s.f[w].cut ? null : 'Nothing on you to shake off.') }),
-    'second-effort': boost('any', 0, (s, w, c) => gain(s, w, c.up ? 3 : 2, 'card'), { can: (s, w) => (s.f[w].breath <= 1 ? null : 'Only when you have 0 or 1 breath.') }),
+    'second-effort': boost('any', 0, (s, w, c) => gain(s, w, c.up ? 3 : 2, 'card'), { can: (s, w) => (s.f[w].breath <= 1 ? null : 'Only when you have 0 or 1 stamina.') }),
     'read-the-shoulder': boost('any', 0, (s, w, c) => { s.f[w].sees = true; log(s, { t: 'aim', w, k: 'sees' }); if (c.up) draw(s, w, 1); }),
     'change-of-plan': boost('any', 0, (s, w, c) => { const f = s.f[w], n = f.hand.length; for (const x of f.hand) log(s, { t: 'throw', w, id: x.id }); f.disc.push(...f.hand); f.hand = []; draw(s, w, n + (c.up ? 1 : 0)); }, { can: (s, w) => (s.f[w].hand.length > 1 ? null : 'You hold no other card to throw away.') }),
     'crowd-behind-you': boost('any', 1, (s, w) => { const t = s.f[w].t; t.grit = (t.grit || 0) + 2; log(s, { t: 'aim', w, k: 'crowd' }); }, { upCost: 0, can: (s, w) => (s.f[w].dmg < v(s, w).dmg ? null : 'Only when he has done more damage this round.') }),

@@ -7,7 +7,7 @@ const out = (s, w, why) => { if (s.ground || s.clinch || s.range === 'long') ret
 const shove = (s, w) => { const o = other(w); if (s.ground || s.clinch) return; s.range = UP[s.range]; log(s, { t: 'push', w: o, range: s.range, why: 'kick' }); };
 
 export function kickNew(T) {
-  const { punch, boost, power, ans, counter, near, feetOnly } = T, v = (s, w) => s.f[other(w)], G = 'Only on the feet.';
+  const { punch, boost, power, ans, counter, near, feetOnly } = T, v = (s, w) => s.f[other(w)], G = 'Standing only.';
   const K = (cost, r, attack, land, o = {}) => ({ art: 'kick', cost, type: 'Attack', kind: 'kick', can: s => (s.ground ? G : near(s, ...r)), attack: (s, w, c) => ({ kind: 'kick', ...attack(s, w, c) }), ...(land ? { land } : {}), ...o });
   return {
     // ---- attacks
