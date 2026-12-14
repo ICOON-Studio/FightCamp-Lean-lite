@@ -18,3 +18,10 @@
   shell 6 (being confirmed whole). The Kickboxer becomes the weak one.
 ## Not done
 The page for the two hands (TEST 3.11), the BJJ / Wrestler / shared cards in the engine, BLURFIX1 (1715 errors a session, engine side), the head kick's card picture (its foot never meets his head).
+
+## S626, the second half (14 Dec, 03:00 - 11:00)
+- Card look = INK, no disc behind the price. TEST 3.11 (two hands, 150 cards, counter) and TEST 4 (keep your hand, load, bad cards, see what he loads) built, played and put on his button. Both failed his test: no plan.
+- Rulings: "Yes, big swings only" (counters); "stop tellimg i am right on everything"; "are you using this ?" (the ALL_CARDS sheet: no); "we should use the attributes and perks to make them different too".
+- What went wrong in how I worked: I kept measuring bots and playing with a designer's eyes; I sent him to a pairing I had measured as lost two times in three; I put LOAD behind a hover; I explained in long sentences.
+- Next: TEST 5, ops/research/TEST5_ONEFIGHT_S627.md.
+

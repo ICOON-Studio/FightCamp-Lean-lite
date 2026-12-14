@@ -17,14 +17,16 @@ Start: `git pull && python ops/Tools/agent_comms.py start`, then this page.
 - THE LAPTOP ("Test" in ListAgents): step A is measured, ops/research/TWOHANDS_LAPTOP_S626.md (read its Decision first). Hands fixed, table not: with the OLD decks the Boxer loses 21 points and BJJ gains 19.
   Its next table (1234+5 at 600, then what brings BJJ down) is coming: ask it. It cannot see test38: send code as text.
 
-## DO NEXT
-## METHOD (his verdict on TEST 3.11): "it feels like you play whatever you have in hand without any real plan". No new cards, INK art or balance rounds until he says he had a plan. ops/research/PLAN_SCOPE_S626.md.
-HOW TO TALK TO HIM: no "you're right"; challenge him with evidence (memory feedback_no_yesman_challenge_s626). Open the ALL_CARDS sheet before any card or rule (feedback_use_all_cards_sheet_s626).
-0. FIRST MESSAGE: his notes on TEST 4 and on the walk (v0.626.0).
-1. TEST 4 = THE DECK GAME is on his TRY button: docs/fight2/TEST4_S626.md. Rules: engine/deckgame.mjs, switches in engine/twohands.mjs RULES (keepHand, handCap, holdDef, junk, load, loadBreak; each can be dropped alone).
-   Tools (tools/fight2): hand.mjs (play by hand: `node tools/fight2/hand.mjs kick wres 33 shot.png "low-kick,load:head-kick,end"`), playall.mjs, use.mjs (how often each tool is used), planlab.mjs (does a plan pay), table4.mjs, layout_check.mjs.
-   If he still has no plan: look at the load first (is he using it?), not at more cards. BJJ's starting deck 37 %; BJJ taps weak men in round 1.
-2. After his yes: fine balance (a deep thinker, CARDCHOICE_S626.md), then the port to the .exe, the online page moves from 3.7.
+## DO NEXT (written 14 Dec, late morning)
+## METHOD: TEST 3.11 and TEST 4 both failed his one test, "can you say what your plan was?" ("No, still no plan" / "got recked on the ground" / "sitll didnt understand what load does when to use it etc"). No new cards, INK art, balance rounds or
+other patches on the card fight until TEST 5 has been played. Claude's own feeling of a plan is no evidence (he knows the cards).
+HOW TO TALK TO HIM: no "you're right"; challenge him with evidence (memory no-yesman-challenge-s626). Plain words: he had to ask twice what a sentence meant. Open the ALL_CARDS sheet before any card or rule (memory use-all-cards-sheet-s626).
+0. FIRST MESSAGE, short: you are building TEST 5, the one MMA fight he discussed; what he will get; then build. ASK HIM NOTHING: he has agreed the direction and added "we should use the attributes and perks to make them different too".
+1. BUILD TEST 5: ops/research/TEST5_ONEFIGHT_S627.md is the whole spec (rules, the two men, the screen, done when). In the worktree E:/FightCamp/wt/test38 (branch test38), then to main as below in COMMANDS.
+   The code: engine/deckgame.mjs (hand, bad cards, load), engine/twohands.mjs (RULES, decks, fighters), engine/fight.mjs (switches in R), web/hud.mjs, web/app.mjs, web/screens.mjs, web/layout.css.
+   Tools (tools/fight2): hand.mjs (play by hand: `node tools/fight2/hand.mjs kick wres 33 shot.png "low-kick,end"`), playall.mjs, layout_check.mjs, table4.mjs, planlab.mjs, use.mjs, mma_probe.mjs, ground_probe.mjs. Files mix LF and CRLF: replace text with
+   a script that handles both (E:/FightCamp/tmp/s626b/ed.py).
+2. TEST 4 stays on his TRY button until TEST 5 replaces it. After his yes to TEST 5: the other fighters as MMA men, balance, then INK cards, then the port to the .exe (which still plays TEST 3.7).
 3. CARDART = INK (his pick, Q-S294-473; his mark: no disc behind the price, docs/cardart3/ink.html): the system (Answer, Boost, Power, the + version), then one style at a time. README in docs/cardart3. The head kick's foot never meets his head from any side: fix or pick another moment.
 4. THE ANIMATION ITEM: a hit on the guard that still does damage moves nobody; a stopped ground move moves nobody; GROUNDANIM. The walk (FreeWalk) is in PRACTICE only: the 3D fight still uses the old steps - the next
    place for it (a fight's range changes), through the fight player, never as a layer.
