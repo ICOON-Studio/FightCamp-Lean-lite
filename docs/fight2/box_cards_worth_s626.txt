@@ -1,0 +1,52 @@
+box: 60 bouts a foe, rules {"slBack":2,"chainHit":1,"mixShot":40,"holdDmg":1,"grit":0,"shell":6,"hand":5,"twoHands":3,"dealPlace":2,"autoStep":1,"reshuffle":2}
+new start                win  36%  (kick 49, wres 36, bjj 24)  rounds 2.76  tapped out  18%
+                         played a bout: elbows-in 1.8, pivot-out 1.8
++ one-two                win  38%  (kick 48, wres 36, bjj 29)  rounds 2.71  tapped out  22%
+                         played a bout: one-two 1.5, elbows-in 1.7, pivot-out 1.6
++ uppercut               win  46%  (kick 72, wres 41, bjj 26)  rounds 2.68  tapped out  22%
+                         played a bout: uppercut 2.0, elbows-in 1.6, pivot-out 1.6
++ overhand               win  36%  (kick 49, wres 35, bjj 25)  rounds 2.68  tapped out  24%
+                         played a bout: overhand 1.7, elbows-in 1.7, pivot-out 1.7
++ liver-shot             win  53%  (kick 70, wres 66, bjj 23)  rounds 2.66  tapped out  23%
+                         played a bout: liver-shot 2.1, elbows-in 1.6, pivot-out 1.6
++ pour-it-on             win  42%  (kick 56, wres 40, bjj 30)  rounds 2.72  tapped out  19%
+                         played a bout: pour-it-on 1.0, elbows-in 1.7, pivot-out 1.8
++ counter-right          win  52%  (kick 92, wres 39, bjj 26)  rounds 2.72  tapped out  21%
+                         played a bout: counter-right 2.5, elbows-in 1.3, pivot-out 1.4
++ double-jab             win  35%  (kick 49, wres 33, bjj 24)  rounds 2.71  tapped out  23%
+                         played a bout: double-jab 1.3, elbows-in 1.7, pivot-out 1.7
++ body-jab               win  46%  (kick 62, wres 33, bjj 43)  rounds 2.76  tapped out  18%
+                         played a bout: body-jab 1.9, elbows-in 1.8, pivot-out 1.7
++ check-hook             win  37%  (kick 43, wres 28, bjj 39)  rounds 2.79  tapped out  17%
+                         played a bout: check-hook 1.1, elbows-in 1.7, pivot-out 1.8
++ shovel-hook            win  47%  (kick 63, wres 39, bjj 38)  rounds 2.76  tapped out  17%
+                         played a bout: shovel-hook 1.9, elbows-in 1.7, pivot-out 1.7
++ cross-to-the-body      win  41%  (kick 56, wres 38, bjj 30)  rounds 2.72  tapped out  21%
+                         played a bout: cross-to-the-body 1.6, elbows-in 1.6, pivot-out 1.7
++ corkscrew-uppercut     win  36%  (kick 51, wres 32, bjj 24)  rounds 2.73  tapped out  21%
+                         played a bout: corkscrew-uppercut 1.5, elbows-in 1.8, pivot-out 1.8
++ finishing-hook         win  39%  (kick 44, wres 36, bjj 36)  rounds 2.72  tapped out  19%
+                         played a bout: finishing-hook 0.5, elbows-in 1.7, pivot-out 1.7
++ find-the-rhythm        win  33%  (kick 45, wres 23, bjj 30)  rounds 2.74  tapped out  20%
+                         played a bout: find-the-rhythm 1.5, elbows-in 1.7, pivot-out 1.6
++ feint-high             win  40%  (kick 52, wres 33, bjj 35)  rounds 2.73  tapped out  20%
+                         played a bout: feint-high 1.6, elbows-in 1.7, pivot-out 1.8
++ cut-the-ring           win  38%  (kick 56, wres 34, bjj 23)  rounds 2.74  tapped out  21%
+                         played a bout: cut-the-ring 1.6, elbows-in 1.6, pivot-out 1.8
++ draw-him-in            win  38%  (kick 43, wres 41, bjj 32)  rounds 2.78  tapped out  18%
+                         played a bout: draw-him-in 1.7, elbows-in 1.8, pivot-out 1.9
++ catch-and-jab          win  35%  (kick 42, wres 34, bjj 29)  rounds 2.73  tapped out  19%
+                         played a bout: catch-and-jab 0.2, elbows-in 1.6, pivot-out 1.6
++ pull-counter           win  48%  (kick 91, wres 23, bjj 29)  rounds 2.75  tapped out  19%
+                         played a bout: pull-counter 0.7, elbows-in 1.6, pivot-out 1.6
++ roll-and-hook          win  35%  (kick 42, wres 35, bjj 29)  rounds 2.74  tapped out  19%
+                         played a bout: roll-and-hook 0.0, elbows-in 1.7, pivot-out 1.6
++ elbows-in              win  42%  (kick 69, wres 27, bjj 29)  rounds 2.73  tapped out  19%
+                         played a bout: elbows-in 2.0, pivot-out 1.7
++ pivot-out              win  35%  (kick 42, wres 38, bjj 25)  rounds 2.72  tapped out  21%
+                         played a bout: elbows-in 1.7, pivot-out 1.7
++ body-investment        win  48%  (kick 73, wres 42, bjj 28)  rounds 2.75  tapped out  18%
+                         played a bout: elbows-in 1.6, pivot-out 1.6, body-investment 0.8
++ philly-shell           win  49%  (kick 56, wres 49, bjj 42)  rounds 2.81  tapped out  13%
+                         played a bout: elbows-in 1.8, pivot-out 2.1, philly-shell 0.9
+348 s

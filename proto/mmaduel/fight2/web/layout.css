@@ -88,7 +88,11 @@
 #log .ty, #log .th, #log .rnd { padding: 0; font: 21px/24px Bebas; letter-spacing: 1px; color: #fff; } #log .rnd { color: var(--gold); font-size: 19px !important; }
 #log.open .ty, #log.open .th, #log.open .rnd { font: 21px/24px Bebas; margin-top: 9px; } #log.open .ty { border-top: 2px solid var(--you); } #log.open .th { border-top: 2px solid var(--him); }
 #frame.reading #log.open { visibility: hidden; }
-#piles { position: absolute; left: 20px; top: 776px; font-size: 15px; line-height: 20px; color: var(--mut); cursor: help; } #piles b { color: #ffcf8a; }
+/* two hands (S626): which hand this is, and a card that steps first */
+#handt { position: absolute; left: 20px; top: 770px; padding: 0 12px; font: 25px/30px Bebas; letter-spacing: 1px; border-radius: 4px; color: #fff; background: #8f2f28; cursor: help; } #handt.def { background: #2b4d8c; }
+.card .stp { position: absolute; left: 0; right: 0; top: 84px; background: #f2c230; color: #10131b; font: 19px/22px Bebas; letter-spacing: 1px; text-align: center; } #hand.free .card.up .stp { top: 50px; }
+.phone #handt { font-size: 34px; line-height: 38px; top: 762px; } .phone #hand .card .stp { font-size: 27px; line-height: 30px; top: auto !important; bottom: 0; }
+#piles { position: absolute; left: 186px; top: 776px; font-size: 15px; line-height: 20px; color: var(--mut); cursor: help; } #piles b { color: #ffcf8a; }
 
 /* right edge: the page's own buttons, his hand when it is on show, this turn's cards */
 #top { position: absolute; right: 20px; top: 204px; display: flex; gap: 6px; }
@@ -97,7 +101,7 @@
 .lt { font: 20px/24px Bebas; color: var(--mut); letter-spacing: 2px; }
 #his p { margin: 0; padding: 2px 4px; cursor: help; display: flex; justify-content: space-between; font-size: 18px; line-height: 23px; } #his p:hover { background: #22304e; } #his b { color: var(--sta); width: 26px; text-align: right; } #his span { flex: 1; } #his em { font: 600 14px/23px Barlow; color: var(--mut); text-transform: uppercase; } #his em.now { color: #ffcf6b; } #his u { width: 70px; text-align: right; text-decoration: none; font-size: 15px; color: var(--mut); } #his u i { font: 24px/23px Bebas; color: #ff6a60; } .lt small { float: right; font: 600 13px/24px Barlow; letter-spacing: 0; } #tip .who { font-size: 13px; color: var(--mut); } #his p.none { color: var(--mut); cursor: default; }
 #chain { position: absolute; top: 246px; width: 340px; display: flex; flex-direction: column; gap: 5px; } #chain.you { left: 20px; top: 206px; } #chain.him { right: 20px; }
-#hud:has(#log) #chain.you, #hud:has(#log) #piles, #frame.reading #chain.you { visibility: hidden; } #his.low { display: none; }
+#hud:has(#log) #chain.you, #hud:has(#log) #piles, #hud:has(#log) #handt, #frame.reading #chain.you { visibility: hidden; } #his.low { display: none; }
 .ct { font: 24px/28px Bebas; letter-spacing: 1px; color: #9dc0ff; } .him .ct { text-align: right; color: #ffb3ac; } .ct b { color: #fff; font-size: 28px; font-weight: normal; }
 .st { display: flex; align-items: center; height: 44px; background: #0d1422; border-left: 4px solid var(--you); overflow: hidden; } .him .st { border-left: 0; border-right: 4px solid var(--him); flex-direction: row-reverse; }
 .st .pic { flex: none; width: 70px; height: 44px; background: #22304a center 25% / cover; font: 34px/46px Bebas; text-align: center; color: #fff; }
@@ -191,3 +195,4 @@
 .phone #hand.free .card.up .cn { font-size: 40px; line-height: 38px; } .phone #hand.free .card.up .tx { display: block; font-size: 23px; line-height: 26px; } .phone #hand.free .card.up .tx { font-size: 21px; line-height: 23px; }
 #frame.phone.reading #log { visibility: hidden; } .phone #tip { top: 240px !important; max-height: 556px; width: 430px; font-size: 21px; line-height: 23px; padding: 8px 12px; } .phone #tip h4 { font-size: 40px; line-height: 40px; } .phone #tip h4 small { font-size: 22px; } .phone #tip .do { font-size: 26px; line-height: 29px; } .phone #tip p b, .phone #tip .lab b { font-size: 19px; line-height: 21px; } .phone #tip .goes { display: none; }
 .phone .er em { font-size: 25px; } .phone .er.sub em { font-size: 22px; } .phone .er b { font-size: 38px; } .phone .er.sub b, .phone .er.sub b.up { font-size: 29px; line-height: 32px; } .phone .er.sub em { line-height: 26px; } .phone .fin .why { font-size: 30px; line-height: 36px; } .phone .et u { font-size: 17px; line-height: 19px; } .phone .fin .bt button { font-size: 35px; } .phone .rnds small { font-size: 22px; line-height: 24px; }
+.mk .ctr { background: #5a2a12 !important; color: #ffc48a !important; }

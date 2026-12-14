@@ -56,7 +56,7 @@
       "runtimeArgs": [
         "proto/cardgame/serve_side.py",
         "8795",
-        "E:/FightCamp/wt/s621_page/proto/mmaduel"
+        "E:/FightCamp/wt/test38/proto/mmaduel"
       ],
       "port": 8795
     }

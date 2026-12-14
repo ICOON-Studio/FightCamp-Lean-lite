@@ -1,6 +1,6 @@
 // What a card would really do if played now, and what it would do for the other cards in the hand: worked out by playing it on a copy
 // (no crits, he lets it land). Nothing here knows any card by name, so a card can never promise what the rules do not give.
-import { clone, act, cost, blocked, where, critPct } from './fight.mjs';
+import { clone, act, cost, price, stepFirst, blocked, where, critPct } from './fight.mjs';
 import { TEXT } from './cards_text.mjs';
 import { CARDS } from './cards.mjs';
 
@@ -11,7 +11,7 @@ export function playOut(s, w, u) { // a copy of the fight after the card landed,
   return { c, p, log: c.log };
 }
 export function peek(s, w, card) {
-  const d = CARDS[card.id], n = cost(s, w, card), why = blocked(s, w, card), out = { cost: n, base: d.cost, why, dmg: 0, breath: 0, draw: 0, sure: false, crit: false, critPct: 0, critDmg: 0, lock: 0, lockAt: 0 };
+  const d = CARDS[card.id], n = price(s, w, card), why = blocked(s, w, card), out = { step: stepFirst(s, w, card), cost: n, base: d.cost, why, dmg: 0, breath: 0, draw: 0, sure: false, crit: false, critPct: 0, critDmg: 0, lock: 0, lockAt: 0 };
   // a card he cannot pay for right now still shows what it would do
   const c = clone(s), f = c.f[w], short = why && n > s.f[w].breath && d.type !== 'Answer'; if (why && !short) return out; if (short) f.breath = f.max;
   const r = playOut(c, w, card.u);

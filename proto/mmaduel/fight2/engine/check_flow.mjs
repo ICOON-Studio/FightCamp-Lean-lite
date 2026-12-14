@@ -3,8 +3,8 @@ import { newFight, options, act, actor, CARDS, cost, has } from './api.mjs'; imp
 let bad = 0, steps = 0, bouts = 0, whys = 0; const say = new Set(), fail = m => { if (bad++ < 12) console.log('WRONG', m); };
 const arts = ['box', 'kick', 'wres', 'bjj'], all = Object.keys(CARDS), N = +(process.argv[2] || 1200);
 for (let i = 0; i < N; i++) {
-  const r = makeRng(i * 13 + 1), mk = a => ({ name: 'X', art: a, deck: [...deckOf(a), ...[0, 1, 2, 3, 4].map(() => ({ id: all[r.int(61)], up: r.int(2) === 1 }))], attrs: { power: 4 + r.int(7), speed: 4 + r.int(7), tech: 4 + r.int(7), iq: 4 + r.int(7), cond: 4 + r.int(7) }, perks: [PERKS[r.int(14)][0], PERKS[r.int(14)][0]] });
-  const s = newFight({ A: mk(arts[r.int(4)]), B: mk(arts[r.int(4)]), seed: i + 1 }); let k = 0; const size = w => { const f = s.f[w]; return f.hand.length + f.pile.length + f.disc.length + f.gone.length; }, full = { A: size('A'), B: size('B') };
+  const r = makeRng(i * 13 + 1), mk = a => ({ name: 'X', art: a, deck: [...deckOf(a), ...[0, 1, 2, 3, 4].map(() => ({ id: all[r.int(all.length)], up: r.int(2) === 1 }))], attrs: { power: 4 + r.int(7), speed: 4 + r.int(7), tech: 4 + r.int(7), iq: 4 + r.int(7), cond: 4 + r.int(7) }, perks: [PERKS[r.int(14)][0], PERKS[r.int(14)][0]] });
+  const s = newFight({ A: mk(arts[r.int(4)]), B: mk(arts[r.int(4)]), seed: i + 1, rules: JSON.parse(process.env.RULES || '{}') }); let k = 0; const size = w => { const f = s.f[w]; return f.hand.length + f.pile.length + f.disc.length + f.gone.length + (f.def ? f.def.length + f.defUsed.length : 0); }, full = { A: size('A'), B: size('B') };
   while (!s.over) {
     const o = options(s); if (!o.length) { fail(`seed ${i}: no move in ${s.phase}`); break; }
     const at = s.log.length; act(s, (i % 3 ? random : quick)(s, r)); steps++;

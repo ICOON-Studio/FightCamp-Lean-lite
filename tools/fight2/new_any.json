@@ -1,0 +1,16 @@
+[
+["Shake It Off", 0, 1, "Boost", "any", "Take 1 Dead Leg and 1 Winded off you, and stop a cut.", "The same.", "A long fight", "Takes 2 of each off.", {"new": 1}],
+["Second Effort", 0, 0, "Boost", "any", "Only at 0 or 1 breath: +2 breath.", "The same.", "Any big card", "+3 breath.", {"new": 1}],
+["Read the Shoulder", 0, 0, "Boost", "any", "On his next turn you see which card he attacks with.", "The same.", "Your defence cards", "Also draw a card.", {"new": 1}],
+["Change of Plan", 0, 0, "Boost", "any", "Throw away the rest of your hand and draw as many new cards.", "The same.", "A hand that does not fit", "Draw 1 more.", {"new": 1}],
+["Crowd Behind You", 0, 1, "Boost", "any", "Only when he has done more damage this round: your next attack does 2 more.", "The same.", "Your biggest hit", "Costs 0.", {"new": 1}],
+["Take the Centre", 0, 0, "Boost", "feet", "Your next step this turn is free, and you are off the fence. Draw a card.", "-", "Any card out of range", "Draw 2.", {"new": 1}],
+["Spinning Backfist", 0, 3, "Attack", "mid, close", "4 to the head. A sure crit if he stepped in on his last turn.", "-", "Set the Range, Teep", "Does 5.", {"new": 1}],
+["Shoulder Strike", 0, 1, "Attack", "clinch", "2 to the head, and he loses 1 breath.", "-", "Body Lock, Dirty Boxing", "Does 3.", {"new": 1}],
+["Foot Stomp", 0, 0, "Attack", "clinch", "1 to the legs. Once a turn.", "-", "Thai Clinch, Squeeze", "Does 2.", {"new": 1}],
+["Skip Knee", 0, 2, "Attack", "mid", "3 to the body, and you are at close range.", "-", "Lead Hook, Trip", "Does 4.", {"new": 1}],
+["Weather the Storm", 0, 1, "Answer", "-", "Takes 4 off any hit. No more defence cards this turn.", "Takes 4 off any hit. No more defence cards this turn.", "Cover up", "Takes 5 off.", {"new": 1}],
+["Circle Away", 0, 2, "Answer", "-", "Stops a takedown or a clinch. You are off the fence, at long range.", "-", "Jab, Teep", "Costs 1.", {"new": 1}],
+["Trade", 0, 1, "Answer", "-", "You take his hit in full, and he takes 3.", "-", "High health", "He takes 4.", {"new": 1}],
+["Veteran", 0, 1, "Power", "any", "Your first defence card each round is never too late.", "The same.", "Your best defence card", "Costs 0.", {"new": 1}]
+]

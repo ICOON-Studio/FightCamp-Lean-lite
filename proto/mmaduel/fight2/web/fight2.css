@@ -107,3 +107,7 @@ h1 small, h2 small, h3 small { font: 17px Barlow; letter-spacing: 0; color: var(
 #cd .has b { color: var(--gold); }
 .ft .go small, .runb small { font-size: 15px; color: #c9d4e6; }
 @media (prefers-reduced-motion: reduce) { .pop, .stamp { animation-duration: .01s; animation-delay: 1s; } }
+/* two hands (S626): a deck and a reward in two parts */
+.pt.def { color: #9cc0ff; } .pt.atk { color: #ffb1a8; } .deck .mc { height: 112px; } .deck .mc .pic { height: 62px; } .deck .pt.def { margin-top: 10px; } .deck .hint b { color: #ffcf8a; }
+.rew .offer:has(+ .pt) .rc, .rew .defs .rc { width: 300px; height: 246px; } .rew .offer:has(+ .pt) .rc .pic, .rew .defs .rc .pic { height: 84px; } .rew .pt.def { margin-top: 14px; }
+.pool .mcs { max-height: 508px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #43557a transparent; padding-right: 4px; align-content: start; } .pool .mc { height: 118px; } .pool .mc .pic { height: 68px; }

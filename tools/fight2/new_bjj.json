@@ -1,0 +1,21 @@
+[
+["Stiff Jab", 0, 1, "Attack", "long, mid", "1 to the head. Your next step this turn is free.", "-", "Trip, Collar Tie Knee", "Does 2.", {"new": 1, "build": "BACK"}],
+["Low Line Kick", 0, 1, "Attack", "long, mid", "1 to the legs. He cannot step out on his next turn.", "-", "Trip, Back Take", "Does 2.", {"new": 1, "build": "BACK"}],
+["Collar Tie Knee", 0, 2, "Attack", "close", "2 to the body, and you hold the clinch.", "-", "Trip, Choke", "Does 3.", {"new": 1, "build": "BACK"}],
+["Imanari Roll", 0, 2, "Attack", "mid", "You roll for his leg. If he does not stop it you are underneath in guard, with Lock 2 on him.", "-", "Heel Hook, Triangle", "Lock 3.", {"new": 1, "build": "TRAPS"}],
+["Kimura", 0, 2, "Attack", "clinch", "In the clinch: Lock 1 and 1 to the body. If he stops it, your next takedown or sweep this turn is free.", "Lock 1 and 1 to the body. If he stops it, your next takedown or sweep this turn is free.", "Trip", "Lock 2.", {"new": 1, "build": "TRAPS"}],
+["Omoplata", 0, 2, "Attack", "-", "-", "-", "Angle, Grip Fight", "Lock 2.", {"new": 1, "build": "GUARD", "under": "Lock 1, and you come up on top in side control."}],
+["Heel Hook", 0, 3, "Attack", "-", "-", "Only in guard, from on top or underneath. Lock 3. If he stops it you are both back on your feet.", "Imanari Roll, Hidden Hand", "Costs 2.", {"new": 1, "build": "TRAPS"}],
+["Upkick", 0, 1, "Attack", "-", "-", "-", "Stand in Base", "Does 3.", {"new": 1, "build": "GUARD", "under": "2 to the head. Getting up costs 1 less this turn."}],
+["Break His Posture", 0, 0, "Boost", "-", "-", "-", "Any hold", "3 less.", {"new": 1, "build": "GUARD", "under": "His next hit on the ground does 2 less. Pulling free of your next hold costs him 1 more."}],
+["Grip Fight", 0, 0, "Boost", "close", "He loses 1 breath. Your next hold or clinch this turn costs 1 less.", "He loses 1 breath. Your next hold this turn costs 1 less.", "Squeeze, Armbar", "He loses 2.", {"new": 1, "build": "BACK"}],
+["Bait the Pass", 0, 0, "Boost", "-", "-", "-", "Scissor Sweep, Knee Shield", "A counter does 2 more.", {"new": 1, "build": "TRAPS", "under": "Your next defence card this round is free, and a stop with it also puts Lock 2 on him."}],
+["Hidden Hand", 0, 1, "Boost", "-", "-", "Your next hold this turn puts 1 more Lock on him. Draw a card.", "Armbar, Heel Hook", "2 more Lock.", {"new": 1, "build": "TRAPS"}],
+["Guillotine", 0, 2, "Answer", "-", "Stops a takedown, every time. You are underneath in guard, with Lock 3 on him.", "-", "Armbar, Triangle", "Lock 4.", {"new": 1, "build": "TRAPS"}],
+["Arm Drag", 0, 2, "Answer", "-", "Stops a punch. 1 to the body, you hold the clinch from behind, and he cannot stop your next takedown.", "-", "Trip, Back Take", "He takes 2.", {"new": 1, "build": "BACK"}],
+["Scissor Sweep", 0, 2, "Answer", "-", "-", "-", "Back Take, Armbar", "He takes 2.", {"new": 1, "build": "GUARD", "under": "Stops a hit or a pass. 1 damage, and you are on top in his guard."}],
+["Knee Shield", 0, 1, "Answer", "-", "-", "-", "Triangle, Angle", "Lock 3.", {"new": 1, "build": "GUARD", "under": "Stops a pass or a hit to the body. He takes 1 and gets Lock 2."}],
+["Stand in Base", 0, 2, "Answer", "-", "-", "-", "Stiff Jab", "Costs 1.", {"new": 1, "build": "BACK", "under": "Stops a hit from on top. You are back on your feet at long range."}],
+["Closed Guard", 0, 1, "Power", "any", "Once you are underneath: passing your guard and standing out of it cost him 1 more.", "Passing your guard and standing out of it cost him 1 more.", "Break His Posture", "Costs 0.", {"new": 1, "build": "GUARD"}],
+["Finisher", 0, 2, "Power", "any", "Your last step of Lock is not needed: he taps at 5.", "He taps at Lock 5.", "Armbar, Choke", "Costs 1.", {"new": 1, "build": "TRAPS"}]
+]

@@ -1,0 +1,21 @@
+[
+["Range Jab",0,1,"Attack","long, mid","1 to the head. From long range, draw a card.","-","Teep, Superman Punch","Does 2.",{"new":1,"build":"DISTANCE"}],
+["Calf Kick",0,2,"Attack","mid","1 to the legs. Dead Leg (2).","-","Head Kick, Look Down","Does 2.",{"new":1,"build":"LEGS"}],
+["Oblique Kick",0,1,"Attack","long, mid","1 to the legs. He cannot step in on his next turn.","-","Teep, Range Jab","Does 2.",{"new":1,"build":"DISTANCE"}],
+["Switch Kick",0,2,"Attack","mid","3 to the body. After Switch Stance this turn it does 2 more.","-","Switch Stance","Does 4.",{"new":1,"build":"HEAD"}],
+["Spinning Back Kick",0,3,"Attack","mid","4 to the body, and he is pushed back one range.","-","Teep, Set the Range","Does 5.",{"new":1,"build":"DISTANCE"}],
+["Axe Kick",0,4,"Attack","mid","5 to the head, down through the guard. Cover up and High Guard do not stop any of it.","-","The answer to a man who covers up","Does 6.",{"new":1,"build":"HEAD"}],
+["Double Kick",0,4,"Attack","mid","2 to the body, then 3 to the head with the same leg.","-","Switch Stance","The second does 4.",{"new":1,"build":"HEAD"}],
+["Chop the Tree",0,1,"Boost","feet","Your next kick to the legs this turn cannot be answered and leaves 1 more Dead Leg.","-","Low Kick, Calf Kick","2 more Dead Legs.",{"new":1,"build":"LEGS"}],
+["Skip Step",0,0,"Boost","feet","Your next step this turn is free, and your next kick does 1 more.","-","Any kick","The kick does 2 more.",{"new":1,"build":"DISTANCE"}],
+["Look Down",0,0,"Boost","feet","Only when he has a Dead Leg: your next kick to the head this turn cannot be answered.","-","Head Kick, Axe Kick","Also draw a card.",{"new":1,"build":"HEAD"}],
+["Set the Range",0,1,"Boost","feet","Go to long range and draw a card. Stepping in costs him 1 more on his next turn.","-","Range Jab, Teep","2 more.",{"new":1,"build":"DISTANCE"}],
+["Check and Return",0,2,"Answer","-","Stops a kick to the legs or body. He takes 2 to the legs and a Dead Leg (1).","-","Head Kick","He takes 3.",{"new":1,"build":"LEGS"}],
+["Step-In Knee",0,2,"Answer","-","Stops a takedown. He takes 4 to the body.","-","The answer to a wrestler","He takes 5.",{"new":1,"build":"HEAD"}],
+["Teep Him Off",0,1,"Answer","-","Stops a punch or a tie-up. He takes 1 to the body, and you are at long range.","-","Range Jab","He takes 2.",{"new":1,"build":"DISTANCE"}],
+["Catch and Sweep",0,2,"Answer","-","Stops a kick to the body or head. He takes 2 and loses 2 breath.","-","The answer to a kicker","He takes 3.",{"new":1,"build":"LEGS"}],
+["Long Guard",0,1,"Answer","-","Takes 3 off a hit to the head, and you end one range further out.","-","Teep, Range Jab","Takes 4 off.",{"new":1,"build":"DISTANCE"}],
+["Frame Off",0,1,"Answer","-","Stops a tie-up. You end at mid range.","Underneath: stops a pass, back to his guard.","The answer to a grappler","Also +1 breath.",{"new":1,"build":"DISTANCE"}],
+["Southpaw",0,1,"Power","feet","For the whole bout: your first kick each turn costs 1 less.","-","Roundhouse, Head Kick","Costs 0.",{"new":1,"build":"HEAD"}],
+["Break the Base",0,2,"Power","feet","For the whole bout: your kicks to the legs do 1 more, and each Dead Leg on him makes his first step cost 1 more.","-","Low Kick, Calf Kick","Costs 1.",{"new":1,"build":"LEGS"}]
+]

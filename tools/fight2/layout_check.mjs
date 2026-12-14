@@ -13,7 +13,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..'), ENG = jo
 const arg = (k, d) => { const a = process.argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
 const [VW, VH] = arg('size', '1920x1080').split('x').map(Number), WEB = arg('web', ''), SHOTS = arg('shots', ''), ONLY = arg('only', '').split(',').filter(Boolean);
 const eng = f => import(pathToFileURL(join(ENG, f)).href);
-const { newFight, act, actor, options, cost } = await eng('fight.mjs'), bots = await eng('bots.mjs'), { makeRng } = await eng('rng.mjs'), { fighter, BUILDS } = await eng('builds.mjs'), { TEXT } = await eng('cards_text.mjs');
+const { newFight, act, actor, options, cost } = await eng('fight.mjs'), bots = await eng('bots.mjs'), { makeRng } = await eng('rng.mjs'), { fighter, BUILDS, RULES } = await eng('twohands.mjs'), { stepFirst, blocked } = await eng('fight.mjs'), { TEXT } = await eng('cards_text.mjs');
 
 // ---- the moments: each is looked for at every decision of yours --------------------------------------------------------
 const main = s => s.phase === 'main' && s.turn === 'A', ans = s => s.phase === 'answer' && s.turn === 'B', on = (s, w, p) => s.ground && s.ground.top === w && s.ground.place === p;
@@ -26,11 +26,11 @@ const STATES = {
   under_lock: s => main(s) && s.ground && s.ground.top === 'B' && s.f.A.lock > 1, under_side: s => main(s) && on(s, 'B', 'side'), under_mount: s => main(s) && on(s, 'B', 'mount'),
   top_guard: s => main(s) && on(s, 'A', 'guard'), top_side: s => main(s) && on(s, 'A', 'side'), top_mount: s => main(s) && on(s, 'A', 'mount'), top_back: s => main(s) && on(s, 'A', 'mount'),
   pick_throw: s => s.phase === 'pick' && s.turn === 'A' && s.pend.kind === 'throw', pick_card: s => s.phase === 'pick' && s.turn === 'A' && s.pend.kind !== 'throw' && s.pend.from.length > 3,
-  nothing: s => main(s) && !some(s) && s.f.A.hand.length > 2, his_hand: s => main(s) && s.f.A.reading && s.f.B.hand.length > 1,
-  big_hand: s => main(s) && s.f.A.hand.length >= 8, marks: s => main(s) && s.f.A.dead + s.f.A.wind > 1 && s.f.B.dead + s.f.B.wind > 0, long_turn: s => main(s) && s.f.A.t.cards >= 7,
+  nothing: s => main(s) && !some(s) && s.f.A.hand.length > 0, his_hand: s => main(s) && s.f.A.reading && s.f.B.hand.length > 1, step_card: s => feet(s) && s.f.A.hand.filter(c => blocked(s, 'A', c) === null && stepFirst(s, 'A', c)).length > 1, ask_counter: s => ans(s) && options(s).length > 4 && options(s).some(o => o.k === 'counter'), ask_low: s => ans(s) && s.pend.kind === 'punch' && s.f.A.breath < 2,
+  big_hand: s => main(s) && s.f.A.hand.length >= 6, marks: s => main(s) && s.f.A.dead + s.f.A.wind > 1 && s.f.B.dead + s.f.B.wind > 0, long_turn: s => main(s) && s.f.A.t.cards >= 7,
   round_end: s => main(s) && s.round === 2 && s.f.A.t.cards === 0 && s.n < 3, bout_end: s => !!s.over, bout_end_ko: s => !!s.over && s.over.how === 'ko' && s.over.w === 'A' && !s.ground,
-  card_first: s => feet(s) && s.f.A.hand.length >= 7, card_last: s => main(s) && s.ground && s.f.A.hand.length >= 6,
-  card_up: s => feet(s) && s.range === 'mid' && s.f.A.hand.length >= 6, log_open: s => feet(s) && s.n > 4 };
+  card_first: s => feet(s) && s.f.A.hand.length >= 5, card_last: s => main(s) && s.ground && s.f.A.hand.length >= 5,
+  card_up: s => feet(s) && s.range === 'mid' && s.f.A.hand.length >= 5, log_open: s => feet(s) && s.n > 4 };
 const HOVER = { card_up: .5, card_first: 0, card_last: .999, big_hand: .5 }, ORDER = Object.keys(STATES);
 // no test deck holds a card that takes the back: the mount, with the place changed on the page
 const PATCH = { top_back: () => { const f = window.f2; f.s.ground.place = 'back'; const p = f.scene.place({ ground: { top: 'A', place: 'back' } }); if (f.draw) f.draw(); return p; } };
@@ -38,8 +38,9 @@ function seek(want) {
   const left = new Set(want), out = {}, K = ['box', 'wres', 'kick', 'bjj'];
   for (let seed = 1; left.size && seed < 900; seed++) {
     const me = K[seed % 4], him = K[(seed % 4 + 1 + (seed >> 2) % 3) % 4], my = makeRng(seed * 31), rng = makeRng(seed ^ 0x55aa), picks = [];
-    const s = newFight({ A: fighter(me, BUILDS[me], 'You'), B: fighter(him, BUILDS[him], 'Blake'), seed });
-    const look = () => { for (const k of left) if (seed > ORDER.indexOf(k) % 9 && STATES[k](s)) { left.delete(k); out[k] = { me, him, seed, picks: picks.map(p => ({ ...p })) }; } };
+    const rare = seed > 300 ? ['read-him', 'read-him', 'patience', 'patience', 'kick-off-the-jab', 'switch-the-attack'] : [];   // the choosing cards are in no starting deck
+    const s = newFight({ A: { ...fighter(me, BUILDS[me], 'You'), deck: [...fighter(me).deck, ...rare] }, B: fighter(him, BUILDS[him], 'Blake'), seed, rules: RULES });
+    const look = () => { for (const k of left) if (seed > ORDER.indexOf(k) % 9 && STATES[k](s)) { left.delete(k); out[k] = { me, him, seed, rare: rare.length ? 1 : 0, picks: picks.map(p => ({ ...p })) }; } };
     for (let n = 0; n < 400; n++) {
       if (s.over) { look(); break; }
       if (actor(s) === 'B') { act(s, bots.novice(s, rng)); continue; }
@@ -66,7 +67,7 @@ export async function browser() {   // the Playwright that is on this PC: the no
   return (pw.chromium || pw.default.chromium).launch({ channel: 'msedge', headless: true, args: ['--mute-audio'] });
 }
 export async function goTo(page, url, st) {   // the same bout, the same choices, up to the moment
-  await page.goto(url + '?go=1&fast=1&mind=novice&me=' + st.me + '&him=' + st.him + '&seed=' + st.seed);
+  await page.goto(url + '?go=1&fast=1&mind=novice&me=' + st.me + '&him=' + st.him + '&seed=' + st.seed + (st.rare ? '&rare=1' : ''));
   for (const p of st.picks) { await page.waitForFunction(() => window.f2 && window.f2.U.live, null, { timeout: 60000 }); await page.evaluate(o => window.f2.choose(o), p); }
   await page.waitForFunction(() => window.f2 && (window.f2.U.live || window.f2done), null, { timeout: 60000 });
 }
@@ -76,7 +77,7 @@ export async function read(page) {
   return page.evaluate(async () => {
     const fr = document.querySelector('#frame').getBoundingClientRect(), k = 1920 / fr.width, box = r => [(r.left - fr.left) * k, (r.top - fr.top) * k, (r.right - fr.left) * k, (r.bottom - fr.top) * k];
     const seen = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 2 && r.height > 2 && c.visibility !== 'hidden' && c.display !== 'none' && +c.opacity > 0.05; };
-    const SEL = '.man,.holo,.mid,#round,#order,#stand,.lk,#log,#wholelog,#his,#chain,#acts button,#top button,#ask,.opt,#pick,#pickbar,#pick .card,#pick button,#hand .card,#nomove,#piles,.fin h1,.fin h2,.en,.el,.et,.rnds,.er,.why,.fin .bt button,#tip';
+    const SEL = '.man,.holo,.mid,#round,#order,#stand,.lk,#log,#wholelog,#his,#chain,#acts button,#top button,#ask,.opt,#pick,#pickbar,#pick .card,#pick button,#hand .card,#nomove,#piles,#handt,.fin h1,.fin h2,.en,.el,.et,.rnds,.er,.why,.fin .bt button,#tip';
     const fin = document.querySelector('.scr.fin'), els = [...(fin || document).querySelectorAll(SEL)].filter(seen), C = els.map((e, i) => ({ i, n: (e.id ? '#' + e.id : '.' + e.className.split(' ').slice(0, 2).join('.')) + (e.dataset.o ? ':' + e.dataset.o : e.dataset.sys ? ':' + e.dataset.sys : e.dataset.id ? ':' + e.dataset.id : ''), r: box(e.getBoundingClientRect()), hand: !!e.closest('#hand'), up: e.matches('.up'), in: els.map((o, j) => (o !== e && o.contains(e) ? j : -1)).filter(j => j >= 0),
       cut: (e.matches('button,#nomove,#ask,#pickbar,.man,#tip,.et,.rnds,.er,.why') && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 2)) }));
     // the men: the opaque part of the pictures shown now, looked at for two seconds (they walk about while they wait)

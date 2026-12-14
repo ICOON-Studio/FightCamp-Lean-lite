@@ -1,0 +1,21 @@
+[
+["Level Jab", 0, 1, "Attack", "mid, close", "1 to the head. Your next takedown this turn costs 1 less.", "-", "Double Leg, Single Leg", "Does 2.", {"new": 1, "build": "CHAIN"}],
+["Snatch Single", 0, 1, "Attack", "mid", "Takedown: you on top, in his guard. He resists it 20% more often.", "-", "Re-Shot, Level Jab", "Only 10% more often.", {"new": 1, "build": "CHAIN"}],
+["High Crotch", 0, 3, "Attack", "mid, close", "Takedown: you on top, in side control. If he stops it you still hold him in the clinch.", "-", "Outside Trip, Body Lock", "Costs 2.", {"new": 1, "build": "CHAIN"}],
+["Outside Trip", 0, 2, "Attack", "clinch", "Takedown from your clinch: 1 to the body, you on top, in side control. On the fence he cannot answer it.", "-", "Cage Pressure, High Crotch", "2 to the body.", {"new": 1, "build": "PRESSURE"}],
+["Knee Tap", 0, 2, "Attack", "mid", "Takedown: you on top, in his guard. After a hit of yours that landed this turn he cannot resist hard.", "-", "Jab, Level Jab", "Costs 1.", {"new": 1, "build": "CHAIN"}],
+["Short Elbows", 0, 1, "Attack", "-", "-", "2 to the head, and a cut: 1 damage at the start of each of his turns.", "Posture Up, Grind", "Does 3.", {"new": 1, "build": "POUND", "under": "-"}],
+["Hammer Fists", 0, 3, "Attack", "-", "-", "2 to the head, twice. From mount or the back, three times.", "Pass, Posture Up", "Each one does 3.", {"new": 1, "build": "POUND", "under": "-"}],
+["Hand Fight", 0, 0, "Boost", "close", "He loses one of his defence cards.", "-", "Any takedown", "Also draw a card.", {"new": 1, "build": "PRESSURE"}],
+["Re-Shot", 0, 0, "Boost", "feet", "Only after he stopped a takedown this turn: your next one costs 2 less.", "-", "Snatch Single, Single Leg", "Costs 3 less.", {"new": 1, "build": "CHAIN"}],
+["Posture Up", 0, 0, "Boost", "-", "-", "Your next hit on the ground this turn does 2 more.", "Ground and Pound, Hammer Fists", "Does 3 more.", {"new": 1, "build": "POUND", "under": "-"}],
+["Ride", 0, 1, "Boost", "-", "-", "He cannot get up on his next turn. Draw a card.", "Ground and Pound, Grind", "Draw 2.", {"new": 1, "build": "POUND", "under": "-"}],
+["Front Headlock", 0, 2, "Answer", "-", "Stops a takedown. He takes 2, and you are on top in his guard.", "-", "Grind, Pass", "He takes 3.", {"new": 1, "build": "PRESSURE"}],
+["Duck Under", 0, 2, "Answer", "-", "Stops a punch to the head. You hold the clinch from behind, and he cannot stop your next takedown.", "-", "Mat Return, Outside Trip", "Also draw a card.", {"new": 1, "build": "CHAIN"}],
+["Crossface", 0, 1, "Answer", "-", "-", "Stops a sweep or his way up. He takes 2 to the head.", "Ride, Heavy Hips", "He takes 3.", {"new": 1, "build": "POUND", "under": "-"}],
+["Dump Him", 0, 2, "Answer", "-", "Stops a kick to the legs or body. 1 damage, and you are on top in his guard.", "-", "Pass, Ground and Pound", "2 damage.", {"new": 1, "build": "CHAIN"}],
+["Cover and Drive", 0, 1, "Answer", "-", "Takes 2 off any hit, and you are at close range.", "-", "Body Lock, High Crotch", "Takes 3 off.", {"new": 1, "build": "PRESSURE"}],
+["Heavy Base", 0, 1, "Answer", "-", "-", "His hold puts 2 less Lock on you.", "Pass, Grind", "3 less.", {"new": 1, "build": "POUND", "under": "-"}],
+["Cage Wrestler", 0, 1, "Power", "any", "While he is on the fence or in your clinch he loses 1 breath when your turn ends.", "The same, once you are back on the feet.", "Cage Pressure, Body Lock", "Costs 0.", {"new": 1, "build": "PRESSURE"}],
+["Motor", 0, 2, "Power", "any", "Every takedown of yours he stops gives you 1 breath back.", "The same.", "Single Leg, Re-Shot", "Costs 1.", {"new": 1, "build": "CHAIN"}]
+]

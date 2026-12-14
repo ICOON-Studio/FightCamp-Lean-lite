@@ -22,7 +22,7 @@ export function endScreen(host, s, btns) {
   const rounds = s.score.map((r, i) => `<div class="${r[0] > r[1] ? 'y' : r[0] < r[1] ? 'h' : ''}"><small>Round ${i + 1}</small><b>${r[0]}-${r[1]}</b></div>`).join('') + (pts ? `<div class="tot"><small>Judges</small><b>${s.over.total.join('-')}</b></div>` : `<div class="tot"><small>Round ${s.over.round}</small><b>${WORD[s.over.how]}</b></div>`);
   host.onclick = host.onmouseover = null;
   host.innerHTML = `<div class="scr fin ${won ? 'win' : w ? 'loss' : ''}"><h1>${won ? 'You win' : w ? 'You lose' : 'A draw'}</h1>
-    <h2>${HOW[s.over.how]}${pts ? ` ${s.over.total.join(' to ')}` : `, round ${s.over.round}`}${fin ? `: ${esc(N(fin.id, fin.at))}` : ''}</h2>
+    <h2>${HOW[s.over.how]}${s.over.level ? `: level ${s.over.total.join(' to ')}, and ${w === 'A' ? 'you have' : 'he has'} more health left` : pts ? ` ${s.over.total.join(' to ')}` : `, round ${s.over.round}`}${fin ? `: ${esc(N(fin.id, fin.at))}` : ''}</h2>
     ${man('A', X.B)}<div class="ec"><div class="rnds">${rounds}</div><div class="rows">${X.rows.map(row).join('')}</div><p class="why">${esc(X.why)}</p></div>${man('B', X.A)}
     <div class="bt">${btns.map((b, i) => `<button ${b[2] ? 'class="go"' : ''} data-b="${i}">${b[0]}</button>`).join('')}</div></div>`;
   host.onclick = e => { const x = e.target.closest('[data-b]'); if (x) btns[+x.dataset.b][1](); };

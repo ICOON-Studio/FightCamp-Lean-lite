@@ -19,6 +19,7 @@ export function quick(s, rng) {
     const a = o.filter(x => x.k === 'answer'), p = s.pend;
     if (p.kind === 'feint') return rng.int(2) ? o[0] : o[o.length - 1];
     if (a.length && (p.paid >= 2 || p.kind === 'hold' || p.kind === 'shot' || rng.int(3) === 0)) return a[rng.int(a.length)];
+    const q = o.find(x => x.k === 'counter'); if (q && f.breath >= 3 && p.paid >= 2 && rng.int(3) === 0) return q;
     const h = o.find(x => x.k === 'hard'); if (h && f.breath >= 4 && rng.int(3) === 0) return h;
     const c = o.find(x => x.k === 'cover'); if (c && (p.paid >= 2 || p.kind === 'hold' || f.breath >= 5)) return c;
     return o[o.length - 1];
@@ -44,6 +45,7 @@ export function quick(s, rng) {
 // cards w cannot know (the other man's hand, both piles) are dealt again
 export function hide(s, w, rng) {
   const o = s.f[other(w)], f = s.f[w]; s.rng = rng.u32(); shuffle(s, f.pile);
+  if (s.R.twoHands) { shuffle(s, f.def); if (s.turn !== other(w) && !f.reading) { const k = o.hand.filter(c => CARDS[c.id].type === 'Answer').length, rest = o.hand.filter(c => CARDS[c.id].type !== 'Answer'), all = shuffle(s, [...o.hand.filter(c => CARDS[c.id].type === 'Answer'), ...o.def]); o.hand = [...rest, ...all.slice(0, k)]; o.def = all.slice(k); shuffle(s, o.pile); return; } shuffle(s, o.def); }
   if (!f.reading) { const n = o.hand.length, all = shuffle(s, [...o.hand, ...o.pile]); o.hand = all.slice(0, n); o.pile = all.slice(n); } else shuffle(s, o.pile);
 }
 export function think(s, rng, { n = 14, horizon = 2 } = {}) {
