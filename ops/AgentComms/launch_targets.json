@@ -2,6 +2,36 @@
  "_note": "Ops board launch targets (operator ask 2026-09-15: 'add on opsboard a trigger to run the Claude app in the pc'). The board is a scheduled task with a 5-minute self-healing trigger, so it stays up when the Claude desktop app does not - which makes it the one thing on the PC a phone can still reach. THE REQUEST NEVER CARRIES A PATH OR A COMMAND: /api/launch takes a target NAME from this file and nothing else, because the board binds 0.0.0.0 on the LAN with no authentication and an endpoint that ran what it was told would be a remote shell on the house network. Add a target by adding a row here; a row whose candidates all miss is reported as not-found with every path it tried, never guessed at. S310 (operator: 'they dont do anything when i click them'): the board is an S4U task in session 0, so a GUI it starts directly (even through explorer) opens on no screen. The FightCamp buttons run `schtasks /run` on Interactive tasks 'FightCamp Play ...' (Tools/register_play_tasks.ps1), which start the build in his own desktop session; the test jumps ride the task's '-- jump=...' argument (Lean scripts/ui/TestJump.gd).",
  "targets": [
   {
+   "id": "punchers_play",
+   "label": "Play Puncher's Chance",
+   "why": "S628 owner: \"add a switch for the exe on board\". Starts E:/PunchersChance/Builds/PunchersChance.exe on his own desktop through the Interactive task 'PunchersChance Play' (Tools/register_punchers_task.ps1).",
+   "candidates": [
+    "%WINDIR%/System32/schtasks.exe"
+   ],
+   "args": [
+    "/run",
+    "/tn",
+    "PunchersChance Play"
+   ],
+   "gui": false,
+   "short": "Play"
+  },
+  {
+   "id": "punchers_close",
+   "label": "Close Puncher's Chance",
+   "why": "S628: ends the copy the Play switch started (schtasks /end on the same task), e.g. before a new build replaces the .exe.",
+   "candidates": [
+    "%WINDIR%/System32/schtasks.exe"
+   ],
+   "args": [
+    "/end",
+    "/tn",
+    "PunchersChance Play"
+   ],
+   "gui": false,
+   "short": "Close"
+  },
+  {
    "id": "fightcamp_latest",
    "label": "Play FightCamp (latest build)",
    "why": "The newest exported build (E:/FightCamp/Lean/Builds), from the title screen. Operator S310: 'add a link on the board to launch the latest version'. Close a running copy first - an export cannot replace the exe while it is open.",

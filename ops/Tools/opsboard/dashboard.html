@@ -24,6 +24,9 @@ header{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:4px 
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;align-items:center}
 .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--dim);white-space:nowrap}
 .chip b{color:var(--ink);font-weight:600}
+.playbtn{border:0;border-radius:999px;padding:7px 18px;font:700 13.5px inherit;font-family:inherit;letter-spacing:.5px;cursor:pointer;color:#fff;background:var(--green)}
+.playbtn:hover{filter:brightness(1.15)}.playbtn:disabled{opacity:.55;cursor:wait}
+.playbtn.close{background:var(--panel2);color:var(--dim);border:1px solid var(--line);font-weight:600;padding:6px 14px}
 .live{display:inline-flex;align-items:center;gap:7px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(63,185,80,.6);animation:pulse 2s infinite}
 .dot.stale{background:var(--amber);animation:none}.dot.bad{background:var(--red);animation:none}
@@ -87,6 +90,9 @@ ol.next li::before{content:counter(n);flex:none;width:24px;height:24px;border-ra
   <div class="brand"><div class="logo">PC</div><div><h1>Puncher's Chance</h1><div class="sub" id="goal">Studio dashboard</div></div></div>
   <nav class="links"><a href="/" class="cur">Dashboard</a><a href="/pc">PC live</a><a href="/review">Stills &amp; videos</a><a href="/roadmap" title="The old roadmap page and its jump buttons, kept as an archive">Archive</a></nav>
   <div class="chips">
+    <button class="playbtn" id="btnPlay" title="Start Puncher's Chance (E:\PunchersChance\Builds\PunchersChance.exe) on your desktop">&#9654; PLAY</button>
+    <button class="playbtn close" id="btnClose" title="Close the copy PLAY started">Close</button>
+    <span class="chip" id="playMsg" hidden></span>
     <span class="chip">Your .exe <b id="exe">-</b></span>
     <span class="chip live"><span class="dot" id="dot"></span><span id="ago">Connecting…</span></span>
   </div>
@@ -246,6 +252,20 @@ ol.next li::before{content:counter(n);flex:none;width:24px;height:24px;border-ra
       + ' · runs <b>' + d.runs + '</b> · tokens ' + Math.round(d.in_tokens / 1000) + 'k in / ' + Math.round(d.out_tokens / 1000) + 'k out'; }); }
   pcMeter(); ghMeter(); gemMeter();
   setInterval(pcMeter, 10000); setInterval(ghMeter, 15000); setInterval(gemMeter, 30000);
+})();
+// S628 owner: "add a switch for the exe on board". POST /api/launch runs the Interactive task "PunchersChance Play".
+(function(){
+  var msg = document.getElementById("playMsg");
+  function say(t){ msg.hidden = false; msg.textContent = t; clearTimeout(say.t); say.t = setTimeout(function(){ msg.hidden = true; }, 8000); }
+  function go(btn, target, ok){
+    btn.disabled = true;
+    fetch("/api/launch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ target: target }) })
+      .then(function(r){ return r.json().then(function(d){ say(r.ok && d.ok !== false ? ok : ("Failed: " + (d.error || d.why || r.status))); }); })
+      .catch(function(e){ say("Failed: " + e); })
+      .then(function(){ btn.disabled = false; });
+  }
+  document.getElementById("btnPlay").onclick = function(){ go(this, "punchers_play", "Starting Puncher's Chance…"); };
+  document.getElementById("btnClose").onclick = function(){ go(this, "punchers_close", "Closed."); };
 })();
 </script>
 </body>
