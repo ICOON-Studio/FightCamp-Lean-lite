@@ -74,6 +74,10 @@ ol.next li::before{content:counter(n);flex:none;width:24px;height:24px;border-ra
 .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);margin-right:6px}
 .err{background:rgba(229,72,77,.1);border:1px solid rgba(229,72,77,.4);color:#ffb3b5;border-radius:10px;padding:10px 14px;margin:14px 0;display:none}
 .pcm h2{font-size:13px!important;letter-spacing:1px;text-transform:uppercase;color:var(--dim)}
+.meters .mrow{font-size:13px;color:var(--dim);padding:6px 0;border-top:1px solid var(--line)}
+.meters .mrow:first-of-type{border-top:0}.meters .mrow b{color:var(--ink)}
+.mp{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.6px;padding:2px 8px;border-radius:999px;margin-right:8px;background:var(--line);color:var(--dim)}
+.mp.GREEN{background:rgba(63,185,80,.14);color:var(--green)}.mp.AMBER{background:rgba(227,179,65,.14);color:var(--amber)}.mp.RED{background:rgba(229,72,77,.14);color:var(--red)}
 @media (max-width:1000px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -96,6 +100,13 @@ ol.next li::before{content:counter(n);flex:none;width:24px;height:24px;border-ra
   <div class="kpi"><div class="l">Waiting on you</div><div class="v" id="kYou">-</div><div class="s" id="kYouS">&nbsp;</div></div>
 </section>
 
+<section class="card meters"><h2>Meters <span class="n">live</span></h2>
+  <div class="mrow" id="mPc">Reading the PC watchdog…</div>
+  <div class="mrow" id="mGh">Reading GitHub Actions…</div>
+  <div class="mrow" id="mGem">Reading Gemini…</div>
+</section>
+<section class="pcm card" id="pcMetrics" data-compact="1"><div class="empty">Reading the PC…</div></section>
+
 <div class="grid">
   <div>
     <div class="card youcard" id="youCard" style="display:none"><h2>Waiting on you <span class="n" id="youN"></span></h2><ol class="next" id="you"></ol></div>
@@ -108,7 +119,6 @@ ol.next li::before{content:counter(n);flex:none;width:24px;height:24px;border-ra
   </div>
 </div>
 
-<section class="pcm card" id="pcMetrics" data-compact="1"><div class="empty">Reading the PC…</div></section>
 </div>
 <script src="/pc_metrics.js"></script>
 <script>
@@ -214,6 +224,28 @@ ol.next li::before{content:counter(n);flex:none;width:24px;height:24px;border-ra
       .catch(function(){ tick(); });
   }
   load(); setInterval(load, REFRESH_MS); setInterval(tick, 1000);
+
+  // Meters from the old roadmap page (owner S628: "did you remove the metrics ?" ... "i want them back"): the watchdog verdict
+  // (/api/pc), GitHub Actions minutes (/api/github), Gemini spend (/api/gemini). Same endpoints and colour lines as roadmap.html.
+  function getJ(u){ return fetch(u, {cache:"no-store"}).then(function(r){ return r.json(); }).catch(function(){ return null; }); }
+  function pcMeter(){ getJ("/api/pc").then(function(pc){ var b = $("mPc");
+    if(!pc || !pc.ok){ b.textContent = "PC watchdog: unreadable"; return; }
+    var why = (pc.problems && pc.problems.length) ? pc.problems.join(" | ") : "all clear";
+    b.innerHTML = '<span class="mp ' + esc(pc.state) + '">PC ' + esc(pc.state) + '</span>' + esc(why) + ' · CPU <b>' + esc(pc.temp_c) + ' °C</b> · load <b>' + esc(pc.cpu_pct) + '%</b> · memory <b>' + esc(pc.ram_pct) + '%</b> · C: <b>' + esc(pc.c_free_gb) + ' GB</b> free · E: <b>' + esc(pc.e_free_gb) + ' GB</b> free · checked ' + esc(String(pc.stamp || "").slice(11)); }); }
+  function ghMeter(){ getJ("/api/github").then(function(d){ var b = $("mGh");
+    if(!d || !d.ok){ b.textContent = "GitHub Actions: " + ((d && d.why) || "unreadable"); return; }
+    var pool = d.used_min / d.free_min, frac = d.budget_usd ? d.paid_usd / d.budget_usd : 0;
+    var st = frac >= 0.85 || pool >= 0.9 ? "RED" : frac >= 0.6 || pool >= 0.7 || d.today_min >= 3000 ? "AMBER" : "GREEN";
+    b.innerHTML = '<span class="mp ' + st + '">GitHub</span>minutes <b>' + d.used_min.toLocaleString() + '</b> / ' + d.free_min.toLocaleString() + ' included'
+      + ' · running <b>' + d.running_jobs + '</b> jobs, ' + d.queued_jobs + ' queued · today <b>' + d.today_min.toLocaleString() + '</b>'
+      + ' · paid <b>$' + d.paid_usd.toFixed(2) + '</b>' + (d.budget_usd ? ' of $' + d.budget_usd.toFixed(0) : ""); }); }
+  function gemMeter(){ getJ("/api/gemini").then(function(d){ var b = $("mGem");
+    if(!d || !d.ok){ b.textContent = "Gemini: " + ((d && d.why) || "unreadable"); return; }
+    var frac = d.budget_usd ? d.usd / d.budget_usd : 0, st = frac >= 0.85 ? "RED" : frac >= 0.6 ? "AMBER" : "GREEN";
+    b.innerHTML = '<span class="mp ' + st + '">Gemini</span>' + esc(d.month) + ' spend <b>$' + d.usd.toFixed(2) + '</b>' + (d.budget_usd ? ' of $' + d.budget_usd.toFixed(0) + ' cap' : "")
+      + ' · runs <b>' + d.runs + '</b> · tokens ' + Math.round(d.in_tokens / 1000) + 'k in / ' + Math.round(d.out_tokens / 1000) + 'k out'; }); }
+  pcMeter(); ghMeter(); gemMeter();
+  setInterval(pcMeter, 10000); setInterval(ghMeter, 15000); setInterval(gemMeter, 30000);
 })();
 </script>
 </body>
