@@ -6,6 +6,8 @@ $exe = Join-Path $builds "PunchersChance.exe"
 $user = "$env:USERDOMAIN\$env:USERNAME"
 $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 0) -MultipleInstances IgnoreNew
-$action = New-ScheduledTaskAction -Execute $exe -WorkingDirectory $builds
+# S628 focus fix: the task runs Tools/punchers_play.ps1 (starts the game and brings it to the front), hidden like every task here.
+$script = "E:\FightCamp\Lean\ops\Tools\punchers_play.ps1"
+$action = New-ScheduledTaskAction -Execute "conhost.exe" -Argument "--headless powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$script`"" -WorkingDirectory $builds
 Register-ScheduledTask -TaskName "PunchersChance Play" -Action $action -Principal $principal -Settings $settings -Description "Ops board Play switch (S628)" -Force | Out-Null
 Get-ScheduledTask -TaskName "PunchersChance Play" | ForEach-Object { "{0} | {1} | {2}" -f $_.TaskName, $_.Principal.LogonType, $_.Actions[0].Execute }

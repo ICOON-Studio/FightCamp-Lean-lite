@@ -19,14 +19,14 @@
   {
    "id": "punchers_close",
    "label": "Close Puncher's Chance",
-   "why": "S628: ends the copy the Play switch started (schtasks /end on the same task), e.g. before a new build replaces the .exe.",
+   "why": "S628: closes the game the Play switch started (taskkill by image name PunchersChance.exe - only the game, never Godot or a board).",
    "candidates": [
-    "%WINDIR%/System32/schtasks.exe"
+    "%WINDIR%/System32/taskkill.exe"
    ],
    "args": [
-    "/end",
-    "/tn",
-    "PunchersChance Play"
+    "/F",
+    "/IM",
+    "PunchersChance.exe"
    ],
    "gui": false,
    "short": "Close"
