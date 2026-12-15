@@ -81,6 +81,7 @@ GRAPPLE_PAGE = ROOT / "Tools" / "opsboard" / "grappling.html"
 ## roadmap showing what is being worked, what is next, who agents are scheduled for what and who are running").
 ## It reads roadmap.json `plan` + live_runs.json; the old detailed board stays at /old.
 ROADMAP_PAGE = ROOT / "Tools" / "opsboard" / "roadmap.html"
+DASH_PAGE = ROOT / "Tools" / "opsboard" / "dashboard.html"
 ## S379 live PC metrics (operator, with a Task Manager screenshot: "can i have this metrics on board"): Tools/pc_metrics.ps1
 ## (scheduled task "FightCamp PC Metrics", one hidden Get-Counter loop) rewrites AgentComms/pc_metrics.json every 2 s with
 ## the latest sample + 2 min of history. /api/pc_metrics serves it, pc_metrics.js draws the tiles on / and on /pc.
@@ -2326,6 +2327,18 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802
         path = urlparse(self.path).path
+        ## S628 owner: "archive old b switches from the board , remove old text and make it like professional dashboard with
+        ## live updates who is working on what and what is next": / is the dashboard (dashboard.html + /api/dash from
+        ## dash_feed.py); the old roadmap page, with its jump buttons, is archived at /roadmap.
+        if path in ("/", "/dashboard") and DASH_PAGE.is_file():
+            self._send(200, DASH_PAGE.read_bytes(), "text/html; charset=utf-8")
+            return
+        if path == "/api/dash":
+            if str(ROOT / "Tools" / "opsboard") not in sys.path:
+                sys.path.insert(0, str(ROOT / "Tools" / "opsboard"))
+            import dash_feed  # noqa: PLC0415 - next to this file
+            self._json(200, dash_feed.feed(ROOT))
+            return
         if path in ("/", "/roadmap") and ROADMAP_PAGE.is_file():
             self._send(200, ROADMAP_PAGE.read_bytes(), "text/html; charset=utf-8")
             return

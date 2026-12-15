@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!-- S628 owner: "archive old b switches from the board , remove old text and make it like professional dashboard with live
+     updates who is working on what and what is next etc". The front page of the board. Data: /api/dash (dash_feed.py: GitHub
+     ICOON-Studio/PunchersChance - docs/status.json, commits, branches, pull requests) every 15 s, PC tiles from pc_metrics.js.
+     The old roadmap page and its jump buttons are archived at /roadmap. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puncher's Chance - Studio dashboard</title>
+<style>
+:root{--bg:#0d0f13;--panel:#151920;--panel2:#1b2029;--line:#262c37;--ink:#e9edf3;--dim:#8a94a6;--faint:#5c6577;
+  --red:#e5484d;--gold:#e3ab45;--green:#3fb950;--blue:#4c9aff;--amber:#e3b341;--run:#3fb950;--next:#e3b341;--out:#f85149}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:inherit}
+.wrap{max-width:1480px;margin:0 auto;padding:18px 24px 40px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:4px 0 16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,var(--red),#8f1d22);display:grid;place-items:center;
+  font-weight:800;font-size:17px;letter-spacing:.5px;color:#fff}
+.brand h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.3px}
+.brand .sub{color:var(--dim);font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;align-items:center}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--dim);white-space:nowrap}
+.chip b{color:var(--ink);font-weight:600}
+.live{display:inline-flex;align-items:center;gap:7px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(63,185,80,.6);animation:pulse 2s infinite}
+.dot.stale{background:var(--amber);animation:none}.dot.bad{background:var(--red);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(63,185,80,.55)}70%{box-shadow:0 0 0 8px rgba(63,185,80,0)}100%{box-shadow:0 0 0 0 rgba(63,185,80,0)}}
+nav.links{display:flex;gap:4px;flex-wrap:wrap}
+nav.links a{text-decoration:none;color:var(--dim);font-size:13px;padding:5px 10px;border-radius:7px}
+nav.links a:hover{background:var(--panel2);color:var(--ink)}
+nav.links a.cur{color:var(--ink);background:var(--panel2)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi .l{color:var(--dim);font-size:12px;text-transform:uppercase;letter-spacing:.8px}
+.kpi .v{font-size:30px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .s{color:var(--faint);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--dim);
+  display:flex;align-items:center;gap:8px}
+.card h2 .n{background:var(--panel2);border-radius:999px;padding:1px 8px;font-size:11.5px;color:var(--ink)}
+.empty{color:var(--faint);font-size:13px;padding:6px 0}
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.w{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:12px 14px}
+.w.waiting{border-left-color:var(--amber)}.w.blocked{border-left-color:var(--red)}.w.paused{border-left-color:var(--faint)}
+.w .who{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim)}
+.av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;flex:none}
+.w .what{font-size:15.5px;font-weight:600;margin:8px 0 6px;line-height:1.3}
+.w .detail{color:var(--dim);font-size:13px}
+.w .foot{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:12px;color:var(--faint)}
+.pill{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:auto}
+.pill.working{background:rgba(63,185,80,.14);color:var(--green)}.pill.waiting{background:rgba(227,179,65,.14);color:var(--amber)}
+.pill.blocked{background:rgba(229,72,77,.14);color:var(--red)}.pill.paused{background:var(--line);color:var(--dim)}
+.youcard{border-color:rgba(227,179,65,.5);background:linear-gradient(180deg,rgba(227,179,65,.08),var(--panel) 60%)}
+.youcard h2{color:var(--amber)}
+ol.next{margin:0;padding:0;list-style:none;counter-reset:n}
+ol.next li{counter-increment:n;display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+ol.next li:first-child{border-top:0;padding-top:2px}
+ol.next li::before{content:counter(n);flex:none;width:24px;height:24px;border-radius:7px;background:var(--panel2);color:var(--gold);
+  font-weight:700;font-size:12.5px;display:grid;place-items:center}
+.li-main{min-width:0}.li-main b{font-weight:600}.li-sub{color:var(--faint);font-size:12.5px}
+.feed{list-style:none;margin:0;padding:0}
+.feed li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.feed li:first-child{border-top:0;padding-top:2px}
+.feed .mk{width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--blue)}
+.feed .mk.merged{background:var(--gold)}.feed .mk.done{background:var(--green)}
+.feed .t{color:var(--faint);font-size:12px;white-space:nowrap}
+.feed .by{color:var(--faint);font-size:12px}
+.feed li.fresh{animation:fresh 2.4s ease-out}
+@keyframes fresh{from{background:rgba(76,154,255,.18)}to{background:transparent}}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);margin-right:6px}
+.err{background:rgba(229,72,77,.1);border:1px solid rgba(229,72,77,.4);color:#ffb3b5;border-radius:10px;padding:10px 14px;margin:14px 0;display:none}
+.pcm h2{font-size:13px!important;letter-spacing:1px;text-transform:uppercase;color:var(--dim)}
+@media (max-width:1000px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">PC</div><div><h1>Puncher's Chance</h1><div class="sub" id="goal">Studio dashboard</div></div></div>
+  <nav class="links"><a href="/" class="cur">Dashboard</a><a href="/pc">PC live</a><a href="/review">Stills &amp; videos</a><a href="/roadmap" title="The old roadmap page and its jump buttons, kept as an archive">Archive</a></nav>
+  <div class="chips">
+    <span class="chip">Your .exe <b id="exe">-</b></span>
+    <span class="chip live"><span class="dot" id="dot"></span><span id="ago">Connecting…</span></span>
+  </div>
+</header>
+<div class="err" id="err"></div>
+
+<section class="kpis">
+  <div class="kpi"><div class="l">Working now</div><div class="v" id="kWork">-</div><div class="s" id="kWorkS">&nbsp;</div></div>
+  <div class="kpi"><div class="l">Up next</div><div class="v" id="kNext">-</div><div class="s" id="kNextS">&nbsp;</div></div>
+  <div class="kpi"><div class="l">Changes today</div><div class="v" id="kToday">-</div><div class="s" id="kTodayS">&nbsp;</div></div>
+  <div class="kpi"><div class="l">Waiting on you</div><div class="v" id="kYou">-</div><div class="s" id="kYouS">&nbsp;</div></div>
+</section>
+
+<div class="grid">
+  <div>
+    <div class="card youcard" id="youCard" style="display:none"><h2>Waiting on you <span class="n" id="youN"></span></h2><ol class="next" id="you"></ol></div>
+    <div class="card"><h2>Who is working on what <span class="n" id="workN"></span></h2><div class="work" id="work"><div class="empty">Loading…</div></div></div>
+    <div class="card"><h2>What is next <span class="n" id="nextN"></span></h2><ol class="next" id="next"><li class="empty">Loading…</li></ol></div>
+  </div>
+  <div>
+    <div class="card"><h2>Latest changes <span class="n">live</span></h2><ul class="feed" id="feed"><li class="empty">Loading…</li></ul></div>
+    <div class="card"><h2>Just finished</h2><ul class="feed" id="done"><li class="empty">Loading…</li></ul></div>
+  </div>
+</div>
+
+<section class="pcm card" id="pcMetrics" data-compact="1"><div class="empty">Reading the PC…</div></section>
+</div>
+<script src="/pc_metrics.js"></script>
+<script>
+(function(){
+  var REFRESH_MS = 15000, last = null, seen = {}, first = true;
+  var COLORS = ["#e5484d","#4c9aff","#3fb950","#e3ab45","#bc8cff","#56d4dd","#ff7b72"];
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function ago(iso){
+    if(!iso) return "";
+    var s = (Date.now() - new Date(iso).getTime()) / 1000;
+    if(isNaN(s)) return "";
+    if(s < 60) return "just now";
+    if(s < 3600) return Math.floor(s/60) + " min ago";
+    if(s < 86400) return Math.floor(s/3600) + " h ago";
+    var d = Math.floor(s/86400); return d === 1 ? "yesterday" : d + " days ago";
+  }
+  function stamp(iso){ var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString([], {weekday:"short", hour:"2-digit", minute:"2-digit"}); }
+  function who(name){
+    var n = String(name || "");
+    if(n === "FightCamp Dev") return "Claude on your PC";
+    if(n === "Guru-Meditation" || n === "Konstantinos") return "Merged";
+    return n || "Claude";
+  }
+  function avatar(name){
+    var n = String(name || "?"), h = 0; for(var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) >>> 0;
+    var ini = n.replace(/[^A-Za-z ]/g, "").split(" ").filter(Boolean).slice(0, 2).map(function(w){ return w[0]; }).join("").toUpperCase() || "?";
+    return '<span class="av" style="background:' + COLORS[h % COLORS.length] + '">' + esc(ini) + '</span>';
+  }
+  function branchFor(d, name){ return (d.branches || []).filter(function(b){ return b.name === name; })[0]; }
+
+  function draw(d){
+    var st = d.status || {}, now = st.now || [], next = st.next || [], you = st.waiting_on_you || [], done = st.done || [];
+    $("goal").textContent = st.goal || "Studio dashboard";
+    var ev = (d.exe && d.exe.version) || d.version;
+    $("exe").textContent = d.exe && d.exe.found ? (ev ? "v" + ev + " · " : "") + "built " + ago(d.exe.built) : (d.version ? "v" + d.version + " · not built on this PC" : "not on this PC");
+    if(d.exe && d.exe.found) $("exe").title = d.exe.path + " - " + stamp(d.exe.built);
+
+    var err = $("err");
+    if(d.errors && d.errors.length){ err.style.display = "block"; err.textContent = "Could not read everything from GitHub: " + d.errors.join(" | "); }
+    else if(!d.status || !Object.keys(d.status).length){ err.style.display = "block"; err.textContent = "The work list (docs/status.json in Puncher's Chance) is not there yet - only the live changes show."; }
+    else err.style.display = "none";
+
+    // Working now
+    var busy = now.filter(function(w){ return (w.state || "working") === "working"; }).length;
+    $("kWork").textContent = now.length; $("workN").textContent = now.length || "";
+    $("kWorkS").textContent = now.length ? busy + " busy right now" : "nobody on a task";
+    $("work").innerHTML = now.length ? now.map(function(w){
+      var state = (w.state || "working").toLowerCase(), b = w.branch ? branchFor(d, w.branch) : null;
+      var foot = b && b.last_push ? "Last push " + ago(b.last_push) : (w.since ? "Started " + ago(w.since) : "");
+      if(b && b.pr) foot += ' · <a href="' + esc(b.pr.url) + '" target="_blank" rel="noopener">review #' + esc(b.pr.number) + '</a>';
+      return '<div class="w ' + esc(state) + '"><div class="who">' + avatar(w.who) + '<span>' + esc(w.who || "Claude") + '</span><span class="pill ' + esc(state) + '">' + esc(state) + '</span></div>'
+        + '<div class="what">' + esc(w.what) + '</div>'
+        + (w.detail ? '<div class="detail">' + esc(w.detail) + '</div>' : "")
+        + (b && b.last_msg ? '<div class="detail" style="margin-top:6px">Latest: ' + esc(b.last_msg) + '</div>' : "")
+        + '<div class="foot"><span>' + foot + '</span><span>' + esc(w.eta || "") + '</span></div></div>';
+    }).join("") : '<div class="empty">Nobody is on a task right now.</div>';
+
+    // Next
+    $("kNext").textContent = next.length; $("nextN").textContent = next.length || "";
+    $("kNextS").textContent = next.length ? next[0].what : "the list is empty";
+    $("next").innerHTML = next.length ? next.map(function(n){
+      return '<li><div class="li-main"><b>' + esc(n.what) + '</b>' + (n.who || n.note ? '<div class="li-sub">' + esc([n.who, n.note].filter(Boolean).join(" · ")) + '</div>' : "") + '</div></li>';
+    }).join("") : '<li class="empty">Nothing queued.</li>';
+
+    // Waiting on you
+    $("kYou").textContent = you.length; $("kYouS").textContent = you.length ? you[0].what : "nothing - all clear";
+    $("kYou").style.color = you.length ? "var(--amber)" : "";
+    $("youCard").style.display = you.length ? "" : "none"; $("youN").textContent = you.length || "";
+    $("you").innerHTML = you.map(function(n){
+      return '<li><div class="li-main"><b>' + esc(n.what) + '</b>' + (n.note ? '<div class="li-sub">' + esc(n.note) + '</div>' : "") + '</div></li>';
+    }).join("");
+
+    // Changes feed
+    var ch = d.changes || [], midnight = new Date(); midnight.setHours(0,0,0,0);
+    var today = ch.filter(function(c){ return new Date(c.when) >= midnight; }).length;
+    $("kToday").textContent = today + (ch.length >= 20 && today >= 20 ? "+" : "");
+    $("kTodayS").textContent = ch.length ? "last one " + ago(ch[0].when) : "";
+    $("feed").innerHTML = ch.length ? ch.slice(0, 14).map(function(c){
+      var fresh = !first && !seen[c.sha]; seen[c.sha] = 1;
+      return '<li class="' + (fresh ? "fresh" : "") + '"><span class="mk ' + esc(c.kind) + '"></span><div>'
+        + (c.kind === "merged" ? '<span class="tag">Merged</span>' : "") + esc(c.what)
+        + '<div class="by">' + esc(c.kind === "merged" ? "into the game" : who(c.who)) + '</div></div><span class="t" title="' + esc(stamp(c.when)) + '">' + esc(ago(c.when)) + '</span></li>';
+    }).join("") : '<li class="empty">No changes read yet.</li>';
+    if(first) ch.forEach(function(c){ seen[c.sha] = 1; });
+
+    // Done
+    $("done").innerHTML = done.length ? done.slice(0, 8).map(function(x){
+      return '<li><span class="mk done"></span><div>' + esc(x.what) + (x.who ? '<div class="by">' + esc(x.who) + '</div>' : "") + '</div><span class="t">' + esc(x.when ? ago(x.when) : "") + '</span></li>';
+    }).join("") : '<li class="empty">Nothing marked finished yet.</li>';
+    first = false;
+  }
+
+  function tick(){
+    if(!last){ return; }
+    var s = (Date.now() - last) / 1000, dot = $("dot");
+    $("ago").textContent = s < 5 ? "Live · updated just now" : "Live · updated " + Math.round(s) + " s ago";
+    dot.className = "dot" + (s > 90 ? " bad" : s > 40 ? " stale" : "");
+    if(s > 90) $("ago").textContent = "Board not answering for " + Math.round(s) + " s";
+  }
+  function load(){
+    fetch("/api/dash", {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(d){ last = Date.now(); draw(d); tick(); })
+      .catch(function(){ tick(); });
+  }
+  load(); setInterval(load, REFRESH_MS); setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
