@@ -322,7 +322,7 @@ def github_actions_meter(wait: bool = True) -> dict[str, Any]:
             return _GH_METER["data"] or {"ok": False, "why": "reading GitHub Actions"}
         threading.Thread(target=_gh_meter_refresh, name="gh-meter", daemon=True).start()
         return {"ok": False, "why": "reading GitHub Actions (first read ~1 min)"}
-    if _t.time() - float(_GH_METER["t"]) > 20.0:
+    if _t.time() - float(_GH_METER["t"]) > 120.0:  # 17 Dec: 20 s helped spend the hourly API limit
         threading.Thread(target=_gh_meter_refresh, name="gh-meter", daemon=True).start()
     out = dict(_GH_METER["data"])
     out["age_s"] = round(_t.time() - float(_GH_METER["t"]))

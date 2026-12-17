@@ -5,7 +5,9 @@ already uses:
     session that starts or finishes work updates it (rule in PunchersChance CLAUDE.md).
   - the latest commits on main, the open branches and the pull requests: what actually moved, read live.
   - VERSION on main, and the .exe on this PC (E:/PunchersChance/Builds) for its build time.
-Cached 30 s; the five reads run side by side, so an open page costs about one GitHub call every 6 s.
+Cached 60 s; the five reads run side by side. A branch's compare is read again only when its head moves (S-board 17 Dec:
+87 branches compared every 30 s spent ~10,000 calls an hour and hit GitHub's 5,000 an hour limit). When GitHub refuses,
+the last good read is served and the error shown. `rate` is GitHub's own count (rate_limit costs no call).
 """
 from __future__ import annotations
 
@@ -20,7 +22,8 @@ from pathlib import Path
 from typing import Any
 
 REPO = "ICOON-Studio/PunchersChance"
-TTL_S = 30.0
+TTL_S = 60.0
+_CMP_CACHE: dict[str, tuple[str, dict[str, Any]]] = {}  # branch -> (head sha, compare row)
 _NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 _CACHE: dict[str, Any] = {"t": 0.0, "data": None}
 _LOCK = threading.Lock()
@@ -115,20 +118,27 @@ def _build(board_root: Path) -> dict[str, Any]:
                         "who": who, "kind": kind, "sha": (c.get("sha") or "")[:7]})
 
     branch_rows = []
-    names = [b.get("name", "") for b in branches if isinstance(b, dict)] if isinstance(branches, list) else []
-    others = [n for n in names if n and n != "main"]
+    heads = {b.get("name", ""): ((b.get("commit") or {}).get("sha") or "") for b in branches if isinstance(b, dict)} \
+        if isinstance(branches, list) else {}
+    others = [n for n in heads if n and n != "main"]
     if others:
         jq = '{ahead: .ahead_by, date: (.commits[-1].commit.committer.date // ""), msg: ((.commits[-1].commit.message // "") | split("\\n")[0])}'
         def cmp(name: str) -> dict[str, Any]:
+            open_pr = next((p for p in pr_rows if p["branch"] == name and p["state"] == "open"), None)
+            hit = _CMP_CACHE.get(name)
+            if hit and hit[0] == heads.get(name):
+                return dict(hit[1], pr=open_pr)
             try:
                 out = subprocess.run(["gh", "api", f"repos/{REPO}/compare/main...{name}", "--jq", jq], capture_output=True,
                                      text=True, encoding="utf-8", errors="replace", timeout=20, creationflags=_NO_WINDOW)
                 d = json.loads(out.stdout) if out.returncode == 0 else {}
             except Exception:
                 d = {}
-            open_pr = next((p for p in pr_rows if p["branch"] == name and p["state"] == "open"), None)
-            return {"name": name, "ahead": d.get("ahead", 0), "last_push": d.get("date", ""), "last_msg": d.get("msg", ""),
-                    "pr": open_pr}
+            row = {"name": name, "ahead": d.get("ahead", 0), "last_push": d.get("date", ""), "last_msg": d.get("msg", ""),
+                   "pr": open_pr}
+            if d and heads.get(name):
+                _CMP_CACHE[name] = (heads[name], row)
+            return row
         with ThreadPoolExecutor(max_workers=6) as pool:
             branch_rows = list(pool.map(cmp, others))
 
@@ -143,6 +153,14 @@ def feed(board_root: Path) -> dict[str, Any]:
         if _CACHE["data"] is not None and time.time() - _CACHE["t"] < TTL_S:
             return _CACHE["data"]
         data = _build(board_root)
+        rate = _gh("rate_limit")
+        core = (rate.get("resources") or {}).get("core") if isinstance(rate, dict) else None
+        old = _CACHE["data"]
+        if data["errors"] and old is not None and not old["errors"]:
+            # GitHub refused (e.g. rate limit): keep the last good board, say how old it is and why.
+            data = dict(old, errors=data["errors"], stale_since=old["read_at"])
+        data["rate"] = {"limit": core["limit"], "remaining": core["remaining"], "used": core["used"],
+                        "reset": core["reset"]} if core else None
         _CACHE.update(t=time.time(), data=data)
         return data
 

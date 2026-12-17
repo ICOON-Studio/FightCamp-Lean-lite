@@ -108,6 +108,7 @@ ol.next li::before{content:counter(n);flex:none;width:24px;height:24px;border-ra
 
 <section class="card meters"><h2>Meters <span class="n">live</span></h2>
   <div class="mrow" id="mPc">Reading the PC watchdog…</div>
+  <div class="mrow" id="mApi">Reading the GitHub API limit…</div>
   <div class="mrow" id="mGh">Reading GitHub Actions…</div>
   <div class="mrow" id="mGem">Reading Gemini…</div>
 </section>
@@ -164,7 +165,14 @@ ol.next li::before{content:counter(n);flex:none;width:24px;height:24px;border-ra
     if(d.exe && d.exe.found) $("exe").title = d.exe.path + " - " + stamp(d.exe.built);
 
     var err = $("err");
-    if(d.errors && d.errors.length){ err.style.display = "block"; err.textContent = "Could not read everything from GitHub: " + d.errors.join(" | "); }
+    var rt = d.rate, api = $("mApi");
+    if(rt){ var fr = rt.remaining / rt.limit, ast = fr < 0.1 ? "RED" : fr < 0.3 ? "AMBER" : "GREEN";
+      api.innerHTML = '<span class="mp ' + ast + '">GitHub API</span>calls left <b>' + rt.remaining.toLocaleString() + '</b> of ' + rt.limit.toLocaleString() + ' this hour · resets ' + new Date(rt.reset * 1000).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); }
+    else api.textContent = "GitHub API: limit unreadable";
+    if(d.errors && d.errors.length){ err.style.display = "block";
+      var limited = d.errors.join(" ").indexOf("rate limit") >= 0;
+      err.textContent = limited ? "GitHub's hourly limit is used up" + (rt ? " - it resets at " + new Date(rt.reset * 1000).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}) : "") + (d.stale_since && stamp(d.stale_since) ? ". Showing the last good read from " + stamp(d.stale_since) + "." : ".")
+        : "Could not read everything from GitHub: " + d.errors.join(" | "); }
     else if(!d.status || !Object.keys(d.status).length){ err.style.display = "block"; err.textContent = "The work list (docs/status.json in Puncher's Chance) is not there yet - only the live changes show."; }
     else err.style.display = "none";
 
