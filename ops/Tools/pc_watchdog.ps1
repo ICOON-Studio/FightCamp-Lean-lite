@@ -46,10 +46,15 @@ $lastSent = @{}
 function Start-LhmIfMissing {
     # Operator S197 "the heat meter on opsboard shows null": LHM does not autostart after a reboot. Its config starts it
     # minimised to the tray with the web server on, so starting it opens no window.
-    $exe = 'C:\Tools\LibreHardwareMonitor\LibreHardwareMonitor.exe'
-    if ((Test-Path $exe) -and -not (Get-Process -Name LibreHardwareMonitor -ErrorAction SilentlyContinue)) {
-        try { Start-Process -FilePath $exe -WindowStyle Minimized -ErrorAction Stop; Start-Sleep -Seconds 6 } catch {}
-    }
+    # S628 (owner: "why I don't have a temperature reading ... it used to work"): on 17 Dec 03:58 LHM crashed inside the
+    # AMD driver (atiadlxx.dll, ADL2_Adapter_FrameMetrics_Get); its two dead processes stayed in the list, so the old
+    # "no process -> start" test never fired. Now a silent port means "start it", whatever the list says. LHM needs
+    # admin (requireAdministrator): starting the exe from this Limited task would raise a UAC prompt on his screen, so
+    # it is started through the elevated logon task 'FightCamp LHM'; at most once every 5 minutes.
+    $stamp = Join-Path $env:TEMP 'fightcamp_lhm_start.txt'
+    if ((Test-Path $stamp) -and ((Get-Date) - (Get-Item $stamp).LastWriteTime).TotalMinutes -lt 5) { return }
+    if (-not (Get-ScheduledTask -TaskName 'FightCamp LHM' -ErrorAction SilentlyContinue)) { return }
+    try { Set-Content -Path $stamp -Value (Get-Date -Format s); Start-ScheduledTask -TaskName 'FightCamp LHM' -ErrorAction Stop; Start-Sleep -Seconds 8 } catch {}
 }
 
 function Get-LhmTempC {
