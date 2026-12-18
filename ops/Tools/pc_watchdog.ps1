@@ -279,6 +279,23 @@ function Write-Verdict($r, $problems, $state, $printed) {
     } catch { try { Remove-Item -LiteralPath $tmp -ErrorAction Stop } catch {} }
 }
 
+# AUTO-CLEAN (owner 18 Dec, C: at 4 GB stalled a build: "I don't want work to be delayed by disk space"). Before a heavy job
+# is refused for space, -Once clears the caches that rebuild themselves: npm/pip caches, Godot and GPU shader caches, Unreal's
+# shared DDC, crash dumps, and user-temp files older than a day (Claude's own temp and any running job's scratch are kept).
+# All of them live on C:, so it runs when C: is under $AUTOCLEAN_GB; E: holds only project work and is never auto-cleaned.
+$AUTOCLEAN_GB = 20
+function Clear-RebuildableCaches {
+    $L = $env:LOCALAPPDATA; $cut = (Get-Date).AddDays(-1); $freed = 0
+    $dirs = @("$L\npm-cache", "$L\pip\cache", "$L\UnrealEngine\Common\DerivedDataCache", "$L\NVIDIA\DXCache", "$L\NVIDIA\GLCache",
+              "$L\D3DSCache", "$L\CrashDumps") + @(Get-ChildItem "$env:APPDATA\Godot" -Directory -Recurse -Depth 2 -ErrorAction SilentlyContinue |
+              Where-Object Name -eq 'shader_cache' | ForEach-Object FullName)
+    $files = foreach ($d in $dirs) { if (Test-Path $d) { Get-ChildItem $d -Recurse -File -Force -ErrorAction SilentlyContinue } }
+    $files += Get-ChildItem $env:TEMP -Recurse -File -Force -ErrorAction SilentlyContinue |
+              Where-Object { $_.LastWriteTime -lt $cut -and $_.FullName -notlike "$env:TEMP\claude*" -and $_.FullName -notlike "$env:TEMP\mh_hd*" }
+    foreach ($f in $files) { $l = $f.Length; try { Remove-Item -LiteralPath $f.FullName -Force -ErrorAction Stop; $freed += $l } catch {} }
+    [math]::Round($freed / 1GB, 2)
+}
+
 if ($Once) {
     # S143 SANDBOX FALLBACK (operator 2026-10-02: "YOU DO THAT"). Inside Codex's workspace-write sandbox
     # Get-CimInstance is ACCESS DENIED and the reading came back C_free=0GB -> RED, so every sandboxed agent
@@ -303,6 +320,8 @@ if ($Once) {
         } else { "RED SANDBOX (CIM denied) - no host reading at $hostFile" }
         exit 1
     }
+    $cNow = [math]::Round((Get-PSDrive C).Free / 1GB, 1)
+    if ($cNow -lt $AUTOCLEAN_GB) { "AUTO-CLEAN C: $cNow GB free - cleared $(Clear-RebuildableCaches) GB of rebuildable caches" }
     # Two CPU samples a few seconds apart so one spike does not read as load.
     # The first reading already spends up to 10 s on a sustained temperature window, which also spaces the CPU samples.
     $a = Get-Reading; Start-Sleep -Seconds 2; $TEMP_SAMPLES = 0; $b = Get-Reading   # b: one quick sample, a already held the window
